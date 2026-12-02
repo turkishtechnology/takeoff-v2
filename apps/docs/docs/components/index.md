@@ -23,6 +23,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Dropdown](/docs/components/dropdown)                     | Presenting contextual action menus from a trigger.                     |
 | [Input](/docs/components/input)                           | Building text inputs with labels, affixes, icons, chips, and actions.  |
 | [Label](/docs/components/label)                           | Labeling controls, sections, and compact metadata.                     |
+| [OtpInput](/docs/components/otp-input)                    | Entering a one-time code, one box per character.                       |
 | [PhoneInput](/docs/components/phone-input)                | Entering a phone number with its country.                              |
 | [Radio](/docs/components/radio)                           | Choosing one option from a mutually exclusive set.                     |
 | [Rating](/docs/components/rating)                         | Picking a score from a row of stars, hearts, dots or numbers.          |

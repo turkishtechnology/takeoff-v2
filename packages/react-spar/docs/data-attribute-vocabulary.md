@@ -75,11 +75,12 @@ table needs updating.
 
 | Attribute            | Value      | Scope                      | Meaning                             |
 | -------------------- | ---------- | -------------------------- | ----------------------------------- |
-| `data-complete`      | presence   | Root (Progress)            | Determinate value reached `max`     |
+| `data-complete`      | presence   | Root (Progress, OtpInput)  | Value reached `max` / `length`      |
 | `data-disabled`      | presence   | Root or Stepper item       | Component or step is disabled       |
 | `data-dragging`      | presence   | Slider thumb               | Pointer currently controls it       |
 | `data-error`         | presence   | Stepper item               | Step has an error treatment         |
 | `data-fill`          | finite-str | Rating item                | `full` / `half` / `empty` fill      |
+| `data-filled`        | presence   | OtpInput slot              | Box holds a character (Spar)        |
 | `data-focus`         | presence   | Slider thumb               | Handle holds keyboard focus         |
 | `data-indeterminate` | presence   | Root, Indicator (Progress) | Indeterminate; indicator animates   |
 | `data-invalid`       | presence   | Root                       | Component is visually invalid       |
@@ -689,6 +690,18 @@ their vocabulary (`data-invalid`, `data-disabled`, `data-mask`,
 - **`data-mask-completed` means "valid"** here: the resolver reports
   libphonenumber-js's `isValid()` as `completed`.
 - **No `data-*` of its own on `PhoneInput.DialCode`** beyond `data-slot`.
+
+### OtpInput
+
+The root wraps Spar's `OtpInput` and each box is a Spar `OtpInputSlot`, so state
+attributes are Spar-owned and not mirrored (rule 7).
+
+- **Spar emits the state:** `data-invalid`, `data-disabled`, `data-readonly` and
+  `data-complete` (presence — the value has `length` characters) on the root;
+  `data-filled` (presence) on each box that holds a character.
+- **The root carries the size:** `data-size` (`small` | `base` | `large`,
+  Input's scale); the recipe sizes the boxes through a descendant selector.
+- **No `data-*` on `OtpInput.Group` / `OtpInput.Separator`** beyond `data-slot`.
 
 ### ToggleButtonGroup
 
