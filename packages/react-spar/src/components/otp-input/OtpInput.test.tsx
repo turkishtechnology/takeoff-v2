@@ -87,17 +87,17 @@ describe('OtpInput (compound)', () => {
     });
 
     it('supports polymorphic parts and forwards refs', () => {
-      const rootRef = createRef<HTMLElement>();
+      const rootRef = createRef<HTMLDivElement>();
       const slotRef = createRef<HTMLInputElement>();
       const { container } = render(
-        <OtpInput aria-label="Code" length={1} as="section" ref={rootRef}>
+        <OtpInput aria-label="Code" length={1} ref={rootRef}>
           <OtpInput.Group as="span">
             <OtpInput.Slot index={0} ref={slotRef} />
           </OtpInput.Group>
           <OtpInput.Separator as="i" />
         </OtpInput>,
       );
-      expect(rootRef.current?.tagName).toBe('SECTION');
+      expect(rootRef.current).toBe(screen.getByRole('group'));
       expect(slotRef.current).toBe(boxes()[0]);
       expect(container.querySelector('.tk-otp-input-group')?.tagName).toBe('SPAN');
       expect(container.querySelector('.tk-otp-input-separator')?.tagName).toBe('I');
