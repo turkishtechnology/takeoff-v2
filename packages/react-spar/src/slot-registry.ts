@@ -103,6 +103,18 @@ import {
 } from './components/input/base';
 import { FlightLoaderBase, FlightLoaderLogoBase, FlightLoaderStatusBase, FlightLoaderTaglineBase } from './components/flight-loader/base';
 import { GlobeSpinnerBase, GlobeSpinnerLabelBase } from './components/globe-spinner/base';
+import {
+  HeaderActionBase,
+  HeaderActionsBase,
+  HeaderBarBase,
+  HeaderBase,
+  HeaderBrandBase,
+  HeaderMenuToggleBase,
+  HeaderNavBase,
+  HeaderNavLinkBase,
+  HeaderSubBarBase,
+  HeaderTopBarBase,
+} from './components/header/base';
 import { LabelBase } from './components/label/base';
 import { ProgressBase, ProgressIndicatorBase, ProgressTrackBase, ProgressValueBase } from './components/progress/base';
 import {
@@ -294,6 +306,16 @@ export const slotClassRegistry = {
   flightLoaderStatus: { slots: FlightLoaderStatusBase.classes },
   globeSpinner: { slots: GlobeSpinnerBase.classes },
   globeSpinnerLabel: { slots: GlobeSpinnerLabelBase.classes },
+  header: { slots: HeaderBase.classes },
+  headerBar: { slots: HeaderBarBase.classes },
+  headerTopBar: { slots: HeaderTopBarBase.classes },
+  headerSubBar: { slots: HeaderSubBarBase.classes },
+  headerBrand: { slots: HeaderBrandBase.classes },
+  headerNav: { slots: HeaderNavBase.classes },
+  headerNavLink: { slots: HeaderNavLinkBase.classes },
+  headerActions: { slots: HeaderActionsBase.classes },
+  headerAction: { slots: HeaderActionBase.classes },
+  headerMenuToggle: { slots: HeaderMenuToggleBase.classes },
   input: { slots: InputBase.classes },
   inputField: { slots: InputFieldBase.classes },
   inputPrefix: { slots: InputPrefixBase.classes },

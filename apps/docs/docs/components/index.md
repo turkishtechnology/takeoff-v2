@@ -22,6 +22,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [ContextMenu](/docs/components/context-menu)              | Offering actions on right-click or long-press, at the pointer.         |
 | [CurrencyInput](/docs/components/currency-input)          | Entering an amount of money with its currency.                         |
 | [Dropdown](/docs/components/dropdown)                     | Presenting contextual action menus from a trigger.                     |
+| [Header](/docs/components/header)                         | The top app bar: brand, navigation, search and actions.                |
 | [Input](/docs/components/input)                           | Building text inputs with labels, affixes, icons, chips, and actions.  |
 | [Label](/docs/components/label)                           | Labeling controls, sections, and compact metadata.                     |
 | [OtpInput](/docs/components/otp-input)                    | Entering a one-time code, one box per character.                       |

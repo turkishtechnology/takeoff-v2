@@ -1,0 +1,585 @@
+---
+title: Header
+description:
+  The top app bar — brand, navigation links, search and actions in a banner
+  landmark, with a navigation menu that collapses behind a toggle on narrow
+  screens.
+sidebar_label: Header
+sidebar_position: 5
+slug: /components/header
+---
+
+import LiveCode from '@site/src/components/LiveCode';
+import {
+  Avatar,
+  Button,
+  Divider,
+  Dropdown,
+  Header,
+  Input,
+  ReactSparDemoRoot,
+} from '@site/src/components/ReactSparDocs';
+import { ApiBadge } from '@site/src/components/ApiBadge';
+import { AddIconOutlinedRounded } from '@takeoff-icons/react/add';
+import { AirplaneIconOutlinedRounded } from '@takeoff-icons/react/airplane';
+import { ChevronBottomIconOutlinedRounded } from '@takeoff-icons/react/chevron-bottom';
+import { GearIconOutlinedRounded } from '@takeoff-icons/react/gear';
+import { NotificationIconOutlinedRounded } from '@takeoff-icons/react/notification';
+import { PublicIconOutlinedRounded } from '@takeoff-icons/react/public';
+import { SearchIconOutlinedRounded } from '@takeoff-icons/react/search';
+
+export const headerScope = {
+  AddIconOutlinedRounded,
+  AirplaneIconOutlinedRounded,
+  Avatar,
+  Button,
+  ChevronBottomIconOutlinedRounded,
+  Divider,
+  Dropdown,
+  GearIconOutlinedRounded,
+  Header,
+  Input,
+  NotificationIconOutlinedRounded,
+  PublicIconOutlinedRounded,
+  SearchIconOutlinedRounded,
+};
+
+{/* prettier-ignore-start */}
+
+export const playgroundDemo = String.raw`
+function PlaygroundDemo() {
+  const links = ['Flights', 'Bookings', 'Check-in', 'Miles', 'Help'];
+  const [current, setCurrent] = React.useState('Flights');
+
+  return (
+    // The header collapses its links below 1248px of its own width; the
+    // wide frame shows the desktop layout inside the docs column.
+    <div className="w-full overflow-x-auto pb-6">
+      <div style={{ minWidth: 1280 }}>
+        <Header>
+          <Header.Bar>
+            <Header.Brand as="a" href="#" aria-label="Takeoff home">
+              <AirplaneIconOutlinedRounded /> <strong>Takeoff</strong>
+            </Header.Brand>
+            <Header.Nav>
+              {links.map(link => (
+                <Header.NavLink
+                  key={link}
+                  href={'#' + link}
+                  active={link === current}
+                  startContent={<AirplaneIconOutlinedRounded />}
+                  onClick={event => {
+                    event.preventDefault();
+                    setCurrent(link);
+                  }}
+                >
+                  {link}
+                </Header.NavLink>
+              ))}
+            </Header.Nav>
+            <Header.Actions>
+              <Input size="small" className="w-56">
+                <Input.Field placeholder="Search" aria-label="Search" />
+                <Input.TrailingIcon>
+                  <SearchIconOutlinedRounded />
+                </Input.TrailingIcon>
+              </Input>
+              <Header.Action aria-label="Language">
+                <PublicIconOutlinedRounded />
+              </Header.Action>
+              <Header.Action aria-label="Settings">
+                <GearIconOutlinedRounded />
+              </Header.Action>
+              <Header.Action aria-label="Notifications, 3 unread" indicator>
+                <NotificationIconOutlinedRounded />
+              </Header.Action>
+              <Divider orientation="vertical" className="h-6" />
+              <Dropdown>
+                <Dropdown.Trigger as={Header.Action} aria-label="Account" rounded>
+                  <Avatar name="Ada Lovelace" size="small" rounded>
+                    <Avatar.Fallback>AL</Avatar.Fallback>
+                  </Avatar>
+                </Dropdown.Trigger>
+                <Dropdown.Content align="end">
+                  <Dropdown.Item>Profile</Dropdown.Item>
+                  <Dropdown.Item>Sign out</Dropdown.Item>
+                </Dropdown.Content>
+              </Dropdown>
+            </Header.Actions>
+          </Header.Bar>
+        </Header>
+      </div>
+    </div>
+  );
+}
+
+render(<PlaygroundDemo />);
+`;
+
+export const sizesDemo = String.raw`
+function SizesDemo() {
+  return (
+    <div className="w-full overflow-x-auto pb-6">
+      <div className="grid gap-6" style={{ minWidth: 1280 }}>
+        {['small', 'base', 'large'].map(size => (
+          <Header key={size} size={size}>
+            <Header.Bar>
+              <Header.Brand><strong>{size}</strong></Header.Brand>
+              <Header.Nav aria-label={size + ' navigation'}>
+                <Header.NavLink href="#" active startContent={<AirplaneIconOutlinedRounded />}>Flights</Header.NavLink>
+                <Header.NavLink href="#" startContent={<AirplaneIconOutlinedRounded />}>Bookings</Header.NavLink>
+              </Header.Nav>
+              <Header.Actions>
+                <Header.Action aria-label="Settings"><GearIconOutlinedRounded /></Header.Action>
+                <Header.Action aria-label="Notifications" indicator><NotificationIconOutlinedRounded /></Header.Action>
+              </Header.Actions>
+            </Header.Bar>
+          </Header>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+render(<SizesDemo />);
+`;
+
+export const distributedDemo = String.raw`
+function DistributedDemo() {
+  const links = ['Flights', 'Bookings', 'Check-in', 'Miles', 'Help'];
+
+  return (
+    <div className="w-full overflow-x-auto pb-6">
+      <div className="grid gap-6" style={{ minWidth: 1280 }}>
+        <Header type="distributed">
+          <Header.Bar>
+            <Header.Brand><strong>Takeoff</strong></Header.Brand>
+            <Header.Nav>
+              {links.map((link, index) => (
+                <Header.NavLink key={link} href="#" active={index === 0} startContent={<AirplaneIconOutlinedRounded />}>
+                  {link}
+                </Header.NavLink>
+              ))}
+            </Header.Nav>
+            <Header.Actions>
+              <Header.Action aria-label="Settings"><GearIconOutlinedRounded /></Header.Action>
+              <Header.Action aria-label="Notifications" indicator><NotificationIconOutlinedRounded /></Header.Action>
+            </Header.Actions>
+          </Header.Bar>
+        </Header>
+
+        <Header type="distributed">
+          <Header.Bar>
+            <Header.Brand><strong>Takeoff</strong></Header.Brand>
+            <Input size="small" className="w-80">
+              <Input.Field placeholder="Search" aria-label="Search" />
+              <Input.TrailingIcon><SearchIconOutlinedRounded /></Input.TrailingIcon>
+            </Input>
+            <Header.Actions>
+              <Header.Action aria-label="Settings"><GearIconOutlinedRounded /></Header.Action>
+              <Header.Action aria-label="Notifications" indicator><NotificationIconOutlinedRounded /></Header.Action>
+            </Header.Actions>
+          </Header.Bar>
+          <Header.SubBar className="justify-center">
+            <Header.Nav variant="pill">
+              {links.map((link, index) => (
+                <Header.NavLink key={link} href="#" active={index === 0} startContent={<AirplaneIconOutlinedRounded />}>
+                  {link}
+                </Header.NavLink>
+              ))}
+            </Header.Nav>
+          </Header.SubBar>
+        </Header>
+      </div>
+    </div>
+  );
+}
+
+render(<DistributedDemo />);
+`;
+
+export const topBarDemo = String.raw`
+function TopBarDemo() {
+  return (
+    <div className="w-full overflow-x-auto pb-6">
+      <div style={{ minWidth: 1280 }}>
+        <Header>
+          <Header.TopBar>
+            <Header.Actions>
+              <Header.Action aria-label="Language"><PublicIconOutlinedRounded /></Header.Action>
+              <Header.Action aria-label="Settings"><GearIconOutlinedRounded /></Header.Action>
+              <Header.Action aria-label="Notifications, 3 unread" indicator><NotificationIconOutlinedRounded /></Header.Action>
+            </Header.Actions>
+          </Header.TopBar>
+          <Header.Bar>
+            <Header.Brand><strong>Takeoff</strong></Header.Brand>
+            <Header.Nav>
+              <Header.NavLink href="#" active startContent={<AirplaneIconOutlinedRounded />}>Flights</Header.NavLink>
+              <Header.NavLink href="#" startContent={<AirplaneIconOutlinedRounded />}>Bookings</Header.NavLink>
+              <Header.NavLink href="#" startContent={<AirplaneIconOutlinedRounded />} endContent={<ChevronBottomIconOutlinedRounded />}>More</Header.NavLink>
+            </Header.Nav>
+            <Header.Actions>
+              <Button endContent={<AddIconOutlinedRounded />}>New booking</Button>
+            </Header.Actions>
+          </Header.Bar>
+        </Header>
+      </div>
+    </div>
+  );
+}
+
+render(<TopBarDemo />);
+`;
+
+export const responsiveDemo = String.raw`
+function ResponsiveDemo() {
+  const links = ['Flights', 'Bookings', 'Check-in'];
+
+  return (
+    <div className="flex w-full flex-col gap-6 pb-48">
+      <p className="text-sm">A 375px-wide header: the links collapse behind the toggle.</p>
+      <div style={{ width: 375, maxWidth: '100%' }}>
+        <Header>
+          <Header.Bar>
+            <Header.MenuToggle />
+            <Header.Brand><strong>Takeoff</strong></Header.Brand>
+            <Header.Nav>
+              {links.map((link, index) => (
+                <Header.NavLink key={link} href="#" active={index === 0} startContent={<AirplaneIconOutlinedRounded />}>
+                  {link}
+                </Header.NavLink>
+              ))}
+            </Header.Nav>
+            <Header.Actions>
+              <Header.Action aria-label="Notifications" indicator><NotificationIconOutlinedRounded /></Header.Action>
+            </Header.Actions>
+          </Header.Bar>
+        </Header>
+      </div>
+    </div>
+  );
+}
+
+render(<ResponsiveDemo />);
+`;
+
+{/* prettier-ignore-end */}
+
+# Header
+
+`Header` is the top app bar: a `<header>` banner landmark holding the brand, the
+main navigation, a search field and icon actions. Behavior — the navigation
+menu's open state, `aria-current`, `aria-expanded` and Escape — comes from the
+headless Spar `Header` primitive; the look follows the Takeoff design.
+
+## Usage
+
+```tsx
+import { Header } from '@takeoff-ui/react-spar';
+```
+
+```tsx
+<Header>
+  <Header.TopBar>
+    <Header.Actions />
+  </Header.TopBar>
+  <Header.Bar>
+    <Header.MenuToggle />
+    <Header.Brand />
+    <Header.Nav>
+      <Header.NavLink />
+    </Header.Nav>
+    <Header.Actions>
+      <Header.Action />
+    </Header.Actions>
+  </Header.Bar>
+  <Header.SubBar>
+    <Header.Nav />
+  </Header.SubBar>
+</Header>
+```
+
+Search, menus and the avatar are the library's own components placed in
+`Header.Actions`: an `Input`, a `Dropdown` or `Popover` whose trigger is
+`Header.Action` (`<Dropdown.Trigger as={Header.Action}>`), an `Avatar`.
+
+## Playground
+
+<LiveCode
+  code={playgroundDemo}
+  noInline
+  previewMinHeight={160}
+  previewWrapper={ReactSparDemoRoot}
+  scope={headerScope}
+/>
+
+## Sizes
+
+`size` sets the bar height (`small` 56px, `base` 64px, `large` 72px), the link
+padding and the action size.
+
+<LiveCode
+  code={sizesDemo}
+  editable={false}
+  noInline
+  previewMinHeight={280}
+  previewWrapper={ReactSparDemoRoot}
+  scope={headerScope}
+/>
+
+## Distributed layout and the sub bar
+
+`type="distributed"` centres the bar's middle child between the brand and the
+actions — the navigation, or a search field. `Header.SubBar` adds a light second
+row; pill links (`variant="pill"`) suit it.
+
+<LiveCode
+  code={distributedDemo}
+  editable={false}
+  noInline
+  previewMinHeight={260}
+  previewWrapper={ReactSparDemoRoot}
+  scope={headerScope}
+/>
+
+## Top bar
+
+`Header.TopBar` is a dark utility row above the main bar; actions inside it turn
+light. A link can carry an `endContent` chevron when it opens a menu.
+
+<LiveCode
+  code={topBarDemo}
+  editable={false}
+  noInline
+  previewMinHeight={160}
+  previewWrapper={ReactSparDemoRoot}
+  scope={headerScope}
+/>
+
+## Responsive navigation
+
+The header measures its own width. Below 1248px the main bar's `Header.Nav`
+collapses and `Header.MenuToggle` appears; the toggle opens the links as a panel
+under the bar. Pressing a link or <kbd>Escape</kbd> closes it. Place the toggle
+where the design wants it — before the brand, or after the actions.
+
+<LiveCode
+  code={responsiveDemo}
+  editable={false}
+  noInline
+  previewMinHeight={300}
+  previewWrapper={ReactSparDemoRoot}
+  scope={headerScope}
+/>
+
+`open` / `onOpenChange` control the menu. A layout whose toggle drives a sidebar
+instead passes the sidebar's id as `aria-controls` on `Header.MenuToggle` and
+reads `open`.
+
+## Layout hooks
+
+`sticky` keeps the header at the top of its scroll container. The bar height is
+published on the root as the `--tk-header-bar-height` custom property for
+layouts that offset content under a sticky header.
+
+## Accessibility & Keyboard
+
+- The root is a `<header>`: the page's banner landmark when it is not inside an
+  `<article>`, `<aside>`, `<main>`, `<nav>` or `<section>`.
+- `Header.Nav` is a `<nav>` named "Main" by default. Give every nav its own
+  `aria-label` when the header has more than one.
+- `active` on `Header.NavLink` sets `aria-current="page"`.
+- `Header.MenuToggle` is named "Menu" by default and reports the menu state with
+  `aria-expanded`; `aria-controls` points at the nav.
+- <kbd>Escape</kbd> inside the header closes the open menu and returns focus to
+  the toggle. Escape inside a dropdown or popover opened from the header closes
+  only that popup.
+- `Header.Action` is icon-only: give it an `aria-label`, and say in it what the
+  `indicator` dot means ("Notifications, 3 unread").
+
+| Key               | Action                                   |
+| ----------------- | ---------------------------------------- |
+| `Tab`             | Moves through the links and actions      |
+| `Enter` / `Space` | Activates a link, action or the toggle   |
+| `Escape`          | Closes the open menu, focuses the toggle |
+
+## API Reference
+
+{/* api-tables:start (generated by apps/docs/scripts/generate-api-mdx.mjs - do not edit by hand) */}
+
+### Header {#header}
+
+See [Spar Header docs](https://v2.takeoffui.com/headless/docs/Components/Header)
+for primitive behavior.
+
+#### Props {#header-props}
+
+| Name                             | Type                                                                                      | Default | Description                                                                                                       |
+| -------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />    | <code>React.ReactNode</code>                                                              | -       |                                                                                                                   |
+| <ApiBadge label="size" />        | <code><a href="#header-td-headersize">HeaderSize</a></code>                               | 'base'  | Density scale. Emitted as `data-size` on the root; the recipe sizes every part from there.                        |
+| <ApiBadge label="type" />        | <code><a href="#header-td-headertype">HeaderType</a></code>                               | 'basic' | Main-bar layout. Emitted as `data-type` on the root.                                                              |
+| <ApiBadge label="sticky" />      | <code>boolean</code>                                                                      | false   | Keeps the header at the top of its scroll container (`position: sticky`). Emitted as `data-sticky`.               |
+| <ApiBadge label="classNames" />  | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                                                                                    |
+| <ApiBadge label="slotProps" />   | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                                                                                |
+| <ApiBadge label="id" />          | <code>string</code>                                                                       | -       | Base id for ARIA relationships. The navigation is `${id}-nav`. Generated when omitted.                            |
+| <ApiBadge label="open" />        | <code>boolean</code>                                                                      | -       | Controlled open state of the collapsible navigation menu (the menu a `HeaderMenuToggle` shows on narrow screens). |
+| <ApiBadge label="defaultOpen" /> | <code>boolean</code>                                                                      | false   | Initial open state of the navigation menu for uncontrolled usage.                                                 |
+| <ApiBadge label="className" />   | <code>string</code>                                                                       | -       |                                                                                                                   |
+
+#### Events {#header-events}
+
+| Name                              | Type                                    | Default | Description                                                                                                                                                   |
+| --------------------------------- | --------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="onOpenChange" /> | <code>(open: boolean) =&gt; void</code> | -       | Called when the navigation menu opens or closes: from the toggle, from Escape inside the header, or when a `HeaderNavLink` is pressed while the menu is open. |
+
+#### Data attributes {#header-data-attributes}
+
+| Attribute                                       | Applied when           | Purpose                                                                   |
+| ----------------------------------------------- | ---------------------- | ------------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always                 | Stable selector for wrapper styling on the root slot.                     |
+| <ApiBadge label="data-size" />                  | Always                 | Reflects `size`; sets the bar height, link padding and action size.       |
+| <ApiBadge label="data-type" />                  | Always                 | Reflects `type` (main-bar layout).                                        |
+| <ApiBadge label="data-sticky" />                | When `sticky` is true. | Sticks the header to the top of its scroll container.                     |
+| <ApiBadge label="data-state" />                 | Always                 | `open` while the navigation menu is open, else `closed`. Emitted by Spar. |
+
+### Header.TopBar {#header-top-bar}
+
+#### Data attributes {#header-top-bar-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Header.Bar {#header-bar}
+
+#### Data attributes {#header-bar-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Header.SubBar {#header-sub-bar}
+
+#### Data attributes {#header-sub-bar-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Header.Brand {#header-brand}
+
+#### Data attributes {#header-brand-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Header.Nav {#header-nav}
+
+#### Props {#header-nav-props}
+
+| Name                            | Type                                                                                      | Default | Description                                                                                                       |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -       |                                                                                                                   |
+| <ApiBadge label="variant" />    | <code><a href="#header-td-headernavvariant">HeaderNavVariant</a></code>                   | 'basic' | Link style. Emitted as `data-variant`.                                                                            |
+| <ApiBadge label="aria-label" /> | <code>string</code>                                                                       | 'Main'  | Accessible name of the navigation landmark. Give each nav in the header its own name when there is more than one. |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                                                                                    |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                                                                                |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -       |                                                                                                                   |
+
+#### Data attributes {#header-nav-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                                                   |
+| ----------------------------------------------- | ------------ | ------------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot.                     |
+| <ApiBadge label="data-variant" />               | Always       | Reflects `variant` (link style).                                          |
+| <ApiBadge label="data-state" />                 | Always       | `open` while the navigation menu is open, else `closed`. Emitted by Spar. |
+
+### Header.NavLink {#header-nav-link}
+
+#### Props {#header-nav-link-props}
+
+| Name                              | Type                                                                                                                                            | Default | Description                                                                                                         |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />     | <code>React.ReactNode</code>                                                                                                                    | -       |                                                                                                                     |
+| <ApiBadge label="startContent" /> | <code>React.ReactNode</code>                                                                                                                    | -       | Content rendered before the label, typically an icon. Wrapped in the `content` slot.                                |
+| <ApiBadge label="endContent" />   | <code>React.ReactNode</code>                                                                                                                    | -       | Content rendered after the label, typically a chevron for a link that opens a menu. Wrapped in the `content` slot.  |
+| <ApiBadge label="classNames" />   | <code>Partial&lt;Record&lt;<a href="#header-td-headernavlinkslot">HeaderNavLinkSlot</a>, string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                                                                                      |
+| <ApiBadge label="slotProps" />    | <code>Partial&lt;Record&lt;<a href="#header-td-headernavlinkslot">HeaderNavLinkSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                                                                                  |
+| <ApiBadge label="active" />       | <code>boolean</code>                                                                                                                            | false   | Marks the link as the current page: sets `aria-current="page"` (unless `aria-current` is passed) and `data-active`. |
+| <ApiBadge label="className" />    | <code>string</code>                                                                                                                             | -       |                                                                                                                     |
+
+#### Data attributes {#header-nav-link-data-attributes}
+
+| Attribute                                          | Applied when                               | Purpose                                                                    |
+| -------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" />    | Always                                     | Stable selector for wrapper styling on the root slot.                      |
+| <ApiBadge label="data-active" />                   | When `active` is true.                     | Marks the current page link (with `aria-current="page"`). Emitted by Spar. |
+| <ApiBadge label="data-slot=&quot;content&quot;" /> | When `startContent` / `endContent` is set. | Wraps the icon content.                                                    |
+| <ApiBadge label="data-slot=&quot;label&quot;" />   | Always                                     | Wraps the link text.                                                       |
+
+### Header.Actions {#header-actions}
+
+#### Data attributes {#header-actions-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Header.Action {#header-action}
+
+#### Props {#header-action-props}
+
+| Name                            | Type                                                                                                                                          | Default   | Description                                                                                                                                           |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                                                                                  | -         | Icon to render. Icon-only: give the action an `aria-label`.                                                                                           |
+| <ApiBadge label="variant" />    | <code><a href="#header-td-headeractionvariant">HeaderActionVariant</a></code>                                                                 | 'primary' | Colour of the action while it is open (`data-state="open"`, e.g. as a `Dropdown.Trigger` or `Popover.Trigger`) or pressed. Emitted as `data-variant`. |
+| <ApiBadge label="rounded" />    | <code>boolean</code>                                                                                                                          | false     | Circular instead of rounded-square. Emitted as `data-rounded`.                                                                                        |
+| <ApiBadge label="indicator" />  | <code>boolean</code>                                                                                                                          | false     | Shows a status dot in the corner (e.g. unread notifications). The dot is decorative: say what it means in the action's `aria-label`.                  |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;<a href="#header-td-headeractionslot">HeaderActionSlot</a>, string&gt;&gt;</code>                                  | -         | Per-slot class name overrides.                                                                                                                        |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;<a href="#header-td-headeractionslot">HeaderActionSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -         | Per-slot HTML attribute overrides.                                                                                                                    |
+| <ApiBadge label="className" />  | <code>string</code>                                                                                                                           | -         |                                                                                                                                                       |
+
+#### Data attributes {#header-action-data-attributes}
+
+| Attribute                                            | Applied when              | Purpose                                               |
+| ---------------------------------------------------- | ------------------------- | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" />      | Always                    | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-variant" />                    | Always                    | Reflects `variant` (open / pressed colour).           |
+| <ApiBadge label="data-rounded" />                    | When `rounded` is true.   | Circular shape.                                       |
+| <ApiBadge label="data-slot=&quot;indicator&quot;" /> | When `indicator` is true. | The status dot.                                       |
+
+### Header.MenuToggle {#header-menu-toggle}
+
+#### Props {#header-menu-toggle-props}
+
+| Name                               | Type                                                                                                                                                  | Default | Description                                                                                                               |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />      | <code>React.ReactNode &#124; ((state: <a href="#header-td-headermenutogglerenderprops">HeaderMenuToggleRenderProps</a>) =&gt; React.ReactNode)</code> | -       | Replaces the default menu icon; a render function receives `{ isOpen }`.                                                  |
+| <ApiBadge label="aria-label" />    | <code>string</code>                                                                                                                                   | 'Menu'  | Accessible name of the toggle. `aria-expanded` tells whether the menu is open, so the name stays the same in both states. |
+| <ApiBadge label="classNames" />    | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                                                                              | -       | Per-slot class name overrides.                                                                                            |
+| <ApiBadge label="slotProps" />     | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code>                                                             | -       | Per-slot HTML attribute overrides.                                                                                        |
+| <ApiBadge label="aria-controls" /> | <code>string</code>                                                                                                                                   | -       | Identifies the element (or elements) whose contents or presence are controlled by the current element.                    |
+| <ApiBadge label="className" />     | <code>string</code>                                                                                                                                   | -       |                                                                                                                           |
+
+#### Data attributes {#header-menu-toggle-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                                                   |
+| ----------------------------------------------- | ------------ | ------------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot.                     |
+| <ApiBadge label="data-state" />                 | Always       | `open` while the navigation menu is open, else `closed`. Emitted by Spar. |
+
+### Type Definitions {#header-type-definitions}
+
+| Name                                                                                                     | Definition                                          |
+| -------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| <span id="header-td-headersize"><ApiBadge label="HeaderSize" /></span>                                   | <code>'small' &#124; 'base' &#124; 'large'</code>   |
+| <span id="header-td-headertype"><ApiBadge label="HeaderType" /></span>                                   | <code>'basic' &#124; 'distributed'</code>           |
+| <span id="header-td-headernavvariant"><ApiBadge label="HeaderNavVariant" /></span>                       | <code>'basic' &#124; 'pill'</code>                  |
+| <span id="header-td-headernavlinkslot"><ApiBadge label="HeaderNavLinkSlot" /></span>                     | <code>'root' &#124; 'content' &#124; 'label'</code> |
+| <span id="header-td-headeractionvariant"><ApiBadge label="HeaderActionVariant" /></span>                 | <code>'primary' &#124; 'info'</code>                |
+| <span id="header-td-headeractionslot"><ApiBadge label="HeaderActionSlot" /></span>                       | <code>'root' &#124; 'indicator'</code>              |
+| <span id="header-td-headermenutogglerenderprops"><ApiBadge label="HeaderMenuToggleRenderProps" /></span> | <code>&#123; isOpen: boolean &#125;</code>          |
+
+{/* api-tables:end */}
