@@ -45,6 +45,7 @@ When writing or reviewing UI code here, follow the rules below.
 | `Divider`           | Separating sections of a page, groups in a list or menu, or items in a horizontal toolbar — optionally with a label ("OR") in the middle.                                                    |
 | `Drawer`            | Content that slides in from an edge and overlays the page.                                                                                                                                   |
 | `Dropdown`          | A trigger that opens a menu of _commands_ — row actions, overflow ("⋯") menus, toolbar menus, account menus.                                                                                 |
+| `EmptyState`        | Empty lists, searches with no results, a first-run screen, a table's `emptyState`.                                                                                                           |
 | `Field`             | Wrap one form control to attach a visible label, helper text, and a validation error message that are correctly associated for screen readers.                                               |
 | `FlightLoader`      | Page or panel loads in admin and back-office screens.                                                                                                                                        |
 | `GlobeSpinner`      | Full-page, panel or boot loading where brand presence matters.                                                                                                                               |

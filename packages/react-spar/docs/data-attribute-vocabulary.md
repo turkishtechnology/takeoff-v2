@@ -418,6 +418,15 @@ wrapper-emitted. Recorded here per rule 10.
   paints the dot; custom `indicator` content replaces it. There is no
   `data-custom` flag mirroring that — `:empty` already says it (rule 9).
 
+### EmptyState
+
+EmptyState is **v2-owned** with no upstream Spar primitive. It adds no new
+attribute: the root carries `data-type` (the surface — `basic` | `light` |
+`divided` | `dark` | `primary`, Core's panel vocabulary shared with Calendar's
+`data-header-type` and TimePicker's `data-type`) and `data-size` (`small` |
+`base`). Gaps between parts that may be missing are resolved with `:has()` in
+the recipe, so there is no per-part presence flag (rule 9).
+
 ### Calendar
 
 Calendar is a **v2-owned, react-day-picker-backed** component with no upstream

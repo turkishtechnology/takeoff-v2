@@ -45,18 +45,19 @@ and accessibility guidance where the component owns interaction behavior.
 
 ## Feedback & status
 
-| Component                             | Use it for                                                               |
-| ------------------------------------- | ------------------------------------------------------------------------ |
-| [Alert](/docs/components/alert)       | Presenting contextual success, warning, information, or danger messages. |
-| [Avatar](/docs/components/avatar)     | Showing a person's picture or initials, status, and groups.              |
-| [Badge](/docs/components/badge)       | Displaying compact status, count, or category labels.                    |
-| [Chip](/docs/components/chip)         | Representing filters, selections, and removable values.                  |
-| [Progress](/docs/components/progress) | Showing determinate task or process completion.                          |
-| [Skeleton](/docs/components/skeleton) | Reserving layout while content is loading.                               |
-| [Spinner](/docs/components/spinner)   | Communicating indeterminate loading work.                                |
-| [Stepper](/docs/components/stepper)   | Guiding users through a sequenced multi-step flow.                       |
-| [Toast](/docs/components/toast)       | Showing transient confirmations, alerts, and background task updates.    |
-| [Tooltip](/docs/components/tooltip)   | Adding short contextual information on hover or focus.                   |
+| Component                                  | Use it for                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------------ |
+| [Alert](/docs/components/alert)            | Presenting contextual success, warning, information, or danger messages. |
+| [Avatar](/docs/components/avatar)          | Showing a person's picture or initials, status, and groups.              |
+| [Badge](/docs/components/badge)            | Displaying compact status, count, or category labels.                    |
+| [Chip](/docs/components/chip)              | Representing filters, selections, and removable values.                  |
+| [EmptyState](/docs/components/empty-state) | Explaining an empty list or search and offering the next step.           |
+| [Progress](/docs/components/progress)      | Showing determinate task or process completion.                          |
+| [Skeleton](/docs/components/skeleton)      | Reserving layout while content is loading.                               |
+| [Spinner](/docs/components/spinner)        | Communicating indeterminate loading work.                                |
+| [Stepper](/docs/components/stepper)        | Guiding users through a sequenced multi-step flow.                       |
+| [Toast](/docs/components/toast)            | Showing transient confirmations, alerts, and background task updates.    |
+| [Tooltip](/docs/components/tooltip)        | Adding short contextual information on hover or focus.                   |
 
 ## Content & overlays
 

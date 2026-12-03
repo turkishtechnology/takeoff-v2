@@ -23,6 +23,7 @@
 @use 'recipes/context-menu';
 @use 'recipes/dropdown';
 @use 'recipes/field';
+@use 'recipes/empty-state';
 @use 'recipes/flight-loader';
 @use 'recipes/globe-spinner';
 @use 'recipes/input';
@@ -473,6 +474,26 @@
 
 .tk-pagination {
   @include pagination.pagination;
+}
+
+.tk-empty-state {
+  @include empty-state.empty-state;
+}
+
+.tk-empty-state-icon {
+  @include empty-state.empty-state-icon;
+}
+
+.tk-empty-state-title {
+  @include empty-state.empty-state-title;
+}
+
+.tk-empty-state-description {
+  @include empty-state.empty-state-description;
+}
+
+.tk-empty-state-actions {
+  @include empty-state.empty-state-actions;
 }
 
 .tk-flight-loader {

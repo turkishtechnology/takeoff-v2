@@ -27,6 +27,7 @@ export {
   Divider,
   Drawer,
   Dropdown,
+  EmptyState,
   Field,
   FlightLoader,
   GlobeSpinner,
