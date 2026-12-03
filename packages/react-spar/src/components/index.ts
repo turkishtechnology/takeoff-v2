@@ -22,6 +22,7 @@ export * from './flight-loader';
 export * from './globe-spinner';
 export * from './input';
 export * from './label';
+export * from './otp-input';
 export * from './phone-input';
 export * from './pagination';
 export * from './radio';

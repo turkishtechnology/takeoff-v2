@@ -32,6 +32,7 @@ export {
   GlobeSpinner,
   Input,
   Label,
+  OtpInput,
   PhoneInput,
   Pagination,
   Popover,

@@ -98,12 +98,13 @@ props, a11y, and a verbatim Copy-page doc in its `references/`.
 **Actions & form controls:** `takeoff-button` · `takeoff-checkbox` ·
 `takeoff-color-picker` (color field: area, hue/alpha sliders, typed channels,
 swatches) · `takeoff-currency-input` (amount with a currency picker) ·
-`takeoff-input` · `takeoff-label` · `takeoff-phone-input` (phone number with a
-country picker) · `takeoff-radio` · `takeoff-rating` · `takeoff-select` ·
-`takeoff-slider` · `takeoff-switch` · `takeoff-time-picker` (inline time panel:
-unit columns or a dial) · `takeoff-toggle-button-group` · `takeoff-upload` (file
-control: browse trigger, dropzone, per-file list) · `takeoff-field` (form-field
-wrapper: label, description, and error context for nested controls)
+`takeoff-input` · `takeoff-label` · `takeoff-otp-input` (one-time code, one box
+per character) · `takeoff-phone-input` (phone number with a country picker) ·
+`takeoff-radio` · `takeoff-rating` · `takeoff-select` · `takeoff-slider` ·
+`takeoff-switch` · `takeoff-time-picker` (inline time panel: unit columns or a
+dial) · `takeoff-toggle-button-group` · `takeoff-upload` (file control: browse
+trigger, dropzone, per-file list) · `takeoff-field` (form-field wrapper: label,
+description, and error context for nested controls)
 
 **Navigation & disclosure:** `takeoff-accordion` · `takeoff-breadcrumb` ·
 `takeoff-context-menu` (right-click / long-press menu at the pointer) ·

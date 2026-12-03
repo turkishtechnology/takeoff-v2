@@ -27,6 +27,7 @@
 @use 'recipes/globe-spinner';
 @use 'recipes/input';
 @use 'recipes/label';
+@use 'recipes/otp-input';
 @use 'recipes/phone-input';
 @use 'recipes/pagination';
 @use 'recipes/popover';
@@ -536,6 +537,22 @@
 
 .tk-radio-item {
   @include radio.radio-item;
+}
+
+.tk-otp-input {
+  @include otp-input.otp-input;
+}
+
+.tk-otp-input-group {
+  @include otp-input.otp-input-group;
+}
+
+.tk-otp-input-slot {
+  @include otp-input.otp-input-slot;
+}
+
+.tk-otp-input-separator {
+  @include otp-input.otp-input-separator;
 }
 
 .tk-rating {

@@ -45,6 +45,7 @@ const sidebars: SidebarsConfig = {
         'components/globe-spinner',
         'components/input',
         'components/label',
+        'components/otp-input',
         'components/phone-input',
         'components/pagination',
         'components/popover',
