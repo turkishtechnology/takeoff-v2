@@ -517,17 +517,17 @@ Main dialog container that handles focus management and keyboard interactions.
 
 **Props**
 
-| Name            | Type                                 | Default         | Description                      |
-| --------------- | ------------------------------------ | --------------- | -------------------------------- |
-| `children`      | `React.ReactNode`                    | -               | Dialog content                   |
-| `as?`           | `React.ElementType`                  | `'div'`         | Polymorphic element type         |
-| `role?`         | `React.AriaRole`                     | `'dialog'`      | ARIA role for dialog type        |
-| `trapFocus?`    | `boolean`                            | `true`          | Enable focus trapping            |
-| `restoreFocus?` | `boolean`                            | `true`          | Restore focus on close           |
-| `initialFocus?` | `HTMLElement \| (() => HTMLElement)` | `undefined`     | Element to focus on open         |
-| `finalFocus?`   | `HTMLElement \| (() => HTMLElement)` | `undefined`     | Element to focus on close        |
-| `container?`    | `HTMLElement \| null`                | `document.body` | Custom portal container element  |
-| `ref?`          | `React.Ref<HTMLElement>`             | `undefined`     | Ref forwarded to content element |
+| Name            | Type                                 | Default         | Description                                                                              |
+| --------------- | ------------------------------------ | --------------- | ---------------------------------------------------------------------------------------- |
+| `children`      | `React.ReactNode`                    | -               | Dialog content                                                                           |
+| `as?`           | `React.ElementType`                  | `'div'`         | Polymorphic element type                                                                 |
+| `role?`         | `React.AriaRole`                     | `'dialog'`      | ARIA role for dialog type. `'alertdialog'` ignores outside presses (Escape still closes) |
+| `trapFocus?`    | `boolean`                            | `true`          | Enable focus trapping                                                                    |
+| `restoreFocus?` | `boolean`                            | `true`          | Restore focus on close                                                                   |
+| `initialFocus?` | `HTMLElement \| (() => HTMLElement)` | `undefined`     | Element to focus on open                                                                 |
+| `finalFocus?`   | `HTMLElement \| (() => HTMLElement)` | `undefined`     | Element to focus on close                                                                |
+| `container?`    | `HTMLElement \| null`                | `document.body` | Custom portal container element                                                          |
+| `ref?`          | `React.Ref<HTMLElement>`             | `undefined`     | Ref forwarded to content element                                                         |
 
 **Events**
 

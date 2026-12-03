@@ -727,6 +727,27 @@ describe('Dialog (compound)', () => {
         expect(onOpenChange).not.toHaveBeenCalled();
         expect(getPanel()).toHaveAttribute('data-state', 'open');
       });
+
+      it('keeps role="alertdialog" open on an outside press', async () => {
+        const user = userEvent.setup();
+        const onOpenChange = vi.fn();
+        renderDialog({ defaultOpen: true, onOpenChange, parts: { Panel: { role: 'alertdialog' } } });
+
+        await user.click(getPart('tk-dialog-overlay'));
+
+        expect(onOpenChange).not.toHaveBeenCalled();
+        expect(screen.getByRole('alertdialog')).toHaveAttribute('data-state', 'open');
+      });
+
+      it('closes role="alertdialog" on Escape', async () => {
+        const user = userEvent.setup();
+        const onOpenChange = vi.fn();
+        renderDialog({ defaultOpen: true, onOpenChange, parts: { Panel: { role: 'alertdialog' } } });
+
+        await user.keyboard('{Escape}');
+
+        expect(onOpenChange).toHaveBeenCalledWith(false);
+      });
     });
 
     describe('when dismissible={false}', () => {
