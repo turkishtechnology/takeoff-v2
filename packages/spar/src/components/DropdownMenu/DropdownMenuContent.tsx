@@ -1,4 +1,14 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ElementType, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ElementType,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { composeInsideHandlers, useInteractOutside, useMergedRef, useFloating, useTypeahead, type UseFloatingOptions, type UseFloatingReturn } from '@/hooks';
 
@@ -15,6 +25,7 @@ export const DropdownMenuContent = <T extends ElementType = 'div'>({
   as,
   side = 'bottom',
   align = 'center',
+  sideOffset = 8,
   container,
   onEscapeKeyDown,
   onPointerDownOutside,
@@ -37,14 +48,15 @@ export const DropdownMenuContent = <T extends ElementType = 'div'>({
     side,
     align,
     arrowRef: menu.arrowRef?.current,
+    offset: sideOffset,
   };
 
   const { floatingStyles, arrowStyles, placement, refs }: UseFloatingReturn = useFloating(floatingOptions);
 
   // Set reference element
   useEffect(() => {
-    refs.setReference(menu.triggerRef.current);
-  }, [refs, menu.triggerRef]);
+    refs.setReference(menu.anchor ?? menu.triggerRef.current);
+  }, [refs, menu.triggerRef, menu.anchor]);
 
   const mergedRef = useMergedRef(contentRef, ref);
 
@@ -177,6 +189,9 @@ export const DropdownMenuContent = <T extends ElementType = 'div'>({
       menu.setFocusStrategy('none');
     } else if (menu.focusStrategy === 'last' && items.length > 0) {
       highlightLast();
+      menu.setFocusStrategy('none');
+    } else if (menu.focusStrategy === 'content') {
+      contentRef.current?.focus({ preventScroll: true });
       menu.setFocusStrategy('none');
     }
   }, [menu.open, menu.focusStrategy, items.length, highlightFirst, highlightLast, resetTypeahead]);
@@ -351,9 +366,11 @@ export const DropdownMenuContent = <T extends ElementType = 'div'>({
 
   const portalContainer = container || document.body;
 
+  // A menu placed at an anchor (a context menu) has no trigger to be labelled by; the consumer
+  // names it with `aria-label`.
   const ariaAttributes = {
     'role': 'menu',
-    'aria-labelledby': menu.triggerId,
+    'aria-labelledby': menu.anchor ? undefined : menu.triggerId,
   };
 
   const dataAttributes = {
@@ -370,6 +387,14 @@ export const DropdownMenuContent = <T extends ElementType = 'div'>({
     ...dataAttributes,
     tabIndex: -1,
     onKeyDown: handleKeyDown,
+    // Keep the browser's own menu from covering a context menu (a second right-click, or the
+    // `contextmenu` the ContextMenu key fires after focus has moved into the panel).
+    ...(menu.anchor && {
+      onContextMenu: (event: ReactMouseEvent<HTMLElement>) => {
+        props.onContextMenu?.(event);
+        event.preventDefault();
+      },
+    }),
     style: {
       ...floatingStyles,
       ...props.style,

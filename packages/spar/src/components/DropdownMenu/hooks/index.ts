@@ -7,3 +7,4 @@ export {
 } from './useDropdownMenuCollectionContext';
 export { useDropdownMenuContentContext, DropdownMenuContentContext } from './useDropdownMenuContentContext';
 export type { DropdownMenuContentContextValue } from './useDropdownMenuContentContext';
+export { useMenuRoot, type UseMenuRootOptions } from './useMenuRoot';
