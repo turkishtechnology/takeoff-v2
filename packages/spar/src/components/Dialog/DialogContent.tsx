@@ -154,11 +154,20 @@ export const DialogContent = <T extends ElementType = 'div'>({
 
   // Outside interaction handler — works for both modal and non-modal dialogs.
   // Excludes triggerRef so clicking the trigger doesn't double-fire dismiss.
+  // An alertdialog asks for an explicit answer, so an outside press never
+  // closes it; the callbacks still fire. Escape still closes it.
   const insideHandlers = useInteractOutside([contentRef, triggerRef], {
     enabled: isOpen,
     onPointerDownOutside: event => {
       onPointerDownOutside?.(event);
       onInteractOutside?.(event);
+
+      if (role === 'alertdialog') {
+        // Keep focus inside a modal alertdialog: the press would otherwise move
+        // it to <body>, where Escape and the Tab trap no longer reach the panel.
+        if (modal) event.preventDefault();
+        return;
+      }
 
       if (!event.defaultPrevented) {
         setIsOpen(false);

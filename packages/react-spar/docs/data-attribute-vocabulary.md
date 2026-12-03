@@ -703,6 +703,21 @@ attributes are Spar-owned and not mirrored (rule 7).
   Input's scale); the recipe sizes the boxes through a descendant selector.
 - **No `data-*` on `OtpInput.Group` / `OtpInput.Separator`** beyond `data-slot`.
 
+### ContextMenu
+
+ContextMenu wraps Spar's `ContextMenu`, which runs `DropdownMenu`'s content and
+items, so it adds no vocabulary. Recorded here per rule 10.
+
+- **Spar emits the state:** `data-state` (`open` | `closed`) and `data-disabled`
+  on `ContextMenu.Trigger`; `data-state`, `data-side` and `data-align` on the
+  panel; `data-highlighted` / `data-disabled` on items. Not mirrored (rule 7).
+- **`data-size` is re-emitted on `ContextMenu.Content`** (Dropdown precedent):
+  the panel is portalled away from the state-only root, and the shared
+  `dropdown-content` recipe sizes the items from it.
+- **Items keep Dropdown's hooks.** `ContextMenu.Item` is `Dropdown.Item`, so it
+  carries `tk-dropdown-item` and its attributes; there is no
+  `tk-context-menu-item`.
+
 ### ToggleButtonGroup
 
 The group wraps Spar's `ToggleGroup` and each item is a Spar `Button` toggle, so

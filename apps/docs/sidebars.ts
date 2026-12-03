@@ -33,6 +33,7 @@ const sidebars: SidebarsConfig = {
         'components/checkbox',
         'components/chip',
         'components/color-picker',
+        'components/context-menu',
         'components/currency-input',
         'components/datepicker',
         'components/dialog',

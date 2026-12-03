@@ -19,6 +19,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Button](/docs/components/button)                         | Triggering actions with loading, toggle, and icon support.             |
 | [Checkbox](/docs/components/checkbox)                     | Selecting multiple options or representing a mixed state.              |
 | [ColorPicker](/docs/components/color-picker)              | Picking a color by area, sliders, typed values, or presets.            |
+| [ContextMenu](/docs/components/context-menu)              | Offering actions on right-click or long-press, at the pointer.         |
 | [CurrencyInput](/docs/components/currency-input)          | Entering an amount of money with its currency.                         |
 | [Dropdown](/docs/components/dropdown)                     | Presenting contextual action menus from a trigger.                     |
 | [Input](/docs/components/input)                           | Building text inputs with labels, affixes, icons, chips, and actions.  |

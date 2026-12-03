@@ -27,6 +27,12 @@ export interface UseFloatingOptions {
    * Arrow element for positioning.
    */
   arrowRef?: Element | null;
+
+  /**
+   * Distance in pixels between the reference and the floating element.
+   * @default 8
+   */
+  offset?: number;
 }
 
 export interface UseFloatingReturn {
@@ -89,14 +95,14 @@ export interface UseFloatingReturn {
  * ```
  */
 export const useFloating = (options: UseFloatingOptions = {}): UseFloatingReturn => {
-  const { side = 'bottom', align = 'center', arrowRef } = options;
+  const { side = 'bottom', align = 'center', arrowRef, offset: sideOffset = 8 } = options;
 
   const placement = useMemo(() => getPlacement(side, align), [side, align]);
 
   const middleware = useMemo(() => {
     const middlewares = [
       // Offset from reference element
-      offset(8),
+      offset(sideOffset),
       // Flip to opposite side when no space
       flip(),
       // Shift to stay in view
@@ -111,7 +117,7 @@ export const useFloating = (options: UseFloatingOptions = {}): UseFloatingReturn
     }
 
     return middlewares;
-  }, [arrowRef]);
+  }, [arrowRef, sideOffset]);
 
   const floating = useFloatingUI({
     strategy: 'fixed',

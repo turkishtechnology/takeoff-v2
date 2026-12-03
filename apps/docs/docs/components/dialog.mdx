@@ -234,6 +234,40 @@ function ControlledDemo() {
 render(<ControlledDemo />);
 `;
 
+export const alertDialogDemo = String.raw`
+function AlertDialogDemo() {
+  const cancelRef = useRef(null);
+
+  return (
+    <Dialog>
+      <Dialog.Trigger as={Button} variant="danger">Delete booking</Dialog.Trigger>
+      <Dialog.Overlay />
+      <Dialog.Panel role="alertdialog" initialFocus={() => cancelRef.current}>
+        <Dialog.Header>
+          <Dialog.Title>Delete booking?</Dialog.Title>
+        </Dialog.Header>
+        <Dialog.Body>
+          <Dialog.Description>
+            Booking TK1983 and its seat selections will be removed. This cannot
+            be undone.
+          </Dialog.Description>
+        </Dialog.Body>
+        <Dialog.Footer className="flex justify-end gap-2">
+          <Dialog.Close as={Button} ref={cancelRef} variant="secondary">
+            Cancel
+          </Dialog.Close>
+          <Dialog.Close as={Button} variant="danger">
+            Delete booking
+          </Dialog.Close>
+        </Dialog.Footer>
+      </Dialog.Panel>
+    </Dialog>
+  );
+}
+
+render(<AlertDialogDemo />);
+`;
+
 {/* prettier-ignore-end */}
 
 # Dialog
@@ -351,6 +385,28 @@ outside the component.
   scope={dialogScope}
 />
 
+## Alert dialog
+
+An alert dialog is a `Dialog` with `role="alertdialog"` on `Dialog.Panel`. Use
+it when an action interrupts the user and needs an explicit answer, such as
+confirming something destructive. It is not the `Alert` component: `Alert` is an
+inline, non-modal status message.
+
+- An outside press does not close an alert dialog; Escape still does (the same
+  as Cancel).
+- Pass `initialFocus` to put focus on the least destructive action, here Cancel.
+- `Dialog.Title` names the dialog and `Dialog.Description` holds the question or
+  consequence, so a screen reader announces both when it opens.
+- Leave out `Dialog.Close` in the header: the footer actions are the answers.
+
+<LiveCode
+  code={alertDialogDemo}
+  noInline
+  previewMinHeight={140}
+  previewWrapper={ReactSparDemoRoot}
+  scope={dialogScope}
+/>
+
 ## Accessibility & Keyboard
 
 - The dialog renders with the proper `role`, `aria-labelledby`, and
@@ -362,6 +418,8 @@ outside the component.
   footer.
 - When `dismissible={false}`, Escape and outside interaction do not close the
   dialog.
+- With `role="alertdialog"` on `Dialog.Panel`, outside interaction does not
+  close the dialog; Escape still does.
 
 | Key                                   | Behavior                                        |
 | ------------------------------------- | ----------------------------------------------- |
@@ -428,16 +486,16 @@ outside the component.
 
 #### Props {#dialog-panel-props}
 
-| Name                              | Type                                                                                      | Default       | Description                                                                |
-| --------------------------------- | ----------------------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------- |
-| <ApiBadge label="classNames" />   | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -             |                                                                            |
-| <ApiBadge label="slotProps" />    | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -             |                                                                            |
-| <ApiBadge label="role" />         | <code>React.AriaRole</code>                                                               | 'dialog'      | ARIA role for dialog type                                                  |
-| <ApiBadge label="container" />    | <code>HTMLElement &#124; null</code>                                                      | document.body | Portal container element. Content is portaled to document.body by default. |
-| <ApiBadge label="trapFocus" />    | <code>boolean</code>                                                                      | true          | Enable focus trapping                                                      |
-| <ApiBadge label="restoreFocus" /> | <code>boolean</code>                                                                      | true          | Restore focus on close                                                     |
-| <ApiBadge label="initialFocus" /> | <code>HTMLElement &#124; (() =&gt; HTMLElement)</code>                                    | -             | Element to focus on open                                                   |
-| <ApiBadge label="finalFocus" />   | <code>HTMLElement &#124; (() =&gt; HTMLElement)</code>                                    | -             | Element to focus on close                                                  |
+| Name                              | Type                                                                                      | Default       | Description                                                                                                      |
+| --------------------------------- | ----------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="classNames" />   | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -             |                                                                                                                  |
+| <ApiBadge label="slotProps" />    | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -             |                                                                                                                  |
+| <ApiBadge label="role" />         | <code>React.AriaRole</code>                                                               | 'dialog'      | ARIA role for dialog type. With `'alertdialog'`, an outside press does not close the dialog (Escape still does). |
+| <ApiBadge label="container" />    | <code>HTMLElement &#124; null</code>                                                      | document.body | Portal container element. Content is portaled to document.body by default.                                       |
+| <ApiBadge label="trapFocus" />    | <code>boolean</code>                                                                      | true          | Enable focus trapping                                                                                            |
+| <ApiBadge label="restoreFocus" /> | <code>boolean</code>                                                                      | true          | Restore focus on close                                                                                           |
+| <ApiBadge label="initialFocus" /> | <code>HTMLElement &#124; (() =&gt; HTMLElement)</code>                                    | -             | Element to focus on open                                                                                         |
+| <ApiBadge label="finalFocus" />   | <code>HTMLElement &#124; (() =&gt; HTMLElement)</code>                                    | -             | Element to focus on close                                                                                        |
 
 #### Events {#dialog-panel-events}
 
