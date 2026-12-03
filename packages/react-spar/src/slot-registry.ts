@@ -82,6 +82,7 @@ import {
   DropdownTriggerBase,
   DropdownViewportBase,
 } from './components/dropdown/base';
+import { EmptyStateActionsBase, EmptyStateBase, EmptyStateDescriptionBase, EmptyStateIconBase, EmptyStateTitleBase } from './components/empty-state/base';
 import { FieldBase, FieldDescriptionBase, FieldErrorMessageBase, FieldLabelBase } from './components/field/base';
 import {
   InputBase,
@@ -274,6 +275,11 @@ export const slotClassRegistry = {
   dropdownLabel: { slots: DropdownLabelBase.classes },
   dropdownSeparator: { slots: DropdownSeparatorBase.classes },
   dropdownArrow: { slots: DropdownArrowBase.classes },
+  emptyState: { slots: EmptyStateBase.classes },
+  emptyStateIcon: { slots: EmptyStateIconBase.classes },
+  emptyStateTitle: { slots: EmptyStateTitleBase.classes },
+  emptyStateDescription: { slots: EmptyStateDescriptionBase.classes },
+  emptyStateActions: { slots: EmptyStateActionsBase.classes },
   field: { slots: FieldBase.classes },
   fieldLabel: { slots: FieldLabelBase.classes },
   fieldDescription: { slots: FieldDescriptionBase.classes },

@@ -1,0 +1,340 @@
+---
+title: EmptyState
+description:
+  The block shown where content is missing — an illustration, a title, a
+  description and actions — in five surfaces and two sizes.
+sidebar_label: EmptyState
+slug: /components/empty-state
+---
+
+import LiveCode from '@site/src/components/LiveCode';
+import {
+  Button,
+  EmptyState,
+  ReactSparDemoRoot,
+  Table,
+} from '@site/src/components/ReactSparDocs';
+import { ApiBadge } from '@site/src/components/ApiBadge';
+import { SearchIconOutlinedRounded } from '@takeoff-icons/react/search';
+
+export const illustrations = {
+  gray: '/img/empty-state/no-result-gray.svg',
+  info: '/img/empty-state/no-result-info.svg',
+  primary: '/img/empty-state/no-result-primary.svg',
+};
+
+export const emptyStateScope = {
+  Button,
+  EmptyState,
+  Table,
+  SearchIconOutlinedRounded,
+  illustrations,
+};
+
+{/* prettier-ignore-start */}
+
+export const playgroundDemo = String.raw`
+function PlaygroundDemo() {
+  return (
+    <EmptyState>
+      <EmptyState.Icon>
+        <img src={illustrations.gray} alt="" />
+      </EmptyState.Icon>
+      <EmptyState.Title as="h3">No flights found</EmptyState.Title>
+      <EmptyState.Description>
+        Try other dates or a nearby airport to see more results.
+      </EmptyState.Description>
+      <EmptyState.Actions>
+        <Button variant="neutral" appearance="outlined">Clear filters</Button>
+        <Button variant="info">Change dates</Button>
+        <Button variant="info" appearance="text">Learn more</Button>
+      </EmptyState.Actions>
+    </EmptyState>
+  );
+}
+
+render(<PlaygroundDemo />);
+`;
+
+export const typesDemo = String.raw`
+const types = [
+  { type: 'basic', art: illustrations.gray },
+  { type: 'light', art: illustrations.gray },
+  { type: 'divided', art: illustrations.gray },
+  { type: 'dark', art: illustrations.info, onColor: true },
+  { type: 'primary', art: illustrations.primary, onColor: true },
+];
+
+function TypesDemo() {
+  return (
+    <div className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {types.map(({ type, art, onColor }) => (
+        <EmptyState key={type} type={type} size="small">
+          <EmptyState.Icon>
+            <img src={art} alt="" />
+          </EmptyState.Icon>
+          <EmptyState.Title>{type}</EmptyState.Title>
+          <EmptyState.Description>Nothing to show here yet.</EmptyState.Description>
+          <EmptyState.Actions>
+            <Button size="small" variant={onColor ? 'white' : 'info'}>Refresh</Button>
+          </EmptyState.Actions>
+        </EmptyState>
+      ))}
+    </div>
+  );
+}
+
+render(<TypesDemo />);
+`;
+
+export const sizesDemo = String.raw`
+function SizesDemo() {
+  return (
+    <div className="flex w-full flex-wrap items-start justify-center gap-6">
+      {['base', 'small'].map(size => (
+        <EmptyState key={size} type="divided" size={size}>
+          <EmptyState.Icon>
+            <img src={illustrations.gray} alt="" />
+          </EmptyState.Icon>
+          <EmptyState.Title>No results</EmptyState.Title>
+          <EmptyState.Description>Size {size}.</EmptyState.Description>
+          <EmptyState.Actions>
+            <Button size={size}>Search again</Button>
+          </EmptyState.Actions>
+        </EmptyState>
+      ))}
+    </div>
+  );
+}
+
+render(<SizesDemo />);
+`;
+
+export const iconDemo = String.raw`
+function IconDemo() {
+  return (
+    <EmptyState size="small">
+      <EmptyState.Icon>
+        <SearchIconOutlinedRounded style={{ width: 48, height: 48 }} />
+      </EmptyState.Icon>
+      <EmptyState.Title>No matches</EmptyState.Title>
+      <EmptyState.Description>Check the spelling or try a shorter term.</EmptyState.Description>
+    </EmptyState>
+  );
+}
+
+render(<IconDemo />);
+`;
+
+export const tableDemo = String.raw`
+function TableDemo() {
+  const columns = [
+    { id: 'flight', header: 'Flight', accessor: 'flight' },
+    { id: 'from', header: 'From', accessor: 'from' },
+    { id: 'to', header: 'To', accessor: 'to' },
+  ];
+  return (
+    <Table
+      data={[]}
+      columns={columns}
+      getRowId={row => row.id}
+      bordered
+      emptyState={
+        <EmptyState size="small">
+          <EmptyState.Icon>
+            <img src={illustrations.gray} alt="" />
+          </EmptyState.Icon>
+          <EmptyState.Title>No flights yet</EmptyState.Title>
+          <EmptyState.Description>Booked flights show up here.</EmptyState.Description>
+          <EmptyState.Actions>
+            <Button size="small">Book a flight</Button>
+          </EmptyState.Actions>
+        </EmptyState>
+      }
+    />
+  );
+}
+
+render(<TableDemo />);
+`;
+
+{/* prettier-ignore-end */}
+
+# EmptyState
+
+`EmptyState` is the block shown where content is missing — a search with no
+results, a list with nothing in it yet. It is pure markup with no state or
+keyboard handling: a centred column with an illustration, a title, a description
+and actions.
+
+## Usage
+
+```tsx
+import { EmptyState } from '@takeoff-ui/react-spar';
+```
+
+```tsx
+<EmptyState>
+  <EmptyState.Icon />
+  <EmptyState.Title />
+  <EmptyState.Description />
+  <EmptyState.Actions />
+</EmptyState>
+```
+
+Every part is optional, and the parts are laid out in that order whatever order
+you write them in.
+
+## Playground
+
+<LiveCode
+  code={playgroundDemo}
+  noInline
+  previewMinHeight={360}
+  previewWrapper={ReactSparDemoRoot}
+  scope={emptyStateScope}
+/>
+
+## Types
+
+`type` picks the surface. `basic` (the default) has none and blends into the
+page; `light` and `divided` sit on a bordered card; `dark` and `primary` invert
+the text. The recipe does not recolour the actions: on `dark` and `primary`, use
+`variant="white"` Buttons.
+
+<LiveCode
+  code={typesDemo}
+  editable={false}
+  noInline
+  previewMinHeight={560}
+  previewWrapper={ReactSparDemoRoot}
+  scope={emptyStateScope}
+/>
+
+## Sizes
+
+`size` scales the illustration (128px or 96px), the typography and the spacing.
+Use `small` inside compact containers such as a table or a card; match the
+Buttons' `size` to it.
+
+<LiveCode
+  code={sizesDemo}
+  editable={false}
+  noInline
+  previewMinHeight={360}
+  previewWrapper={ReactSparDemoRoot}
+  scope={emptyStateScope}
+/>
+
+## Illustration and icon
+
+`EmptyState.Icon` is a box sized for the Takeoff empty-state illustrations: an
+`svg` or `img` child fills it. The illustrations are not bundled — export them
+from the Takeoff Figma library and pass them in, picking the `gray`, `info` or
+`primary` style that suits the surface. A plain icon works too; give it its own
+size.
+
+<LiveCode
+  code={iconDemo}
+  editable={false}
+  noInline
+  previewMinHeight={200}
+  previewWrapper={ReactSparDemoRoot}
+  scope={emptyStateScope}
+/>
+
+## Actions
+
+`EmptyState.Actions` centres its Buttons in a wrapping row. A Button with
+`appearance="text"` takes its own line under the others, as the link in the
+playground does.
+
+## Inside a table
+
+`Table` renders its `emptyState` node in a full-width cell, so a small
+`EmptyState` fits there.
+
+<LiveCode
+  code={tableDemo}
+  editable={false}
+  noInline
+  previewMinHeight={320}
+  previewWrapper={ReactSparDemoRoot}
+  scope={emptyStateScope}
+/>
+
+## Accessibility
+
+- The root renders no role. When the block replaces results in place (after a
+  search, for example), add `role="status"` so the change is announced.
+- `EmptyState.Title` renders a `div`. Pass `as="h2"` (or the level that fits the
+  page) to put it in the heading outline.
+- `EmptyState.Icon` is `aria-hidden` because the title carries the message. For
+  an image that adds information, set `aria-hidden={false}` and give the image
+  its `alt` text.
+
+## API Reference
+
+{/* api-tables:start (generated by apps/docs/scripts/generate-api-mdx.mjs - do not edit by hand) */}
+
+### EmptyState {#empty-state}
+
+#### Props {#empty-state-props}
+
+| Name                            | Type                                                                                      | Default | Description                                                                                             |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -       | `EmptyState.Icon`, `EmptyState.Title`, `EmptyState.Description` and `EmptyState.Actions`, in any order. |
+| <ApiBadge label="type" />       | <code><a href="#empty-state-td-emptystatetype">EmptyStateType</a></code>                  | 'basic' | Surface treatment.                                                                                      |
+| <ApiBadge label="size" />       | <code><a href="#empty-state-td-emptystatesize">EmptyStateSize</a></code>                  | 'base'  | Visual scale: illustration size, typography and spacing.                                                |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                                                                          |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                                                                      |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -       | Appends custom classes to the root slot of this part.                                                   |
+
+#### Data attributes {#empty-state-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                                                                     |
+| ----------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot.                                       |
+| <ApiBadge label="data-type" />                  | Always       | Reflects the resolved `type` prop (`basic` \| `light` \| `divided` \| `dark` \| `primary`). |
+| <ApiBadge label="data-size" />                  | Always       | Reflects the resolved `size` prop (`small` \| `base`).                                      |
+
+### EmptyState.Icon {#empty-state-icon}
+
+#### Data attributes {#empty-state-icon-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### EmptyState.Title {#empty-state-title}
+
+#### Data attributes {#empty-state-title-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### EmptyState.Description {#empty-state-description}
+
+#### Data attributes {#empty-state-description-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### EmptyState.Actions {#empty-state-actions}
+
+#### Data attributes {#empty-state-actions-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Type Definitions {#empty-state-type-definitions}
+
+| Name                                                                                | Definition                                                                          |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| <span id="empty-state-td-emptystatetype"><ApiBadge label="EmptyStateType" /></span> | <code>'basic' &#124; 'light' &#124; 'divided' &#124; 'dark' &#124; 'primary'</code> |
+| <span id="empty-state-td-emptystatesize"><ApiBadge label="EmptyStateSize" /></span> | <code>'small' &#124; 'base'</code>                                                  |
+
+{/* api-tables:end */}

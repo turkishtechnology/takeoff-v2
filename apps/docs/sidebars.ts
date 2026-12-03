@@ -39,6 +39,7 @@ const sidebars: SidebarsConfig = {
         'components/divider',
         'components/drawer',
         'components/dropdown',
+        'components/empty-state',
         'components/field',
         'components/flight-loader',
         'components/globe-spinner',
