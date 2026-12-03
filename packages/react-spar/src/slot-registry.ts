@@ -143,6 +143,20 @@ import {
   PaginationPagesBase,
   PaginationPreviousBase,
 } from './components/pagination/base';
+import {
+  SidebarBase,
+  SidebarContentBase,
+  SidebarFooterBase,
+  SidebarGroupBase,
+  SidebarGroupLabelBase,
+  SidebarHeaderBase,
+  SidebarItemBase,
+  SidebarSearchBase,
+  SidebarSubmenuBase,
+  SidebarSubmenuContentBase,
+  SidebarSubmenuTriggerBase,
+  SidebarTriggerBase,
+} from './components/sidebar/base';
 import { PopoverArrowBase, PopoverCloseBase, PopoverContentBase, PopoverDescriptionBase, PopoverHeaderBase, PopoverTriggerBase } from './components/popover/base';
 import { ToggleButtonGroupBase, ToggleButtonGroupItemBase } from './components/toggle-button-group/base';
 import { OtpInputBase, OtpInputGroupBase, OtpInputSeparatorBase, OtpInputSlotBase } from './components/otp-input/base';
@@ -322,6 +336,18 @@ export const slotClassRegistry = {
   paginationActions: { slots: PaginationActionsBase.classes },
   paginationPageSize: { slots: PaginationPageSizeBase.classes },
   paginationPageJump: { slots: PaginationPageJumpBase.classes },
+  sidebar: { slots: SidebarBase.classes },
+  sidebarHeader: { slots: SidebarHeaderBase.classes },
+  sidebarTrigger: { slots: SidebarTriggerBase.classes },
+  sidebarSearch: { slots: SidebarSearchBase.classes },
+  sidebarContent: { slots: SidebarContentBase.classes },
+  sidebarGroup: { slots: SidebarGroupBase.classes },
+  sidebarGroupLabel: { slots: SidebarGroupLabelBase.classes },
+  sidebarItem: { slots: SidebarItemBase.classes },
+  sidebarSubmenu: { slots: SidebarSubmenuBase.classes },
+  sidebarSubmenuTrigger: { slots: SidebarSubmenuTriggerBase.classes },
+  sidebarSubmenuContent: { slots: SidebarSubmenuContentBase.classes },
+  sidebarFooter: { slots: SidebarFooterBase.classes },
   progress: { slots: ProgressBase.classes },
   progressTrack: { slots: ProgressTrackBase.classes },
   progressIndicator: { slots: ProgressIndicatorBase.classes },
