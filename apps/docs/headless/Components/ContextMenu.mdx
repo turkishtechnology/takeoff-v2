@@ -1,0 +1,208 @@
+---
+title: ContextMenu
+description:
+  Headless context menu opened by right-click, touch long-press or Shift+F10 on
+  an area, placed at the pointer, with DropdownMenu's keyboard and items.
+---
+
+import React from 'react';
+import LiveCode from '@site/src/components/headless/LiveCode';
+import { ContextMenu } from '@turkish-technology/spar';
+
+# ContextMenu
+
+A menu that opens where the user right-clicks, holds a touch, or presses
+Shift+F10 / the ContextMenu key inside an area. Everything after opening — the
+roving highlight, typeahead, Escape, Tab, outside dismissal and modal focus — is
+[`DropdownMenu`](./DropdownMenu.mdx)'s: `ContextMenu` provides the same menu
+context, and its item parts are DropdownMenu's own.
+
+## Live Demo
+
+<LiveCode
+  code={`<div className='context-menu-demo'>
+<ContextMenu>
+  <ContextMenu.Trigger className='context-menu-area'>
+    Right-click or long-press here
+  </ContextMenu.Trigger>
+  <ContextMenu.Content aria-label='File actions' className='context-menu-content'>
+    <ContextMenu.Label className='context-menu-label'>File</ContextMenu.Label>
+    <ContextMenu.Item className='context-menu-item'>Open</ContextMenu.Item>
+    <ContextMenu.Item className='context-menu-item'>Rename</ContextMenu.Item>
+    <ContextMenu.Item className='context-menu-item' disabled>Share</ContextMenu.Item>
+    <ContextMenu.Separator className='context-menu-separator' />
+    <ContextMenu.Item className='context-menu-item'>Delete</ContextMenu.Item>
+  </ContextMenu.Content>
+</ContextMenu>
+</div>`}
+cssCode={`.context-menu-demo .context-menu-area { display: grid; place-items:
+center; height: 140px; border: 1px dashed #c4c9d3; border-radius: 12px;
+color: #717784; font-size: 14px; user-select: none; }
+
+.context-menu-content { min-width: 160px; padding: 6px; border: 1px solid
+#e1e4ea; border-radius: 10px; background: #fff; box-shadow: 0 8px 20px rgba(0,
+0, 0, 0.08); outline: none; }
+
+[data-theme='dark'] .context-menu-content { background: #1f232b; border-color:
+#2b303b; }
+
+.context-menu-label { padding: 4px 10px; font-size: 12px; color: #717784; }
+
+.context-menu-item { padding: 6px 10px; border-radius: 6px; font-size: 14px;
+cursor: pointer; outline: none; }
+
+.context-menu-item[data-highlighted] { background: rgba(0, 0, 0, 0.06); }
+
+[data-theme='dark'] .context-menu-item[data-highlighted] { background: rgba(255,
+255, 255, 0.08); }
+
+.context-menu-item[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+
+.context-menu-separator { height: 1px; margin: 4px 0; background: #e1e4ea; } `}
+/>
+
+## Features
+
+- ✅ Opens on right-click (`contextmenu`), a touch or pen press held still for
+  500 ms (iOS fires no `contextmenu`), and Shift+F10 / the ContextMenu key while
+  focus is inside the area
+- ✅ Placed at the pointer through a zero-size virtual anchor, flipped and
+  shifted to stay on screen; keyboard opening places it by the focused element
+- ✅ A right-click elsewhere in the area while open moves the menu there
+- ✅ Pointer opening focuses the panel with nothing highlighted; keyboard
+  opening highlights the first item
+- ✅ Focus returns to the element that had it before opening
+- ✅ The browser's own menu never covers the open panel; `disabled` leaves the
+  browser's menu in place
+- ✅ DropdownMenu's keyboard, typeahead, dismissal, modal focus and item parts
+
+## Import
+
+```tsx
+import { ContextMenu } from '@turkish-technology/spar';
+```
+
+## Anatomy
+
+```tsx
+<ContextMenu.Root>
+  <ContextMenu.Trigger />
+  <ContextMenu.Content>
+    <ContextMenu.Group>
+      <ContextMenu.Label />
+      <ContextMenu.Item />
+    </ContextMenu.Group>
+    <ContextMenu.Separator />
+    <ContextMenu.Viewport>
+      <ContextMenu.Item />
+    </ContextMenu.Viewport>
+  </ContextMenu.Content>
+</ContextMenu.Root>
+```
+
+Render `ContextMenu.Content` beside the trigger, not inside it.
+`ContextMenu.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport` are
+`DropdownMenuItem`, `DropdownMenuGroup`, `DropdownMenuLabel`,
+`DropdownMenuSeparator` and `DropdownMenuViewport`.
+
+## Code Examples
+
+### Controlled
+
+```tsx
+function FileRow() {
+  const [open, setOpen] = React.useState(false);
+
+  return (
+    <ContextMenu open={open} onOpenChange={setOpen}>
+      <ContextMenu.Trigger>report.pdf</ContextMenu.Trigger>
+      <ContextMenu.Content aria-label="File actions">
+        <ContextMenu.Item onSelect={() => console.log('open')}>
+          Open
+        </ContextMenu.Item>
+      </ContextMenu.Content>
+    </ContextMenu>
+  );
+}
+```
+
+### A focusable area
+
+Keyboard users reach the menu from any focused element inside the trigger. Make
+the area itself focusable when it holds no control of its own:
+
+```tsx
+<ContextMenu.Trigger tabIndex={0} aria-label="Canvas">
+  …
+</ContextMenu.Trigger>
+```
+
+## API Reference
+
+### ContextMenu / ContextMenu.Root
+
+#### Props
+
+| Name             | Type        | Default     | Description                                                        |
+| ---------------- | ----------- | ----------- | ------------------------------------------------------------------ |
+| `id?`            | `string`    | generated   | Base id; the panel gets `${id}-content`                            |
+| `open?`          | `boolean`   | `undefined` | Controlled open state                                              |
+| `defaultOpen?`   | `boolean`   | `false`     | Initial open state for uncontrolled usage                          |
+| `modal?`         | `boolean`   | `true`      | Keeps focus inside the open menu                                   |
+| `disabled?`      | `boolean`   | `false`     | Stops the area from opening the menu; the browser's own menu stays |
+| `closeOnSelect?` | `boolean`   | `true`      | Closes the menu after an item is selected                          |
+| `children?`      | `ReactNode` | —           | The trigger and the content                                        |
+
+#### Events
+
+| Name            | Parameters      | Description                 | When Triggered                  |
+| --------------- | --------------- | --------------------------- | ------------------------------- |
+| `onOpenChange?` | `open: boolean` | Reports the next open state | The menu opens, moves or closes |
+
+### ContextMenu.Trigger
+
+The area that opens the menu. It gets no role: it is your content.
+
+#### Props
+
+| Name       | Type                                                | Default | Description                                    |
+| ---------- | --------------------------------------------------- | ------- | ---------------------------------------------- |
+| `as?`      | `React.ElementType`                                 | `'div'` | Element type to render                         |
+| `...props` | `ComponentPropsWithRef<'div'>` + `as` element props | —       | Forwarded; your handlers run first (see below) |
+
+A consumer `onContextMenu`, `onPointerDown` or `onKeyDown` runs before the
+built-in handler; `event.preventDefault()` in it cancels opening for that event.
+
+#### HTML Attributes
+
+| Attribute       | Value                   | Purpose                                               |
+| --------------- | ----------------------- | ----------------------------------------------------- |
+| `data-state`    | `open \| closed`        | Whether the menu is open                              |
+| `data-disabled` | present when `disabled` | Marks a disabled area                                 |
+| `style`         | `-webkit-touch-callout` | `none`, so iOS shows no callout during the long-press |
+
+### ContextMenu.Content
+
+`DropdownMenu.Content` with context-menu defaults. Name it with `aria-label`:
+there is no trigger to label it, so it has no `aria-labelledby`.
+
+| Name          | Type                                     | Default   | Description                                 |
+| ------------- | ---------------------------------------- | --------- | ------------------------------------------- |
+| `side?`       | `'top' \| 'right' \| 'bottom' \| 'left'` | `'right'` | Side of the anchor point the panel opens on |
+| `align?`      | `'start' \| 'center' \| 'end'`           | `'start'` | Alignment against the anchor point          |
+| `sideOffset?` | `number`                                 | `2`       | Distance in pixels from the anchor point    |
+
+Every other prop, callback and attribute is
+[`DropdownMenu.Content`](./DropdownMenu.mdx)'s.
+
+## Keyboard Interactions
+
+| Key                         | Action                                                         |
+| --------------------------- | -------------------------------------------------------------- |
+| `Shift+F10` / `ContextMenu` | Opens the menu from focus inside the area; highlights item one |
+| `ArrowDown` / `ArrowUp`     | Next / previous enabled item; wraps                            |
+| `Home` / `End`              | First / last enabled item                                      |
+| `Enter` / `Space`           | Selects the highlighted item                                   |
+| `Escape`                    | Closes and returns focus                                       |
+| `Tab`                       | Kept inside a modal menu; closes a non-modal one               |
+| Characters                  | Typeahead to the matching item                                 |

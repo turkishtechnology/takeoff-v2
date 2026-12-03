@@ -4,6 +4,7 @@ export * from './Avatar';
 export * from './Button';
 export * from './Carousel';
 export * from './Collapsible';
+export * from './ContextMenu';
 export * from './Field';
 export * from './Label';
 export * from './DropdownMenu';

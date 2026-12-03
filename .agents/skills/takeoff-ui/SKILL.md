@@ -106,6 +106,7 @@ control: browse trigger, dropzone, per-file list) · `takeoff-field` (form-field
 wrapper: label, description, and error context for nested controls)
 
 **Navigation & disclosure:** `takeoff-accordion` · `takeoff-breadcrumb` ·
+`takeoff-context-menu` (right-click / long-press menu at the pointer) ·
 `takeoff-dropdown` · `takeoff-pagination` · `takeoff-stepper` · `takeoff-tabs`
 
 **Feedback & status:** `takeoff-alert` · `takeoff-avatar` (picture with

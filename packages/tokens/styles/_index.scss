@@ -20,6 +20,7 @@
 @use 'recipes/dialog';
 @use 'recipes/divider';
 @use 'recipes/drawer';
+@use 'recipes/context-menu';
 @use 'recipes/dropdown';
 @use 'recipes/field';
 @use 'recipes/flight-loader';
@@ -299,6 +300,14 @@
 
 .tk-dropdown-trigger {
   @include dropdown.dropdown-trigger;
+}
+
+.tk-context-menu-trigger {
+  @include context-menu.context-menu-trigger;
+}
+
+.tk-context-menu-content {
+  @include context-menu.context-menu-content;
 }
 
 .tk-dropdown-content {
