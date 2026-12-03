@@ -145,6 +145,7 @@ import {
 } from './components/pagination/base';
 import { PopoverArrowBase, PopoverCloseBase, PopoverContentBase, PopoverDescriptionBase, PopoverHeaderBase, PopoverTriggerBase } from './components/popover/base';
 import { ToggleButtonGroupBase, ToggleButtonGroupItemBase } from './components/toggle-button-group/base';
+import { OtpInputBase, OtpInputGroupBase, OtpInputSeparatorBase, OtpInputSlotBase } from './components/otp-input/base';
 import { RadioBase, RadioIndicatorBase, RadioItemBase, RadioLabelBase } from './components/radio/base';
 import { TooltipArrowBase, TooltipContentBase, TooltipDescriptionBase, TooltipHeaderBase, TooltipTriggerBase } from './components/tooltip/base';
 import { SkeletonBase } from './components/skeleton/base';
@@ -354,6 +355,10 @@ export const slotClassRegistry = {
   tabsList: { slots: TabsListBase.classes },
   tabsTrigger: { slots: TabsTriggerBase.classes },
   tabsContent: { slots: TabsContentBase.classes },
+  otpInput: { slots: OtpInputBase.classes },
+  otpInputGroup: { slots: OtpInputGroupBase.classes },
+  otpInputSlot: { slots: OtpInputSlotBase.classes },
+  otpInputSeparator: { slots: OtpInputSeparatorBase.classes },
   phoneInput: { slots: PhoneInputBase.classes },
   phoneInputField: { slots: PhoneInputFieldBase.classes },
   phoneInputDialCode: { slots: PhoneInputDialCodeBase.classes },

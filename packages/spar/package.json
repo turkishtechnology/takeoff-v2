@@ -73,6 +73,11 @@
       "import": "./dist/label.mjs",
       "require": "./dist/label.cjs"
     },
+    "./otp-input": {
+      "types": "./dist/otp-input.d.ts",
+      "import": "./dist/otp-input.mjs",
+      "require": "./dist/otp-input.cjs"
+    },
     "./pagination": {
       "types": "./dist/pagination.d.ts",
       "import": "./dist/pagination.mjs",
@@ -157,6 +162,9 @@
       ],
       "label": [
         "./dist/label.d.ts"
+      ],
+      "otp-input": [
+        "./dist/otp-input.d.ts"
       ],
       "pagination": [
         "./dist/pagination.d.ts"
