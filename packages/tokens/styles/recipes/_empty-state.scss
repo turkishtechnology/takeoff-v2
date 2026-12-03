@@ -1,0 +1,195 @@
+// ---------------------------------------------------------------------------
+// EmptyState recipe — the Figma "Empty state" component (Takeoff – Design
+// System) on the v2 anatomy:
+//
+//   .tk-empty-state              — root (centred column)
+//   .tk-empty-state-icon         — illustration box; an svg / img fills it
+//   .tk-empty-state-title        — title
+//   .tk-empty-state-description  — description (wraps at 320px)
+//   .tk-empty-state-actions      — Buttons; a `text` Button takes its own line
+//
+// Variant attributes (root):
+//   data-type — basic | light | divided | dark | primary (surface)
+//   data-size — small | base (illustration, typography, spacing)
+//
+// Visual order is fixed with `order`, so consumers may write the parts in any
+// order: icon → title → description → actions. Spacing between parts follows
+// Figma's nesting (icon ↔ text: `gap`, title ↔ description: `text-gap`,
+// text ↔ actions: `content-gap`) and is resolved with `:has()` when a part is
+// left out, so the root never carries a stray margin.
+// ---------------------------------------------------------------------------
+
+@mixin empty-state-size($size, $icon, $title, $description) {
+  --tk-empty-state-gap: var(--empty-state-empty-#{$size}-gap);
+  --tk-empty-state-content-gap: var(--empty-state-empty-#{$size}-content-gap);
+  --tk-empty-state-text-gap: var(--empty-state-empty-#{$size}-text-gap);
+  --tk-empty-state-button-gap: var(--empty-state-empty-#{$size}-button-group-gap);
+  --tk-empty-state-icon-size: #{$icon};
+
+  padding: var(--empty-state-empty-#{$size}-v-padding) var(--empty-state-empty-#{$size}-h-padding);
+
+  > .tk-empty-state-title {
+    font-size: var(--desktop-body-#{$title}-size);
+    line-height: var(--desktop-body-#{$title}-line-height);
+  }
+
+  > .tk-empty-state-description {
+    font-size: var(--desktop-body-#{$description}-size);
+    line-height: var(--desktop-body-#{$description}-line-height);
+  }
+}
+
+@mixin empty-state {
+  --tk-empty-state-title-color: var(--text-darkest);
+  --tk-empty-state-description-color: var(--text-sub-base);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-family: var(--family-body);
+  text-align: center;
+
+  @include empty-state-size('base', 128px, 'xl', 's');
+
+  &[data-size='small'] {
+    @include empty-state-size('small', 96px, 'm-base', 'xs');
+  }
+
+  // ----- Surfaces ----------------------------------------------------------
+
+  &:not([data-type='basic']) {
+    border-radius: var(--radius-m-base);
+    box-shadow: var(--effect-1-default-base);
+  }
+
+  &[data-type='light'] {
+    border: 1px solid var(--border-light);
+    background-color: var(--background-lightest);
+  }
+
+  &[data-type='divided'] {
+    border: 1px solid var(--border-light);
+    background-color: var(--static-light);
+  }
+
+  &[data-type='dark'] {
+    --tk-empty-state-title-color: var(--static-light);
+    --tk-empty-state-description-color: var(--text-light);
+
+    background-color: var(--background-darkest);
+  }
+
+  &[data-type='primary'] {
+    --tk-empty-state-title-color: var(--static-white);
+    --tk-empty-state-description-color: var(--static-white);
+
+    background-color: var(--primary-base);
+  }
+
+  // ----- Order and spacing -------------------------------------------------
+
+  > .tk-empty-state-icon {
+    order: 0;
+  }
+
+  > .tk-empty-state-title {
+    order: 1;
+    margin-block-start: var(--tk-empty-state-gap);
+  }
+
+  > .tk-empty-state-description {
+    order: 2;
+    margin-block-start: var(--tk-empty-state-text-gap);
+  }
+
+  > .tk-empty-state-actions {
+    order: 3;
+    margin-block-start: var(--tk-empty-state-content-gap);
+  }
+
+  // A part with nothing before it in the visual order starts flush; one whose
+  // usual neighbour is missing takes the gap of the group it now follows.
+  &:not(:has(> .tk-empty-state-icon)) > .tk-empty-state-title {
+    margin-block-start: 0;
+  }
+
+  &:not(:has(> .tk-empty-state-title)) > .tk-empty-state-description {
+    margin-block-start: var(--tk-empty-state-gap);
+  }
+
+  &:not(:has(> .tk-empty-state-title, > .tk-empty-state-icon)) > .tk-empty-state-description {
+    margin-block-start: 0;
+  }
+
+  &:not(:has(> .tk-empty-state-title, > .tk-empty-state-description)) > .tk-empty-state-actions {
+    margin-block-start: var(--tk-empty-state-gap);
+  }
+
+  &:not(:has(> .tk-empty-state-title, > .tk-empty-state-description, > .tk-empty-state-icon)) > .tk-empty-state-actions {
+    margin-block-start: 0;
+  }
+}
+
+@mixin empty-state-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--tk-empty-state-icon-size);
+  height: var(--tk-empty-state-icon-size);
+  // Plain (currentColor) icons follow the description ink of the surface.
+  color: var(--tk-empty-state-description-color);
+
+  > svg,
+  > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+@mixin empty-state-title {
+  margin: 0;
+  color: var(--tk-empty-state-title-color);
+  font-weight: var(--weight-regular);
+  overflow-wrap: anywhere;
+}
+
+@mixin empty-state-description {
+  max-width: 320px;
+  margin: 0;
+  color: var(--tk-empty-state-description-color);
+  font-weight: var(--weight-light);
+  overflow-wrap: anywhere;
+}
+
+@mixin empty-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tk-empty-state-button-gap);
+
+  // Figma's link button sits under the main buttons. When both kinds are
+  // present, a zero-height flex item breaks the line and the link carries the
+  // gap above it (the row gap would count twice around the empty line).
+  > .tk-button[data-type='text'] {
+    order: 2;
+  }
+
+  &:has(> .tk-button:not([data-type='text'])):has(> .tk-button[data-type='text']) {
+    row-gap: 0;
+
+    &::after {
+      content: '';
+      order: 1;
+      flex-basis: 100%;
+    }
+
+    > .tk-button[data-type='text'] {
+      margin-block-start: var(--tk-empty-state-button-gap);
+    }
+  }
+}

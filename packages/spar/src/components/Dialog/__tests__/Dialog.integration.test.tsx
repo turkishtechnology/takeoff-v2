@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Dialog, DialogTrigger, DialogOverlay, DialogContent, DialogTitle, DialogDescription, DialogClose } from '../index';
 
@@ -334,6 +334,107 @@ describe('Dialog Integration Tests', () => {
       expect(onEscapeKeyDown).toHaveBeenCalledTimes(1);
       expect(onOpenChange).not.toHaveBeenCalled();
       expect(screen.getByRole('dialog')).toBeInTheDocument();
+    });
+
+    it('should close a dialog on an outside press', async () => {
+      const user = userEvent.setup();
+      const onOpenChange = jest.fn();
+
+      render(
+        <div>
+          <button type="button">Outside</button>
+          <Dialog defaultOpen={true} onOpenChange={onOpenChange} modal={false}>
+            <DialogContent>
+              <DialogTitle>Dialog</DialogTitle>
+            </DialogContent>
+          </Dialog>
+        </div>,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Outside' }));
+
+      expect(onOpenChange).toHaveBeenCalledWith(false);
+    });
+
+    it('should keep an alertdialog open on an outside press but still call the outside handlers', async () => {
+      const user = userEvent.setup();
+      const onOpenChange = jest.fn();
+      const onPointerDownOutside = jest.fn();
+      const onInteractOutside = jest.fn();
+
+      render(
+        <div>
+          <button type="button">Outside</button>
+          <Dialog defaultOpen={true} onOpenChange={onOpenChange} modal={false}>
+            <DialogContent role="alertdialog" onPointerDownOutside={onPointerDownOutside} onInteractOutside={onInteractOutside}>
+              <DialogTitle>Delete booking?</DialogTitle>
+              <DialogClose>Cancel</DialogClose>
+            </DialogContent>
+          </Dialog>
+        </div>,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Outside' }));
+
+      expect(onPointerDownOutside).toHaveBeenCalledTimes(1);
+      expect(onInteractOutside).toHaveBeenCalledTimes(1);
+      expect(onOpenChange).not.toHaveBeenCalled();
+      expect(screen.getByRole('alertdialog')).toBeInTheDocument();
+    });
+
+    it('should cancel the outside press of a modal alertdialog so focus stays inside', () => {
+      render(
+        <div>
+          <button type="button">Outside</button>
+          <Dialog defaultOpen={true}>
+            <DialogContent role="alertdialog">
+              <DialogTitle>Delete booking?</DialogTitle>
+              <DialogClose>Cancel</DialogClose>
+            </DialogContent>
+          </Dialog>
+        </div>,
+      );
+
+      const notPrevented = fireEvent.pointerDown(screen.getByRole('button', { name: 'Outside' }));
+
+      expect(notPrevented).toBe(false);
+    });
+
+    it('should leave the outside press of a non-modal alertdialog alone', () => {
+      render(
+        <div>
+          <button type="button">Outside</button>
+          <Dialog defaultOpen={true} modal={false}>
+            <DialogContent role="alertdialog">
+              <DialogTitle>Delete booking?</DialogTitle>
+              <DialogClose>Cancel</DialogClose>
+            </DialogContent>
+          </Dialog>
+        </div>,
+      );
+
+      const notPrevented = fireEvent.pointerDown(screen.getByRole('button', { name: 'Outside' }));
+
+      expect(notPrevented).toBe(true);
+      expect(screen.getByRole('alertdialog')).toBeInTheDocument();
+    });
+
+    it('should close an alertdialog on Escape', async () => {
+      const user = userEvent.setup();
+      const onOpenChange = jest.fn();
+
+      render(
+        <Dialog defaultOpen={true} onOpenChange={onOpenChange}>
+          <DialogContent role="alertdialog">
+            <DialogTitle>Delete booking?</DialogTitle>
+            <DialogClose>Cancel</DialogClose>
+          </DialogContent>
+        </Dialog>,
+      );
+
+      await user.keyboard('{Escape}');
+
+      expect(onOpenChange).toHaveBeenCalledWith(false);
     });
 
     it('should handle controlled state changes', async () => {

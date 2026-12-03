@@ -270,6 +270,56 @@ function ControlledDemo() {
 render(<ControlledDemo />);
 ```
 
+## Alert dialog
+
+An alert dialog is a `Dialog` with `role="alertdialog"` on `Dialog.Panel`. Use
+it when an action interrupts the user and needs an explicit answer, such as
+confirming something destructive. It is not the `Alert` component: `Alert` is an
+inline, non-modal status message.
+
+- An outside press does not close an alert dialog; Escape still does (the same
+  as Cancel).
+- Pass `initialFocus` to put focus on the least destructive action, here Cancel.
+- `Dialog.Title` names the dialog and `Dialog.Description` holds the question or
+  consequence, so a screen reader announces both when it opens.
+- Leave out `Dialog.Close` in the header: the footer actions are the answers.
+
+```tsx
+function AlertDialogDemo() {
+  const cancelRef = useRef(null);
+
+  return (
+    <Dialog>
+      <Dialog.Trigger as={Button} variant="danger">
+        Delete booking
+      </Dialog.Trigger>
+      <Dialog.Overlay />
+      <Dialog.Panel role="alertdialog" initialFocus={() => cancelRef.current}>
+        <Dialog.Header>
+          <Dialog.Title>Delete booking?</Dialog.Title>
+        </Dialog.Header>
+        <Dialog.Body>
+          <Dialog.Description>
+            Booking TK1983 and its seat selections will be removed. This cannot
+            be undone.
+          </Dialog.Description>
+        </Dialog.Body>
+        <Dialog.Footer className="flex justify-end gap-2">
+          <Dialog.Close as={Button} ref={cancelRef} variant="secondary">
+            Cancel
+          </Dialog.Close>
+          <Dialog.Close as={Button} variant="danger">
+            Delete booking
+          </Dialog.Close>
+        </Dialog.Footer>
+      </Dialog.Panel>
+    </Dialog>
+  );
+}
+
+render(<AlertDialogDemo />);
+```
+
 ## Accessibility & Keyboard
 
 - The dialog renders with the proper `role`, `aria-labelledby`, and
@@ -281,6 +331,8 @@ render(<ControlledDemo />);
   footer.
 - When `dismissible={false}`, Escape and outside interaction do not close the
   dialog.
+- With `role="alertdialog"` on `Dialog.Panel`, outside interaction does not
+  close the dialog; Escape still does.
 
 | Key             | Behavior                                        |
 | --------------- | ----------------------------------------------- |
@@ -296,10 +348,10 @@ render(<ControlledDemo />);
 | Name        | Type              | Default | Description                                                                                                                                                                      |
 | ----------- | ----------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | children    | `React.ReactNode` | -       | Dialog parts rendered inside the root.                                                                                                                                           |
+| forceMount  | `boolean`         | true    | Keep the overlay and panel mounted while closed so the exit transition can run. Pass `false` to unmount the panel on close. The wrapper flips Spar's default.                    |
 | dismissible | `boolean`         | true    | Whether the dialog can be dismissed by clicking outside or pressing Escape.                                                                                                      |
 | id          | `string`          | -       | Custom base ID for ARIA relationships. If not provided, one will be generated automatically. Sub-element IDs are derived as `${id}-title`, `${id}-description`, `${id}-content`. |
 | disabled    | `boolean`         | false   | Disables all dialog triggers (prevents opening)                                                                                                                                  |
-| forceMount  | `boolean`         | false   | Always render portal/overlay/content (for animation libraries)                                                                                                                   |
 | open        | `boolean`         | -       | Controlled open state                                                                                                                                                            |
 | defaultOpen | `boolean`         | false   | Initial open state (uncontrolled)                                                                                                                                                |
 | modal       | `boolean`         | true    | Whether dialog is modal (blocks interaction outside)                                                                                                                             |
@@ -345,16 +397,16 @@ render(<ControlledDemo />);
 
 #### Props {#dialog-panel-props}
 
-| Name         | Type                                                         | Default       | Description                                                                |
-| ------------ | ------------------------------------------------------------ | ------------- | -------------------------------------------------------------------------- |
-| classNames   | `Partial<Record<"root", string>>`                            | -             |                                                                            |
-| slotProps    | `Partial<Record<"root", React.HTMLAttributes<HTMLElement>>>` | -             |                                                                            |
-| role         | `React.AriaRole`                                             | 'dialog'      | ARIA role for dialog type                                                  |
-| container    | `HTMLElement \| null`                                        | document.body | Portal container element. Content is portaled to document.body by default. |
-| trapFocus    | `boolean`                                                    | true          | Enable focus trapping                                                      |
-| restoreFocus | `boolean`                                                    | true          | Restore focus on close                                                     |
-| initialFocus | `HTMLElement \| (() => HTMLElement)`                         | -             | Element to focus on open                                                   |
-| finalFocus   | `HTMLElement \| (() => HTMLElement)`                         | -             | Element to focus on close                                                  |
+| Name         | Type                                                         | Default       | Description                                                                                                      |
+| ------------ | ------------------------------------------------------------ | ------------- | ---------------------------------------------------------------------------------------------------------------- |
+| classNames   | `Partial<Record<"root", string>>`                            | -             |                                                                                                                  |
+| slotProps    | `Partial<Record<"root", React.HTMLAttributes<HTMLElement>>>` | -             |                                                                                                                  |
+| role         | `React.AriaRole`                                             | 'dialog'      | ARIA role for dialog type. With `'alertdialog'`, an outside press does not close the dialog (Escape still does). |
+| container    | `HTMLElement \| null`                                        | document.body | Portal container element. Content is portaled to document.body by default.                                       |
+| trapFocus    | `boolean`                                                    | true          | Enable focus trapping                                                                                            |
+| restoreFocus | `boolean`                                                    | true          | Restore focus on close                                                                                           |
+| initialFocus | `HTMLElement \| (() => HTMLElement)`                         | -             | Element to focus on open                                                                                         |
+| finalFocus   | `HTMLElement \| (() => HTMLElement)`                         | -             | Element to focus on close                                                                                        |
 
 #### Events {#dialog-panel-events}
 
@@ -456,3 +508,9 @@ render(<ControlledDemo />);
 | DialogOverlayIntensity | `'lightest' \| 'light' \| 'base' \| 'dark' \| 'darkest'` |
 | DialogHeaderType       | `'basic' \| 'divided' \| 'light' \| 'dark' \| 'primary'` |
 | DialogFooterType       | `'basic' \| 'divided' \| 'light'`                        |
+
+## When to use
+
+A modal layer that interrupts the flow for content, forms, or confirmations.
+Manages focus trapping, the backdrop overlay, and open/close state. Not this —
+for transient notifications use a toast/snackbar component instead.

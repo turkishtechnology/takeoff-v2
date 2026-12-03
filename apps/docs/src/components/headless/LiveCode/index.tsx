@@ -10,8 +10,11 @@ import { useColorMode } from '@docusaurus/theme-common';
 import {
   // Compound namespace objects (for LiveCode scope)
   Accordion,
+  Avatar,
   Breadcrumb,
+  Carousel,
   Collapsible,
+  ContextMenu,
   Dialog,
   DropdownMenu,
   Field,
@@ -24,6 +27,8 @@ import {
   Tooltip,
   Toast,
   Toaster,
+  ToggleGroup,
+  OtpInput,
   createToaster,
   // Simple components
   Button,
@@ -138,8 +143,11 @@ export const LiveCode = ({ code, cssCode }: LiveCodeProps) => {
       useEffect: React.useEffect,
       // Compound namespace objects
       Accordion,
+      Avatar,
       Breadcrumb,
+      Carousel,
       Collapsible,
+      ContextMenu,
       Dialog,
       DropdownMenu,
       Field,
@@ -152,6 +160,8 @@ export const LiveCode = ({ code, cssCode }: LiveCodeProps) => {
       Tooltip,
       Toast,
       Toaster,
+      ToggleGroup,
+      OtpInput,
       createToaster,
       // Simple components
       Button,

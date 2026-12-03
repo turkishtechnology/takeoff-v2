@@ -128,7 +128,8 @@ export type DialogOverlayProps<T extends ElementType = 'div'> = PolymorphicProps
  */
 export interface DialogContentOwnProps {
   /**
-   * ARIA role for dialog type
+   * ARIA role for dialog type. With `'alertdialog'`, an outside press does not
+   * close the dialog (Escape still does).
    * @defaultValue 'dialog'
    */
   role?: AriaRole;

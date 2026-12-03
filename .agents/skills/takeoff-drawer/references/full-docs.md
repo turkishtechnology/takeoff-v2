@@ -156,7 +156,9 @@ function FooterTypeDrawerDemo() {
               This footer uses <code>{type}</code> styling.
             </Drawer.Body>
             <Drawer.Footer footerType={type}>
-              <Button variant="secondary">Cancel</Button>
+              <Button variant="secondary" appearance="outlined">
+                Cancel
+              </Button>
               <Button>Confirm</Button>
             </Drawer.Footer>
           </Drawer.Panel>
@@ -342,12 +344,14 @@ animation library is required.
 | Name        | Type              | Default | Description                                                                                                                                                                      |
 | ----------- | ----------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | children    | `React.ReactNode` | -       | Drawer parts rendered inside the root.                                                                                                                                           |
-| placement   | `DrawerPlacement` | -       | Side the drawer slides in from.                                                                                                                                                  |
+| forceMount  | `boolean`         | true    | Keep the overlay and panel mounted while closed so the exit transition can run. Pass `false` to unmount a heavy panel on close. The wrapper flips Spar's default.                |
+| placement   | `DrawerPlacement` | 'right' | Side the drawer slides in from.                                                                                                                                                  |
 | dismissible | `boolean`         | true    | Whether the drawer can be dismissed by clicking outside or pressing Escape.                                                                                                      |
 | id          | `string`          | -       | Custom base ID for ARIA relationships. If not provided, one will be generated automatically. Sub-element IDs are derived as `${id}-title`, `${id}-description`, `${id}-content`. |
 | disabled    | `boolean`         | false   | Disables all dialog triggers (prevents opening)                                                                                                                                  |
 | open        | `boolean`         | -       | Controlled open state                                                                                                                                                            |
 | defaultOpen | `boolean`         | false   | Initial open state (uncontrolled)                                                                                                                                                |
+| modal       | `boolean`         | true    | Whether dialog is modal (blocks interaction outside)                                                                                                                             |
 
 #### Events {#drawer-events}
 
@@ -390,15 +394,16 @@ animation library is required.
 
 #### Props {#drawer-panel-props}
 
-| Name         | Type                                                         | Default       | Description                                                                |
-| ------------ | ------------------------------------------------------------ | ------------- | -------------------------------------------------------------------------- |
-| classNames   | `Partial<Record<"root", string>>`                            | -             |                                                                            |
-| slotProps    | `Partial<Record<"root", React.HTMLAttributes<HTMLElement>>>` | -             |                                                                            |
-| container    | `HTMLElement \| null`                                        | document.body | Portal container element. Content is portaled to document.body by default. |
-| trapFocus    | `boolean`                                                    | true          | Enable focus trapping                                                      |
-| restoreFocus | `boolean`                                                    | true          | Restore focus on close                                                     |
-| initialFocus | `HTMLElement \| (() => HTMLElement)`                         | -             | Element to focus on open                                                   |
-| finalFocus   | `HTMLElement \| (() => HTMLElement)`                         | -             | Element to focus on close                                                  |
+| Name         | Type                                                         | Default       | Description                                                                                                      |
+| ------------ | ------------------------------------------------------------ | ------------- | ---------------------------------------------------------------------------------------------------------------- |
+| classNames   | `Partial<Record<"root", string>>`                            | -             |                                                                                                                  |
+| slotProps    | `Partial<Record<"root", React.HTMLAttributes<HTMLElement>>>` | -             |                                                                                                                  |
+| role         | `React.AriaRole`                                             | 'dialog'      | ARIA role for dialog type. With `'alertdialog'`, an outside press does not close the dialog (Escape still does). |
+| container    | `HTMLElement \| null`                                        | document.body | Portal container element. Content is portaled to document.body by default.                                       |
+| trapFocus    | `boolean`                                                    | true          | Enable focus trapping                                                                                            |
+| restoreFocus | `boolean`                                                    | true          | Restore focus on close                                                                                           |
+| initialFocus | `HTMLElement \| (() => HTMLElement)`                         | -             | Element to focus on open                                                                                         |
+| finalFocus   | `HTMLElement \| (() => HTMLElement)`                         | -             | Element to focus on close                                                                                        |
 
 #### Events {#drawer-panel-events}
 
@@ -501,3 +506,9 @@ animation library is required.
 | DrawerOverlayIntensity | `'lightest' \| 'light' \| 'base' \| 'dark' \| 'darkest'` |
 | DrawerHeaderType       | `'basic' \| 'divided' \| 'light' \| 'dark' \| 'primary'` |
 | DrawerFooterType       | `'basic' \| 'divided' \| 'light'`                        |
+
+## When to use
+
+Reach for Drawer for content that slides in from an edge and overlays the page.
+Not this — use `takeoff-dialog`/modal for centered focus dialogs, and a plain
+side `<nav>` for static, non-overlay sidebars.
