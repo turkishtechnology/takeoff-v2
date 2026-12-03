@@ -21,6 +21,7 @@ export {
   Checkbox,
   Chip,
   ColorPicker,
+  ContextMenu,
   CurrencyInput,
   Dialog,
   Divider,

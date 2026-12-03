@@ -43,6 +43,11 @@
       "import": "./dist/collapsible.mjs",
       "require": "./dist/collapsible.cjs"
     },
+    "./context-menu": {
+      "types": "./dist/context-menu.d.ts",
+      "import": "./dist/context-menu.mjs",
+      "require": "./dist/context-menu.cjs"
+    },
     "./dialog": {
       "types": "./dist/dialog.d.ts",
       "import": "./dist/dialog.mjs",
@@ -134,6 +139,9 @@
       ],
       "collapsible": [
         "./dist/collapsible.d.ts"
+      ],
+      "context-menu": [
+        "./dist/context-menu.d.ts"
       ],
       "dialog": [
         "./dist/dialog.d.ts"
