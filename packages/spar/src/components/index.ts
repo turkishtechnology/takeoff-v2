@@ -6,6 +6,7 @@ export * from './Carousel';
 export * from './Collapsible';
 export * from './ContextMenu';
 export * from './Field';
+export * from './Header';
 export * from './Label';
 export * from './DropdownMenu';
 export * from './Radio';

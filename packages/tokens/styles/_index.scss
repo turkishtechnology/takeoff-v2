@@ -26,6 +26,7 @@
 @use 'recipes/empty-state';
 @use 'recipes/flight-loader';
 @use 'recipes/globe-spinner';
+@use 'recipes/header';
 @use 'recipes/input';
 @use 'recipes/label';
 @use 'recipes/otp-input';
@@ -547,6 +548,58 @@
 
 .tk-globe-spinner {
   @include globe-spinner.globe-spinner;
+}
+
+.tk-header {
+  @include header.header;
+}
+
+.tk-header-top-bar {
+  @include header.header-top-bar;
+}
+
+.tk-header-bar {
+  @include header.header-bar;
+}
+
+.tk-header-sub-bar {
+  @include header.header-sub-bar;
+}
+
+.tk-header-brand {
+  @include header.header-brand;
+}
+
+.tk-header-nav {
+  @include header.header-nav;
+}
+
+.tk-header-nav-link {
+  @include header.header-nav-link;
+}
+
+.tk-header-nav-link-content {
+  @include header.header-nav-link-content;
+}
+
+.tk-header-nav-link-label {
+  @include header.header-nav-link-label;
+}
+
+.tk-header-actions {
+  @include header.header-actions;
+}
+
+.tk-header-action {
+  @include header.header-action;
+}
+
+.tk-header-action-indicator {
+  @include header.header-action-indicator;
+}
+
+.tk-header-menu-toggle {
+  @include header.header-menu-toggle;
 }
 
 .tk-progress {

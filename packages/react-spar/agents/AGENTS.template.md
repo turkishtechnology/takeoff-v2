@@ -52,6 +52,7 @@ on headless Spar primitives and styled with Takeoff design tokens.
 | `Field`             | Wrap one form control to attach a visible label, helper text, and a validation error message that are correctly associated for screen readers.                                               |
 | `FlightLoader`      | Page or panel loads in admin and back-office screens.                                                                                                                                        |
 | `GlobeSpinner`      | Full-page, panel or boot loading where brand presence matters.                                                                                                                               |
+| `Header`            | The app's top bar: brand, main navigation links, search, icon actions and the user menu, with a collapsing menu on narrow screens.                                                           |
 | `Input`             | Any single-line (or `as="textarea"`) text entry — search boxes, email/password fields, numeric steppers/counters, tag/chips fields.                                                          |
 | `Label`             | You only need the label primitive — a section title, a caption, or a manual `htmlFor` association to a native control.                                                                       |
 | `OtpInput`          | SMS / e-mail verification codes, 2FA codes, short PINs and fixed-length references.                                                                                                          |

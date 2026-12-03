@@ -44,6 +44,7 @@ const sidebars: SidebarsConfig = {
         'components/field',
         'components/flight-loader',
         'components/globe-spinner',
+        'components/header',
         'components/input',
         'components/label',
         'components/otp-input',

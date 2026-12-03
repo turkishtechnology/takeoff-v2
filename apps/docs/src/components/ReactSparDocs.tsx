@@ -31,6 +31,7 @@ export {
   Field,
   FlightLoader,
   GlobeSpinner,
+  Header,
   Input,
   Label,
   OtpInput,

@@ -63,6 +63,11 @@
       "import": "./dist/field.mjs",
       "require": "./dist/field.cjs"
     },
+    "./header": {
+      "types": "./dist/header.d.ts",
+      "import": "./dist/header.mjs",
+      "require": "./dist/header.cjs"
+    },
     "./input": {
       "types": "./dist/input.d.ts",
       "import": "./dist/input.mjs",
@@ -161,6 +166,9 @@
       ],
       "field": [
         "./dist/field.d.ts"
+      ],
+      "header": [
+        "./dist/header.d.ts"
       ],
       "input": [
         "./dist/input.d.ts"

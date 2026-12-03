@@ -749,6 +749,30 @@ items, so it adds no vocabulary. Recorded here per rule 10.
   carries `tk-dropdown-item` and its attributes; there is no
   `tk-context-menu-item`.
 
+### Header
+
+Header wraps Spar's `Header`, `HeaderNav`, `HeaderNavLink` and
+`HeaderMenuToggle`; the bars, brand, actions group and `Header.Action` are
+React-enhancement parts. Recorded here per rule 10.
+
+- **Variants on the root:** `data-size` (`small` | `base` | `large`) and
+  `data-type` (`basic` | `distributed`, the main-bar layout). Parts read them
+  from the root in the recipe; nothing is duplicated onto parts.
+- **`data-sticky` (Semantic, presence) on the root** while `sticky` is set. It
+  is the root's own pin flag, distinct from Table's `left` | `right`
+  `data-sticky` on cells.
+- **Spar emits the state, not mirrored (rule 7):** `data-state` (`open` |
+  `closed`, the navigation menu) on the root, `Header.Nav` and
+  `Header.MenuToggle`; `data-active` (presence) on the current `Header.NavLink`,
+  next to `aria-current="page"`.
+- **Part variants:** `data-variant` on `Header.Nav` (`basic` | `pill`, link
+  style) and on `Header.Action` (`primary` | `info`, its open colour);
+  `data-rounded` (presence) on `Header.Action`, Button's meaning.
+- **`Header.Action`'s open look keys on its trigger's state** —
+  `data-state="open"` / `aria-expanded="true"` / `aria-pressed="true"` set by a
+  `Dropdown` / `Popover` trigger or a toggle — so it adds no open attribute of
+  its own.
+
 ### ToggleButtonGroup
 
 The group wraps Spar's `ToggleGroup` and each item is a Spar `Button` toggle, so

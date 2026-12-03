@@ -31,6 +31,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Breadcrumb](/docs/components/breadcrumb)    | Showing the current location within a hierarchy.               |
 | [ContextMenu](/docs/components/context-menu) | Offering actions on right-click or long-press, at the pointer. |
 | [Dropdown](/docs/components/dropdown)        | Presenting a keyboard-accessible menu of contextual actions.   |
+| [Header](/docs/components/header)            | The top app bar: brand, navigation, search and actions.        |
 | [Pagination](/docs/components/pagination)    | Moving through pages of results with page size and jump.       |
 | [Stepper](/docs/components/stepper)          | Showing and navigating progress through an ordered workflow.   |
 | [Tabs](/docs/components/tabs)                | Switching between related panels without leaving the task.     |

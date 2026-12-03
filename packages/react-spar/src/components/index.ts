@@ -21,6 +21,7 @@ export * from './empty-state';
 export * from './field';
 export * from './flight-loader';
 export * from './globe-spinner';
+export * from './header';
 export * from './input';
 export * from './label';
 export * from './otp-input';

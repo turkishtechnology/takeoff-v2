@@ -1,0 +1,181 @@
+---
+title: Header
+description:
+  Headless page header — a banner landmark with a navigation landmark, current
+  page links and a menu toggle for narrow screens.
+---
+
+import React from 'react';
+import LiveCode from '@site/src/components/headless/LiveCode';
+import { Header } from '@turkish-technology/spar';
+
+# Header
+
+The top bar of an app. `Header` renders a `<header>` and owns the open state of
+a collapsible navigation menu; `Header.Nav` is the `<nav>` that menu shows,
+`Header.NavLink` marks the current page, and `Header.MenuToggle` opens and
+closes the menu. Layout and the breakpoint at which the menu collapses are
+yours.
+
+## Live Demo
+
+<LiveCode
+  code={`<Header className='header-demo'>
+  <strong>Brand</strong>
+  <Header.MenuToggle className='header-demo-toggle' aria-label='Menu'>
+    {({ isOpen }) => (isOpen ? '✕' : '☰')}
+  </Header.MenuToggle>
+  <Header.Nav aria-label='Main' className='header-demo-nav'>
+    <Header.NavLink href='#' active className='header-demo-link'>Home</Header.NavLink>
+    <Header.NavLink href='#' className='header-demo-link'>Flights</Header.NavLink>
+    <Header.NavLink href='#' className='header-demo-link'>Help</Header.NavLink>
+  </Header.Nav>
+</Header>`}
+cssCode={`.header-demo { position: relative; display: flex; flex-wrap: wrap;
+align-items: center; gap: 16px; padding: 12px 16px; border: 1px solid #e1e4ea;
+border-radius: 12px; font-size: 14px; }
+
+.header-demo-toggle { margin-left: auto; padding: 4px 10px; border: 1px solid
+#e1e4ea; border-radius: 8px; background: none; cursor: pointer; }
+
+.header-demo-nav { display: flex; gap: 4px; flex-basis: 100%; }
+
+.header-demo-nav[data-state='closed'] { display: none; }
+
+.header-demo-link { padding: 6px 10px; border-radius: 6px; color: inherit;
+text-decoration: none; }
+
+.header-demo-link[aria-current='page'] { background: rgba(0, 0, 0, 0.06);
+font-weight: 600; }
+
+[data-theme='dark'] .header-demo-link[aria-current='page'] { background:
+rgba(255, 255, 255, 0.08); }`} />
+
+## Features
+
+- ✅ `<header>` banner landmark and a `<nav>` navigation landmark
+- ✅ `active` links get `aria-current="page"`
+- ✅ Menu toggle with `aria-expanded`, and `aria-controls` pointing at the nav
+  while one is mounted
+- ✅ Controlled or uncontrolled menu state
+- ✅ Escape inside the header closes the menu and refocuses the toggle; Escape
+  in a portalled popup is left to that popup
+- ✅ Pressing a link while the menu is open closes it
+- ✅ Polymorphic parts (`as`) for router links
+
+## Import
+
+```tsx
+import { Header } from '@turkish-technology/spar';
+```
+
+## Anatomy
+
+```tsx
+<Header.Root>
+  <Header.MenuToggle />
+  <Header.Nav>
+    <Header.NavLink />
+  </Header.Nav>
+</Header.Root>
+```
+
+## Code Examples
+
+### Controlled
+
+```tsx
+function AppHeader() {
+  const [open, setOpen] = React.useState(false);
+
+  return (
+    <Header open={open} onOpenChange={setOpen}>
+      <Header.MenuToggle aria-label="Menu" />
+      <Header.Nav aria-label="Main">
+        <Header.NavLink href="/" active>
+          Home
+        </Header.NavLink>
+      </Header.Nav>
+    </Header>
+  );
+}
+```
+
+### A toggle that drives a sidebar
+
+Pass the sidebar's id as `aria-controls` and read the header's `open` state:
+
+```tsx
+<Header open={sidebarOpen} onOpenChange={setSidebarOpen}>
+  <Header.MenuToggle aria-label="Menu" aria-controls="app-sidebar" />
+</Header>
+```
+
+## API Reference
+
+### Header / Header.Root
+
+#### Props
+
+| Name           | Type                | Default     | Description                               |
+| -------------- | ------------------- | ----------- | ----------------------------------------- |
+| `as?`          | `React.ElementType` | `'header'`  | Element type to render                    |
+| `id?`          | `string`            | generated   | Base id; the nav gets `${id}-nav`         |
+| `open?`        | `boolean`           | `undefined` | Controlled open state of the menu         |
+| `defaultOpen?` | `boolean`           | `false`     | Initial open state for uncontrolled usage |
+| `children?`    | `ReactNode`         | —           | Header content                            |
+
+A consumer `onKeyDown` runs first; `event.preventDefault()` in it keeps the menu
+open on Escape.
+
+#### Events
+
+| Name            | Parameters      | Description                 | When Triggered                                     |
+| --------------- | --------------- | --------------------------- | -------------------------------------------------- |
+| `onOpenChange?` | `open: boolean` | Reports the next open state | Toggle press, Escape, or a link pressed while open |
+
+#### HTML Attributes
+
+| Attribute    | Value            | Purpose                  |
+| ------------ | ---------------- | ------------------------ |
+| `data-state` | `open \| closed` | Whether the menu is open |
+
+### Header.Nav
+
+A `<nav>`; name it with `aria-label`. It carries the id the toggle controls.
+
+| Attribute    | Value            | Purpose                   |
+| ------------ | ---------------- | ------------------------- |
+| `id`         | `${id}-nav`      | Target of `aria-controls` |
+| `data-state` | `open \| closed` | Whether the menu is open  |
+
+### Header.NavLink
+
+| Name      | Type                | Default | Description                                               |
+| --------- | ------------------- | ------- | --------------------------------------------------------- |
+| `as?`     | `React.ElementType` | `'a'`   | Element type to render (e.g. a router `Link`)             |
+| `active?` | `boolean`           | `false` | Sets `aria-current="page"` (a passed `aria-current` wins) |
+
+A consumer `onClick` runs first; `event.preventDefault()` in it keeps an open
+menu open. Emits `data-active` when `active`.
+
+### Header.MenuToggle
+
+A Spar `Button`. Children may be a function of `{ isOpen }`.
+
+| Attribute       | Value            | Purpose                                                  |
+| --------------- | ---------------- | -------------------------------------------------------- |
+| `aria-expanded` | `true \| false`  | Whether the menu is open                                 |
+| `aria-controls` | nav id           | Set while a `Header.Nav` is mounted; a passed value wins |
+| `data-state`    | `open \| closed` | Whether the menu is open                                 |
+
+A consumer `onClick` runs first; `event.preventDefault()` in it skips the
+toggle.
+
+## Keyboard Interactions
+
+| Key               | Action                                      |
+| ----------------- | ------------------------------------------- |
+| `Enter` / `Space` | Toggles the menu from the toggle            |
+| `Escape`          | Closes the open menu and focuses the toggle |
+| `Tab`             | Moves through the toggle and links          |

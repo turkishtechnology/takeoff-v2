@@ -1,0 +1,391 @@
+// Header recipe — shared style contract for the takeoff-spar Header compound
+// (Figma "Takeoff - Blocks" › Header).
+//
+//   .tk-header              — root <header>; column of bars, white, elevated
+//   .tk-header-top-bar      — optional dark utility row above the main bar
+//   .tk-header-bar          — main row: brand · nav · actions
+//   .tk-header-sub-bar      — optional light secondary row under the main bar
+//   .tk-header-brand        — logo / product name
+//   .tk-header-nav          — <nav> holding the links
+//   .tk-header-nav-link     — link (`-content` icon slots, `-label`)
+//   .tk-header-actions      — end-aligned group (search, actions, avatar)
+//   .tk-header-action       — icon button (`-indicator` status dot)
+//   .tk-header-menu-toggle  — hamburger, shown only while the nav is collapsed
+//
+// State/variant attributes:
+//   data-size    — small | base | large (root): bar height, link padding,
+//                  action size
+//   data-type    — basic | distributed (root): main-bar layout
+//   data-sticky  — root sticks to the top of its scroll container
+//   data-state   — open | closed (root, nav, toggle; Spar): collapsed menu
+//   data-variant — basic | pill (nav), primary | info (action)
+//   data-active  — current link (Spar, with aria-current="page")
+//   data-rounded — circular action
+//
+// The header is a size container: below the `lg` breakpoint (1248px) the
+// main-bar nav collapses behind `.tk-header-menu-toggle` and opens as a panel
+// under the bar. The bar height is published as `--tk-header-bar-height` for
+// layouts that offset content (e.g. a sticky sidebar under a sticky header).
+
+@use '../abstracts/mixins' as mixins;
+
+$collapse-below: 1248px; // primitives/shared/breakpoint.json › lg
+$compact-below: 600px; // primitives/shared/breakpoint.json › sm
+
+@mixin header {
+  --tk-header-bar-height: var(--spacing-16xl);
+  --tk-header-padding-inline: var(--spacing-15xl);
+  --tk-header-link-h-padding: var(--header-links-basic-base-h-padding);
+  --tk-header-link-v-padding: var(--header-links-basic-base-v-padding);
+  --tk-header-pill-h-padding: var(--header-links-pill-base-h-padding);
+  --tk-header-pill-v-padding: var(--header-links-pill-base-v-padding);
+  --tk-header-action-padding: var(--header-elements-base-full-padding);
+
+  container: tk-header / inline-size;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  box-sizing: border-box;
+  background: var(--static-light);
+  box-shadow: var(--effect-1-default-base);
+  color: var(--text-darkest);
+  font-family: var(--family-body, 'tk-text', sans-serif);
+
+  &[data-size='small'] {
+    --tk-header-bar-height: var(--spacing-14xl);
+    --tk-header-link-h-padding: var(--header-links-basic-small-h-padding);
+    --tk-header-link-v-padding: var(--header-links-basic-small-v-padding);
+    --tk-header-pill-h-padding: var(--header-links-pill-small-h-padding);
+    --tk-header-pill-v-padding: var(--header-links-pill-small-v-padding);
+    --tk-header-action-padding: var(--header-elements-small-full-padding);
+  }
+
+  &[data-size='large'] {
+    // 72px: no spacing primitive between 16xl (64) and 20xl (80).
+    --tk-header-bar-height: calc(var(--spacing-16xl) + var(--spacing-m-base));
+    --tk-header-link-h-padding: var(--header-links-basic-large-h-padding);
+    --tk-header-link-v-padding: var(--header-links-basic-large-v-padding);
+    --tk-header-pill-h-padding: var(--header-links-pill-large-h-padding);
+    --tk-header-pill-v-padding: var(--header-links-pill-large-v-padding);
+    --tk-header-action-padding: var(--header-elements-large-full-padding);
+  }
+
+  &[data-sticky] {
+    position: sticky;
+    inset-block-start: 0;
+  }
+}
+
+@mixin header-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8xl);
+  box-sizing: border-box;
+  padding-inline: var(--tk-header-padding-inline);
+
+  @container tk-header (width < #{$collapse-below}) {
+    padding-inline: var(--spacing-12xl);
+  }
+
+  @container tk-header (width < #{$compact-below}) {
+    gap: var(--spacing-m-base);
+    padding-inline: var(--spacing-4xl);
+  }
+}
+
+@mixin header-bar {
+  @include header-row;
+
+  position: relative;
+  min-block-size: var(--tk-header-bar-height);
+  border-block-end: 1px solid var(--border-light);
+
+  // Distributed: brand and actions take equal shares so the middle child
+  // (nav or search) sits in the centre of the bar.
+  .tk-header[data-type='distributed'] & > .tk-header-brand,
+  .tk-header[data-type='distributed'] & > .tk-header-actions {
+    flex: 1 1 0;
+  }
+
+  .tk-header[data-type='distributed'] & > .tk-header-actions {
+    margin-inline-start: 0;
+  }
+
+  @container tk-header (width < #{$collapse-below}) {
+    > .tk-header-nav {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--spacing-xs);
+      padding: var(--spacing-m-base) var(--spacing-12xl);
+      background: var(--static-light);
+      border-block-end: 1px solid var(--border-light);
+      box-shadow: var(--effect-1-default-base);
+
+      &[data-state='closed'] {
+        display: none;
+      }
+    }
+
+    > .tk-header-nav .tk-header-nav-link {
+      justify-content: flex-start;
+    }
+
+    // The underline marks the active link in a row; in the stacked menu the
+    // pill background reads better.
+    > .tk-header-nav[data-variant='basic'] .tk-header-nav-link[data-active] {
+      background: var(--background-lightest);
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  @container tk-header (width < #{$compact-below}) {
+    > .tk-header-nav {
+      padding-inline: var(--spacing-4xl);
+    }
+  }
+}
+
+@mixin header-top-bar {
+  @include header-row;
+
+  justify-content: flex-end;
+  min-block-size: var(--spacing-12xl);
+  background: var(--neutral-900);
+  color: var(--static-white);
+}
+
+@mixin header-sub-bar {
+  @include header-row;
+
+  padding-block: var(--spacing-m-base);
+  background: var(--background-lightest);
+  border-block-end: 1px solid var(--border-light);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@mixin header-brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-m-base);
+  color: inherit;
+  text-decoration: none;
+
+  img,
+  svg {
+    display: block;
+    block-size: var(--spacing-6xl);
+    inline-size: auto;
+  }
+}
+
+@mixin header-nav {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--spacing-xs);
+  min-inline-size: 0;
+
+  .tk-header-sub-bar > & {
+    align-self: center;
+  }
+}
+
+@mixin header-nav-link {
+  @include mixins.host-button-reset;
+
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--header-links-basic-base-content-gap);
+  padding: var(--tk-header-link-v-padding) var(--tk-header-link-h-padding);
+  border: 1px solid transparent;
+  border-radius: var(--radius-m-base);
+  color: var(--text-base);
+  font-size: var(--desktop-body-s-size);
+  font-weight: 400;
+  line-height: var(--desktop-body-s-line-height);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
+
+  @include mixins.focus-ring(inset 0 0 0 1px var(--states-info-base));
+
+  &:hover {
+    background: var(--background-lightest);
+    color: var(--text-darkest);
+  }
+
+  // Basic: underline flush with the bottom of the bar.
+  .tk-header-nav[data-variant='basic'] &[data-active] {
+    color: var(--text-darkest);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: var(--tk-header-link-h-padding);
+      inset-block-end: calc((var(--tk-header-bar-height) - 100%) / -2);
+      block-size: 2px;
+      border-radius: var(--radius-full) var(--radius-full) 0 0;
+      background: var(--primary-base);
+    }
+  }
+
+  .tk-header-nav[data-variant='basic'] &[data-active]:hover {
+    background: transparent;
+  }
+
+  // Pill: padded, the active link a bordered brand-coloured pill.
+  .tk-header-nav[data-variant='pill'] & {
+    padding: var(--tk-header-pill-v-padding) var(--tk-header-pill-h-padding);
+  }
+
+  .tk-header-nav[data-variant='pill'] &[data-active] {
+    border-color: var(--border-light);
+    background: var(--background-lightest);
+    color: var(--primary-base);
+  }
+}
+
+@mixin header-nav-link-content {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+
+  svg {
+    inline-size: var(--header-links-basic-base-icon-size);
+    block-size: var(--header-links-basic-base-icon-size);
+  }
+}
+
+@mixin header-nav-link-label {
+  display: inline-flex;
+}
+
+@mixin header-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-l);
+  margin-inline-start: auto;
+}
+
+@mixin icon-button {
+  @include mixins.host-button-reset;
+
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-m-base);
+  color: var(--icon-darkest);
+  cursor: pointer;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
+
+  @include mixins.focus-ring(inset 0 0 0 1px var(--states-info-base));
+
+  &:hover {
+    background: var(--background-lightest);
+  }
+
+  @include mixins.disabled-state {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .tk-header-top-bar & {
+    color: var(--icon-lightest);
+
+    &:hover {
+      background: color-mix(in srgb, var(--static-white) 12%, transparent);
+    }
+  }
+}
+
+@mixin header-action {
+  @include icon-button;
+
+  padding: var(--tk-header-action-padding);
+
+  svg {
+    display: block;
+    inline-size: var(--header-links-basic-base-icon-size);
+    block-size: var(--header-links-basic-base-icon-size);
+  }
+
+  &[data-rounded] {
+    border-radius: var(--radius-full);
+  }
+
+  // An avatar fills the action edge to edge, as in the design's user menu.
+  &:has(> .tk-avatar) {
+    padding: 0;
+  }
+
+  &[data-state='open'],
+  &[aria-pressed='true'],
+  &[aria-expanded='true'] {
+    border-color: var(--border-light);
+    background: var(--background-lightest);
+    color: var(--primary-base);
+  }
+
+  &[data-variant='info'][data-state='open'],
+  &[data-variant='info'][aria-pressed='true'],
+  &[data-variant='info'][aria-expanded='true'] {
+    color: var(--states-info-dark);
+  }
+}
+
+@mixin header-action-indicator {
+  position: absolute;
+  inset-block-start: var(--tk-header-action-padding);
+  inset-inline-end: var(--tk-header-action-padding);
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: var(--radius-full);
+  background: var(--primary-base);
+  box-shadow: 0 0 0 1px var(--static-light);
+  pointer-events: none;
+}
+
+@mixin header-menu-toggle {
+  @include icon-button;
+
+  padding: var(--spacing-m-base);
+
+  svg {
+    display: block;
+    inline-size: var(--spacing-6xl);
+    block-size: var(--spacing-6xl);
+  }
+
+  @container tk-header (width >= #{$collapse-below}) {
+    display: none;
+  }
+}
