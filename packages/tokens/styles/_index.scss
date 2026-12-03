@@ -38,6 +38,7 @@
 @use 'recipes/rating';
 @use 'recipes/select';
 @use 'recipes/sidebar';
+@use 'recipes/sign';
 @use 'recipes/skeleton';
 @use 'recipes/slider';
 @use 'recipes/spinner';
@@ -496,6 +497,10 @@
 
 .tk-empty-state-actions {
   @include empty-state.empty-state-actions;
+}
+
+.tk-sign {
+  @include sign.sign;
 }
 
 .tk-sidebar {
