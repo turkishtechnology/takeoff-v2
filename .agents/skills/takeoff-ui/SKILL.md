@@ -106,12 +106,13 @@ dial) · `takeoff-toggle-button-group` · `takeoff-upload` (file control: browse
 trigger, dropzone, per-file list) · `takeoff-field` (form-field wrapper: label,
 description, and error context for nested controls)
 
-**Navigation & disclosure:** `takeoff-accordion` · `takeoff-breadcrumb` ·
-`takeoff-context-menu` (right-click / long-press menu at the pointer) ·
-`takeoff-dropdown` · `takeoff-header` (top app bar: brand, nav links, search,
-actions; collapses to a menu) · `takeoff-pagination` · `takeoff-sidebar`
-(app-shell side navigation: groups, submenus, collapsible rail) ·
-`takeoff-stepper` · `takeoff-tabs`
+**Navigation & disclosure:** `takeoff-accordion` · `takeoff-app-shell` (page
+frame: header, sidebar and main content; the sidebar becomes a drawer on narrow
+screens) · `takeoff-breadcrumb` · `takeoff-context-menu` (right-click /
+long-press menu at the pointer) · `takeoff-dropdown` · `takeoff-header` (top app
+bar: brand, nav links, search, actions; collapses to a menu) ·
+`takeoff-pagination` · `takeoff-sidebar` (app-shell side navigation: groups,
+submenus, collapsible rail) · `takeoff-stepper` · `takeoff-tabs`
 
 **Feedback & status:** `takeoff-alert` · `takeoff-avatar` (picture with
 initials/icon fallback, status badge, `+N` group) · `takeoff-badge` ·
