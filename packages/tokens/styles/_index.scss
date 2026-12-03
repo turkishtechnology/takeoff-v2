@@ -37,6 +37,7 @@
 @use 'recipes/radio';
 @use 'recipes/rating';
 @use 'recipes/select';
+@use 'recipes/sidebar';
 @use 'recipes/skeleton';
 @use 'recipes/slider';
 @use 'recipes/spinner';
@@ -495,6 +496,50 @@
 
 .tk-empty-state-actions {
   @include empty-state.empty-state-actions;
+}
+
+.tk-sidebar {
+  @include sidebar.sidebar;
+}
+
+.tk-sidebar-header {
+  @include sidebar.sidebar-header;
+}
+
+.tk-sidebar-search {
+  @include sidebar.sidebar-search;
+}
+
+.tk-sidebar-content {
+  @include sidebar.sidebar-content;
+}
+
+.tk-sidebar-group {
+  @include sidebar.sidebar-group;
+}
+
+.tk-sidebar-group-label {
+  @include sidebar.sidebar-group-label;
+}
+
+.tk-sidebar-item {
+  @include sidebar.sidebar-item;
+}
+
+.tk-sidebar-submenu {
+  @include sidebar.sidebar-submenu;
+}
+
+.tk-sidebar-submenu-trigger {
+  @include sidebar.sidebar-submenu-trigger;
+}
+
+.tk-sidebar-submenu-content {
+  @include sidebar.sidebar-submenu-content;
+}
+
+.tk-sidebar-footer {
+  @include sidebar.sidebar-footer;
 }
 
 .tk-flight-loader {

@@ -60,6 +60,7 @@ When writing or reviewing UI code here, follow the rules below.
 | `Radio`             | Any single-choice form control: cabin/seat/plan/payment pickers, exclusive option lists.                                                                                                     |
 | `Rating`            | Review and satisfaction scores, feedback forms, showing an average score.                                                                                                                    |
 | `Select`            | Single-choice dropdown pickers where you want a styled, portalled listbox instead of a native `<select>`.                                                                                    |
+| `Sidebar`           | The persistent primary navigation of an app or admin shell — the left-hand menu of dashboards, back-office tools, portals.                                                                   |
 | `Skeleton`          | First-load placeholders for content whose layout you already know — cards, list rows, avatars, text lines, table cells.                                                                      |
 | `Slider`            | Any bounded numeric selection where dragging beats typing — volume, brightness, temperature, zoom, a price/date range filter, gradient stops.                                                |
 | `Spinner`           | Show ongoing, indeterminate activity (fetching, saving, processing) where progress is unknown.                                                                                               |

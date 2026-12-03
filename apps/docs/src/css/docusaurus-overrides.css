@@ -739,8 +739,9 @@ p {
 }
 
 /* Links (structural — color flexes per mode via --ifm-link-color). Tiles and other
-   link-shaped components opt out with `data-plain-link`. */
-.theme-doc-markdown a:not(.card):not([class*='button']):not([data-plain-link]) {
+   link-shaped components opt out with `data-plain-link`; Sidebar items are
+   links styled by their own recipe. */
+.theme-doc-markdown a:not(.card):not([class*='button']):not([data-plain-link]):not(.tk-sidebar-item) {
   text-decoration: none;
   border-bottom: 1px dashed color-mix(in srgb, var(--ifm-link-color, var(--primary-base)) 45%, transparent);
   transition:
@@ -748,7 +749,7 @@ p {
     border-color 150ms ease;
 }
 
-.theme-doc-markdown a:not(.card):not([class*='button']):not([data-plain-link]):hover {
+.theme-doc-markdown a:not(.card):not([class*='button']):not([data-plain-link]):not(.tk-sidebar-item):hover {
   border-bottom-color: currentColor;
 }
 

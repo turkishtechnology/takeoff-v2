@@ -42,6 +42,7 @@ export {
   Radio,
   Rating,
   Select,
+  Sidebar,
   Skeleton,
   Slider,
   Spinner,
