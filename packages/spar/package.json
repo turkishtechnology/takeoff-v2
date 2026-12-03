@@ -98,6 +98,11 @@
       "import": "./dist/select.mjs",
       "require": "./dist/select.cjs"
     },
+    "./sidebar": {
+      "types": "./dist/sidebar.d.ts",
+      "import": "./dist/sidebar.mjs",
+      "require": "./dist/sidebar.cjs"
+    },
     "./switch": {
       "types": "./dist/switch.d.ts",
       "import": "./dist/switch.mjs",
@@ -177,6 +182,9 @@
       ],
       "select": [
         "./dist/select.d.ts"
+      ],
+      "sidebar": [
+        "./dist/sidebar.d.ts"
       ],
       "switch": [
         "./dist/switch.d.ts"

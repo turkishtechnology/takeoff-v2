@@ -1,0 +1,625 @@
+---
+title: Sidebar
+description:
+  Side navigation for an application shell, with grouped items, nested submenus,
+  a search row, header and footer bands, and a collapsible icon rail.
+sidebar_label: Sidebar
+slug: /components/sidebar
+---
+
+import LiveCode from '@site/src/components/LiveCode';
+import {
+  Avatar,
+  Input,
+  ReactSparDemoRoot,
+  Sidebar,
+} from '@site/src/components/ReactSparDocs';
+import { ApiBadge } from '@site/src/components/ApiBadge';
+import { AirplaneIconOutlinedRounded } from '@takeoff-icons/react/airplane';
+import { CalendarIconOutlinedRounded } from '@takeoff-icons/react/calendar';
+import { ChartBarIconOutlinedRounded } from '@takeoff-icons/react/chart-bar';
+import { DashboardIconOutlinedRounded } from '@takeoff-icons/react/dashboard';
+import { GearIconOutlinedRounded } from '@takeoff-icons/react/gear';
+import { InfoIconOutlinedRounded } from '@takeoff-icons/react/info';
+import { MailIconOutlinedRounded } from '@takeoff-icons/react/mail';
+import { SearchIconOutlinedRounded } from '@takeoff-icons/react/search';
+import { TicketIconOutlinedRounded } from '@takeoff-icons/react/ticket';
+import { UserGroupIconOutlinedRounded } from '@takeoff-icons/react/user-group';
+
+export const sidebarScope = {
+  Avatar,
+  Input,
+  Sidebar,
+  AirplaneIconOutlinedRounded,
+  CalendarIconOutlinedRounded,
+  ChartBarIconOutlinedRounded,
+  DashboardIconOutlinedRounded,
+  GearIconOutlinedRounded,
+  InfoIconOutlinedRounded,
+  MailIconOutlinedRounded,
+  SearchIconOutlinedRounded,
+  TicketIconOutlinedRounded,
+  UserGroupIconOutlinedRounded,
+};
+
+<!-- prettier-ignore-start -->
+
+export const playgroundDemo = String.raw`
+function PlaygroundDemo() {
+  const [current, setCurrent] = React.useState('dashboard');
+  const link = id => ({
+    href: '#' + id,
+    current: current === id,
+    onClick: event => {
+      event.preventDefault();
+      setCurrent(id);
+    },
+  });
+
+  return (
+    <div style={{ height: 640 }}>
+      <Sidebar>
+        <Sidebar.Header>
+          {({ collapsed }) => (
+            <>
+              {collapsed ? null : <span className="font-semibold">Takeoff</span>}
+              <Sidebar.Trigger />
+            </>
+          )}
+        </Sidebar.Header>
+        <Sidebar.Search>
+          <Input size="small">
+            <Input.Prefix>
+              <SearchIconOutlinedRounded />
+            </Input.Prefix>
+            <Input.Field aria-label="Search" placeholder="Search" />
+          </Input>
+        </Sidebar.Search>
+        <Sidebar.Content>
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>Main</Sidebar.GroupLabel>
+            <Sidebar.Item {...link('dashboard')} startContent={<DashboardIconOutlinedRounded />}>
+              Dashboard
+            </Sidebar.Item>
+            <Sidebar.Item {...link('flights')} startContent={<AirplaneIconOutlinedRounded />}>
+              Flights
+            </Sidebar.Item>
+            <Sidebar.Submenu defaultOpen>
+              <Sidebar.SubmenuTrigger startContent={<TicketIconOutlinedRounded />}>
+                Bookings
+              </Sidebar.SubmenuTrigger>
+              <Sidebar.SubmenuContent>
+                <Sidebar.Item {...link('upcoming')}>Upcoming</Sidebar.Item>
+                <Sidebar.Item {...link('past')}>Past</Sidebar.Item>
+                <Sidebar.Item {...link('cancelled')}>Cancelled</Sidebar.Item>
+              </Sidebar.SubmenuContent>
+            </Sidebar.Submenu>
+            <Sidebar.Item {...link('calendar')} startContent={<CalendarIconOutlinedRounded />}>
+              Calendar
+            </Sidebar.Item>
+          </Sidebar.Group>
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>Workspace</Sidebar.GroupLabel>
+            <Sidebar.Item {...link('reports')} startContent={<ChartBarIconOutlinedRounded />}>
+              Reports
+            </Sidebar.Item>
+            <Sidebar.Item {...link('team')} startContent={<UserGroupIconOutlinedRounded />}>
+              Team
+            </Sidebar.Item>
+            <Sidebar.Item {...link('messages')} startContent={<MailIconOutlinedRounded />} endContent="12">
+              Messages
+            </Sidebar.Item>
+          </Sidebar.Group>
+        </Sidebar.Content>
+        <Sidebar.Footer type="divided">
+          <Sidebar.Item {...link('settings')} startContent={<GearIconOutlinedRounded />}>
+            Settings
+          </Sidebar.Item>
+        </Sidebar.Footer>
+      </Sidebar>
+    </div>
+  );
+}
+
+render(<PlaygroundDemo />);
+`;
+
+export const collapsedDemo = String.raw`
+function CollapsedDemo() {
+  const [collapsed, setCollapsed] = React.useState(true);
+
+  return (
+    <div className="flex w-full items-start gap-6" style={{ height: 480 }}>
+      <Sidebar collapsed={collapsed} onCollapsedChange={setCollapsed}>
+        <Sidebar.Header>
+          <Sidebar.Trigger />
+        </Sidebar.Header>
+        <Sidebar.Content>
+          <Sidebar.Group>
+            <Sidebar.Item href="#dashboard" current startContent={<DashboardIconOutlinedRounded />}>
+              Dashboard
+            </Sidebar.Item>
+            <Sidebar.Item href="#flights" startContent={<AirplaneIconOutlinedRounded />}>
+              Flights
+            </Sidebar.Item>
+            <Sidebar.Submenu>
+              <Sidebar.SubmenuTrigger startContent={<TicketIconOutlinedRounded />}>
+                Bookings
+              </Sidebar.SubmenuTrigger>
+              <Sidebar.SubmenuContent>
+                <Sidebar.Item href="#upcoming">Upcoming</Sidebar.Item>
+                <Sidebar.Item href="#past">Past</Sidebar.Item>
+              </Sidebar.SubmenuContent>
+            </Sidebar.Submenu>
+          </Sidebar.Group>
+          <Sidebar.Group>
+            <Sidebar.Item href="#reports" startContent={<ChartBarIconOutlinedRounded />}>
+              Reports
+            </Sidebar.Item>
+            <Sidebar.Item href="#team" startContent={<UserGroupIconOutlinedRounded />}>
+              Team
+            </Sidebar.Item>
+          </Sidebar.Group>
+        </Sidebar.Content>
+      </Sidebar>
+      <span>{collapsed ? 'collapsed' : 'expanded'}</span>
+    </div>
+  );
+}
+
+render(<CollapsedDemo />);
+`;
+
+export const sizeDemo = String.raw`
+<div className="flex w-full flex-wrap items-start gap-6" style={{ height: 260 }}>
+  {['small', 'base', 'large'].map(size => (
+    <Sidebar key={size} size={size} aria-label={size + ' sidebar'}>
+      <Sidebar.Content>
+        <Sidebar.Group>
+          <Sidebar.GroupLabel>{size}</Sidebar.GroupLabel>
+          <Sidebar.Item href="#dashboard" current startContent={<DashboardIconOutlinedRounded />}>
+            Dashboard
+          </Sidebar.Item>
+          <Sidebar.Item href="#flights" startContent={<AirplaneIconOutlinedRounded />}>
+            Flights
+          </Sidebar.Item>
+        </Sidebar.Group>
+      </Sidebar.Content>
+    </Sidebar>
+  ))}
+</div>
+`;
+
+export const bandTypeDemo = String.raw`
+<div className="flex w-full flex-wrap items-start gap-6">
+  {['basic', 'divided', 'light', 'dark', 'primary'].map(type => (
+    <div key={type} style={{ height: 300 }}>
+      <Sidebar aria-label={type + ' sidebar'}>
+        <Sidebar.Header type={type}>
+          <span className="font-semibold">{type}</span>
+          <Sidebar.Trigger />
+        </Sidebar.Header>
+        <Sidebar.Content>
+          <Sidebar.Group>
+            <Sidebar.Item href="#dashboard" startContent={<DashboardIconOutlinedRounded />}>
+              Dashboard
+            </Sidebar.Item>
+          </Sidebar.Group>
+        </Sidebar.Content>
+        <Sidebar.Footer type={type}>
+          <div className="flex items-center gap-3">
+            <Avatar name="Ada Lovelace" size="small" />
+            <span>Ada Lovelace</span>
+          </div>
+        </Sidebar.Footer>
+      </Sidebar>
+    </div>
+  ))}
+</div>
+`;
+
+export const statesDemo = String.raw`
+<div style={{ height: 300 }}>
+  <Sidebar aria-label="Item states">
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.Item href="#default" startContent={<DashboardIconOutlinedRounded />}>
+          Default
+        </Sidebar.Item>
+        <Sidebar.Item href="#current" current startContent={<AirplaneIconOutlinedRounded />}>
+          Current page
+        </Sidebar.Item>
+        <Sidebar.Item href="#disabled" disabled startContent={<CalendarIconOutlinedRounded />}>
+          Disabled
+        </Sidebar.Item>
+        <Sidebar.Item as="button" onClick={() => alert('Signed out')} startContent={<InfoIconOutlinedRounded />}>
+          A button item
+        </Sidebar.Item>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar>
+</div>
+`;
+
+export const labelsDemo = String.raw`
+<div style={{ height: 200 }}>
+  <Sidebar
+    labels={{
+      landmark: 'Ana menü',
+      collapse: 'Menüyü daralt',
+      expand: 'Menüyü genişlet',
+    }}
+  >
+    <Sidebar.Header>
+      <span className="font-semibold">Takeoff</span>
+      <Sidebar.Trigger />
+    </Sidebar.Header>
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.Item href="#panel" current startContent={<DashboardIconOutlinedRounded />}>
+          Panel
+        </Sidebar.Item>
+      </Sidebar.Group>
+    </Sidebar.Content>
+  </Sidebar>
+</div>
+`;
+
+<!-- prettier-ignore-end -->
+
+# Sidebar
+
+`Sidebar` is the side navigation of an application shell. It holds groups of
+items, items that disclose nested submenus, an optional search row, and header
+and footer bands for a logo, a user or a support card. It collapses to an
+icon-only rail, either on its own (uncontrolled) or driven by the layout around
+it (controlled).
+
+## Usage
+
+```tsx
+import { Sidebar } from '@takeoff-ui/react-spar';
+```
+
+```tsx
+<Sidebar>
+  <Sidebar.Header>
+    <Logo />
+    <Sidebar.Trigger />
+  </Sidebar.Header>
+  <Sidebar.Search>{/* an Input */}</Sidebar.Search>
+  <Sidebar.Content>
+    <Sidebar.Group>
+      <Sidebar.GroupLabel>Main</Sidebar.GroupLabel>
+      <Sidebar.Item href="/" current startContent={<Icon />}>
+        Dashboard
+      </Sidebar.Item>
+      <Sidebar.Submenu>
+        <Sidebar.SubmenuTrigger startContent={<Icon />}>
+          Bookings
+        </Sidebar.SubmenuTrigger>
+        <Sidebar.SubmenuContent>
+          <Sidebar.Item href="/bookings/upcoming">Upcoming</Sidebar.Item>
+        </Sidebar.SubmenuContent>
+      </Sidebar.Submenu>
+    </Sidebar.Group>
+  </Sidebar.Content>
+  <Sidebar.Footer>{/* user, support card */}</Sidebar.Footer>
+</Sidebar>
+```
+
+`Sidebar.Item` renders a link (`<a>`) by default. Pass your router's link
+component through `as` (for example `as={NextLink}`), or `as="button"` for an
+action.
+
+## Playground
+
+<LiveCode
+  code={playgroundDemo}
+  noInline
+  previewMinHeight={680}
+  previewWrapper={ReactSparDemoRoot}
+  scope={sidebarScope}
+/>
+
+## Collapsed
+
+`Sidebar.Trigger` collapses the sidebar to a rail that keeps only the
+`startContent` of each item. Labels stay in the accessibility tree, the search
+row hides, and group labels give way to dividers. Pressing a submenu trigger on
+the rail expands the sidebar and opens that submenu.
+
+`collapsed` / `onCollapsedChange` are a controlled pair, and `defaultCollapsed`
+starts an uncontrolled sidebar collapsed. The root emits `data-state`
+(`expanded` | `collapsed`) and `data-collapsed`.
+
+<LiveCode
+  code={collapsedDemo}
+  editable={false}
+  noInline
+  previewMinHeight={520}
+  previewWrapper={ReactSparDemoRoot}
+  scope={sidebarScope}
+/>
+
+### Width
+
+The sidebar is `248px` wide and `80px` collapsed. A layout can read or change
+both through the `--tk-sidebar-expanded-width` and
+`--tk-sidebar-collapsed-width` custom properties, set on the sidebar or any
+ancestor. Give the sidebar a height (for example the full viewport) and its
+content scrolls between the header and the footer.
+
+## Size
+
+`size` scales the padding and gap of every item: `small`, `base` (the default)
+or `large`.
+
+<LiveCode
+  code={sizeDemo}
+  editable={false}
+  previewMinHeight={300}
+  previewWrapper={ReactSparDemoRoot}
+  scope={sidebarScope}
+/>
+
+## Header and footer bands
+
+`Sidebar.Header` and `Sidebar.Footer` take a `type`: `basic` (the default),
+`divided` (a border toward the content), `light` (a light band), `dark` or
+`primary` (a filled band with light content). Both accept a function of
+`{ collapsed }` as children, to show a smaller logo or only an avatar on the
+rail.
+
+<LiveCode
+  code={bandTypeDemo}
+  editable={false}
+  previewMinHeight={340}
+  previewWrapper={ReactSparDemoRoot}
+  scope={sidebarScope}
+/>
+
+## Item states
+
+`current` marks the page the user is on (`aria-current="page"`). `disabled`
+takes a link out of the tab order and cancels its clicks; on a `button` it sets
+the native `disabled` attribute. `endContent` holds a count or a badge and hides
+on the rail.
+
+<LiveCode
+  code={statesDemo}
+  editable={false}
+  previewMinHeight={340}
+  previewWrapper={ReactSparDemoRoot}
+  scope={sidebarScope}
+/>
+
+## Labels
+
+`labels` names the landmark and the trigger in both states, merged per key over
+provider `defaultProps.labels`. An explicit `aria-label` on the root or the
+trigger wins.
+
+<LiveCode
+  code={labelsDemo}
+  editable={false}
+  previewMinHeight={240}
+  previewWrapper={ReactSparDemoRoot}
+  scope={sidebarScope}
+/>
+
+## Accessibility & Keyboard
+
+- The root is a `<nav>` landmark named by `labels.landmark` (`"Sidebar"`).
+- `Sidebar.Trigger` is a button with `aria-expanded` and `aria-controls`
+  pointing at the sidebar. Its name switches between `labels.collapse` and
+  `labels.expand`.
+- `Sidebar.Group` is a `role="group"`, named by its `Sidebar.GroupLabel` when it
+  has one.
+- The current item carries `aria-current="page"`.
+- `Sidebar.SubmenuTrigger` is a disclosure button with `aria-expanded`, and
+  `aria-controls` while open.
+- On the rail, item labels are visually hidden but still name each item.
+- <kbd>Tab</kbd> moves through the items in order. While focus is on an item,
+  <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> move to the next or previous item
+  and <kbd>Home</kbd> / <kbd>End</kbd> to the first or last, skipping disabled
+  ones. Focus does not wrap.
+- <kbd>Enter</kbd> follows a link; <kbd>Enter</kbd> or <kbd>Space</kbd> presses
+  a button item or a submenu trigger.
+
+## API Reference
+
+{/* api-tables:start (generated by apps/docs/scripts/generate-api-mdx.mjs - do not edit by hand) */}
+
+### Sidebar {#sidebar}
+
+#### Props {#sidebar-props}
+
+| Name                                  | Type                                                                              | Default | Description                                                                               |
+| ------------------------------------- | --------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />         | <code>React.ReactNode</code>                                                      | -       | The sidebar parts.                                                                        |
+| <ApiBadge label="size" />             | <code><a href="#sidebar-td-sidebarsize">SidebarSize</a></code>                    | 'base'  | Size of the items. Emitted as `data-size`.                                                |
+| <ApiBadge label="labels" />           | <code>Partial&lt;<a href="#sidebar-td-sidebarlabels">SidebarLabels</a>&gt;</code> | -       | Per-key overrides of the user-facing strings, merged over provider `defaultProps.labels`. |
+| <ApiBadge label="collapsed" />        | <code>boolean</code>                                                              | -       | Controlled collapsed state.                                                               |
+| <ApiBadge label="defaultCollapsed" /> | <code>boolean</code>                                                              | false   | Initial collapsed state when uncontrolled.                                                |
+| <ApiBadge label="className" />        | <code>string</code>                                                               | -       | Appends custom classes to the root slot of this part.                                     |
+
+#### Events {#sidebar-events}
+
+| Name                                   | Type                                         | Default | Description                                               |
+| -------------------------------------- | -------------------------------------------- | ------- | --------------------------------------------------------- |
+| <ApiBadge label="onCollapsedChange" /> | <code>(collapsed: boolean) =&gt; void</code> | -       | Fires once per collapsed-state change, controlled or not. |
+
+#### Data attributes {#sidebar-data-attributes}
+
+| Attribute                                       | Applied when     | Purpose                                                                              |
+| ----------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------ |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always           | Stable selector for wrapper styling on the root slot.                                |
+| <ApiBadge label="data-size" />                  | Always           | Reflects the resolved `size` (`small` \| `base` \| `large`). Emitted by the wrapper. |
+| <ApiBadge label="data-state" />                 | Always           | `expanded` or `collapsed`. Emitted by Spar.                                          |
+| <ApiBadge label="data-collapsed" />             | While collapsed. | Theme hook for the icon rail. Emitted by Spar.                                       |
+
+### Sidebar.Header {#sidebar-header}
+
+#### Props {#sidebar-header-props}
+
+| Name                           | Type                                                                   | Default | Description                                           |
+| ------------------------------ | ---------------------------------------------------------------------- | ------- | ----------------------------------------------------- |
+| <ApiBadge label="children" />  | <code>React.ReactNode</code>                                           | -       | Content, or a function of `{ collapsed }`.            |
+| <ApiBadge label="type" />      | <code><a href="#sidebar-td-sidebarbandtype">SidebarBandType</a></code> | 'basic' | Band style. Emitted as `data-type`.                   |
+| <ApiBadge label="className" /> | <code>string</code>                                                    | -       | Appends custom classes to the root slot of this part. |
+
+#### Data attributes {#sidebar-header-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                                                                                        |
+| ----------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot.                                                          |
+| <ApiBadge label="data-type" />                  | Always       | Reflects the resolved `type` (`basic` \| `divided` \| `light` \| `dark` \| `primary`). Emitted by the wrapper. |
+
+### Sidebar.Trigger {#sidebar-trigger}
+
+#### Data attributes {#sidebar-trigger-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                                            |
+| ----------------------------------------------- | ------------ | ------------------------------------------------------------------ |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot.              |
+| <ApiBadge label="data-state" />                 | Always       | `expanded` or `collapsed`, mirroring the sidebar. Emitted by Spar. |
+
+### Sidebar.Search {#sidebar-search}
+
+#### Data attributes {#sidebar-search-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Sidebar.Content {#sidebar-content}
+
+#### Data attributes {#sidebar-content-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Sidebar.Group {#sidebar-group}
+
+#### Data attributes {#sidebar-group-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Sidebar.GroupLabel {#sidebar-group-label}
+
+#### Data attributes {#sidebar-group-label-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Sidebar.Item {#sidebar-item}
+
+#### Props {#sidebar-item-props}
+
+| Name                              | Type                         | Default | Description                                                                                                                                       |
+| --------------------------------- | ---------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />     | <code>React.ReactNode</code> | -       | The label. Visually hidden while collapsed, where it stays the accessible name.                                                                   |
+| <ApiBadge label="startContent" /> | <code>React.ReactNode</code> | -       | Content before the label, typically an icon. Stays visible while collapsed.                                                                       |
+| <ApiBadge label="endContent" />   | <code>React.ReactNode</code> | -       | Content after the label, such as a badge or a chevron. Hidden while collapsed.                                                                    |
+| <ApiBadge label="disabled" />     | <code>boolean</code>         | false   | Disables the item. A `button` gets `disabled`; any other element gets `aria-disabled`, leaves the tab order, loses its `href` and cancels clicks. |
+| <ApiBadge label="current" />      | <code>boolean</code>         | false   | Marks the item as the current page (`aria-current="page"`).                                                                                       |
+| <ApiBadge label="className" />    | <code>string</code>          | -       | Appends custom classes to the root slot of this part.                                                                                             |
+
+#### Data attributes {#sidebar-item-data-attributes}
+
+| Attribute                                                | Applied when                | Purpose                                                                            |
+| -------------------------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" />          | Always                      | Stable selector for wrapper styling on the root slot.                              |
+| <ApiBadge label="data-slot=&quot;start-content&quot;" /> | When `startContent` is set. | Stable selector for the `start-content` slot.                                      |
+| <ApiBadge label="data-slot=&quot;label&quot;" />         | Always                      | Stable selector for the `label` slot.                                              |
+| <ApiBadge label="data-slot=&quot;end-content&quot;" />   | When `endContent` is set.   | Stable selector for the `end-content` slot.                                        |
+| <ApiBadge label="data-current" />                        | When `current` is true.     | Theme hook for the current page, alongside `aria-current="page"`. Emitted by Spar. |
+| <ApiBadge label="data-disabled" />                       | When `disabled` is true.    | Theme hook for the disabled item. Emitted by Spar.                                 |
+
+### Sidebar.Submenu {#sidebar-submenu}
+
+#### Props {#sidebar-submenu-props}
+
+| Name                             | Type                                                                                      | Default | Description                                                |
+| -------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------- |
+| <ApiBadge label="children" />    | <code>React.ReactNode</code>                                                              | -       | A `Sidebar.SubmenuTrigger` and a `Sidebar.SubmenuContent`. |
+| <ApiBadge label="classNames" />  | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                             |
+| <ApiBadge label="slotProps" />   | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                         |
+| <ApiBadge label="disabled" />    | <code>boolean</code>                                                                      | false   | Whether the collapsible is disabled                        |
+| <ApiBadge label="open" />        | <code>boolean</code>                                                                      | -       | Controlled open state                                      |
+| <ApiBadge label="defaultOpen" /> | <code>boolean</code>                                                                      | false   | Default open state for uncontrolled usage                  |
+| <ApiBadge label="className" />   | <code>string</code>                                                                       | -       | Appends custom classes to the root slot of this part.      |
+
+#### Events {#sidebar-submenu-events}
+
+| Name                              | Type                                    | Default | Description                            |
+| --------------------------------- | --------------------------------------- | ------- | -------------------------------------- |
+| <ApiBadge label="onOpenChange" /> | <code>(open: boolean) =&gt; void</code> | -       | Callback fired when open state changes |
+
+#### Data attributes {#sidebar-submenu-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Sidebar.SubmenuTrigger {#sidebar-submenu-trigger}
+
+#### Props {#sidebar-submenu-trigger-props}
+
+| Name                              | Type                                                                                                                                                             | Default | Description                                                                 |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------- |
+| <ApiBadge label="children" />     | <code>React.ReactNode &#124; ((state: <a href="#sidebar-td-sidebarsubmenutriggerrenderprops">SidebarSubmenuTriggerRenderProps</a>) =&gt; React.ReactNode)</code> | -       | Content, or a function of the disclosure state.                             |
+| <ApiBadge label="startContent" /> | <code>React.ReactNode</code>                                                                                                                                     | -       | Content before the label, typically an icon. Stays visible while collapsed. |
+| <ApiBadge label="className" />    | <code>string</code>                                                                                                                                              | -       | Appends custom classes to the root slot of this part.                       |
+
+#### Data attributes {#sidebar-submenu-trigger-data-attributes}
+
+| Attribute                                                | Applied when                  | Purpose                                                                               |
+| -------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" />          | Always                        | Stable selector for wrapper styling on the root slot.                                 |
+| <ApiBadge label="data-slot=&quot;start-content&quot;" /> | When `startContent` is set.   | Stable selector for the `start-content` slot.                                         |
+| <ApiBadge label="data-slot=&quot;label&quot;" />         | Always                        | Stable selector for the `label` slot.                                                 |
+| <ApiBadge label="data-slot=&quot;indicator&quot;" />     | Always                        | Stable selector for the `indicator` slot.                                             |
+| <ApiBadge label="data-state" />                          | Always                        | `open` or `closed` (always `closed` while the sidebar is collapsed). Emitted by Spar. |
+| <ApiBadge label="data-disabled" />                       | When the submenu is disabled. | Theme hook for the disabled trigger. Emitted by Spar.                                 |
+
+### Sidebar.SubmenuContent {#sidebar-submenu-content}
+
+#### Data attributes {#sidebar-submenu-content-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Sidebar.Footer {#sidebar-footer}
+
+#### Props {#sidebar-footer-props}
+
+| Name                           | Type                                                                   | Default | Description                                           |
+| ------------------------------ | ---------------------------------------------------------------------- | ------- | ----------------------------------------------------- |
+| <ApiBadge label="children" />  | <code>React.ReactNode</code>                                           | -       | Content, or a function of `{ collapsed }`.            |
+| <ApiBadge label="type" />      | <code><a href="#sidebar-td-sidebarbandtype">SidebarBandType</a></code> | 'basic' | Band style. Emitted as `data-type`.                   |
+| <ApiBadge label="className" /> | <code>string</code>                                                    | -       | Appends custom classes to the root slot of this part. |
+
+#### Data attributes {#sidebar-footer-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                                                                                        |
+| ----------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot.                                                          |
+| <ApiBadge label="data-type" />                  | Always       | Reflects the resolved `type` (`basic` \| `divided` \| `light` \| `dark` \| `primary`). Emitted by the wrapper. |
+
+### Type Definitions {#sidebar-type-definitions}
+
+| Name                                                                                                                | Definition                                                                          |
+| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| <span id="sidebar-td-sidebarsize"><ApiBadge label="SidebarSize" /></span>                                           | <code>'small' &#124; 'base' &#124; 'large'</code>                                   |
+| <span id="sidebar-td-sidebarlabels"><ApiBadge label="SidebarLabels" /></span>                                       | <code>&#123; landmark: string; collapse: string; expand: string &#125;</code>       |
+| <span id="sidebar-td-sidebarbandtype"><ApiBadge label="SidebarBandType" /></span>                                   | <code>'basic' &#124; 'divided' &#124; 'light' &#124; 'dark' &#124; 'primary'</code> |
+| <span id="sidebar-td-sidebarsubmenutriggerrenderprops"><ApiBadge label="SidebarSubmenuTriggerRenderProps" /></span> | <code>&#123; isOpen: boolean; disabled: boolean &#125;</code>                       |
+
+{/* api-tables:end */}
