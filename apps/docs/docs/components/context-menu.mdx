@@ -1,0 +1,372 @@
+---
+title: ContextMenu
+description:
+  An action menu opened by right-click, touch long-press or Shift+F10 on an
+  area, placed at the pointer, with Dropdown's items and look.
+sidebar_label: ContextMenu
+sidebar_position: 5
+slug: /components/context-menu
+---
+
+import LiveCode from '@site/src/components/LiveCode';
+import {
+  ContextMenu,
+  ReactSparDemoRoot,
+} from '@site/src/components/ReactSparDocs';
+import { ApiBadge } from '@site/src/components/ApiBadge';
+import { ActionShareIconOutlinedRounded } from '@takeoff-icons/react/action-share';
+import { BinIconOutlinedRounded } from '@takeoff-icons/react/bin';
+import { CopyIconOutlinedRounded } from '@takeoff-icons/react/copy';
+
+export const contextMenuScope = {
+  ActionShareIconOutlinedRounded,
+  BinIconOutlinedRounded,
+  ContextMenu,
+  CopyIconOutlinedRounded,
+};
+
+{/* prettier-ignore-start */}
+
+export const playgroundDemo = String.raw`
+function PlaygroundDemo() {
+  const [last, setLast] = React.useState('nothing yet');
+
+  return (
+    <div className="flex flex-col gap-3">
+      <ContextMenu>
+        <ContextMenu.Trigger className="grid h-40 place-items-center rounded-xl border border-dashed text-sm">
+          Right-click or long-press here
+        </ContextMenu.Trigger>
+        <ContextMenu.Content aria-label="Booking actions">
+          <ContextMenu.Item onSelect={() => setLast('Copy PNR')}>
+            <CopyIconOutlinedRounded /> Copy PNR
+          </ContextMenu.Item>
+          <ContextMenu.Item onSelect={() => setLast('Share')}>
+            <ActionShareIconOutlinedRounded /> Share
+          </ContextMenu.Item>
+          <ContextMenu.Separator />
+          <ContextMenu.Item onSelect={() => setLast('Cancel booking')}>
+            <BinIconOutlinedRounded /> Cancel booking
+          </ContextMenu.Item>
+        </ContextMenu.Content>
+      </ContextMenu>
+      <p className="text-sm">Last action: {last}</p>
+    </div>
+  );
+}
+
+render(<PlaygroundDemo />);
+`;
+
+export const groupsDemo = String.raw`
+function GroupsDemo() {
+  return (
+    <ContextMenu>
+      <ContextMenu.Trigger className="grid h-40 place-items-center rounded-xl border border-dashed text-sm">
+        Right-click for grouped actions
+      </ContextMenu.Trigger>
+      <ContextMenu.Content aria-label="Seat actions">
+        <ContextMenu.Group>
+          <ContextMenu.Label>Seat</ContextMenu.Label>
+          <ContextMenu.Item>Select seat</ContextMenu.Item>
+          <ContextMenu.Item disabled>Upgrade (sold out)</ContextMenu.Item>
+        </ContextMenu.Group>
+        <ContextMenu.Group>
+          <ContextMenu.Label>Passenger</ContextMenu.Label>
+          <ContextMenu.Viewport>
+            {['Assign to Ada', 'Assign to Can', 'Assign to Deniz', 'Assign to Ece', 'Assign to Mert', 'Assign to Selin', 'Assign to Zeynep'].map(label => (
+              <ContextMenu.Item key={label}>{label}</ContextMenu.Item>
+            ))}
+          </ContextMenu.Viewport>
+        </ContextMenu.Group>
+      </ContextMenu.Content>
+    </ContextMenu>
+  );
+}
+
+render(<GroupsDemo />);
+`;
+
+export const sizesDemo = String.raw`
+function SizesDemo() {
+  return (
+    <div className="grid gap-3 sm:grid-cols-3">
+      {['small', 'base', 'large'].map(size => (
+        <ContextMenu key={size} size={size}>
+          <ContextMenu.Trigger className="grid h-24 place-items-center rounded-xl border border-dashed text-sm">
+            {size}
+          </ContextMenu.Trigger>
+          <ContextMenu.Content aria-label={size + ' menu'}>
+            <ContextMenu.Item>Copy</ContextMenu.Item>
+            <ContextMenu.Item>Share</ContextMenu.Item>
+          </ContextMenu.Content>
+        </ContextMenu>
+      ))}
+    </div>
+  );
+}
+
+render(<SizesDemo />);
+`;
+
+export const keyboardDemo = String.raw`
+function KeyboardDemo() {
+  return (
+    <ContextMenu>
+      <ContextMenu.Trigger className="flex flex-wrap gap-2">
+        {['TK 1981', 'TK 2140', 'TK 0033'].map(flight => (
+          <button key={flight} type="button" className="rounded-lg border px-3 py-2 text-sm">
+            {flight}
+          </button>
+        ))}
+      </ContextMenu.Trigger>
+      <ContextMenu.Content aria-label="Flight actions">
+        <ContextMenu.Item>Track flight</ContextMenu.Item>
+        <ContextMenu.Item>Add to calendar</ContextMenu.Item>
+      </ContextMenu.Content>
+    </ContextMenu>
+  );
+}
+
+render(<KeyboardDemo />);
+`;
+
+export const controlledDemo = String.raw`
+function ControlledDemo() {
+  const [open, setOpen] = React.useState(false);
+
+  return (
+    <div className="flex flex-col gap-3">
+      <ContextMenu open={open} onOpenChange={setOpen}>
+        <ContextMenu.Trigger className="grid h-32 place-items-center rounded-xl border border-dashed text-sm">
+          Right-click here
+        </ContextMenu.Trigger>
+        <ContextMenu.Content aria-label="Actions">
+          <ContextMenu.Item>Rename</ContextMenu.Item>
+          <ContextMenu.Item>Duplicate</ContextMenu.Item>
+        </ContextMenu.Content>
+      </ContextMenu>
+      <p className="text-sm">Open: {String(open)}</p>
+    </div>
+  );
+}
+
+render(<ControlledDemo />);
+`;
+
+{/* prettier-ignore-end */}
+
+# ContextMenu
+
+`ContextMenu` opens an action menu where the user right-clicks, holds a touch,
+or presses <kbd>Shift</kbd>+<kbd>F10</kbd> / the ContextMenu key inside an area.
+It shares everything else with [Dropdown](/docs/components/dropdown): the same
+keyboard model, the same item parts and the same look. Behavior comes from the
+headless Spar `ContextMenu` primitive.
+
+## Usage
+
+```tsx
+import { ContextMenu } from '@takeoff-ui/react-spar';
+```
+
+```tsx
+<ContextMenu>
+  <ContextMenu.Trigger />
+  <ContextMenu.Content>
+    <ContextMenu.Group>
+      <ContextMenu.Label />
+      <ContextMenu.Item />
+    </ContextMenu.Group>
+    <ContextMenu.Separator />
+    <ContextMenu.Viewport>
+      <ContextMenu.Item />
+    </ContextMenu.Viewport>
+  </ContextMenu.Content>
+</ContextMenu>
+```
+
+`ContextMenu.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport` **are**
+`Dropdown.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport`: their props,
+classes (`tk-dropdown-*`) and provider theme keys (`DropdownItem`, …) are
+shared, so see the [Dropdown API](/docs/components/dropdown#api-reference) for
+them.
+
+## Playground
+
+<LiveCode
+  code={playgroundDemo}
+  noInline
+  previewMinHeight={220}
+  previewWrapper={ReactSparDemoRoot}
+  scope={contextMenuScope}
+/>
+
+## Groups, disabled items and long lists
+
+Group items under a `ContextMenu.Label`, disable the ones that do not apply, and
+wrap a long list in `ContextMenu.Viewport` to bound its height.
+
+<LiveCode
+  code={groupsDemo}
+  editable={false}
+  noInline
+  previewMinHeight={200}
+  previewWrapper={ReactSparDemoRoot}
+  scope={contextMenuScope}
+/>
+
+## Sizes
+
+<LiveCode
+  code={sizesDemo}
+  editable={false}
+  noInline
+  previewMinHeight={140}
+  previewWrapper={ReactSparDemoRoot}
+  scope={contextMenuScope}
+/>
+
+## Keyboard opening
+
+<kbd>Shift</kbd>+<kbd>F10</kbd> or the ContextMenu key opens the menu from any
+focused element inside the area, beside that element, with the first item
+highlighted. Give an area with no control of its own `tabIndex={0}` and an
+`aria-label` so keyboard users can reach it.
+
+<LiveCode
+  code={keyboardDemo}
+  editable={false}
+  noInline
+  previewMinHeight={120}
+  previewWrapper={ReactSparDemoRoot}
+  scope={contextMenuScope}
+/>
+
+## Controlled
+
+`open` / `onOpenChange` control the menu. Opening it through `open` without a
+gesture places it by the area.
+
+<LiveCode
+  code={controlledDemo}
+  editable={false}
+  noInline
+  previewMinHeight={180}
+  previewWrapper={ReactSparDemoRoot}
+  scope={contextMenuScope}
+/>
+
+## Accessibility & Keyboard
+
+- The area gets no role: it is your content. A right-click is a convention, so
+  keep every action reachable another way too (a row's own button, a toolbar).
+- The panel is `role="menu"`. There is no trigger to label it, so name it with
+  `aria-label` on `ContextMenu.Content`.
+- Opening with the pointer focuses the panel without highlighting an item; the
+  first arrow key highlights one. Closing returns focus to the element that had
+  it before the menu opened.
+- A touch or pen press held still for 500 ms opens the menu (iOS fires no
+  `contextmenu` event); the area sets `-webkit-touch-callout: none` so iOS shows
+  no callout of its own.
+- `disabled` on the root stops the area from opening the menu and leaves the
+  browser's own menu in place.
+
+| Key                                           | Behavior                                                        |
+| --------------------------------------------- | --------------------------------------------------------------- |
+| <kbd>Shift</kbd>+<kbd>F10</kbd> / ContextMenu | Open from focus inside the area; highlight the first item.      |
+| <kbd>↓</kbd> / <kbd>↑</kbd>                   | Next / previous enabled item; wraps.                            |
+| <kbd>Home</kbd> / <kbd>End</kbd>              | First / last enabled item.                                      |
+| <kbd>Enter</kbd> / <kbd>Space</kbd>           | Select the highlighted item.                                    |
+| <kbd>Esc</kbd>                                | Close and return focus.                                         |
+| <kbd>Tab</kbd>                                | Kept inside a modal menu (the default); closes a non-modal one. |
+| Characters                                    | Typeahead to the matching item.                                 |
+
+:::info Consumer event handlers are composed with Spar's
+
+An `onContextMenu`, `onPointerDown` or `onKeyDown` on `ContextMenu.Trigger` runs
+_before_ the built-in handler. Call `event.preventDefault()` in it to keep the
+menu closed for that event — for example to let the browser's own menu through
+on a text selection.
+
+:::
+
+## API Reference
+
+{/* api-tables:start (generated by apps/docs/scripts/generate-api-mdx.mjs - do not edit by hand) */}
+
+### ContextMenu {#context-menu}
+
+See
+[Spar ContextMenu docs](https://v2.takeoffui.com/headless/docs/Components/ContextMenu)
+for primitive behavior.
+
+#### Props {#context-menu-props}
+
+| Name                               | Type                                                                        | Default | Description                                                                                                                                                      |
+| ---------------------------------- | --------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />      | <code>React.ReactNode</code>                                                | -       | Component content                                                                                                                                                |
+| <ApiBadge label="size" />          | <code><a href="#context-menu-td-contextmenusize">ContextMenuSize</a></code> | 'base'  | Size scale for the menu content and items.                                                                                                                       |
+| <ApiBadge label="id" />            | <code>string</code>                                                         | -       | Custom base ID for ARIA relationships. If not provided, one will be generated automatically. Sub-element IDs are derived as `${id}-trigger` and `${id}-content`. |
+| <ApiBadge label="disabled" />      | <code>boolean</code>                                                        | false   | Disables all dropdown menu triggers (prevents opening)                                                                                                           |
+| <ApiBadge label="open" />          | <code>boolean</code>                                                        | -       | Controlled open state                                                                                                                                            |
+| <ApiBadge label="defaultOpen" />   | <code>boolean</code>                                                        | false   | Uncontrolled default open state                                                                                                                                  |
+| <ApiBadge label="modal" />         | <code>boolean</code>                                                        | true    | Whether menu is modal (focus trapped)                                                                                                                            |
+| <ApiBadge label="closeOnSelect" /> | <code>boolean</code>                                                        | true    | Whether to close the menu after an item is selected                                                                                                              |
+
+#### Events {#context-menu-events}
+
+| Name                              | Type                                    | Default | Description                      |
+| --------------------------------- | --------------------------------------- | ------- | -------------------------------- |
+| <ApiBadge label="onOpenChange" /> | <code>(open: boolean) =&gt; void</code> | -       | Callback when open state changes |
+
+### ContextMenu.Trigger {#context-menu-trigger}
+
+#### Data attributes {#context-menu-trigger-data-attributes}
+
+| Attribute                                       | Applied when                         | Purpose                                                        |
+| ----------------------------------------------- | ------------------------------------ | -------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always                               | Stable selector for wrapper styling on the root slot.          |
+| <ApiBadge label="data-state" />                 | Always                               | `open` while the menu is open, else `closed`. Emitted by Spar. |
+| <ApiBadge label="data-disabled" />              | When `disabled` is true on the root. | The area does not open the menu. Emitted by Spar.              |
+
+### ContextMenu.Content {#context-menu-content}
+
+#### Props {#context-menu-content-props}
+
+| Name                            | Type                                                                                      | Default       | Description                                                                |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -             |                                                                            |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -             | Per-slot class name overrides.                                             |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -             | Per-slot HTML attribute overrides.                                         |
+| <ApiBadge label="side" />       | <code><a href="#context-menu-td-side">Side</a></code>                                     | 'right'       | Side of the anchor point the panel opens on                                |
+| <ApiBadge label="align" />      | <code><a href="#context-menu-td-align">Align</a></code>                                   | 'start'       | Alignment against the anchor point                                         |
+| <ApiBadge label="container" />  | <code>HTMLElement &#124; null</code>                                                      | document.body | Portal container element. Content is portaled to document.body by default. |
+| <ApiBadge label="sideOffset" /> | <code>number</code>                                                                       | 2             | Distance in pixels between the panel and the anchor point                  |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -             |                                                                            |
+
+#### Events {#context-menu-content-events}
+
+| Name                                      | Type                                           | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ----------------------------------------- | ---------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="onEscapeKeyDown" />      | <code>(event: KeyboardEvent) =&gt; void</code> | -       | Fired when Escape is pressed while the menu is open, before the menu acts on the key. Receives the native keyboard event; call `preventDefault()` on it to keep the menu open.                                                                                                                                                                                                                                                                          |
+| <ApiBadge label="onPointerDownOutside" /> | <code>(event: PointerEvent) =&gt; void</code>  | -       | Fired on a pointer press outside the menu and its trigger, before the menu closes. Call `preventDefault()` on the event to keep the menu open.                                                                                                                                                                                                                                                                                                          |
+| <ApiBadge label="onFocusOutside" />       | <code>(event: FocusEvent) =&gt; void</code>    | -       | Fired when focus moves outside the menu and its trigger. Receives a cancelable `focusoutside` `FocusEvent` dispatched on the newly focused element (native `focusin` is not cancelable); `event.target` is the element that received focus. A non-modal menu closes afterwards — call `preventDefault()` to keep it open. A modal menu (the default) stays open and pulls focus back to its first item — `preventDefault()` skips that focus recapture. |
+
+#### Data attributes {#context-menu-content-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                                                                         |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot.                                           |
+| <ApiBadge label="data-size" />                  | Always       | Reflects the resolved `ContextMenu.size` for menu item sizing.                                  |
+| <ApiBadge label="data-side" />                  | Always       | The side of the anchor point the panel was placed on after collision handling. Emitted by Spar. |
+
+### Type Definitions {#context-menu-type-definitions}
+
+| Name                                                                                   | Definition                                                      |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| <span id="context-menu-td-contextmenusize"><ApiBadge label="ContextMenuSize" /></span> | <code>'small' &#124; 'base' &#124; 'large'</code>               |
+| <span id="context-menu-td-side"><ApiBadge label="Side" /></span>                       | <code>'top' &#124; 'right' &#124; 'bottom' &#124; 'left'</code> |
+| <span id="context-menu-td-align"><ApiBadge label="Align" /></span>                     | <code>'start' &#124; 'center' &#124; 'end'</code>               |
+
+{/* api-tables:end */}

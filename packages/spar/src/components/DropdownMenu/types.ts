@@ -2,7 +2,22 @@ import type { ElementType, ReactNode, SyntheticEvent, RefObject } from 'react';
 import type { Side, Align, PolymorphicProps } from '../../types';
 import type { ButtonOwnProps } from '../Button/types';
 
-export type DropdownMenuFocusStrategy = 'first' | 'last' | 'none';
+/**
+ * What takes focus when the menu opens: the first or last item, the panel itself (`content`,
+ * nothing highlighted), or nothing (`none`).
+ * @internal
+ */
+export type DropdownMenuFocusStrategy = 'first' | 'last' | 'content' | 'none';
+
+/**
+ * A positioning reference for the menu panel other than its trigger: an element, or a virtual
+ * element such as a zero-size rect at the pointer.
+ * @internal
+ */
+export interface DropdownMenuAnchor {
+  getBoundingClientRect: () => { x: number; y: number; width: number; height: number; top: number; right: number; bottom: number; left: number };
+  contextElement?: Element;
+}
 
 /**
  * Render props provided to DropdownMenuTrigger children function
@@ -116,6 +131,12 @@ export interface DropdownMenuContentOwnProps {
   align?: Align;
 
   /**
+   * Distance in pixels between the panel and its trigger (or anchor point)
+   * @defaultValue 8
+   */
+  sideOffset?: number;
+
+  /**
    * Portal container element. Content is portaled to document.body by default.
    * @defaultValue document.body
    */
@@ -227,6 +248,11 @@ export interface DropdownMenuContextValue {
   triggerRef: RefObject<HTMLElement | null>;
   arrowRef: RefObject<Element | null>;
   closeMenu: (options?: { focusTrigger?: boolean }) => void;
+  /**
+   * Positioning reference that replaces the trigger (a context menu's pointer point). While set,
+   * the panel is not labelled by the trigger and swallows `contextmenu` events.
+   */
+  anchor: DropdownMenuAnchor | null;
 }
 
 /**

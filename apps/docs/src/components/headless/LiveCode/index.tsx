@@ -14,6 +14,7 @@ import {
   Breadcrumb,
   Carousel,
   Collapsible,
+  ContextMenu,
   Dialog,
   DropdownMenu,
   Field,
@@ -27,6 +28,7 @@ import {
   Toast,
   Toaster,
   ToggleGroup,
+  OtpInput,
   createToaster,
   // Simple components
   Button,
@@ -145,6 +147,7 @@ export const LiveCode = ({ code, cssCode }: LiveCodeProps) => {
       Breadcrumb,
       Carousel,
       Collapsible,
+      ContextMenu,
       Dialog,
       DropdownMenu,
       Field,
@@ -158,6 +161,7 @@ export const LiveCode = ({ code, cssCode }: LiveCodeProps) => {
       Toast,
       Toaster,
       ToggleGroup,
+      OtpInput,
       createToaster,
       // Simple components
       Button,

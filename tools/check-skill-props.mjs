@@ -55,7 +55,7 @@ const BASELINE = {
   accordion: ['onBeforeMatch', 'startContent'],
   breadcrumb: ['rel', 'target'],
   checkbox: ['autoFocus', 'form'],
-  dialog: ['container', 'finalFocus', 'forceMount', 'initialFocus', 'onCloseAutoFocus', 'onEscapeKeyDown', 'onInteractOutside', 'onOpenAutoFocus', 'onPointerDownOutside'],
+  dialog: ['container', 'finalFocus', 'forceMount', 'onCloseAutoFocus', 'onEscapeKeyDown', 'onInteractOutside', 'onOpenAutoFocus', 'onPointerDownOutside'],
   drawer: ['container', 'onCloseAutoFocus', 'onEscapeKeyDown', 'onInteractOutside', 'onOpenAutoFocus', 'onPointerDownOutside'],
   dropdown: ['align', 'disabled', 'onEscapeKeyDown', 'onFocusOutside', 'onPointerDownOutside', 'side'],
   input: ['autoFocus'],

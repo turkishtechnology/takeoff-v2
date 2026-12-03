@@ -59,6 +59,7 @@ import {
   DialogTitleBase,
   DialogTriggerBase,
 } from './components/dialog/base';
+import { ContextMenuContentBase, ContextMenuTriggerBase } from './components/context-menu/base';
 import { DividerBase } from './components/divider/base';
 import {
   DrawerBase,
@@ -82,6 +83,7 @@ import {
   DropdownTriggerBase,
   DropdownViewportBase,
 } from './components/dropdown/base';
+import { EmptyStateActionsBase, EmptyStateBase, EmptyStateDescriptionBase, EmptyStateIconBase, EmptyStateTitleBase } from './components/empty-state/base';
 import { FieldBase, FieldDescriptionBase, FieldErrorMessageBase, FieldLabelBase } from './components/field/base';
 import {
   InputBase,
@@ -143,6 +145,7 @@ import {
 } from './components/pagination/base';
 import { PopoverArrowBase, PopoverCloseBase, PopoverContentBase, PopoverDescriptionBase, PopoverHeaderBase, PopoverTriggerBase } from './components/popover/base';
 import { ToggleButtonGroupBase, ToggleButtonGroupItemBase } from './components/toggle-button-group/base';
+import { OtpInputBase, OtpInputGroupBase, OtpInputSeparatorBase, OtpInputSlotBase } from './components/otp-input/base';
 import { RadioBase, RadioIndicatorBase, RadioItemBase, RadioLabelBase } from './components/radio/base';
 import { TooltipArrowBase, TooltipContentBase, TooltipDescriptionBase, TooltipHeaderBase, TooltipTriggerBase } from './components/tooltip/base';
 import { SkeletonBase } from './components/skeleton/base';
@@ -255,6 +258,8 @@ export const slotClassRegistry = {
   dialogBody: { slots: DialogBodyBase.classes },
   dialogFooter: { slots: DialogFooterBase.classes },
   dialogClose: { slots: DialogCloseBase.classes },
+  contextMenuTrigger: { slots: ContextMenuTriggerBase.classes },
+  contextMenuContent: { slots: ContextMenuContentBase.classes },
   divider: { slots: DividerBase.classes },
   drawer: { slots: DrawerBase.classes },
   drawerOverlay: { slots: DrawerOverlayBase.classes },
@@ -274,6 +279,11 @@ export const slotClassRegistry = {
   dropdownLabel: { slots: DropdownLabelBase.classes },
   dropdownSeparator: { slots: DropdownSeparatorBase.classes },
   dropdownArrow: { slots: DropdownArrowBase.classes },
+  emptyState: { slots: EmptyStateBase.classes },
+  emptyStateIcon: { slots: EmptyStateIconBase.classes },
+  emptyStateTitle: { slots: EmptyStateTitleBase.classes },
+  emptyStateDescription: { slots: EmptyStateDescriptionBase.classes },
+  emptyStateActions: { slots: EmptyStateActionsBase.classes },
   field: { slots: FieldBase.classes },
   fieldLabel: { slots: FieldLabelBase.classes },
   fieldDescription: { slots: FieldDescriptionBase.classes },
@@ -345,6 +355,10 @@ export const slotClassRegistry = {
   tabsList: { slots: TabsListBase.classes },
   tabsTrigger: { slots: TabsTriggerBase.classes },
   tabsContent: { slots: TabsContentBase.classes },
+  otpInput: { slots: OtpInputBase.classes },
+  otpInputGroup: { slots: OtpInputGroupBase.classes },
+  otpInputSlot: { slots: OtpInputSlotBase.classes },
+  otpInputSeparator: { slots: OtpInputSeparatorBase.classes },
   phoneInput: { slots: PhoneInputBase.classes },
   phoneInputField: { slots: PhoneInputFieldBase.classes },
   phoneInputDialCode: { slots: PhoneInputDialCodeBase.classes },

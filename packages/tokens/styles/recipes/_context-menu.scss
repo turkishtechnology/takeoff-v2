@@ -1,0 +1,20 @@
+@use 'dropdown';
+
+// ---------------------------------------------------------------------------
+// Context menu recipe
+// ---------------------------------------------------------------------------
+// The panel is the dropdown panel (same mixin, so its `data-size` scale and the
+// `.tk-dropdown-*` item rules apply); items are Dropdown's own parts.
+// State flags: Spar data attributes ([data-state], [data-disabled])
+// ---------------------------------------------------------------------------
+
+@mixin context-menu-trigger {
+  // A held touch would otherwise start a text selection under the open menu.
+  &[data-state='open'] {
+    user-select: none;
+  }
+}
+
+@mixin context-menu-content {
+  @include dropdown.dropdown-content;
+}

@@ -1,0 +1,171 @@
+---
+title: OtpInput
+description:
+  Headless one-time-code field with one box per character, paste and SMS
+  autofill, and Field integration.
+---
+
+import React from 'react';
+import LiveCode from '@site/src/components/headless/LiveCode';
+import { OtpInput } from '@turkish-technology/spar';
+
+# OtpInput
+
+A headless one-time-code field: one native `<input>` per character inside a
+`role="group"`. The value is one contiguous string. Typing fills a box and moves
+on, Backspace and Delete remove characters (later ones shift left), and a paste
+or an SMS autofill spreads across the boxes.
+
+## Live Demo
+
+<LiveCode
+  code={`<div className='otp-demo'>
+<OtpInput aria-label='Verification code' length={6} className='otp'>
+  {[0, 1, 2, 3, 4, 5].map(index => (
+    <OtpInput.Slot key={index} index={index} className='otp-slot' />
+  ))}
+</OtpInput>
+</div>`}
+cssCode={`.otp-demo .otp { display: inline-flex; gap: 8px; }
+
+.otp-demo .otp-slot { width: 40px; height: 40px; border: 1px solid #e1e4ea;
+border-radius: 8px; background: transparent; color: inherit; font-size: 16px;
+text-align: center; outline: none; }
+
+[data-theme='dark'] .otp-demo .otp-slot { border-color: #2b303b; }
+
+.otp-demo .otp-slot:focus { border-color: #335cff; }
+
+.otp-demo .otp-slot[data-filled] { border-color: #717784; } `} />
+
+## Features
+
+- ✅ One labelled `<input>` per character; `autocomplete="one-time-code"` on the
+  first box for SMS autofill
+- ✅ `numeric`, `alphanumeric` or `alphabetic`; rejected characters are dropped
+- ✅ Contiguous value: focus never rests past the first empty box
+- ✅ Paste fills from the focused box; a full-length paste replaces the value
+- ✅ `onValueComplete` fires once when the last box fills
+- ✅ Inherits `disabled` / `readOnly` / `invalid` / `required`, the label and
+  the messages from `Field`
+- ✅ `name` submits the value through a hidden input
+- ✅ Polymorphic root and boxes via `as`
+
+## Import
+
+```tsx
+import { OtpInput } from '@turkish-technology/spar';
+```
+
+## Anatomy
+
+```tsx
+<OtpInput.Root>
+  <OtpInput.Slot />
+  <OtpInput.Slot />
+</OtpInput.Root>
+```
+
+`OtpInput` and `OtpInput.Root` are the same component; `OtpInputSlot` is also
+exported on its own. `useOtpInputContext()` reads the value and length in a
+custom part.
+
+## Code Examples
+
+### Inside a Field, completing a form
+
+```tsx
+<Field>
+  <Field.Label>Verification code</Field.Label>
+  <OtpInput length={4} name="code" onValueComplete={code => verify(code)}>
+    {[0, 1, 2, 3].map(index => (
+      <OtpInput.Slot key={index} index={index} />
+    ))}
+  </OtpInput>
+  <Field.Description>We sent it to your phone.</Field.Description>
+</Field>
+```
+
+### Hidden PIN with letters
+
+```tsx
+<OtpInput aria-label="PIN" length={4} type="alphanumeric" obscure>
+  {[0, 1, 2, 3].map(index => (
+    <OtpInput.Slot key={index} index={index} />
+  ))}
+</OtpInput>
+```
+
+## API Reference
+
+### OtpInput / OtpInput.Root
+
+#### Props
+
+| Name            | Type                                          | Default            | Description                                    |
+| --------------- | --------------------------------------------- | ------------------ | ---------------------------------------------- |
+| `value?`        | `string`                                      | `undefined`        | Controlled value                               |
+| `defaultValue?` | `string`                                      | `undefined`        | Initial value for uncontrolled usage           |
+| `length?`       | `number`                                      | `6`                | Number of boxes                                |
+| `type?`         | `'numeric' \| 'alphanumeric' \| 'alphabetic'` | `'numeric'`        | Accepted characters                            |
+| `obscure?`      | `boolean`                                     | `false`            | Hides the characters (`type="password"` boxes) |
+| `placeholder?`  | `string`                                      | `undefined`        | Placeholder in every empty box                 |
+| `autoFocus?`    | `boolean`                                     | `false`            | Focuses the first box on mount                 |
+| `name?`         | `string`                                      | `undefined`        | Submits the value through a hidden input       |
+| `form?`         | `string`                                      | `undefined`        | The form the hidden input belongs to           |
+| `invalid?`      | `boolean`                                     | inherited / false  | Validation state                               |
+| `disabled?`     | `boolean`                                     | inherited / false  | Disables every box                             |
+| `required?`     | `boolean`                                     | inherited / false  | Required state                                 |
+| `readOnly?`     | `boolean`                                     | inherited / false  | Boxes stay focusable but cannot be edited      |
+| `getSlotLabel?` | `(index: number, length: number) => string`   | `Character n of m` | Accessible name of each box (0-based `index`)  |
+| `as?`           | `React.ElementType`                           | `'div'`            | Element type to render                         |
+
+#### Events
+
+| Name               | Parameters      | Description           | When Triggered                        |
+| ------------------ | --------------- | --------------------- | ------------------------------------- |
+| `onValueChange?`   | `value: string` | Reports the new value | Every change                          |
+| `onValueComplete?` | `value: string` | Reports a full code   | The value reaches `length` characters |
+
+#### HTML Attributes
+
+| Attribute         | Value                         | Purpose                    |
+| ----------------- | ----------------------------- | -------------------------- |
+| `role`            | `group`                       | Groups the boxes           |
+| `aria-labelledby` | the Field label id            | Names the group in a Field |
+| `data-complete`   | present when the code is full | Styling hook               |
+| `data-invalid`    | present when invalid          | Styling hook               |
+| `data-disabled`   | present when disabled         | Styling hook               |
+| `data-readonly`   | present when read-only        | Styling hook               |
+
+### OtpInput.Slot
+
+#### Props
+
+| Name    | Type                | Default   | Description          |
+| ------- | ------------------- | --------- | -------------------- |
+| `index` | `number`            | —         | 0-based box position |
+| `as?`   | `React.ElementType` | `'input'` | Element type         |
+
+Consumer `onKeyDown`, `onChange`, `onPaste` and `onFocus` run first;
+`preventDefault()` in `onKeyDown` or `onPaste` vetoes the built-in handling.
+
+#### HTML Attributes
+
+| Attribute          | Value                                | Purpose                          |
+| ------------------ | ------------------------------------ | -------------------------------- |
+| `aria-label`       | `getSlotLabel(index, length)`        | Names the box                    |
+| `aria-describedby` | the Field description / error id     | Reads the Field message on focus |
+| `autocomplete`     | `one-time-code` on box 1, else `off` | SMS autofill                     |
+| `inputmode`        | `numeric` or `text`                  | Mobile keyboard                  |
+| `data-filled`      | present when the box holds a value   | Styling hook                     |
+
+## Keyboard Interactions
+
+| Key                | Action                                                      |
+| ------------------ | ----------------------------------------------------------- |
+| Accepted character | Fills the focused box and moves to the next                 |
+| `Backspace`        | Removes the focused character, or the previous one if empty |
+| `Delete`           | Removes the focused character without moving                |
+| `ArrowLeft/Right`  | Previous / next box (not past the first empty one)          |
+| `Home` / `End`     | First / last reachable box                                  |

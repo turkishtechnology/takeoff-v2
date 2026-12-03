@@ -142,6 +142,50 @@ the user must use an explicit close action.
 </Dialog>
 ```
 
+### Alert dialog (confirmation)
+
+For a destructive confirm, put `role="alertdialog"` on `Dialog.Panel` — there is
+no separate AlertDialog component, and `Alert` is an inline status banner, not a
+modal. An outside press does not close an alert dialog; Escape still does. Focus
+the least destructive action with `initialFocus`, and give it a `Dialog.Title`
+plus a `Dialog.Description` with the consequence.
+
+```tsx
+import { useRef } from 'react';
+import { Dialog, Button } from '@takeoff-ui/react-spar';
+
+function DeleteBookingDialog({ onDelete }: { onDelete: () => void }) {
+  const cancelRef = useRef<HTMLButtonElement>(null);
+
+  return (
+    <Dialog>
+      <Dialog.Trigger as={Button} variant="danger">
+        Delete booking
+      </Dialog.Trigger>
+      <Dialog.Overlay />
+      <Dialog.Panel role="alertdialog" initialFocus={() => cancelRef.current!}>
+        <Dialog.Header>
+          <Dialog.Title>Delete booking?</Dialog.Title>
+        </Dialog.Header>
+        <Dialog.Body>
+          <Dialog.Description>
+            Booking TK1983 will be removed. This cannot be undone.
+          </Dialog.Description>
+        </Dialog.Body>
+        <Dialog.Footer className="flex justify-end gap-2">
+          <Dialog.Close as={Button} ref={cancelRef} variant="secondary">
+            Cancel
+          </Dialog.Close>
+          <Dialog.Close as={Button} variant="danger" onClick={onDelete}>
+            Delete booking
+          </Dialog.Close>
+        </Dialog.Footer>
+      </Dialog.Panel>
+    </Dialog>
+  );
+}
+```
+
 ### Controlled
 
 Drive open state from outside with `open` + `onOpenChange`.
@@ -206,6 +250,7 @@ Full props, events, data attributes & type definitions: see
 - `Dialog.Title` provides the accessible label; `Dialog.Description` provides
   the accessible description.
 - `Dialog.Body` provides default content spacing between header and footer.
+- `role="alertdialog"` on `Dialog.Panel`: an outside press does not close it.
 - Keyboard: Escape closes the dialog (unless `dismissible={false}`); Tab /
   Shift+Tab cycle focus within the content.
 

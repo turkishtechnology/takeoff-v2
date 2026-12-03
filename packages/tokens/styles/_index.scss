@@ -20,12 +20,15 @@
 @use 'recipes/dialog';
 @use 'recipes/divider';
 @use 'recipes/drawer';
+@use 'recipes/context-menu';
 @use 'recipes/dropdown';
 @use 'recipes/field';
+@use 'recipes/empty-state';
 @use 'recipes/flight-loader';
 @use 'recipes/globe-spinner';
 @use 'recipes/input';
 @use 'recipes/label';
+@use 'recipes/otp-input';
 @use 'recipes/phone-input';
 @use 'recipes/pagination';
 @use 'recipes/popover';
@@ -301,6 +304,14 @@
   @include dropdown.dropdown-trigger;
 }
 
+.tk-context-menu-trigger {
+  @include context-menu.context-menu-trigger;
+}
+
+.tk-context-menu-content {
+  @include context-menu.context-menu-content;
+}
+
 .tk-dropdown-content {
   @include dropdown.dropdown-content;
 }
@@ -465,6 +476,26 @@
   @include pagination.pagination;
 }
 
+.tk-empty-state {
+  @include empty-state.empty-state;
+}
+
+.tk-empty-state-icon {
+  @include empty-state.empty-state-icon;
+}
+
+.tk-empty-state-title {
+  @include empty-state.empty-state-title;
+}
+
+.tk-empty-state-description {
+  @include empty-state.empty-state-description;
+}
+
+.tk-empty-state-actions {
+  @include empty-state.empty-state-actions;
+}
+
 .tk-flight-loader {
   @include flight-loader.flight-loader;
 }
@@ -527,6 +558,22 @@
 
 .tk-radio-item {
   @include radio.radio-item;
+}
+
+.tk-otp-input {
+  @include otp-input.otp-input;
+}
+
+.tk-otp-input-group {
+  @include otp-input.otp-input-group;
+}
+
+.tk-otp-input-slot {
+  @include otp-input.otp-input-slot;
+}
+
+.tk-otp-input-separator {
+  @include otp-input.otp-input-separator;
 }
 
 .tk-rating {

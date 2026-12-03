@@ -75,11 +75,12 @@ table needs updating.
 
 | Attribute            | Value      | Scope                      | Meaning                             |
 | -------------------- | ---------- | -------------------------- | ----------------------------------- |
-| `data-complete`      | presence   | Root (Progress)            | Determinate value reached `max`     |
+| `data-complete`      | presence   | Root (Progress, OtpInput)  | Value reached `max` / `length`      |
 | `data-disabled`      | presence   | Root or Stepper item       | Component or step is disabled       |
 | `data-dragging`      | presence   | Slider thumb               | Pointer currently controls it       |
 | `data-error`         | presence   | Stepper item               | Step has an error treatment         |
 | `data-fill`          | finite-str | Rating item                | `full` / `half` / `empty` fill      |
+| `data-filled`        | presence   | OtpInput slot              | Box holds a character (Spar)        |
 | `data-focus`         | presence   | Slider thumb               | Handle holds keyboard focus         |
 | `data-indeterminate` | presence   | Root, Indicator (Progress) | Indeterminate; indicator animates   |
 | `data-invalid`       | presence   | Root                       | Component is visually invalid       |
@@ -417,6 +418,15 @@ wrapper-emitted. Recorded here per rule 10.
   paints the dot; custom `indicator` content replaces it. There is no
   `data-custom` flag mirroring that — `:empty` already says it (rule 9).
 
+### EmptyState
+
+EmptyState is **v2-owned** with no upstream Spar primitive. It adds no new
+attribute: the root carries `data-type` (the surface — `basic` | `light` |
+`divided` | `dark` | `primary`, Core's panel vocabulary shared with Calendar's
+`data-header-type` and TimePicker's `data-type`) and `data-size` (`small` |
+`base`). Gaps between parts that may be missing are resolved with `:has()` in
+the recipe, so there is no per-part presence flag (rule 9).
+
 ### Calendar
 
 Calendar is a **v2-owned, react-day-picker-backed** component with no upstream
@@ -689,6 +699,33 @@ their vocabulary (`data-invalid`, `data-disabled`, `data-mask`,
 - **`data-mask-completed` means "valid"** here: the resolver reports
   libphonenumber-js's `isValid()` as `completed`.
 - **No `data-*` of its own on `PhoneInput.DialCode`** beyond `data-slot`.
+
+### OtpInput
+
+The root wraps Spar's `OtpInput` and each box is a Spar `OtpInputSlot`, so state
+attributes are Spar-owned and not mirrored (rule 7).
+
+- **Spar emits the state:** `data-invalid`, `data-disabled`, `data-readonly` and
+  `data-complete` (presence — the value has `length` characters) on the root;
+  `data-filled` (presence) on each box that holds a character.
+- **The root carries the size:** `data-size` (`small` | `base` | `large`,
+  Input's scale); the recipe sizes the boxes through a descendant selector.
+- **No `data-*` on `OtpInput.Group` / `OtpInput.Separator`** beyond `data-slot`.
+
+### ContextMenu
+
+ContextMenu wraps Spar's `ContextMenu`, which runs `DropdownMenu`'s content and
+items, so it adds no vocabulary. Recorded here per rule 10.
+
+- **Spar emits the state:** `data-state` (`open` | `closed`) and `data-disabled`
+  on `ContextMenu.Trigger`; `data-state`, `data-side` and `data-align` on the
+  panel; `data-highlighted` / `data-disabled` on items. Not mirrored (rule 7).
+- **`data-size` is re-emitted on `ContextMenu.Content`** (Dropdown precedent):
+  the panel is portalled away from the state-only root, and the shared
+  `dropdown-content` recipe sizes the items from it.
+- **Items keep Dropdown's hooks.** `ContextMenu.Item` is `Dropdown.Item`, so it
+  carries `tk-dropdown-item` and its attributes; there is no
+  `tk-context-menu-item`.
 
 ### ToggleButtonGroup
 

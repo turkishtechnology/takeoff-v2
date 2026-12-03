@@ -43,6 +43,11 @@
       "import": "./dist/collapsible.mjs",
       "require": "./dist/collapsible.cjs"
     },
+    "./context-menu": {
+      "types": "./dist/context-menu.d.ts",
+      "import": "./dist/context-menu.mjs",
+      "require": "./dist/context-menu.cjs"
+    },
     "./dialog": {
       "types": "./dist/dialog.d.ts",
       "import": "./dist/dialog.mjs",
@@ -67,6 +72,11 @@
       "types": "./dist/label.d.ts",
       "import": "./dist/label.mjs",
       "require": "./dist/label.cjs"
+    },
+    "./otp-input": {
+      "types": "./dist/otp-input.d.ts",
+      "import": "./dist/otp-input.mjs",
+      "require": "./dist/otp-input.cjs"
     },
     "./pagination": {
       "types": "./dist/pagination.d.ts",
@@ -135,6 +145,9 @@
       "collapsible": [
         "./dist/collapsible.d.ts"
       ],
+      "context-menu": [
+        "./dist/context-menu.d.ts"
+      ],
       "dialog": [
         "./dist/dialog.d.ts"
       ],
@@ -149,6 +162,9 @@
       ],
       "label": [
         "./dist/label.d.ts"
+      ],
+      "otp-input": [
+        "./dist/otp-input.d.ts"
       ],
       "pagination": [
         "./dist/pagination.d.ts"
