@@ -54,6 +54,7 @@ const sidebars: SidebarsConfig = {
         'components/progress',
         'components/select',
         'components/sidebar',
+        'components/sign',
         'components/skeleton',
         'components/slider',
         'components/spinner',

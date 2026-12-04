@@ -449,6 +449,15 @@ attribute: the root carries `data-type` (the surface — `basic` | `light` |
 `base`). Gaps between parts that may be missing are resolved with `:has()` in
 the recipe, so there is no per-part presence flag (rule 9).
 
+### Sign
+
+Sign is **v2-owned** with no upstream Spar primitive. It adds no new attribute:
+the root carries `data-variant`, `data-type` (the `appearance` prop, per the
+Badge/Avatar precedent — `filled` | `filledLight` | `light` | `outlined` |
+`outlinedLight`), `data-size` (`xxsmall` … `xxlarge`, Avatar's scale) and the
+presence flag `data-rounded`. Whether the default status icon or consumer
+children fill the `icon` slot is not mirrored in an attribute (rule 9).
+
 ### Calendar
 
 Calendar is a **v2-owned, react-day-picker-backed** component with no upstream

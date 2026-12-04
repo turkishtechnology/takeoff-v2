@@ -28,6 +28,7 @@ export * from './otp-input';
 export * from './phone-input';
 export * from './pagination';
 export * from './sidebar';
+export * from './sign';
 export * from './radio';
 export * from './popover';
 export * from './progress';

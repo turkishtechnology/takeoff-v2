@@ -1,0 +1,311 @@
+---
+title: Sign
+description:
+  A compact status icon in a coloured box — four statuses with default icons,
+  twelve palette colours for your own icon, five appearances, seven sizes.
+sidebar_label: Sign
+slug: /components/sign
+---
+
+import LiveCode from '@site/src/components/LiveCode';
+import { ReactSparDemoRoot, Sign } from '@site/src/components/ReactSparDocs';
+import { ApiBadge } from '@site/src/components/ApiBadge';
+import { FlashIconFilledRounded } from '@takeoff-icons/react/flash';
+import { PlaneIconFilledRounded } from '@takeoff-icons/react/plane';
+import { StarIconFilledRounded } from '@takeoff-icons/react/star';
+
+export const signScope = {
+  Sign,
+  FlashIconFilledRounded,
+  PlaneIconFilledRounded,
+  StarIconFilledRounded,
+};
+
+{/* prettier-ignore-start */}
+
+export const playgroundDemo = String.raw`
+function PlaygroundDemo() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <Sign variant="info" />
+      <Sign variant="success" appearance="filledLight" />
+      <Sign variant="warning" appearance="outlinedLight" rounded />
+      <Sign variant="danger" appearance="light" size="large" />
+      <Sign variant="purple" appearance="filled" size="xlarge">
+        <FlashIconFilledRounded />
+      </Sign>
+    </div>
+  );
+}
+
+render(<PlaygroundDemo />);
+`;
+
+export const statusesDemo = String.raw`
+const statuses = ['info', 'success', 'warning', 'danger'];
+const appearances = ['outlined', 'light', 'outlinedLight', 'filledLight', 'filled'];
+
+function StatusesDemo() {
+  return (
+    <div className="grid gap-3" style={{ gridTemplateColumns: 'auto repeat(4, max-content)' }}>
+      {appearances.map(appearance => (
+        <React.Fragment key={appearance}>
+          <code className="self-center">{appearance}</code>
+          {statuses.map(variant => (
+            <Sign key={variant} variant={variant} appearance={appearance} />
+          ))}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+
+render(<StatusesDemo />);
+`;
+
+export const paletteDemo = String.raw`
+const palette = ['primary', 'secondary', 'neutral', 'verified', 'purple', 'cyan', 'business', 'teal', 'black'];
+const appearances = ['outlined', 'light', 'outlinedLight', 'filledLight', 'filled'];
+
+function PaletteDemo() {
+  return (
+    <div className="grid gap-3" style={{ gridTemplateColumns: 'auto repeat(9, max-content)' }}>
+      {appearances.map(appearance => (
+        <React.Fragment key={appearance}>
+          <code className="self-center">{appearance}</code>
+          {palette.map(variant => (
+            <Sign key={variant} variant={variant} appearance={appearance}>
+              <FlashIconFilledRounded />
+            </Sign>
+          ))}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+
+render(<PaletteDemo />);
+`;
+
+export const darkDemo = String.raw`
+const appearances = ['outlined', 'light', 'outlinedLight', 'filledLight', 'filled'];
+
+function DarkDemo() {
+  return (
+    <div className="flex flex-wrap items-center gap-3 rounded-lg p-6" style={{ background: 'var(--background-darkest)' }}>
+      {appearances.map(appearance => (
+        <Sign key={appearance} variant="white" appearance={appearance}>
+          <PlaneIconFilledRounded />
+        </Sign>
+      ))}
+      <Sign variant="whiteOverlay">
+        <PlaneIconFilledRounded />
+      </Sign>
+      <Sign variant="darkOverlay">
+        <PlaneIconFilledRounded />
+      </Sign>
+    </div>
+  );
+}
+
+render(<DarkDemo />);
+`;
+
+export const sizesDemo = String.raw`
+const sizes = ['xxlarge', 'xlarge', 'large', 'base', 'small', 'xsmall', 'xxsmall'];
+
+function SizesDemo() {
+  return (
+    <div className="flex flex-col gap-4">
+      {[false, true].map(rounded => (
+        <div key={String(rounded)} className="flex flex-wrap items-center gap-4">
+          {sizes.map(size => (
+            <Sign key={size} variant="success" appearance="filledLight" size={size} rounded={rounded} />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+render(<SizesDemo />);
+`;
+
+export const accessibilityDemo = String.raw`
+function AccessibilityDemo() {
+  return (
+    <ul className="flex list-none flex-col gap-3 p-0">
+      <li className="flex items-center gap-3">
+        <Sign variant="success" size="small" />
+        Payment received
+      </li>
+      <li className="flex items-center gap-3">
+        <Sign variant="primary" appearance="filledLight" size="small" aria-label="Favourite">
+          <StarIconFilledRounded />
+        </Sign>
+        IST → LHR, 14 March
+      </li>
+    </ul>
+  );
+}
+
+render(<AccessibilityDemo />);
+`;
+
+{/* prettier-ignore-end */}
+
+# Sign
+
+`Sign` is a compact icon in a coloured box. It marks a status or a category next
+to text — in a list row, a card header, an alert or a result screen. It is pure
+markup with no state or keyboard handling.
+
+## Usage
+
+```tsx
+import { Sign } from '@takeoff-ui/react-spar';
+```
+
+```tsx
+<Sign />
+```
+
+A status variant draws its own icon; for any other colour, pass the icon as
+children.
+
+## Playground
+
+<LiveCode
+  code={playgroundDemo}
+  noInline
+  previewMinHeight={120}
+  previewWrapper={ReactSparDemoRoot}
+  scope={signScope}
+/>
+
+## Statuses
+
+`info` (the default), `success`, `warning` and `danger` draw a default icon:
+info, check circle, warning triangle and alert circle. Children replace it.
+
+`appearance` picks the box: `filled` (the default) is a solid box with a light
+icon; `filledLight` a tinted box with a matching border; `outlinedLight` a light
+box with a coloured border; `light` a light box with no border; `outlined` a
+transparent box with a neutral border.
+
+<LiveCode
+  code={statusesDemo}
+  editable={false}
+  noInline
+  previewMinHeight={280}
+  previewWrapper={ReactSparDemoRoot}
+  scope={signScope}
+/>
+
+## Colours with your own icon
+
+`primary`, `secondary`, `neutral`, `verified`, `purple`, `cyan`, `business`,
+`teal` and `black` have no default icon — pass one as children. Any `svg`, icon
+component or `img` works; the box sizes it.
+
+<LiveCode
+  code={paletteDemo}
+  editable={false}
+  noInline
+  previewMinHeight={280}
+  previewWrapper={ReactSparDemoRoot}
+  scope={signScope}
+/>
+
+## On dark surfaces
+
+`white` is made for dark backgrounds and supports every appearance.
+`whiteOverlay` and `darkOverlay` are translucent boxes for photos and coloured
+surfaces; they have a single look and ignore `appearance`.
+
+<LiveCode
+  code={darkDemo}
+  editable={false}
+  noInline
+  previewMinHeight={120}
+  previewWrapper={ReactSparDemoRoot}
+  scope={signScope}
+/>
+
+## Sizes and shape
+
+`size` runs from `xxsmall` (16px) through `xsmall` (20px), `small` (24px),
+`base` (32px, the default), `large` (40px) and `xlarge` (48px) to `xxlarge`
+(64px); the icon and the corner radius scale with it. `rounded` makes the box a
+circle.
+
+<LiveCode
+  code={sizesDemo}
+  editable={false}
+  noInline
+  previewMinHeight={180}
+  previewWrapper={ReactSparDemoRoot}
+  scope={signScope}
+/>
+
+## Accessibility
+
+- A sign is decorative by default: it renders `aria-hidden="true"`, because the
+  text beside it carries the meaning (the first row below).
+- When the sign itself carries information, give it an `aria-label` (or
+  `aria-labelledby`). It then renders `role="img"` and is announced once with
+  that name (the second row).
+- The icon inside is always `aria-hidden`, so an icon's own title is never read
+  twice.
+- Colour alone should not carry the meaning: pair a status sign with text or a
+  label.
+
+<LiveCode
+  code={accessibilityDemo}
+  editable={false}
+  noInline
+  previewMinHeight={120}
+  previewWrapper={ReactSparDemoRoot}
+  scope={signScope}
+/>
+
+## API Reference
+
+{/* api-tables:start (generated by apps/docs/scripts/generate-api-mdx.mjs - do not edit by hand) */}
+
+### Sign {#sign}
+
+#### Props {#sign-props}
+
+| Name                            | Type                                                                                                                        | Default  | Description                                                                               |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                                                                | -        | The icon — an `svg`, icon component or `img`. Replaces the status variant's default icon. |
+| <ApiBadge label="variant" />    | <code><a href="#sign-td-signvariant">SignVariant</a></code>                                                                 | 'info'   | Colour. `info`, `success`, `warning` and `danger` draw a default icon.                    |
+| <ApiBadge label="appearance" /> | <code><a href="#sign-td-signappearance">SignAppearance</a></code>                                                           | 'filled' | Container treatment.                                                                      |
+| <ApiBadge label="size" />       | <code><a href="#sign-td-signsize">SignSize</a></code>                                                                       | 'base'   | Box size.                                                                                 |
+| <ApiBadge label="rounded" />    | <code>boolean</code>                                                                                                        | false    | Fully rounded (circular) box.                                                             |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;<a href="#sign-td-signslot">SignSlot</a>, string&gt;&gt;</code>                                  | -        | Per-slot class name overrides.                                                            |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;<a href="#sign-td-signslot">SignSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -        | Per-slot HTML attribute overrides.                                                        |
+| <ApiBadge label="className" />  | <code>string</code>                                                                                                         | -        | Appends custom classes to the root slot.                                                  |
+
+#### Data attributes {#sign-data-attributes}
+
+| Attribute                                       | Applied when                         | Purpose                                                                                                          |
+| ----------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always                               | Stable selector for wrapper styling on the root slot.                                                            |
+| <ApiBadge label="data-variant" />               | Always                               | Reflects the resolved `variant` prop.                                                                            |
+| <ApiBadge label="data-type" />                  | Always                               | Reflects the resolved `appearance` prop (`filled` \| `filledLight` \| `light` \| `outlined` \| `outlinedLight`). |
+| <ApiBadge label="data-size" />                  | Always                               | Reflects the resolved `size` prop (`xxsmall` … `xxlarge`).                                                       |
+| <ApiBadge label="data-rounded" />               | `rounded` is true                    | Fully rounded (circular) box.                                                                                    |
+| <ApiBadge label="data-slot=&quot;icon&quot;" /> | A default or custom icon is rendered | The `aria-hidden` icon wrapper, sized per `size`.                                                                |
+
+### Type Definitions {#sign-type-definitions}
+
+| Name                                                                         | Definition                                                                                                                                                                                                                                                                                 |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <span id="sign-td-signvariant"><ApiBadge label="SignVariant" /></span>       | <code>&#124; 'info' &#124; 'success' &#124; 'warning' &#124; 'danger' &#124; 'primary' &#124; 'secondary' &#124; 'neutral' &#124; 'verified' &#124; 'purple' &#124; 'cyan' &#124; 'business' &#124; 'teal' &#124; 'white' &#124; 'black' &#124; 'whiteOverlay' &#124; 'darkOverlay'</code> |
+| <span id="sign-td-signappearance"><ApiBadge label="SignAppearance" /></span> | <code>'filled' &#124; 'filledLight' &#124; 'light' &#124; 'outlined' &#124; 'outlinedLight'</code>                                                                                                                                                                                         |
+| <span id="sign-td-signsize"><ApiBadge label="SignSize" /></span>             | <code>'xxsmall' &#124; 'xsmall' &#124; 'small' &#124; 'base' &#124; 'large' &#124; 'xlarge' &#124; 'xxlarge'</code>                                                                                                                                                                        |
+| <span id="sign-td-signslot"><ApiBadge label="SignSlot" /></span>             | <code>'root' &#124; 'icon'</code>                                                                                                                                                                                                                                                          |
+
+{/* api-tables:end */}

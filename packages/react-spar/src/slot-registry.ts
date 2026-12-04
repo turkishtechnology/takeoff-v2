@@ -174,6 +174,7 @@ import { ToggleButtonGroupBase, ToggleButtonGroupItemBase } from './components/t
 import { OtpInputBase, OtpInputGroupBase, OtpInputSeparatorBase, OtpInputSlotBase } from './components/otp-input/base';
 import { RadioBase, RadioIndicatorBase, RadioItemBase, RadioLabelBase } from './components/radio/base';
 import { TooltipArrowBase, TooltipContentBase, TooltipDescriptionBase, TooltipHeaderBase, TooltipTriggerBase } from './components/tooltip/base';
+import { SignBase } from './components/sign/base';
 import { SkeletonBase } from './components/skeleton/base';
 import { ToastBase, ToasterBase } from './components/toast/base';
 import { RatingBase, RatingItemBase } from './components/rating/base';
@@ -370,6 +371,7 @@ export const slotClassRegistry = {
   sidebarSubmenuTrigger: { slots: SidebarSubmenuTriggerBase.classes },
   sidebarSubmenuContent: { slots: SidebarSubmenuContentBase.classes },
   sidebarFooter: { slots: SidebarFooterBase.classes },
+  sign: { slots: SignBase.classes },
   progress: { slots: ProgressBase.classes },
   progressTrack: { slots: ProgressTrackBase.classes },
   progressIndicator: { slots: ProgressIndicatorBase.classes },
