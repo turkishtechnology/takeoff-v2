@@ -97,6 +97,7 @@ deciding whether the component is a migration target or a v2-only opportunity.
 | `OtpInput`     | No v1 mapping recorded; inspect the component skill. |
 | `Popconfirm`   | No v1 mapping recorded; inspect the component skill. |
 | `Sidebar`      | No v1 mapping recorded; inspect the component skill. |
+| `SplitButton`  | No v1 mapping recorded; inspect the component skill. |
 | `TimePicker`   | No v1 mapping recorded; inspect the component skill. |
 
 <!-- END GENERATED V2 COMPONENT COVERAGE -->
