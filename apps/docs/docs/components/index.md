@@ -46,6 +46,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Pagination](/docs/components/pagination) | Moving through pages of results with page size and jump.      |
 | [Sidebar](/docs/components/sidebar)       | Side navigation with groups, submenus and a collapsible rail. |
 | [Tabs](/docs/components/tabs)             | Switching between related panels without leaving the task.    |
+| [TreeView](/docs/components/tree-view)    | Browsing, selecting and checking items in a nested hierarchy. |
 
 ## Feedback & status
 

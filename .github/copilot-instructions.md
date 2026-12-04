@@ -77,6 +77,7 @@ When writing or reviewing UI code here, follow the rules below.
 | `Toast`             | Any ephemeral, auto-dismissing notification fired imperatively (success/error/info/warning/loading, promise results, undo actions).                                                          |
 | `ToggleButtonGroup` | Switching between a few views or modes, alignment / formatting toolbars, small filter sets.                                                                                                  |
 | `Tooltip`           | Brief, non-interactive hints attached to a trigger element (button, icon).                                                                                                                   |
+| `TreeView`          | Browsing or picking from a hierarchy: a file tree, category or organisation structure, nested permissions.                                                                                   |
 | `Upload`            | Attaching files to a form, a review-then-send batch, an avatar/image picker.                                                                                                                 |
 
 ## Getting the full API

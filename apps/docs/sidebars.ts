@@ -72,6 +72,7 @@ const sidebars: SidebarsConfig = {
         'components/toast',
         'components/toggle-button-group',
         'components/tooltip',
+        'components/tree-view',
         'components/upload',
       ],
     },

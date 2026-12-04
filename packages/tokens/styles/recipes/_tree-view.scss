@@ -1,0 +1,302 @@
+@use '../abstracts/mixins' as mixins;
+
+// ---------------------------------------------------------------------------
+// Tree view recipe — the takeoff-spar TreeView compound (Figma "Tree view").
+//
+//   .tk-tree-view                      — root <ul role="tree">
+//   .tk-tree-view-item                 — <li role="treeitem">, the focus target
+//   .tk-tree-view-item-content         — the visible row
+//   .tk-tree-view-item-indicator       — expand caret (branches only)
+//   .tk-tree-view-item-spinner         — replaces the caret while children load
+//   .tk-tree-view-item-checkbox        — checkbox box (checkable trees)
+//   .tk-tree-view-item-checkbox-icon   — fill + check / dash glyph
+//   .tk-tree-view-item-icon            — consumer icon (folder, file, …)
+//   .tk-tree-view-item-label           — item text
+//   .tk-tree-view-group                — nested <ul role="group"> with guide line
+//
+// Root: data-size (small | base | large), data-type (basic | divided |
+// light), data-pointer (selected items get the brand bar). Items carry
+// Spar's data-state (open | closed, branches), data-selected, data-checked,
+// data-indeterminate, data-disabled and data-loading.
+// ---------------------------------------------------------------------------
+
+@mixin tree-view {
+  --tk-tree-view-v-padding: var(--tree-view-items-tree-base-v-padding);
+  --tk-tree-view-h-padding: var(--tree-view-items-tree-base-h-padding);
+  --tk-tree-view-gap: var(--tree-view-items-tree-base-gap);
+  --tk-tree-view-content-gap: var(--tree-view-items-tree-base-content-gap);
+  --tk-tree-view-icon-size: var(--spacing-5xl);
+  --tk-tree-view-font-size: var(--desktop-body-s-size);
+  --tk-tree-view-line-height: var(--desktop-body-s-line-height);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--tree-view-tree-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  box-sizing: border-box;
+  border-radius: var(--radius-m-base);
+  color: var(--text-dark);
+  font-family: var(--family-body, 'tk-text', sans-serif);
+  font-size: var(--tk-tree-view-font-size);
+  line-height: var(--tk-tree-view-line-height);
+
+  &[data-size='small'] {
+    --tk-tree-view-v-padding: var(--tree-view-items-tree-small-v-padding);
+    --tk-tree-view-h-padding: var(--tree-view-items-tree-small-h-padding);
+    --tk-tree-view-gap: var(--tree-view-items-tree-small-gap);
+    --tk-tree-view-content-gap: var(--tree-view-items-tree-small-content-gap);
+    --tk-tree-view-icon-size: var(--spacing-4xl);
+    --tk-tree-view-font-size: var(--desktop-body-2xs-size);
+    --tk-tree-view-line-height: var(--desktop-body-2xs-line-height);
+  }
+
+  &[data-size='large'] {
+    --tk-tree-view-v-padding: var(--tree-view-items-tree-large-v-padding);
+    --tk-tree-view-h-padding: var(--tree-view-items-tree-large-h-padding);
+    --tk-tree-view-gap: var(--tree-view-items-tree-large-gap);
+    --tk-tree-view-content-gap: var(--tree-view-items-tree-large-content-gap);
+    --tk-tree-view-font-size: var(--desktop-body-m-base-size);
+    --tk-tree-view-line-height: var(--desktop-body-m-base-line-height);
+  }
+
+  &[data-type='divided'],
+  &[data-type='light'] {
+    padding: var(--tree-view-tree-v-padding) var(--tree-view-tree-h-padding);
+    border: 1px solid var(--border-light);
+  }
+
+  &[data-type='light'] {
+    background: var(--background-lightest);
+  }
+}
+
+@mixin tree-view-item {
+  display: flex;
+  flex-direction: column;
+  outline: none;
+
+  &:focus-visible > .tk-tree-view-item-content {
+    // Transparent outline keeps a ring in forced-colors mode (see mixins.focus-ring).
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: var(--secondary-focus);
+  }
+
+  // Expanded branch.
+  &[data-state='open'] > .tk-tree-view-item-content {
+    background: var(--background-lightest);
+    color: var(--text-darkest);
+
+    .tk-tree-view-item-indicator {
+      color: var(--primary-base);
+      transform: rotate(90deg);
+    }
+  }
+
+  &[data-selected] > .tk-tree-view-item-content {
+    background: var(--primary-lightest);
+    color: var(--text-darkest);
+
+    .tk-tree-view-item-indicator,
+    .tk-tree-view-item-icon {
+      color: var(--primary-base);
+    }
+  }
+
+  .tk-tree-view[data-pointer] &[data-selected] > .tk-tree-view-item-content::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(-1 * var(--tree-view-tree-h-padding));
+    inline-size: 4px;
+    border-start-end-radius: var(--radius-xs);
+    border-end-end-radius: var(--radius-xs);
+    background: var(--primary-base);
+  }
+
+  &[data-disabled] > .tk-tree-view-item-content {
+    background: transparent;
+    color: var(--text-sub-base);
+    cursor: not-allowed;
+
+    .tk-tree-view-item-indicator,
+    .tk-tree-view-item-icon {
+      color: var(--icon-light);
+    }
+  }
+}
+
+@mixin tree-view-item-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--tk-tree-view-gap);
+  padding: var(--tk-tree-view-v-padding) var(--tk-tree-view-h-padding);
+  border-radius: var(--radius-xs);
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.15s ease-in-out,
+    color 0.15s ease-in-out;
+
+  &:where(:not([data-disabled])):hover {
+    background: var(--background-lightest);
+    color: var(--text-darkest);
+  }
+
+  // Consumer content after the indicator / checkbox sits closer together
+  // (Figma `content-gap`): icon, label, badge.
+  > .tk-tree-view-item-icon + .tk-tree-view-item-label {
+    margin-inline-start: calc(var(--tk-tree-view-content-gap) - var(--tk-tree-view-gap));
+  }
+
+  > .tk-tree-view-item-label ~ :not(.tk-tree-view-item-label) {
+    margin-inline-start: calc(var(--tk-tree-view-content-gap) - var(--tk-tree-view-gap));
+  }
+}
+
+@mixin glyph {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--tk-tree-view-icon-size);
+  block-size: var(--tk-tree-view-icon-size);
+  font-size: var(--tk-tree-view-icon-size);
+  line-height: 1;
+}
+
+@mixin tree-view-item-indicator {
+  @include glyph;
+
+  color: var(--icon-dark);
+  transition: transform 0.15s ease-in-out;
+
+  // The caret glyph is drawn inside a 24-unit box; shrink it to Figma's 20px
+  // icon frame with the triangle at its visual size.
+  svg {
+    inline-size: 0.6em;
+    block-size: 0.6em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@mixin tree-view-item-spinner {
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  border: 2px solid var(--border-light);
+  border-block-start-color: var(--primary-base);
+  border-radius: var(--radius-full);
+  box-sizing: border-box;
+  animation: tk-tree-view-spin 0.8s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 2.4s;
+  }
+}
+
+@mixin tree-view-item-checkbox {
+  @include glyph;
+
+  position: relative;
+
+  // The 16px box inside the 20px icon frame (12px in the 16px small frame).
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 10%;
+    box-sizing: border-box;
+    border: 2px solid var(--border-sub-base);
+    border-radius: var(--radius-xs);
+    background: var(--static-light);
+    transition:
+      border-color 0.15s ease-in-out,
+      background-color 0.15s ease-in-out;
+  }
+
+  &[data-checked]::before,
+  &[data-indeterminate]::before {
+    border-color: var(--states-info-light);
+  }
+
+  &[data-disabled]::before {
+    border-color: var(--background-light);
+    background: var(--background-light);
+  }
+}
+
+@mixin tree-view-item-checkbox-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 50%;
+  block-size: 50%;
+  border-radius: var(--radius-xxs);
+  background: var(--states-info-base);
+  color: var(--static-light);
+  font-size: 0.4em;
+  visibility: hidden;
+
+  .tk-tree-view-item-checkbox:is([data-checked], [data-indeterminate]) > & {
+    visibility: visible;
+  }
+
+  .tk-tree-view-item-checkbox[data-disabled] > & {
+    background: var(--background-sub-base);
+  }
+}
+
+@mixin tree-view-item-icon {
+  @include glyph;
+
+  color: inherit;
+
+  > svg {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+}
+
+@mixin tree-view-item-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin tree-view-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tree-view-tree-gap);
+  margin: var(--tree-view-tree-gap) 0 0;
+  padding: 0;
+  padding-inline-start: calc(var(--tk-tree-view-h-padding) + var(--tk-tree-view-icon-size));
+  list-style: none;
+
+  &[hidden] {
+    display: none;
+  }
+
+  // Guide line under the parent's caret.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--tk-tree-view-h-padding) + var(--tk-tree-view-icon-size) / 2);
+    border-inline-start: 1px solid var(--border-light);
+  }
+}
+
+@keyframes tk-tree-view-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
