@@ -116,7 +116,8 @@ actions; collapses to a menu) · `takeoff-pagination` · `takeoff-sidebar`
 **Feedback & status:** `takeoff-alert` · `takeoff-avatar` (picture with
 initials/icon fallback, status badge, `+N` group) · `takeoff-badge` ·
 `takeoff-chip` · `takeoff-empty-state` (illustration, title and actions where
-content is missing) · `takeoff-progress` · `takeoff-skeleton` ·
+content is missing) · `takeoff-meter-group` (several values on one segmented
+bar, with a legend or value cards) · `takeoff-progress` · `takeoff-skeleton` ·
 `takeoff-spinner` · `takeoff-tooltip` · `takeoff-toast` ·
 `takeoff-globe-spinner` (branded circular loader) · `takeoff-flight-loader`
 (branded loading card)
