@@ -8,6 +8,7 @@ export * from './ContextMenu';
 export * from './Field';
 export * from './Header';
 export * from './Label';
+export * from './MegaMenu';
 export * from './DropdownMenu';
 export * from './Radio';
 export * from './Select';

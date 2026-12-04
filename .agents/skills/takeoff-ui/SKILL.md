@@ -110,10 +110,11 @@ description, and error context for nested controls)
 **Navigation & disclosure:** `takeoff-accordion` · `takeoff-breadcrumb` ·
 `takeoff-context-menu` (right-click / long-press menu at the pointer) ·
 `takeoff-dropdown` · `takeoff-header` (top app bar: brand, nav links, search,
-actions; collapses to a menu) · `takeoff-pagination` · `takeoff-sidebar`
-(app-shell side navigation: groups, submenus, collapsible rail) ·
-`takeoff-stepper` · `takeoff-tabs` · `takeoff-tree-view` (hierarchical list:
-expand/collapse, selection, cascading checkboxes, lazy children)
+actions; collapses to a menu) · `takeoff-mega-menu` (nav whose items open large
+panels: grouped links, category sidebar, cards) · `takeoff-pagination` ·
+`takeoff-sidebar` (app-shell side navigation: groups, submenus, collapsible
+rail) · `takeoff-stepper` · `takeoff-tabs` · `takeoff-tree-view` (hierarchical
+list: expand/collapse, selection, cascading checkboxes, lazy children)
 
 **Feedback & status:** `takeoff-alert` · `takeoff-avatar` (picture with
 initials/icon fallback, status badge, `+N` group) · `takeoff-badge` ·

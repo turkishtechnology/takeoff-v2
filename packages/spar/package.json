@@ -83,6 +83,11 @@
       "import": "./dist/label.mjs",
       "require": "./dist/label.cjs"
     },
+    "./mega-menu": {
+      "types": "./dist/mega-menu.d.ts",
+      "import": "./dist/mega-menu.mjs",
+      "require": "./dist/mega-menu.cjs"
+    },
     "./otp-input": {
       "types": "./dist/otp-input.d.ts",
       "import": "./dist/otp-input.mjs",
@@ -193,6 +198,9 @@
       ],
       "label": [
         "./dist/label.d.ts"
+      ],
+      "mega-menu": [
+        "./dist/mega-menu.d.ts"
       ],
       "otp-input": [
         "./dist/otp-input.d.ts"
