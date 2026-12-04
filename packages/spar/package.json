@@ -78,6 +78,11 @@
       "import": "./dist/label.mjs",
       "require": "./dist/label.cjs"
     },
+    "./listbox": {
+      "types": "./dist/listbox.d.ts",
+      "import": "./dist/listbox.mjs",
+      "require": "./dist/listbox.cjs"
+    },
     "./otp-input": {
       "types": "./dist/otp-input.d.ts",
       "import": "./dist/otp-input.mjs",
@@ -175,6 +180,9 @@
       ],
       "label": [
         "./dist/label.d.ts"
+      ],
+      "listbox": [
+        "./dist/listbox.d.ts"
       ],
       "otp-input": [
         "./dist/otp-input.d.ts"

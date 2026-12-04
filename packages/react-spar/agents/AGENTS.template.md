@@ -55,6 +55,7 @@ on headless Spar primitives and styled with Takeoff design tokens.
 | `Header`            | The app's top bar: brand, main navigation links, search, icon actions and the user menu, with a collapsing menu on narrow screens.                                                           |
 | `Input`             | Any single-line (or `as="textarea"`) text entry — search boxes, email/password fields, numeric steppers/counters, tag/chips fields.                                                          |
 | `Label`             | You only need the label primitive — a section title, a caption, or a manual `htmlFor` association to a native control.                                                                       |
+| `Listbox`           | A choice that should stay visible — a filter panel, a destination picker inside a card, a side-by-side list of options.                                                                      |
 | `OtpInput`          | SMS / e-mail verification codes, 2FA codes, short PINs and fixed-length references.                                                                                                          |
 | `Pagination`        | Paging a list, card grid or search results whose data lives outside a `Table`.                                                                                                               |
 | `PhoneInput`        | Any phone number — sign-up, contact details, checkout, two- factor enrolment.                                                                                                                |

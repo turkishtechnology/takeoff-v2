@@ -25,6 +25,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Header](/docs/components/header)                         | The top app bar: brand, navigation, search and actions.                |
 | [Input](/docs/components/input)                           | Building text inputs with labels, affixes, icons, chips, and actions.  |
 | [Label](/docs/components/label)                           | Labeling controls, sections, and compact metadata.                     |
+| [Listbox](/docs/components/listbox)                       | Picking one or several options from a list that stays on the page.     |
 | [OtpInput](/docs/components/otp-input)                    | Entering a one-time code, one box per character.                       |
 | [PhoneInput](/docs/components/phone-input)                | Entering a phone number with its country.                              |
 | [Radio](/docs/components/radio)                           | Choosing one option from a mutually exclusive set.                     |
