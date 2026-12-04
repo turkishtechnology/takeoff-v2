@@ -59,6 +59,7 @@ on headless Spar primitives and styled with Takeoff design tokens.
 | `OtpInput`          | SMS / e-mail verification codes, 2FA codes, short PINs and fixed-length references.                                                                                                          |
 | `Pagination`        | Paging a list, card grid or search results whose data lives outside a `Table`.                                                                                                               |
 | `PhoneInput`        | Any phone number — sign-up, contact details, checkout, two- factor enrolment.                                                                                                                |
+| `Popconfirm`        | A quick, reversible action the user started on purpose (delete a row, discard a draft).                                                                                                      |
 | `Popover`           | Anchored, dismissible panels tied to a trigger (settings, quick forms, contextual info).                                                                                                     |
 | `Progress`          | Work with a known percentage — file uploads, imports, quota and storage meters, multi-item batch jobs — or a bar-shaped indeterminate treatment for a long-running task.                     |
 | `Radio`             | Any single-choice form control: cabin/seat/plan/payment pickers, exclusive option lists.                                                                                                     |

@@ -19,6 +19,7 @@ export * from './Switch';
 export * from './Tabs';
 export * from './ToggleGroup';
 export * from './Popover';
+export * from './Popconfirm';
 export * from './Dialog';
 export * from './Toast';
 export * from './Pagination';

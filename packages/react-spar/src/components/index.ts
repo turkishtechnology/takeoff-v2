@@ -30,6 +30,7 @@ export * from './phone-input';
 export * from './pagination';
 export * from './sidebar';
 export * from './radio';
+export * from './popconfirm';
 export * from './popover';
 export * from './progress';
 export * from './select';
