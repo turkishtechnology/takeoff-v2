@@ -111,6 +111,8 @@ Disclosure is closed (Spar-emitted) |
 | `data-animation`   | Root                          | `shimmer`, `none`                                                         | Loading-animation mode (Skeleton)                                         |
 | `data-orientation` | Root                          | `horizontal`, `vertical`                                                  | Axis of the component's layout or line                                    |
 | `data-placement`   | Timeline root                 | `alternate`, `start`, `end`                                               | Side of the line item content sits on                                     |
+| `data-placement`   | MegaMenu media                | `start`, `end`, `top`, `bottom`                                           | Where an image / card column sits in a mega menu panel                    |
+| `data-columns`     | MegaMenu grid                 | `1`, `2`, `3`                                                             | Number of link columns                                                    |
 | `data-thumb`       | Slider thumb                  | `min`, `max`                                                              | First / last handle of a range; middle handles carry none                 |
 | `data-track`       | Slider root                   | `normal`, `inverted`, `none`                                              | Rail fill mode: `inverted` swaps rail/fill colours, `none` drops the fill |
 | `data-tooltip`     | Slider root                   | `auto`, `always`, `never`                                                 | When the value bubble is shown (`auto` = on drag/focus)                   |
@@ -772,6 +774,32 @@ React-enhancement parts. Recorded here per rule 10.
   `data-state="open"` / `aria-expanded="true"` / `aria-pressed="true"` set by a
   `Dropdown` / `Popover` trigger or a toggle — so it adds no open attribute of
   its own.
+
+### MegaMenu
+
+MegaMenu wraps Spar's `MegaMenu` (root, list, item, trigger, content, link and a
+hover-selecting tab) and Spar `Tabs` for the panel's categories; the panel
+layout parts (sidebar, media, body, title, description, grid, group, group
+title, card) are React-enhancement. Recorded here per rule 10.
+
+- **Variant on the root:** `data-size` (`small` | `base` | `large`), re-emitted
+  on `MegaMenu.Tab` because the tab's padding is its own.
+- **Spar emits the state, not mirrored (rule 7):** `data-state` (`open` |
+  `closed`) on the root, `MegaMenu.Item`, `MegaMenu.Trigger` and
+  `MegaMenu.Content`; `data-orientation` on the root, list and content;
+  `data-disabled` on the root, item, trigger and link; `data-active` on the
+  current link (with `aria-current="page"`); Tabs' `data-state` (`active` |
+  `inactive`) on `MegaMenu.Tab`.
+- **Part variants:** `data-variant` (`basic` | `divided` | `light` | `dark` |
+  `primary`, Figma's segment / header types — the same list as Calendar's
+  `data-header-type`) on `MegaMenu.Sidebar` and `MegaMenu.GroupTitle`;
+  `data-placement` (`start` | `end` | `top` | `bottom`) on `MegaMenu.Media`;
+  `data-columns` (`1` | `2` | `3`) on `MegaMenu.Grid`.
+- **`data-position` (`start` | `end`) on a `MegaMenu.Link` `content` slot**
+  tells the icon tile from the end content (a badge); both share one slot name.
+- **`data-mega-menu-nav` (presence) is Spar's own marker** for the top-level
+  controls the list's arrow keys move between; it is behavior wiring, not a
+  styling hook.
 
 ### Onboarding
 
