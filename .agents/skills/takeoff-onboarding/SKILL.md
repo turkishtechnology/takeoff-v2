@@ -171,14 +171,15 @@ const exportRef = useRef<HTMLButtonElement>(null);
 
 ### Parts
 
-| Part                   | Prop                                          | Notes                                                   |
-| ---------------------- | --------------------------------------------- | ------------------------------------------------------- |
-| `Onboarding.Step`      | `target`, `side`, `align`                     | No / missing target → centered modal layout.            |
-| `Onboarding.Overlay`   | `padding`, `radius`, `allowTargetInteraction` | Leave it out for a non-blocking tour.                   |
-| `Onboarding.Header`    | `headerType`                                  | `basic` \| `divided` \| `light` \| `dark` \| `primary`. |
-| `Onboarding.Footer`    | `footerType`                                  | Same values as `headerType`.                            |
-| `Onboarding.Progress`  | `type`                                        | `text` \| `slider` (default) \| `dot` \| `stepper`.     |
-| `Onboarding.Prev/Next` | `variant`, `appearance`, `as`                 | Takeoff `Button` props; children may be `({ isLast })`. |
+| Part                   | Prop                                              | Notes                                                                |
+| ---------------------- | ------------------------------------------------- | -------------------------------------------------------------------- |
+| `Onboarding.Step`      | `target`, `side`, `align`                         | No / missing target → centered modal layout.                         |
+| `Onboarding.Overlay`   | `padding`, `radius`, `allowTargetInteraction`     | Leave it out for a non-blocking tour.                                |
+| `Onboarding.Header`    | `headerType`                                      | `basic` \| `divided` \| `light` \| `dark` \| `primary`.              |
+| `Onboarding.Footer`    | `footerType`                                      | Same values as `headerType`.                                         |
+| `Onboarding.Progress`  | `type`                                            | `text` \| `slider` (default) \| `dot` \| `stepper`.                  |
+| `Onboarding.Content`   | `container`, `onOpenAutoFocus`, `onEscapeKeyDown` | Portal target; `preventDefault()` keeps focus / keeps the tour open. |
+| `Onboarding.Prev/Next` | `variant`, `appearance`, `as`                     | Takeoff `Button` props; children may be `({ isLast })`.              |
 
 Full props, events, data attributes & type definitions: see
 `references/full-docs.md`.
