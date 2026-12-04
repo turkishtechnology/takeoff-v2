@@ -779,9 +779,9 @@ Onboarding wraps Spar's `Tour` parts; the header, icon, body, media, footer,
 progress and actions are React-enhancement parts. Recorded here per rule 10.
 
 - **Spar emits the placement, not mirrored (rule 7):** on `Onboarding.Content`
-  `data-state="open"`, `data-placement` (`top` | `right` | `bottom` | `left`,
-  or `center` for a step with no target, which switches the recipe to the
-  modal layout), `data-side` / `data-align` (targeted steps only) and
+  `data-state="open"`, `data-placement` (`top` | `right` | `bottom` | `left`, or
+  `center` for a step with no target, which switches the recipe to the modal
+  layout), `data-side` / `data-align` (targeted steps only) and
   `data-reference-hidden` (presence, target scrolled out of view). Timeline's
   `data-placement` is an unrelated root variant.
 - **`data-spotlight` (Semantic, presence) on `Onboarding.Overlay`** while the
@@ -801,6 +801,27 @@ progress and actions are React-enhancement parts. Recorded here per rule 10.
 - **Nav buttons** carry Spar's `data-tour-next` (plus `data-last` on the last
   step), `data-tour-prev` and `data-tour-close`, next to the Takeoff Button's
   own `data-variant` / `data-type` / `data-size`.
+
+### SplitButton
+
+SplitButton joins a react-spar `Button` (the action) and a Spar
+`DropdownMenuTrigger` drawn with Button's recipe (the toggle) under a
+`role="group"` root, so the halves reuse Button's vocabulary. Recorded here per
+rule 10.
+
+- **The root carries the group's variants:** `data-variant`, `data-size`,
+  `data-type` (`basic` | `divided` | `relaxed`, the Figma combination type) and
+  `data-appearance`. The root uses `data-appearance` because `data-type` is
+  already the combination there; the recipe needs both to pick the `basic`
+  divider colour and to collapse outlined borders.
+- **The halves re-emit Button's hooks:** `data-variant`, `data-type` (the
+  appearance, Button's mapping), `data-size`, and on the toggle
+  `data-icon-only`. Spar emits `data-disabled` / `data-loading` on the halves
+  and `data-state` on the toggle — not mirrored (rule 7). The root's
+  `data-disabled` marks a fully disabled group.
+- **`data-size` is re-emitted on `SplitButton.Content`** (Dropdown precedent):
+  the panel is portalled away from the root, and the shared `dropdown-content`
+  recipe sizes the items from it.
 
 ### ToggleButtonGroup
 
