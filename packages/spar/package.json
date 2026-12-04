@@ -143,6 +143,11 @@
       "import": "./dist/tooltip.mjs",
       "require": "./dist/tooltip.cjs"
     },
+    "./tour": {
+      "types": "./dist/tour.d.ts",
+      "import": "./dist/tour.mjs",
+      "require": "./dist/tour.cjs"
+    },
     "./package.json": "./package.json"
   },
   "typesVersions": {
@@ -224,6 +229,9 @@
       ],
       "tooltip": [
         "./dist/tooltip.d.ts"
+      ],
+      "tour": [
+        "./dist/tour.d.ts"
       ],
       "*": [
         "./dist/index.d.ts"
