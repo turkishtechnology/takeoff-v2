@@ -14,6 +14,7 @@ export * from './color-picker';
 export * from './context-menu';
 export * from './currency-input';
 export * from './drawer';
+export * from './description';
 export * from './dialog';
 export * from './divider';
 export * from './dropdown';
