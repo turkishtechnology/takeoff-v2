@@ -116,6 +116,7 @@ import {
   HeaderTopBarBase,
 } from './components/header/base';
 import { LabelBase } from './components/label/base';
+import { MeterGroupBase, MeterGroupCardsBase, MeterGroupLegendBase, MeterGroupLegendItemBase, MeterGroupRailBase } from './components/meter-group/base';
 import { ProgressBase, ProgressIndicatorBase, ProgressTrackBase, ProgressValueBase } from './components/progress/base';
 import {
   SelectArrowBase,
@@ -345,6 +346,11 @@ export const slotClassRegistry = {
   inputIncrement: { slots: InputIncrementBase.classes },
   inputChips: { slots: InputChipsBase.classes },
   label: { slots: LabelBase.classes },
+  meterGroup: { slots: MeterGroupBase.classes },
+  meterGroupRail: { slots: MeterGroupRailBase.classes },
+  meterGroupLegend: { slots: MeterGroupLegendBase.classes },
+  meterGroupLegendItem: { slots: MeterGroupLegendItemBase.classes },
+  meterGroupCards: { slots: MeterGroupCardsBase.classes },
   pagination: { slots: PaginationBase.classes },
   paginationInfo: { slots: PaginationInfoBase.classes },
   paginationPageReport: { slots: PaginationPageReportBase.classes },

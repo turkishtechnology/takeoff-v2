@@ -24,6 +24,7 @@ export * from './globe-spinner';
 export * from './header';
 export * from './input';
 export * from './label';
+export * from './meter-group';
 export * from './otp-input';
 export * from './phone-input';
 export * from './pagination';

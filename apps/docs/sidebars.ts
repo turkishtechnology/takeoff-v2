@@ -47,6 +47,7 @@ const sidebars: SidebarsConfig = {
         'components/header',
         'components/input',
         'components/label',
+        'components/meter-group',
         'components/otp-input',
         'components/phone-input',
         'components/pagination',

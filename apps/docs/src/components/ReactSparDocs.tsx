@@ -34,6 +34,7 @@ export {
   Header,
   Input,
   Label,
+  MeterGroup,
   OtpInput,
   PhoneInput,
   Pagination,

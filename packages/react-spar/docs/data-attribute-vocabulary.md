@@ -449,6 +449,27 @@ attribute: the root carries `data-type` (the surface — `basic` | `light` |
 `base`). Gaps between parts that may be missing are resolved with `:has()` in
 the recipe, so there is no per-part presence flag (rule 9).
 
+### MeterGroup
+
+MeterGroup is **v2-owned** with no upstream Spar primitive (Progress precedent).
+Recorded here per rule 10.
+
+- **Root carries the layout variants:** `data-orientation` (`horizontal` |
+  `vertical`) and `data-size` (`small` | `base` | `large` — rail thickness).
+  `MeterGroup.Legend` re-emits `data-orientation` because it also renders on its
+  own, outside a root.
+- **Item colour is `data-variant`** on each segment, legend item and card
+  (`info` | `success` | `danger` | `warning` | `purple` | `dark`) — the existing
+  semantic-colour hook, extended with Figma's two extra rail colours.
+- **`data-marker` is new** (`circle` | `square` | `line` | `icon`) on
+  `MeterGroup.LegendItem`: the marker shape, or `icon` when an icon node
+  replaces it. It is a closed set the recipe keys off, so it is a variant
+  attribute, not a presence flag.
+- **The segment size is not a data attribute.** It is a continuous share of the
+  rail, written inline as the custom property `--tk-meter-group-segment-size`;
+  the recipe applies it as `width` or `height` by orientation (the Progress
+  indicator ruling).
+
 ### Calendar
 
 Calendar is a **v2-owned, react-day-picker-backed** component with no upstream
