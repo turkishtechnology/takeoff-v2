@@ -10,6 +10,7 @@ import { useColorMode } from '@docusaurus/theme-common';
 import {
   // Compound namespace objects (for LiveCode scope)
   Accordion,
+  Anchor,
   Avatar,
   Breadcrumb,
   Carousel,
@@ -147,6 +148,7 @@ export const LiveCode = ({ code, cssCode }: LiveCodeProps) => {
       useEffect: React.useEffect,
       // Compound namespace objects
       Accordion,
+      Anchor,
       Avatar,
       Breadcrumb,
       Carousel,

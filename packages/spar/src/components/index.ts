@@ -1,5 +1,6 @@
 export * from './Breadcrumb';
 export * from './Accordion';
+export * from './Anchor';
 export * from './Avatar';
 export * from './Button';
 export * from './Carousel';

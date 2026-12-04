@@ -18,6 +18,11 @@
       "import": "./dist/accordion.mjs",
       "require": "./dist/accordion.cjs"
     },
+    "./anchor": {
+      "types": "./dist/anchor.d.ts",
+      "import": "./dist/anchor.mjs",
+      "require": "./dist/anchor.cjs"
+    },
     "./breadcrumb": {
       "types": "./dist/breadcrumb.d.ts",
       "import": "./dist/breadcrumb.mjs",
@@ -159,6 +164,9 @@
     "*": {
       "accordion": [
         "./dist/accordion.d.ts"
+      ],
+      "anchor": [
+        "./dist/anchor.d.ts"
       ],
       "breadcrumb": [
         "./dist/breadcrumb.d.ts"
