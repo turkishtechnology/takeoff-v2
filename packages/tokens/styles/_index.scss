@@ -30,6 +30,7 @@
 @use 'recipes/header';
 @use 'recipes/input';
 @use 'recipes/label';
+@use 'recipes/mega-menu';
 @use 'recipes/onboarding';
 @use 'recipes/otp-input';
 @use 'recipes/phone-input';
@@ -703,6 +704,122 @@
 
 .tk-header-menu-toggle {
   @include header.header-menu-toggle;
+}
+
+.tk-mega-menu {
+  @include mega-menu.mega-menu;
+}
+
+.tk-mega-menu-list {
+  @include mega-menu.mega-menu-list;
+}
+
+.tk-mega-menu-item {
+  @include mega-menu.mega-menu-item;
+}
+
+.tk-mega-menu-trigger {
+  @include mega-menu.mega-menu-trigger;
+}
+
+.tk-mega-menu-trigger-content {
+  @include mega-menu.mega-menu-trigger-content;
+}
+
+.tk-mega-menu-trigger-label {
+  @include mega-menu.mega-menu-trigger-label;
+}
+
+.tk-mega-menu-trigger-indicator {
+  @include mega-menu.mega-menu-trigger-indicator;
+}
+
+.tk-mega-menu-content {
+  @include mega-menu.mega-menu-content;
+}
+
+.tk-mega-menu-sidebar {
+  @include mega-menu.mega-menu-sidebar;
+}
+
+.tk-mega-menu-tabs {
+  @include mega-menu.mega-menu-tabs;
+}
+
+.tk-mega-menu-tab-list {
+  @include mega-menu.mega-menu-tab-list;
+}
+
+.tk-mega-menu-tab {
+  @include mega-menu.mega-menu-tab;
+}
+
+.tk-mega-menu-tab-content {
+  @include mega-menu.mega-menu-tab-content;
+}
+
+.tk-mega-menu-tab-label {
+  @include mega-menu.mega-menu-tab-label;
+}
+
+.tk-mega-menu-tab-indicator {
+  @include mega-menu.mega-menu-tab-indicator;
+}
+
+.tk-mega-menu-tab-panel {
+  @include mega-menu.mega-menu-tab-panel;
+}
+
+.tk-mega-menu-media {
+  @include mega-menu.mega-menu-media;
+}
+
+.tk-mega-menu-body {
+  @include mega-menu.mega-menu-body;
+}
+
+.tk-mega-menu-title {
+  @include mega-menu.mega-menu-title;
+}
+
+.tk-mega-menu-description {
+  @include mega-menu.mega-menu-description;
+}
+
+.tk-mega-menu-grid {
+  @include mega-menu.mega-menu-grid;
+}
+
+.tk-mega-menu-group {
+  @include mega-menu.mega-menu-group;
+}
+
+.tk-mega-menu-group-title {
+  @include mega-menu.mega-menu-group-title;
+}
+
+.tk-mega-menu-link {
+  @include mega-menu.mega-menu-link;
+}
+
+.tk-mega-menu-link-content {
+  @include mega-menu.mega-menu-link-content;
+}
+
+.tk-mega-menu-link-body {
+  @include mega-menu.mega-menu-link-body;
+}
+
+.tk-mega-menu-card {
+  @include mega-menu.mega-menu-card;
+}
+
+.tk-mega-menu-card-image {
+  @include mega-menu.mega-menu-card-image;
+}
+
+.tk-mega-menu-card-body {
+  @include mega-menu.mega-menu-card-body;
 }
 
 .tk-progress {
