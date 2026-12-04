@@ -30,6 +30,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Radio](/docs/components/radio)                           | Choosing one option from a mutually exclusive set.                     |
 | [Rating](/docs/components/rating)                         | Picking a score from a row of stars, hearts, dots or numbers.          |
 | [Select](/docs/components/select)                         | Choosing from a keyboard-accessible list with typeahead.               |
+| [SplitButton](/docs/components/split-button)              | A main action joined to a menu of related actions.                     |
 | [Switch](/docs/components/switch)                         | Turning a single setting on or off.                                    |
 | [TimePicker](/docs/components/time-picker)                | Picking an hour and a minute for a form or a filter.                   |
 | [ToggleButtonGroup](/docs/components/toggle-button-group) | Switching views or toggling options from a row of buttons.             |

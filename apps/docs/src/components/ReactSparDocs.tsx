@@ -47,6 +47,7 @@ export {
   Skeleton,
   Slider,
   Spinner,
+  SplitButton,
   Stepper,
   Switch,
   Table,
