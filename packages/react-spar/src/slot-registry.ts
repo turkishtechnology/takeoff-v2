@@ -155,6 +155,7 @@ import {
   MegaMenuTitleBase,
   MegaMenuTriggerBase,
 } from './components/mega-menu/base';
+import { TreeViewBase, TreeViewGroupBase, TreeViewItemBase, TreeViewItemContentBase, TreeViewItemIconBase, TreeViewItemLabelBase } from './components/tree-view/base';
 import { ProgressBase, ProgressIndicatorBase, ProgressTrackBase, ProgressValueBase } from './components/progress/base';
 import {
   SelectArrowBase,
@@ -418,6 +419,12 @@ export const slotClassRegistry = {
   megaMenuGroup: { slots: MegaMenuGroupBase.classes },
   megaMenuGroupTitle: { slots: MegaMenuGroupTitleBase.classes },
   megaMenuCard: { slots: MegaMenuCardBase.classes },
+  treeView: { slots: TreeViewBase.classes },
+  treeViewItem: { slots: TreeViewItemBase.classes },
+  treeViewItemContent: { slots: TreeViewItemContentBase.classes },
+  treeViewItemIcon: { slots: TreeViewItemIconBase.classes },
+  treeViewItemLabel: { slots: TreeViewItemLabelBase.classes },
+  treeViewGroup: { slots: TreeViewGroupBase.classes },
   input: { slots: InputBase.classes },
   inputField: { slots: InputFieldBase.classes },
   inputPrefix: { slots: InputPrefixBase.classes },

@@ -73,6 +73,11 @@
       "import": "./dist/header.mjs",
       "require": "./dist/header.cjs"
     },
+    "./tree": {
+      "types": "./dist/tree.d.ts",
+      "import": "./dist/tree.mjs",
+      "require": "./dist/tree.cjs"
+    },
     "./input": {
       "types": "./dist/input.d.ts",
       "import": "./dist/input.mjs",
@@ -192,6 +197,9 @@
       ],
       "header": [
         "./dist/header.d.ts"
+      ],
+      "tree": [
+        "./dist/tree.d.ts"
       ],
       "input": [
         "./dist/input.d.ts"

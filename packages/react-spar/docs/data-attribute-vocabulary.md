@@ -868,6 +868,25 @@ rule 10.
   the panel is portalled away from the root, and the shared `dropdown-content`
   recipe sizes the items from it.
 
+### TreeView
+
+TreeView wraps Spar's `Tree`, `TreeItem`, `TreeItemContent`,
+`TreeItemIndicator`, `TreeItemCheckbox` and `TreeGroup`; `TreeView.ItemIcon` and
+`TreeView.ItemLabel` are React-enhancement parts. Recorded here per rule 10.
+
+- **Variants on the root:** `data-size` (`small` | `base` | `large`) and
+  `data-type` (`basic` | `divided` | `light`, Core's container treatment). Parts
+  read them from the root through custom properties; nothing is duplicated onto
+  items.
+- **`data-pointer` (Semantic, presence) on the root** while `showPointer` is
+  set: selected rows draw the brand bar at their start edge.
+- **Spar emits the item state, not mirrored (rule 7):** on `TreeView.Item`,
+  `data-state` (`open` | `closed`, branches only), `data-selected`,
+  `data-checked` / `data-indeterminate` (checkable trees), `data-disabled` and
+  `data-loading` (children loading); `data-state` on the indicator and the
+  group; `data-checked` / `data-indeterminate` / `data-disabled` on the
+  checkbox; `data-disabled` on the row and the root.
+
 ### ToggleButtonGroup
 
 The group wraps Spar's `ToggleGroup` and each item is a Spar `Button` toggle, so

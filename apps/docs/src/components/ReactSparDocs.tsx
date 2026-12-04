@@ -62,6 +62,7 @@ export {
   Toaster,
   ToggleButtonGroup,
   Tooltip,
+  TreeView,
   Upload,
   createDateMask,
   createNumberMask,
