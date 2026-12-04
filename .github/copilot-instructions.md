@@ -64,6 +64,7 @@ When writing or reviewing UI code here, follow the rules below.
 | `Skeleton`          | First-load placeholders for content whose layout you already know — cards, list rows, avatars, text lines, table cells.                                                                      |
 | `Slider`            | Any bounded numeric selection where dragging beats typing — volume, brightness, temperature, zoom, a price/date range filter, gradient stops.                                                |
 | `Spinner`           | Show ongoing, indeterminate activity (fetching, saving, processing) where progress is unknown.                                                                                               |
+| `SplitButton`       | One action is the common choice and a few alternatives belong next to it (save / save as, merge methods, export formats).                                                                    |
 | `Stepper`           | Multi-step flows where the sequence itself is meaningful and the user should see where they are and what remains — checkout, booking, onboarding, multi-page forms.                          |
 | `Switch`            | Any boolean toggle that applies immediately.                                                                                                                                                 |
 | `Table`             | Rendering tabular data with any of sorting, filtering, pagination, row selection, expandable/tree rows, sticky columns, user-resizable columns, loading/empty states, or server-side paging. |
