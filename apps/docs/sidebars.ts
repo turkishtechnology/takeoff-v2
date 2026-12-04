@@ -50,6 +50,7 @@ const sidebars: SidebarsConfig = {
         'components/otp-input',
         'components/phone-input',
         'components/pagination',
+        'components/popconfirm',
         'components/popover',
         'components/progress',
         'components/select',
