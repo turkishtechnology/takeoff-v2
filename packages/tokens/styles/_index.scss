@@ -4,6 +4,7 @@
 
 @use 'recipes/accordion';
 @use 'recipes/alert';
+@use 'recipes/anchor';
 @use 'recipes/avatar';
 @use 'recipes/badge';
 @use 'recipes/breadcrumb';
@@ -65,6 +66,34 @@
 
 .tk-button {
   @include button.button;
+}
+
+.tk-anchor {
+  @include anchor.anchor;
+}
+
+.tk-anchor-list {
+  @include anchor.anchor-list;
+}
+
+.tk-anchor-item {
+  @include anchor.anchor-item;
+}
+
+.tk-anchor-group {
+  @include anchor.anchor-group;
+}
+
+.tk-anchor-link {
+  @include anchor.anchor-link;
+}
+
+.tk-anchor-link-content {
+  @include anchor.anchor-link-content;
+}
+
+.tk-anchor-link-label {
+  @include anchor.anchor-link-label;
 }
 
 .tk-alert {

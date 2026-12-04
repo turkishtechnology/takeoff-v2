@@ -110,7 +110,7 @@ Disclosure is closed (Spar-emitted) |
 | `data-type`        | Root **or** Item              | `filled`, `outlined`, `grouped`, `divided`, `card`, `rectangle`, `circle` | Owner depends on component — see component decisions below                |
 | `data-animation`   | Root                          | `shimmer`, `none`                                                         | Loading-animation mode (Skeleton)                                         |
 | `data-orientation` | Root                          | `horizontal`, `vertical`                                                  | Axis of the component's layout or line                                    |
-| `data-placement`   | Timeline root                 | `alternate`, `start`, `end`                                               | Side of the line item content sits on                                     |
+| `data-placement`   | Timeline, Anchor root         | `alternate`, `start`, `end`                                               | Side of the line item content sits on; Anchor: side of the track          |
 | `data-thumb`       | Slider thumb                  | `min`, `max`                                                              | First / last handle of a range; middle handles carry none                 |
 | `data-track`       | Slider root                   | `normal`, `inverted`, `none`                                              | Rail fill mode: `inverted` swaps rail/fill colours, `none` drops the fill |
 | `data-tooltip`     | Slider root                   | `auto`, `always`, `never`                                                 | When the value bubble is shown (`auto` = on drag/focus)                   |
@@ -733,6 +733,23 @@ attributes are Spar-owned and not mirrored (rule 7).
 - **The root carries the size:** `data-size` (`small` | `base` | `large`,
   Input's scale); the recipe sizes the boxes through a descendant selector.
 - **No `data-*` on `OtpInput.Group` / `OtpInput.Separator`** beyond `data-slot`.
+
+### Anchor
+
+Anchor wraps Spar's `Anchor` and `AnchorLink`; the root `list`, the link `item`
+and `Anchor.Group` are React-enhancement markup. Recorded here per rule 10.
+
+- **Variants on the root:** `data-size` (`small` | `base` | `large`) and
+  `data-placement` (`start` | `end`, the side of the track and the
+  current-section indicator; Timeline's attribute, without `alternate`). Links
+  read them from the root in the recipe; nothing is duplicated onto parts.
+- **Spar emits the state, not mirrored (rule 7):** `data-active` (presence) on
+  the current `Anchor.Link`, next to `aria-current="location"`, and
+  `data-disabled` (presence) next to `aria-disabled`.
+- **Nesting is not an attribute.** `Anchor.Group` publishes its level as the
+  `--tk-anchor-depth` custom property (inline style, as Carousel's
+  `--tk-carousel-index`), which the indicator uses to reach the root track;
+  nested link sizing keys on the `.tk-anchor-group` ancestor.
 
 ### ContextMenu
 

@@ -1,5 +1,6 @@
 import { AccordionBase, AccordionContentBase, AccordionHeaderBase, AccordionIndicatorBase, AccordionItemBase, AccordionTriggerBase } from './components/accordion/base';
 import { AlertActionsBase, AlertBase, AlertCloseBase, AlertContentBase, AlertDescriptionBase, AlertTitleBase } from './components/alert/base';
+import { AnchorBase, AnchorGroupBase, AnchorLinkBase } from './components/anchor/base';
 import { AvatarBadgeBase, AvatarBase, AvatarFallbackBase, AvatarGroupBase, AvatarImageBase } from './components/avatar/base';
 import { BadgeBase } from './components/badge/base';
 import { BreadcrumbBase, BreadcrumbItemBase, BreadcrumbLinkBase, BreadcrumbListBase, BreadcrumbPageBase, BreadcrumbSeparatorBase } from './components/breadcrumb/base';
@@ -216,6 +217,9 @@ export const slotClassRegistry = {
   alertDescription: { slots: AlertDescriptionBase.classes },
   alertActions: { slots: AlertActionsBase.classes },
   alertClose: { slots: AlertCloseBase.classes },
+  anchor: { slots: AnchorBase.classes },
+  anchorLink: { slots: AnchorLinkBase.classes },
+  anchorGroup: { slots: AnchorGroupBase.classes },
   avatar: { slots: AvatarBase.classes },
   avatarImage: { slots: AvatarImageBase.classes },
   avatarFallback: { slots: AvatarFallbackBase.classes },

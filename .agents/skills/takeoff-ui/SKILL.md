@@ -106,7 +106,8 @@ dial) · `takeoff-toggle-button-group` · `takeoff-upload` (file control: browse
 trigger, dropzone, per-file list) · `takeoff-field` (form-field wrapper: label,
 description, and error context for nested controls)
 
-**Navigation & disclosure:** `takeoff-accordion` · `takeoff-breadcrumb` ·
+**Navigation & disclosure:** `takeoff-accordion` · `takeoff-anchor` (in-page
+table of contents that follows the scroll) · `takeoff-breadcrumb` ·
 `takeoff-context-menu` (right-click / long-press menu at the pointer) ·
 `takeoff-dropdown` · `takeoff-header` (top app bar: brand, nav links, search,
 actions; collapses to a menu) · `takeoff-pagination` · `takeoff-sidebar`

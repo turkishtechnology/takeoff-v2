@@ -28,6 +28,7 @@ and accessibility guidance where the component owns interaction behavior.
 | Component                                    | Use it for                                                     |
 | -------------------------------------------- | -------------------------------------------------------------- |
 | [Accordion](/docs/components/accordion)      | Organizing related details into collapsible sections.          |
+| [Anchor](/docs/components/anchor)            | Jumping between sections of a long page as it scrolls.         |
 | [Breadcrumb](/docs/components/breadcrumb)    | Showing the current location within a hierarchy.               |
 | [ContextMenu](/docs/components/context-menu) | Offering actions on right-click or long-press, at the pointer. |
 | [Dropdown](/docs/components/dropdown)        | Presenting a keyboard-accessible menu of contextual actions.   |
