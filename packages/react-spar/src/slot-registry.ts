@@ -169,6 +169,19 @@ import {
   SidebarSubmenuTriggerBase,
   SidebarTriggerBase,
 } from './components/sidebar/base';
+import {
+  ListboxBase,
+  ListboxContentBase,
+  ListboxEmptyBase,
+  ListboxGroupBase,
+  ListboxGroupLabelBase,
+  ListboxHeaderBase,
+  ListboxItemBase,
+  ListboxSearchBase,
+  ListboxSeparatorBase,
+  ListboxSubheadingBase,
+  ListboxTitleBase,
+} from './components/listbox/base';
 import { PopoverArrowBase, PopoverCloseBase, PopoverContentBase, PopoverDescriptionBase, PopoverHeaderBase, PopoverTriggerBase } from './components/popover/base';
 import { ToggleButtonGroupBase, ToggleButtonGroupItemBase } from './components/toggle-button-group/base';
 import { OtpInputBase, OtpInputGroupBase, OtpInputSeparatorBase, OtpInputSlotBase } from './components/otp-input/base';
@@ -370,6 +383,17 @@ export const slotClassRegistry = {
   sidebarSubmenuTrigger: { slots: SidebarSubmenuTriggerBase.classes },
   sidebarSubmenuContent: { slots: SidebarSubmenuContentBase.classes },
   sidebarFooter: { slots: SidebarFooterBase.classes },
+  listbox: { slots: ListboxBase.classes },
+  listboxHeader: { slots: ListboxHeaderBase.classes },
+  listboxSubheading: { slots: ListboxSubheadingBase.classes },
+  listboxTitle: { slots: ListboxTitleBase.classes },
+  listboxSearch: { slots: ListboxSearchBase.classes },
+  listboxContent: { slots: ListboxContentBase.classes },
+  listboxItem: { slots: ListboxItemBase.classes },
+  listboxGroup: { slots: ListboxGroupBase.classes },
+  listboxGroupLabel: { slots: ListboxGroupLabelBase.classes },
+  listboxSeparator: { slots: ListboxSeparatorBase.classes },
+  listboxEmpty: { slots: ListboxEmptyBase.classes },
   progress: { slots: ProgressBase.classes },
   progressTrack: { slots: ProgressTrackBase.classes },
   progressIndicator: { slots: ProgressIndicatorBase.classes },
