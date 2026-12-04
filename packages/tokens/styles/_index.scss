@@ -41,6 +41,7 @@
 @use 'recipes/skeleton';
 @use 'recipes/slider';
 @use 'recipes/spinner';
+@use 'recipes/splitter';
 @use 'recipes/stepper';
 @use 'recipes/switch';
 @use 'recipes/table';
@@ -540,6 +541,30 @@
 
 .tk-sidebar-footer {
   @include sidebar.sidebar-footer;
+}
+
+.tk-splitter {
+  @include splitter.splitter;
+}
+
+.tk-splitter-panel {
+  @include splitter.splitter-panel;
+}
+
+.tk-splitter-handle {
+  @include splitter.splitter-handle;
+}
+
+.tk-splitter-handle-separator {
+  @include splitter.splitter-handle-separator;
+}
+
+.tk-splitter-handle-thumb {
+  @include splitter.splitter-handle-thumb;
+}
+
+.tk-splitter-handle-collapse-button {
+  @include splitter.splitter-handle-collapse-button;
 }
 
 .tk-flight-loader {

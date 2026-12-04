@@ -57,6 +57,7 @@ const sidebars: SidebarsConfig = {
         'components/skeleton',
         'components/slider',
         'components/spinner',
+        'components/splitter',
         'components/stepper',
         'components/switch',
         'components/radio',

@@ -61,6 +61,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Divider](/docs/components/divider)   | Separating related content sections or item groups.               |
 | [Drawer](/docs/components/drawer)     | Showing navigation, filters, or details over the current page.    |
 | [Popover](/docs/components/popover)   | Displaying additional content or actions in a floating panel.     |
+| [Splitter](/docs/components/splitter) | Resizable panels with drag handles, side by side or stacked.      |
 | [Table](/docs/components/table)       | Presenting sortable, filterable, selectable tabular data.         |
 | [Timeline](/docs/components/timeline) | Showing a sequence of events along a horizontal or vertical line. |
 
