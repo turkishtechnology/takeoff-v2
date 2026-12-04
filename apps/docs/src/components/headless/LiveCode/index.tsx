@@ -29,6 +29,7 @@ import {
   Toast,
   Toaster,
   ToggleGroup,
+  Tour,
   OtpInput,
   createToaster,
   // Simple components
@@ -163,6 +164,7 @@ export const LiveCode = ({ code, cssCode }: LiveCodeProps) => {
       Toast,
       Toaster,
       ToggleGroup,
+      Tour,
       OtpInput,
       createToaster,
       // Simple components

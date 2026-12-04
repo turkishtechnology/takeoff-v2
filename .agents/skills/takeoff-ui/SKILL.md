@@ -125,8 +125,9 @@ content is missing) · `takeoff-progress` · `takeoff-skeleton` ·
 multiple) · `takeoff-card` · `takeoff-carousel` (slides with arrows, indicators,
 autoplay) · `takeoff-chat` (messaging: conversation log, read receipts, timed
 edit/delete, conversation list) · `takeoff-dialog` · `takeoff-divider` ·
-`takeoff-drawer` · `takeoff-popover` · `takeoff-table` · `takeoff-timeline`
-(read-only event sequence along a line)
+`takeoff-drawer` · `takeoff-onboarding` (product tour: spotlight steps over a
+dimmed page, or centered cards) · `takeoff-popover` · `takeoff-table` ·
+`takeoff-timeline` (read-only event sequence along a line)
 
 ## Patterns → composition skills
 

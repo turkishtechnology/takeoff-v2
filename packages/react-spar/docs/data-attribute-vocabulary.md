@@ -773,6 +773,35 @@ React-enhancement parts. Recorded here per rule 10.
   `Dropdown` / `Popover` trigger or a toggle — so it adds no open attribute of
   its own.
 
+### Onboarding
+
+Onboarding wraps Spar's `Tour` parts; the header, icon, body, media, footer,
+progress and actions are React-enhancement parts. Recorded here per rule 10.
+
+- **Spar emits the placement, not mirrored (rule 7):** on `Onboarding.Content`
+  `data-state="open"`, `data-placement` (`top` | `right` | `bottom` | `left`,
+  or `center` for a step with no target, which switches the recipe to the
+  modal layout), `data-side` / `data-align` (targeted steps only) and
+  `data-reference-hidden` (presence, target scrolled out of view). Timeline's
+  `data-placement` is an unrelated root variant.
+- **`data-spotlight` (Semantic, presence) on `Onboarding.Overlay`** while the
+  active step has a target, so the cutout exists. Spar-emitted.
+- **`data-type` on `Onboarding.Content`** (`basic` | `light` | `dark`, the card
+  surface) comes from the state-only root through context; the content is
+  portalled, so the root has no DOM to carry it.
+- **Band types:** `data-header-type` on `Onboarding.Header` and
+  `data-footer-type` on `Onboarding.Footer` (`basic` | `divided` | `light` |
+  `dark` | `primary`, Dialog's vocabulary). The arrow keys its fill on the
+  touching band with `:has()`, so it adds no attribute.
+- **Progress:** `data-type` (`text` | `slider` | `dot` | `stepper`) and
+  `data-complete` (presence, last step) on the root, Progress's meaning;
+  `data-state` (`complete` | `current` | `upcoming`) on each `item` slot of the
+  dot and stepper indicators; `data-current` (presence) on the first slider
+  `count`.
+- **Nav buttons** carry Spar's `data-tour-next` (plus `data-last` on the last
+  step), `data-tour-prev` and `data-tour-close`, next to the Takeoff Button's
+  own `data-variant` / `data-type` / `data-size`.
+
 ### ToggleButtonGroup
 
 The group wraps Spar's `ToggleGroup` and each item is a Spar `Button` toggle, so
