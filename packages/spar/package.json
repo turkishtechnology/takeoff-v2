@@ -98,6 +98,11 @@
       "import": "./dist/popover.mjs",
       "require": "./dist/popover.cjs"
     },
+    "./popconfirm": {
+      "types": "./dist/popconfirm.d.ts",
+      "import": "./dist/popconfirm.mjs",
+      "require": "./dist/popconfirm.cjs"
+    },
     "./radio": {
       "types": "./dist/radio.d.ts",
       "import": "./dist/radio.mjs",
@@ -189,6 +194,9 @@
       ],
       "pagination": [
         "./dist/pagination.d.ts"
+      ],
+      "popconfirm": [
+        "./dist/popconfirm.d.ts"
       ],
       "popover": [
         "./dist/popover.d.ts"
