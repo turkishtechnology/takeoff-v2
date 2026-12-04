@@ -169,6 +169,7 @@ import {
   SidebarSubmenuTriggerBase,
   SidebarTriggerBase,
 } from './components/sidebar/base';
+import { SplitterBase, SplitterHandleBase, SplitterPanelBase } from './components/splitter/base';
 import { PopoverArrowBase, PopoverCloseBase, PopoverContentBase, PopoverDescriptionBase, PopoverHeaderBase, PopoverTriggerBase } from './components/popover/base';
 import { ToggleButtonGroupBase, ToggleButtonGroupItemBase } from './components/toggle-button-group/base';
 import { OtpInputBase, OtpInputGroupBase, OtpInputSeparatorBase, OtpInputSlotBase } from './components/otp-input/base';
@@ -370,6 +371,9 @@ export const slotClassRegistry = {
   sidebarSubmenuTrigger: { slots: SidebarSubmenuTriggerBase.classes },
   sidebarSubmenuContent: { slots: SidebarSubmenuContentBase.classes },
   sidebarFooter: { slots: SidebarFooterBase.classes },
+  splitter: { slots: SplitterBase.classes },
+  splitterPanel: { slots: SplitterPanelBase.classes },
+  splitterHandle: { slots: SplitterHandleBase.classes },
   progress: { slots: ProgressBase.classes },
   progressTrack: { slots: ProgressTrackBase.classes },
   progressIndicator: { slots: ProgressIndicatorBase.classes },
