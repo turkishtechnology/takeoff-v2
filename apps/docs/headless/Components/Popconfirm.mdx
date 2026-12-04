@@ -1,0 +1,183 @@
+---
+title: Popconfirm
+description:
+  Headless confirmation bubble anchored to a trigger, with confirm / cancel
+  actions and the pending state of an async confirm. Built on Popover.
+---
+
+import React from 'react';
+import LiveCode from '@site/src/components/headless/LiveCode';
+import { Popconfirm } from '@turkish-technology/spar';
+
+# Popconfirm
+
+A non-modal [`Popover`](./Popover.mdx) that asks the user to confirm an action.
+Opening, positioning, focus, Escape and outside dismissal are Popover's;
+`Popconfirm` adds the `alertdialog` semantics, the confirm / cancel actions and
+the pending state of an `onConfirm` that returns a promise.
+
+## Live Demo
+
+<LiveCode
+  code={`<div className='popconfirm-demo'>
+<Popconfirm onConfirm={() => new Promise(resolve => setTimeout(resolve, 1200))}>
+  <Popconfirm.Trigger className='popconfirm-button'>Delete</Popconfirm.Trigger>
+  <Popconfirm.Content className='popconfirm-content'>
+    <Popconfirm.Title className='popconfirm-title'>Delete this row?</Popconfirm.Title>
+    <Popconfirm.Description className='popconfirm-description'>This cannot be undone.</Popconfirm.Description>
+    <div className='popconfirm-actions'>
+      <Popconfirm.Cancel className='popconfirm-button'>No</Popconfirm.Cancel>
+      <Popconfirm.Confirm className='popconfirm-button popconfirm-confirm'>
+        {({ isPending }) => (isPending ? 'Deleting…' : 'Yes')}
+      </Popconfirm.Confirm>
+    </div>
+  </Popconfirm.Content>
+</Popconfirm>
+</div>`}
+  cssCode={`.popconfirm-demo { display: flex; justify-content: center; padding: 24px; }
+
+.popconfirm-button { min-height: 32px; padding: 0 12px; border: 1px solid
+#e1e4ea; border-radius: 8px; background: #fff; color: #222530; font-size: 13px;
+cursor: pointer; }
+
+.popconfirm-confirm { border-color: #c90019; background: #c90019; color: #fff; }
+
+.popconfirm-button[data-loading] { opacity: 0.7; cursor: progress; }
+
+.popconfirm-content { width: 280px; padding: 12px; border: 1px solid #e1e4ea;
+border-radius: 8px; background: #f9fafc; box-shadow: 0 8px 20px rgba(0, 0, 0,
+0.08); outline: none; }
+
+[data-theme='dark'] .popconfirm-content { background: #1f232b; border-color:
+#2b303b; color: #f2f5f8; }
+
+.popconfirm-title { font-size: 14px; }
+
+.popconfirm-description { margin: 2px 0 0; color: #717784; font-size: 12px; }
+
+.popconfirm-actions { display: flex; justify-content: flex-end; gap: 8px;
+margin-top: 8px; }`} />
+
+## Features
+
+- Non-modal `role="alertdialog"`, labelled by `Popconfirm.Title` and described
+  by `Popconfirm.Description` while they are mounted
+- `onConfirm` may return a promise: the panel stays open and `isPending` is
+  `true` until it settles; it closes on resolve and stays open on reject
+- A confirm that settles after the panel was closed is ignored (it neither
+  closes a reopened panel nor reports a stale pending state)
+- Confirm and Cancel are Spar `Button`s; a consumer `onClick` runs first and
+  `preventDefault()` vetoes the action
+- `usePopconfirmContext()` exposes `{ isOpen, isPending, confirm, cancel }` for
+  custom controls
+
+## Import
+
+```tsx
+import { Popconfirm } from '@turkish-technology/spar';
+```
+
+## Anatomy
+
+```tsx
+<Popconfirm.Root>
+  <Popconfirm.Trigger />
+  <Popconfirm.Content>
+    <Popconfirm.Title />
+    <Popconfirm.Description />
+    <Popconfirm.Cancel />
+    <Popconfirm.Confirm />
+    <Popconfirm.Arrow />
+  </Popconfirm.Content>
+</Popconfirm.Root>
+```
+
+## Code Examples
+
+### Controlled
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<Popconfirm open={open} onOpenChange={setOpen} onConfirm={reset}>
+  <Popconfirm.Trigger>Reset</Popconfirm.Trigger>
+  <Popconfirm.Content>
+    <Popconfirm.Title>Reset all filters?</Popconfirm.Title>
+    <Popconfirm.Cancel>No</Popconfirm.Cancel>
+    <Popconfirm.Confirm>Yes</Popconfirm.Confirm>
+  </Popconfirm.Content>
+</Popconfirm>;
+```
+
+### Your own buttons
+
+```tsx
+const Actions = () => {
+  const { confirm, cancel, isPending } = usePopconfirmContext();
+  return (
+    <>
+      <MyButton onClick={cancel}>No</MyButton>
+      <MyButton onClick={confirm} loading={isPending}>
+        Yes
+      </MyButton>
+    </>
+  );
+};
+```
+
+## API Reference
+
+### Popconfirm / Popconfirm.Root
+
+#### Props
+
+| Name           | Type        | Default   | Description                                                  |
+| -------------- | ----------- | --------- | ------------------------------------------------------------ |
+| `id?`          | `string`    | generated | Base id: `${id}-content`, `${id}-title`, `${id}-description` |
+| `open?`        | `boolean`   | —         | Controlled open state                                        |
+| `defaultOpen?` | `boolean`   | `false`   | Initial open state for uncontrolled usage                    |
+| `disabled?`    | `boolean`   | `false`   | Disables the trigger                                         |
+| `children?`    | `ReactNode` | —         | The trigger and the content                                  |
+
+#### Events
+
+| Name            | Parameters      | Description                                              | When Triggered                         |
+| --------------- | --------------- | -------------------------------------------------------- | -------------------------------------- |
+| `onOpenChange?` | `open: boolean` | Reports the next open state                              | Open, confirm, cancel, Escape, outside |
+| `onConfirm?`    | —               | Return a promise to keep the panel open while it settles | `Popconfirm.Confirm` is activated      |
+| `onCancel?`     | —               | Runs before the panel closes                             | `Popconfirm.Cancel` is activated       |
+
+### Popconfirm.Trigger / Popconfirm.Arrow
+
+[`Popover.Trigger`](./Popover.mdx) and [`Popover.Arrow`](./Popover.mdx) under
+the popconfirm's names.
+
+### Popconfirm.Content
+
+`Popover.Content` with `role="alertdialog"`, `aria-labelledby` (title) and
+`aria-describedby` (description). Consumer `aria-*` / `role` props win. Takes
+Popover.Content's placement, portal and dismiss props, without `trapFocus`.
+
+### Popconfirm.Title / Popconfirm.Description
+
+Polymorphic (`div` / `p`). Render with the derived ids and register themselves
+so the content only references what is mounted.
+
+### Popconfirm.Confirm / Popconfirm.Cancel
+
+Spar `Button`s (polymorphic). Children may be a function of `{ isPending }`.
+
+| Attribute                 | Value                 | Purpose                  |
+| ------------------------- | --------------------- | ------------------------ |
+| `data-popconfirm-confirm` | present               | Marks the confirm button |
+| `data-popconfirm-cancel`  | present               | Marks the cancel button  |
+| `data-loading`            | present while pending | Confirm's pending state  |
+| `aria-busy`               | `true` while pending  | Confirm's pending state  |
+
+## Keyboard Interactions
+
+| Key               | Action                                                              |
+| ----------------- | ------------------------------------------------------------------- |
+| `Enter` / `Space` | Opens from the trigger (focus moves to the first button); activates |
+| `Tab`             | Moves between the buttons; leaving the panel closes it              |
+| `Escape`          | Closes and returns focus to the trigger (not a cancel)              |

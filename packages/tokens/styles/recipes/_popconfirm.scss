@@ -1,0 +1,163 @@
+@use 'popover';
+
+// ---------------------------------------------------------------------------
+// Popconfirm recipe (Figma "Popconfirm": dark, white, info, success, danger,
+// warning × pointer side × pointer align)
+// ---------------------------------------------------------------------------
+// Slot identity: class names (.tk-popconfirm-*)
+// State flags: data-attributes ([data-variant], [data-side], [data-align])
+// Spacing: component/popconfirm.json tokens. The buttons are Takeoff Buttons
+// (size small); their colours come from the Button recipe via the variant the
+// wrapper picks per content variant.
+// ---------------------------------------------------------------------------
+
+$status-variants: info, success, warning, danger;
+
+@mixin popconfirm-trigger {
+  @include popover.popover-trigger;
+}
+
+// Two-column grid: an optional icon column and the text column; the actions row
+// spans both. Title and description sit in the text column only when an icon
+// precedes them (`.tk-popconfirm-icon ~ …`), otherwise they span the row.
+@mixin popconfirm-content {
+  font-family: var(--family-body, 'tk-text', sans-serif);
+  // Same layer as Popover (see _popover.scss for the z-index ladder).
+  z-index: 1600;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--popconfirm-base-content-gap, 8px);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 320px;
+  padding: var(--popconfirm-base-v-padding, 12px) var(--popconfirm-base-h-padding, 12px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--tooltips-base-radius, 8px);
+  background: var(--background-lightest);
+  color: var(--text-darkest);
+  box-shadow:
+    0 2px 2px -1px var(--shadow-black-alpha-base),
+    0 6px 12px -2px var(--shadow-black-alpha-base),
+    0 8px 20px 0 var(--shadow-black-alpha-base);
+  word-wrap: break-word;
+  white-space: normal;
+  pointer-events: auto;
+  animation: tk-popover-fade-in 150ms ease-out;
+
+  > * {
+    grid-column: 1 / -1;
+  }
+
+  .tk-popconfirm-icon ~ .tk-popconfirm-title,
+  .tk-popconfirm-icon ~ .tk-popconfirm-description {
+    grid-column: 2;
+  }
+
+  .tk-popconfirm-arrow {
+    .tk-arrow-fill {
+      fill: var(--background-lightest);
+    }
+    .tk-arrow-border {
+      fill: var(--border-light);
+    }
+  }
+
+  .tk-popconfirm-icon {
+    color: var(--primary-base);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Variants
+  // ---------------------------------------------------------------------------
+
+  &[data-variant='dark'] {
+    border-color: var(--border-dark);
+    background: var(--background-darkest);
+    color: var(--text-lightest);
+
+    .tk-popconfirm-description {
+      color: var(--text-light);
+    }
+
+    .tk-popconfirm-icon {
+      color: var(--icon-lightest);
+    }
+
+    .tk-popconfirm-arrow {
+      .tk-arrow-fill {
+        fill: var(--background-darkest);
+      }
+      .tk-arrow-border {
+        fill: var(--border-dark);
+      }
+    }
+  }
+
+  @each $variant in $status-variants {
+    &[data-variant='#{$variant}'] {
+      border-color: var(--states-#{$variant}-sub-base);
+
+      // Figma "Sign" (xsmall): the status glyph in a bordered tile.
+      .tk-popconfirm-icon {
+        padding: var(--sign-xsmall-v-padding, 4px) var(--sign-xsmall-h-padding, 4px);
+        border: 1px solid var(--states-#{$variant}-sub-base);
+        border-radius: var(--sign-xsmall-radius, 6px);
+        background: var(--background-lightest);
+        color: var(--states-#{$variant}-base);
+
+        svg {
+          width: var(--sign-xsmall-icon-size, 12px);
+          height: var(--sign-xsmall-icon-size, 12px);
+        }
+      }
+
+      .tk-popconfirm-arrow .tk-arrow-border {
+        fill: var(--states-#{$variant}-sub-base);
+      }
+    }
+  }
+}
+
+@mixin popconfirm-icon {
+  display: inline-flex;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@mixin popconfirm-title {
+  margin: 0;
+  font-size: var(--desktop-body-s-size);
+  font-weight: 400;
+  line-height: var(--desktop-body-s-line-height);
+}
+
+@mixin popconfirm-description {
+  margin: var(--popconfirm-base-text-gap, 2px) 0 0;
+  color: var(--text-dark);
+  font-size: var(--desktop-body-xs-size);
+  font-weight: 300;
+  line-height: var(--desktop-body-xs-line-height);
+}
+
+@mixin popconfirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--popconfirm-base-button-group-gap, 8px);
+  margin-top: var(--popconfirm-base-gap, 8px);
+}
+
+@mixin popconfirm-arrow {
+  @include popover.popover-arrow;
+}

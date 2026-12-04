@@ -127,8 +127,9 @@ multiple) · `takeoff-card` · `takeoff-carousel` (slides with arrows, indicator
 autoplay) · `takeoff-chat` (messaging: conversation log, read receipts, timed
 edit/delete, conversation list) · `takeoff-dialog` · `takeoff-divider` ·
 `takeoff-drawer` · `takeoff-onboarding` (product tour: spotlight steps over a
-dimmed page, or centered cards) · `takeoff-popover` · `takeoff-table` ·
-`takeoff-timeline` (read-only event sequence along a line)
+dimmed page, or centered cards) · `takeoff-popconfirm` (confirm bubble with
+async confirm) · `takeoff-popover` · `takeoff-table` · `takeoff-timeline`
+(read-only event sequence along a line)
 
 ## Patterns → composition skills
 

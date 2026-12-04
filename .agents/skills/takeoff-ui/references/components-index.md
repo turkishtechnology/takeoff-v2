@@ -62,6 +62,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Divider](/docs/components/divider)       | Separating related content sections or item groups.                  |
 | [Drawer](/docs/components/drawer)         | Showing navigation, filters, or details over the current page.       |
 | [Onboarding](/docs/components/onboarding) | Walking users through a page with spotlight steps or centered cards. |
+| [Popconfirm](/docs/components/popconfirm) | Confirming an action in a small bubble next to its trigger.          |
 | [Popover](/docs/components/popover)       | Displaying additional content or actions in a floating panel.        |
 | [Table](/docs/components/table)           | Presenting sortable, filterable, selectable tabular data.            |
 | [Timeline](/docs/components/timeline)     | Showing a sequence of events along a horizontal or vertical line.    |
