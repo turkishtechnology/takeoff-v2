@@ -1,0 +1,542 @@
+@use '../abstracts/mixins' as mixins;
+
+// ---------------------------------------------------------------------------
+// Onboarding recipe (Figma "Onboarding 🏄", Takeoff Design System 3956:31069)
+// ---------------------------------------------------------------------------
+// Slot identity: class names (.tk-onboarding-*)
+// State flags: data-attributes
+//   content  [data-type] basic | light | dark
+//            [data-placement] top | right | bottom | left | center
+//   header   [data-header-type] basic | divided | light | dark | primary
+//   footer   [data-footer-type] basic | divided | light | dark | primary
+//   progress [data-type] text | slider | dot | stepper, [data-complete]
+//   item     [data-state] complete | current | upcoming
+//
+// Layering: the overlay sits on the modal-overlay tier (1500) and the card on
+// the modal tier (1501), so a popover / select opened from a card (1600) is
+// still painted above it.
+// ---------------------------------------------------------------------------
+
+@mixin onboarding-overlay {
+  z-index: 1500;
+
+  path {
+    fill: var(--overlay-black-lightest);
+    cursor: default;
+    transition: d 0.2s ease-in-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    path {
+      transition: none;
+    }
+  }
+}
+
+@mixin onboarding-content {
+  font-family: var(--family-body, 'tk-text', sans-serif);
+  z-index: 1501;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 400px;
+  max-width: calc(100vw - 16px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-m-base, 8px);
+  background: var(--static-light);
+  color: var(--text-dark);
+  box-shadow:
+    0 2px 1px var(--shadow-black-alpha-light),
+    0 6px 6px var(--shadow-black-alpha-light),
+    0 8px 10px var(--shadow-black-alpha-light);
+  outline: none;
+  animation: tk-onboarding-fade-in 150ms ease-out;
+
+  // Bands paint their own background; clip them to the card's corners.
+  > .tk-onboarding-header:first-child,
+  > .tk-onboarding-arrow:first-child + .tk-onboarding-header {
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+
+  > .tk-onboarding-footer:last-child {
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+
+  &[data-type='light'] {
+    background: var(--background-lightest);
+  }
+
+  &[data-type='dark'] {
+    background: var(--background-darkest);
+    color: var(--text-light);
+
+    .tk-onboarding-title {
+      color: var(--text-lightest);
+    }
+
+    .tk-onboarding-icon {
+      border-color: var(--border-light);
+      background: transparent;
+      color: var(--icon-lightest);
+    }
+
+    .tk-onboarding-close {
+      color: var(--icon-lightest);
+
+      &:hover {
+        background-color: var(--overlay-white-lightest);
+      }
+    }
+  }
+
+  // Centered step (no target): Figma "modal-onboarding" — wider card, 16px
+  // corners, the larger header (H5 title, base sign, 40px close).
+  &[data-placement='center'] {
+    width: 480px;
+    max-height: calc(100vh - 32px);
+    border-radius: var(--radius-xl, 16px);
+    overflow-y: auto;
+    animation-name: tk-onboarding-zoom-in;
+
+    .tk-onboarding-header {
+      min-height: 64px;
+      padding: 12px 16px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tk-onboarding-title {
+      font-family: var(--desktop-title-h5-font);
+      font-size: var(--desktop-title-h5-size);
+      line-height: var(--desktop-title-h5-line-height);
+    }
+
+    .tk-onboarding-icon {
+      padding: 6px;
+      border-radius: 8px;
+
+      > svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    .tk-onboarding-close {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 8px;
+
+      > svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    .tk-onboarding-body {
+      padding: 16px 16px 8px;
+      gap: 12px;
+    }
+
+    .tk-onboarding-media {
+      height: 256px;
+    }
+  }
+
+  // Arrow colours follow the band it touches (header on the top edge, footer
+  // on the bottom edge), else the card surface.
+  .tk-onboarding-arrow {
+    .tk-arrow-fill {
+      fill: var(--static-light);
+    }
+    .tk-arrow-border {
+      fill: var(--border-light);
+    }
+  }
+
+  &[data-type='light'] .tk-onboarding-arrow .tk-arrow-fill {
+    fill: var(--background-lightest);
+  }
+
+  &[data-type='dark'] .tk-onboarding-arrow .tk-arrow-fill {
+    fill: var(--background-darkest);
+  }
+
+  @each $band, $edge in (header: 'bottom', footer: 'top') {
+    &[data-side='#{$edge}']:has(> .tk-onboarding-#{$band}[data-#{$band}-type='light']) .tk-onboarding-arrow .tk-arrow-fill {
+      fill: var(--background-lightest);
+    }
+    &[data-side='#{$edge}']:has(> .tk-onboarding-#{$band}[data-#{$band}-type='dark']) .tk-onboarding-arrow .tk-arrow-fill {
+      fill: var(--background-darkest);
+    }
+    &[data-side='#{$edge}']:has(> .tk-onboarding-#{$band}[data-#{$band}-type='primary']) .tk-onboarding-arrow .tk-arrow-fill {
+      fill: var(--primary-base);
+    }
+  }
+}
+
+@mixin onboarding-arrow {
+  display: block;
+  width: 12px;
+  height: 6px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+@mixin onboarding-header {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  align-items: center;
+  gap: 4px;
+
+  // The close button sits at the end of the band.
+  > .tk-onboarding-close {
+    margin-inline-start: auto;
+  }
+
+  &[data-header-type='divided'] {
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  &[data-header-type='light'] {
+    border-bottom: 1px solid var(--border-light);
+    background: var(--background-lightest);
+  }
+
+  &[data-header-type='dark'],
+  &[data-header-type='primary'] {
+    .tk-onboarding-icon {
+      border-color: var(--border-light);
+      background: transparent;
+      color: var(--icon-lightest);
+    }
+
+    .tk-onboarding-close {
+      color: var(--static-white);
+
+      &:hover {
+        background-color: var(--overlay-white-lightest);
+      }
+    }
+  }
+
+  &[data-header-type='dark'] {
+    background: var(--background-darkest);
+
+    .tk-onboarding-title {
+      color: var(--text-lightest);
+    }
+  }
+
+  &[data-header-type='primary'] {
+    background: var(--primary-base);
+
+    .tk-onboarding-title {
+      color: var(--primary-lightest);
+    }
+  }
+}
+
+@mixin onboarding-icon {
+  display: inline-flex;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 1px solid var(--border-sub-base);
+  border-radius: 6px;
+  background: var(--background-lightest);
+  color: var(--icon-darkest);
+
+  > svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+@mixin onboarding-title {
+  margin: 0;
+  color: var(--text-darkest);
+  font-family: var(--desktop-body-s-font);
+  font-size: var(--desktop-body-s-size);
+  font-weight: 400;
+  line-height: var(--desktop-body-s-line-height);
+  overflow-wrap: anywhere;
+}
+
+@mixin onboarding-close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--radius-m-base, 8px);
+  background: transparent;
+  color: var(--icon-base);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease-in-out,
+    color 0.2s ease-in-out;
+
+  @include mixins.focus-ring(var(--neutral-focus));
+
+  > svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background-color: var(--overlay-black-lightest);
+    color: var(--icon-darkest);
+  }
+}
+
+@mixin onboarding-body {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  flex-direction: column;
+  padding: 8px 12px;
+  gap: 4px;
+}
+
+@mixin onboarding-media {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--background-light);
+
+  > img,
+  > video,
+  > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@mixin onboarding-description {
+  margin: 0;
+  font-family: var(--desktop-body-s-font);
+  font-size: var(--desktop-body-s-size);
+  font-weight: 300;
+  line-height: var(--desktop-body-s-line-height);
+  overflow-wrap: anywhere;
+}
+
+@mixin onboarding-footer {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  // Without a progress indicator the actions stay on the end.
+  > .tk-onboarding-actions:only-child {
+    margin-inline-start: auto;
+  }
+
+  &[data-footer-type='divided'] {
+    border-top: 1px solid var(--border-light);
+  }
+
+  &[data-footer-type='light'] {
+    border-top: 1px solid var(--border-light);
+    background: var(--background-lightest);
+  }
+
+  &[data-footer-type='dark'] {
+    background: var(--background-darkest);
+  }
+
+  &[data-footer-type='primary'] {
+    background: var(--primary-base);
+  }
+}
+
+@mixin onboarding-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+@mixin onboarding-progress {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-light);
+  font-family: var(--desktop-body-xs-font);
+  font-size: var(--desktop-body-xs-size);
+  font-weight: 400;
+  line-height: var(--desktop-body-xs-line-height);
+  white-space: nowrap;
+
+  // text: "Step 1/5" — the step number in the accent colour, all of it once
+  // the last step is reached.
+  // Inline formatting keeps the label's spaces ("Step 1/5") around the number.
+  &[data-type='text'] {
+    display: inline-block;
+
+    &[data-complete] {
+      color: var(--primary-base);
+    }
+  }
+
+  // slider: 01 ▬──── 05
+  &[data-type='slider'] {
+    color: var(--text-dark);
+  }
+
+  // dot: active pill + dots
+  &[data-type='dot'] .tk-onboarding-progress-item {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full, 999px);
+    background: var(--background-light);
+    transition: width 0.2s ease-in-out;
+
+    &[data-state='current'] {
+      width: 20px;
+      background: var(--primary-base);
+    }
+  }
+
+  // stepper: rings — done (pale), current (accent), upcoming (grey)
+  &[data-type='stepper'] .tk-onboarding-progress-item {
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--background-light);
+    border-radius: var(--radius-full, 999px);
+
+    &[data-state='complete'] {
+      border-color: var(--primary-light);
+    }
+
+    &[data-state='current'] {
+      border-color: var(--primary-base);
+    }
+  }
+}
+
+@mixin onboarding-progress-current {
+  color: var(--primary-base);
+}
+
+@mixin onboarding-progress-count {
+  display: inline-flex;
+  min-width: 20px;
+  justify-content: center;
+  color: var(--text-light);
+
+  &[data-current],
+  [data-complete] > * > & {
+    color: var(--text-dark);
+  }
+}
+
+@mixin onboarding-progress-track {
+  position: relative;
+  display: block;
+  width: 60px;
+  height: 4px;
+  border-radius: 8px;
+  background: var(--background-light);
+  overflow: hidden;
+}
+
+@mixin onboarding-progress-bar {
+  display: block;
+  height: 100%;
+  border-radius: 12px;
+  background: var(--primary-base);
+  transition: width 0.2s ease-in-out;
+}
+
+// Dark card: lighter progress and band text.
+@mixin onboarding-dark-progress {
+  .tk-onboarding-content[data-type='dark'] .tk-onboarding-progress,
+  .tk-onboarding-footer[data-footer-type='dark'] .tk-onboarding-progress,
+  .tk-onboarding-footer[data-footer-type='primary'] .tk-onboarding-progress {
+    color: var(--text-light);
+
+    &[data-type='slider'],
+    .tk-onboarding-progress-count[data-current] {
+      color: var(--text-lightest);
+    }
+
+    .tk-onboarding-progress-track,
+    .tk-onboarding-progress-item[data-state='upcoming'] {
+      background: var(--background-dark);
+    }
+
+    .tk-onboarding-progress-bar {
+      background: var(--background-lightest);
+    }
+  }
+
+  // The accent number reads on the dark card; the primary band needs white.
+  .tk-onboarding-content[data-type='dark'] .tk-onboarding-progress[data-type='text'][data-complete],
+  .tk-onboarding-footer[data-footer-type='dark'] .tk-onboarding-progress[data-type='text'][data-complete] {
+    color: var(--primary-base);
+  }
+
+  .tk-onboarding-footer[data-footer-type='primary'] .tk-onboarding-progress {
+    &[data-type='text'][data-complete],
+    .tk-onboarding-progress-current {
+      color: var(--text-lightest);
+    }
+
+    .tk-onboarding-progress-item[data-state='current'] {
+      background: var(--background-lightest);
+      border-color: var(--background-lightest);
+    }
+  }
+
+  .tk-onboarding-content[data-type='dark'] .tk-onboarding-progress[data-type='stepper'] .tk-onboarding-progress-item[data-state='upcoming'] {
+    background: transparent;
+    border-color: var(--background-dark);
+  }
+}
+
+@mixin onboarding-keyframes {
+  @keyframes tk-onboarding-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes tk-onboarding-zoom-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tk-onboarding-content {
+      animation: none;
+    }
+  }
+}

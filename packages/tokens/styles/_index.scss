@@ -29,6 +29,7 @@
 @use 'recipes/header';
 @use 'recipes/input';
 @use 'recipes/label';
+@use 'recipes/onboarding';
 @use 'recipes/otp-input';
 @use 'recipes/phone-input';
 @use 'recipes/pagination';
@@ -57,6 +58,7 @@
 @include button.button-keyframes;
 @include chat.chat-keyframes;
 @include input.input-keyframes;
+@include onboarding.onboarding-keyframes;
 @include popover.popover-keyframes;
 @include progress.progress-keyframes;
 @include skeleton.skeleton-keyframes;
@@ -499,6 +501,76 @@
 .tk-empty-state-actions {
   @include empty-state.empty-state-actions;
 }
+
+.tk-onboarding-overlay {
+  @include onboarding.onboarding-overlay;
+}
+
+.tk-onboarding-content {
+  @include onboarding.onboarding-content;
+}
+
+.tk-onboarding-arrow {
+  @include onboarding.onboarding-arrow;
+}
+
+.tk-onboarding-header {
+  @include onboarding.onboarding-header;
+}
+
+.tk-onboarding-icon {
+  @include onboarding.onboarding-icon;
+}
+
+.tk-onboarding-title {
+  @include onboarding.onboarding-title;
+}
+
+.tk-onboarding-close {
+  @include onboarding.onboarding-close;
+}
+
+.tk-onboarding-body {
+  @include onboarding.onboarding-body;
+}
+
+.tk-onboarding-media {
+  @include onboarding.onboarding-media;
+}
+
+.tk-onboarding-description {
+  @include onboarding.onboarding-description;
+}
+
+.tk-onboarding-footer {
+  @include onboarding.onboarding-footer;
+}
+
+.tk-onboarding-actions {
+  @include onboarding.onboarding-actions;
+}
+
+.tk-onboarding-progress {
+  @include onboarding.onboarding-progress;
+}
+
+.tk-onboarding-progress-current {
+  @include onboarding.onboarding-progress-current;
+}
+
+.tk-onboarding-progress-count {
+  @include onboarding.onboarding-progress-count;
+}
+
+.tk-onboarding-progress-track {
+  @include onboarding.onboarding-progress-track;
+}
+
+.tk-onboarding-progress-bar {
+  @include onboarding.onboarding-progress-bar;
+}
+
+@include onboarding.onboarding-dark-progress;
 
 .tk-sidebar {
   @include sidebar.sidebar;

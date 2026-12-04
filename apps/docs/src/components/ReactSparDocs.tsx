@@ -34,6 +34,7 @@ export {
   Header,
   Input,
   Label,
+  Onboarding,
   OtpInput,
   PhoneInput,
   Pagination,

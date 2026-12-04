@@ -24,3 +24,4 @@ export * from './Toast';
 export * from './Pagination';
 export * from './OtpInput';
 export * from './Sidebar';
+export * from './Tour';
