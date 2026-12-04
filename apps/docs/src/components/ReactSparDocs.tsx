@@ -34,6 +34,7 @@ export {
   Header,
   Input,
   Label,
+  MegaMenu,
   OtpInput,
   PhoneInput,
   Pagination,
