@@ -42,6 +42,7 @@
 @use 'recipes/skeleton';
 @use 'recipes/slider';
 @use 'recipes/spinner';
+@use 'recipes/split-button';
 @use 'recipes/stepper';
 @use 'recipes/switch';
 @use 'recipes/table';
@@ -813,6 +814,14 @@
 
 .tk-tabs-content {
   @include tabs.tabs-content;
+}
+
+.tk-split-button {
+  @include split-button.split-button;
+}
+
+.tk-split-button-content {
+  @include split-button.split-button-content;
 }
 
 .tk-toggle-button-group {
