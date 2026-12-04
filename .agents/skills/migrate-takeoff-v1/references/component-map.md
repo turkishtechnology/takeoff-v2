@@ -95,6 +95,7 @@ deciding whether the component is a migration target or a v2-only opportunity.
 | `GlobeSpinner` | No v1 mapping recorded; inspect the component skill. |
 | `Header`       | No v1 mapping recorded; inspect the component skill. |
 | `OtpInput`     | No v1 mapping recorded; inspect the component skill. |
+| `Popconfirm`   | No v1 mapping recorded; inspect the component skill. |
 | `Sidebar`      | No v1 mapping recorded; inspect the component skill. |
 | `TimePicker`   | No v1 mapping recorded; inspect the component skill. |
 

@@ -37,6 +37,7 @@ export {
   OtpInput,
   PhoneInput,
   Pagination,
+  Popconfirm,
   Popover,
   Progress,
   Radio,

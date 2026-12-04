@@ -169,6 +169,17 @@ import {
   SidebarSubmenuTriggerBase,
   SidebarTriggerBase,
 } from './components/sidebar/base';
+import {
+  PopconfirmActionsBase,
+  PopconfirmArrowBase,
+  PopconfirmCancelBase,
+  PopconfirmConfirmBase,
+  PopconfirmContentBase,
+  PopconfirmDescriptionBase,
+  PopconfirmIconBase,
+  PopconfirmTitleBase,
+  PopconfirmTriggerBase,
+} from './components/popconfirm/base';
 import { PopoverArrowBase, PopoverCloseBase, PopoverContentBase, PopoverDescriptionBase, PopoverHeaderBase, PopoverTriggerBase } from './components/popover/base';
 import { ToggleButtonGroupBase, ToggleButtonGroupItemBase } from './components/toggle-button-group/base';
 import { OtpInputBase, OtpInputGroupBase, OtpInputSeparatorBase, OtpInputSlotBase } from './components/otp-input/base';
@@ -423,6 +434,15 @@ export const slotClassRegistry = {
   timePickerBody: { slots: TimePickerBodyBase.classes },
   timePickerFooter: { slots: TimePickerFooterBase.classes },
   timePickerMeridiem: { slots: TimePickerMeridiemBase.classes },
+  popconfirmTrigger: { slots: PopconfirmTriggerBase.classes },
+  popconfirmContent: { slots: PopconfirmContentBase.classes },
+  popconfirmIcon: { slots: PopconfirmIconBase.classes },
+  popconfirmTitle: { slots: PopconfirmTitleBase.classes },
+  popconfirmDescription: { slots: PopconfirmDescriptionBase.classes },
+  popconfirmActions: { slots: PopconfirmActionsBase.classes },
+  popconfirmCancel: { slots: PopconfirmCancelBase.classes },
+  popconfirmConfirm: { slots: PopconfirmConfirmBase.classes },
+  popconfirmArrow: { slots: PopconfirmArrowBase.classes },
   popoverTrigger: { slots: PopoverTriggerBase.classes },
   popoverContent: { slots: PopoverContentBase.classes },
   popoverHeader: { slots: PopoverHeaderBase.classes },
