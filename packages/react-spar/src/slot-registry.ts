@@ -116,6 +116,7 @@ import {
   HeaderTopBarBase,
 } from './components/header/base';
 import { LabelBase } from './components/label/base';
+import { TreeViewBase, TreeViewGroupBase, TreeViewItemBase, TreeViewItemContentBase, TreeViewItemIconBase, TreeViewItemLabelBase } from './components/tree-view/base';
 import { ProgressBase, ProgressIndicatorBase, ProgressTrackBase, ProgressValueBase } from './components/progress/base';
 import {
   SelectArrowBase,
@@ -330,6 +331,12 @@ export const slotClassRegistry = {
   headerActions: { slots: HeaderActionsBase.classes },
   headerAction: { slots: HeaderActionBase.classes },
   headerMenuToggle: { slots: HeaderMenuToggleBase.classes },
+  treeView: { slots: TreeViewBase.classes },
+  treeViewItem: { slots: TreeViewItemBase.classes },
+  treeViewItemContent: { slots: TreeViewItemContentBase.classes },
+  treeViewItemIcon: { slots: TreeViewItemIconBase.classes },
+  treeViewItemLabel: { slots: TreeViewItemLabelBase.classes },
+  treeViewGroup: { slots: TreeViewGroupBase.classes },
   input: { slots: InputBase.classes },
   inputField: { slots: InputFieldBase.classes },
   inputPrefix: { slots: InputPrefixBase.classes },

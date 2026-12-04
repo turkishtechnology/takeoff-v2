@@ -111,7 +111,8 @@ description, and error context for nested controls)
 `takeoff-dropdown` · `takeoff-header` (top app bar: brand, nav links, search,
 actions; collapses to a menu) · `takeoff-pagination` · `takeoff-sidebar`
 (app-shell side navigation: groups, submenus, collapsible rail) ·
-`takeoff-stepper` · `takeoff-tabs`
+`takeoff-stepper` · `takeoff-tabs` · `takeoff-tree-view` (hierarchical list:
+expand/collapse, selection, cascading checkboxes, lazy children)
 
 **Feedback & status:** `takeoff-alert` · `takeoff-avatar` (picture with
 initials/icon fallback, status badge, `+N` group) · `takeoff-badge` ·

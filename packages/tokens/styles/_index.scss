@@ -27,6 +27,7 @@
 @use 'recipes/flight-loader';
 @use 'recipes/globe-spinner';
 @use 'recipes/header';
+@use 'recipes/tree-view';
 @use 'recipes/input';
 @use 'recipes/label';
 @use 'recipes/otp-input';
@@ -600,6 +601,46 @@
 
 .tk-header-menu-toggle {
   @include header.header-menu-toggle;
+}
+
+.tk-tree-view {
+  @include tree-view.tree-view;
+}
+
+.tk-tree-view-item {
+  @include tree-view.tree-view-item;
+}
+
+.tk-tree-view-item-content {
+  @include tree-view.tree-view-item-content;
+}
+
+.tk-tree-view-item-indicator {
+  @include tree-view.tree-view-item-indicator;
+}
+
+.tk-tree-view-item-spinner {
+  @include tree-view.tree-view-item-spinner;
+}
+
+.tk-tree-view-item-checkbox {
+  @include tree-view.tree-view-item-checkbox;
+}
+
+.tk-tree-view-item-checkbox-icon {
+  @include tree-view.tree-view-item-checkbox-icon;
+}
+
+.tk-tree-view-item-icon {
+  @include tree-view.tree-view-item-icon;
+}
+
+.tk-tree-view-item-label {
+  @include tree-view.tree-view-item-label;
+}
+
+.tk-tree-view-group {
+  @include tree-view.tree-view-group;
 }
 
 .tk-progress {
