@@ -34,6 +34,7 @@ export * from './progress';
 export * from './select';
 export * from './slider';
 export * from './spinner';
+export * from './split-button';
 export * from './stepper';
 export * from './switch';
 export * from './table';

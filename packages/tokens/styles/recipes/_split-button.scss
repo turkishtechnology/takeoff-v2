@@ -1,0 +1,112 @@
+// ---------------------------------------------------------------------------
+// SplitButton recipe
+// ---------------------------------------------------------------------------
+// Both halves are drawn by the Button recipe (`.tk-button` with its own
+// `data-variant` / `data-type` / `data-size`); this recipe only joins them.
+// The root's `data-type` is the Figma combination type:
+//
+// - `basic`:   joined, inner corners squared, a 1px divider line between
+//              (outlined halves share one border instead)
+// - `divided`: joined, inner corners squared, a 2px gap
+// - `relaxed`: two separate buttons with a 4px gap
+//
+// The divider colour follows the variant + appearance (`data-variant` /
+// `data-appearance` on the root); other variants fall back to a tint of the
+// label colour. The menu panel is the dropdown panel.
+// ---------------------------------------------------------------------------
+@use 'dropdown';
+
+@mixin split-button-divider($color) {
+  --tk-split-button-divider: #{$color};
+}
+
+@mixin split-button {
+  --tk-split-button-divider: color-mix(in srgb, currentColor 32%, transparent);
+
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+
+  > .tk-split-button-action:focus-visible,
+  > .tk-split-button-trigger:focus-visible {
+    // Keep the focus ring above the neighbouring half.
+    z-index: 1;
+  }
+
+  &[data-type='basic'],
+  &[data-type='divided'] {
+    > .tk-split-button-action {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    > .tk-split-button-trigger {
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+  }
+
+  &[data-type='divided'] {
+    gap: 2px;
+  }
+
+  &[data-type='relaxed'] {
+    gap: 4px;
+  }
+
+  &[data-type='basic'] {
+    &[data-appearance='outlined'] > .tk-split-button-trigger {
+      // The two outlines collapse into one shared border.
+      margin-inline-start: -1px;
+    }
+
+    &:not([data-appearance='outlined']) > .tk-split-button-trigger::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 1px;
+      background-color: var(--tk-split-button-divider);
+      pointer-events: none;
+    }
+
+    &:not([data-appearance='outlined']) > .tk-split-button-trigger[data-disabled]::before {
+      background-color: var(--border-light);
+    }
+  }
+
+  // Divider colours — Figma "Split Button", basic combination.
+  &[data-variant='primary'] {
+    &[data-appearance='filled'] {
+      @include split-button-divider(var(--primary-sub-base));
+    }
+
+    &[data-appearance='filledLight'] {
+      @include split-button-divider(var(--primary-light));
+    }
+  }
+
+  &[data-variant='secondary'] {
+    &[data-appearance='filled'] {
+      @include split-button-divider(var(--secondary-sub-base));
+    }
+
+    &[data-appearance='filledLight'] {
+      @include split-button-divider(var(--secondary-light));
+    }
+  }
+
+  &[data-variant='neutral'] {
+    &[data-appearance='filled'] {
+      @include split-button-divider(var(--border-sub-base));
+    }
+
+    &[data-appearance='filledLight'] {
+      @include split-button-divider(var(--border-light));
+    }
+  }
+}
+
+@mixin split-button-content {
+  @include dropdown.dropdown-content;
+}

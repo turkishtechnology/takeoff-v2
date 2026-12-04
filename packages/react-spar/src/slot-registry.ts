@@ -133,6 +133,7 @@ import {
 } from './components/select/base';
 import { SliderBase, SliderRangeBase, SliderThumbBase, SliderTicksBase, SliderTrackBase, SliderValueBase } from './components/slider/base';
 import { SpinnerBase } from './components/spinner/base';
+import { SplitButtonActionBase, SplitButtonBase, SplitButtonContentBase, SplitButtonTriggerBase } from './components/split-button/base';
 import { StepperBase, StepperDescriptionBase, StepperItemBase, StepperTitleBase } from './components/stepper/base';
 import { SwitchBase } from './components/switch/base';
 import { TableBase } from './components/table/base';
@@ -393,6 +394,10 @@ export const slotClassRegistry = {
   sliderTicks: { slots: SliderTicksBase.classes },
   sliderValue: { slots: SliderValueBase.classes },
   spinner: { slots: SpinnerBase.classes },
+  splitButton: { slots: SplitButtonBase.classes },
+  splitButtonAction: { slots: SplitButtonActionBase.classes },
+  splitButtonTrigger: { slots: SplitButtonTriggerBase.classes },
+  splitButtonContent: { slots: SplitButtonContentBase.classes },
   stepper: { slots: StepperBase.classes },
   stepperItem: { slots: StepperItemBase.classes },
   stepperTitle: { slots: StepperTitleBase.classes },
