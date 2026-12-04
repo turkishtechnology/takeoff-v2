@@ -36,6 +36,7 @@ const sidebars: SidebarsConfig = {
         'components/context-menu',
         'components/currency-input',
         'components/datepicker',
+        'components/description',
         'components/dialog',
         'components/divider',
         'components/drawer',

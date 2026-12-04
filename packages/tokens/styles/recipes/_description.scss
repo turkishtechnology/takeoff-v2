@@ -1,0 +1,159 @@
+// ---------------------------------------------------------------------------
+// Description recipe — the Figma "Description" component (Takeoff – Design
+// System) on the v2 anatomy:
+//
+//   .tk-description                  — root <dl>, a grid of items
+//   .tk-description-item             — `dl > div` holding one label + value
+//   .tk-description-label            — <dt>
+//   .tk-description-label-icon       — optional leading icon (aria-hidden)
+//   .tk-description-label-separator  — the ':' after the label (aria-hidden)
+//   .tk-description-value            — <dd>
+//
+// Variant attributes:
+//   data-type        (root) — unaligned | aligned
+//   data-columns     (root) — 1 | 2 | 3 | 4
+//   data-orientation (root, item) — horizontal | vertical; the recipe reads the
+//                    item's, which already resolves the root default
+//
+// `unaligned` gives every column one track and lays each item out as a flex
+// row. `aligned` gives every column a label track (`auto`) and a value track,
+// and each item joins them through `subgrid`, so labels share the widest
+// label's width and values start on one line.
+//
+// With more than one column the root is the `tk-description` inline-size
+// container and fills its parent's width; below 32rem of its width every item
+// spans the whole row.
+// ---------------------------------------------------------------------------
+
+$icon-size: 20px;
+$icon-gap: var(--spacing-xxs);
+
+@mixin description {
+  --tk-description-columns: 1;
+
+  display: grid;
+  grid-template-columns: repeat(var(--tk-description-columns), minmax(0, 1fr));
+  column-gap: var(--spacing-xl);
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--family-body);
+
+  @for $i from 2 through 4 {
+    &[data-columns='#{$i}'] {
+      --tk-description-columns: #{$i};
+    }
+  }
+
+  // A size container cannot take its width from its content, so a
+  // multi-column list fills its parent even inside a shrink-to-fit or centred
+  // flex layout (where it would otherwise collapse to zero).
+  &:not([data-columns='1']) {
+    container: tk-description / inline-size;
+    width: 100%;
+  }
+
+  // ----- Items -------------------------------------------------------------
+
+  // Label and value share a baseline, so a taller value (a button, a badge)
+  // does not lift the label above its text.
+  > .tk-description-item {
+    display: flex;
+    align-items: baseline;
+    gap: var(--description-item-inline-gap);
+    min-width: 0;
+    padding: var(--description-item-inline-v-padding) var(--description-item-inline-h-padding);
+    box-sizing: border-box;
+  }
+
+  > .tk-description-item[data-orientation='vertical'] {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--description-item-block-gap);
+    padding: var(--description-item-block-v-padding) var(--description-item-block-h-padding);
+  }
+
+  // A vertical item's value lines up with the label text, not the icon.
+  > .tk-description-item[data-orientation='vertical']:has(> .tk-description-label > .tk-description-label-icon) > .tk-description-value {
+    padding-inline-start: calc(#{$icon-size} + #{$icon-gap});
+  }
+
+  // ----- Aligned -----------------------------------------------------------
+
+  &[data-type='aligned'] {
+    grid-template-columns: repeat(var(--tk-description-columns), auto minmax(0, 1fr));
+
+    > .tk-description-item {
+      display: grid;
+      grid-column: span 2;
+      grid-template-columns: subgrid;
+      align-items: baseline;
+      column-gap: var(--description-item-inline-gap);
+    }
+
+    > .tk-description-item[data-orientation='vertical'] {
+      row-gap: var(--description-item-block-gap);
+
+      > .tk-description-label,
+      > .tk-description-value {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  // ----- Narrow container --------------------------------------------------
+
+  @container tk-description (max-width: 32rem) {
+    > .tk-description-item,
+    &[data-type='aligned'] > .tk-description-item {
+      grid-column: 1 / -1;
+    }
+
+    &[data-type='aligned'] > .tk-description-item[data-orientation='horizontal'] > .tk-description-value {
+      grid-column: 2 / -1;
+    }
+  }
+}
+
+// Inline layout (not flex) keeps the label's baseline on its text, so the item
+// can align label and value by baseline, and the separator stays glued to the
+// last word when a long label wraps.
+@mixin description-label {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--desktop-body-s-font);
+  font-size: var(--desktop-body-s-size);
+  font-weight: var(--weight-regular);
+  line-height: var(--desktop-body-s-line-height);
+  color: var(--text-darkest);
+  overflow-wrap: anywhere;
+}
+
+@mixin description-label-icon {
+  display: inline-flex;
+  vertical-align: top;
+  align-items: center;
+  justify-content: center;
+  width: $icon-size;
+  height: $icon-size;
+  margin-inline-end: $icon-gap;
+  color: var(--text-light);
+
+  > svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@mixin description-value {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--desktop-body-s-font);
+  font-size: var(--desktop-body-s-size);
+  font-weight: var(--weight-light);
+  line-height: var(--desktop-body-s-line-height);
+  color: var(--text-base);
+  overflow-wrap: anywhere;
+}

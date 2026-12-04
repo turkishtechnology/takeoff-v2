@@ -17,6 +17,7 @@
 @use 'recipes/color-picker';
 @use 'recipes/currency-input';
 @use 'recipes/datepicker';
+@use 'recipes/description';
 @use 'recipes/dialog';
 @use 'recipes/divider';
 @use 'recipes/drawer';
@@ -476,6 +477,22 @@
 
 .tk-pagination {
   @include pagination.pagination;
+}
+
+.tk-description {
+  @include description.description;
+}
+
+.tk-description-label {
+  @include description.description-label;
+}
+
+.tk-description-label-icon {
+  @include description.description-label-icon;
+}
+
+.tk-description-value {
+  @include description.description-value;
 }
 
 .tk-empty-state {

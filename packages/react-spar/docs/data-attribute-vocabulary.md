@@ -110,6 +110,7 @@ Disclosure is closed (Spar-emitted) |
 | `data-type`        | Root **or** Item              | `filled`, `outlined`, `grouped`, `divided`, `card`, `rectangle`, `circle` | Owner depends on component — see component decisions below                |
 | `data-animation`   | Root                          | `shimmer`, `none`                                                         | Loading-animation mode (Skeleton)                                         |
 | `data-orientation` | Root                          | `horizontal`, `vertical`                                                  | Axis of the component's layout or line                                    |
+| `data-columns`     | Description root              | `1`, `2`, `3`, `4`                                                        | Column count of the item grid                                             |
 | `data-placement`   | Timeline root                 | `alternate`, `start`, `end`                                               | Side of the line item content sits on                                     |
 | `data-thumb`       | Slider thumb                  | `min`, `max`                                                              | First / last handle of a range; middle handles carry none                 |
 | `data-track`       | Slider root                   | `normal`, `inverted`, `none`                                              | Rail fill mode: `inverted` swaps rail/fill colours, `none` drops the fill |
@@ -448,6 +449,20 @@ attribute: the root carries `data-type` (the surface — `basic` | `light` |
 `data-header-type` and TimePicker's `data-type`) and `data-size` (`small` |
 `base`). Gaps between parts that may be missing are resolved with `:has()` in
 the recipe, so there is no per-part presence flag (rule 9).
+
+### Description
+
+Description is **v2-owned** with no upstream Spar primitive. Recorded here per
+rule 10.
+
+- **Root carries the variants:** `data-type` (`unaligned` | `aligned`),
+  `data-orientation` (`horizontal` | `vertical`, the item default) and the new
+  `data-columns` (`1` – `4`), from which the recipe builds the grid tracks.
+- **Items repeat the resolved `data-orientation`** (rule 7 exception): an item
+  may override the root's orientation, so the recipe reads the item's own
+  attribute instead of combining the root's with a per-item override.
+- **No presence flag for the icon or separator** (rule 9): whether a label has
+  an icon is read with `:has(.tk-description-label-icon)`.
 
 ### Calendar
 
