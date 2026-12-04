@@ -32,6 +32,7 @@
 @use 'recipes/otp-input';
 @use 'recipes/phone-input';
 @use 'recipes/pagination';
+@use 'recipes/popconfirm';
 @use 'recipes/popover';
 @use 'recipes/progress';
 @use 'recipes/radio';
@@ -882,6 +883,34 @@
 
 .tk-popover-close {
   @include popover.popover-close;
+}
+
+.tk-popconfirm-trigger {
+  @include popconfirm.popconfirm-trigger;
+}
+
+.tk-popconfirm-content {
+  @include popconfirm.popconfirm-content;
+}
+
+.tk-popconfirm-icon {
+  @include popconfirm.popconfirm-icon;
+}
+
+.tk-popconfirm-title {
+  @include popconfirm.popconfirm-title;
+}
+
+.tk-popconfirm-description {
+  @include popconfirm.popconfirm-description;
+}
+
+.tk-popconfirm-actions {
+  @include popconfirm.popconfirm-actions;
+}
+
+.tk-popconfirm-arrow {
+  @include popconfirm.popconfirm-arrow;
 }
 
 .tk-table {
