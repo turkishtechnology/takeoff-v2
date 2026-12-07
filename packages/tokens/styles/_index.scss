@@ -32,6 +32,7 @@
 @use 'recipes/tree-view';
 @use 'recipes/input';
 @use 'recipes/label';
+@use 'recipes/listbox';
 @use 'recipes/mega-menu';
 @use 'recipes/onboarding';
 @use 'recipes/otp-input';
@@ -636,6 +637,70 @@
 
 .tk-sign {
   @include sign.sign;
+}
+
+.tk-listbox {
+  @include listbox.listbox;
+}
+
+.tk-listbox-header {
+  @include listbox.listbox-header;
+}
+
+.tk-listbox-subheading {
+  @include listbox.listbox-subheading;
+}
+
+.tk-listbox-title {
+  @include listbox.listbox-title;
+}
+
+.tk-listbox-search {
+  @include listbox.listbox-search;
+}
+
+.tk-listbox-search-input {
+  @include listbox.listbox-search-input;
+}
+
+.tk-listbox-search-icon {
+  @include listbox.listbox-search-icon;
+}
+
+.tk-listbox-content {
+  @include listbox.listbox-content;
+}
+
+.tk-listbox-item {
+  @include listbox.listbox-item;
+}
+
+.tk-listbox-item-text {
+  @include listbox.listbox-item-text;
+}
+
+.tk-listbox-item-label {
+  @include listbox.listbox-item-label;
+}
+
+.tk-listbox-item-description {
+  @include listbox.listbox-item-description;
+}
+
+.tk-listbox-group {
+  @include listbox.listbox-group;
+}
+
+.tk-listbox-group-label {
+  @include listbox.listbox-group-label;
+}
+
+.tk-listbox-separator {
+  @include listbox.listbox-separator;
+}
+
+.tk-listbox-empty {
+  @include listbox.listbox-empty;
 }
 
 .tk-sidebar {

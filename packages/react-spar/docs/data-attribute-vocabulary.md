@@ -304,6 +304,29 @@ Sidebar wraps the new Spar `Sidebar` primitive. Recorded here per rule 10.
   `--tk-sidebar-expanded-width` / `--tk-sidebar-collapsed-width`, so a layout
   can read or override them (Pagination `--tk-pagination-digits` precedent).
 
+### Listbox
+
+Listbox wraps the new Spar `Listbox` primitive. Recorded here per rule 10.
+
+- **Root carries the size:** `data-size` (`small` | `base` | `large`). Items are
+  sized through root-level descendant selectors, so no part re-emits it.
+- **Selection is Spar's:** options carry `aria-selected` and Spar's `data-state`
+  (`checked` | `unchecked`); the recipe keys on `[data-state='checked']`.
+  `data-highlighted` marks the active descendant and `data-disabled` a disabled
+  option; both are Spar-emitted.
+- **The focus border needs the list's focus:** the recipe draws it on
+  `.tk-listbox-content:focus-visible [data-highlighted]`, so a pointer highlight
+  on an unfocused list draws nothing.
+- **`data-type` lives on `Listbox.Header` and `Listbox.Search`**, not the root,
+  with the Sidebar / Card band vocabulary (`basic` | `divided` | `light` |
+  `dark` | `primary`).
+- **`data-variant` on `Listbox.Item`** (`neutral` | `info` | `danger`) is the
+  wrapper's, the Figma item `variant`.
+- **Invalid and disabled are Spar's** `data-invalid` / `data-disabled` on the
+  root and on `Listbox.Content`, alongside the ARIA attributes. No
+  `data-multiple`: nothing in the recipe depends on it, and
+  `aria-multiselectable` already says it.
+
 ### Divider
 
 Divider is **v2-owned** (no upstream Spar primitive), so the wrapper emits its

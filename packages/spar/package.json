@@ -88,6 +88,11 @@
       "import": "./dist/label.mjs",
       "require": "./dist/label.cjs"
     },
+    "./listbox": {
+      "types": "./dist/listbox.d.ts",
+      "import": "./dist/listbox.mjs",
+      "require": "./dist/listbox.cjs"
+    },
     "./mega-menu": {
       "types": "./dist/mega-menu.d.ts",
       "import": "./dist/mega-menu.mjs",
@@ -211,6 +216,9 @@
       ],
       "label": [
         "./dist/label.d.ts"
+      ],
+      "listbox": [
+        "./dist/listbox.d.ts"
       ],
       "mega-menu": [
         "./dist/mega-menu.d.ts"

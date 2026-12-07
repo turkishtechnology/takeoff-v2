@@ -97,6 +97,7 @@ deciding whether the component is a migration target or a v2-only opportunity.
 | `FlightLoader` | No v1 mapping recorded; inspect the component skill. |
 | `GlobeSpinner` | No v1 mapping recorded; inspect the component skill. |
 | `Header`       | No v1 mapping recorded; inspect the component skill. |
+| `Listbox`      | No v1 mapping recorded; inspect the component skill. |
 | `MegaMenu`     | No v1 mapping recorded; inspect the component skill. |
 | `Onboarding`   | No v1 mapping recorded; inspect the component skill. |
 | `OtpInput`     | No v1 mapping recorded; inspect the component skill. |
