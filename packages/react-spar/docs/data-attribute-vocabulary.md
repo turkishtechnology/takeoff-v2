@@ -887,6 +887,21 @@ TreeView wraps Spar's `Tree`, `TreeItem`, `TreeItemContent`,
   group; `data-checked` / `data-indeterminate` / `data-disabled` on the
   checkbox; `data-disabled` on the row and the root.
 
+### AppShell
+
+AppShell is **v2-owned** with no upstream Spar primitive (its drawer is a
+Takeoff `Drawer`, whose Spar Dialog vocabulary applies unchanged). Recorded here
+per rule 10.
+
+- **Root carries the layout:** `data-layout` (`header` | `sidebar` — which of
+  the header and the sidebar runs edge to edge). Chat's attribute name; no
+  `data-orientation`, which the Slider recipe reads from any ancestor.
+- **No narrow-screen attribute.** The recipe switches on the same media query
+  the component subscribes to, so the server render and the first paint agree
+  without a flag.
+- **`AppShell.SidebarTrigger` re-emits Spar Dialog trigger state:** `data-state`
+  (`open` | `closed`) with `aria-expanded`.
+
 ### ToggleButtonGroup
 
 The group wraps Spar's `ToggleGroup` and each item is a Spar `Button` toggle, so
