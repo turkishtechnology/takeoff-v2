@@ -1,0 +1,418 @@
+@use '../abstracts/mixins' as mixins;
+
+// ---------------------------------------------------------------------------
+// Listbox recipe — the Takeoff Design System listbox (Figma `listbox`).
+//
+//   .tk-listbox                  — root: the bordered card
+//   .tk-listbox-header           — top band: subheading, title, trailing badge
+//   .tk-listbox-subheading       — caption over the title (e.g. "7 items")
+//   .tk-listbox-title            — the title; names the listbox
+//   .tk-listbox-search           — role="search" band (+ -input, -icon)
+//   .tk-listbox-content          — role="listbox" scroll area
+//   .tk-listbox-item             — one option (start content, text, indicator)
+//   .tk-listbox-group            — role="group" of options
+//   .tk-listbox-group-label      — group heading with a trailing rule
+//   .tk-listbox-separator        — divider between options
+//   .tk-listbox-empty            — what an empty list shows
+//
+// Root attributes: data-size (small | base | large, item scale) and Spar's
+// data-invalid / data-disabled. Header and search emit data-type (basic |
+// divided | light | dark | primary). Items read Spar's data-state (checked |
+// unchecked), data-highlighted and data-disabled, and the wrapper's
+// data-variant (neutral | info | danger). The highlighted option draws the
+// focus border only while the list itself has :focus-visible.
+//
+// The Figma listbox has no synced component tokens, so sizes come from the
+// spacing / radius primitives (items match `dropdown` item sizes).
+// ---------------------------------------------------------------------------
+
+@mixin band-types {
+  &[data-type='divided'] {
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  &[data-type='light'] {
+    border-bottom: 1px solid var(--border-light);
+    background: var(--background-lightest);
+  }
+
+  &[data-type='dark'] {
+    background: var(--neutral-800);
+  }
+
+  &[data-type='primary'] {
+    background: var(--primary-base);
+  }
+}
+
+@mixin listbox {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  background: var(--static-light);
+  color: var(--text-darkest);
+  font-family: var(--family-body, 'tk-text', sans-serif);
+
+  &[data-invalid] {
+    border-color: var(--states-danger-base);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Header — the title column on the left, everything else (a Badge) on the
+// right, centred across both text rows.
+// ---------------------------------------------------------------------------
+
+@mixin listbox-header {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--spacing-s);
+  min-height: var(--spacing-16xl);
+  padding: var(--spacing-m-base) var(--spacing-xl);
+  box-sizing: border-box;
+  background: var(--static-light);
+
+  > :not(.tk-listbox-subheading, .tk-listbox-title) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: end;
+  }
+
+  @include band-types;
+
+  &[data-type='dark'] {
+    .tk-listbox-subheading {
+      color: var(--text-sub-base);
+    }
+
+    .tk-listbox-title {
+      color: var(--static-white);
+    }
+  }
+
+  &[data-type='primary'] {
+    .tk-listbox-subheading {
+      color: var(--primary-light);
+    }
+
+    .tk-listbox-title {
+      color: var(--static-white);
+    }
+  }
+}
+
+@mixin listbox-subheading {
+  grid-column: 1;
+  min-width: 0;
+  color: var(--text-base);
+  font-size: var(--desktop-subheading-s-size);
+  font-weight: 300;
+  line-height: var(--desktop-subheading-s-line-height);
+  text-transform: uppercase;
+}
+
+@mixin listbox-title {
+  grid-column: 1;
+  min-width: 0;
+  color: var(--text-darkest);
+  font-size: var(--desktop-body-m-base-size);
+  font-weight: 400;
+  line-height: var(--desktop-body-m-base-line-height);
+}
+
+// ---------------------------------------------------------------------------
+// Search — a framed field with a trailing search icon. `basic` sits flush
+// above the list (no bottom padding); the other bands are padded all round.
+// ---------------------------------------------------------------------------
+
+@mixin listbox-search {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: var(--spacing-xl);
+  box-sizing: border-box;
+  background: var(--static-light);
+
+  &[data-type='basic'] {
+    padding-bottom: 0;
+  }
+
+  @include band-types;
+}
+
+@mixin listbox-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: var(--spacing-l);
+  // Room for the trailing icon (20px) and its gap.
+  padding-inline-end: calc(var(--spacing-l) + var(--spacing-5xl) + var(--spacing-xs));
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-m-base);
+  box-sizing: border-box;
+  outline: none;
+  background: var(--static-light);
+  color: var(--text-darkest);
+  font: inherit;
+  font-size: var(--desktop-body-s-size);
+  line-height: var(--desktop-body-s-line-height);
+  appearance: none;
+  transition: border-color 0.15s ease-in-out;
+
+  &::placeholder {
+    color: var(--text-sub-base);
+  }
+
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  &:focus-visible {
+    border-color: var(--states-info-base);
+  }
+
+  &:disabled {
+    background: var(--background-lightest);
+    color: var(--text-sub-base);
+    cursor: not-allowed;
+
+    + .tk-listbox-search-icon {
+      color: var(--icon-sub-base);
+    }
+  }
+}
+
+@mixin listbox-search-icon {
+  position: absolute;
+  inset-inline-end: calc(var(--spacing-xl) + var(--spacing-l));
+  display: inline-flex;
+  color: var(--icon-dark);
+  pointer-events: none;
+
+  > svg {
+    width: var(--spacing-5xl);
+    height: var(--spacing-5xl);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Content — the role="listbox" scroll area. Give the Listbox a height (or a
+// max-height) and the options scroll here.
+// ---------------------------------------------------------------------------
+
+@mixin listbox-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--spacing-m-base);
+  min-height: 0;
+  padding: var(--spacing-xl);
+  overflow-y: auto;
+  box-sizing: border-box;
+  outline: none;
+  background: var(--static-light);
+
+  @include mixins.takeoff-scrollbar;
+
+  &[data-disabled] {
+    cursor: not-allowed;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Item — the Figma `listbox-items` row. The 1px border is always there
+// (transparent when idle) and comes out of the padding, so selecting an item
+// never shifts the layout.
+// ---------------------------------------------------------------------------
+
+@mixin listbox-item-size($padding, $gap, $icon-size, $font-size, $line-height) {
+  gap: $gap;
+  padding: calc(#{$padding} - 1px);
+  font-size: $font-size;
+  line-height: $line-height;
+
+  > .tk-listbox-item-start-content,
+  > .tk-listbox-item-indicator {
+    font-size: $icon-size;
+
+    > svg {
+      width: $icon-size;
+      height: $icon-size;
+    }
+  }
+}
+
+@mixin listbox-item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-m-base);
+  box-sizing: border-box;
+  color: var(--text-darkest);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
+
+  @include listbox-item-size(var(--spacing-m-base), var(--spacing-s), var(--spacing-5xl), var(--desktop-body-s-size), var(--desktop-body-s-line-height));
+
+  > .tk-listbox-item-start-content {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--spacing-s);
+    color: var(--icon-dark);
+  }
+
+  > .tk-listbox-item-indicator {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--states-info-base);
+  }
+
+  &:hover:not([data-disabled]) {
+    background: var(--background-lightest);
+  }
+
+  &[data-state='checked'] {
+    border-color: var(--states-info-light);
+    background: var(--background-lightest);
+  }
+
+  &[data-variant='info'] {
+    color: var(--states-info-dark);
+
+    > .tk-listbox-item-start-content {
+      color: var(--states-info-base);
+    }
+  }
+
+  &[data-variant='danger'] {
+    color: var(--states-danger-dark);
+
+    > .tk-listbox-item-start-content,
+    > .tk-listbox-item-indicator {
+      color: var(--states-danger-base);
+    }
+
+    &[data-state='checked'] {
+      border-color: var(--states-danger-light);
+    }
+  }
+
+  .tk-listbox-content:focus-visible &[data-highlighted] {
+    border-color: var(--states-info-base);
+
+    &:not([data-state='checked']) {
+      background: var(--static-light);
+    }
+  }
+
+  @include mixins.disabled-state {
+    background: var(--background-lightest);
+    color: var(--text-sub-base);
+    cursor: not-allowed;
+
+    > .tk-listbox-item-start-content,
+    > .tk-listbox-item-indicator {
+      color: var(--icon-sub-base);
+    }
+
+    .tk-listbox-item-description {
+      color: var(--text-sub-base);
+    }
+  }
+
+  .tk-listbox[data-size='small'] & {
+    @include listbox-item-size(var(--spacing-s), var(--spacing-xs), var(--spacing-4xl), var(--desktop-body-xs-size), var(--desktop-body-xs-line-height));
+  }
+
+  .tk-listbox[data-size='large'] & {
+    @include listbox-item-size(var(--spacing-l), var(--spacing-m-base), var(--spacing-6xl), var(--desktop-body-m-base-size), var(--desktop-body-m-base-line-height));
+  }
+}
+
+@mixin listbox-item-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@mixin listbox-item-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin listbox-item-description {
+  color: var(--text-base);
+  font-size: var(--desktop-body-xs-size);
+  font-weight: 300;
+  line-height: var(--desktop-body-xs-line-height);
+}
+
+// ---------------------------------------------------------------------------
+// Group, group label, separator
+// ---------------------------------------------------------------------------
+
+@mixin listbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m-base);
+}
+
+@mixin listbox-group-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-l);
+  padding-inline: var(--spacing-m-base);
+  color: var(--text-dark);
+  font-size: var(--desktop-body-xs-size);
+  line-height: var(--desktop-body-xs-line-height);
+  user-select: none;
+
+  &::after {
+    content: '';
+    flex: 1 1 auto;
+    height: 1px;
+    border-radius: var(--radius-full);
+    background: var(--background-light);
+  }
+}
+
+@mixin listbox-separator {
+  flex-shrink: 0;
+  height: 1px;
+  border-radius: var(--radius-full);
+  background: var(--background-light);
+}
+
+// ---------------------------------------------------------------------------
+// Empty — a framed area in place of the content (Figma `state=empty`).
+// ---------------------------------------------------------------------------
+
+@mixin listbox-empty {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--spacing-64xl);
+  margin: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-m-base);
+  box-sizing: border-box;
+  color: var(--text-darkest);
+  text-align: center;
+}

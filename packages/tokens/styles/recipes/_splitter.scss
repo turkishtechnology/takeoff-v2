@@ -1,0 +1,276 @@
+@use '../abstracts/mixins' as mixins;
+
+// ---------------------------------------------------------------------------
+// Splitter recipe — the Takeoff "Design System" splitter (Figma `splitter`).
+//
+//   .tk-splitter                        — root flex row / column (Spar sets the
+//                                         flex direction inline)
+//   .tk-splitter-panel                  — one panel (Spar sets its flex size)
+//   .tk-splitter-handle                 — the 2px bar between two panels
+//   .tk-splitter-handle-separator       — role="separator": line + hit area
+//   .tk-splitter-handle-thumb           — marker (basic) or grip pill (divided)
+//   .tk-splitter-handle-collapse-button — chevron buttons beside the line
+//
+// Root and handles: data-type (basic | divided) and Spar's data-orientation
+// (horizontal = side-by-side panels, a vertical line). Handles also carry
+// Spar's data-dragging and data-disabled; collapse buttons data-direction
+// (start | end); panels data-collapsed. Handles repeat data-type and
+// data-orientation so a nested splitter keeps its own look.
+//
+// States (Figma `state`): default, hover (also keyboard focus), drag and
+// disabled. They set the --tk-splitter-* custom properties on the separator,
+// which the line and the thumb read.
+// ---------------------------------------------------------------------------
+
+$hit-area: 4px;
+$line-inset: 8px;
+$thumb-length: 32px;
+$button-size: 24px;
+
+@mixin splitter {
+  width: 100%;
+  height: 100%;
+}
+
+@mixin splitter-panel {
+  min-width: 0;
+  min-height: 0;
+}
+
+@mixin splitter-handle {
+  position: relative;
+  z-index: 1;
+  flex: none;
+
+  &[data-orientation='horizontal'] {
+    width: 2px;
+  }
+
+  &[data-orientation='vertical'] {
+    height: 2px;
+  }
+
+  // Figma's divided buttons sit a little further out, past the wider pill.
+  --tk-splitter-button-offset: 17px;
+
+  &[data-type='divided'] {
+    --tk-splitter-button-offset: 20px;
+  }
+
+  &[data-dragging] .tk-splitter-handle-collapse-button {
+    visibility: hidden;
+  }
+}
+
+@mixin splitter-handle-separator {
+  --tk-splitter-line: var(--border-light);
+  --tk-splitter-line-width: 2px;
+  --tk-splitter-thumb-bg: var(--border-sub-base);
+  --tk-splitter-thumb-border: transparent;
+  --tk-splitter-grip: transparent;
+
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: 2px solid transparent;
+
+  // The line, inset 8px from both ends.
+  &::before {
+    position: absolute;
+    background: var(--tk-splitter-line);
+    content: '';
+    transition: background-color 0.15s ease;
+  }
+
+  [data-orientation='horizontal'] > & {
+    inset-block: 0;
+    inset-inline: -$hit-area;
+    cursor: col-resize;
+
+    &::before {
+      inset-block: $line-inset;
+      inset-inline-start: 50%;
+      width: var(--tk-splitter-line-width);
+      transform: translateX(-50%);
+    }
+  }
+
+  [data-orientation='vertical'] > & {
+    inset-block: -$hit-area;
+    inset-inline: 0;
+    cursor: row-resize;
+
+    &::before {
+      inset-inline: $line-inset;
+      top: 50%;
+      height: var(--tk-splitter-line-width);
+      transform: translateY(-50%);
+    }
+  }
+
+  [data-type='divided'] > & {
+    --tk-splitter-line-width: 1px;
+    --tk-splitter-thumb-bg: var(--static-light);
+    --tk-splitter-thumb-border: var(--border-light);
+  }
+
+  // Hover, and keyboard focus.
+  .tk-splitter-handle:where(:not([data-disabled])) > &:hover,
+  &:focus-visible {
+    --tk-splitter-line: var(--border-sub-base);
+    --tk-splitter-thumb-bg: var(--border-base);
+  }
+
+  .tk-splitter-handle[data-type='divided']:where(:not([data-disabled])) > &:hover,
+  [data-type='divided'] > &:focus-visible {
+    --tk-splitter-thumb-bg: var(--background-lightest);
+    --tk-splitter-thumb-border: var(--border-sub-base);
+    --tk-splitter-grip: var(--text-dark);
+  }
+
+  [data-dragging] > & {
+    --tk-splitter-line: var(--states-info-sub-base);
+    --tk-splitter-thumb-bg: var(--states-info-dark);
+  }
+
+  [data-dragging][data-type='divided'] > & {
+    --tk-splitter-thumb-bg: var(--states-info-lightest);
+    --tk-splitter-thumb-border: var(--states-info-sub-base);
+    --tk-splitter-grip: var(--states-info-dark);
+  }
+
+  [data-disabled] > & {
+    cursor: default;
+  }
+}
+
+@mixin splitter-handle-thumb {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  border: 1px solid var(--tk-splitter-thumb-border);
+  border-radius: 16px;
+  background-color: var(--tk-splitter-thumb-bg);
+  // Two grip lines, 3px apart, drawn in --tk-splitter-grip.
+  background-image: linear-gradient(var(--tk-splitter-grip), var(--tk-splitter-grip)), linear-gradient(var(--tk-splitter-grip), var(--tk-splitter-grip));
+  background-repeat: no-repeat;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+
+  // Basic: a solid 2px marker the width of the line.
+  [data-orientation='horizontal'] > * > & {
+    width: 2px;
+    height: $thumb-length;
+    background-position:
+      calc(50% - 1.5px) center,
+      calc(50% + 1.5px) center;
+    background-size: 1px 8px;
+  }
+
+  [data-orientation='vertical'] > * > & {
+    width: $thumb-length;
+    height: 2px;
+    background-position:
+      center calc(50% - 1.5px),
+      center calc(50% + 1.5px);
+    background-size: 8px 1px;
+  }
+
+  [data-type='basic'] > * > & {
+    border: 0;
+  }
+
+  // Divided: a pill, 6px across at rest and 12px with the grip.
+  [data-orientation='horizontal'][data-type='divided'] > * > & {
+    width: 6px;
+  }
+
+  [data-orientation='vertical'][data-type='divided'] > * > & {
+    height: 6px;
+  }
+
+  [data-orientation='horizontal'][data-type='divided'] > :hover > &,
+  [data-orientation='horizontal'][data-type='divided'] > :focus-visible > &,
+  [data-orientation='horizontal'][data-type='divided'][data-dragging] > * > & {
+    width: 12px;
+  }
+
+  [data-orientation='vertical'][data-type='divided'] > :hover > &,
+  [data-orientation='vertical'][data-type='divided'] > :focus-visible > &,
+  [data-orientation='vertical'][data-type='divided'][data-dragging] > * > & {
+    height: 12px;
+  }
+
+  // Keyboard focus ring around the marker.
+  :focus-visible > & {
+    box-shadow: var(--info-focus);
+  }
+
+  [data-disabled] > * > & {
+    display: none;
+  }
+}
+
+@mixin splitter-handle-collapse-button {
+  @include mixins.host-button-reset;
+  @include mixins.focus-ring(var(--neutral-focus));
+
+  position: absolute;
+  display: inline-flex;
+  width: $button-size;
+  height: $button-size;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--background-lightest);
+  color: var(--text-darkest);
+  cursor: pointer;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:where(:not(:disabled)):hover {
+    background: var(--background-light);
+  }
+
+  &:disabled {
+    color: var(--text-sub-base);
+    cursor: not-allowed;
+  }
+
+  // Beside the line, centred along it. Logical insets keep start on the
+  // inline-start side in a right-to-left row.
+  [data-orientation='horizontal'] > & {
+    top: calc(50% - #{$button-size} / 2);
+
+    &[data-direction='start'] {
+      inset-inline-start: calc(50% - var(--tk-splitter-button-offset) - #{$button-size} / 2);
+    }
+
+    &[data-direction='end'] {
+      inset-inline-start: calc(50% + var(--tk-splitter-button-offset) - #{$button-size} / 2);
+    }
+
+    &:dir(rtl) svg {
+      transform: scaleX(-1);
+    }
+  }
+
+  [data-orientation='vertical'] > & {
+    inset-inline-start: calc(50% - #{$button-size} / 2);
+
+    &[data-direction='start'] {
+      top: calc(50% - var(--tk-splitter-button-offset) - #{$button-size} / 2);
+    }
+
+    &[data-direction='end'] {
+      top: calc(50% + var(--tk-splitter-button-offset) - #{$button-size} / 2);
+    }
+  }
+}

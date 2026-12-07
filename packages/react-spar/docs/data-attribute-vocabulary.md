@@ -110,6 +110,8 @@ Disclosure is closed (Spar-emitted) |
 | `data-type`        | Root **or** Item              | `filled`, `outlined`, `grouped`, `divided`, `card`, `rectangle`, `circle` | Owner depends on component — see component decisions below                |
 | `data-animation`   | Root                          | `shimmer`, `none`                                                         | Loading-animation mode (Skeleton)                                         |
 | `data-orientation` | Root                          | `horizontal`, `vertical`                                                  | Axis of the component's layout or line                                    |
+| `data-columns`     | Description root              | `1`, `2`, `3`, `4`                                                        | Column count of the item grid                                             |
+| `data-placement`   | Timeline root                 | `alternate`, `start`, `end`                                               | Side of the line item content sits on                                     |
 | `data-placement`   | Timeline, Anchor root         | `alternate`, `start`, `end`                                               | Side of the line item content sits on; Anchor: side of the track          |
 | `data-placement`   | MegaMenu media                | `start`, `end`, `top`, `bottom`                                           | Where an image / card column sits in a mega menu panel                    |
 | `data-columns`     | MegaMenu grid                 | `1`, `2`, `3`                                                             | Number of link columns                                                    |
@@ -304,6 +306,29 @@ Sidebar wraps the new Spar `Sidebar` primitive. Recorded here per rule 10.
   `--tk-sidebar-expanded-width` / `--tk-sidebar-collapsed-width`, so a layout
   can read or override them (Pagination `--tk-pagination-digits` precedent).
 
+### Listbox
+
+Listbox wraps the new Spar `Listbox` primitive. Recorded here per rule 10.
+
+- **Root carries the size:** `data-size` (`small` | `base` | `large`). Items are
+  sized through root-level descendant selectors, so no part re-emits it.
+- **Selection is Spar's:** options carry `aria-selected` and Spar's `data-state`
+  (`checked` | `unchecked`); the recipe keys on `[data-state='checked']`.
+  `data-highlighted` marks the active descendant and `data-disabled` a disabled
+  option; both are Spar-emitted.
+- **The focus border needs the list's focus:** the recipe draws it on
+  `.tk-listbox-content:focus-visible [data-highlighted]`, so a pointer highlight
+  on an unfocused list draws nothing.
+- **`data-type` lives on `Listbox.Header` and `Listbox.Search`**, not the root,
+  with the Sidebar / Card band vocabulary (`basic` | `divided` | `light` |
+  `dark` | `primary`).
+- **`data-variant` on `Listbox.Item`** (`neutral` | `info` | `danger`) is the
+  wrapper's, the Figma item `variant`.
+- **Invalid and disabled are Spar's** `data-invalid` / `data-disabled` on the
+  root and on `Listbox.Content`, alongside the ARIA attributes. No
+  `data-multiple`: nothing in the recipe depends on it, and
+  `aria-multiselectable` already says it.
+
 ### Divider
 
 Divider is **v2-owned** (no upstream Spar primitive), so the wrapper emits its
@@ -450,6 +475,29 @@ attribute: the root carries `data-type` (the surface — `basic` | `light` |
 `data-header-type` and TimePicker's `data-type`) and `data-size` (`small` |
 `base`). Gaps between parts that may be missing are resolved with `:has()` in
 the recipe, so there is no per-part presence flag (rule 9).
+
+### Sign
+
+Sign is **v2-owned** with no upstream Spar primitive. It adds no new attribute:
+the root carries `data-variant`, `data-type` (the `appearance` prop, per the
+Badge/Avatar precedent — `filled` | `filledLight` | `light` | `outlined` |
+`outlinedLight`), `data-size` (`xxsmall` … `xxlarge`, Avatar's scale) and the
+presence flag `data-rounded`. Whether the default status icon or consumer
+children fill the `icon` slot is not mirrored in an attribute (rule 9).
+
+### Description
+
+Description is **v2-owned** with no upstream Spar primitive. Recorded here per
+rule 10.
+
+- **Root carries the variants:** `data-type` (`unaligned` | `aligned`),
+  `data-orientation` (`horizontal` | `vertical`, the item default) and the new
+  `data-columns` (`1` – `4`), from which the recipe builds the grid tracks.
+- **Items repeat the resolved `data-orientation`** (rule 7 exception): an item
+  may override the root's orientation, so the recipe reads the item's own
+  attribute instead of combining the root's with a per-item override.
+- **No presence flag for the icon or separator** (rule 9): whether a label has
+  an icon is read with `:has(.tk-description-label-icon)`.
 
 ### MeterGroup
 
@@ -907,6 +955,37 @@ TreeView wraps Spar's `Tree`, `TreeItem`, `TreeItemContent`,
   `data-loading` (children loading); `data-state` on the indicator and the
   group; `data-checked` / `data-indeterminate` / `data-disabled` on the
   checkbox; `data-disabled` on the row and the root.
+
+### AppShell
+
+AppShell is **v2-owned** with no upstream Spar primitive (its drawer is a
+Takeoff `Drawer`, whose Spar Dialog vocabulary applies unchanged). Recorded here
+per rule 10.
+
+- **Root carries the layout:** `data-layout` (`header` | `sidebar` — which of
+  the header and the sidebar runs edge to edge). Chat's attribute name; no
+  `data-orientation`, which the Slider recipe reads from any ancestor.
+- **No narrow-screen attribute.** The recipe switches on the same media query
+  the component subscribes to, so the server render and the first paint agree
+  without a flag.
+- **`AppShell.SidebarTrigger` re-emits Spar Dialog trigger state:** `data-state`
+  (`open` | `closed`) with `aria-expanded`.
+
+### Splitter
+
+Splitter wraps Spar's `Splitter`, `SplitterPanel`, `SplitterHandle`,
+`SplitterSeparator` and `SplitterCollapseTrigger`. Recorded here per rule 10.
+
+- **`data-type` (Variant) on the root and every `Splitter.Handle`** (`basic` |
+  `divided`, the handle look). Handles repeat it, read from context, so a nested
+  splitter keeps its own look under the recipe's child selectors.
+- **Spar emits the layout and state, not mirrored (rule 7):** `data-orientation`
+  (`horizontal` | `vertical`) on the root and each handle; `data-dragging` and
+  `data-disabled` (presence) on handles; `data-collapsed` (presence) on a
+  collapsed panel; `data-direction` (`start` | `end`) and `data-action`
+  (`collapse` | `expand`) on the collapse buttons.
+- **Panel sizes are inline `flex` values** written by Spar, a continuous value
+  (Skeleton precedent), so no size attribute is emitted.
 
 ### ToggleButtonGroup
 
