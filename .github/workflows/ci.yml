@@ -104,6 +104,9 @@ jobs:
           #   the Docusaurus runtime, not in the filesystem
           # - `npmjs\.com` — answers CI runners with 403 (bot protection), so a
           #   valid package link fails; spar's README badges point there
+          # - `img\.shields\.io` — badge images that often time out from CI
+          #   runners (spar's README badges); a badge image can't be a broken
+          #   doc link, so a timeout there only fails the build falsely
           # - this repo's `/commit/<sha>` and `/pull/<n>` links — Changesets
           #   writes hundreds of them into the CHANGELOGs, and github.com
           #   answers a burst of requests with 503, failing every release PR
@@ -120,6 +123,7 @@ jobs:
             --exclude-path node_modules
             --exclude '/docs/'
             --exclude 'npmjs\.com'
+            --exclude 'img\.shields\.io'
             --exclude 'github\.com/turkishtechnology/takeoff-v2/(commit|pull)/'
             --remap 'https://github\.com/turkishtechnology/takeoff-v2/(?:blob|tree)/[^/]+/(.*) file://${{ github.workspace }}/$1'
             './**/*.md'
