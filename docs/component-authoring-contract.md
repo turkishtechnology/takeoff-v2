@@ -111,6 +111,36 @@ Spar owns:
 If Spar behavior or API is wrong, **fix Spar first**. Do not hide the problem
 inside a takeoff-spar adapter hook.
 
+### When the wrapper may own behavior
+
+"Spar owns behavior" is the default, not an absolute. The wrapper may own
+behavior only in the cases below. Each one must be recorded in the component's
+contract, `docs/contracts/<component>.md` (the `Behavior owner` row), and in
+`base.ts` with `@archetype react-enhancement` (see the composition archetypes in
+`packages/react-spar/docs/coding-standards.md`).
+
+| Case                   | When it applies                                                                                                                                              | Components today                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| No behavior            | Pure markup and styling hooks: no state, keyboard, focus or ARIA beyond native semantics.                                                                    | Badge, Divider, Skeleton, Spinner, Timeline, EmptyState |
+| Third-party engine     | A library owns the behavior and its types are part of the public API (`Pick<LibraryProps, …>`). Moving it into Spar would change that API, so it stays here. | Calendar (react-day-picker), Table (TanStack Table)     |
+| Domain state           | The state is product-specific and is not a reusable headless pattern. Spar ships no domain data or domain logic.                                             | Chat, Upload, TimePicker, ColorPicker, AppShell         |
+| State bridge over Spar | Spar owns the interaction (e.g. the mask engine); the wrapper only converts values or holds controlled state with a real React reason.                       | PhoneInput, CurrencyInput, Input.Chips                  |
+| Single control         | One focusable control's activation keys (Enter / Space, Delete / Backspace), with no compound state or registry.                                             | Chip                                                    |
+| Pending upstream       | A reusable headless pattern that belongs in Spar but has no primitive yet. Allowed only until the primitive lands; then the parts migrate to Inherited.      | None today (Stepper and Slider moved to Spar)           |
+
+Rules:
+
+- A new component that falls in none of these cases needs a Spar primitive first
+  (upstream-first rule).
+- "Pending upstream" is temporary. When the Spar primitive lands, the wrapper
+  migrates in the same release, and the migration must keep the wrapper's public
+  API (props, exports, events, DOM, `data-*`, ARIA, classes) unchanged.
+- Moving behavior into Spar is never a reason for a breaking change in
+  `@takeoff-ui/react-spar`. If keeping the public API is not possible, the
+  component stays in its current case.
+- Wrapper-owned behavior still uses Spar building blocks where they exist (Field
+  context, `Popover`, `InputField`, hidden form inputs).
+
 ### takeoff-spar owns visual wrapping
 
 takeoff-spar owns:

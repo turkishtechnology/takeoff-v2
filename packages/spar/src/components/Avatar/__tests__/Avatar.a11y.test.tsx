@@ -1,9 +1,8 @@
 import { act, render, screen } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Avatar, AvatarFallback, AvatarImage } from '../index';
 import { MockImage } from './mockImage';
 
-expect.extend(toHaveNoViolations);
 MockImage.install();
 
 describe('Avatar accessibility', () => {

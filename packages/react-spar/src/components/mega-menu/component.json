@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "navigation",
   "summary": "Site navigation whose items open large panels of grouped links.",
+  "since": "0.9.0",
   "skillHint": "nav whose items open large panels: grouped links, category sidebar, cards"
 }

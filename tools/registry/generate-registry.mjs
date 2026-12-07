@@ -69,7 +69,7 @@ const CATEGORIES = [
   { id: 'content', title: 'Content & overlays' },
 ];
 const CATEGORY_IDS = new Set(CATEGORIES.map(c => c.id));
-const MANIFEST_KEYS = new Set(['$schema', 'category', 'summary', 'skillHint']);
+const MANIFEST_KEYS = new Set(['$schema', 'category', 'summary', 'since', 'skillHint']);
 
 const pascalCase = value => value.replace(/(^|-)([a-z0-9])/gu, (_, __, c) => c.toUpperCase());
 const camelCase = value => value[0].toLowerCase() + value.slice(1);
@@ -103,6 +103,9 @@ function readManifest(dir) {
   if (!CATEGORY_IDS.has(data.category)) errors.push(`${rel(path)}: "category" must be one of ${[...CATEGORY_IDS].join(', ')}`);
   if (typeof data.summary !== 'string' || !/^[A-Z].*\.$/u.test(data.summary) || /\bTODO\b/u.test(data.summary)) {
     errors.push(`${rel(path)}: "summary" must be one sentence that starts with a capital letter and ends with a period`);
+  }
+  if (data.since !== undefined && (typeof data.since !== 'string' || !/^\d+\.\d+\.\d+$/u.test(data.since))) {
+    errors.push(`${rel(path)}: "since" must be the @takeoff-ui/react-spar version that first exported the component (e.g. "0.9.0")`);
   }
   if (data.skillHint !== undefined && (typeof data.skillHint !== 'string' || !/^[^A-Z].*[^.]$/u.test(data.skillHint))) {
     errors.push(`${rel(path)}: "skillHint" must be a lower-case fragment without a trailing period`);
@@ -240,8 +243,10 @@ ${docsPages.map(page => `  'components/${page}',`).join('\n')}
 
 function componentTables() {
   return CATEGORIES.map(category => {
-    const rows = components.filter(c => c.manifest.category === category.id).map(c => `| [${c.name}](/docs/components/${c.dir}) | ${c.manifest.summary} |`);
-    return [`## ${category.title}`, '', '| Component | Use it for |', '| --- | --- |', ...rows].join('\n');
+    const rows = components
+      .filter(c => c.manifest.category === category.id)
+      .map(c => `| [${c.name}](/docs/components/${c.dir}) | ${c.manifest.summary} | ${c.manifest.since ?? '—'} |`);
+    return [`## ${category.title}`, '', '| Component | Use it for | Since |', '| --- | --- | --- |', ...rows].join('\n');
   }).join('\n\n');
 }
 

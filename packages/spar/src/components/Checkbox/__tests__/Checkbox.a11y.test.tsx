@@ -1,16 +1,14 @@
 import { act, render, screen } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
 import { Checkbox } from '../Checkbox';
 
-expect.extend(toHaveNoViolations);
-
 describe('Checkbox - Accessibility Tests', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
-  describe('jest-axe Compliance', () => {
+  describe('vitest-axe Compliance', () => {
     it('passes accessibility checks in default state', async () => {
       const { container } = render(<Checkbox>Subscribe to newsletter</Checkbox>);
       const results = await axe(container);
@@ -171,7 +169,7 @@ describe('Checkbox - Accessibility Tests', () => {
 
     it('toggles state with Space key', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(<Checkbox onChange={handleChange}>Subscribe to newsletter</Checkbox>);
       const checkbox = screen.getByRole('checkbox');
@@ -187,7 +185,7 @@ describe('Checkbox - Accessibility Tests', () => {
 
     it('does not toggle with Enter key', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(<Checkbox onChange={handleChange}>Subscribe to newsletter</Checkbox>);
       const checkbox = screen.getByRole('checkbox');
@@ -202,7 +200,7 @@ describe('Checkbox - Accessibility Tests', () => {
 
     it('prevents default on Space key to avoid page scroll', async () => {
       const user = userEvent.setup();
-      const handleKeyDown = jest.fn();
+      const handleKeyDown = vi.fn();
 
       render(<Checkbox onKeyDown={handleKeyDown}>Subscribe to newsletter</Checkbox>);
       const checkbox = screen.getByRole('checkbox');
@@ -230,7 +228,7 @@ describe('Checkbox - Accessibility Tests', () => {
 
     it('does not respond to Space key when disabled', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(
         <Checkbox disabled onChange={handleChange}>
@@ -250,7 +248,7 @@ describe('Checkbox - Accessibility Tests', () => {
 
     it('does not respond to Space key when read-only', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(
         <Checkbox readOnly onChange={handleChange}>

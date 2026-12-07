@@ -1,11 +1,10 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../index';
 
 // Extend Jest matchers
-expect.extend(toHaveNoViolations);
 
 // Test setup helpers
 const BasicTabs = ({ orientation = 'horizontal', activationMode = 'automatic', children, ...rest }: Partial<React.ComponentProps<typeof Tabs>> = {}) => (
@@ -40,7 +39,7 @@ const BasicTabs = ({ orientation = 'horizontal', activationMode = 'automatic', c
 
 describe('Tabs Accessibility', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('ARIA Compliance', () => {

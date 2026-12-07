@@ -76,7 +76,7 @@ describe('Tree', () => {
     });
 
     it('throws outside of a Tree or a TreeItem', () => {
-      const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
       expect(() => render(<TreeItem value="a" />)).toThrow('Tree components must be used within a Tree');
       expect(() =>
         render(
@@ -108,7 +108,7 @@ describe('Tree', () => {
   describe('expansion', () => {
     it('toggles a branch when its row is pressed (uncontrolled)', async () => {
       const user = userEvent.setup();
-      const onExpandedChange = jest.fn();
+      const onExpandedChange = vi.fn();
       render(<FileTree onExpandedChange={onExpandedChange} />);
       await user.click(screen.getByTestId('row-docs'));
       expect(onExpandedChange).toHaveBeenLastCalledWith(['docs']);
@@ -121,7 +121,7 @@ describe('Tree', () => {
 
     it('does not toggle a leaf', async () => {
       const user = userEvent.setup();
-      const onExpandedChange = jest.fn();
+      const onExpandedChange = vi.fn();
       render(<FileTree onExpandedChange={onExpandedChange} />);
       await user.click(screen.getByTestId('row-readme'));
       expect(onExpandedChange).not.toHaveBeenCalled();
@@ -129,7 +129,7 @@ describe('Tree', () => {
 
     it('follows the controlled expanded prop', async () => {
       const user = userEvent.setup();
-      const onExpandedChange = jest.fn();
+      const onExpandedChange = vi.fn();
       const { rerender } = render(<FileTree expanded={[]} onExpandedChange={onExpandedChange} />);
       await user.click(screen.getByTestId('row-docs'));
       expect(onExpandedChange).toHaveBeenCalledWith(['docs']);
@@ -140,7 +140,7 @@ describe('Tree', () => {
 
     it('with toggleTrigger="icon" only the indicator toggles', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<FileTree toggleTrigger="icon" onValueChange={onValueChange} />);
       await user.click(screen.getByTestId('row-docs'));
       expect(item('Documents')).toHaveAttribute('aria-expanded', 'false');
@@ -177,7 +177,7 @@ describe('Tree', () => {
   describe('selection', () => {
     it('selects one item at a time in single mode', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<FileTree onValueChange={onValueChange} />);
       await user.click(screen.getByTestId('row-readme'));
       expect(onValueChange).toHaveBeenLastCalledWith(['readme']);
@@ -192,7 +192,7 @@ describe('Tree', () => {
 
     it('toggles items in multiple mode', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<FileTree selectionMode="multiple" defaultValue={['readme']} onValueChange={onValueChange} />);
       expect(screen.getByRole('tree')).toHaveAttribute('aria-multiselectable', 'true');
       await user.click(screen.getByTestId('row-images'));
@@ -203,7 +203,7 @@ describe('Tree', () => {
 
     it('follows the controlled value prop', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<FileTree value={['readme']} onValueChange={onValueChange} />);
       await user.click(screen.getByTestId('row-images'));
       expect(onValueChange).toHaveBeenCalledWith(['images']);
@@ -212,7 +212,7 @@ describe('Tree', () => {
 
     it('does not select in none mode', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<FileTree selectionMode="none" onValueChange={onValueChange} />);
       await user.click(screen.getByTestId('row-readme'));
       expect(onValueChange).not.toHaveBeenCalled();
@@ -222,8 +222,8 @@ describe('Tree', () => {
   describe('disabled', () => {
     it('ignores presses on a disabled item and its descendants', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
-      const onExpandedChange = jest.fn();
+      const onValueChange = vi.fn();
+      const onExpandedChange = vi.fn();
       render(
         <Tree aria-label="t" defaultExpanded={['a']} onValueChange={onValueChange} onExpandedChange={onExpandedChange}>
           <Item value="a" label="A" disabled>
@@ -261,7 +261,7 @@ describe('Tree', () => {
 
     it('cascades down and up with the all strategy', async () => {
       const user = userEvent.setup();
-      const onCheckedChange = jest.fn();
+      const onCheckedChange = vi.fn();
       render(<FileTree checkable defaultExpanded={['docs', 'archive']} onCheckedChange={onCheckedChange} />);
       await user.click(screen.getByTestId('checkbox-docs'));
       expect(onCheckedChange).toHaveBeenLastCalledWith(['docs', 'cv', 'letter', 'archive', 'old']);
@@ -281,7 +281,7 @@ describe('Tree', () => {
 
     it('reports only leaves with the leaf strategy', async () => {
       const user = userEvent.setup();
-      const onCheckedChange = jest.fn();
+      const onCheckedChange = vi.fn();
       render(<FileTree checkable checkStrategy="leaf" onCheckedChange={onCheckedChange} />);
       await user.click(screen.getByTestId('checkbox-docs'));
       expect(onCheckedChange).toHaveBeenLastCalledWith(['cv', 'letter', 'old']);
@@ -295,7 +295,7 @@ describe('Tree', () => {
 
     it('does not cascade with the independent strategy', async () => {
       const user = userEvent.setup();
-      const onCheckedChange = jest.fn();
+      const onCheckedChange = vi.fn();
       render(<FileTree checkable checkStrategy="independent" defaultExpanded={['images']} onCheckedChange={onCheckedChange} />);
       await user.click(screen.getByTestId('checkbox-images'));
       expect(onCheckedChange).toHaveBeenLastCalledWith(['images']);
@@ -306,7 +306,7 @@ describe('Tree', () => {
 
     it('skips disabled descendants and keeps values of unregistered items', async () => {
       const user = userEvent.setup();
-      const onCheckedChange = jest.fn();
+      const onCheckedChange = vi.fn();
       render(
         <Tree aria-label="t" checkable defaultChecked={['ghost']} onCheckedChange={onCheckedChange}>
           <Item value="a" label="A">
@@ -328,7 +328,7 @@ describe('Tree', () => {
 
     it('checks on row press when selection is off', async () => {
       const user = userEvent.setup();
-      const onCheckedChange = jest.fn();
+      const onCheckedChange = vi.fn();
       render(<FileTree checkable selectionMode="none" onCheckedChange={onCheckedChange} />);
       await user.click(screen.getByTestId('row-readme'));
       expect(onCheckedChange).toHaveBeenLastCalledWith(['readme']);
@@ -336,7 +336,7 @@ describe('Tree', () => {
 
     it('follows the controlled checked prop', async () => {
       const user = userEvent.setup();
-      const onCheckedChange = jest.fn();
+      const onCheckedChange = vi.fn();
       render(<FileTree checkable checked={[]} onCheckedChange={onCheckedChange} />);
       await user.click(screen.getByTestId('checkbox-readme'));
       expect(onCheckedChange).toHaveBeenCalledWith(['readme']);
@@ -345,7 +345,7 @@ describe('Tree', () => {
 
     it('lets a consumer onClick cancel the checkbox press', async () => {
       const user = userEvent.setup();
-      const onCheckedChange = jest.fn();
+      const onCheckedChange = vi.fn();
       render(
         <Tree aria-label="t" checkable onCheckedChange={onCheckedChange}>
           <TreeItem value="a">
@@ -376,7 +376,7 @@ describe('Tree', () => {
 
     it('moves between visible items and expands / collapses with arrows', async () => {
       const user = userEvent.setup();
-      const onExpandedChange = jest.fn();
+      const onExpandedChange = vi.fn();
       render(<FileTree onExpandedChange={onExpandedChange} />);
       await user.tab();
       expect(item('Documents')).toHaveFocus();
@@ -407,8 +407,8 @@ describe('Tree', () => {
 
     it('selects with Enter and Space, and checks with Space when checkable', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
-      const onCheckedChange = jest.fn();
+      const onValueChange = vi.fn();
+      const onCheckedChange = vi.fn();
       const { unmount } = render(<FileTree onValueChange={onValueChange} />);
       await user.tab();
       await user.keyboard('{Enter}');
@@ -427,7 +427,7 @@ describe('Tree', () => {
 
     it('expands all sibling branches with *', async () => {
       const user = userEvent.setup();
-      const onExpandedChange = jest.fn();
+      const onExpandedChange = vi.fn();
       render(<FileTree onExpandedChange={onExpandedChange} />);
       await user.tab();
       await user.keyboard('*');
@@ -447,7 +447,7 @@ describe('Tree', () => {
 
     it('extends the selection with Shift+Arrow and selects all with Ctrl+A in multiple mode', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<FileTree selectionMode="multiple" onValueChange={onValueChange} />);
       await user.tab();
       await user.keyboard('{Shift>}{ArrowDown}{/Shift}');
@@ -459,7 +459,7 @@ describe('Tree', () => {
 
     it('skips disabled items and ignores keys pressed outside an item', async () => {
       const user = userEvent.setup();
-      const onKeyDown = jest.fn();
+      const onKeyDown = vi.fn();
       render(
         <Tree aria-label="t" onKeyDown={onKeyDown}>
           <Item value="a" label="A" />
@@ -516,7 +516,7 @@ describe('Tree', () => {
     it('asks for children of an unloaded branch and marks it busy', async () => {
       const user = userEvent.setup();
       let resolve: () => void = () => {};
-      const load = jest.fn(() => new Promise<void>(done => (resolve = done)));
+      const load = vi.fn(() => new Promise<void>(done => (resolve = done)));
       render(<LazyTree load={load} />);
       expect(item('Remote')).toHaveAttribute('aria-expanded', 'false');
       await user.click(screen.getByTestId('row-remote'));
@@ -534,7 +534,7 @@ describe('Tree', () => {
     it('collapses the branch when loading fails so it can retry', async () => {
       const user = userEvent.setup();
       let reject: () => void = () => {};
-      const load = jest.fn(() => new Promise<void>((_, fail) => (reject = fail)));
+      const load = vi.fn(() => new Promise<void>((_, fail) => (reject = fail)));
       render(<LazyTree load={load} />);
       await user.click(screen.getByTestId('row-remote'));
       expect(item('Remote')).toHaveAttribute('aria-expanded', 'true');
@@ -549,7 +549,7 @@ describe('Tree', () => {
 
     it('accepts a loader that returns nothing', async () => {
       const user = userEvent.setup();
-      const load = jest.fn();
+      const load = vi.fn();
       render(<LazyTree load={load} />);
       await user.click(screen.getByTestId('row-remote'));
       expect(load).toHaveBeenCalledWith('remote');

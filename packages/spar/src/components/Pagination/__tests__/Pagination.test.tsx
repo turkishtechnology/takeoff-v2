@@ -88,7 +88,7 @@ describe('Pagination', () => {
 
   it('pages uncontrolled and fires onPageChange once per change', async () => {
     const user = userEvent.setup();
-    const onPageChange = jest.fn();
+    const onPageChange = vi.fn();
     render(<Example defaultPage={5} onPageChange={onPageChange} />);
 
     await user.click(screen.getByRole('button', { name: 'Next' }));
@@ -113,7 +113,7 @@ describe('Pagination', () => {
 
   it('does not fire when the current page is pressed', async () => {
     const user = userEvent.setup();
-    const onPageChange = jest.fn();
+    const onPageChange = vi.fn();
     render(<Example onPageChange={onPageChange} />);
     await user.click(screen.getByRole('button', { name: '1' }));
     expect(onPageChange).not.toHaveBeenCalled();
@@ -121,7 +121,7 @@ describe('Pagination', () => {
 
   it('follows a controlled page and only requests changes', async () => {
     const user = userEvent.setup();
-    const onPageChange = jest.fn();
+    const onPageChange = vi.fn();
     const { rerender } = render(<Example page={2} onPageChange={onPageChange} />);
 
     await user.click(screen.getByRole('button', { name: 'Next' }));
@@ -156,7 +156,7 @@ describe('Pagination', () => {
 
   it('offers only backward moves while the page count is unknown', async () => {
     const user = userEvent.setup();
-    const onPageChange = jest.fn();
+    const onPageChange = vi.fn();
     render(<Example pageCount={0} page={4} onPageChange={onPageChange} />);
     expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Last' })).toBeDisabled();
@@ -168,7 +168,7 @@ describe('Pagination', () => {
 
   it('disables every control when disabled', async () => {
     const user = userEvent.setup();
-    const onPageChange = jest.fn();
+    const onPageChange = vi.fn();
     render(<Example disabled defaultPage={5} onPageChange={onPageChange} />);
     expect(screen.getByRole('navigation')).toHaveAttribute('aria-disabled', 'true');
     expect(screen.getByRole('navigation')).toHaveAttribute('data-disabled', '');
@@ -180,7 +180,7 @@ describe('Pagination', () => {
 
   it('lets a consumer onClick veto the page change', async () => {
     const user = userEvent.setup();
-    const onPageChange = jest.fn();
+    const onPageChange = vi.fn();
     render(
       <Pagination pageCount={3} onPageChange={onPageChange}>
         <PaginationItem page={2} onClick={event => event.preventDefault()} />
@@ -194,8 +194,8 @@ describe('Pagination', () => {
 
   it('runs a consumer onClick before paging', async () => {
     const user = userEvent.setup();
-    const onClick = jest.fn();
-    const onPageChange = jest.fn();
+    const onClick = vi.fn();
+    const onPageChange = vi.fn();
     render(
       <Pagination pageCount={3} onPageChange={onPageChange}>
         <PaginationItem page={2} onClick={onClick}>
@@ -210,7 +210,7 @@ describe('Pagination', () => {
 
   it('ignores invalid setPage requests from the context', async () => {
     const user = userEvent.setup();
-    const onPageChange = jest.fn();
+    const onPageChange = vi.fn();
     const Jump = ({ to }: { to: number }) => {
       const { setPage } = usePaginationContext();
       return <button onClick={() => setPage(to)}>jump {to}</button>;
@@ -253,7 +253,7 @@ describe('Pagination', () => {
   });
 
   it('throws outside a Pagination', () => {
-    const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<PaginationItem page={1} />)).toThrow('Pagination components must be used within a Pagination');
     spy.mockRestore();
   });

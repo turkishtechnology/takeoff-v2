@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "navigation",
   "summary": "Framing a page with a header, a sidebar and the main content.",
+  "since": "0.9.0",
   "skillHint": "page frame: header, sidebar and main content; the sidebar becomes a drawer on narrow screens"
 }

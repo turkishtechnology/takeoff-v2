@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "content",
-  "summary": "Displaying additional content or actions in a floating panel."
+  "summary": "Displaying additional content or actions in a floating panel.",
+  "since": "0.1.0"
 }

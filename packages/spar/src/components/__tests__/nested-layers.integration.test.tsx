@@ -27,7 +27,7 @@ const getDialog = () => screen.queryByRole('dialog', { name: 'Passenger' });
 
 describe('Nested floating layers', () => {
   describe('inside a modal Dialog', () => {
-    const renderDialog = (onOpenChange = jest.fn(), onChange = jest.fn()) => {
+    const renderDialog = (onOpenChange = vi.fn(), onChange = vi.fn()) => {
       render(
         <>
           <button type="button">Elsewhere</button>
@@ -107,8 +107,8 @@ describe('Nested floating layers', () => {
 
     it('does not report nested-layer presses to onPointerDownOutside', async () => {
       const user = userEvent.setup();
-      const onPointerDownOutside = jest.fn();
-      const onPointerDownCapture = jest.fn();
+      const onPointerDownOutside = vi.fn();
+      const onPointerDownCapture = vi.fn();
       render(
         <Dialog defaultOpen>
           <DialogContent onPointerDownOutside={onPointerDownOutside} onPointerDownCapture={onPointerDownCapture}>
@@ -130,7 +130,7 @@ describe('Nested floating layers', () => {
   describe('inside a DropdownMenu', () => {
     it('stays open when focus and pointer move into a nested Popover', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       render(
         <>
           <button type="button">Elsewhere</button>
@@ -165,8 +165,8 @@ describe('Nested floating layers', () => {
   describe('inside a non-modal Popover', () => {
     it('stays open when focus and pointer move into a nested Select', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
-      const onChange = jest.fn();
+      const onOpenChange = vi.fn();
+      const onChange = vi.fn();
       render(
         <>
           <button type="button">Elsewhere</button>

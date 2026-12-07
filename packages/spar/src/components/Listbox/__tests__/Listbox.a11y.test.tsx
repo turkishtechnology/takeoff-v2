@@ -1,8 +1,6 @@
 import { render } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Listbox, ListboxContent, ListboxGroup, ListboxGroupLabel, ListboxItem, ListboxLabel, ListboxSeparator } from '../index';
-
-expect.extend(toHaveNoViolations);
 
 const Example = ({ multiple }: { multiple?: boolean }) => (
   <Listbox multiple={multiple} defaultValue={multiple ? ['apple'] : 'apple'}>

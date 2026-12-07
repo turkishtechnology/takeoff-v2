@@ -1,9 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Tree, TreeGroup, TreeItem, TreeItemCheckbox, TreeItemContent, TreeItemIndicator } from '../index';
-
-expect.extend(toHaveNoViolations);
 
 const renderTree = (props: Partial<Parameters<typeof Tree>[0]> = {}) =>
   render(

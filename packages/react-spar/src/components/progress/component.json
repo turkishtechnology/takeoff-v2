@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "feedback",
-  "summary": "Showing determinate task or process completion."
+  "summary": "Showing determinate task or process completion.",
+  "since": "0.3.0"
 }

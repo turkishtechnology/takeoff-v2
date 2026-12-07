@@ -62,6 +62,9 @@ final verify
 - No adapter hooks by default.
 - No `use<Component>Adapter.ts` unless explicitly approved.
 - Fix Spar first when behavior/API belongs to Spar.
+- The wrapper may own behavior only in the cases listed under "When the wrapper
+  may own behavior" in the contract (no behavior, third-party engine, domain
+  state, state bridge over Spar, pending upstream).
 - takeoff-spar should stay thin.
 - Do not expose full Spar props through public wrapper types.
 - Wrapper Props inherit Spar props **only** via `Pick<SparXxxProps, ...>` with a

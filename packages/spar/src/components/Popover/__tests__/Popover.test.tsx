@@ -46,7 +46,7 @@ describe('Popover', () => {
 
   it('supports controlled mode and only emits onOpenChange until parent updates open', async () => {
     const user = userEvent.setup();
-    const onOpenChange = jest.fn();
+    const onOpenChange = vi.fn();
 
     const { rerender } = render(
       <Popover open={false} onOpenChange={onOpenChange}>
@@ -176,7 +176,7 @@ describe('Popover', () => {
 
   it('calls onOpenAutoFocus with a cancelable event before moving focus into content', async () => {
     const user = userEvent.setup();
-    const onOpenAutoFocus = jest.fn((event: Event) => {
+    const onOpenAutoFocus = vi.fn((event: Event) => {
       expect(event.cancelable).toBe(true);
       // Auto-focus has not happened yet when the handler runs
       expect(screen.getByRole('button', { name: 'Open' })).toHaveFocus();
@@ -199,7 +199,7 @@ describe('Popover', () => {
 
   it('skips auto-focus when onOpenAutoFocus prevents default', async () => {
     const user = userEvent.setup();
-    const onOpenAutoFocus = jest.fn((event: Event) => event.preventDefault());
+    const onOpenAutoFocus = vi.fn((event: Event) => event.preventDefault());
 
     render(
       <Popover>
@@ -238,8 +238,8 @@ describe('Popover', () => {
     };
 
     it('calls onFocusOutside and onInteractOutside with a cancelable event and closes', async () => {
-      const onFocusOutside = jest.fn();
-      const onInteractOutside = jest.fn();
+      const onFocusOutside = vi.fn();
+      const onInteractOutside = vi.fn();
 
       await renderWithOutsideButton({ onFocusOutside, onInteractOutside });
       expect(await screen.findByRole('button', { name: 'Inside' })).toHaveFocus();
@@ -263,7 +263,7 @@ describe('Popover', () => {
     });
 
     it('stays open when onFocusOutside prevents default', async () => {
-      const onFocusOutside = jest.fn((event: FocusEvent) => event.preventDefault());
+      const onFocusOutside = vi.fn((event: FocusEvent) => event.preventDefault());
 
       await renderWithOutsideButton({ onFocusOutside });
       expect(await screen.findByRole('button', { name: 'Inside' })).toHaveFocus();
@@ -279,7 +279,7 @@ describe('Popover', () => {
     });
 
     it('stays open when onInteractOutside prevents default on the focus path', async () => {
-      const onInteractOutside = jest.fn((event: PointerEvent | FocusEvent) => event.preventDefault());
+      const onInteractOutside = vi.fn((event: PointerEvent | FocusEvent) => event.preventDefault());
 
       await renderWithOutsideButton({ onInteractOutside });
       expect(await screen.findByRole('button', { name: 'Inside' })).toHaveFocus();
@@ -293,7 +293,7 @@ describe('Popover', () => {
     });
 
     it('still closes on outside pointer down', async () => {
-      const onPointerDownOutside = jest.fn();
+      const onPointerDownOutside = vi.fn();
 
       const user = await renderWithOutsideButton({ onPointerDownOutside });
       await user.click(screen.getByRole('button', { name: 'Outside' }));
@@ -345,16 +345,16 @@ describe('Popover', () => {
   });
 
   it('throws when parts are used outside Popover context', () => {
-    jest.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => {});
 
     expect(() => render(<PopoverTrigger>Trigger</PopoverTrigger>)).toThrow('Popover components must be used within Popover');
     expect(() => render(<PopoverContent>Content</PopoverContent>)).toThrow('Popover components must be used within Popover');
     expect(() => render(<PopoverClose>Close</PopoverClose>)).toThrow('Popover components must be used within Popover');
 
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });
 
 afterEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
 });

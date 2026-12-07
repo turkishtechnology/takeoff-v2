@@ -4,16 +4,16 @@ import userEvent from '@testing-library/user-event';
 import { Dialog, DialogTrigger, DialogOverlay, DialogContent, DialogTitle, DialogDescription, DialogClose } from '../index';
 
 // Mock portal rendering for testing
-jest.mock('react-dom', () => ({
-  ...jest.requireActual('react-dom'),
+vi.mock('react-dom', async () => ({
+  ...(await vi.importActual<typeof import('react-dom')>('react-dom')),
   createPortal: (children: React.ReactNode) => children,
 }));
 
 describe('Dialog Integration Tests', () => {
   describe('Complete Dialog Workflow', () => {
     it('should handle complete user workflow: open, interact, and close', async () => {
-      const onOpenChange = jest.fn();
-      const onSubmit = jest.fn();
+      const onOpenChange = vi.fn();
+      const onSubmit = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -82,8 +82,8 @@ describe('Dialog Integration Tests', () => {
     });
 
     it('should handle confirmation dialog workflow', async () => {
-      const onConfirm = jest.fn();
-      const onCancel = jest.fn();
+      const onConfirm = vi.fn();
+      const onCancel = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -134,7 +134,7 @@ describe('Dialog Integration Tests', () => {
     });
 
     it('should handle nested interactive elements', async () => {
-      const onTabSelect = jest.fn();
+      const onTabSelect = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -235,7 +235,7 @@ describe('Dialog Integration Tests', () => {
 
   describe('Error Handling and Edge Cases', () => {
     it('should keep state consistent during rapid open/close interactions', async () => {
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -317,8 +317,8 @@ describe('Dialog Integration Tests', () => {
 
     it('should keep dialog open when Escape default is prevented in onEscapeKeyDown', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
-      const onEscapeKeyDown = jest.fn((event: KeyboardEvent) => event.preventDefault());
+      const onOpenChange = vi.fn();
+      const onEscapeKeyDown = vi.fn((event: KeyboardEvent) => event.preventDefault());
 
       render(
         <Dialog defaultOpen={true} onOpenChange={onOpenChange}>
@@ -338,7 +338,7 @@ describe('Dialog Integration Tests', () => {
 
     it('should close a dialog on an outside press', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
 
       render(
         <div>
@@ -358,9 +358,9 @@ describe('Dialog Integration Tests', () => {
 
     it('should keep an alertdialog open on an outside press but still call the outside handlers', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
-      const onPointerDownOutside = jest.fn();
-      const onInteractOutside = jest.fn();
+      const onOpenChange = vi.fn();
+      const onPointerDownOutside = vi.fn();
+      const onInteractOutside = vi.fn();
 
       render(
         <div>
@@ -421,7 +421,7 @@ describe('Dialog Integration Tests', () => {
 
     it('should close an alertdialog on Escape', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
 
       render(
         <Dialog defaultOpen={true} onOpenChange={onOpenChange}>
@@ -519,7 +519,7 @@ describe('Dialog Integration Tests', () => {
 
   describe('Real-world Scenarios', () => {
     it('should handle login form dialog', async () => {
-      const onLogin = jest.fn();
+      const onLogin = vi.fn();
       const user = userEvent.setup();
 
       render(

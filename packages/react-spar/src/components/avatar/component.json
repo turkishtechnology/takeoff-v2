@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "feedback",
   "summary": "Showing a person's picture or initials, status, and groups.",
+  "since": "0.8.0",
   "skillHint": "picture with initials/icon fallback, status badge, `+N` group"
 }

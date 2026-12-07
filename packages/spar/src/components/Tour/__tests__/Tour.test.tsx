@@ -1,7 +1,21 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useRef, useState, type ReactNode } from 'react';
-import { Tour, TourArrow, TourClose, TourContent, TourDescription, TourNext, TourOverlay, TourPrev, TourStep, TourTitle, useTourContext, type TourProps, type TourTarget } from '../index';
+import {
+  Tour,
+  TourArrow,
+  TourClose,
+  TourContent,
+  TourDescription,
+  TourNext,
+  TourOverlay,
+  TourPrev,
+  TourStep,
+  TourTitle,
+  useTourContext,
+  type TourProps,
+  type TourTarget,
+} from '../index';
 import { getTourOverlayPath } from '../TourOverlay';
 import { resolveTourTarget } from '../TourStep';
 
@@ -112,9 +126,9 @@ describe('Tour', () => {
 
   it('moves through the steps with Next and Prev and finishes on the last one', async () => {
     const user = userEvent.setup();
-    const onActiveChange = jest.fn();
-    const onFinish = jest.fn();
-    const onOpenChange = jest.fn();
+    const onActiveChange = vi.fn();
+    const onFinish = vi.fn();
+    const onOpenChange = vi.fn();
     renderTour({ onActiveChange, onFinish, onOpenChange });
 
     expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument();
@@ -139,7 +153,7 @@ describe('Tour', () => {
 
   it('closes with reason "close" from TourClose', async () => {
     const user = userEvent.setup();
-    const onOpenChange = jest.fn();
+    const onOpenChange = vi.fn();
     renderTour({ onOpenChange });
     await user.click(screen.getByRole('button', { name: 'Close tour' }));
     expect(onOpenChange).toHaveBeenCalledWith(false, 'close');
@@ -148,7 +162,7 @@ describe('Tour', () => {
 
   it('lets a button onClick veto its action with preventDefault', async () => {
     const user = userEvent.setup();
-    const onActiveChange = jest.fn();
+    const onActiveChange = vi.fn();
     render(
       <Tour defaultOpen onActiveChange={onActiveChange}>
         <TourStep>
@@ -174,7 +188,7 @@ describe('Tour', () => {
 
   it('closes on Escape with reason "escape" unless prevented or disabled', async () => {
     const user = userEvent.setup();
-    const onOpenChange = jest.fn();
+    const onOpenChange = vi.fn();
     const { unmount } = renderTour({ onOpenChange, closeOnEscape: false });
     await user.keyboard('{Escape}');
     expect(screen.getByRole('dialog')).toBeInTheDocument();
@@ -202,7 +216,7 @@ describe('Tour', () => {
 
   it('navigates with the arrow keys inside the content but never finishes', async () => {
     const user = userEvent.setup();
-    const onFinish = jest.fn();
+    const onFinish = vi.fn();
     renderTour({ onFinish });
     expect(screen.getByRole('dialog')).toHaveFocus();
     await user.keyboard('{ArrowRight}');
@@ -243,7 +257,7 @@ describe('Tour', () => {
 
   it('calls a consumer onKeyDown first and respects its preventDefault', async () => {
     const user = userEvent.setup();
-    const onKeyDown = jest.fn(event => event.preventDefault());
+    const onKeyDown = vi.fn(event => event.preventDefault());
     render(
       <Tour defaultOpen>
         <TourStep>
@@ -321,7 +335,7 @@ describe('Tour', () => {
 
   it('supports a controlled active step', async () => {
     const user = userEvent.setup();
-    const onActiveChange = jest.fn();
+    const onActiveChange = vi.fn();
     const { rerender } = render(
       <Tour defaultOpen active={1} onActiveChange={onActiveChange}>
         <TourStep>
@@ -421,7 +435,7 @@ describe('Tour', () => {
         </div>
       );
     };
-    const onOpenChange = jest.fn();
+    const onOpenChange = vi.fn();
     render(
       <Tour onOpenChange={onOpenChange} modal={false}>
         <Status />
@@ -448,7 +462,7 @@ describe('Tour', () => {
   });
 
   it('throws when parts are used outside their parents', () => {
-    const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<TourStep />)).toThrow('Tour components must be used within a Tour');
     expect(() =>
       render(
@@ -491,7 +505,7 @@ describe('TourStep targets', () => {
   });
 
   it('accepts a ref target and scrolls it into view when it is off screen', () => {
-    const scrollIntoView = jest.fn();
+    const scrollIntoView = vi.fn();
     const Harness = ({ target }: { target?: TourTarget }) => {
       const ref = useRef<HTMLDivElement>(null);
       return (
@@ -508,7 +522,7 @@ describe('TourStep targets', () => {
     Element.prototype.getBoundingClientRect = function () {
       return { top: 5000, left: 0, bottom: 5040, right: 100, width: 100, height: 40, x: 0, y: 5000, toJSON: () => ({}) } as DOMRect;
     };
-    const spy = jest.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(scrollIntoView);
+    const spy = vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(scrollIntoView);
     render(<Harness />);
     expect(screen.getByTestId('content')).toHaveAttribute('data-placement', 'bottom');
     expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start' });
@@ -516,8 +530,8 @@ describe('TourStep targets', () => {
   });
 
   it('does not scroll a visible target or when scrollIntoView is false', () => {
-    const scrollIntoView = jest.fn();
-    const spy = jest.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(scrollIntoView);
+    const scrollIntoView = vi.fn();
+    const spy = vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(scrollIntoView);
     render(
       <>
         <div id="visible-target">Visible</div>

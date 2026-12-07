@@ -19,7 +19,7 @@ const setupLayout = () => {
   Object.defineProperty(container, 'clientHeight', { configurable: true, value: VIEWPORT });
   Object.defineProperty(container, 'scrollHeight', { configurable: true, value: CONTENT });
   container.getBoundingClientRect = () => ({ top: 0 }) as DOMRect;
-  container.scrollTo = jest.fn(((options: ScrollToOptions) => {
+  container.scrollTo = vi.fn(((options: ScrollToOptions) => {
     container.scrollTop = options.top ?? 0;
   }) as typeof container.scrollTo);
 
@@ -54,7 +54,7 @@ const link = (name: string) => screen.getByRole('link', { name });
 
 beforeEach(() => {
   setupLayout();
-  jest.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
     callback(0);
     return 1;
   });
@@ -62,8 +62,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  jest.useRealTimers();
-  jest.restoreAllMocks();
+  vi.useRealTimers();
+  vi.restoreAllMocks();
   container.remove();
 });
 
@@ -87,7 +87,7 @@ describe('Anchor', () => {
   });
 
   it('throws when a link is rendered outside an Anchor', () => {
-    jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
     expect(() => render(<AnchorLink href="#intro">Intro</AnchorLink>)).toThrow('Anchor components must be used within an Anchor');
   });
 
@@ -101,7 +101,7 @@ describe('Anchor', () => {
     });
 
     it('follows the container as it scrolls, reporting each change once', () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       renderAnchor({ onValueChange });
       expect(onValueChange).toHaveBeenLastCalledWith('#intro');
 
@@ -135,7 +135,7 @@ describe('Anchor', () => {
     });
 
     it('reports no current section before the first one is reached', () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(
         <Anchor getContainer={getContainer} onValueChange={onValueChange} defaultValue="#usage">
           <AnchorLink href="#install">Install</AnchorLink>
@@ -192,7 +192,7 @@ describe('Anchor', () => {
     });
 
     it('stops listening on unmount', () => {
-      const remove = jest.spyOn(container, 'removeEventListener');
+      const remove = vi.spyOn(container, 'removeEventListener');
       const { unmount } = renderAnchor();
       unmount();
       expect(remove).toHaveBeenCalledWith('scroll', expect.any(Function));
@@ -201,7 +201,7 @@ describe('Anchor', () => {
 
   describe('controlled value', () => {
     it('shows the controlled value and keeps reporting the spy', () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       renderAnchor({ value: '#api', onValueChange });
       expect(link('API')).toHaveAttribute('aria-current', 'location');
       expect(link('Intro')).not.toHaveAttribute('aria-current');
@@ -245,8 +245,8 @@ describe('Anchor', () => {
   describe('link press', () => {
     it('scrolls the section to the activation line, makes it current, focuses it and pushes the hash', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
-      const push = jest.spyOn(window.history, 'pushState');
+      const onValueChange = vi.fn();
+      const push = vi.spyOn(window.history, 'pushState');
       renderAnchor({ onValueChange, offset: 64 });
 
       await user.click(link('Usage'));
@@ -262,7 +262,7 @@ describe('Anchor', () => {
     });
 
     it('keeps the pressed section current until the scroll settles', () => {
-      jest.useFakeTimers({ doNotFake: ['requestAnimationFrame', 'cancelAnimationFrame'] });
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'setImmediate', 'clearImmediate', 'Date', 'performance'] });
       renderAnchor();
 
       fireEvent.click(link('API'));
@@ -272,7 +272,7 @@ describe('Anchor', () => {
       expect(link('API')).toHaveAttribute('aria-current', 'location');
 
       act(() => {
-        jest.advanceTimersByTime(200);
+        vi.advanceTimersByTime(200);
       });
       scrollContainer(450);
       expect(link('Install')).toHaveAttribute('aria-current', 'location');
@@ -280,8 +280,8 @@ describe('Anchor', () => {
 
     it('replaces the hash or leaves it alone with `hashMode`', async () => {
       const user = userEvent.setup();
-      const replace = jest.spyOn(window.history, 'replaceState');
-      const push = jest.spyOn(window.history, 'pushState');
+      const replace = vi.spyOn(window.history, 'replaceState');
+      const push = vi.spyOn(window.history, 'pushState');
       const { unmount } = renderAnchor({ hashMode: 'replace' });
       await user.click(link('Install'));
       expect(replace).toHaveBeenCalledWith(null, '', '#install');
@@ -315,7 +315,7 @@ describe('Anchor', () => {
 
     it('scrolls the window when it is the container', async () => {
       const user = userEvent.setup();
-      const scrollTo = jest.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+      const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
       Object.defineProperty(window, 'scrollY', { configurable: true, value: 100 });
       render(
         <Anchor>

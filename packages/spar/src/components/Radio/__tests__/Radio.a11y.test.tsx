@@ -1,9 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Radio, RadioItem } from '../index';
-
-expect.extend(toHaveNoViolations);
 
 const getRadioByText = (text: string) => {
   const radios = screen.getAllByRole('radio', { name: text });
@@ -385,7 +383,7 @@ describe('Radio Accessibility', () => {
     });
 
     it('should work with controlled forms', async () => {
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
       const user = userEvent.setup();
 
       const { container } = render(

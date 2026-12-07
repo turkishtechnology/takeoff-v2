@@ -6,7 +6,7 @@ import { Field, FieldDescription, FieldErrorMessage, FieldLabel } from '../../Fi
 
 describe('Input - Unit Tests', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renders InputField standalone with default input behavior', () => {
@@ -164,8 +164,8 @@ describe('Input - Unit Tests', () => {
 
   it('toggles focused data attribute and calls focus handlers', async () => {
     const user = userEvent.setup();
-    const onFocus = jest.fn();
-    const onBlur = jest.fn();
+    const onFocus = vi.fn();
+    const onBlur = vi.fn();
 
     render(
       <>
@@ -240,12 +240,12 @@ describe('Input - Unit Tests', () => {
   });
 
   it('throws when Field compound-only parts are used outside Field', () => {
-    jest.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => {});
 
     expect(() => render(<FieldLabel>Username</FieldLabel>)).toThrow('Field compound components must be used within Field');
     expect(() => render(<FieldDescription>Help text</FieldDescription>)).toThrow('Field compound components must be used within Field');
     expect(() => render(<FieldErrorMessage>Error</FieldErrorMessage>)).toThrow('Field compound components must be used within Field');
 
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });

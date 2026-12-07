@@ -5,7 +5,7 @@ import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbP
 
 describe('Breadcrumb Components', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renders semantic structure with default landmark label', () => {
@@ -156,7 +156,7 @@ describe('Breadcrumb Components', () => {
 
   it('calls onNavigate for click, Enter and Space when href exists', async () => {
     const user = userEvent.setup();
-    const onNavigate = jest.fn();
+    const onNavigate = vi.fn();
 
     render(
       <Breadcrumb onNavigate={onNavigate}>
@@ -182,8 +182,8 @@ describe('Breadcrumb Components', () => {
 
   it('prefers onPress over onNavigate for click and keyboard activation', async () => {
     const user = userEvent.setup();
-    const onPress = jest.fn();
-    const onNavigate = jest.fn();
+    const onPress = vi.fn();
+    const onNavigate = vi.fn();
 
     render(
       <Breadcrumb onNavigate={onNavigate}>
@@ -208,8 +208,8 @@ describe('Breadcrumb Components', () => {
 
   it('keeps disabled links non-interactive for mouse and keyboard', async () => {
     const user = userEvent.setup();
-    const onNavigate = jest.fn();
-    const onClick = jest.fn();
+    const onNavigate = vi.fn();
+    const onClick = vi.fn();
 
     render(
       <Breadcrumb onNavigate={onNavigate}>
@@ -235,10 +235,10 @@ describe('Breadcrumb Components', () => {
   it('runs the consumer onClick before onPress', async () => {
     const user = userEvent.setup();
     const calls: string[] = [];
-    const onClick = jest.fn(() => {
+    const onClick = vi.fn(() => {
       calls.push('onClick');
     });
-    const onPress = jest.fn(() => {
+    const onPress = vi.fn(() => {
       calls.push('onPress');
     });
 
@@ -263,8 +263,8 @@ describe('Breadcrumb Components', () => {
 
   it('runs the consumer onClick alongside the root onNavigate', async () => {
     const user = userEvent.setup();
-    const onClick = jest.fn();
-    const onNavigate = jest.fn();
+    const onClick = vi.fn();
+    const onNavigate = vi.fn();
 
     render(
       <Breadcrumb onNavigate={onNavigate}>
@@ -287,9 +287,9 @@ describe('Breadcrumb Components', () => {
 
   it('skips onPress and onNavigate when the consumer onClick calls preventDefault', async () => {
     const user = userEvent.setup();
-    const onClick = jest.fn((event: ReactMouseEvent) => event.preventDefault());
-    const onPress = jest.fn();
-    const onNavigate = jest.fn();
+    const onClick = vi.fn((event: ReactMouseEvent) => event.preventDefault());
+    const onPress = vi.fn();
+    const onNavigate = vi.fn();
 
     render(
       <Breadcrumb onNavigate={onNavigate}>
@@ -313,13 +313,13 @@ describe('Breadcrumb Components', () => {
   it('runs the consumer onKeyDown first and calls onPress exactly once for Enter', async () => {
     const user = userEvent.setup();
     const calls: string[] = [];
-    const onKeyDown = jest.fn(() => {
+    const onKeyDown = vi.fn(() => {
       calls.push('onKeyDown');
     });
-    const onClick = jest.fn(() => {
+    const onClick = vi.fn(() => {
       calls.push('onClick');
     });
-    const onPress = jest.fn(() => {
+    const onPress = vi.fn(() => {
       calls.push('onPress');
     });
 
@@ -349,8 +349,8 @@ describe('Breadcrumb Components', () => {
 
   it('skips onPress when the consumer onKeyDown calls preventDefault', async () => {
     const user = userEvent.setup();
-    const onKeyDown = jest.fn((event: ReactKeyboardEvent) => event.preventDefault());
-    const onPress = jest.fn();
+    const onKeyDown = vi.fn((event: ReactKeyboardEvent) => event.preventDefault());
+    const onPress = vi.fn();
 
     render(
       <Breadcrumb>
@@ -373,9 +373,9 @@ describe('Breadcrumb Components', () => {
 
   it('lets non-activation keys reach the consumer onKeyDown on a disabled link', async () => {
     const user = userEvent.setup();
-    const onKeyDown = jest.fn();
-    const onPress = jest.fn();
-    const onNavigate = jest.fn();
+    const onKeyDown = vi.fn();
+    const onPress = vi.fn();
+    const onNavigate = vi.fn();
 
     render(
       <Breadcrumb onNavigate={onNavigate}>

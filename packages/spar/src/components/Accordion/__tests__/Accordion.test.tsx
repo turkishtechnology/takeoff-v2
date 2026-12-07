@@ -50,7 +50,7 @@ const BasicAccordion = ({
 
 describe('Accordion', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('Basic Rendering', () => {
@@ -176,7 +176,7 @@ describe('Accordion', () => {
   describe('Controlled State', () => {
     it('should work as controlled component in single mode', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
 
       const { rerender } = render(<BasicAccordion value="item-1" onValueChange={onValueChange} />);
 
@@ -200,7 +200,7 @@ describe('Accordion', () => {
 
     it('should work as controlled component in multiple mode', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
 
       const { rerender } = render(<BasicAccordion multiple value={['item-1']} onValueChange={onValueChange} />);
 
@@ -276,8 +276,8 @@ describe('Accordion', () => {
   describe('Event Handling', () => {
     it('should call custom onClick handlers', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
-      const onClick = jest.fn();
+      const onValueChange = vi.fn();
+      const onClick = vi.fn();
 
       render(
         <Accordion onValueChange={onValueChange}>
@@ -299,7 +299,7 @@ describe('Accordion', () => {
 
     it('should prevent interaction when disabled', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
 
       render(<BasicAccordion disabled={true} onValueChange={onValueChange} />);
 
@@ -313,18 +313,18 @@ describe('Accordion', () => {
   describe('Error Cases', () => {
     it('should throw error when Accordion components are used outside context', () => {
       // Suppress error logs for cleaner test output
-      jest.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'error').mockImplementation(() => {});
 
       expect(() => {
         render(<AccordionItem value="test">Content</AccordionItem>);
       }).toThrow('Accordion components must be used within an Accordion');
 
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     it('should throw error when AccordionItem components are used outside AccordionItem context', () => {
       // Suppress error logs for cleaner test output
-      jest.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'error').mockImplementation(() => {});
 
       expect(() => {
         render(
@@ -334,7 +334,7 @@ describe('Accordion', () => {
         );
       }).toThrow('AccordionItem components must be used within an AccordionItem');
 
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
   });
 

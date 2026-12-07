@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { Dialog, DialogTrigger, DialogOverlay, DialogContent, DialogTitle, DialogDescription, DialogClose } from '../index';
 
 // Mock portal rendering for testing
-jest.mock('react-dom', () => ({
-  ...jest.requireActual('react-dom'),
+vi.mock('react-dom', async () => ({
+  ...(await vi.importActual<typeof import('react-dom')>('react-dom')),
   createPortal: (children: React.ReactNode) => children,
 }));
 
@@ -49,7 +49,7 @@ describe('Dialog', () => {
 
     it('should use controlled mode by emitting change without opening until prop changes', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       const { rerender } = render(
         <Dialog open={false} onOpenChange={onOpenChange}>
           <DialogTrigger>Open</DialogTrigger>
@@ -111,7 +111,7 @@ describe('Dialog', () => {
 
     it('should disable all triggers when root disabled is true', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
 
       render(
         <Dialog disabled onOpenChange={onOpenChange}>
@@ -134,7 +134,7 @@ describe('Dialog', () => {
 
     it('should allow trigger disabled to override root disabled', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
 
       render(
         <Dialog disabled={false} onOpenChange={onOpenChange}>
@@ -155,7 +155,7 @@ describe('Dialog', () => {
 
     it('should allow trigger disabled=false to override root disabled=true', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
 
       render(
         <Dialog disabled onOpenChange={onOpenChange}>
@@ -277,7 +277,7 @@ describe('Dialog', () => {
 
     it('should not respond to events when disabled', async () => {
       const user = userEvent.setup();
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       render(
         <Dialog>
           <DialogTrigger disabled onClick={onClick}>
@@ -300,7 +300,7 @@ describe('Dialog', () => {
     });
 
     it('should make render-prop open/toggle no-ops while disabled', () => {
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       let helpers: { open: () => void; toggle: () => void } | null = null;
 
       render(
@@ -331,7 +331,7 @@ describe('Dialog', () => {
     });
 
     it('should open and toggle the dialog through render props when enabled', () => {
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       let helpers: { open: () => void; toggle: () => void } | null = null;
 
       render(
@@ -375,7 +375,7 @@ describe('Dialog', () => {
 
     it('should call custom onClick handler', async () => {
       const user = userEvent.setup();
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       render(
         <Dialog>
           <DialogTrigger onClick={onClick}>Open Dialog</DialogTrigger>
@@ -388,7 +388,7 @@ describe('Dialog', () => {
 
     it('should call custom onKeyDown handler', async () => {
       const user = userEvent.setup();
-      const onKeyDown = jest.fn();
+      const onKeyDown = vi.fn();
       render(
         <Dialog>
           <DialogTrigger onKeyDown={onKeyDown}>Open Dialog</DialogTrigger>
@@ -490,7 +490,7 @@ describe('Dialog', () => {
 
     it('should call custom onClick handler', async () => {
       const user = userEvent.setup();
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       render(
         <Dialog defaultOpen={true}>
           <DialogOverlay onClick={onClick} data-testid="overlay" />
@@ -755,7 +755,7 @@ describe('Dialog', () => {
 
     it('should call custom onClick handler', async () => {
       const user = userEvent.setup();
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       render(
         <Dialog defaultOpen={true}>
           <DialogContent>
@@ -771,7 +771,7 @@ describe('Dialog', () => {
 
     it('should call custom onKeyDown handler', async () => {
       const user = userEvent.setup();
-      const onKeyDown = jest.fn();
+      const onKeyDown = vi.fn();
       render(
         <Dialog defaultOpen={true}>
           <DialogContent>
@@ -814,27 +814,27 @@ describe('Dialog', () => {
 
   describe('Error Handling', () => {
     it('should throw error when DialogTrigger is used outside Dialog', () => {
-      jest.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'error').mockImplementation(() => {});
 
       expect(() => {
         render(<DialogTrigger>Open</DialogTrigger>);
       }).toThrow('Dialog components must be used within a Dialog');
 
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     it('should throw error when DialogOverlay is used outside Dialog', () => {
-      jest.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'error').mockImplementation(() => {});
 
       expect(() => {
         render(<DialogOverlay />);
       }).toThrow('Dialog components must be used within a Dialog');
 
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     it('should throw error when DialogContent is used outside Dialog', () => {
-      jest.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'error').mockImplementation(() => {});
 
       expect(() => {
         render(
@@ -844,7 +844,7 @@ describe('Dialog', () => {
         );
       }).toThrow('Dialog components must be used within a Dialog');
 
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
   });
 });

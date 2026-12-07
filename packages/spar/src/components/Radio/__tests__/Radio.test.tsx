@@ -137,7 +137,7 @@ describe('Radio', () => {
 
       it('keeps selection unchanged in controlled mode until parent updates value', async () => {
         const user = userEvent.setup();
-        const handleValueChange = jest.fn();
+        const handleValueChange = vi.fn();
 
         render(
           <Radio value="option1" onChange={handleValueChange}>
@@ -157,7 +157,7 @@ describe('Radio', () => {
 
       it('calls onChange when selection changes', async () => {
         const user = userEvent.setup();
-        const handleValueChange = jest.fn();
+        const handleValueChange = vi.fn();
 
         const { container } = render(
           <Radio onChange={handleValueChange}>
@@ -217,7 +217,7 @@ describe('Radio', () => {
 
       it('prevents interaction when group is disabled', async () => {
         const user = userEvent.setup();
-        const handleValueChange = jest.fn();
+        const handleValueChange = vi.fn();
 
         const { container } = render(
           <Radio disabled onChange={handleValueChange}>
@@ -498,7 +498,7 @@ describe('Radio', () => {
 
       it('moves focus with arrow keys and Home/End without changing the value', async () => {
         const user = userEvent.setup();
-        const handleValueChange = jest.fn();
+        const handleValueChange = vi.fn();
 
         render(
           <Radio readOnly defaultValue="option1" onChange={handleValueChange}>
@@ -528,7 +528,7 @@ describe('Radio', () => {
 
       it('ignores click, Space and Enter when read-only', async () => {
         const user = userEvent.setup();
-        const handleValueChange = jest.fn();
+        const handleValueChange = vi.fn();
 
         render(
           <Radio readOnly defaultValue="option1" onChange={handleValueChange}>
@@ -551,7 +551,7 @@ describe('Radio', () => {
     describe('Change Notifications', () => {
       it('does not call onChange when the already-checked item is clicked', async () => {
         const user = userEvent.setup();
-        const handleValueChange = jest.fn();
+        const handleValueChange = vi.fn();
 
         render(
           <Radio defaultValue="option1" onChange={handleValueChange}>
@@ -572,7 +572,7 @@ describe('Radio', () => {
       });
 
       it('does not call onChange when select() is invoked for the checked item', () => {
-        const handleValueChange = jest.fn();
+        const handleValueChange = vi.fn();
         let selectOption1: (() => void) | undefined;
 
         render(
@@ -593,7 +593,7 @@ describe('Radio', () => {
 
       it('still calls onChange on repeated clicks in controlled mode when the parent keeps the old value', async () => {
         const user = userEvent.setup();
-        const handleValueChange = jest.fn();
+        const handleValueChange = vi.fn();
 
         render(
           <Radio value="option1" onChange={handleValueChange}>
@@ -611,7 +611,7 @@ describe('Radio', () => {
     describe('Handler Composition', () => {
       it('calls a consumer onKeyDown on the group and keeps arrow navigation working', async () => {
         const user = userEvent.setup();
-        const handleKeyDown = jest.fn();
+        const handleKeyDown = vi.fn();
 
         render(
           <Radio defaultValue="option1" onKeyDown={handleKeyDown}>
@@ -649,8 +649,8 @@ describe('Radio', () => {
 
       it('composes consumer onFocus and onBlur on the group with the internal focus tracking', async () => {
         const user = userEvent.setup();
-        const handleFocus = jest.fn();
-        const handleBlur = jest.fn();
+        const handleFocus = vi.fn();
+        const handleBlur = vi.fn();
 
         render(
           <>
@@ -817,7 +817,7 @@ describe('Radio', () => {
 
       it('prevents interaction when individually disabled', async () => {
         const user = userEvent.setup();
-        const handleValueChange = jest.fn();
+        const handleValueChange = vi.fn();
 
         const { container } = render(
           <Radio onChange={handleValueChange}>
@@ -929,7 +929,7 @@ describe('Radio', () => {
 
       it('removes data-focus when focus leaves the group', async () => {
         const user = userEvent.setup();
-        const handleBlur = jest.fn();
+        const handleBlur = vi.fn();
 
         render(
           <>
@@ -977,7 +977,7 @@ describe('Radio', () => {
 
       it('selects the focused item with Enter when selectOnFocus is false', async () => {
         const user = userEvent.setup();
-        const handleValueChange = jest.fn();
+        const handleValueChange = vi.fn();
 
         render(
           <Radio defaultValue="option1" selectOnFocus={false} onChange={handleValueChange}>
@@ -1000,7 +1000,7 @@ describe('Radio', () => {
 
       it('calls a consumer onClick and still selects the item', async () => {
         const user = userEvent.setup();
-        const handleClick = jest.fn();
+        const handleClick = vi.fn();
 
         render(
           <Radio>
@@ -1020,7 +1020,7 @@ describe('Radio', () => {
 
       it('lets a consumer onClick veto selection with preventDefault', async () => {
         const user = userEvent.setup();
-        const handleValueChange = jest.fn();
+        const handleValueChange = vi.fn();
 
         render(
           <Radio onChange={handleValueChange}>
@@ -1040,8 +1040,8 @@ describe('Radio', () => {
 
       it('composes consumer onKeyDown and onFocus on the item with the internal handlers', async () => {
         const user = userEvent.setup();
-        const handleKeyDown = jest.fn();
-        const handleFocus = jest.fn();
+        const handleKeyDown = vi.fn();
+        const handleFocus = vi.fn();
 
         render(
           <Radio selectOnFocus={false}>
@@ -1066,7 +1066,7 @@ describe('Radio', () => {
 
       it('lets a consumer onKeyDown on the item veto Space selection with preventDefault', async () => {
         const user = userEvent.setup();
-        const handleValueChange = jest.fn();
+        const handleValueChange = vi.fn();
 
         render(
           <Radio selectOnFocus={false} onChange={handleValueChange}>
@@ -1088,7 +1088,7 @@ describe('Radio', () => {
 
   describe('Error Handling', () => {
     it('throws error when RadioItem is used outside Radio', () => {
-      const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
       expect(() => {
         render(<RadioItem value="option1">Option 1</RadioItem>);

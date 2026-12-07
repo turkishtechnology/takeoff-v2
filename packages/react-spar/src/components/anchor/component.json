@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "navigation",
   "summary": "Jumping between sections of a long page as it scrolls.",
+  "since": "0.9.0",
   "skillHint": "in-page table of contents that follows the scroll"
 }

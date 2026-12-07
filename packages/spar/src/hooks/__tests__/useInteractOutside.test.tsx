@@ -18,8 +18,8 @@ const Layer = (options: UseInteractOutsideOptions) => {
 };
 
 const renderLayer = (options: UseInteractOutsideOptions = {}) => {
-  const onPointerDownOutside = jest.fn();
-  const onFocusOutside = jest.fn();
+  const onPointerDownOutside = vi.fn();
+  const onFocusOutside = vi.fn();
   render(
     <>
       <button type="button">Outside</button>
@@ -52,8 +52,8 @@ describe('useInteractOutside', () => {
         </div>
       );
     };
-    const onPointerDownOutside = jest.fn();
-    const onFocusOutside = jest.fn();
+    const onPointerDownOutside = vi.fn();
+    const onFocusOutside = vi.fn();
     render(
       <>
         <button type="button">Outside</button>
@@ -122,7 +122,7 @@ describe('composeInsideHandlers', () => {
   });
 
   it('works without consumer handlers', () => {
-    const inside = { onPointerDownCapture: jest.fn(), onFocusCapture: jest.fn() };
+    const inside = { onPointerDownCapture: vi.fn(), onFocusCapture: vi.fn() };
     const composed = composeInsideHandlers(inside, {});
 
     composed.onPointerDownCapture({} as React.PointerEvent<Element>);

@@ -1,13 +1,11 @@
 import { render, screen } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from '../index';
 
-expect.extend(toHaveNoViolations);
-
 describe('Breadcrumb Accessibility', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('has no axe violations in default and disabled states', async () => {
@@ -100,7 +98,7 @@ describe('Breadcrumb Accessibility', () => {
 
   it('supports keyboard activation with Enter and Space for enabled links only', async () => {
     const user = userEvent.setup();
-    const onNavigate = jest.fn();
+    const onNavigate = vi.fn();
 
     render(
       <Breadcrumb onNavigate={onNavigate}>
