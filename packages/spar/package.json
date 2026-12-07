@@ -73,6 +73,11 @@
       "import": "./dist/header.mjs",
       "require": "./dist/header.cjs"
     },
+    "./stepper": {
+      "types": "./dist/stepper.d.ts",
+      "import": "./dist/stepper.mjs",
+      "require": "./dist/stepper.cjs"
+    },
     "./tree": {
       "types": "./dist/tree.d.ts",
       "import": "./dist/tree.mjs",

@@ -30,3 +30,4 @@ export * from './Listbox';
 export * from './Splitter';
 export * from './Tour';
 export * from './Tree';
+export * from './Stepper';

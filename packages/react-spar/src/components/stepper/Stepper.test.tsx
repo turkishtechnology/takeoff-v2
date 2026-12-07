@@ -7,7 +7,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { TakeoffSparProvider } from '../../provider';
 import { renderWithProvider as render, screen } from '../../test-utils';
 
-import { useStepperContext } from './context';
+import { useStepperContext } from '@turkish-technology/spar';
 import { Stepper } from './index';
 
 const renderSteps = (rootProps: Parameters<typeof Stepper>[0] = {}) =>
@@ -495,7 +495,8 @@ describe('Stepper (compound)', () => {
     it('keeps the provider value referentially stable across renders even with inline onActiveChange/onStepClick props', () => {
       const seenContextValues: unknown[] = [];
       function ContextSpy() {
-        seenContextValues.push(useStepperContext('spy'));
+        // The behavior context now lives in Spar's Stepper primitive.
+        seenContextValues.push(useStepperContext());
         return null;
       }
 
