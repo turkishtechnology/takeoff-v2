@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "content",
   "summary": "Confirming an action in a small bubble next to its trigger.",
+  "since": "0.9.0",
   "skillHint": "confirm bubble with async confirm"
 }

@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "content",
   "summary": "Picking a day, a date range, or several dates from a month grid.",
+  "since": "0.5.0",
   "skillHint": "inline month grid: single, range, multiple"
 }

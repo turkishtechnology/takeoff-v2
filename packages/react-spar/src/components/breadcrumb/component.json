@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "navigation",
-  "summary": "Showing the current location within a hierarchy."
+  "summary": "Showing the current location within a hierarchy.",
+  "since": "0.2.0"
 }
