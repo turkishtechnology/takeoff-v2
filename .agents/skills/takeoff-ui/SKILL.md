@@ -109,22 +109,24 @@ control: browse trigger, dropzone, per-file list) · `takeoff-field` (form-field
 wrapper: label, description, and error context for nested controls)
 
 **Navigation & disclosure:** `takeoff-accordion` · `takeoff-anchor` (in-page
-table of contents that follows the scroll) · `takeoff-breadcrumb` ·
-`takeoff-context-menu` (right-click / long-press menu at the pointer) ·
-`takeoff-dropdown` · `takeoff-header` (top app bar: brand, nav links, search,
-actions; collapses to a menu) · `takeoff-mega-menu` (nav whose items open large
-panels: grouped links, category sidebar, cards) · `takeoff-pagination` ·
-`takeoff-sidebar` (app-shell side navigation: groups, submenus, collapsible
-rail) · `takeoff-stepper` · `takeoff-tabs` · `takeoff-tree-view` (hierarchical
-list: expand/collapse, selection, cascading checkboxes, lazy children)
+table of contents that follows the scroll) · `takeoff-app-shell` (page frame:
+header, sidebar and main content; the sidebar becomes a drawer on narrow
+screens) · `takeoff-breadcrumb` · `takeoff-context-menu` (right-click /
+long-press menu at the pointer) · `takeoff-dropdown` · `takeoff-header` (top app
+bar: brand, nav links, search, actions; collapses to a menu) ·
+`takeoff-mega-menu` (nav whose items open large panels: grouped links, category
+sidebar, cards) · `takeoff-pagination` · `takeoff-sidebar` (app-shell side
+navigation: groups, submenus, collapsible rail) · `takeoff-stepper` ·
+`takeoff-tabs` · `takeoff-tree-view` (hierarchical list: expand/collapse,
+selection, cascading checkboxes, lazy children)
 
 **Feedback & status:** `takeoff-alert` · `takeoff-avatar` (picture with
 initials/icon fallback, status badge, `+N` group) · `takeoff-badge` ·
 `takeoff-chip` · `takeoff-empty-state` (illustration, title and actions where
-content is missing) · `takeoff-progress` · `takeoff-skeleton` ·
-`takeoff-spinner` · `takeoff-tooltip` · `takeoff-toast` ·
-`takeoff-globe-spinner` (branded circular loader) · `takeoff-flight-loader`
-(branded loading card)
+content is missing) · `takeoff-progress` · `takeoff-sign` (status icon in a
+coloured box) · `takeoff-skeleton` · `takeoff-spinner` · `takeoff-tooltip` ·
+`takeoff-toast` · `takeoff-globe-spinner` (branded circular loader) ·
+`takeoff-flight-loader` (branded loading card)
 
 **Content & overlays:** `takeoff-calendar` (inline month grid: single, range,
 multiple) · `takeoff-card` · `takeoff-carousel` (slides with arrows, indicators,
@@ -132,8 +134,9 @@ autoplay) · `takeoff-chat` (messaging: conversation log, read receipts, timed
 edit/delete, conversation list) · `takeoff-dialog` · `takeoff-divider` ·
 `takeoff-drawer` · `takeoff-onboarding` (product tour: spotlight steps over a
 dimmed page, or centered cards) · `takeoff-popconfirm` (confirm bubble with
-async confirm) · `takeoff-popover` · `takeoff-table` · `takeoff-timeline`
-(read-only event sequence along a line)
+async confirm) · `takeoff-popover` · `takeoff-splitter` (resizable panels with
+drag handles, collapsible) · `takeoff-table` · `takeoff-timeline` (read-only
+event sequence along a line)
 
 ## Patterns → composition skills
 

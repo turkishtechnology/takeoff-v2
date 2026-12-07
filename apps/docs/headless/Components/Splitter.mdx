@@ -1,0 +1,204 @@
+---
+title: Splitter
+description:
+  Headless resizable panels — window splitter separators with pointer and
+  keyboard resizing, min / max sizes and collapsible panels.
+---
+
+import React from 'react';
+import LiveCode from '@site/src/components/headless/LiveCode';
+import { Splitter } from '@turkish-technology/spar';
+
+# Splitter
+
+Panels side by side or stacked, with a handle between each pair. `Splitter` owns
+the sizes (percentages summing to 100) and lays the panels out as a flex row or
+column; `Splitter.Handle` is the region between two panels, `Splitter.Separator`
+the focusable `role="separator"` inside it, and `Splitter.CollapseTrigger` a
+button that collapses or expands the panel beside it. The look of the line, its
+hit area and the buttons are yours.
+
+## Live Demo
+
+<LiveCode
+  code={`<Splitter className='splitter-demo' defaultSizes={[30, 70]}>
+  <Splitter.Panel minSize={20} collapsible className='splitter-demo-panel'>
+    Panel 1
+  </Splitter.Panel>
+  <Splitter.Handle className='splitter-demo-handle'>
+    <Splitter.Separator aria-label='Resize panels' className='splitter-demo-separator' />
+  </Splitter.Handle>
+  <Splitter.Panel minSize={30} className='splitter-demo-panel'>
+    Panel 2
+  </Splitter.Panel>
+</Splitter>`}
+cssCode={`.splitter-demo { width: 100%; height: 200px; border: 1px solid
+#e1e4ea; border-radius: 12px; font-size: 14px; }
+
+.splitter-demo-panel { display: flex; align-items: center; justify-content:
+center; }
+
+.splitter-demo-handle { position: relative; width: 1px; background: #e1e4ea; }
+
+.splitter-demo-separator { position: absolute; inset: 0 -4px; cursor:
+col-resize; }
+
+.splitter-demo-separator:focus-visible, .splitter-demo-handle[data-dragging]
+.splitter-demo-separator { outline: 2px solid #2563eb; }`} />
+
+## Features
+
+- ✅ WAI-ARIA window splitter: `role="separator"` with `aria-valuenow`,
+  `aria-valuemin`, `aria-valuemax`, `aria-controls` and `aria-orientation`
+- ✅ Pointer dragging with pointer capture; arrow keys, Home and End
+- ✅ Per-panel `minSize` / `maxSize`; a handle moves only its two panels
+- ✅ Collapsible panels that restore their previous size
+- ✅ Controlled or uncontrolled sizes
+- ✅ Right-to-left aware arrow keys
+- ✅ Polymorphic parts (`as`)
+
+## Import
+
+```tsx
+import { Splitter } from '@turkish-technology/spar';
+```
+
+## Anatomy
+
+```tsx
+<Splitter.Root>
+  <Splitter.Panel />
+  <Splitter.Handle>
+    <Splitter.CollapseTrigger direction="start" />
+    <Splitter.Separator />
+    <Splitter.CollapseTrigger direction="end" />
+  </Splitter.Handle>
+  <Splitter.Panel />
+</Splitter.Root>
+```
+
+The collapse triggers are siblings of the separator: a separator's children are
+presentational.
+
+## Code Examples
+
+### Controlled
+
+```tsx
+function Layout() {
+  const [sizes, setSizes] = React.useState([25, 75]);
+
+  return (
+    <Splitter sizes={sizes} onSizesChange={setSizes}>
+      <Splitter.Panel minSize={10}>Sidebar</Splitter.Panel>
+      <Splitter.Handle>
+        <Splitter.Separator aria-label="Resize sidebar" />
+      </Splitter.Handle>
+      <Splitter.Panel>Content</Splitter.Panel>
+    </Splitter>
+  );
+}
+```
+
+### Collapse buttons
+
+`Splitter.CollapseTrigger` renders only while its action is available, and its
+children may be a function of `{ action }` (`'collapse'` or `'expand'`):
+
+```tsx
+<Splitter.Handle>
+  <Splitter.CollapseTrigger direction="start">
+    {({ action }) => (action === 'collapse' ? '‹' : '›')}
+  </Splitter.CollapseTrigger>
+  <Splitter.Separator aria-label="Resize panels" />
+</Splitter.Handle>
+```
+
+## API Reference
+
+### Splitter / Splitter.Root
+
+#### Props
+
+| Name            | Type                         | Default        | Description                                 |
+| --------------- | ---------------------------- | -------------- | ------------------------------------------- |
+| `as?`           | `React.ElementType`          | `'div'`        | Element type to render                      |
+| `orientation?`  | `'horizontal' \| 'vertical'` | `'horizontal'` | `horizontal` places the panels side by side |
+| `sizes?`        | `number[]`                   | `undefined`    | Controlled sizes, one percentage per panel  |
+| `defaultSizes?` | `number[]`                   | equal shares   | Initial sizes for uncontrolled usage        |
+| `disabled?`     | `boolean`                    | `false`        | Disables every handle                       |
+| `children?`     | `ReactNode`                  | —              | Panels and handles                          |
+
+A sizes list without exactly one finite, non-negative entry per panel is
+ignored, and the panels share the space equally.
+
+#### Events
+
+| Name             | Parameters        | Description            | When Triggered                                 |
+| ---------------- | ----------------- | ---------------------- | ---------------------------------------------- |
+| `onSizesChange?` | `sizes: number[]` | Reports the next sizes | Each drag move, key press or collapse / expand |
+
+#### HTML Attributes
+
+| Attribute          | Value                    | Purpose                  |
+| ------------------ | ------------------------ | ------------------------ |
+| `data-orientation` | `horizontal \| vertical` | Layout direction         |
+| `data-disabled`    | present when `disabled`  | Every handle is disabled |
+
+### Splitter.Panel
+
+| Name           | Type                | Default   | Description                                      |
+| -------------- | ------------------- | --------- | ------------------------------------------------ |
+| `as?`          | `React.ElementType` | `'div'`   | Element type to render                           |
+| `id?`          | `string`            | generated | Target of the previous handle's `aria-controls`  |
+| `minSize?`     | `number`            | `0`       | Smallest size in percent                         |
+| `maxSize?`     | `number`            | `100`     | Largest size in percent                          |
+| `collapsible?` | `boolean`           | `false`   | Lets the panel collapse to 0 below its `minSize` |
+
+The size is applied as an inline `flex: <size> 1 0px`. Emits `data-collapsed`
+while a collapsible panel is at 0.
+
+### Splitter.Handle
+
+| Name        | Type      | Default | Description                           |
+| ----------- | --------- | ------- | ------------------------------------- |
+| `disabled?` | `boolean` | `false` | Keeps the two panels next to it fixed |
+
+Emits `data-orientation`, `data-dragging` while dragged and `data-disabled`.
+
+### Splitter.Separator
+
+The focusable `role="separator"`; name it with `aria-label`. A consumer
+`onKeyDown` / `onPointerDown` runs first; `event.preventDefault()` in it skips
+the resize.
+
+| Attribute          | Value                    | Purpose                                    |
+| ------------------ | ------------------------ | ------------------------------------------ |
+| `aria-valuenow`    | previous panel's size    | Current position, rounded                  |
+| `aria-valuemin`    | number                   | Lowest reachable size (0 when collapsible) |
+| `aria-valuemax`    | number                   | Highest reachable size                     |
+| `aria-controls`    | previous panel id        | The panel it resizes                       |
+| `aria-orientation` | `vertical \| horizontal` | The line's direction                       |
+| `aria-disabled`    | `true`                   | Set while disabled (then `tabIndex` is -1) |
+
+### Splitter.CollapseTrigger
+
+A Spar `Button` kept out of the tab order. Renders nothing while its action is
+unavailable.
+
+| Name        | Type                                     | Default | Description                                           |
+| ----------- | ---------------------------------------- | ------- | ----------------------------------------------------- |
+| `direction` | `'start' \| 'end'`                       | —       | `start` acts on the previous panel, `end` on the next |
+| `children?` | `ReactNode \| ({ action }) => ReactNode` | —       | Content, or a function of the current action          |
+
+Emits `data-direction` and `data-action` (`collapse` \| `expand`). A consumer
+`onClick` runs first; `event.preventDefault()` in it skips the action.
+
+## Keyboard Interactions
+
+| Key                                       | Action                                                   |
+| ----------------------------------------- | -------------------------------------------------------- |
+| `ArrowLeft` / `ArrowRight` (side by side) | Moves the handle 10%; flipped in right-to-left layouts   |
+| `ArrowUp` / `ArrowDown` (stacked)         | Moves the handle 10%                                     |
+| `Home` / `End`                            | Moves it to its minimum / maximum, collapsing if allowed |
+| `Enter`                                   | Collapses or restores the collapsible panel beside it    |

@@ -740,8 +740,9 @@ p {
 
 /* Links (structural — color flexes per mode via --ifm-link-color). Tiles and other
    link-shaped components opt out with `data-plain-link`; Sidebar items are
-   links styled by their own recipe. */
-.theme-doc-markdown a:not(.card):not([class*='button']):not([data-plain-link]):not(.tk-sidebar-item) {
+   links styled by their own recipe. Links inside LiveCode demos are left alone
+   so components render with their own recipe styles. */
+.theme-doc-markdown a:not(.card):not([class*='button']):not([data-plain-link]):not(.tk-sidebar-item):not(.live-preview-card a) {
   text-decoration: none;
   border-bottom: 1px dashed color-mix(in srgb, var(--ifm-link-color, var(--primary-base)) 45%, transparent);
   transition:
@@ -749,7 +750,7 @@ p {
     border-color 150ms ease;
 }
 
-.theme-doc-markdown a:not(.card):not([class*='button']):not([data-plain-link]):not(.tk-sidebar-item):hover {
+.theme-doc-markdown a:not(.card):not([class*='button']):not([data-plain-link]):not(.tk-sidebar-item):not(.live-preview-card a):hover {
   border-bottom-color: currentColor;
 }
 

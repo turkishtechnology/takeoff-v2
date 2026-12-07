@@ -5,6 +5,7 @@
 @use 'recipes/accordion';
 @use 'recipes/alert';
 @use 'recipes/anchor';
+@use 'recipes/app-shell';
 @use 'recipes/avatar';
 @use 'recipes/badge';
 @use 'recipes/breadcrumb';
@@ -44,10 +45,12 @@
 @use 'recipes/rating';
 @use 'recipes/select';
 @use 'recipes/sidebar';
+@use 'recipes/sign';
 @use 'recipes/skeleton';
 @use 'recipes/slider';
 @use 'recipes/spinner';
 @use 'recipes/split-button';
+@use 'recipes/splitter';
 @use 'recipes/stepper';
 @use 'recipes/switch';
 @use 'recipes/table';
@@ -125,6 +128,34 @@
 
 .tk-alert-close {
   @include alert.alert-close;
+}
+
+.tk-app-shell {
+  @include app-shell.app-shell;
+}
+
+.tk-app-shell-skip-link {
+  @include app-shell.app-shell-skip-link;
+}
+
+.tk-app-shell-header {
+  @include app-shell.app-shell-header;
+}
+
+.tk-app-shell-sidebar {
+  @include app-shell.app-shell-sidebar;
+}
+
+.tk-app-shell-main {
+  @include app-shell.app-shell-main;
+}
+
+.tk-app-shell-sidebar-trigger {
+  @include app-shell.app-shell-sidebar-trigger;
+}
+
+.tk-app-shell-drawer {
+  @include app-shell.app-shell-drawer;
 }
 
 .tk-toaster {
@@ -604,6 +635,10 @@
 
 @include onboarding.onboarding-dark-progress;
 
+.tk-sign {
+  @include sign.sign;
+}
+
 .tk-listbox {
   @include listbox.listbox;
 }
@@ -710,6 +745,30 @@
 
 .tk-sidebar-footer {
   @include sidebar.sidebar-footer;
+}
+
+.tk-splitter {
+  @include splitter.splitter;
+}
+
+.tk-splitter-panel {
+  @include splitter.splitter-panel;
+}
+
+.tk-splitter-handle {
+  @include splitter.splitter-handle;
+}
+
+.tk-splitter-handle-separator {
+  @include splitter.splitter-handle-separator;
+}
+
+.tk-splitter-handle-thumb {
+  @include splitter.splitter-handle-thumb;
+}
+
+.tk-splitter-handle-collapse-button {
+  @include splitter.splitter-handle-collapse-button;
 }
 
 .tk-flight-loader {
