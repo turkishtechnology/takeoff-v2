@@ -53,6 +53,7 @@ export {
   Slider,
   Spinner,
   SplitButton,
+  Splitter,
   Stepper,
   Switch,
   Table,

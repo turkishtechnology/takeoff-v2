@@ -81,6 +81,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Onboarding](/docs/components/onboarding) | Walking users through a page with spotlight steps or centered cards. |
 | [Popconfirm](/docs/components/popconfirm) | Confirming an action in a small bubble next to its trigger.          |
 | [Popover](/docs/components/popover)       | Displaying additional content or actions in a floating panel.        |
+| [Splitter](/docs/components/splitter)     | Resizing side-by-side or stacked panels with drag handles.           |
 | [Table](/docs/components/table)           | Scanning, sorting, filtering, and paginating structured data.        |
 | [Timeline](/docs/components/timeline)     | Showing a sequence of events along a horizontal or vertical line.    |
 

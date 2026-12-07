@@ -911,6 +911,22 @@ per rule 10.
 - **`AppShell.SidebarTrigger` re-emits Spar Dialog trigger state:** `data-state`
   (`open` | `closed`) with `aria-expanded`.
 
+### Splitter
+
+Splitter wraps Spar's `Splitter`, `SplitterPanel`, `SplitterHandle`,
+`SplitterSeparator` and `SplitterCollapseTrigger`. Recorded here per rule 10.
+
+- **`data-type` (Variant) on the root and every `Splitter.Handle`** (`basic` |
+  `divided`, the handle look). Handles repeat it, read from context, so a nested
+  splitter keeps its own look under the recipe's child selectors.
+- **Spar emits the layout and state, not mirrored (rule 7):** `data-orientation`
+  (`horizontal` | `vertical`) on the root and each handle; `data-dragging` and
+  `data-disabled` (presence) on handles; `data-collapsed` (presence) on a
+  collapsed panel; `data-direction` (`start` | `end`) and `data-action`
+  (`collapse` | `expand`) on the collapse buttons.
+- **Panel sizes are inline `flex` values** written by Spar, a continuous value
+  (Skeleton precedent), so no size attribute is emitted.
+
 ### ToggleButtonGroup
 
 The group wraps Spar's `ToggleGroup` and each item is a Spar `Button` toggle, so

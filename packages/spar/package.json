@@ -128,6 +128,11 @@
       "import": "./dist/sidebar.mjs",
       "require": "./dist/sidebar.cjs"
     },
+    "./splitter": {
+      "types": "./dist/splitter.d.ts",
+      "import": "./dist/splitter.mjs",
+      "require": "./dist/splitter.cjs"
+    },
     "./switch": {
       "types": "./dist/switch.d.ts",
       "import": "./dist/switch.mjs",
@@ -230,6 +235,9 @@
       ],
       "sidebar": [
         "./dist/sidebar.d.ts"
+      ],
+      "splitter": [
+        "./dist/splitter.d.ts"
       ],
       "switch": [
         "./dist/switch.d.ts"

@@ -33,6 +33,7 @@ export * from './phone-input';
 export * from './pagination';
 export * from './sidebar';
 export * from './sign';
+export * from './splitter';
 export * from './radio';
 export * from './popconfirm';
 export * from './popover';
