@@ -43,6 +43,7 @@ and accessibility guidance where the component owns interaction behavior.
 | ----------------------------------------- | ------------------------------------------------------------- |
 | [Accordion](/docs/components/accordion)   | Organizing related details into collapsible sections.         |
 | [Anchor](/docs/components/anchor)         | Jumping between sections of a long page as it scrolls.        |
+| [AppShell](/docs/components/app-shell)    | Framing a page with a header, a sidebar and the main content. |
 | [Breadcrumb](/docs/components/breadcrumb) | Showing the current location within a hierarchy.              |
 | [Pagination](/docs/components/pagination) | Moving through pages of results with page size and jump.      |
 | [Sidebar](/docs/components/sidebar)       | Side navigation with groups, submenus and a collapsible rail. |
@@ -59,6 +60,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Chip](/docs/components/chip)              | Representing filters, selections, and removable values.                  |
 | [EmptyState](/docs/components/empty-state) | Explaining an empty list or search and offering the next step.           |
 | [Progress](/docs/components/progress)      | Showing determinate task or process completion.                          |
+| [Sign](/docs/components/sign)              | Marking a status or category with a compact icon in a coloured box.      |
 | [Skeleton](/docs/components/skeleton)      | Reserving layout while content is loading.                               |
 | [Spinner](/docs/components/spinner)        | Communicating indeterminate loading work.                                |
 | [Stepper](/docs/components/stepper)        | Guiding users through a sequenced multi-step flow.                       |

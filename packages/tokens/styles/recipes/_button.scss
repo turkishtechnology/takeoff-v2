@@ -202,7 +202,12 @@
   user-select: none;
   vertical-align: middle;
   -webkit-tap-highlight-color: transparent;
-  transition: all 200ms cubic-bezier(0.17, 0.67, 0.83, 0.67);
+  // `visibility` is taken out of `all`: an inherited hidden -> visible switch
+  // (a closed Drawer panel opening) would otherwise lag 200ms, and a button
+  // that is still hidden cannot take the panel's open focus.
+  transition:
+    all 200ms cubic-bezier(0.17, 0.67, 0.83, 0.67),
+    visibility 0s;
   cursor: pointer;
 
   &[data-underline] .tk-button-label {

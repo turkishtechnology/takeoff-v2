@@ -31,6 +31,7 @@ on headless Spar primitives and styled with Takeoff design tokens.
 | `Accordion`         | Grouped collapsible sections (FAQs, settings panels, itinerary details) where open/closed state is owned by Spar.                                                                            |
 | `Alert`             | Inline, page-level feedback (gate changes, billing warnings, status notices).                                                                                                                |
 | `Anchor`            | Long docs, settings, policy or detail pages with a side table of contents.                                                                                                                   |
+| `AppShell`          | An application page with a top bar, a side navigation and the content.                                                                                                                       |
 | `Avatar`            | User and account pictures, assignee / reviewer / participant stacks, presence indicators on a person.                                                                                        |
 | `Badge`             | Inline status pills, category tags, count bubbles, notification dots, and overlay indicators on icons/avatars.                                                                               |
 | `Breadcrumb`        | Render a hierarchical "where am I" trail of ancestor links ending in the current page.                                                                                                       |
@@ -68,6 +69,7 @@ on headless Spar primitives and styled with Takeoff design tokens.
 | `Rating`            | Review and satisfaction scores, feedback forms, showing an average score.                                                                                                                    |
 | `Select`            | Single-choice dropdown pickers where you want a styled, portalled listbox instead of a native `<select>`.                                                                                    |
 | `Sidebar`           | The persistent primary navigation of an app or admin shell — the left-hand menu of dashboards, back-office tools, portals.                                                                   |
+| `Sign`              | A status or category icon beside text — list rows, card headers, alerts, result screens.                                                                                                     |
 | `Skeleton`          | First-load placeholders for content whose layout you already know — cards, list rows, avatars, text lines, table cells.                                                                      |
 | `Slider`            | Any bounded numeric selection where dragging beats typing — volume, brightness, temperature, zoom, a price/date range filter, gradient stops.                                                |
 | `Spinner`           | Show ongoing, indeterminate activity (fetching, saving, processing) where progress is unknown.                                                                                               |
