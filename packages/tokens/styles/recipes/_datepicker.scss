@@ -62,3 +62,21 @@
     border-end-start-radius: var(--radius-xl);
   }
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 550. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  // Opt-in, not emitted: there is no DatePicker component, so a consumer composing
+  // Popover + Calendar applies these through `classNames` themselves. Both are
+  // written against the popover class they sit on — `classNames` concatenates, so
+  // the element carries both — because a single class ties with the Popover
+  // recipe on specificity and would lose to it on source order.
+  .tk-popover-content.tk-datepicker-panel {
+    @include datepicker-panel;
+  }
+}

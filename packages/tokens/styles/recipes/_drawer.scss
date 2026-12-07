@@ -307,3 +307,44 @@
     background-color: var(--overlay-black-lightest);
   }
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 140. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-drawer-overlay {
+    @include drawer-overlay;
+  }
+
+  .tk-drawer-panel {
+    @include drawer-panel;
+  }
+
+  .tk-drawer-header {
+    @include drawer-header;
+  }
+
+  .tk-drawer-title {
+    @include drawer-title;
+  }
+
+  .tk-drawer-description {
+    @include drawer-description;
+  }
+
+  .tk-drawer-body {
+    @include drawer-body;
+  }
+
+  .tk-drawer-footer {
+    @include drawer-footer;
+  }
+
+  .tk-drawer-close {
+    @include drawer-close;
+  }
+}

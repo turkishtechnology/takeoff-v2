@@ -310,3 +310,85 @@
     opacity: 0.5;
   }
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 610. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-color-picker {
+    @include color-picker;
+  }
+
+  .tk-color-picker-input-preview {
+    @include color-picker-input-preview;
+  }
+
+  .tk-color-picker-panel {
+    @include color-picker-panel;
+  }
+
+  .tk-color-picker-controls {
+    @include color-picker-controls;
+  }
+
+  .tk-color-picker-sliders {
+    @include color-picker-sliders;
+  }
+
+  .tk-color-picker-fields {
+    @include color-picker-fields;
+  }
+
+  .tk-color-picker-area {
+    @include color-picker-area;
+  }
+
+  .tk-color-picker-area-thumb {
+    @include color-picker-area-thumb;
+  }
+
+  .tk-color-picker-preview {
+    @include color-picker-preview;
+  }
+
+  .tk-color-picker-eye-dropper {
+    @include color-picker-eye-dropper;
+  }
+
+  .tk-color-picker-format {
+    @include color-picker-format;
+  }
+
+  .tk-color-picker-channels {
+    @include color-picker-channels;
+  }
+
+  .tk-color-picker-channel {
+    @include color-picker-channel;
+  }
+
+  .tk-color-picker-swatches {
+    @include color-picker-swatches;
+  }
+
+  .tk-color-picker-swatch {
+    @include color-picker-swatch;
+  }
+
+  // Two-class selectors: these must outrank the Popover and Slider recipes.
+  .tk-popover-content.tk-color-picker-content {
+    @include color-picker-content;
+  }
+
+  .tk-slider.tk-color-picker-hue {
+    @include color-picker-hue;
+  }
+
+  .tk-slider.tk-color-picker-alpha {
+    @include color-picker-alpha;
+  }
+}

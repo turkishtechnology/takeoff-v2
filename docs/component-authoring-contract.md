@@ -38,6 +38,13 @@ component appears in are written by `pnpm gen` (`tools/registry/` and
   `component.json` (`category`, `summary`, optional `skillHint`);
 - the contract index below and in `data-attribute-vocabulary.md` — from
   `docs/contracts/*.md`.
+- `packages/tokens/styles/_recipes.scss` — one `@use` and one
+  `@include <recipe>.styles` per `styles/recipes/_<recipe>.scss`. A recipe emits
+  its own classes from `@mixin styles`. Output order is the cascade order:
+  recipes that carry `/// Cascade position: <n>.` come first, in that order (it
+  preserves the order of the former hand-written `_index.scss`), then the rest
+  by name. A new recipe leaves the position out, so it lands after the
+  components it composes; give it one only if it must precede another recipe.
 
 Do not edit those files (or the marked blocks) by hand. On a merge conflict in
 one, take either side and re-run `pnpm gen`.

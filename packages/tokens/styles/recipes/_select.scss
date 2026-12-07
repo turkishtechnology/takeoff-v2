@@ -409,3 +409,80 @@
     fill: var(--border-light);
   }
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 200. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-select {
+    @include select;
+  }
+
+  .tk-select-trigger {
+    @include select-trigger;
+
+    &[data-state='open'] .tk-select-indicator {
+      @include select-trigger-open-indicator;
+    }
+  }
+
+  .tk-select-value {
+    @include select-value;
+  }
+
+  .tk-select-indicator {
+    @include select-indicator;
+  }
+
+  .tk-select-content {
+    @include select-content;
+  }
+
+  .tk-select-viewport {
+    @include select-viewport;
+  }
+
+  .tk-select-item {
+    @include select-item;
+  }
+
+  .tk-select-search {
+    @include select-search;
+  }
+
+  .tk-select-search-input {
+    @include select-search-input;
+  }
+
+  .tk-select-search-icon {
+    @include select-search-icon;
+  }
+
+  .tk-select-empty {
+    @include select-empty;
+  }
+
+  .tk-select-item-text {
+    @include select-item-text;
+  }
+
+  .tk-select-group {
+    @include select-group;
+  }
+
+  .tk-select-label {
+    @include select-label;
+  }
+
+  .tk-select-separator {
+    @include select-separator;
+  }
+
+  .tk-select-arrow {
+    @include select-arrow;
+  }
+}
