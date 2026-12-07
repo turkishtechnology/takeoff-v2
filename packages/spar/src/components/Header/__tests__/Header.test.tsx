@@ -286,20 +286,20 @@ describe('Header', () => {
       expect(onOpenChange).not.toHaveBeenCalled();
     });
 
-    it('keeps the menu open when a link onClick prevents default', async () => {
+    it('closes the menu when a link onClick prevents default (router links)', async () => {
       const user = userEvent.setup();
       const onOpenChange = jest.fn();
       render(
         <Header defaultOpen onOpenChange={onOpenChange}>
           <HeaderNav aria-label="Main">
-            <HeaderNavLink as="button" type="button" onClick={(event: { preventDefault: () => void }) => event.preventDefault()}>
+            <HeaderNavLink href="/home" onClick={(event: { preventDefault: () => void }) => event.preventDefault()}>
               Home
             </HeaderNavLink>
           </HeaderNav>
         </Header>,
       );
-      await user.click(screen.getByRole('button', { name: 'Home' }));
-      expect(onOpenChange).not.toHaveBeenCalled();
+      await user.click(screen.getByRole('link', { name: 'Home' }));
+      expect(onOpenChange).toHaveBeenCalledWith(false);
     });
   });
 

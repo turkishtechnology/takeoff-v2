@@ -30,6 +30,7 @@ and accessibility guidance where the component owns interaction behavior.
 | -------------------------------------------- | --------------------------------------------------------------- |
 | [Accordion](/docs/components/accordion)      | Organizing related details into collapsible sections.           |
 | [Anchor](/docs/components/anchor)            | Jumping between sections of a long page as it scrolls.          |
+| [AppShell](/docs/components/app-shell)       | Framing a page with a header, a sidebar and the main content.   |
 | [Breadcrumb](/docs/components/breadcrumb)    | Showing the current location within a hierarchy.                |
 | [ContextMenu](/docs/components/context-menu) | Offering actions on right-click or long-press, at the pointer.  |
 | [Dropdown](/docs/components/dropdown)        | Presenting a keyboard-accessible menu of contextual actions.    |
@@ -49,7 +50,9 @@ and accessibility guidance where the component owns interaction behavior.
 | [Badge](/docs/components/badge)            | Displaying compact status, count, or category labels.                    |
 | [Chip](/docs/components/chip)              | Representing filters, selections, and removable values.                  |
 | [EmptyState](/docs/components/empty-state) | Explaining an empty list or search and offering the next step.           |
+| [MeterGroup](/docs/components/meter-group) | Showing several values as segments of one bar, with a legend or cards.   |
 | [Progress](/docs/components/progress)      | Showing determinate or indeterminate task completion.                    |
+| [Sign](/docs/components/sign)              | Marking a status or category with a compact icon in a coloured box.      |
 | [Skeleton](/docs/components/skeleton)      | Reserving content layout while data is loading.                          |
 | [Spinner](/docs/components/spinner)        | Communicating indeterminate loading work.                                |
 | [Tooltip](/docs/components/tooltip)        | Adding short contextual information on hover or focus.                   |
@@ -57,18 +60,20 @@ and accessibility guidance where the component owns interaction behavior.
 
 ## Content & overlays
 
-| Component                                 | Use it for                                                           |
-| ----------------------------------------- | -------------------------------------------------------------------- |
-| [Card](/docs/components/card)             | Grouping related content, summaries, and actions.                    |
-| [Carousel](/docs/components/carousel)     | Showing slides one step at a time with arrows and autoplay.          |
-| [Dialog](/docs/components/dialog)         | Handling focused forms, confirmations, and blocking decisions.       |
-| [Divider](/docs/components/divider)       | Separating related content sections or item groups.                  |
-| [Drawer](/docs/components/drawer)         | Showing navigation, filters, or details over the current page.       |
-| [Onboarding](/docs/components/onboarding) | Walking users through a page with spotlight steps or centered cards. |
-| [Popconfirm](/docs/components/popconfirm) | Confirming an action in a small bubble next to its trigger.          |
-| [Popover](/docs/components/popover)       | Displaying additional content or actions in a floating panel.        |
-| [Table](/docs/components/table)           | Presenting sortable, filterable, selectable tabular data.            |
-| [Timeline](/docs/components/timeline)     | Showing a sequence of events along a horizontal or vertical line.    |
+| Component                                   | Use it for                                                           |
+| ------------------------------------------- | -------------------------------------------------------------------- |
+| [Card](/docs/components/card)               | Grouping related content, summaries, and actions.                    |
+| [Carousel](/docs/components/carousel)       | Showing slides one step at a time with arrows and autoplay.          |
+| [Description](/docs/components/description) | Listing label/value pairs on detail pages, in one to four columns.   |
+| [Dialog](/docs/components/dialog)           | Handling focused forms, confirmations, and blocking decisions.       |
+| [Divider](/docs/components/divider)         | Separating related content sections or item groups.                  |
+| [Drawer](/docs/components/drawer)           | Showing navigation, filters, or details over the current page.       |
+| [Onboarding](/docs/components/onboarding)   | Walking users through a page with spotlight steps or centered cards. |
+| [Popconfirm](/docs/components/popconfirm)   | Confirming an action in a small bubble next to its trigger.          |
+| [Popover](/docs/components/popover)         | Displaying additional content or actions in a floating panel.        |
+| [Splitter](/docs/components/splitter)       | Resizable panels with drag handles, side by side or stacked.         |
+| [Table](/docs/components/table)             | Presenting sortable, filterable, selectable tabular data.            |
+| [Timeline](/docs/components/timeline)       | Showing a sequence of events along a horizontal or vertical line.    |
 
 Start with [Composition & styling](/docs/foundations/composition-styling) to
 learn the shared compound, slot, and customization model.
