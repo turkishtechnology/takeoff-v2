@@ -1,0 +1,148 @@
+// AppShell — the page frame that places a Header, a Sidebar and the main
+// content (no Figma frame or Core counterpart; it composes the Header and
+// Sidebar recipes).
+//
+// Anatomy:
+//   .tk-app-shell                 — root grid, at least the viewport tall
+//   .tk-app-shell-skip-link       — skip link, shown only while focused
+//   .tk-app-shell-header          — sticky header area
+//   .tk-app-shell-sidebar         — sticky sidebar area; hidden below md,
+//                                   where the sidebar moves into a drawer
+//   .tk-app-shell-main            — the <main> landmark
+//   .tk-app-shell-sidebar-trigger — opens the drawer; shown only below md
+//   .tk-app-shell-drawer          — added to the Drawer panel that holds the
+//                                   sidebar below md (.tk-app-shell-overlay
+//                                   on its overlay)
+//
+// Data attributes:
+//   data-layout — header | sidebar (root): which of the two runs edge to edge
+//
+// The page itself scrolls; the header and sidebar areas stick. The root's
+// `--tk-app-shell-header-height` is the measured header height, so the
+// sidebar sticks under the header with layout="header". `--tk-app-shell-height`
+// (default 100dvh) is the height of the scroll container the shell sits in: a
+// shell embedded in a scrolling box of its own (a docs demo) sets it to that
+// box's height.
+
+@use 'header';
+
+// Below md (primitives/shared/breakpoint.json › md = 905px) the sidebar is a
+// drawer. Kept in step with NARROW_QUERY in react-spar's app-shell/defaults.ts.
+$drawer-query: '(max-width: 904.98px)';
+
+@mixin app-shell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'header header'
+    'sidebar main';
+  min-block-size: var(--tk-app-shell-height, 100dvh);
+
+  &[data-layout='sidebar'] {
+    grid-template-areas:
+      'sidebar header'
+      'sidebar main';
+  }
+
+  @media #{$drawer-query} {
+    &[data-layout] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'header'
+        'main';
+    }
+  }
+}
+
+@mixin app-shell-skip-link {
+  position: fixed;
+  inset-block-start: var(--spacing-m-base);
+  inset-inline-start: var(--spacing-m-base);
+  z-index: 1600;
+  padding: var(--spacing-s) var(--spacing-m-base);
+  border-radius: var(--radius-m-base);
+  background: var(--static-light);
+  box-shadow: var(--effect-1-default-base);
+  color: var(--primary-base);
+  font-family: var(--family-body, 'tk-text', sans-serif);
+  font-weight: 500;
+  text-decoration: underline;
+
+  &:not(:focus) {
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@mixin app-shell-header {
+  grid-area: header;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  min-inline-size: 0;
+}
+
+@mixin app-shell-sidebar {
+  grid-area: sidebar;
+  position: sticky;
+  inset-block-start: var(--tk-app-shell-header-height, 0px);
+  z-index: 9;
+  align-self: start;
+  block-size: calc(var(--tk-app-shell-height, 100dvh) - var(--tk-app-shell-header-height, 0px));
+
+  [data-layout='sidebar'] > & {
+    inset-block-start: 0;
+    block-size: var(--tk-app-shell-height, 100dvh);
+  }
+
+  @media #{$drawer-query} {
+    display: none;
+  }
+}
+
+@mixin app-shell-main {
+  grid-area: main;
+  min-inline-size: 0;
+
+  // Focus lands here from the skip link (tabindex="-1"); it is not a control.
+  &:focus {
+    outline: none;
+  }
+}
+
+@mixin app-shell-sidebar-trigger {
+  @include header.icon-button;
+
+  padding: var(--spacing-m-base);
+
+  svg {
+    display: block;
+    inline-size: var(--spacing-6xl);
+    block-size: var(--spacing-6xl);
+  }
+
+  @media not #{$drawer-query} {
+    display: none;
+  }
+}
+
+@mixin app-shell-drawer {
+  // Sized by the sidebar, not the drawer's 344px; the sidebar draws its own
+  // edge, so the panel's border and radius go.
+  &[data-placement][data-state] {
+    width: auto;
+    max-inline-size: calc(100vw - var(--spacing-15xl));
+    border: 0;
+    border-radius: 0;
+  }
+
+  .tk-sidebar {
+    height: 100%;
+    box-shadow: none;
+  }
+}
