@@ -2,17 +2,23 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifyOutput } from '../../../tools/tsup-preserve-modules.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const componentsDir = resolve(__dirname, '../src/components');
 const distDir = resolve(__dirname, '../dist');
 
 // ---------------------------------------------------------------------------
-// 1) Prepend "use client" to main bundle files
+// 1) Prepend "use client" to the bundles. The ESM build is one file per source
+//    module: verifyOutput checks their relative imports and gives each file the
+//    directive except `export *` barrels (Next.js rejects `export *` in a client
+//    boundary; the modules they re-export carry it).
 // ---------------------------------------------------------------------------
 
 const USE_CLIENT = '"use client";\n';
-const bundleFiles = ['index.cjs', 'index.esm.js'];
+const bundleFiles = ['index.cjs'];
+const esmFiles = verifyOutput(distDir, '.js', { directive: 'use client' });
+console.log(`Checked ${esmFiles} ESM modules`);
 
 for (const file of bundleFiles) {
   const filePath = resolve(distDir, file);
