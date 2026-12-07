@@ -83,6 +83,5 @@ SVG, so pass no other children.
 ## Reference
 
 - Full component docs (Copy page): `references/full-docs.md`
-- Live docs:
-  https://takeoff-v2.app.turkishtechlab.com/docs/components/globe-spinner
+- Live docs: https://v2.takeoffui.com/docs/components/globe-spinner
 - Source: `packages/react-spar/src/components/globe-spinner/`
