@@ -193,13 +193,108 @@ jobs:
       - name: Build (packages + docs site)
         run: pnpm turbo build
 
+  # Bundle size: spar and react-spar are measured with size-limit (gzip,
+  # bundled with dependencies). A size over the limit in `.size-limit.json`
+  # fails the job; the diff against the PR's base is only reported — as a PR
+  # comment, and always in the job summary. The comment needs a writable token:
+  # PRs from forks and Dependabot get a read-only one, so posting is best-effort
+  # and the summary stays the fallback. (Not `pull_request_target`: GitHub
+  # blocks it on this repo, see labeler.yml.)
+  size:
+    name: Bundle size
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      SIZE_PACKAGES: "spar react-spar"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # On pull_request HEAD is the merge commit; HEAD^1 is the base.
+          fetch-depth: 2
+
+      - uses: ./.github/actions/setup
+        with:
+          turbo-cache-key: size
+
+      - name: Build spar and react-spar
+        run: pnpm turbo build --filter=@turkish-technology/spar --filter=@takeoff-ui/react-spar
+
+      # size-limit exits 1 over the limit but still prints the JSON; the limit
+      # is enforced in the last step, after the report is posted.
+      - name: Measure sizes
+        run: |
+          mkdir -p "$RUNNER_TEMP/size/head" "$RUNNER_TEMP/size/base"
+          for p in $SIZE_PACKAGES; do
+            (cd "packages/$p" && pnpm exec size-limit --json > "$RUNNER_TEMP/size/head/$p.json") || true
+          done
+
+      # Only when package files changed: build the base too and measure it with
+      # the head's config (the base may not have one yet). Best-effort — a
+      # failure here only drops the diff column.
+      - name: Measure base sizes
+        id: base
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: |
+          if git diff --quiet HEAD^1 HEAD -- packages pnpm-lock.yaml; then
+            echo "No package changes, skipping base build"
+            exit 0
+          fi
+          git worktree add ../base HEAD^1
+          cd ../base
+          pnpm install --frozen-lockfile
+          # The base may predate size-limit in react-spar; add it to the throwaway worktree.
+          if ! jq -e '.devDependencies["size-limit"]' packages/react-spar/package.json > /dev/null; then
+            pnpm --filter @takeoff-ui/react-spar add -D size-limit@^14.3.0 @size-limit/preset-small-lib@^14.3.0
+          fi
+          pnpm turbo build --filter=@turkish-technology/spar --filter=@takeoff-ui/react-spar
+          for p in $SIZE_PACKAGES; do
+            (cd "packages/$p" && pnpm exec size-limit --config "$GITHUB_WORKSPACE/packages/$p/.size-limit.json" --json > "$RUNNER_TEMP/size/base/$p.json")
+          done
+
+      - name: Report sizes
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          shopt -s nullglob
+          head=("$RUNNER_TEMP"/size/head/*.json)
+          base=("$RUNNER_TEMP"/size/base/*.json)
+          if [ "${#base[@]}" -gt 0 ]; then
+            node tools/size-report.mjs "${head[@]}" --base "${base[@]}" > "$RUNNER_TEMP/size/report.md"
+          else
+            node tools/size-report.mjs "${head[@]}" > "$RUNNER_TEMP/size/report.md"
+          fi
+          cat "$RUNNER_TEMP/size/report.md" >> "$GITHUB_STEP_SUMMARY"
+          [ -n "$PR_NUMBER" ] || exit 0
+          # One comment per PR, updated in place. Read-only tokens (forks,
+          # Dependabot) cannot write: keep the summary and do not fail.
+          post() {
+            id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments?per_page=100" \
+              --jq '[.[] | select(.body | startswith("<!-- size-report -->"))][0].id // empty') || return 1
+            if [ -n "$id" ]; then
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/size/report.md" > /dev/null
+            else
+              gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" -F body=@"$RUNNER_TEMP/size/report.md" > /dev/null
+            fi
+          }
+          post || echo "::notice::Could not post the size comment (read-only token?). The report is in the job summary."
+
+      - name: Enforce size limits
+        run: |
+          shopt -s nullglob
+          node tools/size-report.mjs --check "$RUNNER_TEMP"/size/head/*.json
+
   # The one check branch protection requires. It stays green only when every
   # job above succeeded: `if: always()` makes it run (and fail) even when a
   # needed job failed, was cancelled or was skipped, instead of being skipped,
   # which a required check would treat as passing.
   ci:
     name: ci
-    needs: [lint, links, typecheck, test, build]
+    needs: [lint, links, typecheck, test, build, size]
     if: always()
     runs-on: ubuntu-latest
     steps:

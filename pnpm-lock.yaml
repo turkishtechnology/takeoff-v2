@@ -210,6 +210,9 @@ importers:
         specifier: ^19.0.0
         version: 19.3.1(react@19.3.1)
     devDependencies:
+      '@size-limit/preset-small-lib':
+        specifier: ^14.3.0
+        version: 14.3.0(size-limit@14.3.0)
       '@takeoff-design/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -237,6 +240,9 @@ importers:
       jsdom:
         specifier: ^29.0.2
         version: 29.1.1
+      size-limit:
+        specifier: ^14.3.0
+        version: 14.3.0
       tsup:
         specifier: ^9.0.0
         version: 9.0.0(jiti@2.7.0)(postcss@8.5.34)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1)
