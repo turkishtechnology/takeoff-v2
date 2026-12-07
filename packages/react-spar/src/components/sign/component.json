@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "feedback",
   "summary": "Marking a status or category with a compact icon in a coloured box.",
+  "since": "0.9.0",
   "skillHint": "status icon in a coloured box"
 }

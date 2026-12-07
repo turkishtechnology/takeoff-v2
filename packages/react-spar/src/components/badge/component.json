@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "feedback",
-  "summary": "Displaying compact status, count, or category labels."
+  "summary": "Displaying compact status, count, or category labels.",
+  "since": "0.1.0"
 }

@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "feedback",
   "summary": "Explaining an empty list or search and offering the next step.",
+  "since": "0.8.0",
   "skillHint": "illustration, title and actions where content is missing"
 }

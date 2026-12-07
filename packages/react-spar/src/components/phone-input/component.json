@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "actions",
   "summary": "Entering a phone number with its country.",
+  "since": "0.8.0",
   "skillHint": "phone number with a country picker"
 }

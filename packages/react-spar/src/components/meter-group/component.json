@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "feedback",
   "summary": "Showing several values as segments of one bar, with a legend or cards.",
+  "since": "0.9.0",
   "skillHint": "several values on one segmented bar, with a legend or value cards"
 }
