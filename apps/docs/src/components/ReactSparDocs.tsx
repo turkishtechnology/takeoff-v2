@@ -25,6 +25,7 @@ export {
   ColorPicker,
   ContextMenu,
   CurrencyInput,
+  Description,
   Dialog,
   Divider,
   Drawer,

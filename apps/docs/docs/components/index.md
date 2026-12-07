@@ -70,21 +70,22 @@ and accessibility guidance where the component owns interaction behavior.
 
 ## Content & overlays
 
-| Component                                 | Use it for                                                           |
-| ----------------------------------------- | -------------------------------------------------------------------- |
-| [Calendar](/docs/components/calendar)     | Picking a day, a date range, or several dates from a month grid.     |
-| [Card](/docs/components/card)             | Grouping related content, summaries, and actions.                    |
-| [Carousel](/docs/components/carousel)     | Showing slides one step at a time with arrows and autoplay.          |
-| [Chat](/docs/components/chat)             | Messaging with read receipts, editing, and conversation lists.       |
-| [Dialog](/docs/components/dialog)         | Handling focused forms, confirmations, and blocking decisions.       |
-| [Divider](/docs/components/divider)       | Separating content sections with an optional aligned label.          |
-| [Drawer](/docs/components/drawer)         | Showing navigation, filters, or details over the current page.       |
-| [Onboarding](/docs/components/onboarding) | Walking users through a page with spotlight steps or centered cards. |
-| [Popconfirm](/docs/components/popconfirm) | Confirming an action in a small bubble next to its trigger.          |
-| [Popover](/docs/components/popover)       | Displaying additional content or actions in a floating panel.        |
-| [Splitter](/docs/components/splitter)     | Resizing side-by-side or stacked panels with drag handles.           |
-| [Table](/docs/components/table)           | Scanning, sorting, filtering, and paginating structured data.        |
-| [Timeline](/docs/components/timeline)     | Showing a sequence of events along a horizontal or vertical line.    |
+| Component                                   | Use it for                                                           |
+| ------------------------------------------- | -------------------------------------------------------------------- |
+| [Calendar](/docs/components/calendar)       | Picking a day, a date range, or several dates from a month grid.     |
+| [Card](/docs/components/card)               | Grouping related content, summaries, and actions.                    |
+| [Carousel](/docs/components/carousel)       | Showing slides one step at a time with arrows and autoplay.          |
+| [Chat](/docs/components/chat)               | Messaging with read receipts, editing, and conversation lists.       |
+| [Description](/docs/components/description) | Listing label/value pairs on detail pages, in one to four columns.   |
+| [Dialog](/docs/components/dialog)           | Handling focused forms, confirmations, and blocking decisions.       |
+| [Divider](/docs/components/divider)         | Separating content sections with an optional aligned label.          |
+| [Drawer](/docs/components/drawer)           | Showing navigation, filters, or details over the current page.       |
+| [Onboarding](/docs/components/onboarding)   | Walking users through a page with spotlight steps or centered cards. |
+| [Popconfirm](/docs/components/popconfirm)   | Confirming an action in a small bubble next to its trigger.          |
+| [Popover](/docs/components/popover)         | Displaying additional content or actions in a floating panel.        |
+| [Splitter](/docs/components/splitter)       | Resizing side-by-side or stacked panels with drag handles.           |
+| [Table](/docs/components/table)             | Scanning, sorting, filtering, and paginating structured data.        |
+| [Timeline](/docs/components/timeline)       | Showing a sequence of events along a horizontal or vertical line.    |
 
 ## Patterns
 

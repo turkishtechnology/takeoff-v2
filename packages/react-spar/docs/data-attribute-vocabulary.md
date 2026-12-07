@@ -110,6 +110,8 @@ Disclosure is closed (Spar-emitted) |
 | `data-type`        | Root **or** Item              | `filled`, `outlined`, `grouped`, `divided`, `card`, `rectangle`, `circle` | Owner depends on component — see component decisions below                |
 | `data-animation`   | Root                          | `shimmer`, `none`                                                         | Loading-animation mode (Skeleton)                                         |
 | `data-orientation` | Root                          | `horizontal`, `vertical`                                                  | Axis of the component's layout or line                                    |
+| `data-columns`     | Description root              | `1`, `2`, `3`, `4`                                                        | Column count of the item grid                                             |
+| `data-placement`   | Timeline root                 | `alternate`, `start`, `end`                                               | Side of the line item content sits on                                     |
 | `data-placement`   | Timeline, Anchor root         | `alternate`, `start`, `end`                                               | Side of the line item content sits on; Anchor: side of the track          |
 | `data-placement`   | MegaMenu media                | `start`, `end`, `top`, `bottom`                                           | Where an image / card column sits in a mega menu panel                    |
 | `data-columns`     | MegaMenu grid                 | `1`, `2`, `3`                                                             | Number of link columns                                                    |
@@ -482,6 +484,20 @@ Badge/Avatar precedent — `filled` | `filledLight` | `light` | `outlined` |
 `outlinedLight`), `data-size` (`xxsmall` … `xxlarge`, Avatar's scale) and the
 presence flag `data-rounded`. Whether the default status icon or consumer
 children fill the `icon` slot is not mirrored in an attribute (rule 9).
+
+### Description
+
+Description is **v2-owned** with no upstream Spar primitive. Recorded here per
+rule 10.
+
+- **Root carries the variants:** `data-type` (`unaligned` | `aligned`),
+  `data-orientation` (`horizontal` | `vertical`, the item default) and the new
+  `data-columns` (`1` – `4`), from which the recipe builds the grid tracks.
+- **Items repeat the resolved `data-orientation`** (rule 7 exception): an item
+  may override the root's orientation, so the recipe reads the item's own
+  attribute instead of combining the root's with a per-item override.
+- **No presence flag for the icon or separator** (rule 9): whether a label has
+  an icon is read with `:has(.tk-description-label-icon)`.
 
 ### Calendar
 

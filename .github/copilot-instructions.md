@@ -43,6 +43,7 @@ When writing or reviewing UI code here, follow the rules below.
 | `ContextMenu`       | Secondary actions on an object the user points at (a file, a row, a card, a canvas).                                                                                                         |
 | `CurrencyInput`     | Any amount of money — prices, fares, refunds, deposits, rates.                                                                                                                               |
 | `Datepicker`        | **There is no `DatePicker` component.** A date picker is `Popover` + `Calendar`, composed in the consumer's own component.                                                                   |
+| `Description`       | Detail pages that list label/value pairs — booking or order details, contact information, flight data, profile fields.                                                                       |
 | `Dialog`            | A modal layer that interrupts the flow for content, forms, or confirmations.                                                                                                                 |
 | `Divider`           | Separating sections of a page, groups in a list or menu, or items in a horizontal toolbar — optionally with a label ("OR") in the middle.                                                    |
 | `Drawer`            | Content that slides in from an edge and overlays the page.                                                                                                                                   |

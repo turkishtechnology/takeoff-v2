@@ -93,6 +93,7 @@ deciding whether the component is a migration target or a v2-only opportunity.
 | `AppShell`     | No v1 mapping recorded; inspect the component skill. |
 | `Chat`         | No v1 mapping recorded; inspect the component skill. |
 | `ContextMenu`  | No v1 mapping recorded; inspect the component skill. |
+| `Description`  | No v1 mapping recorded; inspect the component skill. |
 | `EmptyState`   | No v1 mapping recorded; inspect the component skill. |
 | `FlightLoader` | No v1 mapping recorded; inspect the component skill. |
 | `GlobeSpinner` | No v1 mapping recorded; inspect the component skill. |

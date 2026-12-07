@@ -62,6 +62,7 @@ import {
   DialogTriggerBase,
 } from './components/dialog/base';
 import { ContextMenuContentBase, ContextMenuTriggerBase } from './components/context-menu/base';
+import { DescriptionBase, DescriptionItemBase, DescriptionLabelBase, DescriptionValueBase } from './components/description/base';
 import { DividerBase } from './components/divider/base';
 import {
   DrawerBase,
@@ -362,6 +363,10 @@ export const slotClassRegistry = {
   dialogClose: { slots: DialogCloseBase.classes },
   contextMenuTrigger: { slots: ContextMenuTriggerBase.classes },
   contextMenuContent: { slots: ContextMenuContentBase.classes },
+  description: { slots: DescriptionBase.classes },
+  descriptionItem: { slots: DescriptionItemBase.classes },
+  descriptionLabel: { slots: DescriptionLabelBase.classes },
+  descriptionValue: { slots: DescriptionValueBase.classes },
   divider: { slots: DividerBase.classes },
   drawer: { slots: DrawerBase.classes },
   drawerOverlay: { slots: DrawerOverlayBase.classes },
