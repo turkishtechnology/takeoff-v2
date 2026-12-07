@@ -110,8 +110,8 @@ describe('Slider', () => {
   });
 
   it('moves with the keyboard and reports settled changes', () => {
-    const onValueChange = jest.fn();
-    const onValueChangeEnd = jest.fn();
+    const onValueChange = vi.fn();
+    const onValueChangeEnd = vi.fn();
     render(<Example defaultValue={50} step={5} formatValue={v => `${v}%`} onValueChange={onValueChange} onValueChangeEnd={onValueChangeEnd} />);
     const thumb = screen.getByRole('slider');
     fireEvent.keyDown(thumb, { key: 'ArrowRight' });
@@ -143,7 +143,7 @@ describe('Slider', () => {
   });
 
   it('keeps a controlled value until the parent updates it', () => {
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
     const { rerender } = render(<Example value={20} onValueChange={onValueChange} />);
     fireEvent.keyDown(screen.getByRole('slider'), { key: 'ArrowRight' });
     expect(onValueChange).toHaveBeenCalledWith(21);
@@ -153,8 +153,8 @@ describe('Slider', () => {
   });
 
   it('seeks on a track press, drags, and settles once', () => {
-    const onValueChange = jest.fn();
-    const onValueChangeEnd = jest.fn();
+    const onValueChange = vi.fn();
+    const onValueChangeEnd = vi.fn();
     render(<Example defaultValue={10} onValueChange={onValueChange} onValueChangeEnd={onValueChangeEnd} />);
     mockTrack();
     fireEvent.pointerDown(screen.getByTestId('track'), { button: 0, clientX: 100, pointerId: 1 });
@@ -172,7 +172,7 @@ describe('Slider', () => {
   });
 
   it('grabs a thumb in place and settles a missed release', () => {
-    const onValueChangeEnd = jest.fn();
+    const onValueChangeEnd = vi.fn();
     render(<Example defaultValue={10} onValueChangeEnd={onValueChangeEnd} />);
     mockTrack();
     fireEvent.pointerDown(screen.getByRole('slider'), { button: 0, clientX: 100, pointerId: 1 });
@@ -187,7 +187,7 @@ describe('Slider', () => {
   });
 
   it('emits the settle when unmounted mid-drag', () => {
-    const onValueChangeEnd = jest.fn();
+    const onValueChangeEnd = vi.fn();
     const { unmount } = render(<Example defaultValue={0} onValueChangeEnd={onValueChangeEnd} />);
     mockTrack();
     fireEvent.pointerDown(screen.getByTestId('track'), { button: 0, clientX: 100, pointerId: 1 });
@@ -204,7 +204,7 @@ describe('Slider', () => {
   });
 
   it('runs a range: group role, names, crossing, bounds and form inputs', () => {
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
     const { container } = render(<Example range defaultValue={[20, 40]} name="price" onValueChange={onValueChange} />);
     expect(container.firstElementChild).toHaveAttribute('role', 'group');
     expect(container.firstElementChild).toHaveAttribute('aria-label', 'Volume');
@@ -255,7 +255,7 @@ describe('Slider', () => {
   });
 
   it('does nothing when disabled or read-only, and submits nothing when disabled', () => {
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
     const { container, rerender } = render(<Example disabled name="v" onValueChange={onValueChange} />);
     expect(container.querySelector('input')).toBeNull();
     fireEvent.keyDown(screen.getByRole('slider'), { key: 'ArrowRight' });
@@ -320,7 +320,7 @@ describe('Slider', () => {
   });
 
   it('re-normalizes against new bounds without committing', () => {
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
     const { rerender } = render(<Example defaultValue={80} onValueChange={onValueChange} />);
     rerender(<Example defaultValue={80} max={50} onValueChange={onValueChange} />);
     expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '50');
@@ -328,9 +328,9 @@ describe('Slider', () => {
   });
 
   it('throws outside a Slider', () => {
-    jest.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<Slider.Thumb />)).toThrow('Slider components must be used within a Slider');
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('ignores a track press with no track node measured', () => {
