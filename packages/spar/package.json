@@ -297,8 +297,8 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "pnpm run clean && rspack build && tsc --emitDeclarationOnly && node scripts/postbuild.mjs",
-    "dev": "rspack build --watch",
+    "build": "pnpm run clean && tsup && tsc --emitDeclarationOnly && node scripts/postbuild.mjs",
+    "dev": "tsup --watch",
     "prepublishOnly": "pnpm run build && pnpm run check-types && pnpm run lint",
     "prepack": "pnpm run build",
     "lint": "eslint src",
@@ -335,8 +335,6 @@
     "react-dom": ">=19.0.0"
   },
   "devDependencies": {
-    "@rspack/cli": "^2.3.6",
-    "@rspack/core": "^2.3.6",
     "@size-limit/preset-small-lib": "^14.3.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
@@ -350,6 +348,7 @@
     "react-dom": "^19.3.1",
     "size-limit": "^14.3.0",
     "tslib": "^2.7.0",
+    "tsup": "^9.0.0",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12",
     "vitest-axe": "^0.1.0"
