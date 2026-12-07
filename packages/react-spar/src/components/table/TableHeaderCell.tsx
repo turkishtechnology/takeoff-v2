@@ -5,7 +5,7 @@ import { ArrowTopIconOutlinedRounded } from '@takeoff-icons/react/arrow-top';
 import { SwapIconOutlinedRounded } from '@takeoff-icons/react/swap';
 
 import { useTableContext } from './context';
-import { getDraftWidth, resolveCellWidth, resolveStickyCell } from './helpers';
+import { getDraftWidth, resolveCellWidth, resolveStickyCell } from './layout';
 import { TableColumnFilter } from './TableColumnFilter';
 import { TableResizeHandle } from './TableResizeHandle';
 

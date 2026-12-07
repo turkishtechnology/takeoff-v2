@@ -3,7 +3,8 @@ import type { ColumnSizingState, Table as TanStackTable } from '@tanstack/react-
 
 import { createSafeContext } from '../../hooks';
 
-import type { StickyLayout, TableStore } from './helpers';
+import type { StickyLayout } from './layout';
+import type { TableStore } from './store';
 import type { TableLabels, TableSize, TableSlot } from './types';
 
 /** Attrs returned by {@link TableContextValue.slotAttrs} — spreadable onto any rendered slot node. */

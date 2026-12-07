@@ -1,4 +1,5 @@
 import { Children, isValidElement, useCallback, useMemo, useRef, useState, type ElementType, type KeyboardEvent } from 'react';
+import { useControllableState } from '@/hooks';
 import { StepperContext, StepperItemIndexContext } from './hooks';
 import type { StepperContextValue, StepperProps, StepperStepClickDetail, StepperStepMeta } from './types';
 
@@ -32,20 +33,12 @@ export const Stepper = <T extends ElementType = 'ol'>({
   const onStepClickRef = useRef(onStepClick);
   onStepClickRef.current = onStepClick;
 
-  // The mode is fixed on the first render, like native inputs: a stepper that
-  // mounts controlled stays controlled, so an `active` that later becomes
-  // `undefined` never falls back to stale internal state.
-  const { current: isControlled } = useRef(controlledActive !== undefined);
-  const [uncontrolledActive, setUncontrolledActive] = useState(defaultActive);
-  const active = (isControlled ? controlledActive : uncontrolledActive) ?? 0;
-
-  const setActive = useCallback(
-    (index: number) => {
-      if (!isControlled) setUncontrolledActive(index);
-      onActiveChangeRef.current?.(index);
-    },
-    [isControlled],
-  );
+  // The mode is fixed on the first render (useControllableState), like native
+  // inputs: a stepper that mounts controlled stays controlled, so an `active`
+  // that later becomes `undefined` never falls back to stale internal state.
+  const emitActiveChange = useCallback((index: number) => onActiveChangeRef.current?.(index), []);
+  const [currentActive, setActive] = useControllableState(controlledActive, defaultActive, emitActiveChange);
+  const active = currentActive ?? 0;
 
   const [stepsMeta, setStepsMeta] = useState<ReadonlyMap<number, StepperStepMeta>>(new Map());
 

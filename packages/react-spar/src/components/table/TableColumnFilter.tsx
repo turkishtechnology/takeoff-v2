@@ -12,7 +12,7 @@ import { formatLabel, visuallyHidden } from '../../utils';
 
 import { useTableContext, type SlotAttrs } from './context';
 import { warnFilterLabelFallsBackToId, warnIgnoredFilterButtonName } from './devWarnings';
-import { isEmptyFilterValue } from './helpers';
+import { isEmptyFilterValue } from './columns';
 import type { TableColumnFilter as TableColumnFilterConfig, TableColumnFilterContext, TableColumnFilterOption } from './types';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

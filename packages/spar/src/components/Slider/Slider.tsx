@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ElementType } from 'react';
+import { useControllableState } from '@/hooks';
 import { useOptionalFieldContext } from '../Field/hooks';
 import { InputField } from '../Input';
 import { SliderContext } from './hooks';
@@ -56,17 +57,11 @@ export const Slider = <T extends ElementType = 'div'>({
   const onValueChangeRef = useRef(onValueChange);
   onValueChangeRef.current = onValueChange;
 
-  // The mode is fixed on the first render, like native inputs.
-  const { current: isControlled } = useRef(controlledValues !== undefined);
-  const [uncontrolledValues, setUncontrolledValues] = useState<number[] | undefined>(initialValues);
-  const rawValues = (isControlled ? controlledValues : uncontrolledValues) ?? initialValues;
-  const setValues = useCallback(
-    (next: number[]) => {
-      if (!isControlled) setUncontrolledValues(next);
-      onValueChangeRef.current?.(toCommittedValue(next, range));
-    },
-    [isControlled, range],
-  );
+  // The mode is fixed on the first render (useControllableState), like native
+  // inputs.
+  const emitValueChange = useCallback((next: number[]) => onValueChangeRef.current?.(toCommittedValue(next, range)), [range]);
+  const [currentValues, setValues] = useControllableState<number[]>(controlledValues, initialValues, emitValueChange);
+  const rawValues = currentValues ?? initialValues;
 
   // Re-normalized against the current bounds every render, so a runtime
   // `min` / `max` / `step` change can't leave a value off-grid. Pure

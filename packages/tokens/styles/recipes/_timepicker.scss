@@ -867,3 +867,116 @@
     cursor: not-allowed;
   }
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 500. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-timepicker {
+    @include timepicker;
+  }
+
+  .tk-timepicker-header {
+    @include timepicker-header;
+  }
+
+  .tk-timepicker-body {
+    @include timepicker-body;
+  }
+
+  .tk-timepicker-footer {
+    @include timepicker-footer;
+  }
+
+  .tk-timepicker-columns {
+    @include timepicker-columns;
+  }
+
+  .tk-timepicker-highlight {
+    @include timepicker-highlight;
+  }
+
+  .tk-timepicker-column {
+    @include timepicker-column;
+  }
+
+  .tk-timepicker-previous {
+    @include timepicker-previous;
+  }
+
+  .tk-timepicker-next {
+    @include timepicker-next;
+  }
+
+  .tk-timepicker-chevron {
+    @include timepicker-chevron;
+  }
+
+  .tk-timepicker-value-group {
+    @include timepicker-value-group;
+  }
+
+  .tk-timepicker-value {
+    @include timepicker-value;
+  }
+
+  .tk-timepicker-separator {
+    @include timepicker-separator;
+  }
+
+  .tk-timepicker-meridiem {
+    @include timepicker-meridiem;
+  }
+
+  .tk-timepicker-meridiem-option {
+    @include timepicker-meridiem-option;
+  }
+
+  .tk-timepicker-input-group {
+    @include timepicker-input-group;
+  }
+
+  .tk-timepicker-input {
+    @include timepicker-input;
+  }
+
+  .tk-timepicker-input-value {
+    @include timepicker-input-value;
+  }
+
+  .tk-timepicker-input-label {
+    @include timepicker-input-label;
+  }
+
+  .tk-timepicker-input-stack {
+    @include timepicker-input-stack;
+  }
+
+  .tk-timepicker-input-option {
+    @include timepicker-input-option;
+  }
+
+  .tk-timepicker-dial {
+    @include timepicker-dial;
+  }
+
+  .tk-timepicker-dial-face {
+    @include timepicker-dial-face;
+  }
+
+  .tk-timepicker-dial-hand {
+    @include timepicker-dial-hand;
+  }
+
+  .tk-timepicker-dial-cap {
+    @include timepicker-dial-cap;
+  }
+
+  .tk-timepicker-dial-number {
+    @include timepicker-dial-number;
+  }
+}

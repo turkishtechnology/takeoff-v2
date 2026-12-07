@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ElementType, type MouseEvent, type PointerEvent } from 'react';
 import { useMergedRef } from '../../hooks';
 import { useListboxContext } from './hooks';
-import { useIsomorphicLayoutEffect } from './utils';
+import { useIsomorphicLayoutEffect } from '@/hooks/useIsomorphicLayoutEffect';
 import type { ListboxItemProps } from './types';
 
 /**

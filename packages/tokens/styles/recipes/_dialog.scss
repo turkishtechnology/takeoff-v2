@@ -198,3 +198,44 @@
     background: var(--background-lightest);
   }
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 120. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-dialog-overlay {
+    @include dialog-overlay;
+  }
+
+  .tk-dialog-panel {
+    @include dialog-panel;
+  }
+
+  .tk-dialog-header {
+    @include dialog-header;
+  }
+
+  .tk-dialog-title {
+    @include dialog-title;
+  }
+
+  .tk-dialog-description {
+    @include dialog-description;
+  }
+
+  .tk-dialog-close {
+    @include dialog-close;
+  }
+
+  .tk-dialog-body {
+    @include dialog-body;
+  }
+
+  .tk-dialog-footer {
+    @include dialog-footer;
+  }
+}

@@ -101,3 +101,28 @@
     background-color: currentColor;
   }
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 450. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-otp-input {
+    @include otp-input;
+  }
+
+  .tk-otp-input-group {
+    @include otp-input-group;
+  }
+
+  .tk-otp-input-slot {
+    @include otp-input-slot;
+  }
+
+  .tk-otp-input-separator {
+    @include otp-input-separator;
+  }
+}
