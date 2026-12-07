@@ -307,7 +307,9 @@ Rules:
    applied at the slot level.
 3. **React-enhancement parts must have no upstream equivalent.** If the upstream
    primitive grows a matching part later, the react-enhancement classification
-   must migrate to Inherited in the same release.
+   must migrate to Inherited in the same release. Which behavior a
+   react-enhancement part may own is listed under "When the wrapper may own
+   behavior" in `docs/component-authoring-contract.md`.
 4. **Bypass parts must carry an inline `exemption:` comment at the render site
    and a `@bypass` line in the base file** giving the concrete reason (e.g.
    upstream behavior conflicts with the React wrapper's semantics, upstream
