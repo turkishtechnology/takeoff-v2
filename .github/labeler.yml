@@ -1,5 +1,5 @@
 # Auto-applied area labels for PRs (triage only — no PR is blocked on these).
-# Consumed by actions/labeler@v5 via .github/workflows/labeler.yml.
+# Consumed by actions/labeler via .github/workflows/labeler.yml.
 # Label names must exist in .github/labels.yml (the labels-sync seeds them).
 
 "area:react-spar":
