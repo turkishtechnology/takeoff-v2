@@ -1,9 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { MegaMenu, MegaMenuContent, MegaMenuItem, MegaMenuLink, MegaMenuList, MegaMenuTrigger } from '../index';
-
-expect.extend(toHaveNoViolations);
 
 describe('MegaMenu accessibility', () => {
   it('has no a11y violations with every panel closed and with one open', async () => {

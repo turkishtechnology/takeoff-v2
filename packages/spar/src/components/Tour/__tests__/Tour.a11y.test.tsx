@@ -1,9 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Tour, TourClose, TourContent, TourDescription, TourNext, TourOverlay, TourPrev, TourStep, TourTitle } from '../index';
-
-expect.extend(toHaveNoViolations);
 
 describe('Tour accessibility', () => {
   it('has no a11y violations on a targeted and a centered step', async () => {

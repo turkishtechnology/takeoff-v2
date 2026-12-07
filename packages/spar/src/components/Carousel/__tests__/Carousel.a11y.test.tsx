@@ -1,9 +1,7 @@
 import React from 'react';
 import { render } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Carousel, CarouselAutoplayTrigger, CarouselIndicator, CarouselNextTrigger, CarouselPrevTrigger, CarouselSlide, CarouselViewport } from '../index';
-
-expect.extend(toHaveNoViolations);
 
 const Example = (props: Partial<React.ComponentProps<typeof Carousel>>) => (
   <Carousel aria-label="Featured" {...props}>

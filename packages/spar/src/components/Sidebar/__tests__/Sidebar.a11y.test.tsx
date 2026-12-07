@@ -1,8 +1,6 @@
 import { render } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Sidebar, SidebarGroup, SidebarGroupLabel, SidebarItem, SidebarSubmenu, SidebarSubmenuContent, SidebarSubmenuTrigger, SidebarTrigger } from '../index';
-
-expect.extend(toHaveNoViolations);
 
 const Example = ({ collapsed }: { collapsed?: boolean }) => (
   <Sidebar collapsed={collapsed}>

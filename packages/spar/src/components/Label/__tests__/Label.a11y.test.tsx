@@ -1,9 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Label } from '../Label';
-
-expect.extend(toHaveNoViolations);
 
 describe('Label Accessibility', () => {
   it('has no axe violations for explicit htmlFor/id association', async () => {

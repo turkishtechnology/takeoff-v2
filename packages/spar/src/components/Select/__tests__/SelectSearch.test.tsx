@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Select, SelectTrigger, SelectContent, SelectViewport, SelectSearch, SelectItem } from '../index';
-
-expect.extend(toHaveNoViolations);
 
 const CITIES = [
   { value: 'ist', label: 'Istanbul' },
@@ -71,7 +69,7 @@ describe('SelectSearch', () => {
 
   it('types into the field instead of running typeahead, Space included', async () => {
     const user = userEvent.setup();
-    const onQueryChange = jest.fn();
+    const onQueryChange = vi.fn();
     render(<SearchableSelect onQueryChange={onQueryChange} />);
 
     await user.click(trigger());
@@ -96,7 +94,7 @@ describe('SelectSearch', () => {
 
   it('drives the list with the arrows and commits with Enter', async () => {
     const user = userEvent.setup();
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(<SearchableSelect onChange={onChange} />);
 
     await user.click(trigger());
@@ -116,7 +114,7 @@ describe('SelectSearch', () => {
 
   it('moves the highlight to the first match when the highlighted option is filtered out', async () => {
     const user = userEvent.setup();
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(<SearchableSelect onChange={onChange} />);
 
     await user.click(trigger());
@@ -132,7 +130,7 @@ describe('SelectSearch', () => {
 
   it('clears the highlight when nothing matches, so Enter commits nothing', async () => {
     const user = userEvent.setup();
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(<SearchableSelect onChange={onChange} />);
 
     await user.click(trigger());
@@ -162,7 +160,7 @@ describe('SelectSearch', () => {
 
   it('resets the query when the list closes, and keeps the trigger label of a filtered-out value', async () => {
     const user = userEvent.setup();
-    const onQueryChange = jest.fn();
+    const onQueryChange = vi.fn();
     render(<SearchableSelect defaultValue="ank" onQueryChange={onQueryChange} />);
 
     await user.click(trigger());
@@ -179,7 +177,7 @@ describe('SelectSearch', () => {
 
   it('works uncontrolled and forwards onChange', async () => {
     const user = userEvent.setup();
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <Select>
         <SelectTrigger aria-label="City" />

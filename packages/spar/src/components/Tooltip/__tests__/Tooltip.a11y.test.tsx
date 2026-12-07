@@ -1,31 +1,29 @@
 import React from 'react';
 import { render, screen, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '../index';
 
-expect.extend(toHaveNoViolations);
-
-jest.useFakeTimers();
+vi.useFakeTimers();
 
 afterEach(() => {
   act(() => {
-    jest.runOnlyPendingTimers();
+    vi.runOnlyPendingTimers();
   });
-  jest.clearAllTimers();
+  vi.clearAllTimers();
 });
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
-  value: jest.fn().mockImplementation(query => ({
+  value: vi.fn().mockImplementation(query => ({
     matches: false,
     media: query,
     onchange: null,
-    addListener: jest.fn(),
-    removeListener: jest.fn(),
-    addEventListener: jest.fn(),
-    removeEventListener: jest.fn(),
-    dispatchEvent: jest.fn(),
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(),
   })),
 });
 
@@ -42,19 +40,19 @@ const renderTooltip = (props?: React.ComponentProps<typeof Tooltip>) => {
 
 describe('Tooltip Accessibility', () => {
   it('passes axe checks in closed state', async () => {
-    jest.useRealTimers();
+    vi.useRealTimers();
     const { container } = renderTooltip();
     const results = await axe(container);
     expect(results).toHaveNoViolations();
-    jest.useFakeTimers();
+    vi.useFakeTimers();
   }, 15000);
 
   it('passes axe checks in open state', async () => {
-    jest.useRealTimers();
+    vi.useRealTimers();
     const { container } = renderTooltip({ defaultOpen: true });
     const results = await axe(container);
     expect(results).toHaveNoViolations();
-    jest.useFakeTimers();
+    vi.useFakeTimers();
   }, 15000);
 
   it('uses tooltip role and aria-describedby while open', () => {
@@ -67,7 +65,7 @@ describe('Tooltip Accessibility', () => {
   });
 
   it('removes aria-describedby when dismissed with Escape', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     renderTooltip({ defaultOpen: true });
 
     const trigger = screen.getByRole('button', { name: 'Trigger button' });
@@ -75,7 +73,7 @@ describe('Tooltip Accessibility', () => {
 
     await user.keyboard('{Escape}');
     act(() => {
-      jest.advanceTimersByTime(0);
+      vi.advanceTimersByTime(0);
     });
 
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
@@ -84,13 +82,13 @@ describe('Tooltip Accessibility', () => {
   });
 
   it('keeps content visible when pointer moves from trigger to tooltip content', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     renderTooltip({ hideDelay: 100 });
 
     const trigger = screen.getByRole('button', { name: 'Trigger button' });
     await user.hover(trigger);
     act(() => {
-      jest.advanceTimersByTime(700);
+      vi.advanceTimersByTime(700);
     });
 
     const tooltip = screen.getByRole('tooltip');
@@ -98,14 +96,14 @@ describe('Tooltip Accessibility', () => {
     await user.hover(tooltip);
 
     act(() => {
-      jest.advanceTimersByTime(100);
+      vi.advanceTimersByTime(100);
     });
 
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
 
     await user.unhover(tooltip);
     act(() => {
-      jest.advanceTimersByTime(0);
+      vi.advanceTimersByTime(0);
     });
 
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();

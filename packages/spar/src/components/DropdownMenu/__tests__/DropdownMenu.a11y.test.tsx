@@ -1,9 +1,7 @@
 import { render, screen, act, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuLabel, DropdownMenuGroup } from '../';
-
-expect.extend(toHaveNoViolations);
 
 // Cleanup after each test to handle Floating UI state updates
 afterEach(() => {
@@ -222,7 +220,7 @@ describe('DropdownMenu Accessibility', () => {
     });
 
     it('should activate menu items with Enter key', async () => {
-      const onSelect = jest.fn();
+      const onSelect = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -245,7 +243,7 @@ describe('DropdownMenu Accessibility', () => {
     });
 
     it('should activate menu items with Space key', async () => {
-      const onSelect = jest.fn();
+      const onSelect = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -267,7 +265,7 @@ describe('DropdownMenu Accessibility', () => {
     });
 
     it('should not respond to keyboard when disabled', async () => {
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -293,7 +291,7 @@ describe('DropdownMenu Accessibility', () => {
     });
 
     it('should not activate disabled menu items', async () => {
-      const onSelect = jest.fn();
+      const onSelect = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -499,6 +497,6 @@ describe('DropdownMenu Accessibility', () => {
   });
 
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 });

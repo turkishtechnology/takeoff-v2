@@ -5,12 +5,12 @@ import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbP
 
 describe('Breadcrumb Integration', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('integrates with client-side routing through onNavigate', async () => {
     const user = userEvent.setup();
-    const push = jest.fn();
+    const push = vi.fn();
 
     render(
       <Breadcrumb
@@ -65,7 +65,7 @@ describe('Breadcrumb Integration', () => {
 
   it('supports uncontrolled interaction flow by default', async () => {
     const user = userEvent.setup();
-    const onNavigate = jest.fn();
+    const onNavigate = vi.fn();
 
     render(
       <Breadcrumb onNavigate={onNavigate}>
@@ -88,8 +88,8 @@ describe('Breadcrumb Integration', () => {
 
   it('keeps two breadcrumb instances isolated', async () => {
     const user = userEvent.setup();
-    const onNavigate1 = jest.fn();
-    const onNavigate2 = jest.fn();
+    const onNavigate1 = vi.fn();
+    const onNavigate2 = vi.fn();
 
     render(
       <div>

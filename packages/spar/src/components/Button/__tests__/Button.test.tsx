@@ -5,7 +5,7 @@ import { Button } from '../Button';
 
 describe('Button', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renders a native button by default and uses type="button"', () => {
@@ -33,8 +33,8 @@ describe('Button', () => {
 
   it('prevents activation while disabled or loading', async () => {
     const user = userEvent.setup();
-    const onClick = jest.fn();
-    const onPressedChange = jest.fn();
+    const onClick = vi.fn();
+    const onPressedChange = vi.fn();
 
     render(
       <>
@@ -56,8 +56,8 @@ describe('Button', () => {
 
   it('activates on Enter and Space, but not on unrelated keys', async () => {
     const user = userEvent.setup();
-    const onClick = jest.fn();
-    const onKeyDown = jest.fn();
+    const onClick = vi.fn();
+    const onKeyDown = vi.fn();
 
     render(
       <Button as="div" onClick={onClick} onKeyDown={onKeyDown}>
@@ -112,7 +112,7 @@ describe('Button', () => {
 
   it('manages its own pressed state from defaultPressed and reports each change', async () => {
     const user = userEvent.setup();
-    const onPressedChange = jest.fn();
+    const onPressedChange = vi.fn();
     render(
       <Button defaultPressed onPressedChange={onPressedChange}>
         Bold
@@ -168,7 +168,7 @@ describe('Button', () => {
   });
   describe('inert non-native elements', () => {
     it('drops href and cancels the click on a disabled anchor', () => {
-      const onClick = jest.fn();
+      const onClick = vi.fn();
 
       render(
         <Button as="a" href="/dashboard" disabled onClick={onClick}>
@@ -188,7 +188,7 @@ describe('Button', () => {
     });
 
     it('drops href and cancels the click on a loading anchor while keeping it focusable', () => {
-      const onClick = jest.fn();
+      const onClick = vi.fn();
 
       render(
         <Button as="a" href="/dashboard" isLoading onClick={onClick}>
@@ -207,7 +207,7 @@ describe('Button', () => {
     });
 
     it('keeps href and the default click action on an enabled anchor', () => {
-      const onClick = jest.fn((event: React.MouseEvent) => {
+      const onClick = vi.fn((event: React.MouseEvent) => {
         // jsdom would try to navigate; the assertion below reads the flag first.
         expect(event.defaultPrevented).toBe(false);
         event.preventDefault();
@@ -228,7 +228,7 @@ describe('Button', () => {
     });
 
     it('cancels the click on a disabled custom component without stripping its props', () => {
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       const RouterLink = ({ to, ...props }: { to: string } & React.ComponentPropsWithoutRef<'a'>) => <a data-to={to} href={to} {...props} />;
 
       render(

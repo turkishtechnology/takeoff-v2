@@ -1,4 +1,22 @@
-import '@testing-library/jest-dom';
+/// <reference types="vitest-axe/extend-expect" />
+
+import '@testing-library/jest-dom/vitest';
+import * as matchers from 'vitest-axe/matchers';
+import { expect, vi } from 'vitest';
+
+expect.extend(matchers);
+
+// Testing Library detects fake timers through a global `jest` and only then
+// advances them inside waitFor/findBy*. Vitest has no such global, so alias it
+// (as the Testing Library docs recommend) or those helpers hang under vi.useFakeTimers().
+(globalThis as { jest?: unknown }).jest = vi;
+
+declare module 'vitest' {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  interface Assertion extends matchers.AxeMatchers {}
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  interface AsymmetricMatchersContaining extends matchers.AxeMatchers {}
+}
 
 // =============================================================================
 // JSDOM Polyfills

@@ -4,27 +4,27 @@ import userEvent from '@testing-library/user-event';
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '../index';
 
 // Mock timer functions
-jest.useFakeTimers();
+vi.useFakeTimers();
 
 // Cleanup after each test to prevent act() warnings from pending timers
 afterEach(() => {
   act(() => {
-    jest.runOnlyPendingTimers();
+    vi.runOnlyPendingTimers();
   });
 });
 
 // Mock window.matchMedia for JSDOM environment
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
-  value: jest.fn().mockImplementation(query => ({
+  value: vi.fn().mockImplementation(query => ({
     matches: false,
     media: query,
     onchange: null,
-    addListener: jest.fn(), // deprecated
-    removeListener: jest.fn(), // deprecated
-    addEventListener: jest.fn(),
-    removeEventListener: jest.fn(),
-    dispatchEvent: jest.fn(),
+    addListener: vi.fn(), // deprecated
+    removeListener: vi.fn(), // deprecated
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(),
   })),
 });
 
@@ -94,14 +94,14 @@ describe('Tooltip', () => {
   });
 
   it('opens on hover after delay', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     render(<BasicTooltip />);
 
     const trigger = screen.getByRole('button', { name: 'Trigger' });
     await user.hover(trigger);
 
     act(() => {
-      jest.advanceTimersByTime(700);
+      vi.advanceTimersByTime(700);
     });
 
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
@@ -109,7 +109,7 @@ describe('Tooltip', () => {
   });
 
   it('uses provider delay when local delay is not provided', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 
     render(
       <TooltipProvider delayDuration={200}>
@@ -124,18 +124,18 @@ describe('Tooltip', () => {
     await user.hover(trigger);
 
     act(() => {
-      jest.advanceTimersByTime(199);
+      vi.advanceTimersByTime(199);
     });
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
 
     act(() => {
-      jest.advanceTimersByTime(1);
+      vi.advanceTimersByTime(1);
     });
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
   });
 
   it('overrides provider delay with local delay prop', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 
     render(
       <TooltipProvider delayDuration={500}>
@@ -150,12 +150,12 @@ describe('Tooltip', () => {
     await user.hover(trigger);
 
     act(() => {
-      jest.advanceTimersByTime(49);
+      vi.advanceTimersByTime(49);
     });
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
 
     act(() => {
-      jest.advanceTimersByTime(1);
+      vi.advanceTimersByTime(1);
     });
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
   });
@@ -170,28 +170,28 @@ describe('Tooltip', () => {
     });
 
     act(() => {
-      jest.advanceTimersByTime(119);
+      vi.advanceTimersByTime(119);
     });
 
     expect(trigger).toHaveFocus();
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
 
     act(() => {
-      jest.advanceTimersByTime(1);
+      vi.advanceTimersByTime(1);
     });
 
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
 
     act(() => {
       trigger.blur();
-      jest.advanceTimersByTime(0);
+      vi.advanceTimersByTime(0);
     });
 
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   });
 
   it('closes with Escape and keeps focus on trigger', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     render(<BasicTooltip defaultOpen />);
 
     const trigger = screen.getByRole('button', { name: 'Trigger' });
@@ -202,7 +202,7 @@ describe('Tooltip', () => {
 
     await user.keyboard('{Escape}');
     act(() => {
-      jest.advanceTimersByTime(0);
+      vi.advanceTimersByTime(0);
     });
 
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
@@ -210,7 +210,7 @@ describe('Tooltip', () => {
   });
 
   it('cancels pending hide timer when trigger is hovered again', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 
     render(
       <TooltipProvider>
@@ -225,26 +225,26 @@ describe('Tooltip', () => {
 
     await user.hover(trigger);
     act(() => {
-      jest.advanceTimersByTime(700);
+      vi.advanceTimersByTime(700);
     });
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
 
     await user.unhover(trigger);
     act(() => {
-      jest.advanceTimersByTime(50);
+      vi.advanceTimersByTime(50);
     });
 
     await user.hover(trigger);
     act(() => {
-      jest.advanceTimersByTime(100);
+      vi.advanceTimersByTime(100);
     });
 
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
   });
 
   it('supports controlled mode and waits for parent rerender to open visually', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
-    const onOpenChange = jest.fn();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const onOpenChange = vi.fn();
 
     const Controlled = ({ open }: { open: boolean }) => <BasicTooltip open={open} onOpenChange={onOpenChange} />;
 
@@ -253,7 +253,7 @@ describe('Tooltip', () => {
     const trigger = screen.getByRole('button', { name: 'Trigger' });
     await user.hover(trigger);
     act(() => {
-      jest.advanceTimersByTime(700);
+      vi.advanceTimersByTime(700);
     });
 
     expect(onOpenChange).toHaveBeenCalledWith(true);
@@ -264,8 +264,8 @@ describe('Tooltip', () => {
   });
 
   it('does not open and does not emit changes when disabled', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
-    const onOpenChange = jest.fn();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const onOpenChange = vi.fn();
 
     render(<BasicTooltip disabled onOpenChange={onOpenChange} />);
 
@@ -274,7 +274,7 @@ describe('Tooltip', () => {
 
     await user.hover(trigger);
     act(() => {
-      jest.advanceTimersByTime(700);
+      vi.advanceTimersByTime(700);
     });
 
     expect(onOpenChange).not.toHaveBeenCalled();
@@ -282,7 +282,7 @@ describe('Tooltip', () => {
   });
 
   it('does not emit unknown-prop warnings when rendering content', () => {
-    const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     try {
       render(<BasicTooltip defaultOpen />);
       expect(screen.getByRole('tooltip')).toBeInTheDocument();
@@ -293,9 +293,9 @@ describe('Tooltip', () => {
   });
 
   it('calls onEscapeKeyDown and closes when Escape is pressed on the focused trigger', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
-    const onEscapeKeyDown = jest.fn();
-    const onOpenChange = jest.fn();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const onEscapeKeyDown = vi.fn();
+    const onOpenChange = vi.fn();
     render(
       <TooltipProvider>
         <Tooltip defaultOpen onOpenChange={onOpenChange}>
@@ -321,9 +321,9 @@ describe('Tooltip', () => {
   });
 
   it('keeps the tooltip open when onEscapeKeyDown calls preventDefault on the trigger', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
-    const onEscapeKeyDown = jest.fn((event: KeyboardEvent) => event.preventDefault());
-    const onOpenChange = jest.fn();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const onEscapeKeyDown = vi.fn((event: KeyboardEvent) => event.preventDefault());
+    const onOpenChange = vi.fn();
     render(
       <TooltipProvider>
         <Tooltip defaultOpen onOpenChange={onOpenChange}>
@@ -339,7 +339,7 @@ describe('Tooltip', () => {
 
     await user.keyboard('{Escape}');
     act(() => {
-      jest.advanceTimersByTime(0);
+      vi.advanceTimersByTime(0);
     });
 
     expect(onEscapeKeyDown).toHaveBeenCalledTimes(1);
@@ -348,8 +348,8 @@ describe('Tooltip', () => {
   });
 
   it('honours the onEscapeKeyDown veto when Escape is pressed inside focusable content', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
-    const onEscapeKeyDown = jest.fn((event: KeyboardEvent) => event.preventDefault());
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const onEscapeKeyDown = vi.fn((event: KeyboardEvent) => event.preventDefault());
     render(
       <TooltipProvider>
         <Tooltip defaultOpen>
@@ -380,7 +380,7 @@ describe('Tooltip', () => {
   });
 
   it('does not change state when render-props show is invoked while disabled', () => {
-    const onOpenChange = jest.fn();
+    const onOpenChange = vi.fn();
     let showTooltip: (() => void) | null = null;
 
     render(
@@ -399,7 +399,7 @@ describe('Tooltip', () => {
 
     act(() => {
       showTooltip?.();
-      jest.advanceTimersByTime(0);
+      vi.advanceTimersByTime(0);
     });
 
     expect(onOpenChange).not.toHaveBeenCalled();

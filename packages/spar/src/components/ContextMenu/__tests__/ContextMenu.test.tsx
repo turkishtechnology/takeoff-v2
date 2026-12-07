@@ -56,7 +56,7 @@ beforeAll(() => {
 
 describe('ContextMenu', () => {
   afterEach(() => {
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   describe('opening', () => {
@@ -68,7 +68,7 @@ describe('ContextMenu', () => {
     });
 
     it('opens on right-click, cancels the native menu and focuses the panel without a highlight', () => {
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       render(<Menu onOpenChange={onOpenChange} />);
 
       const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 40, clientY: 60 });
@@ -120,7 +120,7 @@ describe('ContextMenu', () => {
     });
 
     it('leaves the native menu in place when disabled', () => {
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       render(<Menu disabled onOpenChange={onOpenChange} />);
       expect(area()).toHaveAttribute('data-disabled', '');
 
@@ -183,7 +183,7 @@ describe('ContextMenu', () => {
     });
 
     it('runs the consumer onKeyDown first and respects preventDefault', () => {
-      const onKeyDown = jest.fn(event => event.preventDefault());
+      const onKeyDown = vi.fn(event => event.preventDefault());
       render(
         <ContextMenu>
           <ContextMenuTrigger data-testid="area" onKeyDown={onKeyDown}>
@@ -203,7 +203,7 @@ describe('ContextMenu', () => {
   describe('menu keyboard (shared with DropdownMenu)', () => {
     it('arrows highlight from the panel, skipping disabled items, and Enter selects and closes', async () => {
       const user = userEvent.setup();
-      const onSelect = jest.fn();
+      const onSelect = vi.fn();
       render(<Menu onSelect={onSelect} />);
       fireEvent.contextMenu(area());
 
@@ -251,7 +251,7 @@ describe('ContextMenu', () => {
     });
 
     it('closes on a press inside the area, and a right-click there reopens it at the new point', () => {
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       render(<Menu onOpenChange={onOpenChange} />);
       fireEvent.contextMenu(area(), { clientX: 10, clientY: 10 });
 
@@ -276,26 +276,26 @@ describe('ContextMenu', () => {
 
   describe('touch long-press', () => {
     it('opens after the hold time for touch and pen', () => {
-      jest.useFakeTimers();
+      vi.useFakeTimers();
       render(<Menu />);
 
       fireEvent.pointerDown(area(), { pointerType: 'touch', clientX: 5, clientY: 5 });
       act(() => {
-        jest.advanceTimersByTime(CONTEXT_MENU_LONG_PRESS_MS - 1);
+        vi.advanceTimersByTime(CONTEXT_MENU_LONG_PRESS_MS - 1);
       });
       expect(screen.queryByRole('menu')).not.toBeInTheDocument();
       act(() => {
-        jest.advanceTimersByTime(1);
+        vi.advanceTimersByTime(1);
       });
       expect(screen.getByRole('menu')).toBeInTheDocument();
     });
 
     it('opens for a pen press too', () => {
-      jest.useFakeTimers();
+      vi.useFakeTimers();
       render(<Menu />);
       fireEvent.pointerDown(area(), { pointerType: 'pen' });
       act(() => {
-        jest.advanceTimersByTime(CONTEXT_MENU_LONG_PRESS_MS);
+        vi.advanceTimersByTime(CONTEXT_MENU_LONG_PRESS_MS);
       });
       expect(screen.getByRole('menu')).toBeInTheDocument();
     });
@@ -305,45 +305,45 @@ describe('ContextMenu', () => {
       ['cancelled', () => fireEvent.pointerCancel(area())],
       ['moved past the threshold', () => fireEvent.pointerMove(area(), { clientX: 30, clientY: 5 })],
     ])('does not open when the press is %s', (_, interrupt) => {
-      jest.useFakeTimers();
+      vi.useFakeTimers();
       render(<Menu />);
       fireEvent.pointerDown(area(), { pointerType: 'touch', clientX: 5, clientY: 5 });
       interrupt();
       act(() => {
-        jest.advanceTimersByTime(CONTEXT_MENU_LONG_PRESS_MS);
+        vi.advanceTimersByTime(CONTEXT_MENU_LONG_PRESS_MS);
       });
       expect(screen.queryByRole('menu')).not.toBeInTheDocument();
     });
 
     it('tolerates small drift', () => {
-      jest.useFakeTimers();
+      vi.useFakeTimers();
       render(<Menu />);
       fireEvent.pointerDown(area(), { pointerType: 'touch', clientX: 5, clientY: 5 });
       fireEvent.pointerMove(area(), { clientX: 10, clientY: 8 });
       act(() => {
-        jest.advanceTimersByTime(CONTEXT_MENU_LONG_PRESS_MS);
+        vi.advanceTimersByTime(CONTEXT_MENU_LONG_PRESS_MS);
       });
       expect(screen.getByRole('menu')).toBeInTheDocument();
     });
 
     it('ignores mouse presses', () => {
-      jest.useFakeTimers();
+      vi.useFakeTimers();
       render(<Menu />);
       fireEvent.pointerDown(area(), { pointerType: 'mouse' });
       act(() => {
-        jest.advanceTimersByTime(CONTEXT_MENU_LONG_PRESS_MS);
+        vi.advanceTimersByTime(CONTEXT_MENU_LONG_PRESS_MS);
       });
       expect(screen.queryByRole('menu')).not.toBeInTheDocument();
     });
 
     it('clears a pending press on unmount', () => {
-      jest.useFakeTimers();
+      vi.useFakeTimers();
       const { unmount } = render(<Menu />);
       fireEvent.pointerDown(area(), { pointerType: 'touch' });
       unmount();
       expect(() => {
         act(() => {
-          jest.advanceTimersByTime(CONTEXT_MENU_LONG_PRESS_MS);
+          vi.advanceTimersByTime(CONTEXT_MENU_LONG_PRESS_MS);
         });
       }).not.toThrow();
     });
@@ -368,7 +368,7 @@ describe('ContextMenu', () => {
     });
 
     it('stays closed while `open` is false', () => {
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       render(<Menu open={false} onOpenChange={onOpenChange} />);
       fireEvent.contextMenu(area());
       expect(onOpenChange).toHaveBeenCalledWith(true);
@@ -394,9 +394,9 @@ describe('ContextMenu', () => {
     });
 
     it('throws when the trigger is rendered outside the root', () => {
-      jest.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'error').mockImplementation(() => {});
       expect(() => render(<ContextMenuTrigger>Area</ContextMenuTrigger>)).toThrow();
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
   });
 });

@@ -1,3 +1,4 @@
+import type { MockInstance } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { StrictMode, useState, type ComponentProps, type ReactNode } from 'react';
@@ -46,11 +47,11 @@ beforeAll(() => {
   }
 });
 
-let rect: jest.SpyInstance;
+let rect: MockInstance;
 
 beforeEach(() => {
   // Two 500px panels: 100px of pointer travel is 10%.
-  rect = jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ width: 500, height: 250 } as DOMRect);
+  rect = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ width: 500, height: 250 } as DOMRect);
 });
 
 afterEach(() => {
@@ -251,7 +252,7 @@ describe('Splitter', () => {
   describe('keyboard', () => {
     it('moves 10% with the arrow keys of its axis', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       renderSplitter({ onSizesChange });
       separator().focus();
       await user.keyboard('{ArrowRight}');
@@ -264,7 +265,7 @@ describe('Splitter', () => {
 
     it('uses Up / Down when vertical', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       renderSplitter({ orientation: 'vertical', onSizesChange });
       separator().focus();
       await user.keyboard('{ArrowDown}');
@@ -277,7 +278,7 @@ describe('Splitter', () => {
 
     it('flips the arrow keys in a right-to-left row', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       render(
         <Splitter onSizesChange={onSizesChange}>
           <SplitterPanel>One</SplitterPanel>
@@ -294,7 +295,7 @@ describe('Splitter', () => {
 
     it('moves to the limits with Home and End', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       renderSplitter({ onSizesChange }, { minSize: 20 }, { minSize: 30 });
       separator().focus();
       await user.keyboard('{Home}');
@@ -308,7 +309,7 @@ describe('Splitter', () => {
 
     it('collapses with Home / End and an arrow past the min size', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       renderSplitter({ onSizesChange, defaultSizes: [25, 75] }, { minSize: 20, collapsible: true }, { minSize: 20, collapsible: true });
       separator().focus();
       await user.keyboard('{ArrowLeft}');
@@ -326,7 +327,7 @@ describe('Splitter', () => {
 
     it('toggles the previous collapsible panel with Enter, restoring its size', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       renderSplitter({ onSizesChange, defaultSizes: [35, 65] }, { collapsible: true }, { collapsible: true });
       separator().focus();
       await user.keyboard('{Enter}');
@@ -337,7 +338,7 @@ describe('Splitter', () => {
 
     it('toggles the next panel with Enter when only it is collapsible', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       renderSplitter({ onSizesChange, defaultSizes: [35, 65] }, {}, { collapsible: true });
       separator().focus();
       await user.keyboard('{Enter}');
@@ -348,7 +349,7 @@ describe('Splitter', () => {
 
     it('restores a never-sized panel to its min size, or half the pair', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       const { unmount } = renderSplitter({ onSizesChange, sizes: [0, 100] }, { minSize: 15, collapsible: true });
       separator().focus();
       await user.keyboard('{Enter}');
@@ -362,8 +363,8 @@ describe('Splitter', () => {
 
     it('ignores Enter and other keys without a collapsible neighbour', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
-      const onKeyDown = jest.fn();
+      const onSizesChange = vi.fn();
+      const onKeyDown = vi.fn();
       render(
         <div onKeyDown={onKeyDown}>
           <Splitter onSizesChange={onSizesChange}>
@@ -381,7 +382,7 @@ describe('Splitter', () => {
 
     it('runs the consumer onKeyDown first and honours preventDefault', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       render(
         <Splitter onSizesChange={onSizesChange}>
           <SplitterPanel>One</SplitterPanel>
@@ -400,7 +401,7 @@ describe('Splitter', () => {
 
     it('does nothing on a disabled handle', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       render(
         <Splitter onSizesChange={onSizesChange}>
           <SplitterPanel>One</SplitterPanel>
@@ -417,7 +418,7 @@ describe('Splitter', () => {
 
   describe('pointer', () => {
     it('resizes while dragging and marks the handle', () => {
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       renderSplitter({ onSizesChange });
       const element = separator();
       fireEvent.pointerDown(element, { pointerId: 1, button: 0, clientX: 500 });
@@ -434,7 +435,7 @@ describe('Splitter', () => {
     });
 
     it('captures the pointer when the browser supports it', () => {
-      const setPointerCapture = jest.fn();
+      const setPointerCapture = vi.fn();
       renderSplitter();
       const element = separator();
       element.setPointerCapture = setPointerCapture;
@@ -443,7 +444,7 @@ describe('Splitter', () => {
     });
 
     it('drags along the vertical axis', () => {
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       renderSplitter({ orientation: 'vertical', onSizesChange });
       // Two 250px panels: 50px is 10%.
       drag(250, 300, 'clientY');
@@ -451,7 +452,7 @@ describe('Splitter', () => {
     });
 
     it('drags the other way in a right-to-left row', () => {
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       render(
         <Splitter onSizesChange={onSizesChange}>
           <SplitterPanel>One</SplitterPanel>
@@ -466,7 +467,7 @@ describe('Splitter', () => {
     });
 
     it('collapses past half the min size and remembers the size for expanding', () => {
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       renderSplitter({ onSizesChange, defaultSizes: [40, 60] }, { minSize: 20, collapsible: true });
       drag(400, 80);
       expect(onSizesChange).toHaveBeenLastCalledWith([0, 100]);
@@ -489,7 +490,7 @@ describe('Splitter', () => {
     });
 
     it('ignores other pointers, other buttons and unmeasurable panels', () => {
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       renderSplitter({ onSizesChange });
       const element = separator();
       fireEvent.pointerDown(element, { pointerId: 1, button: 2, clientX: 0 });
@@ -504,8 +505,8 @@ describe('Splitter', () => {
     });
 
     it('runs consumer pointer handlers first and honours preventDefault', () => {
-      const onSizesChange = jest.fn();
-      const handlers = { onPointerMove: jest.fn(), onPointerUp: jest.fn(), onPointerCancel: jest.fn(), onLostPointerCapture: jest.fn() };
+      const onSizesChange = vi.fn();
+      const handlers = { onPointerMove: vi.fn(), onPointerUp: vi.fn(), onPointerCancel: vi.fn(), onLostPointerCapture: vi.fn() };
       render(
         <Splitter onSizesChange={onSizesChange}>
           <SplitterPanel>One</SplitterPanel>
@@ -528,7 +529,7 @@ describe('Splitter', () => {
     });
 
     it('does not drag a disabled handle', () => {
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       renderSplitter({ onSizesChange, disabled: true });
       drag(500, 600);
       expect(onSizesChange).not.toHaveBeenCalled();
@@ -543,7 +544,7 @@ describe('Splitter', () => {
 
     it('collapses the previous panel with start and expands it back with end', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       renderSplitter({ onSizesChange, defaultSizes: [40, 60] }, { collapsible: true });
       expect(screen.queryByRole('button', { name: /^end/ })).not.toBeInTheDocument();
       const start = screen.getByRole('button', { name: 'start collapse' });
@@ -559,7 +560,7 @@ describe('Splitter', () => {
 
     it('collapses the next panel with end and expands it back with start', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       renderSplitter({ onSizesChange, defaultSizes: [40, 60] }, {}, { collapsible: true });
       await user.click(screen.getByRole('button', { name: 'end collapse' }));
       expect(onSizesChange).toHaveBeenLastCalledWith([100, 0]);
@@ -603,7 +604,7 @@ describe('Splitter', () => {
 
     it('runs the consumer onClick first and honours preventDefault', async () => {
       const user = userEvent.setup();
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       render(
         <Splitter onSizesChange={onSizesChange}>
           <SplitterPanel collapsible>One</SplitterPanel>
@@ -629,7 +630,7 @@ describe('Splitter', () => {
           </button>
         );
       };
-      const onSizesChange = jest.fn();
+      const onSizesChange = vi.fn();
       render(
         <Splitter onSizesChange={onSizesChange} disabled>
           <SplitterPanel collapsible>One</SplitterPanel>
@@ -664,7 +665,7 @@ describe('Splitter', () => {
 
   describe('context boundaries', () => {
     it('throws outside a Splitter or a SplitterHandle', () => {
-      const error = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const error = vi.spyOn(console, 'error').mockImplementation(() => {});
       expect(() => render(<SplitterPanel />)).toThrow('Splitter components must be used within a Splitter');
       expect(() =>
         render(

@@ -4,12 +4,12 @@ import { createToaster, Toast, ToastClose, ToastDescription, ToastRoot, ToastTit
 
 describe('Toast', () => {
   beforeEach(() => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
-    jest.runOnlyPendingTimers();
-    jest.useRealTimers();
+    vi.runOnlyPendingTimers();
+    vi.useRealTimers();
   });
 
   it('should create and auto dismiss toasts', () => {
@@ -20,8 +20,8 @@ describe('Toast', () => {
     expect(toaster.getSnapshot()[0]).toMatchObject({ id, title: 'Saved', type: 'success' });
 
     act(() => {
-      jest.advanceTimersByTime(1000);
-      jest.advanceTimersByTime(0);
+      vi.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(0);
     });
 
     expect(toaster.getSnapshot()).toHaveLength(0);
@@ -47,13 +47,13 @@ describe('Toast', () => {
     const id = toaster.create({ title: 'Queued' });
 
     act(() => {
-      jest.advanceTimersByTime(400);
+      vi.advanceTimersByTime(400);
     });
 
     toaster.pause(id);
 
     act(() => {
-      jest.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(1000);
     });
 
     expect(toaster.getSnapshot()).toHaveLength(1);
@@ -61,8 +61,8 @@ describe('Toast', () => {
     toaster.resume(id);
 
     act(() => {
-      jest.advanceTimersByTime(600);
-      jest.advanceTimersByTime(0);
+      vi.advanceTimersByTime(600);
+      vi.advanceTimersByTime(0);
     });
 
     expect(toaster.getSnapshot()).toHaveLength(0);
@@ -103,7 +103,7 @@ describe('Toast', () => {
   });
 
   it('should expand overlapping toasts on interaction', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const toaster = createToaster();
 
     render(
@@ -200,7 +200,7 @@ describe('Toast', () => {
     const secondId = toaster.create({ title: 'Second' });
 
     act(() => {
-      jest.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(1000);
     });
 
     expect(toaster.getSnapshot().map(toast => toast.id)).toEqual([firstId]);
@@ -211,13 +211,13 @@ describe('Toast', () => {
     });
 
     act(() => {
-      jest.advanceTimersByTime(999);
+      vi.advanceTimersByTime(999);
     });
 
     expect(toaster.getSnapshot().map(toast => toast.id)).toEqual([firstId]);
 
     act(() => {
-      jest.advanceTimersByTime(1);
+      vi.advanceTimersByTime(1);
     });
 
     expect(toaster.getSnapshot()).toHaveLength(0);
@@ -230,32 +230,32 @@ describe('Toast', () => {
     toaster.create({ title: 'Second' });
 
     act(() => {
-      jest.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(1000);
     });
 
     expect(toaster.getSnapshot()[0]).toMatchObject({ title: 'Second', status: 'dismissing' });
     expect(toaster.getSnapshot()[1]).toMatchObject({ title: 'First', remaining: 1000 });
 
     act(() => {
-      jest.advanceTimersByTime(300);
+      vi.advanceTimersByTime(300);
     });
 
     expect(toaster.getSnapshot().map(toast => toast.id)).toEqual([firstId]);
 
     act(() => {
-      jest.advanceTimersByTime(999);
+      vi.advanceTimersByTime(999);
     });
 
     expect(toaster.getSnapshot().map(toast => toast.id)).toEqual([firstId]);
 
     act(() => {
-      jest.advanceTimersByTime(1);
+      vi.advanceTimersByTime(1);
     });
 
     expect(toaster.getSnapshot()[0]).toMatchObject({ title: 'First', status: 'dismissing' });
 
     act(() => {
-      jest.advanceTimersByTime(300);
+      vi.advanceTimersByTime(300);
     });
 
     expect(toaster.getSnapshot()).toHaveLength(0);
@@ -278,7 +278,7 @@ describe('Toast', () => {
     toaster.update(id, { title: 'Saved' });
 
     act(() => {
-      jest.advanceTimersByTime(400);
+      vi.advanceTimersByTime(400);
     });
 
     toaster.pause(id);
@@ -289,8 +289,8 @@ describe('Toast', () => {
   });
 
   it('should treat duplicate ids as an update', () => {
-    const onCreate = jest.fn();
-    const onUpdate = jest.fn();
+    const onCreate = vi.fn();
+    const onUpdate = vi.fn();
     const toaster = createToaster({ onCreate, onUpdate });
 
     toaster.create({ id: 'same-id', title: 'First' });
@@ -310,7 +310,7 @@ describe('Toast', () => {
     toaster.create({ id: 'same-id', title: 'Second', duration: null });
 
     act(() => {
-      jest.advanceTimersByTime(300);
+      vi.advanceTimersByTime(300);
     });
 
     expect(toaster.getSnapshot()).toHaveLength(1);
@@ -327,7 +327,7 @@ describe('Toast', () => {
     expect(toaster.getSnapshot()[0]).toMatchObject({ id: 'same-id', status: 'visible' });
 
     act(() => {
-      jest.advanceTimersByTime(300);
+      vi.advanceTimersByTime(300);
     });
 
     expect(toaster.getSnapshot()).toHaveLength(1);
@@ -335,8 +335,8 @@ describe('Toast', () => {
   });
 
   it('should clean timers and page idle listener when destroyed', () => {
-    const addSpy = jest.spyOn(document, 'addEventListener');
-    const removeSpy = jest.spyOn(document, 'removeEventListener');
+    const addSpy = vi.spyOn(document, 'addEventListener');
+    const removeSpy = vi.spyOn(document, 'removeEventListener');
     const toaster = createToaster({ pauseOnPageIdle: true, duration: 1000, removeDelay: 300 });
     const visibilityListener = addSpy.mock.calls.find(([type]) => type === 'visibilitychange')?.[1];
 
@@ -347,7 +347,7 @@ describe('Toast', () => {
     expect(removeSpy).toHaveBeenCalledWith('visibilitychange', visibilityListener);
 
     act(() => {
-      jest.advanceTimersByTime(1300);
+      vi.advanceTimersByTime(1300);
     });
 
     expect(toaster.getSnapshot()).toHaveLength(0);
@@ -357,7 +357,7 @@ describe('Toast', () => {
   });
 
   it('should close a toast from the close control', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const toaster = createToaster({ removeDelay: 0 });
     toaster.create({ title: 'Closable' });
 
@@ -397,8 +397,8 @@ describe('Toast', () => {
   });
 
   it('should trigger action and dismiss the toast', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
-    const onAction = jest.fn();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const onAction = vi.fn();
     const toaster = createToaster({ removeDelay: 0 });
     toaster.create({
       title: 'Removed',
@@ -465,7 +465,7 @@ describe('Toast', () => {
     });
 
     act(() => {
-      jest.advanceTimersByTime(5000);
+      vi.advanceTimersByTime(5000);
     });
 
     expect(toaster.getSnapshot()[0]).toMatchObject({ title: 'Loading', type: 'loading' });

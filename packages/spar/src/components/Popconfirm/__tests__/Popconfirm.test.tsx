@@ -93,8 +93,8 @@ describe('Popconfirm', () => {
 
   it('confirms synchronously: calls onConfirm once and closes', async () => {
     const user = userEvent.setup();
-    const onConfirm = jest.fn();
-    const onOpenChange = jest.fn();
+    const onConfirm = vi.fn();
+    const onOpenChange = vi.fn();
     render(<Fixture onConfirm={onConfirm} onOpenChange={onOpenChange} />);
     await user.click(screen.getByRole('button', { name: 'Delete' }));
     await user.click(screen.getByRole('button', { name: 'Yes' }));
@@ -107,8 +107,8 @@ describe('Popconfirm', () => {
 
   it('cancels: calls onCancel (not onConfirm) and closes', async () => {
     const user = userEvent.setup();
-    const onConfirm = jest.fn();
-    const onCancel = jest.fn();
+    const onConfirm = vi.fn();
+    const onCancel = vi.fn();
     render(<Fixture onConfirm={onConfirm} onCancel={onCancel} />);
     await user.click(screen.getByRole('button', { name: 'Delete' }));
     await user.click(screen.getByRole('button', { name: 'No' }));
@@ -120,8 +120,8 @@ describe('Popconfirm', () => {
 
   it('does not call onCancel on Escape or outside press', async () => {
     const user = userEvent.setup();
-    const onCancel = jest.fn();
-    const onOpenChange = jest.fn();
+    const onCancel = vi.fn();
+    const onOpenChange = vi.fn();
     render(
       <>
         <button type="button">Outside</button>
@@ -141,7 +141,7 @@ describe('Popconfirm', () => {
   it('keeps the content open while an async confirm is pending, then closes when it resolves', async () => {
     const user = userEvent.setup();
     const request = deferred();
-    const onConfirm = jest.fn(() => request.promise);
+    const onConfirm = vi.fn(() => request.promise);
     render(<Fixture onConfirm={onConfirm} />);
     await user.click(screen.getByRole('button', { name: 'Delete' }));
     await user.click(screen.getByRole('button', { name: 'Yes' }));
@@ -174,7 +174,7 @@ describe('Popconfirm', () => {
   it('ignores a confirm that settles after the popconfirm was closed', async () => {
     const user = userEvent.setup();
     const request = deferred();
-    const onOpenChange = jest.fn();
+    const onOpenChange = vi.fn();
     render(<Fixture onConfirm={() => request.promise} onOpenChange={onOpenChange} />);
     await user.click(screen.getByRole('button', { name: 'Delete' }));
     await user.click(screen.getByRole('button', { name: 'Yes' }));
@@ -191,8 +191,8 @@ describe('Popconfirm', () => {
 
   it('lets a consumer onClick veto confirm and cancel with preventDefault', async () => {
     const user = userEvent.setup();
-    const onConfirm = jest.fn();
-    const onCancel = jest.fn();
+    const onConfirm = vi.fn();
+    const onCancel = vi.fn();
     const veto = (event: React.MouseEvent) => event.preventDefault();
     render(
       <Popconfirm defaultOpen onConfirm={onConfirm} onCancel={onCancel}>
@@ -239,7 +239,7 @@ describe('Popconfirm', () => {
 
   it('exposes state and actions through usePopconfirmContext', async () => {
     const user = userEvent.setup();
-    const onConfirm = jest.fn();
+    const onConfirm = vi.fn();
     const Custom = () => {
       const { confirm, isOpen, isPending } = usePopconfirmContext();
       return (
@@ -263,7 +263,7 @@ describe('Popconfirm', () => {
   });
 
   it('throws when a part is used outside Popconfirm', () => {
-    const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<PopconfirmTitle>Orphan</PopconfirmTitle>)).toThrow('Popconfirm components must be used within Popconfirm');
     spy.mockRestore();
   });

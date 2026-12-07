@@ -57,7 +57,7 @@ const leave = (element: Element) => fireEvent.pointerLeave(element, { pointerTyp
 
 describe('MegaMenu', () => {
   afterEach(() => {
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   describe('rendering', () => {
@@ -155,7 +155,7 @@ describe('MegaMenu', () => {
     });
 
     it('throws when parts are used outside their parents', () => {
-      const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
       expect(() => render(<MegaMenuList />)).toThrow('MegaMenu components must be used within a MegaMenu');
       expect(() =>
         render(
@@ -171,7 +171,7 @@ describe('MegaMenu', () => {
   describe('click and keyboard', () => {
     it('toggles a panel on click and reports the value', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       renderMenu({ openOn: 'click', onValueChange });
 
       await user.click(trigger('Products'));
@@ -216,7 +216,7 @@ describe('MegaMenu', () => {
 
     it('stays as the controlled value says when the change is ignored', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       renderMenu({ value: 'products', onValueChange });
       await user.click(trigger('Products'));
       expect(onValueChange).toHaveBeenCalledWith('');
@@ -300,7 +300,7 @@ describe('MegaMenu', () => {
 
     it('does not open with the arrow key when the item has no panel', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(
         <MegaMenu onValueChange={onValueChange}>
           <MegaMenuList>
@@ -402,16 +402,16 @@ describe('MegaMenu', () => {
 
   describe('hover', () => {
     it('opens after openDelay and closes closeDelay after the pointer leaves', () => {
-      jest.useFakeTimers();
-      const onValueChange = jest.fn();
+      vi.useFakeTimers();
+      const onValueChange = vi.fn();
       renderMenu({ onValueChange });
       const root = screen.getByLabelText('Main');
 
       hover(root);
       hover(trigger('Products'));
-      act(() => jest.advanceTimersByTime(149));
+      act(() => vi.advanceTimersByTime(149));
       expect(onValueChange).not.toHaveBeenCalled();
-      act(() => jest.advanceTimersByTime(1));
+      act(() => vi.advanceTimersByTime(1));
       expect(onValueChange).toHaveBeenLastCalledWith('products');
 
       // Moving to another trigger switches at once.
@@ -419,31 +419,31 @@ describe('MegaMenu', () => {
       expect(onValueChange).toHaveBeenLastCalledWith('company');
 
       leave(root);
-      act(() => jest.advanceTimersByTime(299));
+      act(() => vi.advanceTimersByTime(299));
       expect(trigger('Company')).toHaveAttribute('aria-expanded', 'true');
-      act(() => jest.advanceTimersByTime(1));
+      act(() => vi.advanceTimersByTime(1));
       expect(trigger('Company')).toHaveAttribute('aria-expanded', 'false');
       expect(onValueChange).toHaveBeenLastCalledWith('');
     });
 
     it('keeps the panel open when the pointer comes back in time', () => {
-      jest.useFakeTimers();
+      vi.useFakeTimers();
       renderMenu({ defaultValue: 'products' });
       const root = screen.getByLabelText('Main');
       leave(root);
-      act(() => jest.advanceTimersByTime(200));
+      act(() => vi.advanceTimersByTime(200));
       hover(root);
-      act(() => jest.advanceTimersByTime(500));
+      act(() => vi.advanceTimersByTime(500));
       expect(trigger('Products')).toHaveAttribute('aria-expanded', 'true');
     });
 
     it('cancels a pending open when the pointer leaves the trigger first', () => {
-      jest.useFakeTimers();
-      const onValueChange = jest.fn();
+      vi.useFakeTimers();
+      const onValueChange = vi.fn();
       renderMenu({ onValueChange });
       hover(trigger('Products'));
       leave(trigger('Products'));
-      act(() => jest.advanceTimersByTime(500));
+      act(() => vi.advanceTimersByTime(500));
       expect(onValueChange).not.toHaveBeenCalled();
     });
 
@@ -461,27 +461,27 @@ describe('MegaMenu', () => {
     });
 
     it('closes a hover-opened panel on a later click', () => {
-      jest.useFakeTimers();
+      vi.useFakeTimers();
       renderMenu({ openDelay: 0 });
       hover(trigger('Products'));
-      act(() => jest.advanceTimersByTime(600));
+      act(() => vi.advanceTimersByTime(600));
       fireEvent.click(trigger('Products'));
       expect(trigger('Products')).toHaveAttribute('aria-expanded', 'false');
     });
 
     it('ignores touch and pen hover, and hover with openOn="click"', () => {
-      jest.useFakeTimers();
-      const onValueChange = jest.fn();
+      vi.useFakeTimers();
+      const onValueChange = vi.fn();
       const { unmount } = renderMenu({ onValueChange });
       fireEvent.pointerEnter(trigger('Products'), { pointerType: 'touch' });
-      act(() => jest.advanceTimersByTime(500));
+      act(() => vi.advanceTimersByTime(500));
       expect(onValueChange).not.toHaveBeenCalled();
       unmount();
 
       renderMenu({ onValueChange, openOn: 'click', defaultValue: 'products' });
       hover(trigger('Company'));
       leave(screen.getByLabelText('Main'));
-      act(() => jest.advanceTimersByTime(1000));
+      act(() => vi.advanceTimersByTime(1000));
       expect(onValueChange).not.toHaveBeenCalled();
     });
   });
@@ -534,7 +534,7 @@ describe('MegaMenu', () => {
 
     it('drops href and ignores presses on a disabled link', async () => {
       const user = userEvent.setup();
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       render(
         <MegaMenu>
           <MegaMenuList>
