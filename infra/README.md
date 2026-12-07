@@ -21,6 +21,23 @@ tag `Project=<projectTag>` so it can be told apart from other projects in the
 same account (activate the tag under Billing → Cost allocation tags to split the
 bill).
 
+### Develop preview (optional)
+
+Set `preview` in `infra/config.json` to also publish the docs of the latest
+`develop` (not the last release) on a second host such as
+`next.v2.takeoffui.com`. It is a second CloudFront distribution over the `next/`
+prefix of the same bucket, with `X-Robots-Tag: noindex`;
+`.github/workflows/deploy-docs-next.yml` builds and uploads it on every docs
+push to `develop`. The production publish never deletes `next/`.
+
+1. ACM certificate in us-east-1 that covers the preview name (add it to the
+   production certificate as a second name, or request a new one).
+2. Add `preview` to `config.json`, `pnpm --filter infra diff`, then `deploy`.
+3. DNS: CNAME the preview name to the `PreviewCloudFrontDomain` output.
+4. Repository variables: `DOCS_NEXT_DISTRIBUTION_ID` (`PreviewDistributionId`)
+   and `DOCS_NEXT_URL` (`PreviewSiteUrl`). The workflow is skipped until the
+   first one is set.
+
 ### Moving an existing stack off `main`
 
 Stacks deployed before the docs deploy moved to the Release workflow trust

@@ -116,4 +116,59 @@ describe('DocsStack', () => {
       },
     });
   });
+
+  describe('develop preview', () => {
+    const cert = 'arn:aws:acm:us-east-1:111111111111:certificate/abc';
+    const withPreview: DocsConfig = {
+      ...baseConfig,
+      domain: { name: 'v2.takeoffui.com', certificateArn: cert },
+      preview: { name: 'next.v2.takeoffui.com', certificateArn: cert },
+    };
+
+    it('adds no second distribution unless configured', () => {
+      synth(baseConfig).resourceCountIs('AWS::CloudFront::Distribution', 1);
+    });
+
+    it('serves the next/ prefix on its own host, noindex', () => {
+      const template = synth(withPreview);
+      template.resourceCountIs('AWS::CloudFront::Distribution', 2);
+      template.hasResourceProperties('AWS::CloudFront::Distribution', {
+        DistributionConfig: Match.objectLike({
+          Aliases: ['next.v2.takeoffui.com'],
+          Origins: [Match.objectLike({ OriginPath: '/next' })],
+        }),
+      });
+      template.hasResourceProperties('AWS::CloudFront::ResponseHeadersPolicy', {
+        ResponseHeadersPolicyConfig: Match.objectLike({
+          CustomHeadersConfig: {
+            Items: Match.arrayWith([{ Header: 'X-Robots-Tag', Value: 'noindex, nofollow', Override: true }]),
+          },
+        }),
+      });
+    });
+
+    it('keeps the production distribution on the bucket root', () => {
+      const template = synth(withPreview);
+      template.hasResourceProperties('AWS::CloudFront::Distribution', {
+        DistributionConfig: Match.objectLike({
+          Aliases: ['v2.takeoffui.com'],
+          Origins: [Match.objectLike({ OriginPath: Match.absent() })],
+        }),
+      });
+    });
+
+    it('lets the deploy role invalidate both distributions', () => {
+      const template = synth(withPreview);
+      template.hasResourceProperties('AWS::IAM::ManagedPolicy', {
+        PolicyDocument: {
+          Statement: Match.arrayWith([
+            Match.objectLike({
+              Action: ['cloudfront:CreateInvalidation', 'cloudfront:GetInvalidation'],
+              Resource: [Match.objectLike({ 'Fn::Join': Match.anyValue() }), Match.objectLike({ 'Fn::Join': Match.anyValue() })],
+            }),
+          ]),
+        },
+      });
+    });
+  });
 });

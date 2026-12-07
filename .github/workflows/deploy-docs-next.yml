@@ -1,0 +1,84 @@
+name: Deploy docs preview
+
+# Publishes the docs of the latest `develop` (not the last release) to the preview
+# site, e.g. https://next.v2.takeoffui.com. The production site (deploy-docs.yml)
+# only changes on a release; this one follows every docs-relevant push to develop.
+#
+# It uses the same OIDC deploy role as production (trust: refs/heads/develop), a
+# separate CloudFront distribution and the `next/` prefix of the same bucket
+# (infra/, `preview` in infra/config.json). `--delete` at the bucket root skips
+# `next/`, and this job only writes under it.
+#
+# Skipped until DOCS_NEXT_DISTRIBUTION_ID is set, so it can land before the AWS
+# side exists. Repository variables, from the stack outputs:
+#   AWS_REGION, DOCS_BUCKET, DOCS_DEPLOY_ROLE_ARN (shared with deploy-docs.yml)
+#   DOCS_NEXT_DISTRIBUTION_ID (PreviewDistributionId), DOCS_NEXT_URL (PreviewSiteUrl)
+#
+# The preview build has no Algolia key: search is the production index and would
+# point at production URLs. It is marked noindex (meta tag + X-Robots-Tag).
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - "apps/docs/**"
+      - "packages/**"
+      - "infra/scripts/publish-site.sh"
+      - ".github/workflows/deploy-docs-next.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # GitHub OIDC → AWS deploy role
+
+jobs:
+  deploy:
+    if: vars.DOCS_NEXT_DISTRIBUTION_ID != ''
+    runs-on: ubuntu-latest
+    # Never cancel an upload halfway; queue the next one.
+    concurrency:
+      group: deploy-docs-next
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build docs
+        run: pnpm --filter docs build
+        env:
+          DOCS_SITE_URL: ${{ vars.DOCS_NEXT_URL }}
+          DOCS_NOINDEX: "true"
+
+      - name: AWS credentials (OIDC role)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ vars.DOCS_DEPLOY_ROLE_ARN }}
+          role-session-name: deploy-docs-next-${{ github.run_id }}
+
+      - name: Upload and invalidate
+        run: bash infra/scripts/publish-site.sh apps/docs/build
+        env:
+          DOCS_BUCKET: ${{ vars.DOCS_BUCKET }}
+          DOCS_DISTRIBUTION_ID: ${{ vars.DOCS_NEXT_DISTRIBUTION_ID }}
+          DOCS_PREFIX: next
+
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          for path in / /docs/components/button /headless; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$DOCS_NEXT_URL$path")
+            echo "$code $path"
+            [ "$code" = 200 ] || exit 1
+          done
+          curl -sI "$DOCS_NEXT_URL/" | grep -i '^x-robots-tag: noindex'
+        env:
+          DOCS_NEXT_URL: ${{ vars.DOCS_NEXT_URL }}

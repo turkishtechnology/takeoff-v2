@@ -63,6 +63,9 @@ const config: Config = {
   // sitemap name the host the build is served from.
   url: process.env.DOCS_SITE_URL || 'https://v2.takeoffui.com',
   baseUrl: '/',
+  // The develop preview (next.*) sets DOCS_NOINDEX so it adds <meta name="robots" content="noindex">
+  // next to the X-Robots-Tag header CloudFront sends.
+  noIndex: process.env.DOCS_NOINDEX === 'true',
   stylesheets: ['https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap'],
   onBrokenLinks: 'throw',
   customFields: {
