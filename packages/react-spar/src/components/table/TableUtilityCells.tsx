@@ -7,9 +7,10 @@ import { Checkbox } from '../checkbox';
 import { Radio } from '../radio';
 import { visuallyHidden } from '../../utils';
 
+import { EXPAND_COLUMN_KEY, SELECTION_COLUMN_KEY } from './columns';
 import { useTableContext } from './context';
 import { UTILITY_COLUMN_WIDTH } from './defaults';
-import { EXPAND_COLUMN_KEY, resolveStickyCell, SELECTION_COLUMN_KEY } from './helpers';
+import { resolveStickyCell } from './layout';
 
 const mergeStyle = (...styles: (CSSProperties | undefined)[]): CSSProperties => Object.assign({}, ...styles);
 

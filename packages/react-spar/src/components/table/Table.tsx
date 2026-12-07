@@ -26,21 +26,19 @@ import { Spinner } from '../spinner';
 import { TableBase } from './base';
 import { TableProvider, type SlotAttrs, type TableColumnResizingContext, type TableContextValue, type TableLiveDraft, type TableResizeDraft } from './context';
 import { DEFAULT_LABELS, DEFAULT_PAGE_SIZE, DEFAULT_PAGE_SIZE_OPTIONS, DEFAULT_SIZE, UTILITY_COLUMN_WIDTH } from './defaults';
+import { toTanStackColumns } from './columns';
 import {
   buildOrderedColumns,
   clampColumnWidth,
   computeStickyLayout,
-  createTableStore,
-  createWidthObserver,
   getAbsorberColumnId,
   getColumnResizeBounds,
   getColumnRoom,
   getDraftWidth,
   measureColumnContentWidth,
   resolveGrowth,
-  toTanStackColumns,
-  type TableStore,
-} from './helpers';
+} from './layout';
+import { createTableStore, createWidthObserver, type TableStore } from './store';
 import { TableBody } from './TableBody';
 import { TableHeader } from './TableHeader';
 import { TablePagination } from './TablePagination';
