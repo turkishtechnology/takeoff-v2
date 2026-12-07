@@ -1,0 +1,237 @@
+@use 'sass:map';
+
+// ---------------------------------------------------------------------------
+// Sign recipe — apply to `.tk-sign` root.
+//
+// Slots produced by the wrapper:
+//
+//   .tk-sign      — root (span; the coloured box, `aria-hidden` unless named)
+//   .tk-sign-icon — the icon wrapper (default status icon or consumer children)
+//
+// Attributes on `.tk-sign`:
+//   data-variant — info | success | warning | danger | primary | secondary |
+//                  neutral | verified | purple | cyan | business | teal |
+//                  white | black | whiteOverlay | darkOverlay
+//   data-type    — appearance (filled | filledLight | light | outlined | outlinedLight)
+//   data-size    — xxsmall | xsmall | small | base | large | xlarge | xxlarge
+//   data-rounded — fully rounded box
+//
+// Colours follow the Figma "Sign" variable bindings. Every look sets three
+// custom properties: --tk-sign-bg, --tk-sign-border and --tk-sign-color.
+// ---------------------------------------------------------------------------
+
+// size → sign token key (Figma names the ends 2xsmall / 2xlarge; the tokens
+// say xxsmall / 2xlarge).
+$sign-sizes: (
+  'xxsmall': 'xxsmall',
+  'xsmall': 'xsmall',
+  'small': 'small',
+  'base': 'base',
+  'large': 'large',
+  'xlarge': 'xlarge',
+  'xxlarge': '2xlarge',
+);
+
+// Per variant:
+//   icon         — icon colour on filledLight-less looks (light, outlined, outlinedLight)
+//   tint-icon    — icon colour on filledLight
+//   filled-bg    — filled background
+//   filled-icon  — icon colour on filled
+//   tint-bg      — filledLight background
+//   tint-border  — filledLight border
+//   soft-bg      — light / outlinedLight background
+//   soft-border  — outlinedLight border
+//   line         — outlined border
+@function sign-status($s) {
+  @return (
+    'icon': var(--states-#{$s}-dark),
+    'tint-icon': var(--states-#{$s}-dark),
+    'filled-bg': var(--states-#{$s}-dark),
+    'filled-icon': var(--icon-lightest),
+    'tint-bg': var(--states-#{$s}-light),
+    'tint-border': var(--states-#{$s}-sub-base),
+    'soft-bg': var(--background-lightest),
+    'soft-border': var(--states-#{$s}-sub-base),
+    'line': var(--border-light)
+  );
+}
+
+@function sign-palette($c) {
+  @return (
+    'icon': var(--#{$c}-700),
+    'tint-icon': var(--#{$c}-800),
+    'filled-bg': var(--#{$c}-800),
+    'filled-icon': var(--icon-lightest),
+    'tint-bg': var(--#{$c}-100),
+    'tint-border': var(--#{$c}-200),
+    'soft-bg': var(--background-lightest),
+    'soft-border': var(--#{$c}-200),
+    'line': var(--border-light)
+  );
+}
+
+$sign-variants: (
+  'info': sign-status('info'),
+  'success': sign-status('success'),
+  'warning': sign-status('warning'),
+  'danger': sign-status('danger'),
+  'verified': sign-status('verified'),
+  'primary': (
+    'icon': var(--primary-base),
+    'tint-icon': var(--primary-base),
+    'filled-bg': var(--primary-base),
+    'filled-icon': var(--icon-lightest),
+    'tint-bg': var(--primary-lightest),
+    'tint-border': var(--primary-200),
+    'soft-bg': var(--background-lightest),
+    'soft-border': var(--primary-200),
+    'line': var(--border-light),
+  ),
+  'secondary': (
+    'icon': var(--secondary-dark),
+    'tint-icon': var(--secondary-dark),
+    'filled-bg': var(--secondary-darkest),
+    'filled-icon': var(--icon-lightest),
+    'tint-bg': var(--secondary-light),
+    'tint-border': var(--secondary-sub-base),
+    'soft-bg': var(--background-lightest),
+    'soft-border': var(--secondary-sub-base),
+    'line': var(--border-light),
+  ),
+  'neutral': (
+    'icon': var(--icon-dark),
+    'tint-icon': var(--icon-dark),
+    'filled-bg': var(--background-dark),
+    'filled-icon': var(--icon-lightest),
+    'tint-bg': var(--background-light),
+    'tint-border': var(--border-sub-base),
+    'soft-bg': var(--background-lightest),
+    'soft-border': var(--border-sub-base),
+    'line': var(--border-light),
+  ),
+  'purple': sign-palette('purple'),
+  'cyan': sign-palette('cyan'),
+  'business': sign-palette('business'),
+  'teal': sign-palette('teal'),
+  'white': (
+    'icon': var(--icon-lightest),
+    'tint-icon': var(--icon-lightest),
+    'filled-bg': var(--background-lightest),
+    'filled-icon': var(--icon-darkest),
+    'tint-bg': var(--overlay-white-base),
+    'tint-border': var(--border-lightest),
+    'soft-bg': var(--overlay-white-lightest),
+    'soft-border': var(--border-sub-base),
+    'line': var(--border-light),
+  ),
+  'black': (
+    'icon': var(--icon-darkest),
+    'tint-icon': var(--icon-darkest),
+    'filled-bg': var(--background-darkest),
+    'filled-icon': var(--icon-lightest),
+    'tint-bg': var(--overlay-black-base),
+    'tint-border': var(--border-darkest),
+    'soft-bg': var(--overlay-black-xlightest),
+    'soft-border': var(--border-darkest),
+    'line': var(--border-darkest),
+  ),
+);
+
+@mixin sign-look($bg, $border, $color) {
+  --tk-sign-bg: #{$bg};
+  --tk-sign-border: #{$border};
+  --tk-sign-color: #{$color};
+}
+
+@mixin sign {
+  --tk-sign-bg: transparent;
+  --tk-sign-border: transparent;
+  --tk-sign-color: currentColor;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--tk-sign-size);
+  block-size: var(--tk-sign-size);
+  border: 1px solid var(--tk-sign-border);
+  border-radius: var(--tk-sign-radius);
+  background-color: var(--tk-sign-bg);
+  color: var(--tk-sign-color);
+  vertical-align: middle;
+
+  .tk-sign-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--tk-sign-icon-size);
+    block-size: var(--tk-sign-icon-size);
+    line-height: 0;
+
+    > svg,
+    > img {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Sizes — the box is the icon plus the padding on both sides; the border is
+  // drawn inside it, as in Figma.
+  // -------------------------------------------------------------------------
+
+  @each $size, $key in $sign-sizes {
+    &[data-size='#{$size}'] {
+      --tk-sign-icon-size: var(--sign-#{$key}-icon-size);
+      --tk-sign-size: calc(var(--sign-#{$key}-icon-size) + 2 * var(--sign-#{$key}-h-padding));
+      --tk-sign-radius: var(--sign-#{$key}-radius);
+    }
+  }
+
+  // Figma pins the 2xsmall box at 16px; its tokens add up to 14px.
+  &[data-size='xxsmall'] {
+    --tk-sign-size: 16px;
+  }
+
+  &[data-rounded] {
+    --tk-sign-radius: var(--radius-full);
+  }
+
+  // -------------------------------------------------------------------------
+  // Variants × appearances
+  // -------------------------------------------------------------------------
+
+  @each $variant, $c in $sign-variants {
+    &[data-variant='#{$variant}'] {
+      &[data-type='filled'] {
+        @include sign-look(map.get($c, 'filled-bg'), transparent, map.get($c, 'filled-icon'));
+      }
+
+      &[data-type='filledLight'] {
+        @include sign-look(map.get($c, 'tint-bg'), map.get($c, 'tint-border'), map.get($c, 'tint-icon'));
+      }
+
+      &[data-type='outlinedLight'] {
+        @include sign-look(map.get($c, 'soft-bg'), map.get($c, 'soft-border'), map.get($c, 'icon'));
+      }
+
+      &[data-type='light'] {
+        @include sign-look(map.get($c, 'soft-bg'), transparent, map.get($c, 'icon'));
+      }
+
+      &[data-type='outlined'] {
+        @include sign-look(transparent, map.get($c, 'line'), map.get($c, 'icon'));
+      }
+    }
+  }
+
+  // The overlays have a single filled look in Figma and ignore data-type.
+  &[data-variant='whiteOverlay'] {
+    @include sign-look(var(--overlay-white-base), transparent, var(--icon-darkest));
+  }
+
+  &[data-variant='darkOverlay'] {
+    @include sign-look(var(--overlay-black-light), transparent, var(--icon-lightest));
+  }
+}

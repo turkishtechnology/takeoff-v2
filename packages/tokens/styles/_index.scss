@@ -5,6 +5,7 @@
 @use 'recipes/accordion';
 @use 'recipes/alert';
 @use 'recipes/anchor';
+@use 'recipes/app-shell';
 @use 'recipes/avatar';
 @use 'recipes/badge';
 @use 'recipes/breadcrumb';
@@ -18,6 +19,7 @@
 @use 'recipes/color-picker';
 @use 'recipes/currency-input';
 @use 'recipes/datepicker';
+@use 'recipes/description';
 @use 'recipes/dialog';
 @use 'recipes/divider';
 @use 'recipes/drawer';
@@ -31,6 +33,7 @@
 @use 'recipes/tree-view';
 @use 'recipes/input';
 @use 'recipes/label';
+@use 'recipes/listbox';
 @use 'recipes/mega-menu';
 @use 'recipes/onboarding';
 @use 'recipes/otp-input';
@@ -38,15 +41,18 @@
 @use 'recipes/pagination';
 @use 'recipes/popconfirm';
 @use 'recipes/popover';
+@use 'recipes/meter-group';
 @use 'recipes/progress';
 @use 'recipes/radio';
 @use 'recipes/rating';
 @use 'recipes/select';
 @use 'recipes/sidebar';
+@use 'recipes/sign';
 @use 'recipes/skeleton';
 @use 'recipes/slider';
 @use 'recipes/spinner';
 @use 'recipes/split-button';
+@use 'recipes/splitter';
 @use 'recipes/stepper';
 @use 'recipes/switch';
 @use 'recipes/table';
@@ -124,6 +130,34 @@
 
 .tk-alert-close {
   @include alert.alert-close;
+}
+
+.tk-app-shell {
+  @include app-shell.app-shell;
+}
+
+.tk-app-shell-skip-link {
+  @include app-shell.app-shell-skip-link;
+}
+
+.tk-app-shell-header {
+  @include app-shell.app-shell-header;
+}
+
+.tk-app-shell-sidebar {
+  @include app-shell.app-shell-sidebar;
+}
+
+.tk-app-shell-main {
+  @include app-shell.app-shell-main;
+}
+
+.tk-app-shell-sidebar-trigger {
+  @include app-shell.app-shell-sidebar-trigger;
+}
+
+.tk-app-shell-drawer {
+  @include app-shell.app-shell-drawer;
 }
 
 .tk-toaster {
@@ -513,6 +547,22 @@
   @include pagination.pagination;
 }
 
+.tk-description {
+  @include description.description;
+}
+
+.tk-description-label {
+  @include description.description-label;
+}
+
+.tk-description-label-icon {
+  @include description.description-label-icon;
+}
+
+.tk-description-value {
+  @include description.description-value;
+}
+
 .tk-empty-state {
   @include empty-state.empty-state;
 }
@@ -603,6 +653,74 @@
 
 @include onboarding.onboarding-dark-progress;
 
+.tk-sign {
+  @include sign.sign;
+}
+
+.tk-listbox {
+  @include listbox.listbox;
+}
+
+.tk-listbox-header {
+  @include listbox.listbox-header;
+}
+
+.tk-listbox-subheading {
+  @include listbox.listbox-subheading;
+}
+
+.tk-listbox-title {
+  @include listbox.listbox-title;
+}
+
+.tk-listbox-search {
+  @include listbox.listbox-search;
+}
+
+.tk-listbox-search-input {
+  @include listbox.listbox-search-input;
+}
+
+.tk-listbox-search-icon {
+  @include listbox.listbox-search-icon;
+}
+
+.tk-listbox-content {
+  @include listbox.listbox-content;
+}
+
+.tk-listbox-item {
+  @include listbox.listbox-item;
+}
+
+.tk-listbox-item-text {
+  @include listbox.listbox-item-text;
+}
+
+.tk-listbox-item-label {
+  @include listbox.listbox-item-label;
+}
+
+.tk-listbox-item-description {
+  @include listbox.listbox-item-description;
+}
+
+.tk-listbox-group {
+  @include listbox.listbox-group;
+}
+
+.tk-listbox-group-label {
+  @include listbox.listbox-group-label;
+}
+
+.tk-listbox-separator {
+  @include listbox.listbox-separator;
+}
+
+.tk-listbox-empty {
+  @include listbox.listbox-empty;
+}
+
 .tk-sidebar {
   @include sidebar.sidebar;
 }
@@ -645,6 +763,30 @@
 
 .tk-sidebar-footer {
   @include sidebar.sidebar-footer;
+}
+
+.tk-splitter {
+  @include splitter.splitter;
+}
+
+.tk-splitter-panel {
+  @include splitter.splitter-panel;
+}
+
+.tk-splitter-handle {
+  @include splitter.splitter-handle;
+}
+
+.tk-splitter-handle-separator {
+  @include splitter.splitter-handle-separator;
+}
+
+.tk-splitter-handle-thumb {
+  @include splitter.splitter-handle-thumb;
+}
+
+.tk-splitter-handle-collapse-button {
+  @include splitter.splitter-handle-collapse-button;
 }
 
 .tk-flight-loader {
@@ -861,6 +1003,54 @@
 
 .tk-tree-view-group {
   @include tree-view.tree-view-group;
+}
+
+.tk-meter-group {
+  @include meter-group.meter-group;
+}
+
+.tk-meter-group-rail {
+  @include meter-group.meter-group-rail;
+}
+
+.tk-meter-group-segment {
+  @include meter-group.meter-group-segment;
+}
+
+.tk-meter-group-legend {
+  @include meter-group.meter-group-legend;
+}
+
+.tk-meter-group-legend-item {
+  @include meter-group.meter-group-legend-item;
+}
+
+.tk-meter-group-legend-marker {
+  @include meter-group.meter-group-legend-marker;
+}
+
+.tk-meter-group-cards {
+  @include meter-group.meter-group-cards;
+}
+
+.tk-meter-group-card {
+  @include meter-group.meter-group-card;
+}
+
+.tk-meter-group-card-label {
+  @include meter-group.meter-group-card-label;
+}
+
+.tk-meter-group-card-value {
+  @include meter-group.meter-group-card-value;
+}
+
+.tk-meter-group-card-unit {
+  @include meter-group.meter-group-card-unit;
+}
+
+.tk-meter-group-card-icon {
+  @include meter-group.meter-group-card-icon;
 }
 
 .tk-progress {
