@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState, type ElementType, type MouseEvent, type ReactNode } from 'react';
+import { type ElementType, type MouseEvent, type ReactNode } from 'react';
+import { StepperItem as SparStepperItem, StepperTrigger as SparStepperTrigger, useStepperContext as useSparStepperContext, useStepperItemIndex } from '@turkish-technology/spar';
 import { CheckIconOutlinedRounded } from '@takeoff-icons/react/check';
 import { CloseIconOutlinedRounded } from '@takeoff-icons/react/close';
 
@@ -7,52 +8,41 @@ import { useComponentTheme } from '../../provider';
 import { visuallyHidden } from '../../utils';
 
 import { StepperItemBase } from './base';
-import { StepperItemProvider, useStepperContext, useStepperItemIndex, type StepperItemContextValue } from './context';
+import { StepperItemProvider, useStepperContext } from './context';
 import type { StepperItemProps, StepperItemSlot } from './types';
+
+const ITEM_BOUNDARY = {};
 
 export const StepperItem = <T extends ElementType = 'li'>(props: StepperItemProps<T>) => {
   const theme = useComponentTheme('StepperItem');
   const slot = useSlots(StepperItemBase, theme, props);
-  const { active, mode, completedLabel, errorLabel, getStepStatus, registerStep, canSelectStep, selectStep, emitStepClick } = useStepperContext('Stepper.Item');
-  const { index } = useStepperItemIndex('Stepper.Item');
+  const { mode, completedLabel, errorLabel } = useStepperContext('Stepper.Item');
+  const { getStepState } = useSparStepperContext();
+  const index = useStepperItemIndex();
 
   const { rootAttrs, rest } = composeRootAttrs<StepperItemProps, StepperItemSlot>(StepperItemBase, props as StepperItemProps<'li'>, theme, {
-    stateAttrs: ({ error = false, disabled = false, isClickable = true }) => ({
-      'data-state': getStepStatus({ index }),
-      'data-error': error ? '' : undefined,
-      'data-disabled': disabled ? '' : undefined,
-      // The active step is excluded: pressing it re-emits `onStepClick` but
-      // can never change the selection, which is what this hook advertises.
-      'data-clickable': index !== active && canSelectStep(index, { error, disabled, isClickable }) ? '' : undefined,
-    }),
+    stateAttrs: ({ error = false, disabled = false, isClickable = true }) => {
+      const state = getStepState(index, { error, disabled, isClickable });
+      return {
+        'data-state': state.status,
+        'data-error': error ? '' : undefined,
+        'data-disabled': disabled ? '' : undefined,
+        // The active step is excluded: pressing it re-emits `onStepClick` but
+        // can never change the selection, which is what this hook advertises.
+        'data-clickable': !state.isActive && state.isSelectable ? '' : undefined,
+      };
+    },
   });
 
   const { error = false, disabled = false, isClickable = true, indicator, as, children, ref, ...nativeProps } = rest;
 
-  useEffect(() => registerStep(index, { error, disabled, isClickable }), [registerStep, index, error, disabled, isClickable]);
-
-  const status = getStepStatus({ index });
-  const selectable = canSelectStep(index, { error, disabled, isClickable });
-  const isActive = index === active;
-
-  // `aria-disabled` marks steps whose press cannot change the active step —
-  // except the active one: it already carries `aria-current="step"`, and
-  // announcing it disabled at the same time would contradict that.
-  const ariaDisabled = selectable || isActive ? undefined : true;
+  // Spar owns the step: selection gating, the press, `aria-current` /
+  // `aria-disabled`, the description link and focus order. The status here
+  // only picks the indicator glyph and the visually hidden status suffix.
+  const { status } = getStepState(index, { error, disabled, isClickable });
 
   // Empty root labels drop the suffix entirely.
   const statusLabel = error ? errorLabel : status === 'completed' ? completedLabel : undefined;
-
-  // Registered by Stepper.Description so the trigger only references an id
-  // that actually exists — a dangling `aria-describedby` is invalid ARIA.
-  const [descriptionId, setDescriptionId] = useState<string>();
-  const registerDescription = useCallback((id: string) => {
-    setDescriptionId(id);
-    return () => {
-      setDescriptionId(current => (current === id ? undefined : current));
-    };
-  }, []);
-  const itemContextValue = useMemo<StepperItemContextValue>(() => ({ registerDescription }), [registerDescription]);
 
   const triggerSlotAttrs = slot('trigger');
   const { onClick: triggerSlotOnClick, ...triggerAttrs } = triggerSlotAttrs as typeof triggerSlotAttrs & {
@@ -81,36 +71,18 @@ export const StepperItem = <T extends ElementType = 'li'>(props: StepperItemProp
     }
   }
 
-  const handleTriggerClick = (event: MouseEvent<HTMLButtonElement>) => {
-    triggerSlotOnClick?.(event);
-    if (event.defaultPrevented) return;
-    // The active step still emits `onStepClick` on re-press, but only while
-    // it is clickable — non-clickable steps stay silent in every state.
-    if (!selectable && !(isActive && isClickable)) return;
-    emitStepClick({ index, status });
-    selectStep(index);
-  };
-
   const Component = (as ?? 'li') as ElementType;
 
   return (
-    <StepperItemProvider value={itemContextValue}>
-      <Component {...nativeProps} {...rootAttrs} ref={ref}>
+    <StepperItemProvider value={ITEM_BOUNDARY}>
+      <SparStepperItem {...nativeProps} {...rootAttrs} as={Component} ref={ref} error={error} disabled={disabled} isClickable={isClickable}>
         {mode !== 'compact' && <span aria-hidden="true" {...railAttrs} />}
-        <button
-          {...triggerAttrs}
-          // Locked after the spread (like Chip's remove button): a slotProps
-          // override must not be able to turn the trigger into a form
-          // submitter, silently drop it from the tab/arrow-key order, or
-          // sever its link to the active state / registered description.
-          type="button"
-          disabled={disabled}
-          onClick={handleTriggerClick}
-          aria-current={isActive ? 'step' : undefined}
-          aria-disabled={ariaDisabled}
-          aria-describedby={descriptionId}
-          tabIndex={isClickable ? undefined : -1}
-        >
+        {/* Spar locks type, disabled, aria-current, aria-disabled,
+            aria-describedby and tabIndex after the spread, so a slotProps
+            override cannot turn the trigger into a form submitter, drop it
+            from the tab/arrow-key order, or sever its link to the active
+            state / registered description. */}
+        <SparStepperTrigger {...triggerAttrs} onClick={triggerSlotOnClick}>
           <span aria-hidden="true" {...indicatorAttrs}>
             {indicatorContent}
           </span>
@@ -118,8 +90,8 @@ export const StepperItem = <T extends ElementType = 'li'>(props: StepperItemProp
           {/* The separator lives inside the text: accessible-name computation
               may join adjacent inline elements without whitespace. */}
           {statusLabel ? <span style={visuallyHidden}>{`, ${statusLabel}`}</span> : null}
-        </button>
-      </Component>
+        </SparStepperTrigger>
+      </SparStepperItem>
     </StepperItemProvider>
   );
 };

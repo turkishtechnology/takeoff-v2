@@ -1,11 +1,10 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionContent } from '../index';
 
 // Extend Jest matchers
-expect.extend(toHaveNoViolations);
 
 // Test setup helpers
 const BasicAccordion = ({ multiple = false, orientation = 'vertical', children, ...rest }: Partial<React.ComponentProps<typeof Accordion>> = {}) => (
@@ -46,7 +45,7 @@ const BasicAccordion = ({ multiple = false, orientation = 'vertical', children, 
 describe('Accordion Accessibility', () => {
   beforeAll(() => {
     // Mock getBoundingClientRect for focus management tests
-    Element.prototype.getBoundingClientRect = jest.fn(() => ({
+    Element.prototype.getBoundingClientRect = vi.fn(() => ({
       bottom: 0,
       height: 0,
       left: 0,
@@ -60,7 +59,7 @@ describe('Accordion Accessibility', () => {
   });
 
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('ARIA Compliance', () => {

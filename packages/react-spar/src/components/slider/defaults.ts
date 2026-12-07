@@ -19,10 +19,6 @@ export const DEFAULT_STEP = 1;
 // silently changes the fallback range. Mirrors Progress's DEFAULT_RANGE.
 export const DEFAULT_SPAN = 100;
 
-// PageUp/PageDown move by this multiple of `step`, the conventional coarse
-// increment from the APG slider pattern.
-export const PAGE_STEP_MULTIPLIER = 10;
-
 // Ticks are one DOM node per step, so a fine step over a wide range can
 // explode the tree (0–100 @ step 0.1 = 1001 nodes). Past this count the ticks
 // are dropped with a dev-only warning rather than silently hanging the page.
@@ -31,8 +27,3 @@ export const MAX_TICKS = 100;
 // Joins the two readouts of a range slider in `Slider.Value`. An en dash (not
 // a hyphen) is the typographic convention for a numeric span.
 export const RANGE_VALUE_SEPARATOR = ' – ';
-
-// Accessible names for a two-handle range, where minimum/maximum reads better
-// than a position. Ranges with more handles fall back to a positional name —
-// see `thumbLabel` in helpers.
-export const RANGE_THUMB_LABELS = ['Minimum', 'Maximum'] as const;

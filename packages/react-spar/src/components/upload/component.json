@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "actions",
   "summary": "Selecting and validating files with browse, drag-and-drop, and a list.",
+  "since": "0.4.0",
   "skillHint": "file control: browse trigger, dropzone, per-file list"
 }

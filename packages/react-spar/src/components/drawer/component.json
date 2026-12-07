@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "content",
-  "summary": "Showing navigation, filters, or details over the current page."
+  "summary": "Showing navigation, filters, or details over the current page.",
+  "since": "0.1.0"
 }

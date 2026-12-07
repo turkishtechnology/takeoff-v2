@@ -16,9 +16,9 @@ describe('DropdownMenu Integration', () => {
 
   describe('Real-world User Workflows', () => {
     it('should handle complete file menu workflow', async () => {
-      const onNewFile = jest.fn();
-      const onOpenFile = jest.fn();
-      const onSaveFile = jest.fn();
+      const onNewFile = vi.fn();
+      const onOpenFile = vi.fn();
+      const onSaveFile = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -48,9 +48,9 @@ describe('DropdownMenu Integration', () => {
     });
 
     it('should handle context menu workflow', async () => {
-      const onCopy = jest.fn();
-      const onPaste = jest.fn();
-      const onDelete = jest.fn();
+      const onCopy = vi.fn();
+      const onPaste = vi.fn();
+      const onDelete = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -89,7 +89,7 @@ describe('DropdownMenu Integration', () => {
 
   describe('Edge Cases and Error Handling', () => {
     it('should keep state consistent during rapid open/close interactions', async () => {
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -115,7 +115,7 @@ describe('DropdownMenu Integration', () => {
     });
 
     it('should handle keyboard and mouse interactions together', async () => {
-      const onSelect = jest.fn();
+      const onSelect = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -232,8 +232,8 @@ describe('DropdownMenu Integration', () => {
     });
 
     it('should handle multiple dropdowns on same page', async () => {
-      const onSelect1 = jest.fn();
-      const onSelect2 = jest.fn();
+      const onSelect1 = vi.fn();
+      const onSelect2 = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -298,6 +298,6 @@ describe('DropdownMenu Integration', () => {
   });
 
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 });

@@ -11,7 +11,7 @@ describe('Switch', () => {
 
   it('toggles internal state in uncontrolled mode and fires onChange', async () => {
     const user = userEvent.setup();
-    const handleChange = jest.fn();
+    const handleChange = vi.fn();
 
     render(<Switch onChange={handleChange}>Toggle me</Switch>);
 
@@ -27,7 +27,7 @@ describe('Switch', () => {
 
   it('behaves as controlled when checked prop is provided', async () => {
     const user = userEvent.setup();
-    const handleChange = jest.fn();
+    const handleChange = vi.fn();
 
     const { rerender } = render(
       <Switch checked={false} onChange={handleChange}>
@@ -52,7 +52,7 @@ describe('Switch', () => {
 
   it('supports Space and Enter keyboard activation, but ignores other keys', async () => {
     const user = userEvent.setup();
-    const handleChange = jest.fn();
+    const handleChange = vi.fn();
 
     render(<Switch onChange={handleChange}>Keyboard switch</Switch>);
 
@@ -70,8 +70,8 @@ describe('Switch', () => {
 
   it('prevents state changes when disabled or readOnly', async () => {
     const user = userEvent.setup();
-    const disabledChange = jest.fn();
-    const readonlyChange = jest.fn();
+    const disabledChange = vi.fn();
+    const readonlyChange = vi.fn();
 
     render(
       <>
@@ -99,7 +99,7 @@ describe('Switch', () => {
 
   it('syncs form submission value when name is provided', async () => {
     const user = userEvent.setup();
-    const handleSubmit = jest.fn();
+    const handleSubmit = vi.fn();
 
     render(
       <form

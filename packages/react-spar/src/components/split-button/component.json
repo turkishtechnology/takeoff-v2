@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "actions",
   "summary": "A main action joined to a menu of related actions.",
+  "since": "0.9.0",
   "skillHint": "main action joined to a menu of related actions"
 }

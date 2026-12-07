@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "actions",
-  "summary": "Choosing from a keyboard-accessible list with typeahead."
+  "summary": "Choosing from a keyboard-accessible list with typeahead.",
+  "since": "0.1.0"
 }

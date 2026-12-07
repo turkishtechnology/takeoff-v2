@@ -123,7 +123,7 @@ describe('Label Integration', () => {
 
   it('stops internal delegation when user onClick prevents default', async () => {
     const user = userEvent.setup();
-    const handleClick = jest.fn((event: React.MouseEvent<Element>) => event.preventDefault());
+    const handleClick = vi.fn((event: React.MouseEvent<Element>) => event.preventDefault());
 
     render(
       <div>
@@ -144,7 +144,7 @@ describe('Label Integration', () => {
 
   it('is a no-op when htmlFor target does not exist', async () => {
     const user = userEvent.setup();
-    const handleClick = jest.fn();
+    const handleClick = vi.fn();
 
     render(
       <div>

@@ -1,9 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Header, HeaderMenuToggle, HeaderNav, HeaderNavLink } from '../index';
-
-expect.extend(toHaveNoViolations);
 
 describe('Header accessibility', () => {
   it('has no a11y violations with the menu closed and open', async () => {

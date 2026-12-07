@@ -1,0 +1,46 @@
+name: Docs quality
+
+# Lighthouse CI over a few representative docs pages. The accessibility
+# category is axe-core based, so this also covers the axe scan. Every
+# assertion is "warn": this job reports, it never blocks a merge, and it is
+# not part of the required `ci` check. Tighten to "error" once the baseline
+# is clean.
+
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - "apps/docs/**"
+      - "packages/**"
+      - "lighthouserc.json"
+      - ".github/workflows/docs-quality.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TURBO_CACHE_DIR: .turbo/cache
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Lighthouse (docs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+        with:
+          turbo-cache-key: docs-quality
+
+      - name: Build docs
+        run: pnpm turbo build --filter=docs
+
+      # Not uploading to temporary-public-storage from CI would lose the report
+      # links, but it publishes the page content: the docs are public anyway.
+      - name: Lighthouse CI
+        run: pnpm dlx @lhci/cli@0.15.x autorun --config=lighthouserc.json

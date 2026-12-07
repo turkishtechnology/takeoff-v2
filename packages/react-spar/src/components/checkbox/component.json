@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "actions",
-  "summary": "Selecting multiple options or representing a mixed state."
+  "summary": "Selecting multiple options or representing a mixed state.",
+  "since": "0.1.0"
 }

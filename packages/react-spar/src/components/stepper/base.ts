@@ -2,11 +2,10 @@ import { createComponentBase } from '../../core';
 
 import type { StepperDescriptionProps, StepperItemProps, StepperItemSlot, StepperProps, StepperTitleProps } from './types';
 
-// @archetype react-enhancement — Spar ships no Stepper primitive (same
-// no-upstream situation as Table and Input.Chips). The wrapper owns the
-// active-step state, the step registry, and the DOM anatomy; if a Spar
-// Stepper primitive lands upstream, these parts must migrate to Inherited
-// in the same release (composition-archetype rule 3).
+// @archetype inherited — wraps SparStepper. Spar owns the active-step state
+// (controlled/uncontrolled), the step registry, linear selection gating and
+// arrow-key focus movement; the wrapper adds the `tk-*` classes, the data-*
+// styling hooks and the visual props.
 //
 // One-off data-* justification (data-attribute-vocabulary.md rule 10):
 // - `data-linear` / `data-reverse` (Semantic, root): presence flags for the
@@ -17,11 +16,13 @@ export const StepperBase = createComponentBase<StepperProps, 'root'>({
   classes: { root: 'tk-stepper' },
 });
 
-// @archetype react-enhancement — no upstream part. The <li> is the position
-// anchor for the rail; the inner `trigger` <button> owns interaction and the
-// accessible name (from Title/Description text). `rail` and `indicator` are
-// decorative internal slots (aria-hidden); the indicator's default glyph is
-// status-driven and the empty basic-mode indicator is painted by the recipe.
+// @archetype inherited — root wraps SparStepperItem, `trigger` wraps
+// SparStepperTrigger (Spar owns the press, aria-current / aria-disabled,
+// aria-describedby and the tab order). The <li> is the position anchor for
+// the rail. `rail`, `indicator` and `content` are react-enhancement:
+// decorative / layout slots with no upstream part (`rail` and `indicator` are
+// aria-hidden); the indicator's default glyph is status-driven and the empty
+// basic-mode indicator is painted by the recipe.
 export const StepperItemBase = createComponentBase<StepperItemProps, StepperItemSlot>({
   name: 'StepperItem',
   slots: ['root', 'trigger', 'rail', 'indicator', 'content'] as const,
@@ -41,7 +42,8 @@ export const StepperTitleBase = createComponentBase<StepperTitleProps, 'root'>({
   classes: { root: 'tk-stepper-title' },
 });
 
-// @archetype react-enhancement — no upstream part; canonical step description node.
+// @archetype inherited — wraps SparStepperDescription (id registration with
+// the trigger's aria-describedby, aria-hidden).
 export const StepperDescriptionBase = createComponentBase<StepperDescriptionProps, 'root'>({
   name: 'StepperDescription',
   slots: ['root'] as const,

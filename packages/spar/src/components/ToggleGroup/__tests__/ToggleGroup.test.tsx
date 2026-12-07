@@ -50,7 +50,7 @@ describe('ToggleGroup', () => {
     });
 
     it('throws a descriptive error for an item outside a group', () => {
-      const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
       expect(() => render(<ToggleGroupItem value="x">X</ToggleGroupItem>)).toThrow('ToggleGroupItem must be used within a ToggleGroup');
       spy.mockRestore();
     });
@@ -66,7 +66,7 @@ describe('ToggleGroup', () => {
   describe('single selection', () => {
     it('presses one item at a time and reports a string', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Group defaultValue="left" onValueChange={onValueChange} />);
 
       expect(button('Left')).toHaveAttribute('aria-pressed', 'true');
@@ -79,7 +79,7 @@ describe('ToggleGroup', () => {
 
     it('releases the pressed item and reports an empty string', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Group defaultValue="left" onValueChange={onValueChange} />);
 
       await user.click(button('Left'));
@@ -89,7 +89,7 @@ describe('ToggleGroup', () => {
 
     it('keeps the pressed item when deselectable is false', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Group defaultValue="left" deselectable={false} onValueChange={onValueChange} />);
 
       await user.click(button('Left'));
@@ -112,7 +112,7 @@ describe('ToggleGroup', () => {
   describe('multiple selection', () => {
     it('toggles items independently and reports an array', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Group multiple defaultValue={['left']} onValueChange={onValueChange} />);
 
       await user.click(button('Right'));
@@ -133,7 +133,7 @@ describe('ToggleGroup', () => {
 
     it('starts empty without a value', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Group multiple onValueChange={onValueChange} />);
       await user.click(button('Center'));
       expect(onValueChange).toHaveBeenLastCalledWith(['center']);
@@ -143,7 +143,7 @@ describe('ToggleGroup', () => {
   describe('controlled', () => {
     it('follows the value prop and reports requested changes', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       const { rerender } = render(<Group value="left" onValueChange={onValueChange} />);
 
       await user.click(button('Right'));
@@ -175,7 +175,7 @@ describe('ToggleGroup', () => {
   describe('disabled', () => {
     it('blocks every item when the group is disabled', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Group disabled onValueChange={onValueChange} />);
       expect(button('Left')).toBeDisabled();
       await user.click(button('Left'));
@@ -184,7 +184,7 @@ describe('ToggleGroup', () => {
 
     it('blocks a disabled item only', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Group itemDisabled="center" onValueChange={onValueChange} />);
       expect(button('Center')).toBeDisabled();
       expect(button('Center')).toHaveAttribute('tabindex', '-1');
@@ -225,7 +225,7 @@ describe('ToggleGroup', () => {
 
     it('moves focus with Left/Right, wraps, skips disabled items and does not press', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Group itemDisabled="center" onValueChange={onValueChange} />);
 
       await user.tab();
@@ -260,7 +260,7 @@ describe('ToggleGroup', () => {
 
     it('presses the focused item with Space and Enter', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Group multiple onValueChange={onValueChange} />);
       await user.tab();
       await user.keyboard(' ');
@@ -288,7 +288,7 @@ describe('ToggleGroup', () => {
 
     it('ignores navigation while disabled and for unrelated keys', async () => {
       const user = userEvent.setup();
-      const onKeyDown = jest.fn();
+      const onKeyDown = vi.fn();
       render(<Group onKeyDown={onKeyDown} />);
       await user.tab();
       await user.keyboard('a');
@@ -298,8 +298,8 @@ describe('ToggleGroup', () => {
 
     it('resets the tab stop when focus leaves the group and composes onBlur / onFocus', async () => {
       const user = userEvent.setup();
-      const onBlur = jest.fn();
-      const onFocus = jest.fn();
+      const onBlur = vi.fn();
+      const onFocus = vi.fn();
       render(
         <>
           <ToggleGroup aria-label="Alignment" defaultValue="left" onBlur={onBlur}>

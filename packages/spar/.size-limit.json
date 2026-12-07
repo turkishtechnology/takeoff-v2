@@ -2,13 +2,13 @@
   {
     "name": "@turkish-technology/spar (ESM)",
     "path": "dist/index.esm.js",
-    "limit": "50 KB",
+    "limit": "64 kB",
     "gzip": true
   },
   {
     "name": "@turkish-technology/spar (CJS)",
     "path": "dist/index.cjs",
-    "limit": "50 KB",
+    "limit": "64 kB",
     "gzip": true
   }
 ]

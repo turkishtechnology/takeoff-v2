@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "content",
-  "summary": "Handling focused forms, confirmations, and blocking decisions."
+  "summary": "Handling focused forms, confirmations, and blocking decisions.",
+  "since": "0.2.0"
 }

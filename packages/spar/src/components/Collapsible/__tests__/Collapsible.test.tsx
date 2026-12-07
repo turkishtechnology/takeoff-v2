@@ -5,7 +5,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger, useCollapsibleCont
 describe('Collapsible', () => {
   it('starts closed by default and toggles in uncontrolled mode', async () => {
     const user = userEvent.setup();
-    const handleOpenChange = jest.fn();
+    const handleOpenChange = vi.fn();
 
     render(
       <Collapsible onOpenChange={handleOpenChange}>
@@ -42,7 +42,7 @@ describe('Collapsible', () => {
 
   it('works in controlled mode without internal state mutation', async () => {
     const user = userEvent.setup();
-    const handleOpenChange = jest.fn();
+    const handleOpenChange = vi.fn();
 
     const { rerender } = render(
       <Collapsible open={false} onOpenChange={handleOpenChange}>
@@ -72,7 +72,7 @@ describe('Collapsible', () => {
 
   it('prevents state changes when disabled', async () => {
     const user = userEvent.setup();
-    const handleOpenChange = jest.fn();
+    const handleOpenChange = vi.fn();
 
     render(
       <Collapsible disabled onOpenChange={handleOpenChange}>
@@ -129,7 +129,7 @@ describe('Collapsible', () => {
       return null;
     };
 
-    const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
     expect(() => render(<OutsideContextConsumer />)).toThrow('Collapsible components must be used within a Collapsible');
 

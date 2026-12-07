@@ -80,7 +80,7 @@ describe('Header', () => {
   describe('menu toggle', () => {
     it('toggles the menu (uncontrolled) and wires aria-expanded / aria-controls', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       renderHeader({ onOpenChange });
       const toggle = screen.getByRole('button', { name: 'Menu' });
 
@@ -110,7 +110,7 @@ describe('Header', () => {
 
     it('follows the controlled open prop', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       const { rerender } = render(
         <Header open={false} onOpenChange={onOpenChange}>
           <HeaderMenuToggle aria-label="Menu" />
@@ -159,8 +159,8 @@ describe('Header', () => {
 
     it('runs a consumer onClick first and skips the toggle on preventDefault', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
-      const onClick = jest.fn((event: { preventDefault: () => void }) => event.preventDefault());
+      const onOpenChange = vi.fn();
+      const onClick = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
       render(
         <Header onOpenChange={onOpenChange}>
           <HeaderMenuToggle aria-label="Menu" onClick={onClick} />
@@ -212,7 +212,7 @@ describe('Header', () => {
 
     it('ignores Escape while closed and other keys while open', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       renderHeader({ onOpenChange });
       screen.getByRole('link', { name: 'Home' }).focus();
       await user.keyboard('{Escape}');
@@ -227,7 +227,7 @@ describe('Header', () => {
 
     it('keeps the menu open when the consumer onKeyDown prevents Escape', async () => {
       const user = userEvent.setup();
-      const onKeyDown = jest.fn((event: { preventDefault: () => void }) => event.preventDefault());
+      const onKeyDown = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
       renderHeader({ defaultOpen: true, onKeyDown });
       screen.getByRole('link', { name: 'Home' }).focus();
       await user.keyboard('{Escape}');
@@ -254,8 +254,8 @@ describe('Header', () => {
     it('closes when a link is pressed while open, after the consumer onClick', async () => {
       const user = userEvent.setup();
       const calls: string[] = [];
-      const onOpenChange = jest.fn(() => calls.push('change'));
-      const onClick = jest.fn(() => calls.push('click'));
+      const onOpenChange = vi.fn(() => calls.push('change'));
+      const onClick = vi.fn(() => calls.push('click'));
       render(
         <Header defaultOpen onOpenChange={onOpenChange}>
           <HeaderNav aria-label="Main">
@@ -272,7 +272,7 @@ describe('Header', () => {
 
     it('does not report a change when a link is pressed while closed', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       render(
         <Header onOpenChange={onOpenChange}>
           <HeaderNav aria-label="Main">
@@ -288,7 +288,7 @@ describe('Header', () => {
 
     it('closes the menu when a link onClick prevents default (router links)', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       render(
         <Header defaultOpen onOpenChange={onOpenChange}>
           <HeaderNav aria-label="Main">
@@ -327,7 +327,7 @@ describe('Header', () => {
   });
 
   it('throws when a part renders outside Header', () => {
-    const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<HeaderNav />)).toThrow('Header components must be used within a Header');
     spy.mockRestore();
   });

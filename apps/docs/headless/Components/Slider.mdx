@@ -1,0 +1,131 @@
+---
+title: Slider
+description:
+  Headless slider primitives following the WAI-ARIA slider pattern - single or
+  range values, step snapping, keyboard and pointer dragging, thumb crossing and
+  form submission.
+---
+
+import LiveCode from '@site/src/components/headless/LiveCode';
+
+# Slider
+
+A headless, accessible slider. Spar owns the value (single or range, controlled
+or uncontrolled), step snapping, the keyboard model, pointer dragging, thumb
+crossing, the `Field` wiring and the hidden form inputs; you position the thumbs
+with the values from `useSliderContext()`. Spar adds no `data-*` attributes and
+no styles.
+
+## Live Demo
+
+<LiveCode
+  code={`function SliderDemo() {
+  const [value, setValue] = React.useState(40);
+  return (
+    <Slider.Root aria-label='Volume' value={value} onValueChange={setValue} className='slider-demo'>
+      <Slider.Track className='slider-track'>
+        <Slider.Thumb className='slider-thumb' style={{ insetInlineStart: value + '%' }} />
+      </Slider.Track>
+      <output>{value}</output>
+    </Slider.Root>
+  );
+}`}
+  cssCode={`.slider-demo { width: 240px; padding: 16px 0; }
+.slider-demo .slider-track { position: relative; height: 4px; border-radius: 2px; background: #c0c4cc; }
+.slider-demo .slider-thumb { position: absolute; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: #222530; translate: -50% -50%; }`}
+/>
+
+## Features
+
+- Single value or `range` (two or more ascending thumbs).
+- `min` / `max` / `step` with fallbacks for invalid bounds; values snap to the
+  grid without float dust.
+- Arrow keys, PageUp / PageDown (10 steps), Home / End.
+- Press the track to seek the nearest movable thumb and keep dragging it; a
+  thumb grab never jumps the value. A dragged thumb crossing its neighbour swaps
+  with it, unless `minDistance` or a disabled neighbour blocks it.
+- `onValueChange` on every change, `onValueChangeEnd` once per settled
+  interaction.
+- Inside a `Field`: label, description / error, `disabled`, `readOnly`,
+  `invalid`, `required`.
+- `name` submits hidden inputs: `name`, or `name-min` / `name-max` (`name-1`,
+  `name-2`, … past two thumbs). A disabled slider submits nothing.
+
+## Import
+
+```tsx
+import { Slider, useSliderContext } from '@turkish-technology/spar';
+// or: import { Slider } from '@turkish-technology/spar/slider';
+```
+
+## Anatomy
+
+```tsx
+<Slider.Root>
+  <Slider.Track>
+    <Slider.Thumb index={0} />
+  </Slider.Track>
+</Slider.Root>
+```
+
+Position a thumb with `useSliderContext()`: its percentage is
+`((values[index] - bounds.min) * 100) / (bounds.max - bounds.min)`.
+
+## API Reference
+
+### Slider / Slider.Root
+
+| Name                | Type                                  | Default        | Description                                         |
+| ------------------- | ------------------------------------- | -------------- | --------------------------------------------------- |
+| `min?`              | `number`                              | `0`            | Lowest value                                        |
+| `max?`              | `number`                              | `100`          | Highest value; at or below `min` falls back to +100 |
+| `step?`             | `number`                              | `1`            | Granularity                                         |
+| `range?`            | `boolean`                             | `false`        | Array value, one thumb per entry                    |
+| `value?`            | `number \| number[]`                  | —              | Controlled value                                    |
+| `defaultValue?`     | `number \| number[]`                  | `min`          | Initial value (`[min, max]` in range mode)          |
+| `onValueChange?`    | `(value: number \| number[]) => void` | —              | Every change                                        |
+| `onValueChangeEnd?` | `(value: number \| number[]) => void` | —              | Once per settled interaction                        |
+| `minDistance?`      | `number`                              | `0`            | Gap kept between range thumbs; turns crossing off   |
+| `orientation?`      | `'horizontal' \| 'vertical'`          | `'horizontal'` | Pointer axis; a vertical rail runs bottom to top    |
+| `disabled?`         | `boolean`                             | from `Field`   | Disables every thumb                                |
+| `readOnly?`         | `boolean`                             | from `Field`   | Shows the value, commits nothing                    |
+| `invalid?`          | `boolean`                             | from `Field`   | `aria-invalid` on the thumbs                        |
+| `required?`         | `boolean`                             | from `Field`   | `aria-required` on the thumbs                       |
+| `formatValue?`      | `(value: number) => string`           | —              | Sets `aria-valuetext`                               |
+| `name?` / `form?`   | `string`                              | —              | Hidden form inputs                                  |
+
+A range root renders `role="group"` named by its `aria-label` /
+`aria-labelledby` or the Field label. A single slider moves its `aria-label` /
+`aria-labelledby` to the thumb.
+
+### Slider.Track
+
+The rail. Press-to-seek; measured to map pointer coordinates.
+
+### Slider.Thumb
+
+| Name        | Type      | Default | Description                                 |
+| ----------- | --------- | ------- | ------------------------------------------- |
+| `index?`    | `number`  | `0`     | Which value this thumb shows                |
+| `disabled?` | `boolean` | `false` | Disables this handle; a wall for neighbours |
+
+Renders `role="slider"` with `aria-valuemin` / `aria-valuemax` bounded by its
+neighbours, `aria-valuenow`, `aria-orientation` and the state attributes. Range
+thumbs are named Minimum / Maximum (Value N past two). The first thumb takes the
+Field id.
+
+### useSliderContext()
+
+Returns `values`, `bounds`, `range`, `orientation`, `disabled`, `readOnly`,
+`invalid`, `required`, `draggingIndex`, `minDistance` and the actions.
+
+## Keyboard Interactions
+
+| Key                       | Action                 |
+| ------------------------- | ---------------------- |
+| `ArrowRight` / `ArrowUp`  | Increase by one step   |
+| `ArrowLeft` / `ArrowDown` | Decrease by one step   |
+| `PageUp`                  | Increase by ten steps  |
+| `PageDown`                | Decrease by ten steps  |
+| `Home`                    | Minimum (or neighbour) |
+| `End`                     | Maximum (or neighbour) |

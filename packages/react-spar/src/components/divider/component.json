@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "content",
-  "summary": "Separating content sections with an optional aligned label."
+  "summary": "Separating content sections with an optional aligned label.",
+  "since": "0.3.0"
 }
