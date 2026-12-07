@@ -1,7 +1,7 @@
 import type { ElementType } from 'react';
 import { ToggleGroupItem as SparToggleGroupItem, type ToggleGroupItemProps as SparToggleGroupItemProps } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs, isRenderableNode } from '../../core';
+import { useSlots, composeRootAttrs, isRenderableNode } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { ToggleButtonGroupItemBase } from './base';
@@ -10,6 +10,7 @@ import type { ToggleButtonGroupItemProps, ToggleButtonGroupItemSlot } from './ty
 
 export const ToggleButtonGroupItem = <T extends ElementType = 'button'>(props: ToggleButtonGroupItemProps<T>) => {
   const theme = useComponentTheme('ToggleButtonGroupItem');
+  const slot = useSlots(ToggleButtonGroupItemBase, theme, props);
   const group = useToggleButtonGroupOwnContext('ToggleButtonGroup.Item');
 
   // The group's visual props are duplicated onto each item (Radio / Accordion
@@ -31,14 +32,8 @@ export const ToggleButtonGroupItem = <T extends ElementType = 'button'>(props: T
 
   const { size: _size, variant: _variant, appearance: _appearance, startContent, endContent, children, ref, ...sparProps } = rest;
 
-  const slotOptions = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-  const contentSlotAttrs = buildSlotAttrs(ToggleButtonGroupItemBase.getSlotProps('content'), 'content' as ToggleButtonGroupItemSlot, slotOptions);
-  const labelSlotAttrs = buildSlotAttrs(ToggleButtonGroupItemBase.getSlotProps('label'), 'label' as ToggleButtonGroupItemSlot, slotOptions);
+  const contentSlotAttrs = slot('content');
+  const labelSlotAttrs = slot('label');
 
   return (
     <SparToggleGroupItem {...(sparProps as unknown as SparToggleGroupItemProps)} {...rootAttrs} ref={ref}>

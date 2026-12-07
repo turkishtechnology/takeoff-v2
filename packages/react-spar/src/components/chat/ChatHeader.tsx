@@ -2,13 +2,12 @@ import type { ElementType, ReactNode, Ref } from 'react';
 
 import { ArrowLeftIconOutlinedRounded } from '@takeoff-icons/react/arrow-left';
 
-import { composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { Button } from '../button';
 
 import { ChatHeaderBase } from './base';
 import { useChatContext } from './context';
-import { slotAttrsFor } from './helpers';
 import type { ChatHeaderOwnProps, ChatHeaderProps } from './types';
 
 type ChatHeaderResolvedProps = Omit<ChatHeaderOwnProps, 'classNames' | 'slotProps'> & {
@@ -23,7 +22,7 @@ export const ChatHeader = <T extends ElementType = 'div'>(props: ChatHeaderProps
 
   const { rootAttrs, rest } = composeRootAttrs(ChatHeaderBase, props as ChatHeaderProps<'div'>, theme);
   const { as, children, ref, ...nativeProps } = rest as ChatHeaderResolvedProps;
-  const slot = slotAttrsFor(ChatHeaderBase, theme, props);
+  const slot = useSlots(ChatHeaderBase, theme, props);
 
   const Component = (as ?? 'div') as ElementType;
 

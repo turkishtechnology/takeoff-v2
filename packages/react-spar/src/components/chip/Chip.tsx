@@ -1,7 +1,7 @@
 import { useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { CloseIconOutlinedRounded } from '@takeoff-icons/react/close';
 
-import { buildSlotAttrs, composeRootAttrs, isRenderableNode } from '../../core';
+import { useSlots, composeRootAttrs, isRenderableNode } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { ChipBase } from './base';
@@ -10,6 +10,7 @@ import type { ChipProps, ChipSlot } from './types';
 
 export const Chip = (props: ChipProps) => {
   const theme = useComponentTheme('Chip');
+  const slot = useSlots(ChipBase, theme, props);
   const [dismissed, setDismissed] = useState(false);
 
   const { rootAttrs, rest } = composeRootAttrs<ChipProps, ChipSlot>(ChipBase, props, theme, {
@@ -56,19 +57,9 @@ export const Chip = (props: ChipProps) => {
     ...nativeProps
   } = rest;
 
-  const labelSlotAttrs = buildSlotAttrs(ChipBase.getSlotProps('label'), 'label' as ChipSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const labelSlotAttrs = slot('label');
 
-  const removeSlotAttrs = buildSlotAttrs(ChipBase.getSlotProps('remove'), 'remove' as ChipSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const removeSlotAttrs = slot('remove');
   const { onClick: removeSlotOnClick, ...removeButtonAttrs } = removeSlotAttrs as typeof removeSlotAttrs & {
     onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   };

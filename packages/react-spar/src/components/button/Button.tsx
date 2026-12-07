@@ -1,7 +1,7 @@
 import type { ElementType } from 'react';
 import { Button as SparButton, type ButtonProps as SparButtonProps } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs, isRenderableNode } from '../../core';
+import { useSlots, composeRootAttrs, isRenderableNode } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { ButtonBase } from './base';
@@ -10,6 +10,7 @@ import type { ButtonProps, ButtonSlot } from './types';
 
 export const Button = <T extends ElementType = 'button'>(props: ButtonProps<T>) => {
   const theme = useComponentTheme('Button');
+  const slot = useSlots(ButtonBase, theme, props);
 
   const { rootAttrs, rest } = composeRootAttrs<ButtonProps, ButtonSlot>(ButtonBase, props as ButtonProps<'button'>, theme, {
     // `data-disabled` / `data-loading` are also emitted by Spar's Button, with
@@ -56,26 +57,11 @@ export const Button = <T extends ElementType = 'button'>(props: ButtonProps<T>) 
   // drops `href` from `as="a"`, alongside `aria-disabled`, `tabIndex` and
   // Enter/Space blocking. The wrapper adds nothing on top.
 
-  const contentSlotAttrs = buildSlotAttrs(ButtonBase.getSlotProps('content'), 'content' as ButtonSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const contentSlotAttrs = slot('content');
 
-  const labelSlotAttrs = buildSlotAttrs(ButtonBase.getSlotProps('label'), 'label' as ButtonSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const labelSlotAttrs = slot('label');
 
-  const spinnerSlotAttrs = buildSlotAttrs(ButtonBase.getSlotProps('spinner'), 'spinner' as ButtonSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const spinnerSlotAttrs = slot('spinner');
 
   return (
     <SparButton {...(sparProps as unknown as SparButtonProps)} disabled={disabled} isLoading={loading} isPressed={pressed} ref={ref} {...rootAttrs}>

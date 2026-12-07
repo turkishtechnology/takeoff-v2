@@ -1,7 +1,7 @@
 import type { ElementType } from 'react';
 import { RadioItem as SparRadioItem, useRadioContext } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { formatLabel } from '../../utils';
 
@@ -23,6 +23,7 @@ const padScore = (score: number): string => String(score).padStart(2, '0');
 
 export const RatingItem = <T extends ElementType = 'span'>(props: RatingItemProps<T>) => {
   const theme = useComponentTheme('RatingItem');
+  const slot = useSlots(RatingItemBase, theme, props);
   const { type, max, showValue, itemLabel } = useRatingContext('Rating.Item');
   // The group value lives in Spar; reading it back keeps a single source of
   // truth for controlled and uncontrolled roots alike.
@@ -42,23 +43,16 @@ export const RatingItem = <T extends ElementType = 'span'>(props: RatingItemProp
 
   const { 'value': _value, children, 'aria-label': ariaLabel, ref, ...sparProps } = rest;
 
-  const slotOptions = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-
   const content =
     typeof children === 'function'
       ? children({ value: itemValue, fill, isChecked })
       : (children ?? (
           <>
-            <span {...buildSlotAttrs(RatingItemBase.getSlotProps('icon'), 'icon', slotOptions)} aria-hidden="true">
+            <span {...slot('icon')} aria-hidden="true">
               {type === 'number' ? padScore(itemValue) : <RatingGlyph type={type} />}
             </span>
             {showValue && type !== 'number' && (
-              <span {...buildSlotAttrs(RatingItemBase.getSlotProps('value'), 'value', slotOptions)} aria-hidden="true">
+              <span {...slot('value')} aria-hidden="true">
                 {padScore(itemValue)}
               </span>
             )}

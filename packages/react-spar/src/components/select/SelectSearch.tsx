@@ -2,7 +2,7 @@ import type { ElementType } from 'react';
 import { SelectSearch as SparSelectSearch } from '@turkish-technology/spar';
 import { SearchIconOutlinedRounded } from '@takeoff-icons/react/search';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { SelectSearchBase } from './base';
@@ -20,19 +20,14 @@ import type { SelectSearchProps } from './types';
  */
 export const SelectSearch = <T extends ElementType = 'input'>(props: SelectSearchProps<T>) => {
   const theme = useComponentTheme('SelectSearch');
+  const slot = useSlots(SelectSearchBase, theme, props);
 
   const { rootAttrs, rest } = composeRootAttrs(SelectSearchBase, props as SelectSearchProps<'input'>, theme);
 
   const { 'aria-label': ariaLabel, placeholder, ref, ...spar } = rest;
 
-  const slotLayers = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-  const inputAttrs = buildSlotAttrs(SelectSearchBase.getSlotProps('input'), 'input', slotLayers);
-  const iconAttrs = buildSlotAttrs(SelectSearchBase.getSlotProps('icon'), 'icon', slotLayers);
+  const inputAttrs = slot('input');
+  const iconAttrs = slot('icon');
 
   // A blank override would leave the field nameless, so it falls back like
   // the other user-facing strings do.

@@ -1,6 +1,6 @@
 import type { ElementType } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { getStatusAttrs } from '../../utils';
 
@@ -29,6 +29,7 @@ const TakeoffPlane = () => (
 export const FlightLoader = <T extends ElementType = 'div'>(props: FlightLoaderProps<T>) => {
   const theme = useComponentTheme('FlightLoader');
   const resolvedProps = props as FlightLoaderProps<'div'>;
+  const slot = useSlots(FlightLoaderBase, theme, resolvedProps);
 
   const { rootAttrs, rest } = composeRootAttrs<FlightLoaderProps, FlightLoaderSlot>(FlightLoaderBase, resolvedProps, theme, {
     stateAttrs: ({ variant = DEFAULT_VARIANT }) => ({
@@ -39,14 +40,8 @@ export const FlightLoader = <T extends ElementType = 'div'>(props: FlightLoaderP
   const { as, variant = DEFAULT_VARIANT, children, ref, ...nativeProps } = rest;
   const Component = (as ?? 'div') as ElementType;
 
-  const slotLayers = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: resolvedProps.slotProps,
-    instanceClassNames: resolvedProps.classNames,
-  };
-  const sceneSlotAttrs = buildSlotAttrs(FlightLoaderBase.getSlotProps('scene'), 'scene' as FlightLoaderSlot, slotLayers);
-  const progressSlotAttrs = buildSlotAttrs(FlightLoaderBase.getSlotProps('progress'), 'progress' as FlightLoaderSlot, slotLayers);
+  const sceneSlotAttrs = slot('scene');
+  const progressSlotAttrs = slot('progress');
 
   return (
     <FlightLoaderProvider value={{ variant }}>

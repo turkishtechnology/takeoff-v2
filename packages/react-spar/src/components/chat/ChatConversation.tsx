@@ -1,13 +1,13 @@
 import type { ElementType, MouseEvent, Ref } from 'react';
 
-import { composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { formatLabel, visuallyHidden } from '../../utils';
 
 import { ChatConversationBase } from './base';
 import { ChatAvatar } from './ChatAvatar';
 import { useChatContext } from './context';
-import { formatListTime, slotAttrsFor, toTime } from './helpers';
+import { formatListTime, toTime } from './helpers';
 import type { ChatConversationOwnProps, ChatConversationProps } from './types';
 
 type ChatConversationResolvedProps = Omit<ChatConversationOwnProps, 'classNames' | 'slotProps'> & {
@@ -32,7 +32,7 @@ export const ChatConversation = <T extends ElementType = 'button'>(props: ChatCo
     }),
   });
   const { as, conversation: _conversation, ref, type, onClick, ...nativeProps } = rest as ChatConversationResolvedProps;
-  const slot = slotAttrsFor(ChatConversationBase, theme, props);
+  const slot = useSlots(ChatConversationBase, theme, props);
 
   const Component = (as ?? 'button') as ElementType;
   const isButton = Component === 'button';

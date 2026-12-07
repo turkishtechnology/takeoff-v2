@@ -76,18 +76,7 @@ export interface OnboardingProps
   // only the visual `type` and the `labels`.
   extends Pick<
     SparTourProps,
-    | 'id'
-    | 'open'
-    | 'defaultOpen'
-    | 'onOpenChange'
-    | 'active'
-    | 'defaultActive'
-    | 'onActiveChange'
-    | 'onFinish'
-    | 'modal'
-    | 'keyboardNavigation'
-    | 'closeOnEscape'
-    | 'children'
+    'id' | 'open' | 'defaultOpen' | 'onOpenChange' | 'active' | 'defaultActive' | 'onActiveChange' | 'onFinish' | 'modal' | 'keyboardNavigation' | 'closeOnEscape' | 'children'
   > {
   /**
    * Card surface for every step.

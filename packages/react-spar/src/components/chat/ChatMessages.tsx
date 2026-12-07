@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, ty
 
 import { ArrowBottomIconOutlinedRounded } from '@takeoff-icons/react/arrow-bottom';
 
-import { composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { formatLabel, visuallyHidden } from '../../utils';
 import { Button } from '../button';
@@ -11,7 +11,7 @@ import { ChatMessagesBase } from './base';
 import { ChatMessage } from './ChatMessage';
 import { ChatMessagesContext, ChatRowContext, useChatContext, type ObserveRow } from './context';
 import { LOAD_OLDER_THRESHOLD_PX, READ_VISIBILITY_THRESHOLD, STICK_THRESHOLD_PX } from './defaults';
-import { continuesGroup, formatDay, isSameDay, listNames, slotAttrsFor, toTime } from './helpers';
+import { continuesGroup, formatDay, isSameDay, listNames, toTime } from './helpers';
 import type { ChatMessage as ChatMessageData, ChatMessagesOwnProps, ChatMessagesProps } from './types';
 
 type ChatMessagesResolvedProps = Omit<ChatMessagesOwnProps, 'classNames' | 'slotProps'> & {
@@ -116,7 +116,7 @@ export const ChatMessages = <T extends ElementType = 'div'>(props: ChatMessagesP
 
   const { rootAttrs, rest } = composeRootAttrs(ChatMessagesBase, props as ChatMessagesProps<'div'>, theme);
   const { as, children, ref, ...nativeProps } = rest as ChatMessagesResolvedProps;
-  const slot = slotAttrsFor(ChatMessagesBase, theme, props);
+  const slot = useSlots(ChatMessagesBase, theme, props);
 
   const viewport = useRef<HTMLDivElement | null>(null);
   const content = useRef<HTMLDivElement | null>(null);

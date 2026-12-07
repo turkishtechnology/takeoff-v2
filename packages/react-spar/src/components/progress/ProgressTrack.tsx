@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { ProgressTrackBase } from './base';
@@ -11,6 +11,7 @@ import type { ProgressTrackProps } from './types';
 
 export const ProgressTrack = (props: ProgressTrackProps) => {
   const theme = useComponentTheme('ProgressTrack');
+  const slot = useSlots(ProgressTrackBase, theme, props);
   const { appearance } = useProgressContext('Progress.Track');
 
   const { rootAttrs, rest } = composeRootAttrs(ProgressTrackBase, props, theme, {
@@ -24,12 +25,7 @@ export const ProgressTrack = (props: ProgressTrackProps) => {
   // the ring <svg> drawing the rail circle (the arc indicator sits on it),
   // the linear one the rail <div> the fill indicator grows inside.
   if (appearance === 'circular') {
-    const railAttrs = buildSlotAttrs(ProgressTrackBase.getSlotProps('rail'), 'rail', {
-      themeSlotProps: theme?.slotProps,
-      themeClassNames: theme?.classNames,
-      instanceSlotProps: props.slotProps,
-      instanceClassNames: props.classNames,
-    });
+    const railAttrs = slot('rail');
 
     return (
       // The decorative role and the ring geometry are design-system

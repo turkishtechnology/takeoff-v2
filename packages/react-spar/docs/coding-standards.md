@@ -357,13 +357,13 @@ real React lifecycle/state/ref/effect reason has been approved.
 
 Single-slot wrappers (root, or a sub-component that only renders one owner node)
 go through `composeRootAttrs`. Multi-slot sub-components compose the root with
-`composeRootAttrs` and each additional slot with `buildSlotAttrs` at its own
-render site. Do not inline the `resolveProps` + slot-attr chain.
+`composeRootAttrs` and each additional slot through the `useSlots` hook at its
+own render site. Do not inline the `resolveProps` + slot-attr chain.
 
 ```tsx
 import { Primitive as SparPrimitive } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { MyComponentBase } from './base';
@@ -416,8 +416,8 @@ export const MyComponentPart = (props: MyComponentPartProps) => {
 
 MyComponentPart.displayName = 'MyComponent.Part';
 
-// Multi-slot sub-component: composeRootAttrs for the root slot, buildSlotAttrs
-// at each additional slot's render site.
+// Multi-slot sub-component: composeRootAttrs for the root slot, `slot(name)`
+// from useSlots at each additional slot's render site.
 export const MyComponentTrigger = (props: MyComponentTriggerProps) => {
   const theme = useComponentTheme('MyComponentTrigger');
   const { rootAttrs, rest } = composeRootAttrs(
@@ -425,20 +425,10 @@ export const MyComponentTrigger = (props: MyComponentTriggerProps) => {
     props,
     theme,
   );
+  const slot = useSlots(MyComponentTriggerBase, theme, props);
   const { children, icon, ref, ...spar } = rest;
 
-  const iconNode = icon != null && (
-    <span
-      {...buildSlotAttrs(MyComponentTriggerBase.getSlotProps('icon'), 'icon', {
-        themeSlotProps: theme?.slotProps,
-        themeClassNames: theme?.classNames,
-        instanceSlotProps: props.slotProps,
-        instanceClassNames: props.classNames,
-      })}
-    >
-      {icon}
-    </span>
-  );
+  const iconNode = icon != null && <span {...slot('icon')}>{icon}</span>;
 
   return (
     <SparPrimitiveTrigger {...spar} {...rootAttrs} ref={ref}>
@@ -480,8 +470,11 @@ export { MyComponentCompound as MyComponent };
   from outer scope (e.g. context, refs) instead of merged props may ignore the
   argument: `stateAttrs: () => ({ ... })`.
 - For additional slot owner nodes inside a sub-component, call
-  `buildSlotAttrs(Base.getSlotProps('slotName'), 'slotName', { themeSlotProps, themeClassNames, instanceSlotProps, instanceClassNames })`
-  at the render site. Do not invent ad-hoc slot composition.
+  `const slot = useSlots(Base, theme, props)` once at the top of the component
+  (before any early return), then `slot('slotName')` at the render site.
+  `slot(name, attrs)` forwards `attrs` to `Base.getSlotProps`, so state-driven
+  `data-*` and extra canonical classes go there. Do not hand-assemble the
+  theme/instance layers and do not invent ad-hoc slot composition.
 - Keep visual-only derivation above the return block.
 - Do not re-implement Spar behavior in the wrapper. If behavior props cannot be
   passed through directly, fix Spar first.
@@ -508,7 +501,7 @@ export { MyComponentCompound as MyComponent };
 | Compose canonical root attrs (single slot) | `composeRootAttrs(Base, props, theme)`                     | `src/core`     |
 | Layer canonical `data-*` on root           | `composeRootAttrs(..., { stateAttrs: (merged) => ({…}) })` | `src/core`     |
 | Provider override for a state-only root    | `StateOnlyComponentThemeConfig<TProps>`                    | `src/core`     |
-| Compose canonical attrs for an extra slot  | `buildSlotAttrs(Base.getSlotProps(slot), slot, { ... })`   | `src/core`     |
+| Compose canonical attrs for an extra slot  | `useSlots(Base, theme, props)` → `slot(name)`              | `src/core`     |
 | Read theme defaults                        | `useComponentTheme('Name')`                                | `src/provider` |
 | Share root state with sub-components       | `createSafeContext('NameProvider')`                        | `src/hooks`    |
 

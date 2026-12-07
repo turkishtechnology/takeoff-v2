@@ -2,7 +2,7 @@ import { useState, type CSSProperties, type ElementType } from 'react';
 import { ChevronRightIconOutlinedRounded } from '@takeoff-icons/react/chevron-right';
 import { usePaginationContext } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { Button } from '../button';
 import { Input } from '../input';
@@ -18,6 +18,7 @@ import type { PaginationPageJumpProps } from './types';
  */
 export const PaginationPageJump = <T extends ElementType = 'div'>(props: PaginationPageJumpProps<T>) => {
   const theme = useComponentTheme('PaginationPageJump');
+  const slot = useSlots(PaginationPageJumpBase, theme, props);
   const { labels, mode } = usePaginationOwnContext('Pagination.PageJump');
   const { page, pageCount, disabled, setPage } = usePaginationContext();
   const { rootAttrs, rest } = composeRootAttrs(PaginationPageJumpBase, props as PaginationPageJumpProps<'div'>, theme);
@@ -58,12 +59,7 @@ export const PaginationPageJump = <T extends ElementType = 'div'>(props: Paginat
           // than Input.TrailingIcon, which is decorative. Pressing it must not
           // blur the field first, or blur would apply/reset before the click.
           <Button
-            {...buildSlotAttrs(PaginationPageJumpBase.getSlotProps('submit'), 'submit', {
-              themeSlotProps: theme?.slotProps,
-              themeClassNames: theme?.classNames,
-              instanceSlotProps: props.slotProps,
-              instanceClassNames: props.classNames,
-            })}
+            {...slot('submit')}
             classNames={{ root: 'tk-input-action' }}
             type="button"
             appearance="text"

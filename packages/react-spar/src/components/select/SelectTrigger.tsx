@@ -1,7 +1,7 @@
 import { type ElementType, type ReactNode } from 'react';
 import { SelectTrigger as SparSelectTrigger, type SelectTriggerRenderProps } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs, DEFAULT_DISCLOSURE_COLLAPSE_ICON, DEFAULT_DISCLOSURE_EXPAND_ICON } from '../../core';
+import { useSlots, composeRootAttrs, DEFAULT_DISCLOSURE_COLLAPSE_ICON, DEFAULT_DISCLOSURE_EXPAND_ICON } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { SelectTriggerBase } from './base';
@@ -10,6 +10,7 @@ import type { SelectIndicatorRenderState, SelectTriggerProps } from './types';
 
 export const SelectTrigger = <T extends ElementType = 'button'>(props: SelectTriggerProps<T>) => {
   const theme = useComponentTheme('SelectTrigger');
+  const slot = useSlots(SelectTriggerBase, theme, props);
   const { size, invalid } = useSelectOwnContext('Select.Trigger');
 
   // The trigger is what consumers visually see — mirror the root's size and
@@ -53,14 +54,8 @@ export const SelectTrigger = <T extends ElementType = 'button'>(props: SelectTri
     return indicator as ReactNode;
   };
 
-  const slotLayers = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-  const valueAttrs = buildSlotAttrs(SelectTriggerBase.getSlotProps('value'), 'value', slotLayers);
-  const indicatorAttrs = buildSlotAttrs(SelectTriggerBase.getSlotProps('indicator'), 'indicator', slotLayers);
+  const valueAttrs = slot('value');
+  const indicatorAttrs = slot('indicator');
 
   // With an indicator we must compose the trigger content ourselves. Spar
   // renders `children` OR the auto label/placeholder, never both — so we drive

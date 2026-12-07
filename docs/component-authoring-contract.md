@@ -15,8 +15,8 @@ each layer owns, what wrappers may and may not do, and which rules block a
 merge.
 
 Implementation specifics — file layout, naming conventions, slot vocabulary, the
-`composeRootAttrs` / `buildSlotAttrs` API, testing stack, docs demos mechanics —
-live in the package-local
+`composeRootAttrs` / `useSlots` API, testing stack, docs demos mechanics — live
+in the package-local
 [Coding Standards](../packages/react-spar/docs/coding-standards.md). If a rule
 appears in both documents, **this one wins**.
 
@@ -1159,7 +1159,7 @@ automatically via `keyof Props`, provided `classNames` and `slotProps` are
 declared in the OwnProps interface — which is the required pattern.
 
 For naming, slot vocabulary, callback conventions, and the `composeRootAttrs` /
-`buildSlotAttrs` API, see
+`useSlots` API, see
 [Coding Standards](../packages/react-spar/docs/coding-standards.md).
 
 ## User-facing strings
