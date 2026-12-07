@@ -1,0 +1,34 @@
+name: Setup
+description: pnpm + Node (from .nvmrc) + frozen install + turbo local cache restore.
+
+inputs:
+  turbo-cache-key:
+    description: Per-job key for the turbo cache (.turbo/cache). Empty disables it.
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+
+    - uses: actions/setup-node@v7
+      with:
+        # Single source of truth for Node — matches the release workflow so a
+        # green CI can't hide a publish-time Node mismatch.
+        node-version-file: ".nvmrc"
+        cache: pnpm
+
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+
+    # Turbo's local cache, persisted between runs. Turbo hashes inputs itself,
+    # so a stale restore can only add hits, never wrong results. The key is
+    # unique per commit (saves a fresh entry each run) and restores the newest
+    # entry of the same job on a miss.
+    - if: inputs.turbo-cache-key != ''
+      uses: actions/cache@v4
+      with:
+        path: .turbo/cache
+        key: turbo-${{ runner.os }}-${{ inputs.turbo-cache-key }}-${{ github.sha }}
+        restore-keys: |
+          turbo-${{ runner.os }}-${{ inputs.turbo-cache-key }}-
