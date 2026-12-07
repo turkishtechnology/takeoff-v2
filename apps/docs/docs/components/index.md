@@ -60,6 +60,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Chip](/docs/components/chip)              | Representing filters, selections, and removable values.                  |
 | [EmptyState](/docs/components/empty-state) | Explaining an empty list or search and offering the next step.           |
 | [Progress](/docs/components/progress)      | Showing determinate task or process completion.                          |
+| [Sign](/docs/components/sign)              | Marking a status or category with a compact icon in a coloured box.      |
 | [Skeleton](/docs/components/skeleton)      | Reserving layout while content is loading.                               |
 | [Spinner](/docs/components/spinner)        | Communicating indeterminate loading work.                                |
 | [Stepper](/docs/components/stepper)        | Guiding users through a sequenced multi-step flow.                       |

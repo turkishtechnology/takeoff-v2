@@ -44,6 +44,7 @@
 @use 'recipes/rating';
 @use 'recipes/select';
 @use 'recipes/sidebar';
+@use 'recipes/sign';
 @use 'recipes/skeleton';
 @use 'recipes/slider';
 @use 'recipes/spinner';
@@ -631,6 +632,10 @@
 }
 
 @include onboarding.onboarding-dark-progress;
+
+.tk-sign {
+  @include sign.sign;
+}
 
 .tk-sidebar {
   @include sidebar.sidebar;
