@@ -23,6 +23,11 @@
       "import": "./dist/anchor.mjs",
       "require": "./dist/anchor.cjs"
     },
+    "./avatar": {
+      "types": "./dist/avatar.d.ts",
+      "import": "./dist/avatar.mjs",
+      "require": "./dist/avatar.cjs"
+    },
     "./breadcrumb": {
       "types": "./dist/breadcrumb.d.ts",
       "import": "./dist/breadcrumb.mjs",
@@ -73,11 +78,6 @@
       "import": "./dist/header.mjs",
       "require": "./dist/header.cjs"
     },
-    "./tree": {
-      "types": "./dist/tree.d.ts",
-      "import": "./dist/tree.mjs",
-      "require": "./dist/tree.cjs"
-    },
     "./input": {
       "types": "./dist/input.d.ts",
       "import": "./dist/input.mjs",
@@ -108,15 +108,15 @@
       "import": "./dist/pagination.mjs",
       "require": "./dist/pagination.cjs"
     },
-    "./popover": {
-      "types": "./dist/popover.d.ts",
-      "import": "./dist/popover.mjs",
-      "require": "./dist/popover.cjs"
-    },
     "./popconfirm": {
       "types": "./dist/popconfirm.d.ts",
       "import": "./dist/popconfirm.mjs",
       "require": "./dist/popconfirm.cjs"
+    },
+    "./popover": {
+      "types": "./dist/popover.d.ts",
+      "import": "./dist/popover.mjs",
+      "require": "./dist/popover.cjs"
     },
     "./radio": {
       "types": "./dist/radio.d.ts",
@@ -168,6 +168,11 @@
       "import": "./dist/tour.mjs",
       "require": "./dist/tour.cjs"
     },
+    "./tree": {
+      "types": "./dist/tree.d.ts",
+      "import": "./dist/tree.mjs",
+      "require": "./dist/tree.cjs"
+    },
     "./package.json": "./package.json"
   },
   "typesVersions": {
@@ -177,6 +182,9 @@
       ],
       "anchor": [
         "./dist/anchor.d.ts"
+      ],
+      "avatar": [
+        "./dist/avatar.d.ts"
       ],
       "breadcrumb": [
         "./dist/breadcrumb.d.ts"
@@ -207,9 +215,6 @@
       ],
       "header": [
         "./dist/header.d.ts"
-      ],
-      "tree": [
-        "./dist/tree.d.ts"
       ],
       "input": [
         "./dist/input.d.ts"
@@ -264,6 +269,9 @@
       ],
       "tour": [
         "./dist/tour.d.ts"
+      ],
+      "tree": [
+        "./dist/tree.d.ts"
       ],
       "*": [
         "./dist/index.d.ts"

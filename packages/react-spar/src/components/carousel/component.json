@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "content",
+  "summary": "Showing slides one step at a time with arrows and autoplay.",
+  "skillHint": "slides with arrows, indicators, autoplay"
+}

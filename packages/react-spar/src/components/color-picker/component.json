@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "actions",
+  "summary": "Picking a color by area, sliders, typed values, or presets.",
+  "skillHint": "color field: area, hue/alpha sliders, typed channels, swatches"
+}

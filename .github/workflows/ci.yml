@@ -61,11 +61,15 @@ jobs:
       - name: Validate skills document every prop
         run: pnpm lint:skill-props
 
-      # The Copilot instructions and the consumer AGENTS.md template are
-      # generated from the same skills; regenerate and fail if that produces a
-      # diff, so the non-Claude assistants never drift from the skill content.
-      - name: Validate agent instructions are in sync
-        run: pnpm gen:agent-instructions:check
+      # Generated files must match their sources (`pnpm gen` rewrites them all):
+      # - the shared component lists (barrels, slot registry, Spar sub-path
+      #   exports, docs sidebar and index tables, takeoff-ui component map),
+      #   built from each component's own folder and component.json so that
+      #   parallel component PRs don't hand-edit the same lists;
+      # - the Copilot instructions and the consumer AGENTS.md template, built
+      #   from the skills so the non-Claude assistants never drift from them.
+      - name: Validate generated files are in sync (run `pnpm gen` to fix)
+        run: pnpm gen:check
 
       # Regenerates the docs API tables from the component `types.ts` and fails
       # if that produces a diff — i.e. someone changed a type without re-running

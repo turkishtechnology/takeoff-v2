@@ -20,6 +20,26 @@ live in the package-local
 [Coding Standards](../packages/react-spar/docs/coding-standards.md). If a rule
 appears in both documents, **this one wins**.
 
+## Shared component lists are generated
+
+A component PR edits only files that belong to that component. The lists every
+component appears in are written by `pnpm gen` (`tools/registry/` and
+`tools/generate-agent-instructions.mjs`) and verified in CI by `pnpm gen:check`:
+
+- `packages/react-spar/src/components/index.ts` and `src/slot-registry.ts` —
+  from the component folders and each
+  `export const <Part>Base = createComponentBase(…)` in `base.ts`;
+- `packages/spar/src/components/index.ts` and the `exports` / `typesVersions`
+  sub-paths of `packages/spar/package.json` — from the Spar component folders;
+- `apps/docs/sidebars.components.ts` — from `apps/docs/docs/components/*.mdx`;
+- the component tables in `apps/docs/docs/components/index.md` and
+  `.agents/skills/takeoff-ui/references/components-index.md`, and the component
+  map in `.agents/skills/takeoff-ui/SKILL.md` — from each component's
+  `component.json` (`category`, `summary`, optional `skillHint`).
+
+Do not edit those files (or the marked blocks) by hand. On a merge conflict in
+one, take either side and re-run `pnpm gen`.
+
 ## Layer responsibilities
 
 Four layers, in dependency order: Takeoff Core → Spar → takeoff-spar → React.

@@ -22,21 +22,21 @@
  *     base.ts
  *     index.ts
  *     types.ts
+ *     component.json   (category + summary placeholders — fill them in)
  *
- * Updates:
- *   src/components/index.ts   (barrel export)
- *   src/slot-registry.ts      (slot-class entry)
+ * Then run `pnpm gen:registry` (it refuses the placeholders). It regenerates
+ * the shared lists (src/components/index.ts, src/slot-registry.ts, docs
+ * sidebar and index, takeoff-ui component map) from the component folders.
+ * Never edit those lists by hand.
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const packageDir = resolve(scriptDir, '..');
 const componentsDir = resolve(packageDir, 'src/components');
-const slotRegistryPath = resolve(packageDir, 'src/slot-registry.ts');
-const componentsIndexPath = resolve(componentsDir, 'index.ts');
 
 const name = process.argv[2];
 
@@ -47,7 +47,6 @@ if (!name || !/^[A-Z][a-zA-Z]+$/.test(name)) {
 }
 
 const kebab = name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
-const camel = name[0].toLowerCase() + name.slice(1);
 const prefix = `tk-${kebab}`;
 const componentDir = resolve(componentsDir, kebab);
 
@@ -196,37 +195,18 @@ export type { ${name}Props, ${name}Slot } from './types';
 `,
 );
 
-const componentsIndex = readFileSync(componentsIndexPath, 'utf8');
-if (!componentsIndex.includes(`./${kebab}`)) {
-  const updatedIndex = componentsIndex.trimEnd() + `\nexport * from './${kebab}';\n`;
-  writeFileSync(componentsIndexPath, updatedIndex);
-  console.log(`Updated src/components/index.ts`);
-}
-
-const slotRegistry = readFileSync(slotRegistryPath, 'utf8');
-if (!slotRegistry.includes(`${name}Base`)) {
-  const importLine = `import { ${name}Base } from './components/${kebab}/base';`;
-  const slotEntry = `  ${camel}: { slots: ${name}Base.classes },`;
-
-  let updated = slotRegistry;
-
-  // Find the last real `import ... from '...';` at line start. Using
-  // `lastIndexOf('import ')` would also match the word "import" appearing
-  // inside JSDoc prose, leading to an import line inserted mid-comment.
-  const importLineRegex = /^import\b[^\n]*from\s+['"][^'"]+['"];?[^\n]*$/gm;
-  let lastMatch = null;
-  let m;
-  while ((m = importLineRegex.exec(updated)) !== null) {
-    lastMatch = m;
-  }
-  const lastImportEnd = lastMatch ? lastMatch.index + lastMatch[0].length : 0;
-  updated = updated.slice(0, lastImportEnd) + '\n' + importLine + updated.slice(lastImportEnd);
-
-  updated = updated.replace(/} as const;/, `${slotEntry}\n} as const;`);
-
-  writeFileSync(slotRegistryPath, updated);
-  console.log(`Updated src/slot-registry.ts`);
-}
+writeFileSync(
+  resolve(componentDir, 'component.json'),
+  `${JSON.stringify(
+    {
+      $schema: '../../../../../tools/registry/component.schema.json',
+      category: 'content',
+      summary: 'TODO: what the docs index says to use it for.',
+    },
+    null,
+    2,
+  )}\n`,
+);
 
 console.log(`\nGenerated component: ${name}`);
 console.log(`  src/components/${kebab}/`);
@@ -235,7 +215,10 @@ console.log(`    ${name}.test.tsx`);
 console.log(`    base.ts`);
 console.log(`    index.ts`);
 console.log(`    types.ts`);
+console.log(`    component.json`);
 console.log(`\nNext steps:`);
+console.log(`  0. Fill in component.json (category, summary), add the docs page, then run`);
+console.log(`     pnpm gen:registry to register the component in every shared list.`);
 console.log(`  1. Replace the <div> placeholder in ${name}.tsx with the real Spar primitive.`);
 console.log(`  2. In types.ts, intersect a Pick<Spar${name}Props, '...'> clause inside the`);
 console.log(`     PolymorphicProps third generic, with an intent comment above it naming`);

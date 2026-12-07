@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "feedback",
+  "summary": "Showing a person's picture or initials, status, and groups.",
+  "skillHint": "picture with initials/icon fallback, status badge, `+N` group"
+}

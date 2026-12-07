@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "content",
+  "summary": "Showing a sequence of events along a horizontal or vertical line.",
+  "skillHint": "read-only event sequence along a line"
+}

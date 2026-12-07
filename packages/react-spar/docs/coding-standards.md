@@ -51,11 +51,12 @@ Rules:
   the content surface stays structural, not prop-driven.
 - `base.ts` is the source of truth for slot names and emitted class names. One
   `createComponentBase` call per public sub-component, all colocated.
-- Export the root from the local barrel and from `src/components/index.ts`.
-  Subcomponents are reached exclusively via the root (`Button.Label`,
-  `Dialog.Header`, …), not via direct named exports.
-- Mirror slot classes into `src/slot-registry.ts` (the generator script does
-  this automatically when scaffolding a new component).
+- Export the root from the local barrel. Subcomponents are reached exclusively
+  via the root (`Button.Label`, `Dialog.Header`, …), not via direct named
+  exports.
+- Add `component.json` next to `base.ts` and run `pnpm gen`: it writes
+  `src/components/index.ts`, `src/slot-registry.ts` and the other shared lists.
+  Never edit those by hand.
 - Prefer the generator script after the component contract has named the public
   compound parts:
 
@@ -688,10 +689,9 @@ Before considering a component complete:
 - `pnpm --filter @takeoff-ui/react-spar test:coverage` (the CI gate — fails
   below the coverage thresholds in `vitest.config.ts`)
 - regenerate docs API output when public types changed
-- confirm the root is exported from `src/components/index.ts` (subcomponents are
-  reached exclusively through the root)
+- confirm the root is exported from the component barrel (subcomponents are
+  reached exclusively through the root) and `pnpm gen:check` passes
 - confirm no CSS is emitted from `packages/react-spar/dist`
-- confirm slot classes are mirrored in `src/slot-registry.ts`
 - confirm docs, generated API tables, tests, and component types describe the
   same compound contract
 - include the parity-review summary (and any React-enhancement justification) in
