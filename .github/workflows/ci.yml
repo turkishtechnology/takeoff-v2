@@ -33,6 +33,10 @@ jobs:
         with:
           turbo-cache-key: lint
 
+      # The docs API tables (gen:api:check) read spar's built dist.
+      - name: Build spar (docs API tables read its dist)
+        run: pnpm turbo build --filter=@turkish-technology/spar
+
       # spar and react-spar must load the same React. Two copies in the lockfile
       # (even two patch versions) make every spar hook throw "Invalid hook call"
       # in react-spar's tests. Fail here instead, with the fix in the message.
