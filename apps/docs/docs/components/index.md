@@ -26,6 +26,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [MegaMenu](/docs/components/mega-menu)                    | Site navigation whose items open large panels of grouped links.        |
 | [Input](/docs/components/input)                           | Building text inputs with labels, affixes, icons, chips, and actions.  |
 | [Label](/docs/components/label)                           | Labeling controls, sections, and compact metadata.                     |
+| [Listbox](/docs/components/listbox)                       | Picking one or several options from a list that stays on the page.     |
 | [OtpInput](/docs/components/otp-input)                    | Entering a one-time code, one box per character.                       |
 | [PhoneInput](/docs/components/phone-input)                | Entering a phone number with its country.                              |
 | [Radio](/docs/components/radio)                           | Choosing one option from a mutually exclusive set.                     |
@@ -43,6 +44,7 @@ and accessibility guidance where the component owns interaction behavior.
 | ----------------------------------------- | ------------------------------------------------------------- |
 | [Accordion](/docs/components/accordion)   | Organizing related details into collapsible sections.         |
 | [Anchor](/docs/components/anchor)         | Jumping between sections of a long page as it scrolls.        |
+| [AppShell](/docs/components/app-shell)    | Framing a page with a header, a sidebar and the main content. |
 | [Breadcrumb](/docs/components/breadcrumb) | Showing the current location within a hierarchy.              |
 | [Pagination](/docs/components/pagination) | Moving through pages of results with page size and jump.      |
 | [Sidebar](/docs/components/sidebar)       | Side navigation with groups, submenus and a collapsible rail. |
@@ -59,6 +61,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Chip](/docs/components/chip)              | Representing filters, selections, and removable values.                  |
 | [EmptyState](/docs/components/empty-state) | Explaining an empty list or search and offering the next step.           |
 | [Progress](/docs/components/progress)      | Showing determinate task or process completion.                          |
+| [Sign](/docs/components/sign)              | Marking a status or category with a compact icon in a coloured box.      |
 | [Skeleton](/docs/components/skeleton)      | Reserving layout while content is loading.                               |
 | [Spinner](/docs/components/spinner)        | Communicating indeterminate loading work.                                |
 | [Stepper](/docs/components/stepper)        | Guiding users through a sequenced multi-step flow.                       |
@@ -80,6 +83,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Onboarding](/docs/components/onboarding)   | Walking users through a page with spotlight steps or centered cards. |
 | [Popconfirm](/docs/components/popconfirm)   | Confirming an action in a small bubble next to its trigger.          |
 | [Popover](/docs/components/popover)         | Displaying additional content or actions in a floating panel.        |
+| [Splitter](/docs/components/splitter)       | Resizing side-by-side or stacked panels with drag handles.           |
 | [Table](/docs/components/table)             | Scanning, sorting, filtering, and paginating structured data.        |
 | [Timeline](/docs/components/timeline)       | Showing a sequence of events along a horizontal or vertical line.    |
 

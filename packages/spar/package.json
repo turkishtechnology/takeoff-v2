@@ -88,6 +88,11 @@
       "import": "./dist/label.mjs",
       "require": "./dist/label.cjs"
     },
+    "./listbox": {
+      "types": "./dist/listbox.d.ts",
+      "import": "./dist/listbox.mjs",
+      "require": "./dist/listbox.cjs"
+    },
     "./mega-menu": {
       "types": "./dist/mega-menu.d.ts",
       "import": "./dist/mega-menu.mjs",
@@ -127,6 +132,11 @@
       "types": "./dist/sidebar.d.ts",
       "import": "./dist/sidebar.mjs",
       "require": "./dist/sidebar.cjs"
+    },
+    "./splitter": {
+      "types": "./dist/splitter.d.ts",
+      "import": "./dist/splitter.mjs",
+      "require": "./dist/splitter.cjs"
     },
     "./switch": {
       "types": "./dist/switch.d.ts",
@@ -207,6 +217,9 @@
       "label": [
         "./dist/label.d.ts"
       ],
+      "listbox": [
+        "./dist/listbox.d.ts"
+      ],
       "mega-menu": [
         "./dist/mega-menu.d.ts"
       ],
@@ -230,6 +243,9 @@
       ],
       "sidebar": [
         "./dist/sidebar.d.ts"
+      ],
+      "splitter": [
+        "./dist/splitter.d.ts"
       ],
       "switch": [
         "./dist/switch.d.ts"

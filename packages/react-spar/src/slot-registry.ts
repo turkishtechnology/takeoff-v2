@@ -1,6 +1,7 @@
 import { AccordionBase, AccordionContentBase, AccordionHeaderBase, AccordionIndicatorBase, AccordionItemBase, AccordionTriggerBase } from './components/accordion/base';
 import { AlertActionsBase, AlertBase, AlertCloseBase, AlertContentBase, AlertDescriptionBase, AlertTitleBase } from './components/alert/base';
 import { AnchorBase, AnchorGroupBase, AnchorLinkBase } from './components/anchor/base';
+import { AppShellBase, AppShellHeaderBase, AppShellMainBase, AppShellSidebarBase, AppShellSidebarTriggerBase } from './components/app-shell/base';
 import { AvatarBadgeBase, AvatarBase, AvatarFallbackBase, AvatarGroupBase, AvatarImageBase } from './components/avatar/base';
 import { BadgeBase } from './components/badge/base';
 import { BreadcrumbBase, BreadcrumbItemBase, BreadcrumbLinkBase, BreadcrumbListBase, BreadcrumbPageBase, BreadcrumbSeparatorBase } from './components/breadcrumb/base';
@@ -212,6 +213,19 @@ import {
   SidebarTriggerBase,
 } from './components/sidebar/base';
 import {
+  ListboxBase,
+  ListboxContentBase,
+  ListboxEmptyBase,
+  ListboxGroupBase,
+  ListboxGroupLabelBase,
+  ListboxHeaderBase,
+  ListboxItemBase,
+  ListboxSearchBase,
+  ListboxSeparatorBase,
+  ListboxSubheadingBase,
+  ListboxTitleBase,
+} from './components/listbox/base';
+import {
   PopconfirmActionsBase,
   PopconfirmArrowBase,
   PopconfirmCancelBase,
@@ -222,11 +236,13 @@ import {
   PopconfirmTitleBase,
   PopconfirmTriggerBase,
 } from './components/popconfirm/base';
+import { SplitterBase, SplitterHandleBase, SplitterPanelBase } from './components/splitter/base';
 import { PopoverArrowBase, PopoverCloseBase, PopoverContentBase, PopoverDescriptionBase, PopoverHeaderBase, PopoverTriggerBase } from './components/popover/base';
 import { ToggleButtonGroupBase, ToggleButtonGroupItemBase } from './components/toggle-button-group/base';
 import { OtpInputBase, OtpInputGroupBase, OtpInputSeparatorBase, OtpInputSlotBase } from './components/otp-input/base';
 import { RadioBase, RadioIndicatorBase, RadioItemBase, RadioLabelBase } from './components/radio/base';
 import { TooltipArrowBase, TooltipContentBase, TooltipDescriptionBase, TooltipHeaderBase, TooltipTriggerBase } from './components/tooltip/base';
+import { SignBase } from './components/sign/base';
 import { SkeletonBase } from './components/skeleton/base';
 import { ToastBase, ToasterBase } from './components/toast/base';
 import { RatingBase, RatingItemBase } from './components/rating/base';
@@ -272,6 +288,11 @@ export const slotClassRegistry = {
   anchor: { slots: AnchorBase.classes },
   anchorLink: { slots: AnchorLinkBase.classes },
   anchorGroup: { slots: AnchorGroupBase.classes },
+  appShell: { slots: AppShellBase.classes },
+  appShellHeader: { slots: AppShellHeaderBase.classes },
+  appShellSidebar: { slots: AppShellSidebarBase.classes },
+  appShellMain: { slots: AppShellMainBase.classes },
+  appShellSidebarTrigger: { slots: AppShellSidebarTriggerBase.classes },
   avatar: { slots: AvatarBase.classes },
   avatarImage: { slots: AvatarImageBase.classes },
   avatarFallback: { slots: AvatarFallbackBase.classes },
@@ -470,6 +491,21 @@ export const slotClassRegistry = {
   sidebarSubmenuTrigger: { slots: SidebarSubmenuTriggerBase.classes },
   sidebarSubmenuContent: { slots: SidebarSubmenuContentBase.classes },
   sidebarFooter: { slots: SidebarFooterBase.classes },
+  sign: { slots: SignBase.classes },
+  splitter: { slots: SplitterBase.classes },
+  splitterPanel: { slots: SplitterPanelBase.classes },
+  splitterHandle: { slots: SplitterHandleBase.classes },
+  listbox: { slots: ListboxBase.classes },
+  listboxHeader: { slots: ListboxHeaderBase.classes },
+  listboxSubheading: { slots: ListboxSubheadingBase.classes },
+  listboxTitle: { slots: ListboxTitleBase.classes },
+  listboxSearch: { slots: ListboxSearchBase.classes },
+  listboxContent: { slots: ListboxContentBase.classes },
+  listboxItem: { slots: ListboxItemBase.classes },
+  listboxGroup: { slots: ListboxGroupBase.classes },
+  listboxGroupLabel: { slots: ListboxGroupLabelBase.classes },
+  listboxSeparator: { slots: ListboxSeparatorBase.classes },
+  listboxEmpty: { slots: ListboxEmptyBase.classes },
   progress: { slots: ProgressBase.classes },
   progressTrack: { slots: ProgressTrackBase.classes },
   progressIndicator: { slots: ProgressIndicatorBase.classes },

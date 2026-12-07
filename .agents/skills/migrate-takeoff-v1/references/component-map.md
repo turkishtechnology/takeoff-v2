@@ -90,6 +90,7 @@ deciding whether the component is a migration target or a v2-only opportunity.
 | v2 component   | v1 mapping status                                    |
 | -------------- | ---------------------------------------------------- |
 | `Anchor`       | No v1 mapping recorded; inspect the component skill. |
+| `AppShell`     | No v1 mapping recorded; inspect the component skill. |
 | `Chat`         | No v1 mapping recorded; inspect the component skill. |
 | `ContextMenu`  | No v1 mapping recorded; inspect the component skill. |
 | `Description`  | No v1 mapping recorded; inspect the component skill. |
@@ -97,12 +98,15 @@ deciding whether the component is a migration target or a v2-only opportunity.
 | `FlightLoader` | No v1 mapping recorded; inspect the component skill. |
 | `GlobeSpinner` | No v1 mapping recorded; inspect the component skill. |
 | `Header`       | No v1 mapping recorded; inspect the component skill. |
+| `Listbox`      | No v1 mapping recorded; inspect the component skill. |
 | `MegaMenu`     | No v1 mapping recorded; inspect the component skill. |
 | `Onboarding`   | No v1 mapping recorded; inspect the component skill. |
 | `OtpInput`     | No v1 mapping recorded; inspect the component skill. |
 | `Popconfirm`   | No v1 mapping recorded; inspect the component skill. |
 | `Sidebar`      | No v1 mapping recorded; inspect the component skill. |
+| `Sign`         | No v1 mapping recorded; inspect the component skill. |
 | `SplitButton`  | No v1 mapping recorded; inspect the component skill. |
+| `Splitter`     | No v1 mapping recorded; inspect the component skill. |
 | `TimePicker`   | No v1 mapping recorded; inspect the component skill. |
 
 <!-- END GENERATED V2 COMPONENT COVERAGE -->
