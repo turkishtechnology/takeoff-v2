@@ -1,7 +1,7 @@
 import type { ElementType } from 'react';
 import { AnchorLink as SparAnchorLink } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs, isRenderableNode } from '../../core';
+import { useSlots, composeRootAttrs, isRenderableNode } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { AnchorLinkBase } from './base';
@@ -10,21 +10,16 @@ import type { AnchorLinkProps, AnchorLinkSlot } from './types';
 
 export const AnchorLink = <T extends ElementType = 'a'>(props: AnchorLinkProps<T>) => {
   const theme = useComponentTheme('AnchorLink');
+  const slot = useSlots(AnchorLinkBase, theme, props);
   useAnchorOwnContext('Anchor.Link');
 
   // `aria-current` / `data-active` / `data-disabled` come from Spar.
   const { rootAttrs, rest } = composeRootAttrs<AnchorLinkProps, AnchorLinkSlot>(AnchorLinkBase, props as AnchorLinkProps<'a'>, theme);
   const { startContent, endContent, children, ref, ...sparProps } = rest;
 
-  const layers = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-  const itemSlotAttrs = buildSlotAttrs(AnchorLinkBase.getSlotProps('item'), 'item' as AnchorLinkSlot, layers);
-  const contentSlotAttrs = buildSlotAttrs(AnchorLinkBase.getSlotProps('content'), 'content' as AnchorLinkSlot, layers);
-  const labelSlotAttrs = buildSlotAttrs(AnchorLinkBase.getSlotProps('label'), 'label' as AnchorLinkSlot, layers);
+  const itemSlotAttrs = slot('item');
+  const contentSlotAttrs = slot('content');
+  const labelSlotAttrs = slot('label');
 
   return (
     <li {...itemSlotAttrs}>

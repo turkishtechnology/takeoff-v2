@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "navigation",
+  "summary": "The top app bar: brand, navigation, search and actions.",
+  "skillHint": "top app bar: brand, nav links, search, actions; collapses to a menu"
+}

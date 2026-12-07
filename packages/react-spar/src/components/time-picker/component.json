@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "actions",
+  "summary": "Picking an hour and a minute for a form or a filter.",
+  "skillHint": "inline time panel: unit columns or a dial"
+}

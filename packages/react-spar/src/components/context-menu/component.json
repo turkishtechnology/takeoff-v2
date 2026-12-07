@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "navigation",
+  "summary": "Offering actions on right-click or long-press, at the pointer.",
+  "skillHint": "right-click / long-press menu at the pointer"
+}

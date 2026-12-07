@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "feedback",
+  "summary": "Showing a branded loading card while a page or flow starts.",
+  "skillHint": "branded loading card"
+}

@@ -1,5 +1,7 @@
 export { blockDismiss } from './blockDismiss';
 export { buildSlotAttrs } from './buildSlotAttrs';
+export { useSlots } from './useSlots';
+export type { SlotAttrsFn, SlotAttrsResult, UseSlotsInstance, UseSlotsOptions, UseSlotsTheme } from './useSlots';
 export type { BuildSlotAttrsLayers } from './buildSlotAttrs';
 export { composeRootAttrs } from './composeRootAttrs';
 export { isRenderableNode } from './isRenderableNode';

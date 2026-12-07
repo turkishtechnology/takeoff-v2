@@ -1,6 +1,6 @@
 import type { ElementType, MouseEvent } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { Drawer } from '../drawer';
 
@@ -10,6 +10,7 @@ import type { AppShellSidebarProps, AppShellSidebarSlot } from './types';
 
 export const AppShellSidebar = <T extends ElementType = 'div'>(props: AppShellSidebarProps<T>) => {
   const theme = useComponentTheme('AppShellSidebar');
+  const slot = useSlots(AppShellSidebarBase, theme, props);
   const { narrow, labels, setSidebarOpen } = useAppShellContext('AppShell.Sidebar');
 
   const { rootAttrs, rest } = composeRootAttrs<AppShellSidebarProps, AppShellSidebarSlot>(AppShellSidebarBase, props as AppShellSidebarProps<'div'>, theme);
@@ -24,14 +25,8 @@ export const AppShellSidebar = <T extends ElementType = 'div'>(props: AppShellSi
     );
   }
 
-  const layers = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-  const overlayAttrs = buildSlotAttrs(AppShellSidebarBase.getSlotProps('overlay'), 'overlay' as AppShellSidebarSlot, layers);
-  const drawerAttrs = buildSlotAttrs(AppShellSidebarBase.getSlotProps('drawer'), 'drawer' as AppShellSidebarSlot, layers);
+  const overlayAttrs = slot('overlay');
+  const drawerAttrs = slot('drawer');
 
   // Following a link inside the drawer navigates away from what it covers, so
   // the drawer closes. `defaultPrevented` is not a veto here: client-side

@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { SliderThumbBase } from './base';
@@ -11,6 +11,7 @@ import type { SliderThumbProps } from './types';
 
 export const SliderThumb = (props: SliderThumbProps) => {
   const theme = useComponentTheme('SliderThumb');
+  const slot = useSlots(SliderThumbBase, theme, props);
   const {
     values,
     bounds,
@@ -93,22 +94,12 @@ export const SliderThumb = (props: SliderThumbProps) => {
   // Canonical attrs for the DEFAULT bubble node (`data-slot="tooltip"` +
   // `tk-slider-tooltip`). A render-function child composes its own overlay, so
   // `classNames` / `slotProps.tooltip` apply solely to this default bubble.
-  const tooltipAttrs = buildSlotAttrs(SliderThumbBase.getSlotProps('tooltip'), 'tooltip', {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const tooltipAttrs = slot('tooltip');
 
   // The bubble's pointer. A real element (not the old `::after`) so its
   // size/colour can be overridden through `classNames.arrow` / `slotProps.arrow`
   // — the recipe draws a CSS triangle off `--tk-slider-arrow-*` custom props.
-  const arrowAttrs = buildSlotAttrs(SliderThumbBase.getSlotProps('arrow'), 'arrow', {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const arrowAttrs = slot('arrow');
 
   // One call, two forms: `formattedText` always renders, while the ARIA form
   // stays undefined without a formatter so `aria-valuetext` is dropped rather

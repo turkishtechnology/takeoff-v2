@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "content",
+  "summary": "Resizing side-by-side or stacked panels with drag handles.",
+  "skillHint": "resizable panels with drag handles, collapsible"
+}

@@ -1,0 +1,5 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "content",
+  "summary": "Scanning, sorting, filtering, and paginating structured data."
+}

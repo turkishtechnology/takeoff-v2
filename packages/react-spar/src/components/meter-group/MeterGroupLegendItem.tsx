@@ -1,6 +1,6 @@
 import type { ElementType } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { MeterGroupLegendItemBase } from './base';
@@ -9,6 +9,7 @@ import type { MeterGroupLegendItemProps } from './types';
 
 export const MeterGroupLegendItem = <T extends ElementType = 'li'>(props: MeterGroupLegendItemProps<T>) => {
   const theme = useComponentTheme('MeterGroupLegendItem');
+  const slot = useSlots(MeterGroupLegendItemBase, theme, props);
 
   const { rootAttrs, rest } = composeRootAttrs(MeterGroupLegendItemBase, props as MeterGroupLegendItemProps<'li'>, theme, {
     stateAttrs: ({ color = COLOR_SEQUENCE[0], marker = DEFAULT_MARKER, icon }) => ({
@@ -18,12 +19,7 @@ export const MeterGroupLegendItem = <T extends ElementType = 'li'>(props: MeterG
     }),
   });
   const { color: _color, marker: _marker, icon, as, children, ref, ...nativeProps } = rest;
-  const markerAttrs = buildSlotAttrs(MeterGroupLegendItemBase.getSlotProps('marker'), 'marker', {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const markerAttrs = slot('marker');
   const Component = (as ?? 'li') as ElementType;
 
   return (

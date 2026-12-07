@@ -1,7 +1,7 @@
 import type { ElementType } from 'react';
 import { SidebarItem as SparSidebarItem } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs, isRenderableNode } from '../../core';
+import { useSlots, composeRootAttrs, isRenderableNode } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { SidebarItemBase } from './base';
@@ -10,22 +10,16 @@ import type { SidebarItemProps } from './types';
 
 export const SidebarItem = <T extends ElementType = 'a'>(props: SidebarItemProps<T>) => {
   const theme = useComponentTheme('SidebarItem');
+  const slot = useSlots(SidebarItemBase, theme, props);
   useSidebarOwnContext('Sidebar.Item');
   const { rootAttrs, rest } = composeRootAttrs(SidebarItemBase, props as SidebarItemProps<'a'>, theme);
   const { startContent, endContent, children, ref, ...spar } = rest;
 
-  const layers = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-
   return (
     <SparSidebarItem {...spar} ref={ref} {...rootAttrs}>
-      {isRenderableNode(startContent) && <span {...buildSlotAttrs(SidebarItemBase.getSlotProps('startContent'), 'startContent', layers)}>{startContent}</span>}
-      <span {...buildSlotAttrs(SidebarItemBase.getSlotProps('label'), 'label', layers)}>{children}</span>
-      {isRenderableNode(endContent) && <span {...buildSlotAttrs(SidebarItemBase.getSlotProps('endContent'), 'endContent', layers)}>{endContent}</span>}
+      {isRenderableNode(startContent) && <span {...slot('startContent')}>{startContent}</span>}
+      <span {...slot('label')}>{children}</span>
+      {isRenderableNode(endContent) && <span {...slot('endContent')}>{endContent}</span>}
     </SparSidebarItem>
   );
 };

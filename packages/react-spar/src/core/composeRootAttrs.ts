@@ -58,10 +58,10 @@ const dropUndefined = (attrs: Record<string, string | undefined>): Record<string
  * 'title' | 'arrow'`) can be passed in without a type error — but the
  * function still composes only the `'root'` slot. Non-root slots are
  * conditional and live at the consumer's render site; compose them there
- * with `buildSlotAttrs` directly.
+ * with `useSlots`.
  *
  * Single-slot components: this is usually the only composition call needed.
- * Multi-slot components: call this for `'root'`, then `buildSlotAttrs` per
+ * Multi-slot components: call this for `'root'`, then `useSlots` (`slot(name)`) per
  * additional slot at its own render site.
  *
  * Pass `options.stateAttrs` to layer canonical `data-*` styling hooks on top

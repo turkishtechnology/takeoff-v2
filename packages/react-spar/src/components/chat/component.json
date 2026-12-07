@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "content",
+  "summary": "Messaging with read receipts, editing, and conversation lists.",
+  "skillHint": "messaging: conversation log, read receipts, timed edit/delete, conversation list"
+}

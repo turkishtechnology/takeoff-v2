@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "actions",
+  "summary": "Entering a one-time code, one box per character.",
+  "skillHint": "one-time code, one box per character"
+}

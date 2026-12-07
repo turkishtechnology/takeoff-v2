@@ -51,11 +51,12 @@ Rules:
   the content surface stays structural, not prop-driven.
 - `base.ts` is the source of truth for slot names and emitted class names. One
   `createComponentBase` call per public sub-component, all colocated.
-- Export the root from the local barrel and from `src/components/index.ts`.
-  Subcomponents are reached exclusively via the root (`Button.Label`,
-  `Dialog.Header`, …), not via direct named exports.
-- Mirror slot classes into `src/slot-registry.ts` (the generator script does
-  this automatically when scaffolding a new component).
+- Export the root from the local barrel. Subcomponents are reached exclusively
+  via the root (`Button.Label`, `Dialog.Header`, …), not via direct named
+  exports.
+- Add `component.json` next to `base.ts` and run `pnpm gen`: it writes
+  `src/components/index.ts`, `src/slot-registry.ts` and the other shared lists.
+  Never edit those by hand.
 - Prefer the generator script after the component contract has named the public
   compound parts:
 
@@ -307,7 +308,9 @@ Rules:
    applied at the slot level.
 3. **React-enhancement parts must have no upstream equivalent.** If the upstream
    primitive grows a matching part later, the react-enhancement classification
-   must migrate to Inherited in the same release.
+   must migrate to Inherited in the same release. Which behavior a
+   react-enhancement part may own is listed under "When the wrapper may own
+   behavior" in `docs/component-authoring-contract.md`.
 4. **Bypass parts must carry an inline `exemption:` comment at the render site
    and a `@bypass` line in the base file** giving the concrete reason (e.g.
    upstream behavior conflicts with the React wrapper's semantics, upstream
@@ -356,13 +359,13 @@ real React lifecycle/state/ref/effect reason has been approved.
 
 Single-slot wrappers (root, or a sub-component that only renders one owner node)
 go through `composeRootAttrs`. Multi-slot sub-components compose the root with
-`composeRootAttrs` and each additional slot with `buildSlotAttrs` at its own
-render site. Do not inline the `resolveProps` + slot-attr chain.
+`composeRootAttrs` and each additional slot through the `useSlots` hook at its
+own render site. Do not inline the `resolveProps` + slot-attr chain.
 
 ```tsx
 import { Primitive as SparPrimitive } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { MyComponentBase } from './base';
@@ -415,8 +418,8 @@ export const MyComponentPart = (props: MyComponentPartProps) => {
 
 MyComponentPart.displayName = 'MyComponent.Part';
 
-// Multi-slot sub-component: composeRootAttrs for the root slot, buildSlotAttrs
-// at each additional slot's render site.
+// Multi-slot sub-component: composeRootAttrs for the root slot, `slot(name)`
+// from useSlots at each additional slot's render site.
 export const MyComponentTrigger = (props: MyComponentTriggerProps) => {
   const theme = useComponentTheme('MyComponentTrigger');
   const { rootAttrs, rest } = composeRootAttrs(
@@ -424,20 +427,10 @@ export const MyComponentTrigger = (props: MyComponentTriggerProps) => {
     props,
     theme,
   );
+  const slot = useSlots(MyComponentTriggerBase, theme, props);
   const { children, icon, ref, ...spar } = rest;
 
-  const iconNode = icon != null && (
-    <span
-      {...buildSlotAttrs(MyComponentTriggerBase.getSlotProps('icon'), 'icon', {
-        themeSlotProps: theme?.slotProps,
-        themeClassNames: theme?.classNames,
-        instanceSlotProps: props.slotProps,
-        instanceClassNames: props.classNames,
-      })}
-    >
-      {icon}
-    </span>
-  );
+  const iconNode = icon != null && <span {...slot('icon')}>{icon}</span>;
 
   return (
     <SparPrimitiveTrigger {...spar} {...rootAttrs} ref={ref}>
@@ -479,8 +472,11 @@ export { MyComponentCompound as MyComponent };
   from outer scope (e.g. context, refs) instead of merged props may ignore the
   argument: `stateAttrs: () => ({ ... })`.
 - For additional slot owner nodes inside a sub-component, call
-  `buildSlotAttrs(Base.getSlotProps('slotName'), 'slotName', { themeSlotProps, themeClassNames, instanceSlotProps, instanceClassNames })`
-  at the render site. Do not invent ad-hoc slot composition.
+  `const slot = useSlots(Base, theme, props)` once at the top of the component
+  (before any early return), then `slot('slotName')` at the render site.
+  `slot(name, attrs)` forwards `attrs` to `Base.getSlotProps`, so state-driven
+  `data-*` and extra canonical classes go there. Do not hand-assemble the
+  theme/instance layers and do not invent ad-hoc slot composition.
 - Keep visual-only derivation above the return block.
 - Do not re-implement Spar behavior in the wrapper. If behavior props cannot be
   passed through directly, fix Spar first.
@@ -507,7 +503,7 @@ export { MyComponentCompound as MyComponent };
 | Compose canonical root attrs (single slot) | `composeRootAttrs(Base, props, theme)`                     | `src/core`     |
 | Layer canonical `data-*` on root           | `composeRootAttrs(..., { stateAttrs: (merged) => ({…}) })` | `src/core`     |
 | Provider override for a state-only root    | `StateOnlyComponentThemeConfig<TProps>`                    | `src/core`     |
-| Compose canonical attrs for an extra slot  | `buildSlotAttrs(Base.getSlotProps(slot), slot, { ... })`   | `src/core`     |
+| Compose canonical attrs for an extra slot  | `useSlots(Base, theme, props)` → `slot(name)`              | `src/core`     |
 | Read theme defaults                        | `useComponentTheme('Name')`                                | `src/provider` |
 | Share root state with sub-components       | `createSafeContext('NameProvider')`                        | `src/hooks`    |
 
@@ -688,10 +684,9 @@ Before considering a component complete:
 - `pnpm --filter @takeoff-ui/react-spar test:coverage` (the CI gate — fails
   below the coverage thresholds in `vitest.config.ts`)
 - regenerate docs API output when public types changed
-- confirm the root is exported from `src/components/index.ts` (subcomponents are
-  reached exclusively through the root)
+- confirm the root is exported from the component barrel (subcomponents are
+  reached exclusively through the root) and `pnpm gen:check` passes
 - confirm no CSS is emitted from `packages/react-spar/dist`
-- confirm slot classes are mirrored in `src/slot-registry.ts`
 - confirm docs, generated API tables, tests, and component types describe the
   same compound contract
 - include the parity-review summary (and any React-enhancement justification) in

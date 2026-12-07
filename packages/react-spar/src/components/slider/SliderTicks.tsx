@@ -1,4 +1,4 @@
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { isDevelopment } from '../../utils';
 
@@ -19,6 +19,7 @@ export const resetSliderTicksDevWarnings = (): void => warnedGrids.clear();
 
 export const SliderTicks = (props: SliderTicksProps) => {
   const theme = useComponentTheme('SliderTicks');
+  const slot = useSlots(SliderTicksBase, theme, props);
   const { bounds, orientation } = useSliderContext('Slider.Ticks');
 
   const { rootAttrs, rest } = composeRootAttrs(SliderTicksBase, props, theme);
@@ -41,12 +42,7 @@ export const SliderTicks = (props: SliderTicksProps) => {
     return null;
   }
 
-  const tickAttrs = buildSlotAttrs(SliderTicksBase.getSlotProps('tick'), 'tick', {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const tickAttrs = slot('tick');
 
   // Decorative: the scale is already conveyed by each thumb's aria-valuemin /
   // aria-valuemax, so the marks are hidden from assistive tech.

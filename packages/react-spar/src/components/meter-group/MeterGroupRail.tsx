@@ -1,6 +1,6 @@
 import type { CSSProperties, ElementType } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { formatLabel } from '../../utils';
 
@@ -10,16 +10,12 @@ import type { MeterGroupRailProps } from './types';
 
 export const MeterGroupRail = <T extends ElementType = 'div'>(props: MeterGroupRailProps<T>) => {
   const theme = useComponentTheme('MeterGroupRail');
+  const slot = useSlots(MeterGroupRailBase, theme, props);
   const { items, max, labels } = useMeterGroupContext('MeterGroup.Rail');
 
   const { rootAttrs, rest } = composeRootAttrs(MeterGroupRailBase, props as MeterGroupRailProps<'div'>, theme);
   const { as, ref, ...nativeProps } = rest;
-  const { style: slotStyle, ...segmentAttrs } = buildSlotAttrs(MeterGroupRailBase.getSlotProps('segment'), 'segment', {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  }) as Record<string, unknown> & { style?: CSSProperties };
+  const { style: slotStyle, ...segmentAttrs } = slot('segment') as Record<string, unknown> & { style?: CSSProperties };
   const Component = (as ?? 'div') as ElementType;
 
   return (

@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "actions",
+  "summary": "Picking one or several options from a list that stays on the page.",
+  "skillHint": "on-page selectable list: single or multiple, search band, groups"
+}
