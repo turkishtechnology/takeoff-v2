@@ -1,5 +1,26 @@
 # @takeoff-design/tailwind
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies
+  [[`b32854e`](https://github.com/turkishtechnology/takeoff-v2/commit/b32854ec8fd935b3f433e89020a3d3908307ec08),
+  [`4a504d1`](https://github.com/turkishtechnology/takeoff-v2/commit/4a504d1a49ad716cd6fc196cbe412b841dccda35),
+  [`51e73c6`](https://github.com/turkishtechnology/takeoff-v2/commit/51e73c691ed531e41d7c9ad2308c4b05880aa221),
+  [`28450ca`](https://github.com/turkishtechnology/takeoff-v2/commit/28450caf4462e6fc5448ace6b0587fcddedec9d4),
+  [`a44af65`](https://github.com/turkishtechnology/takeoff-v2/commit/a44af6552c7d2d320b76cf7eb8e7aea41a827075),
+  [`27506bb`](https://github.com/turkishtechnology/takeoff-v2/commit/27506bb8e6ed2cae675eab3233c060b4b6e49a11),
+  [`2a10d91`](https://github.com/turkishtechnology/takeoff-v2/commit/2a10d91e8dbdb6a26d6725e32ea5f992674d97f8),
+  [`812d18d`](https://github.com/turkishtechnology/takeoff-v2/commit/812d18d306d875f7b80108b5e11bb52d0de632cf),
+  [`3b4f0a3`](https://github.com/turkishtechnology/takeoff-v2/commit/3b4f0a396649764bc20eef04aed16eacb808bfb4),
+  [`374d1ef`](https://github.com/turkishtechnology/takeoff-v2/commit/374d1efbe8308df6f95acd8255f58ee7bdc395b4),
+  [`454ba56`](https://github.com/turkishtechnology/takeoff-v2/commit/454ba56eee039d10d5b106c2f4f872960e344cdc),
+  [`0ad541b`](https://github.com/turkishtechnology/takeoff-v2/commit/0ad541b2076759487eddef9f6528e2df744bdc8d),
+  [`2391485`](https://github.com/turkishtechnology/takeoff-v2/commit/239148593ba01d419cb2c02dd81b0002287fba2d),
+  [`021a517`](https://github.com/turkishtechnology/takeoff-v2/commit/021a517c9bb68c8e81913f7ce2a96f8966cf71a9)]:
+  - @takeoff-design/tokens@0.9.0
+
 ## 0.2.1
 
 ### Patch Changes
