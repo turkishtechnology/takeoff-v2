@@ -30,7 +30,7 @@ import type {
 //
 // Data-attribute vocabulary (data-attribute-vocabulary.md rule 10 — v2-owned
 // with no upstream primitive; the shipped entry lives under
-// "Component-specific decisions → TimePicker"):
+// "Data attributes" in docs/contracts/time-picker.md):
 //   Root: data-mode, data-type, data-time-format (v2 visual vocabulary),
 //         data-empty (nothing picked yet) plus the shared state hooks.
 //   Body: data-mode mirrored so the two layouts can be styled without reaching
