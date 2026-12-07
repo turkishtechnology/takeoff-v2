@@ -40,7 +40,7 @@
     "**/*.spec.tsx",
     "**/__tests__/**/*",
     "**/__mocks__/**/*",
-    "rspack.config.mjs",
+    "tsup.config.ts",
     "vitest.config.ts"
   ]
 }

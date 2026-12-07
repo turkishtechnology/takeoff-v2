@@ -1,5 +1,6 @@
 export { useAutoFocus } from './useAutoFocus';
 export { useControlledState } from './useControlledState';
+export { useControllableState } from './useControllableState';
 export { useDocumentEvent } from './useDocumentEvent';
 export { useFocusTrap } from './useFocusTrap';
 export { useMergedRef } from './useMergedRef';
