@@ -1,14 +1,15 @@
 import type { ElementType } from 'react';
 import { FieldLabel as SparFieldLabel, useFieldContext } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { FieldLabelBase } from './base';
-import type { FieldLabelProps, FieldLabelSlot } from './types';
+import type { FieldLabelProps } from './types';
 
 export const FieldLabel = <T extends ElementType = 'label'>(props: FieldLabelProps<T>) => {
   const theme = useComponentTheme('FieldLabel');
+  const slot = useSlots(FieldLabelBase, theme, props);
   // The required asterisk is a wrapper-owned convention (not a Spar concern),
   // so we read `required` off Spar's FieldContext and emit `.tk-field-asterisk`
   // inline. Keeping it auto-rendered keeps Field's required UX in line with
@@ -19,12 +20,7 @@ export const FieldLabel = <T extends ElementType = 'label'>(props: FieldLabelPro
 
   const { children, ref, ...spar } = rest;
 
-  const asteriskAttrs = buildSlotAttrs(FieldLabelBase.getSlotProps('asterisk'), 'asterisk' as FieldLabelSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const asteriskAttrs = slot('asterisk');
 
   return (
     <SparFieldLabel {...spar} ref={ref} {...rootAttrs}>

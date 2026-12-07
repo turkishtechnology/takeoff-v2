@@ -19,7 +19,7 @@ import { CloseIconOutlinedRounded } from '@takeoff-icons/react/close';
 import { EditIconOutlinedRounded } from '@takeoff-icons/react/edit';
 import { SendIconFilledRounded } from '@takeoff-icons/react/send';
 
-import { composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots } from '../../core';
 import { useControllableState } from '../../hooks';
 import { useComponentTheme } from '../../provider';
 import { formatLabel } from '../../utils';
@@ -31,7 +31,7 @@ import { dragStateFor, type DragState } from '../upload/helpers';
 
 import { ChatComposerBase } from './base';
 import { useChatContext } from './context';
-import { describeQuote, isComposing, slotAttrsFor } from './helpers';
+import { describeQuote, isComposing } from './helpers';
 import { ReplyIcon } from './icons';
 import type { ChatAttachment, ChatComposerOwnProps, ChatComposerProps } from './types';
 
@@ -115,7 +115,7 @@ export const ChatComposer = <T extends ElementType = 'form'>(props: ChatComposer
     onDrop,
     ...nativeProps
   } = rest as ChatComposerResolvedProps;
-  const slot = slotAttrsFor(ChatComposerBase, theme, props);
+  const slot = useSlots(ChatComposerBase, theme, props);
 
   const [draft = '', setDraft] = useControllableState(value, defaultValue ?? '', onValueChange);
 

@@ -1,6 +1,6 @@
 import { useEffect, useState, type KeyboardEvent, type MouseEvent } from 'react';
 
-import { composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { Input } from '../input';
 import { Popover } from '../popover';
@@ -8,16 +8,17 @@ import { Popover } from '../popover';
 import { toCssRgba } from './color';
 import { ColorPickerInputBase } from './base';
 import { useColorPickerContext } from './context';
-import { slotAttrs, swatchStyle } from './helpers';
+import { swatchStyle } from './helpers';
 import { ChevronDownIcon } from './icons';
 import type { ColorPickerInputProps } from './types';
 
 export const ColorPickerInput = (props: ColorPickerInputProps) => {
   const theme = useComponentTheme('ColorPickerInput');
+  const slot = useSlots(ColorPickerInputBase, theme, props);
   const ctx = useColorPickerContext('ColorPicker.Input');
   const { rootAttrs, rest } = composeRootAttrs(ColorPickerInputBase, props, theme);
   const { ref, ...nativeProps } = rest;
-  const previewAttrs = slotAttrs(ColorPickerInputBase, 'preview', theme, props);
+  const previewAttrs = slot('preview');
 
   // Text being typed; `null` while the field shows the committed value.
   const [draft, setDraft] = useState<string | null>(null);

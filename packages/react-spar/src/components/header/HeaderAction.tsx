@@ -1,7 +1,7 @@
 import type { ElementType } from 'react';
 import { Button as SparButton, type ButtonProps as SparButtonProps } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { HeaderActionBase } from './base';
@@ -11,6 +11,7 @@ import type { HeaderActionProps, HeaderActionSlot } from './types';
 
 export const HeaderAction = <T extends ElementType = 'button'>(props: HeaderActionProps<T>) => {
   const theme = useComponentTheme('HeaderAction');
+  const slot = useSlots(HeaderActionBase, theme, props);
   useHeaderOwnContext('Header.Action');
 
   const { rootAttrs, rest } = composeRootAttrs<HeaderActionProps, HeaderActionSlot>(HeaderActionBase, props as HeaderActionProps<'button'>, theme, {
@@ -21,12 +22,7 @@ export const HeaderAction = <T extends ElementType = 'button'>(props: HeaderActi
   });
   const { variant: _variant, rounded: _rounded, indicator = false, children, ref, ...sparProps } = rest;
 
-  const indicatorSlotAttrs = buildSlotAttrs(HeaderActionBase.getSlotProps('indicator'), 'indicator' as HeaderActionSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const indicatorSlotAttrs = slot('indicator');
 
   return (
     <SparButton {...(sparProps as unknown as SparButtonProps)} ref={ref} {...rootAttrs}>

@@ -2,7 +2,7 @@ import type { ElementType, ReactNode, Ref } from 'react';
 import { CheckCircleIconFilledRounded } from '@takeoff-icons/react/check-circle';
 import { CloseCircleIconFilledRounded } from '@takeoff-icons/react/close-circle';
 
-import { buildSlotAttrs, composeRootAttrs, isRenderableNode } from '../../core';
+import { useSlots, composeRootAttrs, isRenderableNode } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { formatLabel } from '../../utils';
 import { Progress } from '../progress';
@@ -11,7 +11,7 @@ import { Spinner } from '../spinner';
 import { UploadItemContentBase } from './base';
 import { useUploadContext, useUploadItemContext, type UploadContextValue } from './context';
 import { fileName, fileSize, fileStatus, formatFileSize } from './helpers';
-import type { UploadFileStatus, UploadItemContentOwnProps, UploadItemContentProps, UploadItemContentSlot } from './types';
+import type { UploadFileStatus, UploadItemContentOwnProps, UploadItemContentProps } from './types';
 
 type UploadItemContentResolvedProps = Omit<UploadItemContentOwnProps, 'classNames' | 'slotProps'> & {
   as?: ElementType;
@@ -48,19 +48,12 @@ const statusIcon = (status: UploadFileStatus): ReactNode => {
 
 export const UploadItemContent = <T extends ElementType = 'div'>(props: UploadItemContentProps<T>) => {
   const theme = useComponentTheme('UploadItemContent');
+  const slot = useSlots(UploadItemContentBase, theme, props);
   const { item } = useUploadItemContext('Upload.ItemContent');
   const { statusLabels, progressLabel } = useUploadContext('Upload.ItemContent');
 
   const { rootAttrs, rest } = composeRootAttrs(UploadItemContentBase, props as UploadItemContentProps<'div'>, theme);
   const { as, children, ref, ...nativeProps } = rest as UploadItemContentResolvedProps;
-
-  const slotAttrs = (slot: UploadItemContentSlot) =>
-    buildSlotAttrs(UploadItemContentBase.getSlotProps(slot), slot, {
-      themeSlotProps: theme?.slotProps,
-      themeClassNames: theme?.classNames,
-      instanceSlotProps: props.slotProps,
-      instanceClassNames: props.classNames,
-    });
 
   const Component = (as ?? 'div') as ElementType;
   const name = fileName(item);
@@ -77,12 +70,12 @@ export const UploadItemContent = <T extends ElementType = 'div'>(props: UploadIt
   // rule as the preview and the action area.
   const defaultContent = (
     <>
-      <span {...slotAttrs('name')}>{name}</span>
+      <span {...slot('name')}>{name}</span>
       {/* No size, no line. `size` is optional on an entry and a remote one has
           no bytes to read it off, so a server-side attachment whose byte count
           the API does not return has none at all — and "0 byte" is not the
           absence of a size, it is the claim that the file is empty. */}
-      {size !== undefined && <span {...slotAttrs('size')}>{formatFileSize(size)}</span>}
+      {size !== undefined && <span {...slot('size')}>{formatFileSize(size)}</span>}
       {icon && statusText ? (
         // Icon plus its label, as one line: the glyph is decorative and the
         // text carries the meaning, so nothing here needs an aria-label of its
@@ -93,7 +86,7 @@ export const UploadItemContent = <T extends ElementType = 'div'>(props: UploadIt
         // with it. The alternative is a lone `aria-hidden` icon: a mark that
         // says something to sighted users and nothing to anyone else, which is
         // the split this line exists to avoid.
-        <span {...slotAttrs('status')} title={status === 'error' ? item.error : undefined}>
+        <span {...slot('status')} title={status === 'error' ? item.error : undefined}>
           {icon}
           {statusText}
         </span>
@@ -105,7 +98,7 @@ export const UploadItemContent = <T extends ElementType = 'div'>(props: UploadIt
         // a second (looping) bar would say the same thing twice. `processing`
         // never gets one: a server-side step reports that it is running, not
         // how far along it is.
-        <div {...slotAttrs('progress')}>
+        <div {...slot('progress')}>
           {/* Named per file, like the row's actions: several rows can upload at
               once, and three bars all called "Upload progress" are the same
               control to a screen reader. */}

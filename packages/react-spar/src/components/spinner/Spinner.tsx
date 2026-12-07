@@ -1,4 +1,4 @@
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { getStatusAttrs } from '../../utils';
 
@@ -60,6 +60,7 @@ const renderIndicatorContent = (appearance: SpinnerAppearance) => {
 
 export const Spinner = (props: SpinnerProps) => {
   const theme = useComponentTheme('Spinner');
+  const slot = useSlots(SpinnerBase, theme, props);
 
   const { rootAttrs, rest } = composeRootAttrs<SpinnerProps, SpinnerSlot>(SpinnerBase, props, theme, {
     stateAttrs: ({ variant = DEFAULT_VARIANT, size = DEFAULT_SIZE, appearance = DEFAULT_APPEARANCE }) => ({
@@ -71,12 +72,7 @@ export const Spinner = (props: SpinnerProps) => {
 
   const { variant: _variant, size: _size, appearance = DEFAULT_APPEARANCE, ref, ...nativeProps } = rest;
 
-  const indicatorSlotAttrs = buildSlotAttrs(SpinnerBase.getSlotProps('indicator'), 'indicator' as SpinnerSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const indicatorSlotAttrs = slot('indicator');
 
   // Spread after nativeProps: an explicit `role={undefined}` / `aria-label={undefined}`
   // (the `aria-label={maybeLabel}` forwarding idiom) must fall back to the defaults

@@ -149,7 +149,7 @@ the ink | | `data-unit` | TimePicker unit | `hour`, `minute`, `second`,
 ### Out-of-band attributes
 
 These are emitted outside the component composition pipeline (`composeRootAttrs`
-/ `buildSlotAttrs`). They follow the same rules but live at different layers.
+/ `useSlots`). They follow the same rules but live at different layers.
 
 | Attribute    | Layer                                                                | Purpose                                   |
 | ------------ | -------------------------------------------------------------------- | ----------------------------------------- |

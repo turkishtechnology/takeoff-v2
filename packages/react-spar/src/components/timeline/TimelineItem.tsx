@@ -1,6 +1,6 @@
 import type { ElementType } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { TimelineItemBase } from './base';
@@ -11,6 +11,7 @@ const ITEM_CONTEXT: TimelineItemContextValue = {};
 
 export const TimelineItem = <T extends ElementType = 'li'>(props: TimelineItemProps<T>) => {
   const theme = useComponentTheme('TimelineItem');
+  const slot = useSlots(TimelineItemBase, theme, props);
   // Consumed for the safe-context boundary only — items are laid out through
   // the root's cascading data-* hooks.
   useTimelineContext('Timeline.Item');
@@ -18,17 +19,10 @@ export const TimelineItem = <T extends ElementType = 'li'>(props: TimelineItemPr
   const { rootAttrs, rest } = composeRootAttrs<TimelineItemProps, TimelineItemSlot>(TimelineItemBase, props as TimelineItemProps<'li'>, theme);
   const { indicator, as, children, ref, ...nativeProps } = rest;
 
-  const slotLayering = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-
-  const separatorAttrs = buildSlotAttrs(TimelineItemBase.getSlotProps('separator'), 'separator', slotLayering);
-  const indicatorAttrs = buildSlotAttrs(TimelineItemBase.getSlotProps('indicator'), 'indicator', slotLayering);
-  const connectorAttrs = buildSlotAttrs(TimelineItemBase.getSlotProps('connector'), 'connector', slotLayering);
-  const contentAttrs = buildSlotAttrs(TimelineItemBase.getSlotProps('content'), 'content', slotLayering);
+  const separatorAttrs = slot('separator');
+  const indicatorAttrs = slot('indicator');
+  const connectorAttrs = slot('connector');
+  const contentAttrs = slot('content');
 
   const Component = (as ?? 'li') as ElementType;
 

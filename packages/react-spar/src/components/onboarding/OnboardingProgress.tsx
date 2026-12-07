@@ -1,7 +1,7 @@
 import type { ElementType, ReactNode } from 'react';
 import { useTourContext } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { formatLabel } from '../../utils';
 
@@ -18,6 +18,7 @@ const itemState = (index: number, active: number): ItemState => (index < active 
 
 export const OnboardingProgress = <T extends ElementType = 'div'>(props: OnboardingProgressProps<T>) => {
   const theme = useComponentTheme('OnboardingProgress');
+  const slot = useSlots(OnboardingProgressBase, theme, props);
   const { labels } = useOnboardingContext('Onboarding.Progress');
   const { active, count } = useTourContext();
 
@@ -33,14 +34,6 @@ export const OnboardingProgress = <T extends ElementType = 'div'>(props: Onboard
   });
   const { as, type = DEFAULT_PROGRESS_TYPE, ref, ...nativeProps } = rest;
   const Component = (as ?? 'div') as ElementType;
-
-  const slot = (name: Exclude<OnboardingProgressSlot, 'root'>) =>
-    buildSlotAttrs(OnboardingProgressBase.getSlotProps(name), name, {
-      themeSlotProps: theme?.slotProps,
-      themeClassNames: theme?.classNames,
-      instanceSlotProps: props.slotProps,
-      instanceClassNames: props.classNames,
-    });
 
   let content: ReactNode;
   if (type === 'text') {

@@ -1,6 +1,6 @@
 import { useEffect, type ElementType } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { TimePickerMeridiemBase } from './base';
@@ -13,6 +13,7 @@ const ARROW_KEYS = ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'];
 
 export const TimePickerMeridiem = <T extends ElementType = 'div'>(props: TimePickerMeridiemProps<T>) => {
   const theme = useComponentTheme('TimePickerMeridiem');
+  const slot = useSlots(TimePickerMeridiemBase, theme, props);
   const { parts, timeFormat, meridiem, steps, bounds, units, labels, disabled, readOnly, isUnavailable, setUnitValue, registerMeridiem } = useTimePickerContext();
 
   // Reported so the root can say something when `meridiem="toggle"` leaves the
@@ -36,12 +37,7 @@ export const TimePickerMeridiem = <T extends ElementType = 'div'>(props: TimePic
   const values = unitValues('meridiem', timeFormat, steps, current);
   const isEnabled = (value: number) => isUnitValueEnabled('meridiem', value, parts, timeFormat, steps, bounds, units, isUnavailable);
 
-  const optionAttrs = buildSlotAttrs(TimePickerMeridiemBase.getSlotProps('option'), 'option', {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const optionAttrs = slot('option');
 
   const select = (value: number) => {
     if (disabled || readOnly || !isEnabled(value)) return;

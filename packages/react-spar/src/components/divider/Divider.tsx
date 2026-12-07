@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs, isRenderableNode } from '../../core';
+import { useSlots, composeRootAttrs, isRenderableNode } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { DividerBase } from './base';
@@ -11,6 +11,7 @@ const hasRenderableDividerLabel = (node: ReactNode): boolean => (Array.isArray(n
 
 export const Divider = (props: DividerProps) => {
   const theme = useComponentTheme('Divider');
+  const slot = useSlots(DividerBase, theme, props);
 
   const { rootAttrs, rest } = composeRootAttrs<DividerProps, DividerSlot>(DividerBase, props, theme, {
     // role/aria-orientation live here alongside the data-* hooks so consumer
@@ -25,12 +26,7 @@ export const Divider = (props: DividerProps) => {
 
   const { orientation = DEFAULT_ORIENTATION, appearance: _appearance, align: _align, decorative = false, children, ref, ...nativeProps } = rest;
 
-  const labelSlotAttrs = buildSlotAttrs(DividerBase.getSlotProps('label'), 'label' as DividerSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const labelSlotAttrs = slot('label');
 
   return (
     <div {...nativeProps} {...rootAttrs} aria-orientation={decorative ? undefined : orientation} ref={ref}>

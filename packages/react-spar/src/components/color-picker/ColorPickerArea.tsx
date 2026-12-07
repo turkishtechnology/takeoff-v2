@@ -1,6 +1,6 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 
-import { composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { formatLabel } from '../../utils';
 
@@ -8,15 +8,15 @@ import { clamp } from './color';
 import { ColorPickerAreaBase } from './base';
 import { useColorPickerContext } from './context';
 import { AREA_PAGE_STEP, AREA_STEP } from './defaults';
-import { slotAttrs } from './helpers';
 import type { ColorPickerAreaProps } from './types';
 
 export const ColorPickerArea = (props: ColorPickerAreaProps) => {
   const theme = useComponentTheme('ColorPickerArea');
+  const slot = useSlots(ColorPickerAreaBase, theme, props);
   const ctx = useColorPickerContext('ColorPicker.Area');
   const { rootAttrs, rest } = composeRootAttrs(ColorPickerAreaBase, props, theme);
   const { ref, onPointerDown, ...nativeProps } = rest;
-  const thumbAttrs = slotAttrs(ColorPickerAreaBase, 'thumb', theme, props);
+  const thumbAttrs = slot('thumb');
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const thumbRef = useRef<HTMLDivElement | null>(null);

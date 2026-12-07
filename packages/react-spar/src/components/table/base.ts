@@ -6,7 +6,7 @@ import type { TableProps, TableSlot } from './types';
  * Single multi-slot base for the whole Table. Unlike a compound wrapper, Table
  * exposes no public sub-components in Phase 1 (RFC §3.1, Tier 2 deferred) — the
  * internal render parts read these slot classes off the root through context
- * and compose them with `buildSlotAttrs`. `base.ts` stays the single source of
+ * and compose them with `useSlots`. `base.ts` stays the single source of
  * truth for slot names and emitted `tk-*` classes.
  *
  * @archetype react-enhancement — Table has no upstream Spar primitive; the
