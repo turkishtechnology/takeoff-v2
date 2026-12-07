@@ -30,6 +30,7 @@ on headless Spar primitives and styled with Takeoff design tokens.
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Accordion`         | Grouped collapsible sections (FAQs, settings panels, itinerary details) where open/closed state is owned by Spar.                                                                            |
 | `Alert`             | Inline, page-level feedback (gate changes, billing warnings, status notices).                                                                                                                |
+| `Anchor`            | Long docs, settings, policy or detail pages with a side table of contents.                                                                                                                   |
 | `Avatar`            | User and account pictures, assignee / reviewer / participant stacks, presence indicators on a person.                                                                                        |
 | `Badge`             | Inline status pills, category tags, count bubbles, notification dots, and overlay indicators on icons/avatars.                                                                               |
 | `Breadcrumb`        | Render a hierarchical "where am I" trail of ancestor links ending in the current page.                                                                                                       |
@@ -56,9 +57,12 @@ on headless Spar primitives and styled with Takeoff design tokens.
 | `Input`             | Any single-line (or `as="textarea"`) text entry — search boxes, email/password fields, numeric steppers/counters, tag/chips fields.                                                          |
 | `Label`             | You only need the label primitive — a section title, a caption, or a manual `htmlFor` association to a native control.                                                                       |
 | `Listbox`           | A choice that should stay visible — a filter panel, a destination picker inside a card, a side-by-side list of options.                                                                      |
+| `MegaMenu`          | Main site navigation with many destinations that need grouping, descriptions or imagery.                                                                                                     |
+| `Onboarding`        | A first-run or "what is new" walkthrough of an existing screen, or a short welcome sequence.                                                                                                 |
 | `OtpInput`          | SMS / e-mail verification codes, 2FA codes, short PINs and fixed-length references.                                                                                                          |
 | `Pagination`        | Paging a list, card grid or search results whose data lives outside a `Table`.                                                                                                               |
 | `PhoneInput`        | Any phone number — sign-up, contact details, checkout, two- factor enrolment.                                                                                                                |
+| `Popconfirm`        | A quick, reversible action the user started on purpose (delete a row, discard a draft).                                                                                                      |
 | `Popover`           | Anchored, dismissible panels tied to a trigger (settings, quick forms, contextual info).                                                                                                     |
 | `Progress`          | Work with a known percentage — file uploads, imports, quota and storage meters, multi-item batch jobs — or a bar-shaped indeterminate treatment for a long-running task.                     |
 | `Radio`             | Any single-choice form control: cabin/seat/plan/payment pickers, exclusive option lists.                                                                                                     |
@@ -68,6 +72,7 @@ on headless Spar primitives and styled with Takeoff design tokens.
 | `Skeleton`          | First-load placeholders for content whose layout you already know — cards, list rows, avatars, text lines, table cells.                                                                      |
 | `Slider`            | Any bounded numeric selection where dragging beats typing — volume, brightness, temperature, zoom, a price/date range filter, gradient stops.                                                |
 | `Spinner`           | Show ongoing, indeterminate activity (fetching, saving, processing) where progress is unknown.                                                                                               |
+| `SplitButton`       | One action is the common choice and a few alternatives belong next to it (save / save as, merge methods, export formats).                                                                    |
 | `Stepper`           | Multi-step flows where the sequence itself is meaningful and the user should see where they are and what remains — checkout, booking, onboarding, multi-page forms.                          |
 | `Switch`            | Any boolean toggle that applies immediately.                                                                                                                                                 |
 | `Table`             | Rendering tabular data with any of sorting, filtering, pagination, row selection, expandable/tree rows, sticky columns, user-resizable columns, loading/empty states, or server-side paging. |
@@ -77,6 +82,7 @@ on headless Spar primitives and styled with Takeoff design tokens.
 | `Toast`             | Any ephemeral, auto-dismissing notification fired imperatively (success/error/info/warning/loading, promise results, undo actions).                                                          |
 | `ToggleButtonGroup` | Switching between a few views or modes, alignment / formatting toolbars, small filter sets.                                                                                                  |
 | `Tooltip`           | Brief, non-interactive hints attached to a trigger element (button, icon).                                                                                                                   |
+| `TreeView`          | Browsing or picking from a hierarchy: a file tree, category or organisation structure, nested permissions.                                                                                   |
 | `Upload`            | Attaching files to a form, a review-then-send batch, an avatar/image picker.                                                                                                                 |
 
 ## Getting the full API
