@@ -1,0 +1,376 @@
+@use '../abstracts/mixins' as mixins;
+
+// ---------------------------------------------------------------------------
+// Sidebar recipe — the Takeoff "Blocks" sidebar (Figma `sidebar`).
+//
+//   .tk-sidebar                  — root <nav>, a full-height column
+//   .tk-sidebar-header           — top band: logo / user + trigger
+//   .tk-sidebar-trigger          — collapse / expand Button
+//   .tk-sidebar-search           — role="search" row, hidden while collapsed
+//   .tk-sidebar-content          — scrolling body holding the groups
+//   .tk-sidebar-group            — role="group" of items
+//   .tk-sidebar-group-label      — the group heading
+//   .tk-sidebar-item             — one entry (start content, label, end content)
+//   .tk-sidebar-submenu          — entry with nested items
+//   .tk-sidebar-submenu-trigger  — item-like disclosure button (+ indicator)
+//   .tk-sidebar-submenu-content  — the nested items
+//   .tk-sidebar-footer           — bottom band: support card, user
+//
+// Root attributes: data-size (small | base | large, item scale) and Spar's
+// data-state (expanded | collapsed) / data-collapsed. Header and footer emit
+// data-type (basic | divided | light | dark | primary). Items read Spar's
+// aria-current / data-current and data-disabled; submenu triggers data-state.
+//
+// Widths are custom properties so a layout can read or override them:
+// --tk-sidebar-expanded-width (248px) and --tk-sidebar-collapsed-width (80px).
+// ---------------------------------------------------------------------------
+
+$sizes: small, base, large;
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@mixin band-types {
+  &[data-type='divided'] {
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  &[data-type='light'] {
+    border-bottom: 1px solid var(--border-light);
+    background: var(--background-lightest);
+  }
+
+  &[data-type='dark'],
+  &[data-type='primary'] {
+    color: var(--static-white);
+
+    // Out-specify the neutral outlined Button so the trigger reads on the
+    // filled band (Figma: light chevron and border on dark / primary).
+    .tk-sidebar-trigger[data-variant][data-type] {
+      border-color: currentColor;
+      background-color: transparent;
+      color: inherit;
+
+      .tk-button-content {
+        color: inherit;
+      }
+
+      &:where(:not([data-disabled])):hover,
+      &:focus-visible {
+        background-color: color-mix(in srgb, currentColor 16%, transparent);
+      }
+    }
+  }
+
+  &[data-type='dark'] {
+    background: var(--neutral-800);
+  }
+
+  &[data-type='primary'] {
+    background: var(--primary-base);
+  }
+}
+
+// Shared by items and submenu triggers: the Figma `sidebar-items` row.
+@mixin entry {
+  @include mixins.host-button-reset;
+  @include mixins.focus-ring(var(--secondary-focus));
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sidebar-elements-base-gap);
+  width: 100%;
+  padding: var(--sidebar-elements-base-v-padding) var(--sidebar-elements-base-h-padding);
+  border-radius: var(--sidebar-elements-base-radius);
+  box-sizing: border-box;
+  color: var(--text-base);
+  font-family: inherit;
+  font-size: var(--desktop-body-s-size);
+  line-height: var(--desktop-body-s-line-height);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out;
+
+  > [data-slot='start-content'],
+  > [data-slot='end-content'],
+  > [data-slot='indicator'] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    color: var(--icon-base);
+    font-size: 20px;
+
+    > svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  > [data-slot='label'] {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:hover:not([data-disabled]) {
+    background: var(--background-lightest);
+    color: var(--text-darkest);
+
+    > :is([data-slot='start-content'], [data-slot='end-content'], [data-slot='indicator']) {
+      color: var(--icon-darkest);
+    }
+  }
+
+  @include mixins.disabled-state {
+    color: var(--text-sub-base);
+    cursor: not-allowed;
+
+    > :is([data-slot='start-content'], [data-slot='end-content'], [data-slot='indicator']) {
+      color: var(--icon-sub-base);
+    }
+  }
+}
+
+@mixin entry-active {
+  background: var(--background-lightest);
+  color: var(--text-darkest);
+
+  > [data-slot='start-content'],
+  > [data-slot='end-content'],
+  > [data-slot='indicator'],
+  &:hover > [data-slot='start-content'],
+  &:hover > [data-slot='end-content'],
+  &:hover > [data-slot='indicator'] {
+    color: var(--primary-base);
+  }
+}
+
+@mixin sidebar {
+  display: flex;
+  flex-direction: column;
+  width: var(--tk-sidebar-expanded-width, 248px);
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-inline-end: 1px solid var(--border-light);
+  background: var(--static-light);
+  box-shadow: 0 0 10px var(--shadow-black-alpha-base);
+  color: var(--text-darkest);
+  font-family: var(--family-body, 'tk-text', sans-serif);
+  transition: width 0.2s ease-in-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &[data-collapsed] {
+    width: var(--tk-sidebar-collapsed-width, 80px);
+  }
+
+  @each $size in $sizes {
+    &[data-size='#{$size}'] :is(.tk-sidebar-item, .tk-sidebar-submenu-trigger) {
+      gap: var(--sidebar-elements-#{$size}-gap);
+      padding: var(--sidebar-elements-#{$size}-v-padding) var(--sidebar-elements-#{$size}-h-padding);
+      border-radius: var(--sidebar-elements-#{$size}-radius);
+    }
+
+    &[data-size='#{$size}'][data-collapsed] :is(.tk-sidebar-item, .tk-sidebar-submenu-trigger) {
+      padding: var(--sidebar-elements-#{$size}-full-padding);
+    }
+  }
+}
+
+@mixin sidebar-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 16px 28px;
+  box-sizing: border-box;
+
+  @include band-types;
+
+  [data-collapsed] > & {
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 8px 16px;
+  }
+}
+
+@mixin sidebar-search {
+  flex-shrink: 0;
+  padding: 8px 20px;
+
+  [data-collapsed] > & {
+    display: none;
+  }
+}
+
+@mixin sidebar-content {
+  @include mixins.takeoff-scrollbar;
+
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding-block: 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  [data-collapsed] > & {
+    gap: 8px;
+    padding-block: 12px;
+  }
+}
+
+@mixin sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-inline: 20px;
+
+  // The rail separates its groups with a rule (Figma `divider`).
+  [data-collapsed] & {
+    align-items: center;
+    padding-inline: 0;
+
+    &::after {
+      content: '';
+      align-self: stretch;
+      height: 1px;
+      margin: 0 20px;
+      border-radius: var(--radius-full);
+      background: var(--background-light);
+    }
+  }
+}
+
+@mixin sidebar-group-label {
+  overflow: hidden;
+  color: var(--text-sub-base);
+  font-size: var(--desktop-body-s-size);
+  font-weight: 600;
+  line-height: var(--desktop-body-s-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  [data-collapsed] & {
+    align-self: stretch;
+    text-align: center;
+  }
+}
+
+@mixin sidebar-item {
+  @include entry;
+
+  &[aria-current='page'] {
+    @include entry-active;
+
+    border-inline-start: 4px solid var(--primary-base);
+  }
+
+  [data-collapsed] & {
+    justify-content: center;
+    width: auto;
+
+    &[aria-current='page'] {
+      border-inline-start: 0;
+    }
+
+    > [data-slot='label'] {
+      @include visually-hidden;
+    }
+
+    > [data-slot='end-content'] {
+      display: none;
+    }
+  }
+}
+
+@mixin sidebar-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  [data-collapsed] & {
+    align-items: center;
+  }
+}
+
+@mixin sidebar-submenu-trigger {
+  @include entry;
+
+  > [data-slot='indicator'] {
+    transition: transform 0.15s ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &[data-state='open'] {
+    @include entry-active;
+
+    > [data-slot='indicator'] {
+      transform: rotate(180deg);
+    }
+  }
+
+  [data-collapsed] & {
+    justify-content: center;
+    width: auto;
+
+    > [data-slot='label'] {
+      @include visually-hidden;
+    }
+
+    > [data-slot='indicator'] {
+      display: none;
+    }
+  }
+}
+
+@mixin sidebar-submenu-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0 8px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+@mixin sidebar-footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 20px 20px;
+  box-sizing: border-box;
+
+  @include band-types;
+
+  &[data-type='divided'],
+  &[data-type='light'] {
+    border-top: 1px solid var(--border-light);
+    border-bottom: 0;
+  }
+
+  [data-collapsed] > & {
+    align-items: center;
+    gap: 4px;
+    padding: 12px 8px 20px;
+  }
+}

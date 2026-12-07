@@ -1,0 +1,808 @@
+// Mega Menu recipe — shared style contract for the takeoff-spar MegaMenu
+// compound (Figma "Takeoff - Design System" › Mega Menu).
+//
+//   .tk-mega-menu              — root; positioning context for the panels
+//   .tk-mega-menu-list         — <ul> of top-level items
+//   .tk-mega-menu-item         — <li>: a trigger + panel, or a plain link
+//   .tk-mega-menu-trigger      — opens a panel (`-content` icon, `-label`,
+//                                `-indicator` chevron)
+//   .tk-mega-menu-content      — the panel: white card, row of columns
+//   .tk-mega-menu-sidebar      — side column (Figma megamenu-tabs-segment)
+//   .tk-mega-menu-tabs         — category switcher (vertical tabs)
+//   .tk-mega-menu-tab-list     — the category tablist
+//   .tk-mega-menu-tab          — a category (`-content`, `-label`,
+//                                `-indicator` chevron shown while selected)
+//   .tk-mega-menu-tab-panel    — the selected category's columns
+//   .tk-mega-menu-media        — image / card column or band
+//   .tk-mega-menu-body         — main column: title, description, grid
+//   .tk-mega-menu-title        — heading text (panel, group, card)
+//   .tk-mega-menu-description  — secondary text (panel, link, card)
+//   .tk-mega-menu-grid         — link columns (Figma megamenu-x-segment)
+//   .tk-mega-menu-group        — one column (Figma megamenu-y-segment)
+//   .tk-mega-menu-group-title  — column / sidebar header (Figma
+//                                megamenu-headers)
+//   .tk-mega-menu-link         — link (`-content` icon tile / end content,
+//                                `-body` text column)
+//   .tk-mega-menu-card         — promo card (`-image`, `-body`)
+//
+// State/variant attributes:
+//   data-size        — small | base | large (root; tab): trigger and tab size
+//   data-orientation — horizontal | vertical (root, list, content; Spar)
+//   data-state       — open | closed (root, item, trigger, content; Spar),
+//                      active | inactive (tab; Spar)
+//   data-variant     — basic | divided | light | dark | primary (sidebar,
+//                      group title)
+//   data-placement   — start | end | top | bottom (media)
+//   data-columns     — 1 | 2 | 3 (grid)
+//   data-active      — current link (Spar, with aria-current="page")
+//   data-disabled    — disabled trigger / link / tab (Spar)
+//
+// Inside a Header the panel spans the header bar under it, triggers take the
+// header link look, and below the header's collapse width (1248px) the menu
+// stacks inside the header's open navigation panel as an accordion.
+
+@use '../abstracts/mixins' as mixins;
+
+$header-collapse-below: 1248px; // header recipe, primitives breakpoint lg
+$stack-below: 768px; // primitives/shared/breakpoint.json › md
+
+@mixin mega-menu {
+  --tk-mega-menu-tab-padding: var(--spacing-m-base);
+  --tk-mega-menu-trigger-v-padding: var(--spacing-m-base);
+  --tk-mega-menu-trigger-h-padding: var(--spacing-xl);
+
+  position: relative;
+  color: var(--text-darkest);
+  font-family: var(--family-body, 'tk-text', sans-serif);
+
+  &[data-size='small'] {
+    --tk-mega-menu-tab-padding: var(--spacing-s);
+    --tk-mega-menu-trigger-v-padding: var(--spacing-s);
+    --tk-mega-menu-trigger-h-padding: var(--spacing-l);
+  }
+
+  &[data-size='large'] {
+    --tk-mega-menu-tab-padding: var(--spacing-l);
+    --tk-mega-menu-trigger-v-padding: var(--spacing-l);
+    --tk-mega-menu-trigger-h-padding: var(--spacing-2xl);
+  }
+
+  // In a header bar the panel anchors to the bar (it is `position:
+  // relative`), not to the menu, so it can span the bar's width.
+  .tk-header-bar & {
+    position: static;
+    align-self: stretch;
+    display: flex;
+  }
+
+  // Collapsed header: the menu stacks in the open navigation panel.
+  @container tk-header (width < #{$header-collapse-below}) {
+    .tk-header-bar & {
+      display: block;
+    }
+  }
+}
+
+@mixin mega-menu-list {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &[data-orientation='vertical'] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  @container tk-header (width < #{$header-collapse-below}) {
+    .tk-header-nav & {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}
+
+@mixin mega-menu-item {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+
+  .tk-mega-menu-list[data-orientation='vertical'] > & {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  @container tk-header (width < #{$header-collapse-below}) {
+    .tk-header-nav & {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  }
+}
+
+@mixin top-level-control {
+  @include mixins.host-button-reset;
+
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--tk-mega-menu-trigger-v-padding) var(--tk-mega-menu-trigger-h-padding);
+  border: 1px solid transparent;
+  border-radius: var(--radius-m-base);
+  color: var(--text-base);
+  font-size: var(--desktop-body-s-size);
+  font-weight: 400;
+  line-height: var(--desktop-body-s-line-height);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
+
+  @include mixins.focus-ring(inset 0 0 0 1px var(--states-info-base));
+
+  &:hover {
+    background: var(--background-lightest);
+    color: var(--text-darkest);
+  }
+
+  @include mixins.disabled-state {
+    opacity: 0.4;
+    cursor: not-allowed;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+
+  // Header link look and density.
+  .tk-header-nav & {
+    gap: var(--header-links-basic-base-content-gap);
+    padding: var(--tk-header-link-v-padding) var(--tk-header-link-h-padding);
+  }
+
+  .tk-header-nav[data-variant='pill'] & {
+    padding: var(--tk-header-pill-v-padding) var(--tk-header-pill-h-padding);
+  }
+
+  svg {
+    display: block;
+    inline-size: var(--spacing-4xl);
+    block-size: var(--spacing-4xl);
+  }
+}
+
+@mixin mega-menu-trigger {
+  @include top-level-control;
+
+  &[data-state='open'] {
+    border-color: var(--border-light);
+    background: var(--background-lightest);
+    color: var(--primary-base);
+  }
+
+  .tk-mega-menu-list[data-orientation='vertical'] & {
+    justify-content: flex-start;
+  }
+
+  @container tk-header (width < #{$header-collapse-below}) {
+    .tk-header-nav & {
+      justify-content: flex-start;
+    }
+  }
+}
+
+@mixin mega-menu-trigger-content {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+@mixin mega-menu-trigger-label {
+  display: inline-flex;
+  flex: 1 1 auto;
+}
+
+@mixin mega-menu-trigger-indicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform 0.15s ease-in-out;
+
+  .tk-mega-menu-trigger[data-state='open'] & {
+    transform: rotate(180deg);
+  }
+
+  // A vertical menu opens its panel to the side.
+  .tk-mega-menu-list[data-orientation='vertical'] & {
+    transform: rotate(-90deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@mixin mega-menu-content {
+  position: absolute;
+  inset-block-start: calc(100% + var(--spacing-m-base));
+  inset-inline-start: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  inline-size: max-content;
+  min-inline-size: min(640px, calc(100vw - 2 * var(--spacing-4xl)));
+  max-inline-size: min(1040px, calc(100vw - 2 * var(--spacing-4xl)));
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-3xl);
+  background: var(--static-light);
+  box-shadow: var(--effect-1-default-base);
+  color: var(--text-darkest);
+  text-align: start;
+  white-space: normal;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &[data-orientation='vertical'] {
+    inset-block-start: 0;
+    inset-inline-start: calc(100% + var(--spacing-m-base));
+  }
+
+  // Header: span the bar, inset by its padding, just under it.
+  .tk-header-bar & {
+    inset-block-start: calc(100% + var(--spacing-m-base));
+    inset-inline: var(--tk-header-padding-inline);
+    inline-size: auto;
+    min-inline-size: 0;
+    max-inline-size: none;
+  }
+
+  // Collapsed header: the panel opens in place inside the stacked nav.
+  @container tk-header (width < #{$header-collapse-below}) {
+    .tk-header-nav & {
+      position: static;
+      flex-direction: column;
+      inline-size: auto;
+      margin-block: var(--spacing-xs);
+      border-radius: var(--radius-xl);
+      box-shadow: none;
+    }
+  }
+
+  @media (width < #{$stack-below}) {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    min-inline-size: 0;
+  }
+}
+
+@mixin mega-menu-sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: var(--spacing-4xl);
+  box-sizing: border-box;
+  inline-size: var(--spacing-56xl);
+  padding: var(--spacing-4xl);
+  background: var(--static-light);
+
+  &[data-variant='divided'] {
+    border-inline-end: 1px solid var(--border-light);
+  }
+
+  &[data-variant='light'] {
+    background: var(--background-lightest);
+  }
+
+  &[data-variant='dark'] {
+    background: var(--neutral-900);
+    color: var(--static-white);
+  }
+
+  &[data-variant='primary'] {
+    background: var(--primary-base);
+    color: var(--static-white);
+  }
+
+  @media (width < #{$stack-below}) {
+    inline-size: auto;
+  }
+
+  @container tk-header (width < #{$header-collapse-below}) {
+    .tk-header-nav & {
+      inline-size: auto;
+    }
+  }
+}
+
+@mixin mega-menu-tabs {
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+
+  @media (width < #{$stack-below}) {
+    flex-direction: column;
+  }
+
+  @container tk-header (width < #{$header-collapse-below}) {
+    .tk-header-nav & {
+      flex-direction: column;
+    }
+  }
+}
+
+@mixin mega-menu-tab-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+}
+
+@mixin mega-menu-tab {
+  @include mixins.host-button-reset;
+
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--tk-mega-menu-tab-padding);
+  border: 1px solid transparent;
+  border-radius: var(--radius-m-base);
+  color: var(--text-darkest);
+  font-size: var(--desktop-body-s-size);
+  font-weight: 400;
+  line-height: var(--desktop-body-s-line-height);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
+
+  @include mixins.focus-ring(inset 0 0 0 1px var(--states-info-base));
+
+  &:hover {
+    background: var(--background-lightest);
+  }
+
+  &[data-state='active'] {
+    border-color: var(--states-info-light);
+    background: var(--background-lightest);
+  }
+
+  @include mixins.disabled-state {
+    opacity: 0.4;
+    cursor: not-allowed;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+
+  // Dark and primary sidebars: light text, translucent states.
+  .tk-mega-menu-sidebar:is([data-variant='dark'], [data-variant='primary']) & {
+    color: var(--static-white);
+
+    &:hover,
+    &[data-state='active'] {
+      border-color: color-mix(in srgb, var(--static-white) 24%, transparent);
+      background: color-mix(in srgb, var(--static-white) 12%, transparent);
+    }
+  }
+
+  svg {
+    display: block;
+    inline-size: var(--spacing-5xl);
+    block-size: var(--spacing-5xl);
+  }
+}
+
+@mixin mega-menu-tab-content {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--icon-base, currentcolor);
+
+  .tk-mega-menu-tab[data-state='active'] & {
+    color: var(--states-info-base);
+  }
+
+  .tk-mega-menu-sidebar:is([data-variant='dark'], [data-variant='primary']) & {
+    color: inherit;
+  }
+}
+
+@mixin mega-menu-tab-label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  text-align: start;
+}
+
+@mixin mega-menu-tab-indicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--states-info-base);
+  visibility: hidden;
+
+  .tk-mega-menu-tab[data-state='active'] & {
+    visibility: visible;
+  }
+
+  .tk-mega-menu-sidebar:is([data-variant='dark'], [data-variant='primary']) & {
+    color: inherit;
+  }
+}
+
+@mixin mega-menu-tab-panel {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @media (width < #{$stack-below}) {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  @container tk-header (width < #{$header-collapse-below}) {
+    .tk-header-nav & {
+      flex-direction: column;
+      flex-wrap: nowrap;
+    }
+  }
+}
+
+@mixin mega-menu-media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: var(--spacing-4xl);
+  box-sizing: border-box;
+  inline-size: var(--spacing-60xl);
+  overflow: hidden;
+
+  // Order in the panel row: sidebar · start media · body · end media, with
+  // top / bottom media as full-width bands.
+  &[data-placement='start'] {
+    order: 1;
+  }
+
+  &[data-placement='end'] {
+    order: 3;
+  }
+
+  &:is([data-placement='top'], [data-placement='bottom']) {
+    flex-direction: row;
+    flex-basis: 100%;
+    inline-size: 100%;
+    min-block-size: var(--spacing-40xl);
+  }
+
+  &[data-placement='top'] {
+    order: -1;
+  }
+
+  &[data-placement='bottom'] {
+    order: 99;
+  }
+
+  // An image fills the column / band.
+  > img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  // Cards sit in a padded column / row.
+  &:has(> .tk-mega-menu-card) {
+    padding: var(--spacing-4xl);
+  }
+
+  > .tk-mega-menu-card {
+    flex: 1 1 0;
+  }
+
+  @media (width < #{$stack-below}) {
+    inline-size: auto;
+    min-block-size: var(--spacing-40xl);
+  }
+
+  @container tk-header (width < #{$header-collapse-below}) {
+    .tk-header-nav & {
+      inline-size: auto;
+      min-block-size: var(--spacing-40xl);
+    }
+  }
+}
+
+@mixin mega-menu-body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  order: 2;
+  gap: var(--spacing-4xl);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--spacing-8xl) var(--spacing-4xl);
+
+  > .tk-mega-menu-title,
+  > .tk-mega-menu-description {
+    max-inline-size: 480px;
+    margin: 0;
+    padding-inline: var(--spacing-m-base);
+  }
+
+  // Title and its description read as one header block.
+  > .tk-mega-menu-title + .tk-mega-menu-description {
+    margin-block-start: calc(-1 * var(--spacing-4xl));
+  }
+}
+
+@mixin mega-menu-title {
+  display: block;
+  margin: 0;
+  color: var(--text-darkest);
+  font-size: var(--desktop-body-l-size);
+  font-weight: 400;
+  line-height: var(--desktop-body-l-line-height);
+
+  .tk-mega-menu-card & {
+    color: var(--static-white);
+    font-size: var(--desktop-body-m-base-size);
+    line-height: var(--desktop-body-m-base-line-height);
+  }
+}
+
+@mixin mega-menu-description {
+  display: block;
+  margin: 0;
+  color: var(--text-dark);
+  font-size: var(--desktop-body-s-size);
+  font-weight: 300;
+  line-height: var(--desktop-body-s-line-height);
+
+  .tk-mega-menu-link & {
+    color: var(--text-base);
+    font-size: var(--desktop-body-xs-size);
+    line-height: var(--desktop-body-xs-line-height);
+  }
+
+  .tk-mega-menu-card & {
+    color: color-mix(in srgb, var(--static-white) 80%, transparent);
+    font-size: var(--desktop-body-xs-size);
+    line-height: var(--desktop-body-xs-line-height);
+  }
+}
+
+@mixin mega-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--tk-mega-menu-columns, 2), minmax(0, 1fr));
+  gap: var(--spacing-xl) var(--spacing-4xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &[data-columns='1'] {
+    --tk-mega-menu-columns: 1;
+  }
+
+  &[data-columns='3'] {
+    --tk-mega-menu-columns: 3;
+  }
+
+  @media (width < #{$stack-below}) {
+    --tk-mega-menu-columns: 1;
+  }
+
+  @container tk-header (width < #{$header-collapse-below}) {
+    .tk-header-nav & {
+      --tk-mega-menu-columns: 1;
+    }
+  }
+}
+
+@mixin mega-menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@mixin mega-menu-group-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m-base);
+  margin: 0;
+  padding: var(--spacing-m-base);
+  border-radius: var(--radius-m-base);
+  color: var(--text-darkest);
+  font-size: var(--desktop-body-m-base-size);
+  font-weight: 400;
+  line-height: var(--desktop-body-m-base-line-height);
+
+  &[data-variant='divided'] {
+    border-block-end: 1px solid var(--border-light);
+    border-radius: 0;
+  }
+
+  &[data-variant='light'] {
+    background: var(--background-lightest);
+  }
+
+  &[data-variant='dark'] {
+    background: var(--neutral-900);
+    color: var(--static-white);
+  }
+
+  &[data-variant='primary'] {
+    background: var(--primary-base);
+    color: var(--static-white);
+  }
+
+  // On a dark / primary sidebar a basic title takes the sidebar's colour.
+  .tk-mega-menu-sidebar:is([data-variant='dark'], [data-variant='primary']) &[data-variant='basic'] {
+    color: inherit;
+  }
+
+  // In a sidebar the title heads the category list with a rule under it.
+  .tk-mega-menu-sidebar > & {
+    border-block-end: 1px solid var(--border-light);
+    border-radius: 0;
+  }
+}
+
+@mixin mega-menu-link {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-m-base);
+  box-sizing: border-box;
+  padding: var(--spacing-m-base);
+  border-radius: var(--radius-m-base);
+  color: var(--text-darkest);
+  font-size: var(--desktop-body-s-size);
+  font-weight: 400;
+  line-height: var(--desktop-body-s-line-height);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+
+  @include mixins.focus-ring(inset 0 0 0 1px var(--states-info-base));
+
+  &:hover {
+    background: var(--background-lightest);
+  }
+
+  &[data-active] {
+    color: var(--primary-base);
+  }
+
+  @include mixins.disabled-state {
+    opacity: 0.4;
+    cursor: not-allowed;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+
+  // A top-level link (no panel) looks like a trigger.
+  .tk-mega-menu-item > & {
+    @include top-level-control;
+
+    &[data-active] {
+      color: var(--text-darkest);
+    }
+  }
+}
+
+@mixin mega-menu-link-content {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding-block-start: var(--spacing-xxs);
+
+  // The start icon sits in a bordered tile (Figma Sign, small).
+  &[data-position='start'] {
+    box-sizing: border-box;
+    padding: var(--spacing-xs);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-s);
+    color: var(--states-info-base);
+
+    svg {
+      display: block;
+      inline-size: var(--spacing-4xl);
+      block-size: var(--spacing-4xl);
+    }
+  }
+
+  .tk-mega-menu-item > .tk-mega-menu-link > &[data-position='start'] {
+    padding: 0;
+    border: 0;
+    color: inherit;
+  }
+}
+
+@mixin mega-menu-link-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+  padding-block-start: var(--spacing-xxs);
+
+  .tk-mega-menu-item > .tk-mega-menu-link > & {
+    padding: 0;
+  }
+}
+
+@mixin mega-menu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  min-block-size: var(--spacing-60xl);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--neutral-900);
+  color: var(--static-white);
+  text-decoration: none;
+
+  @include mixins.focus-ring(0 0 0 2px var(--states-info-base));
+
+  &:hover .tk-mega-menu-card-image > * {
+    transform: scale(1.03);
+  }
+}
+
+@mixin mega-menu-card-image {
+  position: absolute;
+  inset: 0;
+
+  > * {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  // Scrim so the text stays readable on any image.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 72%), rgb(0 0 0 / 8%) 60%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > * {
+      transition: none;
+    }
+  }
+}
+
+@mixin mega-menu-card-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-4xl);
+}

@@ -1,5 +1,6 @@
 import { AccordionBase, AccordionContentBase, AccordionHeaderBase, AccordionIndicatorBase, AccordionItemBase, AccordionTriggerBase } from './components/accordion/base';
 import { AlertActionsBase, AlertBase, AlertCloseBase, AlertContentBase, AlertDescriptionBase, AlertTitleBase } from './components/alert/base';
+import { AnchorBase, AnchorGroupBase, AnchorLinkBase } from './components/anchor/base';
 import { AvatarBadgeBase, AvatarBase, AvatarFallbackBase, AvatarGroupBase, AvatarImageBase } from './components/avatar/base';
 import { BadgeBase } from './components/badge/base';
 import { BreadcrumbBase, BreadcrumbItemBase, BreadcrumbLinkBase, BreadcrumbListBase, BreadcrumbPageBase, BreadcrumbSeparatorBase } from './components/breadcrumb/base';
@@ -84,6 +85,23 @@ import {
   DropdownViewportBase,
 } from './components/dropdown/base';
 import { EmptyStateActionsBase, EmptyStateBase, EmptyStateDescriptionBase, EmptyStateIconBase, EmptyStateTitleBase } from './components/empty-state/base';
+import {
+  OnboardingActionsBase,
+  OnboardingArrowBase,
+  OnboardingBodyBase,
+  OnboardingCloseBase,
+  OnboardingContentBase,
+  OnboardingDescriptionBase,
+  OnboardingFooterBase,
+  OnboardingHeaderBase,
+  OnboardingIconBase,
+  OnboardingMediaBase,
+  OnboardingNextBase,
+  OnboardingOverlayBase,
+  OnboardingPrevBase,
+  OnboardingProgressBase,
+  OnboardingTitleBase,
+} from './components/onboarding/base';
 import { FieldBase, FieldDescriptionBase, FieldErrorMessageBase, FieldLabelBase } from './components/field/base';
 import {
   InputBase,
@@ -103,7 +121,41 @@ import {
 } from './components/input/base';
 import { FlightLoaderBase, FlightLoaderLogoBase, FlightLoaderStatusBase, FlightLoaderTaglineBase } from './components/flight-loader/base';
 import { GlobeSpinnerBase, GlobeSpinnerLabelBase } from './components/globe-spinner/base';
+import {
+  HeaderActionBase,
+  HeaderActionsBase,
+  HeaderBarBase,
+  HeaderBase,
+  HeaderBrandBase,
+  HeaderMenuToggleBase,
+  HeaderNavBase,
+  HeaderNavLinkBase,
+  HeaderSubBarBase,
+  HeaderTopBarBase,
+} from './components/header/base';
 import { LabelBase } from './components/label/base';
+import {
+  MegaMenuBase,
+  MegaMenuBodyBase,
+  MegaMenuCardBase,
+  MegaMenuContentBase,
+  MegaMenuDescriptionBase,
+  MegaMenuGridBase,
+  MegaMenuGroupBase,
+  MegaMenuGroupTitleBase,
+  MegaMenuItemBase,
+  MegaMenuLinkBase,
+  MegaMenuListBase,
+  MegaMenuMediaBase,
+  MegaMenuSidebarBase,
+  MegaMenuTabBase,
+  MegaMenuTabListBase,
+  MegaMenuTabPanelBase,
+  MegaMenuTabsBase,
+  MegaMenuTitleBase,
+  MegaMenuTriggerBase,
+} from './components/mega-menu/base';
+import { TreeViewBase, TreeViewGroupBase, TreeViewItemBase, TreeViewItemContentBase, TreeViewItemIconBase, TreeViewItemLabelBase } from './components/tree-view/base';
 import { ProgressBase, ProgressIndicatorBase, ProgressTrackBase, ProgressValueBase } from './components/progress/base';
 import {
   SelectArrowBase,
@@ -121,6 +173,7 @@ import {
 } from './components/select/base';
 import { SliderBase, SliderRangeBase, SliderThumbBase, SliderTicksBase, SliderTrackBase, SliderValueBase } from './components/slider/base';
 import { SpinnerBase } from './components/spinner/base';
+import { SplitButtonActionBase, SplitButtonBase, SplitButtonContentBase, SplitButtonTriggerBase } from './components/split-button/base';
 import { StepperBase, StepperDescriptionBase, StepperItemBase, StepperTitleBase } from './components/stepper/base';
 import { SwitchBase } from './components/switch/base';
 import { TableBase } from './components/table/base';
@@ -143,6 +196,31 @@ import {
   PaginationPagesBase,
   PaginationPreviousBase,
 } from './components/pagination/base';
+import {
+  SidebarBase,
+  SidebarContentBase,
+  SidebarFooterBase,
+  SidebarGroupBase,
+  SidebarGroupLabelBase,
+  SidebarHeaderBase,
+  SidebarItemBase,
+  SidebarSearchBase,
+  SidebarSubmenuBase,
+  SidebarSubmenuContentBase,
+  SidebarSubmenuTriggerBase,
+  SidebarTriggerBase,
+} from './components/sidebar/base';
+import {
+  PopconfirmActionsBase,
+  PopconfirmArrowBase,
+  PopconfirmCancelBase,
+  PopconfirmConfirmBase,
+  PopconfirmContentBase,
+  PopconfirmDescriptionBase,
+  PopconfirmIconBase,
+  PopconfirmTitleBase,
+  PopconfirmTriggerBase,
+} from './components/popconfirm/base';
 import { PopoverArrowBase, PopoverCloseBase, PopoverContentBase, PopoverDescriptionBase, PopoverHeaderBase, PopoverTriggerBase } from './components/popover/base';
 import { ToggleButtonGroupBase, ToggleButtonGroupItemBase } from './components/toggle-button-group/base';
 import { OtpInputBase, OtpInputGroupBase, OtpInputSeparatorBase, OtpInputSlotBase } from './components/otp-input/base';
@@ -190,6 +268,9 @@ export const slotClassRegistry = {
   alertDescription: { slots: AlertDescriptionBase.classes },
   alertActions: { slots: AlertActionsBase.classes },
   alertClose: { slots: AlertCloseBase.classes },
+  anchor: { slots: AnchorBase.classes },
+  anchorLink: { slots: AnchorLinkBase.classes },
+  anchorGroup: { slots: AnchorGroupBase.classes },
   avatar: { slots: AvatarBase.classes },
   avatarImage: { slots: AvatarImageBase.classes },
   avatarFallback: { slots: AvatarFallbackBase.classes },
@@ -284,6 +365,21 @@ export const slotClassRegistry = {
   emptyStateTitle: { slots: EmptyStateTitleBase.classes },
   emptyStateDescription: { slots: EmptyStateDescriptionBase.classes },
   emptyStateActions: { slots: EmptyStateActionsBase.classes },
+  onboardingOverlay: { slots: OnboardingOverlayBase.classes },
+  onboardingContent: { slots: OnboardingContentBase.classes },
+  onboardingArrow: { slots: OnboardingArrowBase.classes },
+  onboardingHeader: { slots: OnboardingHeaderBase.classes },
+  onboardingIcon: { slots: OnboardingIconBase.classes },
+  onboardingTitle: { slots: OnboardingTitleBase.classes },
+  onboardingClose: { slots: OnboardingCloseBase.classes },
+  onboardingBody: { slots: OnboardingBodyBase.classes },
+  onboardingMedia: { slots: OnboardingMediaBase.classes },
+  onboardingDescription: { slots: OnboardingDescriptionBase.classes },
+  onboardingFooter: { slots: OnboardingFooterBase.classes },
+  onboardingProgress: { slots: OnboardingProgressBase.classes },
+  onboardingActions: { slots: OnboardingActionsBase.classes },
+  onboardingPrev: { slots: OnboardingPrevBase.classes },
+  onboardingNext: { slots: OnboardingNextBase.classes },
   field: { slots: FieldBase.classes },
   fieldLabel: { slots: FieldLabelBase.classes },
   fieldDescription: { slots: FieldDescriptionBase.classes },
@@ -294,6 +390,41 @@ export const slotClassRegistry = {
   flightLoaderStatus: { slots: FlightLoaderStatusBase.classes },
   globeSpinner: { slots: GlobeSpinnerBase.classes },
   globeSpinnerLabel: { slots: GlobeSpinnerLabelBase.classes },
+  header: { slots: HeaderBase.classes },
+  headerBar: { slots: HeaderBarBase.classes },
+  headerTopBar: { slots: HeaderTopBarBase.classes },
+  headerSubBar: { slots: HeaderSubBarBase.classes },
+  headerBrand: { slots: HeaderBrandBase.classes },
+  headerNav: { slots: HeaderNavBase.classes },
+  headerNavLink: { slots: HeaderNavLinkBase.classes },
+  headerActions: { slots: HeaderActionsBase.classes },
+  headerAction: { slots: HeaderActionBase.classes },
+  headerMenuToggle: { slots: HeaderMenuToggleBase.classes },
+  megaMenu: { slots: MegaMenuBase.classes },
+  megaMenuList: { slots: MegaMenuListBase.classes },
+  megaMenuItem: { slots: MegaMenuItemBase.classes },
+  megaMenuTrigger: { slots: MegaMenuTriggerBase.classes },
+  megaMenuContent: { slots: MegaMenuContentBase.classes },
+  megaMenuLink: { slots: MegaMenuLinkBase.classes },
+  megaMenuSidebar: { slots: MegaMenuSidebarBase.classes },
+  megaMenuTabs: { slots: MegaMenuTabsBase.classes },
+  megaMenuTabList: { slots: MegaMenuTabListBase.classes },
+  megaMenuTab: { slots: MegaMenuTabBase.classes },
+  megaMenuTabPanel: { slots: MegaMenuTabPanelBase.classes },
+  megaMenuMedia: { slots: MegaMenuMediaBase.classes },
+  megaMenuBody: { slots: MegaMenuBodyBase.classes },
+  megaMenuTitle: { slots: MegaMenuTitleBase.classes },
+  megaMenuDescription: { slots: MegaMenuDescriptionBase.classes },
+  megaMenuGrid: { slots: MegaMenuGridBase.classes },
+  megaMenuGroup: { slots: MegaMenuGroupBase.classes },
+  megaMenuGroupTitle: { slots: MegaMenuGroupTitleBase.classes },
+  megaMenuCard: { slots: MegaMenuCardBase.classes },
+  treeView: { slots: TreeViewBase.classes },
+  treeViewItem: { slots: TreeViewItemBase.classes },
+  treeViewItemContent: { slots: TreeViewItemContentBase.classes },
+  treeViewItemIcon: { slots: TreeViewItemIconBase.classes },
+  treeViewItemLabel: { slots: TreeViewItemLabelBase.classes },
+  treeViewGroup: { slots: TreeViewGroupBase.classes },
   input: { slots: InputBase.classes },
   inputField: { slots: InputFieldBase.classes },
   inputPrefix: { slots: InputPrefixBase.classes },
@@ -322,6 +453,18 @@ export const slotClassRegistry = {
   paginationActions: { slots: PaginationActionsBase.classes },
   paginationPageSize: { slots: PaginationPageSizeBase.classes },
   paginationPageJump: { slots: PaginationPageJumpBase.classes },
+  sidebar: { slots: SidebarBase.classes },
+  sidebarHeader: { slots: SidebarHeaderBase.classes },
+  sidebarTrigger: { slots: SidebarTriggerBase.classes },
+  sidebarSearch: { slots: SidebarSearchBase.classes },
+  sidebarContent: { slots: SidebarContentBase.classes },
+  sidebarGroup: { slots: SidebarGroupBase.classes },
+  sidebarGroupLabel: { slots: SidebarGroupLabelBase.classes },
+  sidebarItem: { slots: SidebarItemBase.classes },
+  sidebarSubmenu: { slots: SidebarSubmenuBase.classes },
+  sidebarSubmenuTrigger: { slots: SidebarSubmenuTriggerBase.classes },
+  sidebarSubmenuContent: { slots: SidebarSubmenuContentBase.classes },
+  sidebarFooter: { slots: SidebarFooterBase.classes },
   progress: { slots: ProgressBase.classes },
   progressTrack: { slots: ProgressTrackBase.classes },
   progressIndicator: { slots: ProgressIndicatorBase.classes },
@@ -345,6 +488,10 @@ export const slotClassRegistry = {
   sliderTicks: { slots: SliderTicksBase.classes },
   sliderValue: { slots: SliderValueBase.classes },
   spinner: { slots: SpinnerBase.classes },
+  splitButton: { slots: SplitButtonBase.classes },
+  splitButtonAction: { slots: SplitButtonActionBase.classes },
+  splitButtonTrigger: { slots: SplitButtonTriggerBase.classes },
+  splitButtonContent: { slots: SplitButtonContentBase.classes },
   stepper: { slots: StepperBase.classes },
   stepperItem: { slots: StepperItemBase.classes },
   stepperTitle: { slots: StepperTitleBase.classes },
@@ -375,6 +522,15 @@ export const slotClassRegistry = {
   timePickerBody: { slots: TimePickerBodyBase.classes },
   timePickerFooter: { slots: TimePickerFooterBase.classes },
   timePickerMeridiem: { slots: TimePickerMeridiemBase.classes },
+  popconfirmTrigger: { slots: PopconfirmTriggerBase.classes },
+  popconfirmContent: { slots: PopconfirmContentBase.classes },
+  popconfirmIcon: { slots: PopconfirmIconBase.classes },
+  popconfirmTitle: { slots: PopconfirmTitleBase.classes },
+  popconfirmDescription: { slots: PopconfirmDescriptionBase.classes },
+  popconfirmActions: { slots: PopconfirmActionsBase.classes },
+  popconfirmCancel: { slots: PopconfirmCancelBase.classes },
+  popconfirmConfirm: { slots: PopconfirmConfirmBase.classes },
+  popconfirmArrow: { slots: PopconfirmArrowBase.classes },
   popoverTrigger: { slots: PopoverTriggerBase.classes },
   popoverContent: { slots: PopoverContentBase.classes },
   popoverHeader: { slots: PopoverHeaderBase.classes },

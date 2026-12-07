@@ -1,0 +1,849 @@
+---
+title: MegaMenu
+description:
+  Site navigation whose top-level items open large panels of grouped links,
+  categories, images and promo cards — on hover or click, inside a Header or on
+  its own.
+sidebar_label: MegaMenu
+sidebar_position: 6
+slug: /components/mega-menu
+---
+
+import LiveCode from '@site/src/components/LiveCode';
+import {
+  Badge,
+  Header,
+  MegaMenu,
+  ReactSparDemoRoot,
+} from '@site/src/components/ReactSparDocs';
+import { ApiBadge } from '@site/src/components/ApiBadge';
+import { AirplaneIconOutlinedRounded } from '@takeoff-icons/react/airplane';
+import { CarIconOutlinedRounded } from '@takeoff-icons/react/car';
+import { InfoIconOutlinedRounded } from '@takeoff-icons/react/info';
+import { MapIconOutlinedRounded } from '@takeoff-icons/react/map';
+import { PercentIconOutlinedRounded } from '@takeoff-icons/react/percent';
+import { SeatIconOutlinedRounded } from '@takeoff-icons/react/seat';
+import { StarIconOutlinedRounded } from '@takeoff-icons/react/star';
+import { SuitcaseIconOutlinedRounded } from '@takeoff-icons/react/suitcase';
+import { TicketIconOutlinedRounded } from '@takeoff-icons/react/ticket';
+
+export const megaMenuScope = {
+  AirplaneIconOutlinedRounded,
+  Badge,
+  CarIconOutlinedRounded,
+  Header,
+  InfoIconOutlinedRounded,
+  MapIconOutlinedRounded,
+  MegaMenu,
+  PercentIconOutlinedRounded,
+  SeatIconOutlinedRounded,
+  StarIconOutlinedRounded,
+  SuitcaseIconOutlinedRounded,
+  TicketIconOutlinedRounded,
+};
+
+{/* prettier-ignore-start */}
+
+export const playgroundDemo = String.raw`
+function PlaygroundDemo() {
+  const art = {
+    position: 'absolute',
+    inset: 0,
+    background: 'linear-gradient(160deg, #0b1f4d, #2d7ff9 55%, #f97316)',
+  };
+
+  return (
+    // The header collapses below 1248px of its own width; the wide frame
+    // shows the desktop layout inside the docs column.
+    <div className="w-full overflow-x-auto pb-[480px]">
+      <div style={{ minWidth: 1280 }}>
+        <Header>
+          <Header.Bar>
+            <Header.MenuToggle />
+            <Header.Brand as="a" href="#" aria-label="Takeoff home">
+              <AirplaneIconOutlinedRounded /> <strong>Takeoff</strong>
+            </Header.Brand>
+            <Header.Nav>
+              <MegaMenu>
+                <MegaMenu.List>
+                  <MegaMenu.Item value="travel">
+                    <MegaMenu.Trigger>Plan &amp; travel</MegaMenu.Trigger>
+                    <MegaMenu.Content>
+                      <MegaMenu.Tabs defaultValue="flights">
+                        <MegaMenu.Sidebar>
+                          <MegaMenu.GroupTitle>Plan &amp; travel</MegaMenu.GroupTitle>
+                          <MegaMenu.TabList>
+                            <MegaMenu.Tab value="flights" startContent={<AirplaneIconOutlinedRounded />}>
+                              Flights
+                            </MegaMenu.Tab>
+                            <MegaMenu.Tab value="extras" startContent={<SuitcaseIconOutlinedRounded />}>
+                              Extras
+                            </MegaMenu.Tab>
+                          </MegaMenu.TabList>
+                        </MegaMenu.Sidebar>
+                        <MegaMenu.TabPanel value="flights">
+                          <MegaMenu.Media>
+                            <div style={art} />
+                          </MegaMenu.Media>
+                          <MegaMenu.Body>
+                            <MegaMenu.Title as="h2">Flights</MegaMenu.Title>
+                            <MegaMenu.Description as="p">
+                              Book a flight, manage it and check in online.
+                            </MegaMenu.Description>
+                            <MegaMenu.Grid>
+                              <MegaMenu.Link href="#book" startContent={<TicketIconOutlinedRounded />}>
+                                Book a flight
+                                <MegaMenu.Description>One way, return or multi-city</MegaMenu.Description>
+                              </MegaMenu.Link>
+                              <MegaMenu.Link href="#manage" startContent={<MapIconOutlinedRounded />}>
+                                Manage booking
+                                <MegaMenu.Description>Change dates, seats or names</MegaMenu.Description>
+                              </MegaMenu.Link>
+                              <MegaMenu.Link
+                                href="#deals"
+                                startContent={<PercentIconOutlinedRounded />}
+                                endContent={<Badge size="small" variant="info">New</Badge>}
+                              >
+                                Deals
+                                <MegaMenu.Description>Fares for this season</MegaMenu.Description>
+                              </MegaMenu.Link>
+                              <MegaMenu.Link href="#status" startContent={<InfoIconOutlinedRounded />}>
+                                Flight status
+                                <MegaMenu.Description>Departures and arrivals</MegaMenu.Description>
+                              </MegaMenu.Link>
+                            </MegaMenu.Grid>
+                          </MegaMenu.Body>
+                        </MegaMenu.TabPanel>
+                        <MegaMenu.TabPanel value="extras">
+                          <MegaMenu.Body>
+                            <MegaMenu.Title as="h2">Extras</MegaMenu.Title>
+                            <MegaMenu.Grid>
+                              <MegaMenu.Link href="#seat" startContent={<SeatIconOutlinedRounded />}>
+                                Seat selection
+                              </MegaMenu.Link>
+                              <MegaMenu.Link href="#bag" startContent={<SuitcaseIconOutlinedRounded />}>
+                                Extra baggage
+                              </MegaMenu.Link>
+                              <MegaMenu.Link href="#car" startContent={<CarIconOutlinedRounded />}>
+                                Car rental
+                              </MegaMenu.Link>
+                            </MegaMenu.Grid>
+                          </MegaMenu.Body>
+                        </MegaMenu.TabPanel>
+                      </MegaMenu.Tabs>
+                    </MegaMenu.Content>
+                  </MegaMenu.Item>
+                  <MegaMenu.Item value="miles">
+                    <MegaMenu.Trigger>Miles</MegaMenu.Trigger>
+                    <MegaMenu.Content>
+                      <MegaMenu.Body>
+                        <MegaMenu.Grid columns={3}>
+                          {['Earn', 'Spend', 'Status'].map(title => (
+                            <MegaMenu.Group key={title}>
+                              <MegaMenu.GroupTitle variant="divided">{title}</MegaMenu.GroupTitle>
+                              <MegaMenu.Link href={'#' + title + '-flights'}>On flights</MegaMenu.Link>
+                              <MegaMenu.Link href={'#' + title + '-partners'}>With partners</MegaMenu.Link>
+                            </MegaMenu.Group>
+                          ))}
+                        </MegaMenu.Grid>
+                      </MegaMenu.Body>
+                    </MegaMenu.Content>
+                  </MegaMenu.Item>
+                  <MegaMenu.Item value="help">
+                    <MegaMenu.Link href="#help">Help</MegaMenu.Link>
+                  </MegaMenu.Item>
+                </MegaMenu.List>
+              </MegaMenu>
+            </Header.Nav>
+          </Header.Bar>
+        </Header>
+      </div>
+    </div>
+  );
+}
+
+render(<PlaygroundDemo />);
+`;
+
+export const standaloneDemo = String.raw`
+function StandaloneDemo() {
+  return (
+    <div className="pb-80">
+      <MegaMenu openOn="click" aria-label="Products">
+        <MegaMenu.List>
+          <MegaMenu.Item value="products">
+            <MegaMenu.Trigger>Products</MegaMenu.Trigger>
+            <MegaMenu.Content>
+              <MegaMenu.Body>
+                <MegaMenu.Grid>
+                  <MegaMenu.Link href="#flights" startContent={<AirplaneIconOutlinedRounded />}>
+                    Flights
+                    <MegaMenu.Description>Book and manage</MegaMenu.Description>
+                  </MegaMenu.Link>
+                  <MegaMenu.Link href="#cars" startContent={<CarIconOutlinedRounded />}>
+                    Cars
+                    <MegaMenu.Description>Rent at your destination</MegaMenu.Description>
+                  </MegaMenu.Link>
+                  <MegaMenu.Link href="#lounge" startContent={<StarIconOutlinedRounded />} disabled>
+                    Lounges
+                    <MegaMenu.Description>Coming soon</MegaMenu.Description>
+                  </MegaMenu.Link>
+                </MegaMenu.Grid>
+              </MegaMenu.Body>
+            </MegaMenu.Content>
+          </MegaMenu.Item>
+          <MegaMenu.Item value="about">
+            <MegaMenu.Link href="#about" active>About</MegaMenu.Link>
+          </MegaMenu.Item>
+        </MegaMenu.List>
+      </MegaMenu>
+    </div>
+  );
+}
+
+render(<StandaloneDemo />);
+`;
+
+export const mediaDemo = String.raw`
+function MediaDemo() {
+  const [placement, setPlacement] = React.useState('top');
+  const art = {
+    position: 'absolute',
+    inset: 0,
+    background: 'linear-gradient(160deg, #0b1f4d, #2d7ff9 55%, #f97316)',
+  };
+
+  return (
+    <div className="flex flex-col gap-4 pb-[460px]">
+      <div className="flex gap-2">
+        {['start', 'end', 'top', 'bottom'].map(value => (
+          <button key={value} type="button" aria-pressed={placement === value} onClick={() => setPlacement(value)}>
+            {value}
+          </button>
+        ))}
+      </div>
+      <MegaMenu defaultValue="deals" openOn="click" aria-label="Deals">
+        <MegaMenu.List>
+          <MegaMenu.Item value="deals">
+            <MegaMenu.Trigger>Deals</MegaMenu.Trigger>
+            <MegaMenu.Content>
+              <MegaMenu.Media placement={placement}>
+                {[1, 2, 3].slice(0, placement === 'top' || placement === 'bottom' ? 3 : 1).map(n => (
+                  <MegaMenu.Card key={n} href={'#card-' + n} image={<div style={art} />}>
+                    <MegaMenu.Description>Summer</MegaMenu.Description>
+                    <MegaMenu.Title>Fly to the coast</MegaMenu.Title>
+                    <MegaMenu.Description>Fares from 49 EUR</MegaMenu.Description>
+                  </MegaMenu.Card>
+                ))}
+              </MegaMenu.Media>
+              <MegaMenu.Body>
+                <MegaMenu.Title as="h2">Deals</MegaMenu.Title>
+                <MegaMenu.Grid>
+                  <MegaMenu.Link href="#weekend" startContent={<PercentIconOutlinedRounded />}>
+                    Weekend fares
+                  </MegaMenu.Link>
+                  <MegaMenu.Link href="#family" startContent={<StarIconOutlinedRounded />}>
+                    Family offers
+                  </MegaMenu.Link>
+                </MegaMenu.Grid>
+              </MegaMenu.Body>
+            </MegaMenu.Content>
+          </MegaMenu.Item>
+        </MegaMenu.List>
+      </MegaMenu>
+    </div>
+  );
+}
+
+render(<MediaDemo />);
+`;
+
+export const variantsDemo = String.raw`
+function VariantsDemo() {
+  return (
+    <div className="flex flex-wrap gap-4">
+      {['basic', 'divided', 'light', 'dark', 'primary'].map(variant => (
+        <MegaMenu key={variant} aria-label={variant}>
+          <MegaMenu.Tabs defaultValue="a" className="rounded-xl border overflow-hidden">
+            <MegaMenu.Sidebar variant={variant}>
+              <MegaMenu.GroupTitle>{variant}</MegaMenu.GroupTitle>
+              <MegaMenu.TabList>
+                <MegaMenu.Tab value="a" startContent={<AirplaneIconOutlinedRounded />}>Flights</MegaMenu.Tab>
+                <MegaMenu.Tab value="b" startContent={<CarIconOutlinedRounded />}>Cars</MegaMenu.Tab>
+                <MegaMenu.Tab value="c" startContent={<SeatIconOutlinedRounded />} disabled>Seats</MegaMenu.Tab>
+              </MegaMenu.TabList>
+            </MegaMenu.Sidebar>
+          </MegaMenu.Tabs>
+        </MegaMenu>
+      ))}
+    </div>
+  );
+}
+
+render(<VariantsDemo />);
+`;
+
+export const verticalDemo = String.raw`
+function VerticalDemo() {
+  return (
+    <div className="flex min-h-[320px]">
+      <MegaMenu orientation="vertical" aria-label="Help" className="w-56">
+        <MegaMenu.List>
+          {['Baggage', 'Check-in', 'Special assistance'].map(title => (
+            <MegaMenu.Item key={title} value={title}>
+              <MegaMenu.Trigger>{title}</MegaMenu.Trigger>
+              <MegaMenu.Content>
+                <MegaMenu.Body>
+                  <MegaMenu.Title>{title}</MegaMenu.Title>
+                  <MegaMenu.Grid columns={1}>
+                    <MegaMenu.Link href={'#' + title + '-rules'}>Rules</MegaMenu.Link>
+                    <MegaMenu.Link href={'#' + title + '-faq'}>Questions</MegaMenu.Link>
+                  </MegaMenu.Grid>
+                </MegaMenu.Body>
+              </MegaMenu.Content>
+            </MegaMenu.Item>
+          ))}
+        </MegaMenu.List>
+      </MegaMenu>
+    </div>
+  );
+}
+
+render(<VerticalDemo />);
+`;
+
+{/* prettier-ignore-end */}
+
+`MegaMenu` is site navigation whose top-level items open large panels: grouped
+links with icons and descriptions, a category list on the side, images and promo
+cards. Behavior — which panel is open, hover intent, the arrow keys, Escape and
+closing on an outside press — comes from the headless Spar `MegaMenu` primitive
+(the WAI-ARIA disclosure navigation pattern); the look follows the Takeoff
+design.
+
+## Usage
+
+```tsx
+import { MegaMenu } from '@takeoff-ui/react-spar';
+```
+
+```tsx
+<MegaMenu>
+  <MegaMenu.List>
+    <MegaMenu.Item>
+      <MegaMenu.Trigger />
+      <MegaMenu.Content>
+        <MegaMenu.Tabs>
+          <MegaMenu.Sidebar>
+            <MegaMenu.GroupTitle />
+            <MegaMenu.TabList>
+              <MegaMenu.Tab />
+            </MegaMenu.TabList>
+          </MegaMenu.Sidebar>
+          <MegaMenu.TabPanel>
+            <MegaMenu.Media>
+              <MegaMenu.Card />
+            </MegaMenu.Media>
+            <MegaMenu.Body>
+              <MegaMenu.Title />
+              <MegaMenu.Description />
+              <MegaMenu.Grid>
+                <MegaMenu.Group>
+                  <MegaMenu.GroupTitle />
+                  <MegaMenu.Link />
+                </MegaMenu.Group>
+              </MegaMenu.Grid>
+            </MegaMenu.Body>
+          </MegaMenu.TabPanel>
+        </MegaMenu.Tabs>
+      </MegaMenu.Content>
+    </MegaMenu.Item>
+    <MegaMenu.Item>
+      <MegaMenu.Link />
+    </MegaMenu.Item>
+  </MegaMenu.List>
+</MegaMenu>
+```
+
+Every panel region is optional: a simple panel is `MegaMenu.Body` with a
+`MegaMenu.Grid` of links. A top-level item with no panel is a `MegaMenu.Link`.
+
+## Playground
+
+Placed in `Header.Nav`, the menu takes the header's link look, its panels span
+the header bar, and the header closes its collapsed menu when a panel link is
+pressed. Hover a trigger to open its panel; hover a category to switch it.
+
+<LiveCode
+  code={playgroundDemo}
+  noInline
+  previewMinHeight={560}
+  previewWrapper={ReactSparDemoRoot}
+  scope={megaMenuScope}
+/>
+
+## On its own, opening on click
+
+Outside a header the panel opens under the list. `openOn="click"` opens panels
+only by click or keyboard. `active` marks the current page link; `disabled`
+greys a link out.
+
+<LiveCode
+  code={standaloneDemo}
+  editable={false}
+  noInline
+  previewMinHeight={380}
+  previewWrapper={ReactSparDemoRoot}
+  scope={megaMenuScope}
+/>
+
+## Media and cards
+
+`MegaMenu.Media` holds an image or `MegaMenu.Card`s. `placement` puts it before
+(`start`) or after (`end`) the body, or as a full-width band above (`top`) or
+below (`bottom`) it. A card is a link with a background `image` behind a scrim;
+`MegaMenu.Title` and `MegaMenu.Description` inside it turn light.
+
+<LiveCode
+  code={mediaDemo}
+  editable={false}
+  noInline
+  previewMinHeight={560}
+  previewWrapper={ReactSparDemoRoot}
+  scope={megaMenuScope}
+/>
+
+## Sidebar variants
+
+`MegaMenu.Sidebar` and `MegaMenu.GroupTitle` take a `variant`: `basic`,
+`divided`, `light`, `dark` or `primary`. Category tabs in the sidebar select on
+hover as well as on focus and click; the selected one shows a chevron.
+
+<LiveCode
+  code={variantsDemo}
+  editable={false}
+  noInline
+  previewMinHeight={260}
+  previewWrapper={ReactSparDemoRoot}
+  scope={megaMenuScope}
+/>
+
+## Vertical
+
+`orientation="vertical"` stacks the triggers (for a side navigation): the arrow
+keys move with <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd>, <kbd>ArrowRight</kbd>
+opens a panel, and the panel opens beside the list.
+
+<LiveCode
+  code={verticalDemo}
+  editable={false}
+  noInline
+  previewMinHeight={340}
+  previewWrapper={ReactSparDemoRoot}
+  scope={megaMenuScope}
+/>
+
+## Responsive behavior
+
+Below 768px of viewport a panel stacks its regions (sidebar, media band, body)
+and the grid drops to one column. Inside a `Header` narrower than 1248px the
+menu moves into the header's collapsed navigation panel: the triggers stack and
+each panel opens in place under its trigger, like an accordion. Hover never
+opens a panel on touch screens.
+
+## Accessibility & Keyboard
+
+- The menu follows the WAI-ARIA disclosure navigation pattern: each
+  `MegaMenu.Trigger` is a `<button>` with `aria-expanded` and `aria-controls`
+  pointing at its panel, and the panel follows the trigger in the DOM, so
+  <kbd>Tab</kbd> goes from the trigger into the panel.
+- Outside a `Header`, render the root as a landmark with `as="nav"` and an
+  `aria-label`; inside `Header.Nav` the header's `<nav>` is the landmark.
+- `active` on `MegaMenu.Link` sets `aria-current="page"`.
+- Category tabs are a vertical `tablist`, named "Categories" by default
+  (`aria-label` on `MegaMenu.TabList`).
+- Icons in triggers, tabs and the link icon tile are hidden from assistive
+  technology; a card's `image` is decorative too, so its text carries the
+  meaning.
+- <kbd>Escape</kbd> closes the open panel and returns focus to its trigger. A
+  surrounding `Header` keeps its own menu open until a second Escape.
+
+| Key                                          | Action                                                                             |
+| -------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `Tab`                                        | Moves through the triggers, then into an open panel                                |
+| `Enter` / `Space`                            | Opens or closes the focused trigger's panel; follows a link                        |
+| `ArrowLeft` / `ArrowRight`                   | Moves between top-level triggers and links (`ArrowUp` / `ArrowDown` when vertical) |
+| `ArrowDown` (`ArrowRight` when vertical)     | Opens the panel and focuses its first link or tab                                  |
+| `Home` / `End`                               | Moves to the first / last top-level trigger or link                                |
+| `ArrowUp` / `ArrowDown` in the category list | Selects the previous / next category                                               |
+| `Escape`                                     | Closes the open panel and focuses its trigger                                      |
+
+## API Reference
+
+{/* api-tables:start (generated by apps/docs/scripts/generate-api-mdx.mjs - do not edit by hand) */}
+
+### MegaMenu {#mega-menu}
+
+See
+[Spar MegaMenu docs](https://v2.takeoffui.com/headless/docs/Components/MegaMenu)
+for primitive behavior.
+
+#### Props {#mega-menu-props}
+
+| Name                              | Type                                                                                      | Default      | Description                                                                                                                                                                                                                                                  |
+| --------------------------------- | ----------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <ApiBadge label="children" />     | <code>React.ReactNode</code>                                                              | -            |                                                                                                                                                                                                                                                              |
+| <ApiBadge label="classNames" />   | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -            | Per-slot class name overrides.                                                                                                                                                                                                                               |
+| <ApiBadge label="slotProps" />    | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -            | Per-slot HTML attribute overrides.                                                                                                                                                                                                                           |
+| <ApiBadge label="size" />         | <code><a href="#mega-menu-td-megamenusize">MegaMenuSize</a></code>                        | 'base'       | Density scale. Emitted as `data-size` on the root; the recipe sizes the triggers and category tabs from there.                                                                                                                                               |
+| <ApiBadge label="defaultValue" /> | <code>string</code>                                                                       | ''           | Initially open item for uncontrolled usage.                                                                                                                                                                                                                  |
+| <ApiBadge label="id" />           | <code>string</code>                                                                       | -            | Base id for ARIA relationships. Generated when omitted.                                                                                                                                                                                                      |
+| <ApiBadge label="value" />        | <code>string</code>                                                                       | -            | Controlled value of the open item; `''` closes every panel.                                                                                                                                                                                                  |
+| <ApiBadge label="disabled" />     | <code>boolean</code>                                                                      | false        | Disables every trigger and closes nothing that is open.                                                                                                                                                                                                      |
+| <ApiBadge label="orientation" />  | <code><a href="#mega-menu-td-orientation">Orientation</a></code>                          | 'horizontal' | Direction of the list. Horizontal lists move between triggers with ArrowLeft / ArrowRight and open with ArrowDown; vertical lists with ArrowUp / ArrowDown and open with ArrowRight.                                                                         |
+| <ApiBadge label="openOn" />       | <code><a href="#mega-menu-td-megamenuopenon">MegaMenuOpenOn</a></code>                    | 'hover'      | What opens a panel. With `'hover'` a mouse pointer resting on a trigger opens its panel, and leaving the menu closes it after `closeDelay`; click, Enter, Space and the arrow key toward the panel open it in both modes. Touch and pen never open on hover. |
+| <ApiBadge label="openDelay" />    | <code>number</code>                                                                       | 150          | Milliseconds the pointer rests on a trigger before its panel opens (`openOn="hover"`). Moving from one open panel's trigger to another switches at once.                                                                                                     |
+| <ApiBadge label="closeDelay" />   | <code>number</code>                                                                       | 300          | Milliseconds after the pointer leaves the menu before the open panel closes (`openOn="hover"`). Coming back within that time keeps it open.                                                                                                                  |
+| <ApiBadge label="className" />    | <code>string</code>                                                                       | -            |                                                                                                                                                                                                                                                              |
+
+#### Events {#mega-menu-events}
+
+| Name                               | Type                                    | Default | Description                                                                          |
+| ---------------------------------- | --------------------------------------- | ------- | ------------------------------------------------------------------------------------ |
+| <ApiBadge label="onValueChange" /> | <code>(value: string) =&gt; void</code> | -       | Called when a panel opens (with its item's value) or every panel closes (with `''`). |
+
+#### Data attributes {#mega-menu-data-attributes}
+
+| Attribute                                       | Applied when             | Purpose                                                         |
+| ----------------------------------------------- | ------------------------ | --------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always                   | Stable selector for wrapper styling on the root slot.           |
+| <ApiBadge label="data-size" />                  | Always                   | Reflects `size`; sets trigger, link and tab sizing.             |
+| <ApiBadge label="data-orientation" />           | Always                   | Reflects `orientation`. Emitted by Spar.                        |
+| <ApiBadge label="data-state" />                 | Always                   | `open` while any panel is open, else `closed`. Emitted by Spar. |
+| <ApiBadge label="data-disabled" />              | When `disabled` is true. | Whole menu is inert. Emitted by Spar.                           |
+
+### MegaMenu.List {#mega-menu-list}
+
+#### Data attributes {#mega-menu-list-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-orientation" />           | Always       | Mirrors the root `orientation`. Emitted by Spar.      |
+
+### MegaMenu.Item {#mega-menu-item}
+
+#### Props {#mega-menu-item-props}
+
+| Name                            | Type                                                                                      | Default | Description                                                               |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -       |                                                                           |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                                            |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                                        |
+| <ApiBadge label="value" />      | <code>string</code>                                                                       | -       | Unique value of the item, passed to `onValueChange` when its panel opens. |
+| <ApiBadge label="disabled" />   | <code>boolean</code>                                                                      | false   | Disables the item's trigger.                                              |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -       |                                                                           |
+
+#### Data attributes {#mega-menu-item-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                                              |
+| ----------------------------------------------- | ------------ | -------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot.                |
+| <ApiBadge label="data-state" />                 | Always       | `open` while the item panel is open, else `closed`. Emitted by Spar. |
+
+### MegaMenu.Trigger {#mega-menu-trigger}
+
+#### Props {#mega-menu-trigger-props}
+
+| Name                              | Type                                                                                                                                                   | Default | Description                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- | ------------------------------------------------------------------------------------ |
+| <ApiBadge label="children" />     | <code>React.ReactNode</code>                                                                                                                           | -       | The trigger's label. The chevron after it is the trigger's own.                      |
+| <ApiBadge label="classNames" />   | <code>Partial&lt;Record&lt;<a href="#mega-menu-td-megamenutriggerslot">MegaMenuTriggerSlot</a>, string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                                                       |
+| <ApiBadge label="slotProps" />    | <code>Partial&lt;Record&lt;<a href="#mega-menu-td-megamenutriggerslot">MegaMenuTriggerSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                                                   |
+| <ApiBadge label="startContent" /> | <code>React.ReactNode</code>                                                                                                                           | -       | Content rendered before the label, typically an icon. Wrapped in the `content` slot. |
+| <ApiBadge label="className" />    | <code>string</code>                                                                                                                                    | -       |                                                                                      |
+
+#### Data attributes {#mega-menu-trigger-data-attributes}
+
+| Attribute                                            | Applied when                       | Purpose                                                              |
+| ---------------------------------------------------- | ---------------------------------- | -------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" />      | Always                             | Stable selector for wrapper styling on the root slot.                |
+| <ApiBadge label="data-state" />                      | Always                             | `open` while the item panel is open, else `closed`. Emitted by Spar. |
+| <ApiBadge label="data-disabled" />                   | When the item or menu is disabled. | Disabled styling. Emitted by Spar.                                   |
+| <ApiBadge label="data-slot=&quot;content&quot;" />   | When `startContent` is set.        | Wraps the leading icon.                                              |
+| <ApiBadge label="data-slot=&quot;label&quot;" />     | Always                             | Wraps the trigger text.                                              |
+| <ApiBadge label="data-slot=&quot;indicator&quot;" /> | Always                             | The chevron; rotates while open.                                     |
+
+### MegaMenu.Content {#mega-menu-content}
+
+#### Props {#mega-menu-content-props}
+
+| Name                            | Type                                                                                      | Default | Description                                                                                                                   |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -       |                                                                                                                               |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                                                                                                |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                                                                                            |
+| <ApiBadge label="forceMount" /> | <code>boolean</code>                                                                      | false   | Keeps the panel in the DOM while closed (with `hidden`), e.g. so search engines and the browser's find-in-page see its links. |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -       |                                                                                                                               |
+
+#### Data attributes {#mega-menu-content-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                                              |
+| ----------------------------------------------- | ------------ | -------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot.                |
+| <ApiBadge label="data-state" />                 | Always       | `open` while the item panel is open, else `closed`. Emitted by Spar. |
+
+### MegaMenu.Link {#mega-menu-link}
+
+#### Props {#mega-menu-link-props}
+
+| Name                              | Type                                                                                                                                             | Default | Description                                                                                                                                                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />     | <code>React.ReactNode</code>                                                                                                                     | -       |                                                                                                                                                                                           |
+| <ApiBadge label="classNames" />   | <code>Partial&lt;Record&lt;<a href="#mega-menu-td-megamenulinkslot">MegaMenuLinkSlot</a>, string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                                                                                                                                                            |
+| <ApiBadge label="slotProps" />    | <code>Partial&lt;Record&lt;<a href="#mega-menu-td-megamenulinkslot">MegaMenuLinkSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                                                                                                                                                        |
+| <ApiBadge label="startContent" /> | <code>React.ReactNode</code>                                                                                                                     | -       | Content rendered before the text, typically an icon, which the recipe frames in a small bordered tile (Figma _Sign_). Wrapped in the `content` slot and hidden from assistive technology. |
+| <ApiBadge label="endContent" />   | <code>React.ReactNode</code>                                                                                                                     | -       | Content rendered after the text, e.g. a `Badge`. Wrapped in the `content` slot.                                                                                                           |
+| <ApiBadge label="disabled" />     | <code>boolean</code>                                                                                                                             | false   | Disables the link: drops `href`, sets `aria-disabled` and `data-disabled`, and ignores presses.                                                                                           |
+| <ApiBadge label="active" />       | <code>boolean</code>                                                                                                                             | false   | Marks the link as the current page: sets `aria-current="page"` (unless `aria-current` is passed) and `data-active`.                                                                       |
+| <ApiBadge label="className" />    | <code>string</code>                                                                                                                              | -       |                                                                                                                                                                                           |
+
+#### Data attributes {#mega-menu-link-data-attributes}
+
+| Attribute                                          | Applied when                               | Purpose                                                     |
+| -------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" />    | Always                                     | Stable selector for wrapper styling on the root slot.       |
+| <ApiBadge label="data-active" />                   | When `active` is true.                     | Current page (with `aria-current="page"`). Emitted by Spar. |
+| <ApiBadge label="data-disabled" />                 | When `disabled` is true.                   | Disabled styling; `href` is dropped. Emitted by Spar.       |
+| <ApiBadge label="data-slot=&quot;content&quot;" /> | When `startContent` / `endContent` is set. | Wraps the icon; `data-position` is `start` or `end`.        |
+| <ApiBadge label="data-slot=&quot;body&quot;" />    | Always                                     | Wraps the label and the optional description.               |
+
+### MegaMenu.Sidebar {#mega-menu-sidebar}
+
+#### Props {#mega-menu-sidebar-props}
+
+| Name                            | Type                                                                                      | Default | Description                                      |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ------------------------------------------------ |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -       |                                                  |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                   |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.               |
+| <ApiBadge label="variant" />    | <code><a href="#mega-menu-td-megamenusurfacevariant">MegaMenuSurfaceVariant</a></code>    | 'basic' | Background treatment. Emitted as `data-variant`. |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -       |                                                  |
+
+#### Data attributes {#mega-menu-sidebar-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-variant" />               | Always       | Reflects `variant` (sidebar surface).                 |
+
+### MegaMenu.Tabs {#mega-menu-tabs}
+
+#### Props {#mega-menu-tabs-props}
+
+| Name                              | Type                                                                                      | Default         | Description                                                                                                                                                                      |
+| --------------------------------- | ----------------------------------------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />     | <code>React.ReactNode</code>                                                              | -               |                                                                                                                                                                                  |
+| <ApiBadge label="classNames" />   | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -               | Per-slot class name overrides.                                                                                                                                                   |
+| <ApiBadge label="slotProps" />    | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -               | Per-slot HTML attribute overrides.                                                                                                                                               |
+| <ApiBadge label="defaultValue" /> | <code>string</code>                                                                       | First tab value | Uncontrolled initial tab selection. When omitted (and `value` is not set), the first tab in DOM order is selected without calling `onValueChange`.                               |
+| <ApiBadge label="id" />           | <code>string</code>                                                                       | -               | Custom base ID for ARIA relationships. If not provided, one will be generated automatically. Sub-element IDs are derived as `${id}-trigger-${value}` and `${id}-panel-${value}`. |
+| <ApiBadge label="value" />        | <code>string</code>                                                                       | -               | Controlled selected tab value                                                                                                                                                    |
+| <ApiBadge label="className" />    | <code>string</code>                                                                       | -               |                                                                                                                                                                                  |
+
+#### Events {#mega-menu-tabs-events}
+
+| Name                               | Type                                    | Default | Description                                                                                                                                                                                                                  |
+| ---------------------------------- | --------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="onValueChange" /> | <code>(value: string) =&gt; void</code> | -       | Callback when the selected tab changes through user interaction (click, keyboard activation or `select()`). Not called for the automatic first-tab selection on mount, nor when the already selected tab is activated again. |
+
+#### Data attributes {#mega-menu-tabs-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### MegaMenu.TabList {#mega-menu-tab-list}
+
+#### Props {#mega-menu-tab-list-props}
+
+| Name                            | Type                                                                                      | Default      | Description                           |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------------ | ------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -            |                                       |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -            | Per-slot class name overrides.        |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -            | Per-slot HTML attribute overrides.    |
+| <ApiBadge label="aria-label" /> | <code>string</code>                                                                       | 'Categories' | Accessible name of the category list. |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -            |                                       |
+
+#### Data attributes {#mega-menu-tab-list-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### MegaMenu.Tab {#mega-menu-tab}
+
+#### Props {#mega-menu-tab-props}
+
+| Name                              | Type                                                                                                                                           | Default | Description                                                                          |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------ |
+| <ApiBadge label="children" />     | <code>React.ReactNode</code>                                                                                                                   | -       | The tab's label. The chevron after it (shown while selected) is the tab's own.       |
+| <ApiBadge label="classNames" />   | <code>Partial&lt;Record&lt;<a href="#mega-menu-td-megamenutabslot">MegaMenuTabSlot</a>, string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                                                       |
+| <ApiBadge label="slotProps" />    | <code>Partial&lt;Record&lt;<a href="#mega-menu-td-megamenutabslot">MegaMenuTabSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                                                   |
+| <ApiBadge label="startContent" /> | <code>React.ReactNode</code>                                                                                                                   | -       | Content rendered before the label, typically an icon. Wrapped in the `content` slot. |
+| <ApiBadge label="value" />        | <code>string</code>                                                                                                                            | -       | Unique identifier for the tab                                                        |
+| <ApiBadge label="disabled" />     | <code>boolean</code>                                                                                                                           | -       |                                                                                      |
+| <ApiBadge label="className" />    | <code>string</code>                                                                                                                            | -       |                                                                                      |
+
+#### Data attributes {#mega-menu-tab-data-attributes}
+
+| Attribute                                            | Applied when | Purpose                                                               |
+| ---------------------------------------------------- | ------------ | --------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" />      | Always       | Stable selector for wrapper styling on the root slot.                 |
+| <ApiBadge label="data-state" />                      | Always       | `active` for the selected category, else `inactive`. Emitted by Spar. |
+| <ApiBadge label="data-slot=&quot;indicator&quot;" /> | Always       | The trailing chevron, shown while selected.                           |
+
+### MegaMenu.TabPanel {#mega-menu-tab-panel}
+
+#### Props {#mega-menu-tab-panel-props}
+
+| Name                            | Type                                                                                      | Default | Description                                     |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ----------------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -       |                                                 |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                  |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.              |
+| <ApiBadge label="value" />      | <code>string</code>                                                                       | -       | Unique identifier matching a TabsTrigger value  |
+| <ApiBadge label="forceMount" /> | <code>boolean</code>                                                                      | false   | Force content to remain mounted when not active |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -       |                                                 |
+
+#### Data attributes {#mega-menu-tab-panel-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### MegaMenu.Media {#mega-menu-media}
+
+#### Props {#mega-menu-media-props}
+
+| Name                            | Type                                                                                      | Default | Description                                             |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -       |                                                         |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                          |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                      |
+| <ApiBadge label="placement" />  | <code><a href="#mega-menu-td-megamenumediaplacement">MegaMenuMediaPlacement</a></code>    | 'start' | Position in the panel row. Emitted as `data-placement`. |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -       |                                                         |
+
+#### Data attributes {#mega-menu-media-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-placement" />             | Always       | Reflects `placement` (image position).                |
+
+### MegaMenu.Body {#mega-menu-body}
+
+#### Data attributes {#mega-menu-body-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### MegaMenu.Title {#mega-menu-title}
+
+#### Data attributes {#mega-menu-title-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### MegaMenu.Description {#mega-menu-description}
+
+#### Data attributes {#mega-menu-description-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### MegaMenu.Grid {#mega-menu-grid}
+
+#### Props {#mega-menu-grid-props}
+
+| Name                            | Type                                                                                      | Default | Description                                                              |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------ |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -       |                                                                          |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                                           |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                                       |
+| <ApiBadge label="columns" />    | <code><a href="#mega-menu-td-megamenugridcolumns">MegaMenuGridColumns</a></code>          | 2       | Number of columns. Emitted as `data-columns`; narrow panels drop to one. |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -       |                                                                          |
+
+#### Data attributes {#mega-menu-grid-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-columns" />               | Always       | Reflects `columns`.                                   |
+
+### MegaMenu.Group {#mega-menu-group}
+
+#### Data attributes {#mega-menu-group-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### MegaMenu.GroupTitle {#mega-menu-group-title}
+
+#### Props {#mega-menu-group-title-props}
+
+| Name                            | Type                                                                                      | Default | Description                                      |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ------------------------------------------------ |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -       |                                                  |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                   |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.               |
+| <ApiBadge label="variant" />    | <code><a href="#mega-menu-td-megamenusurfacevariant">MegaMenuSurfaceVariant</a></code>    | 'basic' | Background treatment. Emitted as `data-variant`. |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -       |                                                  |
+
+#### Data attributes {#mega-menu-group-title-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-variant" />               | Always       | Reflects `variant`.                                   |
+
+### MegaMenu.Card {#mega-menu-card}
+
+#### Props {#mega-menu-card-props}
+
+| Name                            | Type                                                                                                                                             | Default | Description                                                                                                                                                 |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                                                                                     | -       |                                                                                                                                                             |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;<a href="#mega-menu-td-megamenucardslot">MegaMenuCardSlot</a>, string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                                                                                                                              |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;<a href="#mega-menu-td-megamenucardslot">MegaMenuCardSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                                                                                                                          |
+| <ApiBadge label="image" />      | <code>React.ReactNode</code>                                                                                                                     | -       | Background image of the card, usually an `<img alt="">`. Wrapped in the `image` slot, which covers the card behind a dark scrim so the text stays readable. |
+| <ApiBadge label="className" />  | <code>string</code>                                                                                                                              | -       |                                                                                                                                                             |
+
+#### Data attributes {#mega-menu-card-data-attributes}
+
+| Attribute                                        | Applied when         | Purpose                                               |
+| ------------------------------------------------ | -------------------- | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" />  | Always               | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-slot=&quot;image&quot;" /> | When `image` is set. | The card image.                                       |
+| <ApiBadge label="data-slot=&quot;body&quot;" />  | Always               | Wraps the card text.                                  |
+
+### Type Definitions {#mega-menu-type-definitions}
+
+| Name                                                                                              | Definition                                                                          |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| <span id="mega-menu-td-megamenusize"><ApiBadge label="MegaMenuSize" /></span>                     | <code>'small' &#124; 'base' &#124; 'large'</code>                                   |
+| <span id="mega-menu-td-orientation"><ApiBadge label="Orientation" /></span>                       | <code>'vertical' &#124; 'horizontal'</code>                                         |
+| <span id="mega-menu-td-megamenuopenon"><ApiBadge label="MegaMenuOpenOn" /></span>                 | <code>'hover' &#124; 'click'</code>                                                 |
+| <span id="mega-menu-td-megamenutriggerslot"><ApiBadge label="MegaMenuTriggerSlot" /></span>       | <code>'root' &#124; 'content' &#124; 'label' &#124; 'indicator'</code>              |
+| <span id="mega-menu-td-megamenulinkslot"><ApiBadge label="MegaMenuLinkSlot" /></span>             | <code>'root' &#124; 'content' &#124; 'body'</code>                                  |
+| <span id="mega-menu-td-megamenusurfacevariant"><ApiBadge label="MegaMenuSurfaceVariant" /></span> | <code>'basic' &#124; 'divided' &#124; 'light' &#124; 'dark' &#124; 'primary'</code> |
+| <span id="mega-menu-td-megamenutabslot"><ApiBadge label="MegaMenuTabSlot" /></span>               | <code>'root' &#124; 'content' &#124; 'label' &#124; 'indicator'</code>              |
+| <span id="mega-menu-td-megamenumediaplacement"><ApiBadge label="MegaMenuMediaPlacement" /></span> | <code>'start' &#124; 'end' &#124; 'top' &#124; 'bottom'</code>                      |
+| <span id="mega-menu-td-megamenugridcolumns"><ApiBadge label="MegaMenuGridColumns" /></span>       | <code>1 &#124; 2 &#124; 3</code>                                                    |
+| <span id="mega-menu-td-megamenucardslot"><ApiBadge label="MegaMenuCardSlot" /></span>             | <code>'root' &#124; 'image' &#124; 'body'</code>                                    |
+
+{/* api-tables:end */}

@@ -4,6 +4,7 @@
 
 @use 'recipes/accordion';
 @use 'recipes/alert';
+@use 'recipes/anchor';
 @use 'recipes/avatar';
 @use 'recipes/badge';
 @use 'recipes/breadcrumb';
@@ -26,19 +27,26 @@
 @use 'recipes/empty-state';
 @use 'recipes/flight-loader';
 @use 'recipes/globe-spinner';
+@use 'recipes/header';
+@use 'recipes/tree-view';
 @use 'recipes/input';
 @use 'recipes/label';
+@use 'recipes/mega-menu';
+@use 'recipes/onboarding';
 @use 'recipes/otp-input';
 @use 'recipes/phone-input';
 @use 'recipes/pagination';
+@use 'recipes/popconfirm';
 @use 'recipes/popover';
 @use 'recipes/progress';
 @use 'recipes/radio';
 @use 'recipes/rating';
 @use 'recipes/select';
+@use 'recipes/sidebar';
 @use 'recipes/skeleton';
 @use 'recipes/slider';
 @use 'recipes/spinner';
+@use 'recipes/split-button';
 @use 'recipes/stepper';
 @use 'recipes/switch';
 @use 'recipes/table';
@@ -53,6 +61,7 @@
 @include button.button-keyframes;
 @include chat.chat-keyframes;
 @include input.input-keyframes;
+@include onboarding.onboarding-keyframes;
 @include popover.popover-keyframes;
 @include progress.progress-keyframes;
 @include skeleton.skeleton-keyframes;
@@ -63,6 +72,34 @@
 
 .tk-button {
   @include button.button;
+}
+
+.tk-anchor {
+  @include anchor.anchor;
+}
+
+.tk-anchor-list {
+  @include anchor.anchor-list;
+}
+
+.tk-anchor-item {
+  @include anchor.anchor-item;
+}
+
+.tk-anchor-group {
+  @include anchor.anchor-group;
+}
+
+.tk-anchor-link {
+  @include anchor.anchor-link;
+}
+
+.tk-anchor-link-content {
+  @include anchor.anchor-link-content;
+}
+
+.tk-anchor-link-label {
+  @include anchor.anchor-link-label;
 }
 
 .tk-alert {
@@ -496,12 +533,334 @@
   @include empty-state.empty-state-actions;
 }
 
+.tk-onboarding-overlay {
+  @include onboarding.onboarding-overlay;
+}
+
+.tk-onboarding-content {
+  @include onboarding.onboarding-content;
+}
+
+.tk-onboarding-arrow {
+  @include onboarding.onboarding-arrow;
+}
+
+.tk-onboarding-header {
+  @include onboarding.onboarding-header;
+}
+
+.tk-onboarding-icon {
+  @include onboarding.onboarding-icon;
+}
+
+.tk-onboarding-title {
+  @include onboarding.onboarding-title;
+}
+
+.tk-onboarding-close {
+  @include onboarding.onboarding-close;
+}
+
+.tk-onboarding-body {
+  @include onboarding.onboarding-body;
+}
+
+.tk-onboarding-media {
+  @include onboarding.onboarding-media;
+}
+
+.tk-onboarding-description {
+  @include onboarding.onboarding-description;
+}
+
+.tk-onboarding-footer {
+  @include onboarding.onboarding-footer;
+}
+
+.tk-onboarding-actions {
+  @include onboarding.onboarding-actions;
+}
+
+.tk-onboarding-progress {
+  @include onboarding.onboarding-progress;
+}
+
+.tk-onboarding-progress-current {
+  @include onboarding.onboarding-progress-current;
+}
+
+.tk-onboarding-progress-count {
+  @include onboarding.onboarding-progress-count;
+}
+
+.tk-onboarding-progress-track {
+  @include onboarding.onboarding-progress-track;
+}
+
+.tk-onboarding-progress-bar {
+  @include onboarding.onboarding-progress-bar;
+}
+
+@include onboarding.onboarding-dark-progress;
+
+.tk-sidebar {
+  @include sidebar.sidebar;
+}
+
+.tk-sidebar-header {
+  @include sidebar.sidebar-header;
+}
+
+.tk-sidebar-search {
+  @include sidebar.sidebar-search;
+}
+
+.tk-sidebar-content {
+  @include sidebar.sidebar-content;
+}
+
+.tk-sidebar-group {
+  @include sidebar.sidebar-group;
+}
+
+.tk-sidebar-group-label {
+  @include sidebar.sidebar-group-label;
+}
+
+.tk-sidebar-item {
+  @include sidebar.sidebar-item;
+}
+
+.tk-sidebar-submenu {
+  @include sidebar.sidebar-submenu;
+}
+
+.tk-sidebar-submenu-trigger {
+  @include sidebar.sidebar-submenu-trigger;
+}
+
+.tk-sidebar-submenu-content {
+  @include sidebar.sidebar-submenu-content;
+}
+
+.tk-sidebar-footer {
+  @include sidebar.sidebar-footer;
+}
+
 .tk-flight-loader {
   @include flight-loader.flight-loader;
 }
 
 .tk-globe-spinner {
   @include globe-spinner.globe-spinner;
+}
+
+.tk-header {
+  @include header.header;
+}
+
+.tk-header-top-bar {
+  @include header.header-top-bar;
+}
+
+.tk-header-bar {
+  @include header.header-bar;
+}
+
+.tk-header-sub-bar {
+  @include header.header-sub-bar;
+}
+
+.tk-header-brand {
+  @include header.header-brand;
+}
+
+.tk-header-nav {
+  @include header.header-nav;
+}
+
+.tk-header-nav-link {
+  @include header.header-nav-link;
+}
+
+.tk-header-nav-link-content {
+  @include header.header-nav-link-content;
+}
+
+.tk-header-nav-link-label {
+  @include header.header-nav-link-label;
+}
+
+.tk-header-actions {
+  @include header.header-actions;
+}
+
+.tk-header-action {
+  @include header.header-action;
+}
+
+.tk-header-action-indicator {
+  @include header.header-action-indicator;
+}
+
+.tk-header-menu-toggle {
+  @include header.header-menu-toggle;
+}
+
+.tk-mega-menu {
+  @include mega-menu.mega-menu;
+}
+
+.tk-mega-menu-list {
+  @include mega-menu.mega-menu-list;
+}
+
+.tk-mega-menu-item {
+  @include mega-menu.mega-menu-item;
+}
+
+.tk-mega-menu-trigger {
+  @include mega-menu.mega-menu-trigger;
+}
+
+.tk-mega-menu-trigger-content {
+  @include mega-menu.mega-menu-trigger-content;
+}
+
+.tk-mega-menu-trigger-label {
+  @include mega-menu.mega-menu-trigger-label;
+}
+
+.tk-mega-menu-trigger-indicator {
+  @include mega-menu.mega-menu-trigger-indicator;
+}
+
+.tk-mega-menu-content {
+  @include mega-menu.mega-menu-content;
+}
+
+.tk-mega-menu-sidebar {
+  @include mega-menu.mega-menu-sidebar;
+}
+
+.tk-mega-menu-tabs {
+  @include mega-menu.mega-menu-tabs;
+}
+
+.tk-mega-menu-tab-list {
+  @include mega-menu.mega-menu-tab-list;
+}
+
+.tk-mega-menu-tab {
+  @include mega-menu.mega-menu-tab;
+}
+
+.tk-mega-menu-tab-content {
+  @include mega-menu.mega-menu-tab-content;
+}
+
+.tk-mega-menu-tab-label {
+  @include mega-menu.mega-menu-tab-label;
+}
+
+.tk-mega-menu-tab-indicator {
+  @include mega-menu.mega-menu-tab-indicator;
+}
+
+.tk-mega-menu-tab-panel {
+  @include mega-menu.mega-menu-tab-panel;
+}
+
+.tk-mega-menu-media {
+  @include mega-menu.mega-menu-media;
+}
+
+.tk-mega-menu-body {
+  @include mega-menu.mega-menu-body;
+}
+
+.tk-mega-menu-title {
+  @include mega-menu.mega-menu-title;
+}
+
+.tk-mega-menu-description {
+  @include mega-menu.mega-menu-description;
+}
+
+.tk-mega-menu-grid {
+  @include mega-menu.mega-menu-grid;
+}
+
+.tk-mega-menu-group {
+  @include mega-menu.mega-menu-group;
+}
+
+.tk-mega-menu-group-title {
+  @include mega-menu.mega-menu-group-title;
+}
+
+.tk-mega-menu-link {
+  @include mega-menu.mega-menu-link;
+}
+
+.tk-mega-menu-link-content {
+  @include mega-menu.mega-menu-link-content;
+}
+
+.tk-mega-menu-link-body {
+  @include mega-menu.mega-menu-link-body;
+}
+
+.tk-mega-menu-card {
+  @include mega-menu.mega-menu-card;
+}
+
+.tk-mega-menu-card-image {
+  @include mega-menu.mega-menu-card-image;
+}
+
+.tk-mega-menu-card-body {
+  @include mega-menu.mega-menu-card-body;
+}
+
+.tk-tree-view {
+  @include tree-view.tree-view;
+}
+
+.tk-tree-view-item {
+  @include tree-view.tree-view-item;
+}
+
+.tk-tree-view-item-content {
+  @include tree-view.tree-view-item-content;
+}
+
+.tk-tree-view-item-indicator {
+  @include tree-view.tree-view-item-indicator;
+}
+
+.tk-tree-view-item-spinner {
+  @include tree-view.tree-view-item-spinner;
+}
+
+.tk-tree-view-item-checkbox {
+  @include tree-view.tree-view-item-checkbox;
+}
+
+.tk-tree-view-item-checkbox-icon {
+  @include tree-view.tree-view-item-checkbox-icon;
+}
+
+.tk-tree-view-item-icon {
+  @include tree-view.tree-view-item-icon;
+}
+
+.tk-tree-view-item-label {
+  @include tree-view.tree-view-item-label;
+}
+
+.tk-tree-view-group {
+  @include tree-view.tree-view-group;
 }
 
 .tk-progress {
@@ -598,6 +957,14 @@
 
 .tk-tabs-content {
   @include tabs.tabs-content;
+}
+
+.tk-split-button {
+  @include split-button.split-button;
+}
+
+.tk-split-button-content {
+  @include split-button.split-button-content;
 }
 
 .tk-toggle-button-group {
@@ -775,6 +1142,34 @@
 
 .tk-popover-close {
   @include popover.popover-close;
+}
+
+.tk-popconfirm-trigger {
+  @include popconfirm.popconfirm-trigger;
+}
+
+.tk-popconfirm-content {
+  @include popconfirm.popconfirm-content;
+}
+
+.tk-popconfirm-icon {
+  @include popconfirm.popconfirm-icon;
+}
+
+.tk-popconfirm-title {
+  @include popconfirm.popconfirm-title;
+}
+
+.tk-popconfirm-description {
+  @include popconfirm.popconfirm-description;
+}
+
+.tk-popconfirm-actions {
+  @include popconfirm.popconfirm-actions;
+}
+
+.tk-popconfirm-arrow {
+  @include popconfirm.popconfirm-arrow;
 }
 
 .tk-table {

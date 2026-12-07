@@ -1,0 +1,748 @@
+---
+title: Onboarding
+description:
+  A product tour built on Spar's headless Tour primitive. Point steps at parts
+  of the page behind a dimmed spotlight, or show a centered welcome card when a
+  step has no target.
+sidebar_label: Onboarding
+sidebar_position: 6
+slug: /components/onboarding
+---
+
+import LiveCode from '@site/src/components/LiveCode';
+import {
+  Button,
+  Onboarding,
+  ReactSparDemoRoot,
+} from '@site/src/components/ReactSparDocs';
+import { ApiBadge } from '@site/src/components/ApiBadge';
+import { FlashIconOutlinedRounded } from '@takeoff-icons/react/flash';
+
+export const onboardingScope = { Button, Onboarding, FlashIconOutlinedRounded };
+
+{/* prettier-ignore-start */}
+
+export const playgroundDemo = String.raw`
+function PlaygroundDemo() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button id="tour-search" onClick={() => setOpen(true)}>Start tour</Button>
+      <Button id="tour-filters" variant="black" appearance="outlined">Filters</Button>
+      <Button id="tour-export" variant="black" appearance="text">Export</Button>
+
+      <Onboarding open={open} onOpenChange={setOpen}>
+        <Onboarding.Overlay />
+
+        <Onboarding.Step target="#tour-search">
+          <Onboarding.Content>
+            <Onboarding.Arrow />
+            <Onboarding.Header>
+              <Onboarding.Icon><FlashIconOutlinedRounded /></Onboarding.Icon>
+              <Onboarding.Title>Search flights</Onboarding.Title>
+              <Onboarding.Close />
+            </Onboarding.Header>
+            <Onboarding.Body>
+              <Onboarding.Description>
+                Find any flight by its number, route or date.
+              </Onboarding.Description>
+            </Onboarding.Body>
+            <Onboarding.Footer>
+              <Onboarding.Progress />
+              <Onboarding.Actions>
+                <Onboarding.Prev />
+                <Onboarding.Next />
+              </Onboarding.Actions>
+            </Onboarding.Footer>
+          </Onboarding.Content>
+        </Onboarding.Step>
+
+        <Onboarding.Step target="#tour-filters" side="right">
+          <Onboarding.Content>
+            <Onboarding.Arrow />
+            <Onboarding.Header>
+              <Onboarding.Icon><FlashIconOutlinedRounded /></Onboarding.Icon>
+              <Onboarding.Title>Filter the list</Onboarding.Title>
+              <Onboarding.Close />
+            </Onboarding.Header>
+            <Onboarding.Body>
+              <Onboarding.Description>
+                Narrow the results by airline, cabin or departure time.
+              </Onboarding.Description>
+            </Onboarding.Body>
+            <Onboarding.Footer>
+              <Onboarding.Progress />
+              <Onboarding.Actions>
+                <Onboarding.Prev />
+                <Onboarding.Next />
+              </Onboarding.Actions>
+            </Onboarding.Footer>
+          </Onboarding.Content>
+        </Onboarding.Step>
+
+        <Onboarding.Step target="#tour-export" side="top">
+          <Onboarding.Content>
+            <Onboarding.Arrow />
+            <Onboarding.Header>
+              <Onboarding.Icon><FlashIconOutlinedRounded /></Onboarding.Icon>
+              <Onboarding.Title>Export</Onboarding.Title>
+              <Onboarding.Close />
+            </Onboarding.Header>
+            <Onboarding.Body>
+              <Onboarding.Description>
+                Download the current results as a spreadsheet.
+              </Onboarding.Description>
+            </Onboarding.Body>
+            <Onboarding.Footer>
+              <Onboarding.Progress />
+              <Onboarding.Actions>
+                <Onboarding.Prev />
+                <Onboarding.Next />
+              </Onboarding.Actions>
+            </Onboarding.Footer>
+          </Onboarding.Content>
+        </Onboarding.Step>
+      </Onboarding>
+    </div>
+  );
+}
+
+render(<PlaygroundDemo />);
+`;
+
+export const centeredDemo = String.raw`
+function CenteredDemo() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Show welcome</Button>
+      <Onboarding open={open} onOpenChange={setOpen}>
+        <Onboarding.Overlay />
+        <Onboarding.Step>
+          <Onboarding.Content>
+            <Onboarding.Header>
+              <Onboarding.Icon><FlashIconOutlinedRounded /></Onboarding.Icon>
+              <Onboarding.Title>Welcome aboard</Onboarding.Title>
+              <Onboarding.Close />
+            </Onboarding.Header>
+            <Onboarding.Body>
+              <Onboarding.Media
+                style={{ background: 'linear-gradient(135deg, #e30a17 0%, #2c3e50 100%)' }}
+              />
+              <Onboarding.Description>
+                A quick look at what is new in this release.
+              </Onboarding.Description>
+            </Onboarding.Body>
+            <Onboarding.Footer>
+              <Onboarding.Progress type="dot" />
+              <Onboarding.Actions>
+                <Onboarding.Prev />
+                <Onboarding.Next />
+              </Onboarding.Actions>
+            </Onboarding.Footer>
+          </Onboarding.Content>
+        </Onboarding.Step>
+        <Onboarding.Step>
+          <Onboarding.Content>
+            <Onboarding.Header>
+              <Onboarding.Icon><FlashIconOutlinedRounded /></Onboarding.Icon>
+              <Onboarding.Title>Faster search</Onboarding.Title>
+              <Onboarding.Close />
+            </Onboarding.Header>
+            <Onboarding.Body>
+              <Onboarding.Media
+                style={{ background: 'linear-gradient(135deg, #2c3e50 0%, #e30a17 100%)' }}
+              />
+              <Onboarding.Description>
+                Results now load as you type.
+              </Onboarding.Description>
+            </Onboarding.Body>
+            <Onboarding.Footer>
+              <Onboarding.Progress type="dot" />
+              <Onboarding.Actions>
+                <Onboarding.Prev />
+                <Onboarding.Next />
+              </Onboarding.Actions>
+            </Onboarding.Footer>
+          </Onboarding.Content>
+        </Onboarding.Step>
+      </Onboarding>
+    </>
+  );
+}
+
+render(<CenteredDemo />);
+`;
+
+export const typeDemo = String.raw`
+function TypeDemo() {
+  const variants = [
+    { type: 'basic', headerType: 'basic', footerType: 'basic' },
+    { type: 'light', headerType: 'light', footerType: 'light' },
+    { type: 'basic', headerType: 'primary', footerType: 'divided' },
+    { type: 'dark', headerType: 'dark', footerType: 'dark' },
+  ];
+  const [current, setCurrent] = useState(null);
+
+  return (
+    <div className="flex flex-wrap justify-center gap-3">
+      {variants.map((variant, index) => (
+        <Button
+          key={index}
+          id={'type-target-' + index}
+          variant="black"
+          appearance="outlined"
+          onClick={() => setCurrent(index)}
+        >
+          {variant.type} / {variant.headerType}
+        </Button>
+      ))}
+
+      {variants.map((variant, index) => (
+        <Onboarding
+          key={index}
+          type={variant.type}
+          open={current === index}
+          onOpenChange={(open) => !open && setCurrent(null)}
+        >
+          <Onboarding.Overlay />
+          <Onboarding.Step target={'#type-target-' + index}>
+            <Onboarding.Content>
+              <Onboarding.Arrow />
+              <Onboarding.Header headerType={variant.headerType}>
+                <Onboarding.Icon><FlashIconOutlinedRounded /></Onboarding.Icon>
+                <Onboarding.Title>{variant.type} card</Onboarding.Title>
+                <Onboarding.Close />
+              </Onboarding.Header>
+              <Onboarding.Body>
+                <Onboarding.Description>
+                  type="{variant.type}", headerType="{variant.headerType}", footerType="{variant.footerType}".
+                </Onboarding.Description>
+              </Onboarding.Body>
+              <Onboarding.Footer footerType={variant.footerType}>
+                <Onboarding.Progress type="text" />
+                <Onboarding.Actions>
+                  <Onboarding.Next />
+                </Onboarding.Actions>
+              </Onboarding.Footer>
+            </Onboarding.Content>
+          </Onboarding.Step>
+        </Onboarding>
+      ))}
+    </div>
+  );
+}
+
+render(<TypeDemo />);
+`;
+
+export const progressDemo = String.raw`
+function ProgressDemo() {
+  const types = ['text', 'slider', 'dot', 'stepper'];
+  const [current, setCurrent] = useState(null);
+
+  return (
+    <div className="flex flex-wrap justify-center gap-3">
+      {types.map((type) => (
+        <Button key={type} variant="black" appearance="outlined" onClick={() => setCurrent(type)}>
+          {type}
+        </Button>
+      ))}
+
+      <Onboarding open={current !== null} onOpenChange={(open) => !open && setCurrent(null)}>
+        <Onboarding.Overlay />
+        {[1, 2, 3, 4, 5].map((step) => (
+          <Onboarding.Step key={step}>
+            <Onboarding.Content>
+              <Onboarding.Header>
+                <Onboarding.Title>Progress: {current}</Onboarding.Title>
+                <Onboarding.Close />
+              </Onboarding.Header>
+              <Onboarding.Body>
+                <Onboarding.Description>Step {step} of 5.</Onboarding.Description>
+              </Onboarding.Body>
+              <Onboarding.Footer>
+                <Onboarding.Progress type={current ?? 'slider'} />
+                <Onboarding.Actions>
+                  <Onboarding.Prev />
+                  <Onboarding.Next />
+                </Onboarding.Actions>
+              </Onboarding.Footer>
+            </Onboarding.Content>
+          </Onboarding.Step>
+        ))}
+      </Onboarding>
+    </div>
+  );
+}
+
+render(<ProgressDemo />);
+`;
+
+export const labelsDemo = String.raw`
+function LabelsDemo() {
+  const [open, setOpen] = useState(false);
+  const labels = {
+    next: 'İleri',
+    finish: 'Bitir',
+    prev: 'Geri',
+    close: 'Turu kapat',
+    progressText: 'Adım {current}/{total}',
+    progress: 'Adım {current} / {total}',
+  };
+
+  return (
+    <>
+      <Button id="labels-target" onClick={() => setOpen(true)}>Turu başlat</Button>
+      <Onboarding open={open} onOpenChange={setOpen} labels={labels}>
+        <Onboarding.Overlay />
+        {['Arama', 'Sonuçlar'].map((title) => (
+          <Onboarding.Step key={title} target="#labels-target">
+            <Onboarding.Content>
+              <Onboarding.Arrow />
+              <Onboarding.Header>
+                <Onboarding.Title>{title}</Onboarding.Title>
+                <Onboarding.Close />
+              </Onboarding.Header>
+              <Onboarding.Body>
+                <Onboarding.Description>Etiketler labels ile değişir.</Onboarding.Description>
+              </Onboarding.Body>
+              <Onboarding.Footer>
+                <Onboarding.Progress type="text" />
+                <Onboarding.Actions>
+                  <Onboarding.Prev />
+                  <Onboarding.Next />
+                </Onboarding.Actions>
+              </Onboarding.Footer>
+            </Onboarding.Content>
+          </Onboarding.Step>
+        ))}
+      </Onboarding>
+    </>
+  );
+}
+
+render(<LabelsDemo />);
+`;
+
+{/* prettier-ignore-end */}
+
+# Onboarding
+
+`Onboarding` is a product tour: a series of step cards that point at parts of
+the page behind a dimmed overlay with a spotlight cutout, or sit in the middle
+of the screen when a step has no target. Behavior — steps, positioning, the
+overlay, focus and keyboard — comes from the headless Spar `Tour` primitive; the
+card follows the Takeoff design.
+
+## Usage
+
+```tsx
+import { Onboarding } from '@takeoff-ui/react-spar';
+```
+
+```tsx
+<Onboarding>
+  <Onboarding.Overlay />
+  <Onboarding.Step target="#search">
+    <Onboarding.Content>
+      <Onboarding.Arrow />
+      <Onboarding.Header>
+        <Onboarding.Icon />
+        <Onboarding.Title />
+        <Onboarding.Close />
+      </Onboarding.Header>
+      <Onboarding.Body>
+        <Onboarding.Media />
+        <Onboarding.Description />
+      </Onboarding.Body>
+      <Onboarding.Footer>
+        <Onboarding.Progress />
+        <Onboarding.Actions>
+          <Onboarding.Prev />
+          <Onboarding.Next />
+        </Onboarding.Actions>
+      </Onboarding.Footer>
+    </Onboarding.Content>
+  </Onboarding.Step>
+</Onboarding>
+```
+
+Each `Onboarding.Step` is one card. Steps run in the order they mount. A step's
+`target` is a CSS selector, an element, a ref or a function returning an
+element; the card sits next to it and the overlay cuts a spotlight around it. A
+step without a target, or one whose target is not on the page, is shown as a
+centered card.
+
+## Playground
+
+<LiveCode
+  code={playgroundDemo}
+  noInline
+  previewMinHeight={160}
+  previewWrapper={ReactSparDemoRoot}
+  scope={onboardingScope}
+/>
+
+## Centered steps
+
+Leave out `target` for a welcome or "what's new" card in the middle of the
+screen. Centered cards use the larger modal layout, and `Onboarding.Media` holds
+an image or illustration.
+
+<LiveCode
+  code={centeredDemo}
+  noInline
+  editable={false}
+  previewMinHeight={120}
+  previewWrapper={ReactSparDemoRoot}
+  scope={onboardingScope}
+/>
+
+## Type and band types
+
+`type` on the root sets the card surface (`basic`, `light`, `dark`).
+`headerType` and `footerType` style the header and footer bands (`basic`,
+`divided`, `light`, `dark`, `primary`). The arrow takes the colour of the band
+it touches, and `Onboarding.Prev` / `Onboarding.Next` turn white on a dark or
+primary footer unless you pass `variant`.
+
+<LiveCode
+  code={typeDemo}
+  noInline
+  editable={false}
+  previewMinHeight={120}
+  previewWrapper={ReactSparDemoRoot}
+  scope={onboardingScope}
+/>
+
+## Progress
+
+`Onboarding.Progress` shows where the user is: `text` ("Step 2/5"), `slider`
+(the default), `dot` or `stepper`. Screen readers hear it as one image named by
+`labels.progress`.
+
+<LiveCode
+  code={progressDemo}
+  noInline
+  editable={false}
+  previewMinHeight={120}
+  previewWrapper={ReactSparDemoRoot}
+  scope={onboardingScope}
+/>
+
+## Labels
+
+Every built-in string comes from `labels`: pass a partial object on the root, or
+set `defaultProps.labels` for `Onboarding` in `TakeoffSparProvider` once for the
+app. `{current}` and `{total}` are filled in.
+
+<LiveCode
+  code={labelsDemo}
+  noInline
+  editable={false}
+  previewMinHeight={120}
+  previewWrapper={ReactSparDemoRoot}
+  scope={onboardingScope}
+/>
+
+## Overlay and spotlight
+
+- `Onboarding.Overlay` dims the page and leaves a rounded hole around the
+  target. `padding` (4) and `radius` (8) set the hole.
+- Clicks on the dimmed area and on the target are blocked by default. Set
+  `allowTargetInteraction` to let the user use the highlighted element.
+- Leave out `Onboarding.Overlay` for a non-blocking tour, and set
+  `modal={false}` so focus can leave the card.
+
+## Behavior
+
+- `onOpenChange(open, reason)` reports why the tour closed: `'finish'`,
+  `'close'`, `'escape'` or `'programmatic'`. Use it to remember that the user
+  has seen the tour.
+- `onFinish` runs when Next is pressed on the last step.
+- `active` / `defaultActive` / `onActiveChange` control the step. An
+  uncontrolled tour starts again from `defaultActive` every time it opens.
+- The target scrolls into view when a step opens, unless it is already visible.
+  `scrollIntoView={false}` on a step turns that off.
+- The card flips to the other side and shifts to stay on screen.
+
+## Accessibility & Keyboard
+
+- The card is a `role="dialog"` named by `Onboarding.Title` and described by
+  `Onboarding.Description`. Modal tours (the default) add `aria-modal` and keep
+  focus inside the card.
+- Each step takes focus when it opens. Focus returns to where it was when the
+  tour closes.
+- `Onboarding.Close` is icon-only and named by `labels.close`.
+- `Onboarding.Progress` is one image named by `labels.progress`.
+
+| Key                                          | Behavior                                                         |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| <kbd>Escape</kbd>                            | Closes the tour unless `closeOnEscape={false}`.                  |
+| <kbd>ArrowRight</kbd> / <kbd>ArrowLeft</kbd> | Next / previous step (`keyboardNavigation`), not in text fields. |
+| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd>        | Cycles focus within the card in a modal tour.                    |
+
+## API Reference
+
+{/* api-tables:start (generated by apps/docs/scripts/generate-api-mdx.mjs - do not edit by hand) */}
+
+### Onboarding {#onboarding}
+
+See [Spar Tour docs](https://v2.takeoffui.com/headless/docs/Components/Tour) for
+primitive behavior.
+
+#### Props {#onboarding-props}
+
+| Name                                    | Type                                                                                       | Default | Description                                                                                                                                   |
+| --------------------------------------- | ------------------------------------------------------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />           | <code>React.ReactNode</code>                                                               | -       | `TourOverlay`, `TourStep`s and anything else.                                                                                                 |
+| <ApiBadge label="type" />               | <code><a href="#onboarding-td-onboardingtype">OnboardingType</a></code>                    | 'basic' | Card surface for every step.                                                                                                                  |
+| <ApiBadge label="labels" />             | <code>Partial&lt;<a href="#onboarding-td-onboardinglabels">OnboardingLabels</a>&gt;</code> | -       | Button, progress and close-button strings, merged key by key over the English defaults (and provider `defaultProps.labels`).                  |
+| <ApiBadge label="id" />                 | <code>string</code>                                                                        | -       | Base id for ARIA wiring. Each step's title and description ids derive from it. Generated when omitted.                                        |
+| <ApiBadge label="open" />               | <code>boolean</code>                                                                       | -       | Controlled open state.                                                                                                                        |
+| <ApiBadge label="defaultOpen" />        | <code>boolean</code>                                                                       | false   | Initial open state (uncontrolled).                                                                                                            |
+| <ApiBadge label="modal" />              | <code>boolean</code>                                                                       | true    | Modal mode: the content gets `aria-modal="true"` and keeps focus inside (Tab cycles within it). Pair it with `TourOverlay` to block the page. |
+| <ApiBadge label="active" />             | <code>number</code>                                                                        | -       | Controlled zero-based index of the active step.                                                                                               |
+| <ApiBadge label="defaultActive" />      | <code>number</code>                                                                        | 0       | Initial active step (uncontrolled). The uncontrolled step goes back to this index every time the tour opens.                                  |
+| <ApiBadge label="keyboardNavigation" /> | <code>boolean</code>                                                                       | true    | ArrowRight / ArrowLeft move to the next / previous step while focus is inside the content (not inside a text field).                          |
+| <ApiBadge label="closeOnEscape" />      | <code>boolean</code>                                                                       | true    | Escape pressed inside the content closes the tour.                                                                                            |
+
+#### Events {#onboarding-events}
+
+| Name                                | Type                                                                                                           | Default | Description                                                                                        |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="onOpenChange" />   | <code>(open: boolean, reason?: <a href="#onboarding-td-tourclosereason">TourCloseReason</a>) =&gt; void</code> | -       | Called when the tour opens or closes. `reason` says what closed it.                                |
+| <ApiBadge label="onActiveChange" /> | <code>(index: number) =&gt; void</code>                                                                        | -       | Called with the new index when the active step changes.                                            |
+| <ApiBadge label="onFinish" />       | <code>() =&gt; void</code>                                                                                     | -       | Called when Next is pressed on the last step, right before the tour closes with reason `'finish'`. |
+
+### Onboarding.Step {#onboarding-step}
+
+#### Props {#onboarding-step-props}
+
+| Name                                | Type                                                                                                 | Default  | Description                                                                                                                                                                                                |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />       | <code>React.ReactNode</code>                                                                         | -        | Step content, typically a `TourContent`.                                                                                                                                                                   |
+| <ApiBadge label="target" />         | <code><a href="#onboarding-td-tourtarget">TourTarget</a></code>                                      | -        | The element this step highlights. Without one (or when it cannot be found) the content is centered on screen.                                                                                              |
+| <ApiBadge label="side" />           | <code><a href="#onboarding-td-side">Side</a></code>                                                  | 'bottom' | Preferred side of the target for the content. Flips when there is no room.                                                                                                                                 |
+| <ApiBadge label="align" />          | <code><a href="#onboarding-td-align">Align</a></code>                                                | 'center' | Alignment of the content along the chosen side.                                                                                                                                                            |
+| <ApiBadge label="sideOffset" />     | <code>number</code>                                                                                  | 12       | Gap in pixels between the target and the content.                                                                                                                                                          |
+| <ApiBadge label="scrollIntoView" /> | <code>boolean &#124; <a href="#onboarding-td-scrollintoviewoptions">ScrollIntoViewOptions</a></code> | true     | Scroll the target into view when the step opens. `true` scrolls smoothly to the centre of the viewport; pass `ScrollIntoViewOptions` to tune it. Nothing scrolls when the target is already fully visible. |
+
+### Onboarding.Overlay {#onboarding-overlay}
+
+#### Props {#onboarding-overlay-props}
+
+| Name                                        | Type                                                                                      | Default       | Description                                                                                                                          |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| <ApiBadge label="children" />               | <code>React.ReactNode</code>                                                              | -             |                                                                                                                                      |
+| <ApiBadge label="classNames" />             | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -             | Per-slot extra classes.                                                                                                              |
+| <ApiBadge label="slotProps" />              | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -             | Per-slot HTML-attribute overrides.                                                                                                   |
+| <ApiBadge label="container" />              | <code>HTMLElement &#124; null</code>                                                      | document.body | Portal container.                                                                                                                    |
+| <ApiBadge label="radius" />                 | <code>number</code>                                                                       | 8             | Corner radius in pixels of the spotlight cutout.                                                                                     |
+| <ApiBadge label="padding" />                | <code>number</code>                                                                       | 4             | Space in pixels between the target and the edge of the spotlight cutout.                                                             |
+| <ApiBadge label="allowTargetInteraction" /> | <code>boolean</code>                                                                      | false         | Let the user click and focus the highlighted target through the cutout. When `false` the cutout is visible but blocks pointer input. |
+| <ApiBadge label="className" />              | <code>string</code>                                                                       | -             |                                                                                                                                      |
+
+#### Data attributes {#onboarding-overlay-data-attributes}
+
+| Attribute                                       | Applied when                       | Purpose                                               |
+| ----------------------------------------------- | ---------------------------------- | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always                             | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-state" />                 | Always                             | `open` while rendered. Emitted by Spar.               |
+| <ApiBadge label="data-spotlight" />             | When the active step has a target. | The overlay has a cutout around the target.           |
+
+### Onboarding.Content {#onboarding-content}
+
+#### Props {#onboarding-content-props}
+
+| Name                            | Type                                                                                      | Default       | Description                        |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------------- | ---------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -             |                                    |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -             | Per-slot extra classes.            |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -             | Per-slot HTML-attribute overrides. |
+| <ApiBadge label="container" />  | <code>HTMLElement &#124; null</code>                                                      | document.body | Portal container.                  |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -             |                                    |
+
+#### Events {#onboarding-content-events}
+
+| Name                                 | Type                                           | Default | Description                                                                                        |
+| ------------------------------------ | ---------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="onOpenAutoFocus" /> | <code>(event: Event) =&gt; void</code>         | -       | Called when a step's content takes focus. Cancelable: `preventDefault()` leaves focus where it is. |
+| <ApiBadge label="onEscapeKeyDown" /> | <code>(event: KeyboardEvent) =&gt; void</code> | -       | Called on Escape inside the content. `preventDefault()` keeps the tour open.                       |
+
+#### Data attributes {#onboarding-content-data-attributes}
+
+| Attribute                                       | Applied when                             | Purpose                                                                |
+| ----------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always                                   | Stable selector for wrapper styling on the root slot.                  |
+| <ApiBadge label="data-type" />                  | Always                                   | Reflects the root `type` (card surface).                               |
+| <ApiBadge label="data-state" />                 | Always                                   | `open` while rendered. Emitted by Spar.                                |
+| <ApiBadge label="data-placement" />             | Always                                   | Resolved side, or `center` when the step has no target (modal layout). |
+| <ApiBadge label="data-side" />                  | Targeted steps                           | Resolved side after flipping.                                          |
+| <ApiBadge label="data-align" />                 | Targeted steps                           | Resolved alignment.                                                    |
+| <ApiBadge label="data-reference-hidden" />      | When the target is scrolled out of view. | Hook to hide or fade the card.                                         |
+
+### Onboarding.Arrow {#onboarding-arrow}
+
+#### Data attributes {#onboarding-arrow-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Onboarding.Header {#onboarding-header}
+
+#### Props {#onboarding-header-props}
+
+| Name                            | Type                                                                                      | Default | Description                                                        |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------ |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -       | `Onboarding.Icon`, `Onboarding.Title`, badges, `Onboarding.Close`. |
+| <ApiBadge label="headerType" /> | <code><a href="#onboarding-td-onboardingheadertype">OnboardingHeaderType</a></code>       | 'basic' | Band treatment.                                                    |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -       | Per-slot extra classes.                                            |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML-attribute overrides.                                 |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -       |                                                                    |
+
+#### Data attributes {#onboarding-header-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-header-type" />           | Always       | Reflects the resolved `headerType`.                   |
+
+### Onboarding.Icon {#onboarding-icon}
+
+#### Data attributes {#onboarding-icon-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Onboarding.Title {#onboarding-title}
+
+#### Data attributes {#onboarding-title-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Onboarding.Close {#onboarding-close}
+
+#### Data attributes {#onboarding-close-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-tour-close" />            | Always       | Emitted by Spar.                                      |
+
+### Onboarding.Body {#onboarding-body}
+
+#### Data attributes {#onboarding-body-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Onboarding.Media {#onboarding-media}
+
+#### Data attributes {#onboarding-media-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Onboarding.Description {#onboarding-description}
+
+#### Data attributes {#onboarding-description-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Onboarding.Footer {#onboarding-footer}
+
+#### Props {#onboarding-footer-props}
+
+| Name                            | Type                                                                                      | Default | Description                                     |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ----------------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -       | `Onboarding.Progress` and `Onboarding.Actions`. |
+| <ApiBadge label="footerType" /> | <code><a href="#onboarding-td-onboardingfootertype">OnboardingFooterType</a></code>       | 'basic' | Band treatment.                                 |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -       | Per-slot extra classes.                         |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML-attribute overrides.              |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -       |                                                 |
+
+#### Data attributes {#onboarding-footer-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-footer-type" />           | Always       | Reflects the resolved `footerType`.                   |
+
+### Onboarding.Progress {#onboarding-progress}
+
+#### Props {#onboarding-progress-props}
+
+| Name                            | Type                                                                                                                                                          | Default  | Description                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                                                                                                  | -        |                                                                                                               |
+| <ApiBadge label="type" />       | <code><a href="#onboarding-td-onboardingprogresstype">OnboardingProgressType</a></code>                                                                       | 'slider' | Indicator style: `'text'` ("Step 1/5"), `'slider'` (01 ▬── 05), `'dot'` (pill + dots) or `'stepper'` (rings). |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;<a href="#onboarding-td-onboardingprogressslot">OnboardingProgressSlot</a>, string&gt;&gt;</code>                                  | -        | Per-slot extra classes.                                                                                       |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;<a href="#onboarding-td-onboardingprogressslot">OnboardingProgressSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -        | Per-slot HTML-attribute overrides.                                                                            |
+| <ApiBadge label="className" />  | <code>string</code>                                                                                                                                           | -        |                                                                                                               |
+
+#### Data attributes {#onboarding-progress-data-attributes}
+
+| Attribute                                       | Applied when                   | Purpose                                               |
+| ----------------------------------------------- | ------------------------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always                         | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-type" />                  | Always                         | Reflects the resolved progress `type`.                |
+| <ApiBadge label="data-complete" />              | On the last step               | Every step is reached.                                |
+| <ApiBadge label="data-state" />                 | On `item` slots (dot, stepper) | `complete`, `current` or `upcoming`.                  |
+
+### Onboarding.Actions {#onboarding-actions}
+
+#### Data attributes {#onboarding-actions-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+
+### Onboarding.Prev {#onboarding-prev}
+
+#### Data attributes {#onboarding-prev-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-tour-prev" />             | Always       | Emitted by Spar. Not rendered on the first step.      |
+
+### Onboarding.Next {#onboarding-next}
+
+#### Data attributes {#onboarding-next-data-attributes}
+
+| Attribute                                       | Applied when     | Purpose                                               |
+| ----------------------------------------------- | ---------------- | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always           | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-tour-next" />             | Always           | Emitted by Spar.                                      |
+| <ApiBadge label="data-last" />                  | On the last step | Next finishes the tour.                               |
+
+### Type Definitions {#onboarding-type-definitions}
+
+| Name                                                                                                     | Definition                                                                                                                       |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| <span id="onboarding-td-onboardingtype"><ApiBadge label="OnboardingType" /></span>                       | <code>'basic' &#124; 'light' &#124; 'dark'</code>                                                                                |
+| <span id="onboarding-td-onboardinglabels"><ApiBadge label="OnboardingLabels" /></span>                   | <code>&#123; next: string; finish: string; prev: string; close: string; progressText: string; progress: string &#125;</code>     |
+| <span id="onboarding-td-tourclosereason"><ApiBadge label="TourCloseReason" /></span>                     | <code>'finish' &#124; 'close' &#124; 'escape' &#124; 'programmatic'</code>                                                       |
+| <span id="onboarding-td-tourtarget"><ApiBadge label="TourTarget" /></span>                               | <code>string &#124; Element &#124; RefObject&lt;Element &#124; null&gt; &#124; (() =&gt; Element &#124; null) &#124; null</code> |
+| <span id="onboarding-td-side"><ApiBadge label="Side" /></span>                                           | <code>'top' &#124; 'right' &#124; 'bottom' &#124; 'left'</code>                                                                  |
+| <span id="onboarding-td-align"><ApiBadge label="Align" /></span>                                         | <code>'start' &#124; 'center' &#124; 'end'</code>                                                                                |
+| <span id="onboarding-td-scrollintoviewoptions"><ApiBadge label="ScrollIntoViewOptions" /></span>         | <code>&#123; block?: ScrollLogicalPosition; inline?: ScrollLogicalPosition &#125;</code>                                         |
+| <span id="onboarding-td-onboardingheadertype"><ApiBadge label="OnboardingHeaderType" /></span>           | <code>'basic' &#124; 'divided' &#124; 'light' &#124; 'dark' &#124; 'primary'</code>                                              |
+| <span id="onboarding-td-tournavigationrenderprops"><ApiBadge label="TourNavigationRenderProps" /></span> | <code>&#123; active: number; count: number; isFirst: boolean; isLast: boolean &#125;</code>                                      |
+| <span id="onboarding-td-onboardingfootertype"><ApiBadge label="OnboardingFooterType" /></span>           | <code>'basic' &#124; 'divided' &#124; 'light' &#124; 'dark' &#124; 'primary'</code>                                              |
+| <span id="onboarding-td-onboardingprogresstype"><ApiBadge label="OnboardingProgressType" /></span>       | <code>'text' &#124; 'slider' &#124; 'dot' &#124; 'stepper'</code>                                                                |
+| <span id="onboarding-td-onboardingprogressslot"><ApiBadge label="OnboardingProgressSlot" /></span>       | <code>'root' &#124; 'item' &#124; 'track' &#124; 'bar' &#124; 'count' &#124; 'current'</code>                                    |
+
+{/* api-tables:end */}
