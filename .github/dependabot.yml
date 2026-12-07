@@ -94,8 +94,8 @@ updates:
         update-types: ["version-update:semver-major"]
     groups:
       # Group all @turkish-technology/* (spar primitives) into one PR so the
-      # wrapper and its underlying primitives bump together — mirrors the
-      # Renovate "spar primitives" group. Tag with the `spar` label via the PR.
+      # wrapper and its underlying primitives bump together (this replaces the
+      # old Renovate "spar primitives" group). Tag with the `spar` label via the PR.
       spar-primitives:
         patterns:
           - "@turkish-technology/*"

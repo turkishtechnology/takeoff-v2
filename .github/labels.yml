@@ -1,7 +1,7 @@
 # Source of truth for repository labels.
 #
 # Synced to GitHub by .github/workflows/labels-sync.yml on push to `develop`.
-# Renovate and the changeset-check workflow REFERENCE these labels but do NOT
+# Dependabot and the changeset-check workflow REFERENCE these labels but do NOT
 # create them — if a label is missing, those automations silently no-op, so the
 # label must exist here first.
 #
@@ -15,7 +15,7 @@
   color: "b60205"
   description: "Carries a breaking change (used by renovate major-update rule)"
 
-# ── Dependencies / renovate ───────────────────────────────────────────────────
+# ── Dependencies ──────────────────────────────────────────────────────────
 - name: "dependencies"
   color: "0366d6"
   description: "Dependency update (renovate)"
