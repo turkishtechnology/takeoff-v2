@@ -5,6 +5,11 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main, develop]
+  # develop merges through a merge queue: the queue tests each PR on top of
+  # develop plus the PRs ahead of it, and needs the required `ci` check to
+  # report on that temporary branch (gh-readonly-queue/...). Without this
+  # trigger the queued PR waits for a check that never runs.
+  merge_group:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
