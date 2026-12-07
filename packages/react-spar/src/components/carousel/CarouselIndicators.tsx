@@ -1,7 +1,7 @@
 import type { ElementType } from 'react';
 import { CarouselIndicator as SparCarouselIndicator, useCarouselContext } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { formatLabel } from '../../utils';
 
@@ -16,6 +16,7 @@ import type { CarouselIndicatorsProps, CarouselIndicatorsSlot } from './types';
  */
 export const CarouselIndicators = <T extends ElementType = 'div'>(props: CarouselIndicatorsProps<T>) => {
   const theme = useComponentTheme('CarouselIndicators');
+  const slot = useSlots(CarouselIndicatorsBase, theme, props);
   const { labels } = useCarouselOwnContext('Carousel.Indicators');
   const { pageCount, slideCount, slidesPerView } = useCarouselContext();
 
@@ -25,14 +26,8 @@ export const CarouselIndicators = <T extends ElementType = 'div'>(props: Carouse
 
   if (slideCount <= slidesPerView) return null;
 
-  const layers = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-  const indicatorAttrs = buildSlotAttrs(CarouselIndicatorsBase.getSlotProps('indicator'), 'indicator' as CarouselIndicatorsSlot, layers);
-  const dotAttrs = buildSlotAttrs(CarouselIndicatorsBase.getSlotProps('indicatorDot'), 'indicatorDot' as CarouselIndicatorsSlot, layers);
+  const indicatorAttrs = slot('indicator');
+  const dotAttrs = slot('indicatorDot');
 
   return (
     <Component {...divProps} {...rootAttrs} ref={ref}>

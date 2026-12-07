@@ -2,7 +2,7 @@ import { useRef, useState, type CSSProperties, type ElementType, type KeyboardEv
 import { ChevronBottomIconOutlinedRounded } from '@takeoff-icons/react/chevron-bottom';
 import { ChevronTopIconOutlinedRounded } from '@takeoff-icons/react/chevron-top';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { TimePickerBodyBase } from './base';
@@ -75,6 +75,7 @@ const OFFSET_BY_KEY: Record<string, number> = {
 
 export const TimePickerBody = <T extends ElementType = 'div'>(props: TimePickerBodyProps<T>) => {
   const theme = useComponentTheme('TimePickerBody');
+  const slot = useSlots(TimePickerBodyBase, theme, props);
   const context = useTimePickerContext();
   const { mode, compact, timeFormat, meridiem, parts, units, disabled, readOnly, invalid, required, setUnitValue, activeUnit, setActiveUnit } = context;
 
@@ -91,14 +92,6 @@ export const TimePickerBody = <T extends ElementType = 'div'>(props: TimePickerB
 
   const { as, children, ref, ...bodyProps } = rest;
   const Component = (as ?? 'div') as ElementType;
-
-  const slot = (name: TimePickerBodySlot) =>
-    buildSlotAttrs(TimePickerBodyBase.getSlotProps(name), name, {
-      themeSlotProps: theme?.slotProps,
-      themeClassNames: theme?.classNames,
-      instanceSlotProps: props.slotProps,
-      instanceClassNames: props.classNames,
-    });
 
   // What has been typed into the unit that currently holds focus. A ref rather
   // than state: it changes on every keystroke but nothing renders from it — the

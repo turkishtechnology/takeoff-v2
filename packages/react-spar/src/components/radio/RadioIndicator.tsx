@@ -1,6 +1,6 @@
 import type { ElementType } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { RadioIndicatorBase } from './base';
@@ -12,6 +12,7 @@ export const RadioIndicator = <T extends ElementType = 'span'>(props: RadioIndic
   // Radio.Item (its visibility is driven by Spar's `data-state` on the item).
   useRadioItemOwnContext('Radio.Indicator');
   const theme = useComponentTheme('RadioIndicator');
+  const slot = useSlots(RadioIndicatorBase, theme, props);
 
   const { rootAttrs, rest } = composeRootAttrs(RadioIndicatorBase, props as RadioIndicatorProps<'span'>, theme);
   const { children, ref, as, ...spar } = rest;
@@ -22,12 +23,7 @@ export const RadioIndicator = <T extends ElementType = 'span'>(props: RadioIndic
   // (e.g. a custom icon), it replaces the default slot entirely — the
   // consumer becomes responsible for visibility cycling (typically via the
   // same `[data-state="checked"]` ancestor selector).
-  const iconAttrs = buildSlotAttrs(RadioIndicatorBase.getSlotProps('icon'), 'icon', {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const iconAttrs = slot('icon');
 
   const Component = (as ?? 'span') as ElementType;
 

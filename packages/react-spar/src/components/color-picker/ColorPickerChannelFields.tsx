@@ -1,7 +1,7 @@
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { FieldReset } from '@turkish-technology/spar';
 
-import { composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { Input } from '../input';
 
@@ -9,7 +9,6 @@ import { clamp, hslToHsva, hsvaToHsl, hsvaToRgb, keepHue, parseColor, rgbToHsva,
 import { ColorPickerChannelFieldsBase } from './base';
 import { useColorPickerContext } from './context';
 import { AREA_PAGE_STEP } from './defaults';
-import { slotAttrs } from './helpers';
 import type { ColorPickerChannelFieldsProps } from './types';
 
 interface ChannelInputProps {
@@ -80,10 +79,11 @@ const parseChannel = (text: string, min: number, max: number): number | null => 
 
 export const ColorPickerChannelFields = (props: ColorPickerChannelFieldsProps) => {
   const theme = useComponentTheme('ColorPickerChannelFields');
+  const slot = useSlots(ColorPickerChannelFieldsBase, theme, props);
   const ctx = useColorPickerContext('ColorPicker.ChannelFields');
   const { rootAttrs, rest } = composeRootAttrs(ColorPickerChannelFieldsBase, props, theme);
   const { ref, ...nativeProps } = rest;
-  const fieldAttrs = slotAttrs(ColorPickerChannelFieldsBase, 'field', theme, props);
+  const fieldAttrs = slot('field');
 
   const { hsva, labels, format } = ctx;
   const common = { disabled: ctx.disabled, readOnly: ctx.readOnly, attrs: fieldAttrs };

@@ -1,6 +1,5 @@
 import type { KeyboardEvent } from 'react';
 
-import { buildSlotAttrs, type ClassNamesMap, type ComponentBase, type SlotPropsMap } from '../../core';
 import { fileName } from '../upload/helpers';
 
 import { GROUP_GAP_MS } from './defaults';
@@ -83,22 +82,6 @@ export const listNames = (names: string[], locale: string | undefined): string =
  * with `keyCode` 229 instead of `isComposing`.
  */
 export const isComposing = (event: KeyboardEvent): boolean => event.nativeEvent.isComposing || event.keyCode === 229;
-
-interface SlotLayers<TSlot extends string> {
-  slotProps?: SlotPropsMap<TSlot>;
-  classNames?: ClassNamesMap<TSlot>;
-}
-
-/** Attrs for a part's non-root slot: canonical class + `data-slot`, then theme and instance overrides. */
-export const slotAttrsFor =
-  <TSlot extends string>(base: Pick<ComponentBase<unknown, TSlot>, 'getSlotProps'>, theme: SlotLayers<TSlot> | undefined, props: SlotLayers<TSlot>) =>
-  (slot: TSlot) =>
-    buildSlotAttrs(base.getSlotProps(slot), slot, {
-      themeSlotProps: theme?.slotProps,
-      themeClassNames: theme?.classNames,
-      instanceSlotProps: props.slotProps,
-      instanceClassNames: props.classNames,
-    });
 
 /**
  * Who and what a quote shows. The loaded original wins, so an edit or a delete

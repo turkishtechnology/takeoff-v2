@@ -1,6 +1,6 @@
 import { useId } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { getStatusAttrs } from '../../utils';
 
@@ -19,6 +19,7 @@ const toSvgId = (reactId: string, suffix: string) => `tk-globe-spinner-${reactId
 
 export const GlobeSpinner = (props: GlobeSpinnerProps) => {
   const theme = useComponentTheme('GlobeSpinner');
+  const slot = useSlots(GlobeSpinnerBase, theme, props);
   const reactId = useId();
   const clipId = toSvgId(reactId, 'clip');
   const labelPathId = toSvgId(reactId, 'label-path');
@@ -32,12 +33,7 @@ export const GlobeSpinner = (props: GlobeSpinnerProps) => {
 
   const { variant: _variant, size: _size, children, ref, ...nativeProps } = rest;
 
-  const indicatorSlotAttrs = buildSlotAttrs(GlobeSpinnerBase.getSlotProps('indicator'), 'indicator' as GlobeSpinnerSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const indicatorSlotAttrs = slot('indicator');
 
   return (
     <GlobeSpinnerProvider value={{ labelPathId }}>

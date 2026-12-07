@@ -11,14 +11,14 @@ import {
   type SplitterCollapseDirection,
 } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots, type SlotAttrsFn } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { SplitterHandleBase } from './base';
 import { useSplitterOwnContext } from './context';
 import type { SplitterHandleProps, SplitterHandleSlot } from './types';
 
-type SlotAttrs = ReturnType<typeof buildSlotAttrs>;
+type SlotAttrs = ReturnType<SlotAttrsFn<SplitterHandleSlot>>;
 
 const ICONS = {
   horizontal: { start: ChevronLeftIconOutlinedRounded, end: ChevronRightIconOutlinedRounded },
@@ -44,6 +44,7 @@ const CollapseButton = ({ direction, attrs }: { direction: SplitterCollapseDirec
 
 export const SplitterHandle = <T extends ElementType = 'div'>(props: SplitterHandleProps<T>) => {
   const theme = useComponentTheme('SplitterHandle');
+  const slot = useSlots(SplitterHandleBase, theme, props);
   const { type, labels } = useSplitterOwnContext('Splitter.Handle');
 
   // `data-orientation` / `data-dragging` / `data-disabled` are Spar's; the
@@ -53,15 +54,9 @@ export const SplitterHandle = <T extends ElementType = 'div'>(props: SplitterHan
   });
   const { 'aria-label': ariaLabel, ref, ...sparProps } = rest;
 
-  const layers = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-  const separatorAttrs = buildSlotAttrs(SplitterHandleBase.getSlotProps('separator'), 'separator' as SplitterHandleSlot, layers);
-  const thumbAttrs = buildSlotAttrs(SplitterHandleBase.getSlotProps('thumb'), 'thumb' as SplitterHandleSlot, layers);
-  const collapseAttrs = buildSlotAttrs(SplitterHandleBase.getSlotProps('collapseButton'), 'collapseButton' as SplitterHandleSlot, layers);
+  const separatorAttrs = slot('separator');
+  const thumbAttrs = slot('thumb');
+  const collapseAttrs = slot('collapseButton');
 
   return (
     <SparSplitterHandle {...sparProps} ref={ref} {...rootAttrs}>

@@ -42,18 +42,7 @@ export const CurrencyInputCurrencySelect = (props: CurrencyInputCurrencySelectPr
 
   const { rootAttrs, rest } = composeRootAttrs(CurrencyInputCurrencySelectBase, props, theme);
 
-  const {
-    currencies,
-    children,
-    trigger,
-    'aria-label': ariaLabel,
-    searchable = true,
-    searchLabel,
-    searchPlaceholder,
-    emptyLabel,
-    contentWidth = 'content',
-    ...selectProps
-  } = rest;
+  const { currencies, children, trigger, 'aria-label': ariaLabel, searchable = true, searchLabel, searchPlaceholder, emptyLabel, contentWidth = 'content', ...selectProps } = rest;
 
   // Select.Search resets it to '' while the list is closed.
   const [query, setQuery] = useState('');
@@ -62,7 +51,8 @@ export const CurrencyInputCurrencySelect = (props: CurrencyInputCurrencySelectPr
   const symbolOf = (option: CurrencyOption) => option.symbol ?? getCurrencyMeta(locale, option.code).symbol;
 
   const needle = fold(query.trim(), locale);
-  const visible = searchable && needle ? currencies.filter(option => [option.code, optionLabel(option), symbolOf(option)].some(text => fold(text, locale).includes(needle))) : currencies;
+  const visible =
+    searchable && needle ? currencies.filter(option => [option.code, optionLabel(option), symbolOf(option)].some(text => fold(text, locale).includes(needle))) : currencies;
 
   const rows = visible.map(option => (
     // `label` is explicit because the children are not plain text; Select

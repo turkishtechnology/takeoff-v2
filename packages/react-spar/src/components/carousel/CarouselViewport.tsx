@@ -1,7 +1,7 @@
 import type { CSSProperties, ElementType } from 'react';
 import { CarouselViewport as SparCarouselViewport, useCarouselContext } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { CarouselViewportBase } from './base';
@@ -16,18 +16,14 @@ import type { CarouselViewportProps, CarouselViewportSlot } from './types';
  */
 export const CarouselViewport = <T extends ElementType = 'div'>(props: CarouselViewportProps<T>) => {
   const theme = useComponentTheme('CarouselViewport');
+  const slot = useSlots(CarouselViewportBase, theme, props);
   useCarouselOwnContext('Carousel.Viewport');
   const { value, slidesPerView } = useCarouselContext();
 
   const { rootAttrs, rest } = composeRootAttrs<CarouselViewportProps, CarouselViewportSlot>(CarouselViewportBase, props as CarouselViewportProps<'div'>, theme);
   const { children, ref, style, ...sparProps } = rest;
 
-  const trackAttrs = buildSlotAttrs(CarouselViewportBase.getSlotProps('track'), 'track' as CarouselViewportSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const trackAttrs = slot('track');
 
   const positionStyle = { '--tk-carousel-index': value, '--tk-carousel-per-view': slidesPerView } as CSSProperties;
 

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { SkeletonBase } from './base';
@@ -11,6 +11,7 @@ const toCssSize = (value: number | string | undefined): string | undefined => (t
 
 export const Skeleton = (props: SkeletonProps) => {
   const theme = useComponentTheme('Skeleton');
+  const slot = useSlots(SkeletonBase, theme, props);
 
   const { rootAttrs, rest } = composeRootAttrs<SkeletonProps, SkeletonSlot>(SkeletonBase, props, theme, {
     stateAttrs: ({ shape = DEFAULT_SHAPE, animation = DEFAULT_ANIMATION }) => ({
@@ -24,12 +25,7 @@ export const Skeleton = (props: SkeletonProps) => {
   const { shape: _shape, animation: _animation, width, height, ref, style, ...nativeProps } = rest;
   const { style: slotStyle, ...slotAttrs } = rootAttrs as Record<string, unknown> & { style?: CSSProperties };
 
-  const shimmerSlotAttrs = buildSlotAttrs(SkeletonBase.getSlotProps('shimmer'), 'shimmer' as SkeletonSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const shimmerSlotAttrs = slot('shimmer');
 
   // The dimensions are the design-system invariant the recipe sizes with;
   // layered after the instance and slot styles so neither can override them

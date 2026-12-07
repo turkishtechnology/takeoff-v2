@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ElementType, type Mouse
 import { CheckIconOutlinedRounded } from '@takeoff-icons/react/check';
 import { CloseIconOutlinedRounded } from '@takeoff-icons/react/close';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { visuallyHidden } from '../../utils';
 
@@ -12,6 +12,7 @@ import type { StepperItemProps, StepperItemSlot } from './types';
 
 export const StepperItem = <T extends ElementType = 'li'>(props: StepperItemProps<T>) => {
   const theme = useComponentTheme('StepperItem');
+  const slot = useSlots(StepperItemBase, theme, props);
   const { active, mode, completedLabel, errorLabel, getStepStatus, registerStep, canSelectStep, selectStep, emitStepClick } = useStepperContext('Stepper.Item');
   const { index } = useStepperItemIndex('Stepper.Item');
 
@@ -53,20 +54,13 @@ export const StepperItem = <T extends ElementType = 'li'>(props: StepperItemProp
   }, []);
   const itemContextValue = useMemo<StepperItemContextValue>(() => ({ registerDescription }), [registerDescription]);
 
-  const slotLayering = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-
-  const triggerSlotAttrs = buildSlotAttrs(StepperItemBase.getSlotProps('trigger'), 'trigger', slotLayering);
+  const triggerSlotAttrs = slot('trigger');
   const { onClick: triggerSlotOnClick, ...triggerAttrs } = triggerSlotAttrs as typeof triggerSlotAttrs & {
     onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   };
-  const railAttrs = buildSlotAttrs(StepperItemBase.getSlotProps('rail'), 'rail', slotLayering);
-  const indicatorAttrs = buildSlotAttrs(StepperItemBase.getSlotProps('indicator'), 'indicator', slotLayering);
-  const contentAttrs = buildSlotAttrs(StepperItemBase.getSlotProps('content'), 'content', slotLayering);
+  const railAttrs = slot('rail');
+  const indicatorAttrs = slot('indicator');
+  const contentAttrs = slot('content');
 
   // Default indicator glyph, mirroring Core's precedence: a disabled step
   // always shows the neutral dot (recipe-painted on the empty indicator), then
