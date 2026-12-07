@@ -110,7 +110,9 @@ Disclosure is closed (Spar-emitted) |
 | `data-type`        | Root **or** Item              | `filled`, `outlined`, `grouped`, `divided`, `card`, `rectangle`, `circle` | Owner depends on component — see component decisions below                |
 | `data-animation`   | Root                          | `shimmer`, `none`                                                         | Loading-animation mode (Skeleton)                                         |
 | `data-orientation` | Root                          | `horizontal`, `vertical`                                                  | Axis of the component's layout or line                                    |
-| `data-placement`   | Timeline root                 | `alternate`, `start`, `end`                                               | Side of the line item content sits on                                     |
+| `data-placement`   | Timeline, Anchor root         | `alternate`, `start`, `end`                                               | Side of the line item content sits on; Anchor: side of the track          |
+| `data-placement`   | MegaMenu media                | `start`, `end`, `top`, `bottom`                                           | Where an image / card column sits in a mega menu panel                    |
+| `data-columns`     | MegaMenu grid                 | `1`, `2`, `3`                                                             | Number of link columns                                                    |
 | `data-thumb`       | Slider thumb                  | `min`, `max`                                                              | First / last handle of a range; middle handles carry none                 |
 | `data-track`       | Slider root                   | `normal`, `inverted`, `none`                                              | Rail fill mode: `inverted` swaps rail/fill colours, `none` drops the fill |
 | `data-tooltip`     | Slider root                   | `auto`, `always`, `never`                                                 | When the value bubble is shown (`auto` = on drag/focus)                   |
@@ -734,6 +736,23 @@ attributes are Spar-owned and not mirrored (rule 7).
   Input's scale); the recipe sizes the boxes through a descendant selector.
 - **No `data-*` on `OtpInput.Group` / `OtpInput.Separator`** beyond `data-slot`.
 
+### Anchor
+
+Anchor wraps Spar's `Anchor` and `AnchorLink`; the root `list`, the link `item`
+and `Anchor.Group` are React-enhancement markup. Recorded here per rule 10.
+
+- **Variants on the root:** `data-size` (`small` | `base` | `large`) and
+  `data-placement` (`start` | `end`, the side of the track and the
+  current-section indicator; Timeline's attribute, without `alternate`). Links
+  read them from the root in the recipe; nothing is duplicated onto parts.
+- **Spar emits the state, not mirrored (rule 7):** `data-active` (presence) on
+  the current `Anchor.Link`, next to `aria-current="location"`, and
+  `data-disabled` (presence) next to `aria-disabled`.
+- **Nesting is not an attribute.** `Anchor.Group` publishes its level as the
+  `--tk-anchor-depth` custom property (inline style, as Carousel's
+  `--tk-carousel-index`), which the indicator uses to reach the root track;
+  nested link sizing keys on the `.tk-anchor-group` ancestor.
+
 ### ContextMenu
 
 ContextMenu wraps Spar's `ContextMenu`, which runs `DropdownMenu`'s content and
@@ -772,6 +791,101 @@ React-enhancement parts. Recorded here per rule 10.
   `data-state="open"` / `aria-expanded="true"` / `aria-pressed="true"` set by a
   `Dropdown` / `Popover` trigger or a toggle — so it adds no open attribute of
   its own.
+
+### MegaMenu
+
+MegaMenu wraps Spar's `MegaMenu` (root, list, item, trigger, content, link and a
+hover-selecting tab) and Spar `Tabs` for the panel's categories; the panel
+layout parts (sidebar, media, body, title, description, grid, group, group
+title, card) are React-enhancement. Recorded here per rule 10.
+
+- **Variant on the root:** `data-size` (`small` | `base` | `large`), re-emitted
+  on `MegaMenu.Tab` because the tab's padding is its own.
+- **Spar emits the state, not mirrored (rule 7):** `data-state` (`open` |
+  `closed`) on the root, `MegaMenu.Item`, `MegaMenu.Trigger` and
+  `MegaMenu.Content`; `data-orientation` on the root, list and content;
+  `data-disabled` on the root, item, trigger and link; `data-active` on the
+  current link (with `aria-current="page"`); Tabs' `data-state` (`active` |
+  `inactive`) on `MegaMenu.Tab`.
+- **Part variants:** `data-variant` (`basic` | `divided` | `light` | `dark` |
+  `primary`, Figma's segment / header types — the same list as Calendar's
+  `data-header-type`) on `MegaMenu.Sidebar` and `MegaMenu.GroupTitle`;
+  `data-placement` (`start` | `end` | `top` | `bottom`) on `MegaMenu.Media`;
+  `data-columns` (`1` | `2` | `3`) on `MegaMenu.Grid`.
+- **`data-position` (`start` | `end`) on a `MegaMenu.Link` `content` slot**
+  tells the icon tile from the end content (a badge); both share one slot name.
+- **`data-mega-menu-nav` (presence) is Spar's own marker** for the top-level
+  controls the list's arrow keys move between; it is behavior wiring, not a
+  styling hook.
+
+### Onboarding
+
+Onboarding wraps Spar's `Tour` parts; the header, icon, body, media, footer,
+progress and actions are React-enhancement parts. Recorded here per rule 10.
+
+- **Spar emits the placement, not mirrored (rule 7):** on `Onboarding.Content`
+  `data-state="open"`, `data-placement` (`top` | `right` | `bottom` | `left`, or
+  `center` for a step with no target, which switches the recipe to the modal
+  layout), `data-side` / `data-align` (targeted steps only) and
+  `data-reference-hidden` (presence, target scrolled out of view). Timeline's
+  `data-placement` is an unrelated root variant.
+- **`data-spotlight` (Semantic, presence) on `Onboarding.Overlay`** while the
+  active step has a target, so the cutout exists. Spar-emitted.
+- **`data-type` on `Onboarding.Content`** (`basic` | `light` | `dark`, the card
+  surface) comes from the state-only root through context; the content is
+  portalled, so the root has no DOM to carry it.
+- **Band types:** `data-header-type` on `Onboarding.Header` and
+  `data-footer-type` on `Onboarding.Footer` (`basic` | `divided` | `light` |
+  `dark` | `primary`, Dialog's vocabulary). The arrow keys its fill on the
+  touching band with `:has()`, so it adds no attribute.
+- **Progress:** `data-type` (`text` | `slider` | `dot` | `stepper`) and
+  `data-complete` (presence, last step) on the root, Progress's meaning;
+  `data-state` (`complete` | `current` | `upcoming`) on each `item` slot of the
+  dot and stepper indicators; `data-current` (presence) on the first slider
+  `count`.
+- **Nav buttons** carry Spar's `data-tour-next` (plus `data-last` on the last
+  step), `data-tour-prev` and `data-tour-close`, next to the Takeoff Button's
+  own `data-variant` / `data-type` / `data-size`.
+
+### SplitButton
+
+SplitButton joins a react-spar `Button` (the action) and a Spar
+`DropdownMenuTrigger` drawn with Button's recipe (the toggle) under a
+`role="group"` root, so the halves reuse Button's vocabulary. Recorded here per
+rule 10.
+
+- **The root carries the group's variants:** `data-variant`, `data-size`,
+  `data-type` (`basic` | `divided` | `relaxed`, the Figma combination type) and
+  `data-appearance`. The root uses `data-appearance` because `data-type` is
+  already the combination there; the recipe needs both to pick the `basic`
+  divider colour and to collapse outlined borders.
+- **The halves re-emit Button's hooks:** `data-variant`, `data-type` (the
+  appearance, Button's mapping), `data-size`, and on the toggle
+  `data-icon-only`. Spar emits `data-disabled` / `data-loading` on the halves
+  and `data-state` on the toggle — not mirrored (rule 7). The root's
+  `data-disabled` marks a fully disabled group.
+- **`data-size` is re-emitted on `SplitButton.Content`** (Dropdown precedent):
+  the panel is portalled away from the root, and the shared `dropdown-content`
+  recipe sizes the items from it.
+
+### TreeView
+
+TreeView wraps Spar's `Tree`, `TreeItem`, `TreeItemContent`,
+`TreeItemIndicator`, `TreeItemCheckbox` and `TreeGroup`; `TreeView.ItemIcon` and
+`TreeView.ItemLabel` are React-enhancement parts. Recorded here per rule 10.
+
+- **Variants on the root:** `data-size` (`small` | `base` | `large`) and
+  `data-type` (`basic` | `divided` | `light`, Core's container treatment). Parts
+  read them from the root through custom properties; nothing is duplicated onto
+  items.
+- **`data-pointer` (Semantic, presence) on the root** while `showPointer` is
+  set: selected rows draw the brand bar at their start edge.
+- **Spar emits the item state, not mirrored (rule 7):** on `TreeView.Item`,
+  `data-state` (`open` | `closed`, branches only), `data-selected`,
+  `data-checked` / `data-indeterminate` (checkable trees), `data-disabled` and
+  `data-loading` (children loading); `data-state` on the indicator and the
+  group; `data-checked` / `data-indeterminate` / `data-disabled` on the
+  checkbox; `data-disabled` on the row and the root.
 
 ### Splitter
 

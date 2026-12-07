@@ -18,6 +18,11 @@
       "import": "./dist/accordion.mjs",
       "require": "./dist/accordion.cjs"
     },
+    "./anchor": {
+      "types": "./dist/anchor.d.ts",
+      "import": "./dist/anchor.mjs",
+      "require": "./dist/anchor.cjs"
+    },
     "./breadcrumb": {
       "types": "./dist/breadcrumb.d.ts",
       "import": "./dist/breadcrumb.mjs",
@@ -68,6 +73,11 @@
       "import": "./dist/header.mjs",
       "require": "./dist/header.cjs"
     },
+    "./tree": {
+      "types": "./dist/tree.d.ts",
+      "import": "./dist/tree.mjs",
+      "require": "./dist/tree.cjs"
+    },
     "./input": {
       "types": "./dist/input.d.ts",
       "import": "./dist/input.mjs",
@@ -77,6 +87,11 @@
       "types": "./dist/label.d.ts",
       "import": "./dist/label.mjs",
       "require": "./dist/label.cjs"
+    },
+    "./mega-menu": {
+      "types": "./dist/mega-menu.d.ts",
+      "import": "./dist/mega-menu.mjs",
+      "require": "./dist/mega-menu.cjs"
     },
     "./otp-input": {
       "types": "./dist/otp-input.d.ts",
@@ -92,6 +107,11 @@
       "types": "./dist/popover.d.ts",
       "import": "./dist/popover.mjs",
       "require": "./dist/popover.cjs"
+    },
+    "./popconfirm": {
+      "types": "./dist/popconfirm.d.ts",
+      "import": "./dist/popconfirm.mjs",
+      "require": "./dist/popconfirm.cjs"
     },
     "./radio": {
       "types": "./dist/radio.d.ts",
@@ -138,12 +158,20 @@
       "import": "./dist/tooltip.mjs",
       "require": "./dist/tooltip.cjs"
     },
+    "./tour": {
+      "types": "./dist/tour.d.ts",
+      "import": "./dist/tour.mjs",
+      "require": "./dist/tour.cjs"
+    },
     "./package.json": "./package.json"
   },
   "typesVersions": {
     "*": {
       "accordion": [
         "./dist/accordion.d.ts"
+      ],
+      "anchor": [
+        "./dist/anchor.d.ts"
       ],
       "breadcrumb": [
         "./dist/breadcrumb.d.ts"
@@ -175,17 +203,26 @@
       "header": [
         "./dist/header.d.ts"
       ],
+      "tree": [
+        "./dist/tree.d.ts"
+      ],
       "input": [
         "./dist/input.d.ts"
       ],
       "label": [
         "./dist/label.d.ts"
       ],
+      "mega-menu": [
+        "./dist/mega-menu.d.ts"
+      ],
       "otp-input": [
         "./dist/otp-input.d.ts"
       ],
       "pagination": [
         "./dist/pagination.d.ts"
+      ],
+      "popconfirm": [
+        "./dist/popconfirm.d.ts"
       ],
       "popover": [
         "./dist/popover.d.ts"
@@ -216,6 +253,9 @@
       ],
       "tooltip": [
         "./dist/tooltip.d.ts"
+      ],
+      "tour": [
+        "./dist/tour.d.ts"
       ],
       "*": [
         "./dist/index.d.ts"
