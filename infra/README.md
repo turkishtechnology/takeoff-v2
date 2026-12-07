@@ -3,8 +3,9 @@
 The docs site (`apps/docs`) is a static Docusaurus build served from a private
 S3 bucket through CloudFront. This folder is the CDK app that creates it. The
 site content is not deployed by CDK: `.github/workflows/deploy-docs.yml` builds
-the docs on every push to `main` and uploads them with
-`scripts/publish-site.sh`.
+the docs and uploads them with `scripts/publish-site.sh`. The Release workflow
+calls it on `develop` right after a successful npm publish; it can also be run
+by hand on `develop`.
 
 ```
 browser ──HTTPS──> CloudFront ──OAC──> S3 (private)
@@ -12,13 +13,21 @@ browser ──HTTPS──> CloudFront ──OAC──> S3 (private)
                     ├─ 403/404 from S3 → /404.html with status 404
                     └─ security headers (HSTS, nosniff, SAMEORIGIN, referrer policy)
 
-GitHub Actions (push to main) ──OIDC──> DeployRole ──> s3 sync + invalidation
+GitHub Actions (release on develop) ──OIDC──> DeployRole ──> s3 sync + invalidation
 ```
 
 The stack holds no secrets and no Lambda functions. Every resource carries the
 tag `Project=<projectTag>` so it can be told apart from other projects in the
 same account (activate the tag under Billing → Cost allocation tags to split the
 bill).
+
+### Moving an existing stack off `main`
+
+Stacks deployed before the docs deploy moved to the Release workflow trust
+`refs/heads/main`. Set `"branch": "develop"` in `infra/config.json`, then
+`pnpm --filter infra diff` (only the DeployRole trust policy should change) and
+`pnpm --filter infra deploy`. Until then, the OIDC step of the deploy fails. Not
+needed with `oidcProvider: "none"` (access key, no branch check).
 
 ## One-time setup
 
@@ -58,8 +67,8 @@ You need AWS CLI credentials with admin rights on the target account
    `ALGOLIA_SEARCH_API_KEY` (the search-only key). With `oidcProvider: "none"`,
    skip `DOCS_DEPLOY_ROLE_ARN` and set the `AWS_ACCESS_KEY_ID` /
    `AWS_SECRET_ACCESS_KEY` secrets from the user's access key.
-8. **First upload**: run the _Deploy docs_ workflow on `main` (Actions → Deploy
-   docs → Run workflow), or from a laptop:
+8. **First upload**: run the _Deploy docs_ workflow on `develop` (Actions →
+   Deploy docs → Run workflow), or from a laptop:
    ```bash
    pnpm turbo build --filter=@turkish-technology/spar
    DOCS_SITE_URL=<SiteUrl> ALGOLIA_SEARCH_API_KEY=<key> pnpm --filter docs build

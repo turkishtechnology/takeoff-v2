@@ -1,8 +1,16 @@
 name: Deploy docs
 
 # Builds the docs site and publishes it to S3 + CloudFront (infra/, see
-# infra/README.md). Runs on every push to `main`, the same trigger the Dokploy
-# deploy used, so "merge develop into main" still means "ship the docs".
+# infra/README.md).
+#
+# Called by release.yml after `changeset publish` succeeds, so the site always
+# matches what is on npm ("on the site = on npm"). It used to run on push to
+# `main`, which nobody merged into after npm publishing moved to `develop`, so
+# the site fell behind the packages. Run it by hand (Actions → Deploy docs →
+# Run workflow, branch `develop`) to ship docs-only changes between releases.
+#
+# The AWS deploy role trusts one branch (infra/config.json github.branch); it
+# must be `develop`, the branch release.yml runs on.
 #
 # Repository variables (Settings → Secrets and variables → Actions → Variables),
 # all from the stack outputs:
@@ -16,14 +24,8 @@ name: Deploy docs
 # before the AWS stack exists.
 
 on:
-  push:
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
-
-# Never cancel a deploy halfway through the upload; queue the next one.
-concurrency:
-  group: deploy-docs
-  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -33,6 +35,11 @@ jobs:
   deploy:
     if: vars.DOCS_BUCKET != ''
     runs-on: ubuntu-latest
+    # Never cancel a deploy halfway through the upload; queue the next one.
+    # Job-level so a call from release.yml does not share the caller's group.
+    concurrency:
+      group: deploy-docs
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
 

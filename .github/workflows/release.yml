@@ -42,6 +42,9 @@ jobs:
       pull-requests: write
       id-token: write
 
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
+
     steps:
       - uses: actions/checkout@v7
         with:
@@ -91,3 +94,14 @@ jobs:
           createGithubReleases: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Ship the docs for the release that was just published, so the site never
+  # documents something npm does not have (and never lags behind it).
+  deploy-docs:
+    needs: release
+    if: needs.release.outputs.published == 'true'
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC → AWS deploy role
+    uses: ./.github/workflows/deploy-docs.yml
+    secrets: inherit

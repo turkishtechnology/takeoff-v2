@@ -9,7 +9,7 @@
   },
   "github": {
     "repository": "turkishtechnology/takeoff-v2",
-    "branch": "main",
+    "branch": "develop",
     "oidcProvider": "create"
   }
 }
