@@ -15,15 +15,10 @@ const ITEM_BOUNDARY = {};
 
 export const StepperItem = <T extends ElementType = 'li'>(props: StepperItemProps<T>) => {
   const theme = useComponentTheme('StepperItem');
-<<<<<<< HEAD
+  const slot = useSlots(StepperItemBase, theme, props);
   const { mode, completedLabel, errorLabel } = useStepperContext('Stepper.Item');
   const { getStepState } = useSparStepperContext();
   const index = useStepperItemIndex();
-=======
-  const slot = useSlots(StepperItemBase, theme, props);
-  const { active, mode, completedLabel, errorLabel, getStepStatus, registerStep, canSelectStep, selectStep, emitStepClick } = useStepperContext('Stepper.Item');
-  const { index } = useStepperItemIndex('Stepper.Item');
->>>>>>> origin/develop
 
   const { rootAttrs, rest } = composeRootAttrs<StepperItemProps, StepperItemSlot>(StepperItemBase, props as StepperItemProps<'li'>, theme, {
     stateAttrs: ({ error = false, disabled = false, isClickable = true }) => {
@@ -49,29 +44,7 @@ export const StepperItem = <T extends ElementType = 'li'>(props: StepperItemProp
   // Empty root labels drop the suffix entirely.
   const statusLabel = error ? errorLabel : status === 'completed' ? completedLabel : undefined;
 
-<<<<<<< HEAD
-  const slotLayering = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-
-  const triggerSlotAttrs = buildSlotAttrs(StepperItemBase.getSlotProps('trigger'), 'trigger', slotLayering);
-=======
-  // Registered by Stepper.Description so the trigger only references an id
-  // that actually exists — a dangling `aria-describedby` is invalid ARIA.
-  const [descriptionId, setDescriptionId] = useState<string>();
-  const registerDescription = useCallback((id: string) => {
-    setDescriptionId(id);
-    return () => {
-      setDescriptionId(current => (current === id ? undefined : current));
-    };
-  }, []);
-  const itemContextValue = useMemo<StepperItemContextValue>(() => ({ registerDescription }), [registerDescription]);
-
   const triggerSlotAttrs = slot('trigger');
->>>>>>> origin/develop
   const { onClick: triggerSlotOnClick, ...triggerAttrs } = triggerSlotAttrs as typeof triggerSlotAttrs & {
     onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   };
