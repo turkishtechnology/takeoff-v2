@@ -1,3 +1,4 @@
+import type { MockInstance } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
@@ -319,7 +320,7 @@ describe('Input mask - 10. mask omitted', () => {
 
   it('never calls onValueChange', async () => {
     const user = userEvent.setup();
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
     render(<InputField aria-label="plain" onValueChange={onValueChange} />);
 
     await user.type(field(), '12');
@@ -440,7 +441,7 @@ describe('Input mask - 13. L2 clamp while typing', () => {
 
   it('reports iso through onValueChange once the value is complete', async () => {
     const user = userEvent.setup();
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
     render(<InputField aria-label="date" mask={dateMask} onValueChange={onValueChange} />);
 
     await user.type(field(), '31122024');
@@ -511,10 +512,10 @@ describe('Input mask - 15. L3 prefix acceptance', () => {
 });
 
 describe('Input mask - 16. L3 unanalysable pattern', () => {
-  let warn: jest.SpyInstance;
+  let warn: MockInstance;
 
   beforeEach(() => {
-    warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -538,10 +539,10 @@ describe('Input mask - 16. L3 unanalysable pattern', () => {
 });
 
 describe('Input mask - 16b. L3 unanalysable pattern warns', () => {
-  let warn: jest.SpyInstance;
+  let warn: MockInstance;
 
   beforeEach(() => {
-    warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -584,7 +585,7 @@ describe('Input mask - 16b. L3 unanalysable pattern warns', () => {
 describe('Input mask - 17. resolver context', () => {
   it('receives caret, previousValue and inputType', async () => {
     const user = userEvent.setup();
-    const resolver = jest.fn<{ value: string }, Parameters<MaskResolver>>(value => ({ value }));
+    const resolver = vi.fn<{ value: string }, Parameters<MaskResolver>>(value => ({ value }));
     render(<InputField aria-label="x" mask={resolver} />);
 
     await user.type(field(), 'ab');
@@ -763,7 +764,7 @@ describe('Input mask - 23. the built-in masks are resolvers', () => {
       return result.completed && !result.iso?.startsWith('199') ? { ...result, completed: false } : result;
     };
 
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
     render(<InputField aria-label="d" mask={nineties} onValueChange={onValueChange} />);
     await user.type(field(), '31121995');
 
@@ -788,7 +789,7 @@ describe('Input mask - 24. a resolver reports iso and raw', () => {
 
   it('surfaces the resolver iso through onValueChange, like date does', async () => {
     const user = userEvent.setup();
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
     render(<InputField aria-label="iban" mask={iban} onValueChange={onValueChange} />);
 
     await user.type(field(), 'TR330006100519786457841326');
@@ -799,7 +800,7 @@ describe('Input mask - 24. a resolver reports iso and raw', () => {
 
   it('defaults raw to the value with separators stripped', async () => {
     const user = userEvent.setup();
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
     render(<InputField aria-label="n" mask={numeral} onValueChange={onValueChange} />);
 
     await user.type(field(), '1234');
@@ -809,7 +810,7 @@ describe('Input mask - 24. a resolver reports iso and raw', () => {
 
   it('honours an explicit raw, for a mask that adds characters of its own', async () => {
     const user = userEvent.setup();
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
     // A currency symbol is a letter-or-number in some scripts and not in others,
     // so `insignificant` cannot describe it — the resolver states raw instead.
     const price: MaskResolver = value => {
@@ -918,7 +919,7 @@ describe('Input mask - 26. number', () => {
 
   it('reports raw and a Number()-parseable iso', async () => {
     const user = userEvent.setup();
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
     render(<InputField aria-label="amount" mask={TRY} onValueChange={onValueChange} />);
 
     await user.type(field(), '1234567,89');
@@ -976,7 +977,7 @@ describe('Input mask - 26. number', () => {
       return Number(result.iso) > 5000 ? { ...result, completed: false, iso: undefined } : result;
     };
 
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
     render(<InputField aria-label="n" mask={capped} onValueChange={onValueChange} />);
     await user.type(field(), '9999');
 

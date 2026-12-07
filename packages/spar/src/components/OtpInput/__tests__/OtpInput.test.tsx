@@ -72,7 +72,7 @@ describe('OtpInput', () => {
 
     it('forwards object and callback refs to boxes', () => {
       const objectRef = React.createRef<HTMLInputElement>();
-      const callbackRef = jest.fn();
+      const callbackRef = vi.fn();
       render(
         <OtpInput aria-label="Code" length={2}>
           <OtpInputSlot index={0} ref={objectRef} />
@@ -84,9 +84,9 @@ describe('OtpInput', () => {
     });
 
     it('throws when a slot is used outside OtpInput', () => {
-      jest.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'error').mockImplementation(() => {});
       expect(() => render(<OtpInputSlot index={0} />)).toThrow('OtpInputSlot must be used within an OtpInput');
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     it('exposes the context to custom parts', () => {
@@ -103,7 +103,7 @@ describe('OtpInput', () => {
   describe('typing', () => {
     it('fills a box and moves to the next one', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Code onValueChange={onValueChange} />);
       await user.click(boxes()[0]!);
       await user.keyboard('12');
@@ -115,7 +115,7 @@ describe('OtpInput', () => {
 
     it('ignores rejected characters', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Code onValueChange={onValueChange} />);
       await user.click(boxes()[0]!);
       await user.keyboard('a');
@@ -134,7 +134,7 @@ describe('OtpInput', () => {
 
     it('fires onValueComplete once when the last box fills, and stays on it', async () => {
       const user = userEvent.setup();
-      const onValueComplete = jest.fn();
+      const onValueComplete = vi.fn();
       render(<Code onValueComplete={onValueComplete} />);
       await user.click(boxes()[0]!);
       await user.keyboard('1234');
@@ -154,7 +154,7 @@ describe('OtpInput', () => {
 
     it('moves on when the typed character equals the current one', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Code defaultValue="1234" onValueChange={onValueChange} />);
       await user.click(boxes()[1]!);
       await user.keyboard('2');
@@ -207,7 +207,7 @@ describe('OtpInput', () => {
 
     it('Backspace on the first empty box does nothing', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Code onValueChange={onValueChange} />);
       await user.click(boxes()[0]!);
       await user.keyboard('{Backspace}');
@@ -286,7 +286,7 @@ describe('OtpInput', () => {
 
     it('replaces the whole value with a full-length code', async () => {
       const user = userEvent.setup();
-      const onValueComplete = jest.fn();
+      const onValueComplete = vi.fn();
       render(<Code defaultValue="12" onValueComplete={onValueComplete} />);
       await user.click(boxes()[2]!);
       await user.paste(' 98 76 ');
@@ -297,7 +297,7 @@ describe('OtpInput', () => {
 
     it('ignores a paste without accepted characters', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Code onValueChange={onValueChange} />);
       await user.click(boxes()[0]!);
       await user.paste('abc');
@@ -306,7 +306,7 @@ describe('OtpInput', () => {
 
     it('lets a consumer onPaste veto the built-in handling', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(
         <OtpInput aria-label="Code" length={2} onValueChange={onValueChange}>
           <OtpInputSlot index={0} onPaste={event => event.preventDefault()} />
@@ -328,7 +328,7 @@ describe('OtpInput', () => {
   describe('controlled', () => {
     it('reports changes without applying them until the value prop changes', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       const { rerender } = render(<Code value="1" onValueChange={onValueChange} />);
       await user.click(boxes()[1]!);
       await user.keyboard('2');
@@ -340,7 +340,7 @@ describe('OtpInput', () => {
 
     it('does not report completion for a change the parent refuses', async () => {
       const user = userEvent.setup();
-      const onValueComplete = jest.fn();
+      const onValueComplete = vi.fn();
       render(<Code length={2} value="1" onValueChange={() => {}} onValueComplete={onValueComplete} />);
       await user.click(boxes()[1]!);
       await user.keyboard('2');
@@ -351,7 +351,7 @@ describe('OtpInput', () => {
   describe('states', () => {
     it('read-only boxes stay focusable but do not change', async () => {
       const user = userEvent.setup();
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Code readOnly defaultValue="12" onValueChange={onValueChange} />);
       expect(screen.getByRole('group')).toHaveAttribute('data-readonly', '');
       await user.click(boxes()[0]!);

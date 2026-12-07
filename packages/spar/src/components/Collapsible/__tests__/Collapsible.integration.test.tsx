@@ -82,8 +82,8 @@ describe('Collapsible integration', () => {
 
   it('keeps trigger click event propagation behavior customizable', async () => {
     const user = userEvent.setup();
-    const parentClickHandler = jest.fn();
-    const triggerClickHandler = jest.fn((event: MouseEvent<HTMLButtonElement>) => {
+    const parentClickHandler = vi.fn();
+    const triggerClickHandler = vi.fn((event: MouseEvent<HTMLButtonElement>) => {
       event.stopPropagation();
     });
 
@@ -103,7 +103,7 @@ describe('Collapsible integration', () => {
   });
 
   it('opens force mounted content when beforematch fires and calls callback', async () => {
-    const onBeforeMatch = jest.fn();
+    const onBeforeMatch = vi.fn();
 
     render(
       <Collapsible>

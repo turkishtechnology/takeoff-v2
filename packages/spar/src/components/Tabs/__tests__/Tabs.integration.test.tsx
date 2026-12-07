@@ -263,7 +263,7 @@ const NestedTabsExample = () => {
 
 describe('Tabs Integration Tests', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('Form Integration', () => {
@@ -352,15 +352,15 @@ describe('Tabs Integration Tests', () => {
 
   describe('Async Content Loading', () => {
     beforeEach(() => {
-      jest.useFakeTimers();
+      vi.useFakeTimers();
     });
 
     afterEach(() => {
-      jest.useRealTimers();
+      vi.useRealTimers();
     });
 
     it('handles async content loading on tab change', async () => {
-      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
       render(<AsyncContentTabs />);
 
       expect(screen.getByText('Initial content for tab 1')).toBeInTheDocument();
@@ -372,7 +372,7 @@ describe('Tabs Integration Tests', () => {
       expect(screen.getByText('Loading...')).toBeInTheDocument();
 
       await act(async () => {
-        jest.advanceTimersByTime(100);
+        vi.advanceTimersByTime(100);
         await Promise.resolve();
       });
 
@@ -380,13 +380,13 @@ describe('Tabs Integration Tests', () => {
     });
 
     it('caches loaded content across tab switches', async () => {
-      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
       render(<AsyncContentTabs />);
 
       // Load tab 2
       await user.click(screen.getByRole('tab', { name: 'Tab 2' }));
       await act(async () => {
-        jest.advanceTimersByTime(100);
+        vi.advanceTimersByTime(100);
         await Promise.resolve();
       });
       expect(screen.getByText('Loaded content for tab2')).toBeInTheDocument();
@@ -401,7 +401,7 @@ describe('Tabs Integration Tests', () => {
     });
 
     it('announces loading states to screen readers', async () => {
-      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
       render(<AsyncContentTabs />);
 
       await user.click(screen.getByRole('tab', { name: 'Tab 3' }));
@@ -451,9 +451,9 @@ describe('Tabs Integration Tests', () => {
   describe('Event Handling', () => {
     it('handles complex event delegation and propagation', async () => {
       const user = userEvent.setup();
-      const onTabsClick = jest.fn();
-      const onListClick = jest.fn();
-      const onTriggerClick = jest.fn();
+      const onTabsClick = vi.fn();
+      const onListClick = vi.fn();
+      const onTriggerClick = vi.fn();
 
       render(
         <div onClick={onTabsClick}>
@@ -479,8 +479,8 @@ describe('Tabs Integration Tests', () => {
 
     it('supports stopping event propagation', async () => {
       const user = userEvent.setup();
-      const onParentClick = jest.fn();
-      const onTriggerClick = jest.fn(e => e.stopPropagation());
+      const onParentClick = vi.fn();
+      const onTriggerClick = vi.fn(e => e.stopPropagation());
 
       render(
         <div onClick={onParentClick}>
@@ -505,13 +505,13 @@ describe('Tabs Integration Tests', () => {
   describe('Real-world Usage Scenarios', () => {
     it('works with router integration pattern', async () => {
       const user = userEvent.setup();
-      const mockPushState = jest.fn();
+      const mockPushState = vi.fn();
 
       // Mock history API
       Object.defineProperty(window, 'history', {
         value: {
           pushState: mockPushState,
-          replaceState: jest.fn(),
+          replaceState: vi.fn(),
         },
         writable: true,
       });

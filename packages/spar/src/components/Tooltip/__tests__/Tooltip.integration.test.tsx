@@ -3,32 +3,32 @@ import { render, screen, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '../index';
 
-jest.useFakeTimers();
+vi.useFakeTimers();
 
 afterEach(() => {
   act(() => {
-    jest.runOnlyPendingTimers();
+    vi.runOnlyPendingTimers();
   });
-  jest.clearAllTimers();
+  vi.clearAllTimers();
 });
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
-  value: jest.fn().mockImplementation(query => ({
+  value: vi.fn().mockImplementation(query => ({
     matches: false,
     media: query,
     onchange: null,
-    addListener: jest.fn(),
-    removeListener: jest.fn(),
-    addEventListener: jest.fn(),
-    removeEventListener: jest.fn(),
-    dispatchEvent: jest.fn(),
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(),
   })),
 });
 
 describe('Tooltip Integration Tests', () => {
   it('works in controlled mode with external state updates', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 
     const ControlledTooltipDemo = () => {
       const [open, setOpen] = useState(false);
@@ -79,7 +79,7 @@ describe('Tooltip Integration Tests', () => {
   });
 
   it('renders tooltip content inside provided portal container', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const container = document.createElement('div');
     container.setAttribute('data-testid', 'portal-container');
     document.body.appendChild(container);
@@ -95,7 +95,7 @@ describe('Tooltip Integration Tests', () => {
 
     await user.hover(screen.getByRole('button', { name: 'Trigger' }));
     act(() => {
-      jest.advanceTimersByTime(700);
+      vi.advanceTimersByTime(700);
     });
 
     expect(container).toContainElement(screen.getByRole('tooltip'));

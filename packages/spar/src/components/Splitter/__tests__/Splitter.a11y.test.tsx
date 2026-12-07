@@ -1,9 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Splitter, SplitterCollapseTrigger, SplitterHandle, SplitterPanel, SplitterSeparator } from '../index';
-
-expect.extend(toHaveNoViolations);
 
 const renderSplitter = () =>
   render(

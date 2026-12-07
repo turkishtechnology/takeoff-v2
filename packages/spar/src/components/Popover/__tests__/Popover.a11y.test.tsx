@@ -1,12 +1,10 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Popover } from '../Popover';
 import { PopoverClose } from '../PopoverClose';
 import { PopoverContent } from '../PopoverContent';
 import { PopoverTrigger } from '../PopoverTrigger';
-
-expect.extend(toHaveNoViolations);
 
 describe('Popover Accessibility', () => {
   it('has no axe violations in closed state', async () => {
@@ -113,5 +111,5 @@ describe('Popover Accessibility', () => {
 });
 
 afterEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
 });

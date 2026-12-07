@@ -22,7 +22,7 @@ describe('Avatar', () => {
   });
 
   it('shows the fallback while loading and swaps in the image once it loads', () => {
-    const onLoadingStatusChange = jest.fn();
+    const onLoadingStatusChange = vi.fn();
     renderAvatar({ onLoadingStatusChange });
 
     expect(screen.getByText('AL')).toBeInTheDocument();
@@ -39,7 +39,7 @@ describe('Avatar', () => {
   });
 
   it('keeps the fallback when the image fails', () => {
-    const onLoadingStatusChange = jest.fn();
+    const onLoadingStatusChange = vi.fn();
     renderAvatar({ onLoadingStatusChange });
 
     act(() => MockImage.last().fail());
@@ -59,7 +59,7 @@ describe('Avatar', () => {
 
   it('shows an already-cached image without a loading state', () => {
     MockImage.cached.add('/user.png');
-    const onLoadingStatusChange = jest.fn();
+    const onLoadingStatusChange = vi.fn();
     renderAvatar({ onLoadingStatusChange });
 
     expect(screen.getByRole('img', { name: 'Ada Lovelace' })).toBeInTheDocument();
@@ -129,24 +129,24 @@ describe('Avatar', () => {
   });
 
   describe('delayMs', () => {
-    beforeEach(() => jest.useFakeTimers());
-    afterEach(() => jest.useRealTimers());
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
 
     it('waits before rendering the fallback', () => {
       renderAvatar({}, { delayMs: 300 });
       expect(screen.queryByText('AL')).not.toBeInTheDocument();
 
-      act(() => jest.advanceTimersByTime(299));
+      act(() => vi.advanceTimersByTime(299));
       expect(screen.queryByText('AL')).not.toBeInTheDocument();
 
-      act(() => jest.advanceTimersByTime(1));
+      act(() => vi.advanceTimersByTime(1));
       expect(screen.getByText('AL')).toBeInTheDocument();
     });
 
     it('never shows the fallback when the image loads within the delay', () => {
       renderAvatar({}, { delayMs: 300 });
       act(() => MockImage.last().load());
-      act(() => jest.advanceTimersByTime(300));
+      act(() => vi.advanceTimersByTime(300));
       expect(screen.queryByText('AL')).not.toBeInTheDocument();
       expect(screen.getByRole('img')).toBeInTheDocument();
     });
@@ -179,7 +179,7 @@ describe('Avatar', () => {
   });
 
   it('throws when a part is used outside Avatar', () => {
-    const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<AvatarFallback>AL</AvatarFallback>)).toThrow('Avatar components must be used within an Avatar');
     spy.mockRestore();
   });

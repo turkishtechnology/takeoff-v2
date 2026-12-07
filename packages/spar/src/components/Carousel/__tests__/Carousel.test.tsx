@@ -41,7 +41,7 @@ const setReducedMotion = (matches: boolean) => {
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     writable: true,
-    value: jest.fn().mockImplementation((query: string) => ({ matches, media: query, addEventListener: jest.fn(), removeEventListener: jest.fn() })),
+    value: vi.fn().mockImplementation((query: string) => ({ matches, media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
   });
 };
 
@@ -93,7 +93,7 @@ describe('Carousel', () => {
     });
 
     it('throws outside a Carousel', () => {
-      const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
       expect(() => render(<CarouselSlide />)).toThrow('Carousel components must be used within a Carousel');
       spy.mockRestore();
     });
@@ -101,7 +101,7 @@ describe('Carousel', () => {
 
   describe('navigation', () => {
     it('steps with prev/next and loops by default', () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Basic onValueChange={onValueChange} />);
       fireEvent.click(screen.getByRole('button', { name: 'Previous slide' }));
       expect(onValueChange).toHaveBeenLastCalledWith(3);
@@ -113,7 +113,7 @@ describe('Carousel', () => {
     });
 
     it('clamps and disables the end triggers without loop', () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Basic loop={false} count={3} onValueChange={onValueChange} />);
       const prev = screen.getByRole('button', { name: 'Previous slide' });
       const next = screen.getByRole('button', { name: 'Next slide' });
@@ -127,7 +127,7 @@ describe('Carousel', () => {
     });
 
     it('selects a page from an indicator and ignores the current one', () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Basic onValueChange={onValueChange} />);
       fireEvent.click(screen.getByRole('button', { name: 'Go to slide 1' }));
       expect(onValueChange).not.toHaveBeenCalled();
@@ -154,7 +154,7 @@ describe('Carousel', () => {
     });
 
     it('honours a consumer preventDefault and a disabled prop on triggers', () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(
         <Carousel aria-label="P" onValueChange={onValueChange}>
           <CarouselViewport>
@@ -231,7 +231,7 @@ describe('Carousel', () => {
     });
 
     it('leaves arrows to editable targets and to a consumer preventDefault', () => {
-      const onKeyDown = jest.fn((event: React.KeyboardEvent) => {
+      const onKeyDown = vi.fn((event: React.KeyboardEvent) => {
         if (event.key === 'ArrowLeft') event.preventDefault();
       });
       render(
@@ -257,32 +257,32 @@ describe('Carousel', () => {
   });
 
   describe('autoplay', () => {
-    beforeEach(() => jest.useFakeTimers());
-    afterEach(() => jest.useRealTimers());
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
 
     it('advances on the interval and loops', () => {
       render(<Basic count={2} autoplay autoplayInterval={1000} />);
       expect(document.querySelector('[aria-live]')).toHaveAttribute('aria-live', 'off');
-      act(() => jest.advanceTimersByTime(1000));
+      act(() => vi.advanceTimersByTime(1000));
       expect(activeLabels()).toEqual(['2 of 2']);
-      act(() => jest.advanceTimersByTime(1000));
+      act(() => vi.advanceTimersByTime(1000));
       expect(activeLabels()).toEqual(['1 of 2']);
     });
 
     it('uses a 3000ms default interval', () => {
       render(<Basic autoplay />);
-      act(() => jest.advanceTimersByTime(2999));
+      act(() => vi.advanceTimersByTime(2999));
       expect(activeLabels()).toEqual(['1 of 4']);
-      act(() => jest.advanceTimersByTime(1));
+      act(() => vi.advanceTimersByTime(1));
       expect(activeLabels()).toEqual(['2 of 4']);
     });
 
     it('stops on the last page without loop', () => {
-      const onPlayingChange = jest.fn();
+      const onPlayingChange = vi.fn();
       render(<Basic count={2} autoplay loop={false} autoplayInterval={500} onPlayingChange={onPlayingChange} />);
-      act(() => jest.advanceTimersByTime(500));
+      act(() => vi.advanceTimersByTime(500));
       expect(activeLabels()).toEqual(['2 of 2']);
-      act(() => jest.advanceTimersByTime(500));
+      act(() => vi.advanceTimersByTime(500));
       expect(onPlayingChange).toHaveBeenCalledWith(false);
       expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
       expect(document.querySelector('[aria-live]')).toHaveAttribute('aria-live', 'polite');
@@ -292,10 +292,10 @@ describe('Carousel', () => {
       render(<Basic autoplay autoplayInterval={500} />);
       const region = screen.getByRole('region');
       fireEvent.pointerEnter(region);
-      act(() => jest.advanceTimersByTime(1500));
+      act(() => vi.advanceTimersByTime(1500));
       expect(activeLabels()).toEqual(['1 of 4']);
       fireEvent.pointerLeave(region);
-      act(() => jest.advanceTimersByTime(500));
+      act(() => vi.advanceTimersByTime(500));
       expect(activeLabels()).toEqual(['2 of 4']);
     });
 
@@ -310,19 +310,19 @@ describe('Carousel', () => {
       const prev = screen.getByRole('button', { name: 'Previous slide' });
       fireEvent.focus(next);
       fireEvent.blur(next, { relatedTarget: prev });
-      act(() => jest.advanceTimersByTime(1500));
+      act(() => vi.advanceTimersByTime(1500));
       expect(activeLabels()).toEqual(['1 of 4']);
       fireEvent.blur(prev, { relatedTarget: screen.getByRole('button', { name: 'outside' }) });
-      act(() => jest.advanceTimersByTime(500));
+      act(() => vi.advanceTimersByTime(500));
       expect(activeLabels()).toEqual(['2 of 4']);
     });
 
     it('stops for good from the autoplay control and restarts on play', () => {
-      const onPlayingChange = jest.fn();
+      const onPlayingChange = vi.fn();
       render(<Basic autoplay autoplayInterval={500} onPlayingChange={onPlayingChange} />);
       fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
       expect(onPlayingChange).toHaveBeenLastCalledWith(false);
-      act(() => jest.advanceTimersByTime(2000));
+      act(() => vi.advanceTimersByTime(2000));
       expect(activeLabels()).toEqual(['1 of 4']);
       const play = screen.getByRole('button', { name: 'Play' });
       // Focus and hover are inside the region, yet play starts rotation now.
@@ -330,24 +330,24 @@ describe('Carousel', () => {
       fireEvent.focus(play);
       fireEvent.click(play);
       expect(onPlayingChange).toHaveBeenLastCalledWith(true);
-      act(() => jest.advanceTimersByTime(500));
+      act(() => vi.advanceTimersByTime(500));
       expect(activeLabels()).toEqual(['2 of 4']);
     });
 
     it('resets the timer after manual navigation', () => {
       render(<Basic autoplay autoplayInterval={1000} />);
-      act(() => jest.advanceTimersByTime(800));
+      act(() => vi.advanceTimersByTime(800));
       fireEvent.keyDown(screen.getByRole('region'), { key: 'ArrowRight' });
-      act(() => jest.advanceTimersByTime(800));
+      act(() => vi.advanceTimersByTime(800));
       expect(activeLabels()).toEqual(['2 of 4']);
-      act(() => jest.advanceTimersByTime(200));
+      act(() => vi.advanceTimersByTime(200));
       expect(activeLabels()).toEqual(['3 of 4']);
     });
 
     it('starts stopped under prefers-reduced-motion', () => {
       setReducedMotion(true);
       render(<Basic autoplay autoplayInterval={500} />);
-      act(() => jest.advanceTimersByTime(1500));
+      act(() => vi.advanceTimersByTime(1500));
       expect(activeLabels()).toEqual(['1 of 4']);
       expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
     });
@@ -355,33 +355,33 @@ describe('Carousel', () => {
     it('plays when motion is allowed and respects defaultPlaying', () => {
       setReducedMotion(false);
       const { unmount } = render(<Basic autoplay autoplayInterval={500} />);
-      act(() => jest.advanceTimersByTime(500));
+      act(() => vi.advanceTimersByTime(500));
       expect(activeLabels()).toEqual(['2 of 4']);
       unmount();
       render(<Basic autoplay autoplayInterval={500} defaultPlaying={false} />);
-      act(() => jest.advanceTimersByTime(1500));
+      act(() => vi.advanceTimersByTime(1500));
       expect(activeLabels()).toEqual(['1 of 4']);
     });
 
     it('follows a controlled isPlaying', () => {
       const { rerender } = render(<Basic autoplay autoplayInterval={500} isPlaying={false} />);
-      act(() => jest.advanceTimersByTime(1000));
+      act(() => vi.advanceTimersByTime(1000));
       expect(activeLabels()).toEqual(['1 of 4']);
       rerender(<Basic autoplay autoplayInterval={500} isPlaying />);
-      act(() => jest.advanceTimersByTime(500));
+      act(() => vi.advanceTimersByTime(500));
       expect(activeLabels()).toEqual(['2 of 4']);
     });
 
     it('does nothing without autoplay and hides the autoplay control', () => {
       render(<Basic autoplayInterval={500} />);
-      act(() => jest.advanceTimersByTime(2000));
+      act(() => vi.advanceTimersByTime(2000));
       expect(activeLabels()).toEqual(['1 of 4']);
       expect(screen.queryByRole('button', { name: /Play|Pause/ })).not.toBeInTheDocument();
     });
 
     it('calls consumer pointer, focus and click handlers', () => {
-      const handlers = { onPointerEnter: jest.fn(), onPointerLeave: jest.fn(), onFocus: jest.fn(), onBlur: jest.fn() };
-      const onClick = jest.fn();
+      const handlers = { onPointerEnter: vi.fn(), onPointerLeave: vi.fn(), onFocus: vi.fn(), onBlur: vi.fn() };
+      const onClick = vi.fn();
       render(
         <Carousel aria-label="H" autoplay {...handlers}>
           <CarouselViewport>

@@ -57,7 +57,7 @@ describe('Sidebar', () => {
     });
 
     it('toggles when uncontrolled and reports every change', async () => {
-      const onCollapsedChange = jest.fn();
+      const onCollapsedChange = vi.fn();
       render(<Example onCollapsedChange={onCollapsedChange} />);
       const trigger = screen.getByRole('button', { name: 'Collapse' });
       expect(trigger).toHaveAttribute('aria-expanded', 'true');
@@ -81,7 +81,7 @@ describe('Sidebar', () => {
     });
 
     it('follows the controlled value', async () => {
-      const onCollapsedChange = jest.fn();
+      const onCollapsedChange = vi.fn();
       const { rerender } = render(<Example collapsed onCollapsedChange={onCollapsedChange} />);
       await userEvent.click(screen.getByRole('button', { name: 'Expand' }));
       expect(onCollapsedChange).toHaveBeenCalledWith(false);
@@ -101,7 +101,7 @@ describe('Sidebar', () => {
     });
 
     it('lets a trigger onClick cancel the toggle', async () => {
-      const onCollapsedChange = jest.fn();
+      const onCollapsedChange = vi.fn();
       render(
         <Sidebar onCollapsedChange={onCollapsedChange}>
           <SidebarTrigger onClick={event => event.preventDefault()}>Toggle</SidebarTrigger>
@@ -126,7 +126,7 @@ describe('Sidebar', () => {
     });
 
     it('throws when a part is used outside a Sidebar', () => {
-      const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
       expect(() => render(<SidebarItem href="/">Home</SidebarItem>)).toThrow('Sidebar components must be used within a Sidebar');
       expect(() => render(<SidebarGroupLabel>Main</SidebarGroupLabel>)).toThrow('SidebarGroupLabel must be used within a SidebarGroup');
       spy.mockRestore();
@@ -144,7 +144,7 @@ describe('Sidebar', () => {
     });
 
     it('disables a link: no href, no tab stop, aria-disabled, click cancelled', async () => {
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       render(
         <Sidebar>
           <SidebarItem href="/flights" disabled onClick={onClick}>
@@ -176,7 +176,7 @@ describe('Sidebar', () => {
     });
 
     it('calls onClick for an enabled item', async () => {
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       render(
         <Sidebar>
           <SidebarItem as="button" onClick={onClick}>
@@ -256,7 +256,7 @@ describe('Sidebar', () => {
     });
 
     it('leaves arrows alone outside items and when the consumer handles them', async () => {
-      const onKeyDown = jest.fn(event => {
+      const onKeyDown = vi.fn(event => {
         if (event.key === 'End') event.preventDefault();
       });
       render(<Example onKeyDown={onKeyDown} />);
@@ -277,7 +277,7 @@ describe('Sidebar', () => {
 
   describe('submenu', () => {
     it('toggles its nested items', async () => {
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       render(
         <Sidebar>
           <SidebarSubmenu onOpenChange={onOpenChange}>
@@ -306,7 +306,7 @@ describe('Sidebar', () => {
     });
 
     it('hides nested items while collapsed and expands the sidebar on press', async () => {
-      const onCollapsedChange = jest.fn();
+      const onCollapsedChange = vi.fn();
       render(
         <Sidebar defaultCollapsed onCollapsedChange={onCollapsedChange}>
           <SidebarSubmenu defaultOpen>

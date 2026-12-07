@@ -1,14 +1,12 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Input, InputField } from '../index';
 import { Field, FieldDescription, FieldErrorMessage, FieldLabel } from '../../Field';
 
-expect.extend(toHaveNoViolations);
-
 describe('Input - Accessibility Tests', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('passes axe for labeled input', async () => {

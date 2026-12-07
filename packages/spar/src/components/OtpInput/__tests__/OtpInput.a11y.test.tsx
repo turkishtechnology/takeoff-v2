@@ -1,10 +1,8 @@
 import * as React from 'react';
 import { render } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Field, FieldDescription, FieldErrorMessage, FieldLabel } from '../../Field';
 import { OtpInput, OtpInputSlot } from '../index';
-
-expect.extend(toHaveNoViolations);
 
 const slots = (length: number) => Array.from({ length }, (_, index) => <OtpInputSlot key={index} index={index} />);
 

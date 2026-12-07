@@ -40,6 +40,6 @@
     "**/__tests__/**/*",
     "**/__mocks__/**/*",
     "rspack.config.mjs",
-    "jest.config.js"
+    "vitest.config.ts"
   ]
 }

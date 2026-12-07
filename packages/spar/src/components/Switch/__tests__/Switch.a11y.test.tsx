@@ -1,9 +1,7 @@
 import { render, screen } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
 import { Field, FieldDescription, FieldLabel, Switch } from '../..';
-
-expect.extend(toHaveNoViolations);
 
 describe('Switch Accessibility', () => {
   it.each([
@@ -91,7 +89,7 @@ describe('Switch Accessibility', () => {
 
   it('toggles with Space and Enter only', async () => {
     const user = userEvent.setup();
-    const handleChange = jest.fn();
+    const handleChange = vi.fn();
 
     render(<Switch onChange={handleChange}>Toggle state</Switch>);
     const switchElement = screen.getByRole('switch', { name: 'Toggle state' });

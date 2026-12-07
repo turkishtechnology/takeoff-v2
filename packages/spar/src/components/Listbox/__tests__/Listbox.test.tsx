@@ -113,7 +113,7 @@ describe('Listbox', () => {
     });
 
     it('throws outside a Listbox', () => {
-      const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
       expect(() => render(<ListboxItem value="a">A</ListboxItem>)).toThrow('Listbox components must be used within a Listbox');
       expect(() =>
         render(
@@ -128,7 +128,7 @@ describe('Listbox', () => {
 
   describe('single selection', () => {
     it('selects on click when uncontrolled and never deselects', async () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Example onValueChange={onValueChange} />);
       await userEvent.click(option('Banana'));
       expect(option('Banana')).toHaveAttribute('aria-selected', 'true');
@@ -146,7 +146,7 @@ describe('Listbox', () => {
     });
 
     it('ignores clicks on disabled options', async () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Example onValueChange={onValueChange} />);
       await userEvent.click(option('Blueberry'));
       expect(onValueChange).not.toHaveBeenCalled();
@@ -179,7 +179,7 @@ describe('Listbox', () => {
 
   describe('multiple selection', () => {
     it('toggles options and reports arrays', async () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Example multiple defaultValue={['cherry']} onValueChange={onValueChange} />);
       expect(screen.getByRole('listbox')).toHaveAttribute('aria-multiselectable', 'true');
       await userEvent.click(option('Apple'));
@@ -191,7 +191,7 @@ describe('Listbox', () => {
     });
 
     it('starts empty without a default', async () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Example multiple onValueChange={onValueChange} />);
       expect(screen.queryAllByRole('option', { selected: true })).toHaveLength(0);
       await userEvent.click(option('Banana'));
@@ -199,7 +199,7 @@ describe('Listbox', () => {
     });
 
     it('toggles the highlighted option with Space and Enter', async () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Example multiple onValueChange={onValueChange} />);
       await userEvent.tab();
       await userEvent.keyboard(' ');
@@ -252,7 +252,7 @@ describe('Listbox', () => {
     });
 
     it('selects the highlighted option with Space or Enter', async () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Example onValueChange={onValueChange} />);
       await userEvent.tab();
       await userEvent.keyboard('{ArrowDown} ');
@@ -316,7 +316,7 @@ describe('Listbox', () => {
     });
 
     it('ignores other keys and lets consumers veto', async () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(
         <Listbox onValueChange={onValueChange}>
           <ListboxContent aria-label="Letters" onKeyDown={event => event.key === 'Enter' && event.preventDefault()}>
@@ -361,7 +361,7 @@ describe('Listbox', () => {
     });
 
     it('scrolls the highlighted option into view', async () => {
-      const scrollIntoView = jest.spyOn(HTMLElement.prototype, 'scrollIntoView');
+      const scrollIntoView = vi.spyOn(HTMLElement.prototype, 'scrollIntoView');
       render(<Example />);
       await userEvent.tab();
       await userEvent.keyboard('{ArrowDown}');
@@ -370,7 +370,7 @@ describe('Listbox', () => {
     });
 
     it('keeps keys from nested controls away from the list', async () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(
         <Listbox onValueChange={onValueChange}>
           <ListboxContent aria-label="Letters">
@@ -389,7 +389,7 @@ describe('Listbox', () => {
 
   describe('disabled, invalid, required and forms', () => {
     it('disables the whole list', async () => {
-      const onValueChange = jest.fn();
+      const onValueChange = vi.fn();
       render(<Example disabled onValueChange={onValueChange} />);
       const listbox = screen.getByRole('listbox');
       expect(listbox).toHaveAttribute('tabindex', '-1');

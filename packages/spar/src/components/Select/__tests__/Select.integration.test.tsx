@@ -8,7 +8,7 @@ import { Input, InputField } from '../../Input';
 describe('Select Integration', () => {
   it('submits selected value through hidden form input', async () => {
     const user = userEvent.setup();
-    const handleSubmit = jest.fn((event: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = vi.fn((event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
       const formData = new FormData(event.currentTarget);
       return Object.fromEntries(formData.entries());
@@ -120,7 +120,7 @@ describe('Select Integration', () => {
   });
 
   it('inherits invalid/disabled/required/readOnly from Field context', async () => {
-    const handleChange = jest.fn();
+    const handleChange = vi.fn();
 
     const { rerender } = render(
       <Field invalid required disabled>

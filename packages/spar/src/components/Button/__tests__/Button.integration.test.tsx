@@ -7,7 +7,7 @@ describe('Button Integration', () => {
   describe('Form Integration', () => {
     it('should submit form when type is submit', async () => {
       const user = userEvent.setup();
-      const handleSubmit = jest.fn(e => e.preventDefault());
+      const handleSubmit = vi.fn(e => e.preventDefault());
 
       render(
         <form onSubmit={handleSubmit}>
@@ -23,7 +23,7 @@ describe('Button Integration', () => {
 
     it('should reset form when type is reset', async () => {
       const user = userEvent.setup();
-      const handleReset = jest.fn();
+      const handleReset = vi.fn();
 
       render(
         <form onReset={handleReset}>
@@ -40,7 +40,7 @@ describe('Button Integration', () => {
 
     it('should not submit form when disabled', async () => {
       const user = userEvent.setup();
-      const handleSubmit = jest.fn(e => e.preventDefault());
+      const handleSubmit = vi.fn(e => e.preventDefault());
 
       render(
         <form onSubmit={handleSubmit}>
@@ -58,7 +58,7 @@ describe('Button Integration', () => {
 
     it('should not submit form when loading', async () => {
       const user = userEvent.setup();
-      const handleSubmit = jest.fn(e => e.preventDefault());
+      const handleSubmit = vi.fn(e => e.preventDefault());
 
       render(
         <form onSubmit={handleSubmit}>
@@ -78,8 +78,8 @@ describe('Button Integration', () => {
   describe('Event Propagation', () => {
     it('should stop event propagation when specified', async () => {
       const user = userEvent.setup();
-      const parentClick = jest.fn();
-      const buttonClick = jest.fn(e => e.stopPropagation());
+      const parentClick = vi.fn();
+      const buttonClick = vi.fn(e => e.stopPropagation());
 
       render(
         <div onClick={parentClick}>
@@ -96,8 +96,8 @@ describe('Button Integration', () => {
 
     it('should allow event propagation by default', async () => {
       const user = userEvent.setup();
-      const parentClick = jest.fn();
-      const buttonClick = jest.fn();
+      const parentClick = vi.fn();
+      const buttonClick = vi.fn();
 
       render(
         <div onClick={parentClick}>
@@ -114,8 +114,8 @@ describe('Button Integration', () => {
 
     it('should handle keyboard events with propagation', async () => {
       const user = userEvent.setup();
-      const parentKeyDown = jest.fn();
-      const buttonKeyDown = jest.fn();
+      const parentKeyDown = vi.fn();
+      const buttonKeyDown = vi.fn();
 
       render(
         <div onKeyDown={parentKeyDown}>
@@ -135,9 +135,9 @@ describe('Button Integration', () => {
   describe('Multi-Component Interactions', () => {
     it('should work with multiple buttons in a group', async () => {
       const user = userEvent.setup();
-      const button1Click = jest.fn();
-      const button2Click = jest.fn();
-      const button3Click = jest.fn();
+      const button1Click = vi.fn();
+      const button2Click = vi.fn();
+      const button3Click = vi.fn();
 
       render(
         <div role="group" aria-label="Button Group">
@@ -221,7 +221,7 @@ describe('Button Integration', () => {
   describe('Deterministic loading flow', () => {
     it('should prevent repeated activation while parent keeps loading=true', async () => {
       const user = userEvent.setup();
-      const handleClick = jest.fn();
+      const handleClick = vi.fn();
 
       const LoadingButton = () => {
         const [isLoading, setIsLoading] = React.useState(false);
@@ -262,9 +262,9 @@ describe('Button Integration', () => {
     it('should work in a toolbar', async () => {
       const user = userEvent.setup();
       const actions = {
-        bold: jest.fn(),
-        italic: jest.fn(),
-        underline: jest.fn(),
+        bold: vi.fn(),
+        italic: vi.fn(),
+        underline: vi.fn(),
       };
 
       const Toolbar = () => {
@@ -320,7 +320,7 @@ describe('Button Integration', () => {
 
     it('should work with custom elements in complex layouts', async () => {
       const user = userEvent.setup();
-      const handleNavigation = jest.fn();
+      const handleNavigation = vi.fn();
 
       const CustomLayout = () => (
         <div className="layout">

@@ -1,11 +1,10 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import * as React from 'react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Button } from '../Button';
 
 // Extend Jest matchers
-expect.extend(toHaveNoViolations);
 
 describe('Button Accessibility', () => {
   it('has no axe violations in core states', async () => {
@@ -60,7 +59,7 @@ describe('Button Accessibility', () => {
 
   it('supports keyboard activation for non-native button semantics', async () => {
     const user = userEvent.setup();
-    const onClick = jest.fn();
+    const onClick = vi.fn();
 
     render(
       <Button as="div" onClick={onClick}>

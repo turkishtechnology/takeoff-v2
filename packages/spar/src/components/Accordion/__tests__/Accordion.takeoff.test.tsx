@@ -29,7 +29,7 @@ describe('Accordion value API', () => {
 
   it('starts closed and updates internal state when uncontrolled', async () => {
     const user = userEvent.setup();
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
 
     render(
       <Accordion onValueChange={onValueChange}>
@@ -52,7 +52,7 @@ describe('Accordion value API', () => {
 
   it('does not treat onValueChange alone as controlled', async () => {
     const user = userEvent.setup();
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
 
     render(<Accordion onValueChange={onValueChange}>{item('fare')}</Accordion>);
 
@@ -86,7 +86,7 @@ describe('Accordion value API', () => {
 
   it('calls onValueChange without mutating UI until controlled value updates', async () => {
     const user = userEvent.setup();
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
     const { rerender } = render(
       <Accordion value="a" onValueChange={onValueChange}>
         {item('a')}
@@ -116,7 +116,7 @@ describe('Accordion value API', () => {
 
   it('emits an array in multiple mode', async () => {
     const user = userEvent.setup();
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
 
     render(
       <Accordion multiple defaultValue={['a']} onValueChange={onValueChange}>
@@ -132,7 +132,7 @@ describe('Accordion value API', () => {
 
   it('preserves numeric values as numbers', async () => {
     const user = userEvent.setup();
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
 
     render(
       <Accordion defaultValue={0} onValueChange={onValueChange}>
@@ -149,7 +149,7 @@ describe('Accordion value API', () => {
 
   it('supports string values', async () => {
     const user = userEvent.setup();
-    const onValueChange = jest.fn();
+    const onValueChange = vi.fn();
 
     render(
       <Accordion defaultValue="fare" onValueChange={onValueChange}>
