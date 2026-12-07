@@ -40,6 +40,9 @@ Conditionally required:
 packages/react-spar/docs/data-attribute-vocabulary.md
   → required whenever the work emits, consumes, or styles any `data-*`
     attribute, slot anchor, or compound part.
+docs/contracts/<component>.md
+  → required whenever it exists for the component being worked on, and for
+    any component it composes.
 ```
 
 If you cannot read any required file (missing, moved, permission error), stop
@@ -130,6 +133,11 @@ styling/token recipe if relevant
 
 ### Rules
 
+- The accepted contract is saved as `docs/contracts/<component>.md` (one file
+  per component, `# <ComponentName> contract` heading; its data-attribute
+  decisions go under `## Data attributes` in the same file). Never add a
+  per-component section to `docs/component-authoring-contract.md` or
+  `data-attribute-vocabulary.md`; `pnpm gen` lists the new file in both.
 - If Spar needs API/behavior alignment, say so clearly.
 - Do not propose `use<Component>Adapter`.
 - Do not expose decorative parts as public compound components unless justified.
