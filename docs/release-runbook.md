@@ -75,6 +75,8 @@ Merge to `develop`. CI takes over:
   like `v0.1.4` — `.changeset/config.json` has empty `fixed`/`linked`, so each
   package versions and tags independently.
 - Pushes git tags to the remote.
+- Deploys the docs site (`deploy-docs` job of the Release workflow), only if the
+  publish succeeded.
 
 Verify on npm that the new versions are reachable before moving on:
 
@@ -165,8 +167,9 @@ currently installed.
 ### 7 · Open the docs PR
 
 Open a PR with the changelog entry alone (no other doc edits). Keep it small so
-reviewers can focus on tone and accuracy. Once merged, the docs deploy picks up
-the new entry on the next build.
+reviewers can focus on tone and accuracy. A docs-only merge publishes nothing,
+so it does not deploy the site by itself: once merged, run Actions → Deploy docs
+→ Run workflow on `develop`, or let the next release ship it.
 
 ### 8 · Announce
 

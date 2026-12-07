@@ -31,7 +31,7 @@ const baseConfig: DocsConfig = {
   stackName: 'TestDocs',
   region: 'eu-north-1',
   projectTag: 'takeoff-docs',
-  github: { repository: 'turkishtechnology/takeoff-v2', branch: 'main', oidcProvider: 'create' },
+  github: { repository: 'turkishtechnology/takeoff-v2', branch: 'develop', oidcProvider: 'create' },
 };
 
 const synth = (config: DocsConfig) => Template.fromStack(new DocsStack(new cdk.App(), 'TestDocs', { config, env: { region: config.region } }));
@@ -68,7 +68,7 @@ describe('DocsStack', () => {
             Condition: {
               StringEquals: {
                 'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-                'token.actions.githubusercontent.com:sub': 'repo:turkishtechnology/takeoff-v2:ref:refs/heads/main',
+                'token.actions.githubusercontent.com:sub': 'repo:turkishtechnology/takeoff-v2:ref:refs/heads/develop',
               },
             },
           }),
