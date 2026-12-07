@@ -100,6 +100,7 @@ deciding whether the component is a migration target or a v2-only opportunity.
 | `Header`       | No v1 mapping recorded; inspect the component skill. |
 | `Listbox`      | No v1 mapping recorded; inspect the component skill. |
 | `MegaMenu`     | No v1 mapping recorded; inspect the component skill. |
+| `MeterGroup`   | No v1 mapping recorded; inspect the component skill. |
 | `Onboarding`   | No v1 mapping recorded; inspect the component skill. |
 | `OtpInput`     | No v1 mapping recorded; inspect the component skill. |
 | `Popconfirm`   | No v1 mapping recorded; inspect the component skill. |

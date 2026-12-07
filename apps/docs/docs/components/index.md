@@ -60,6 +60,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Badge](/docs/components/badge)            | Displaying compact status, count, or category labels.                    |
 | [Chip](/docs/components/chip)              | Representing filters, selections, and removable values.                  |
 | [EmptyState](/docs/components/empty-state) | Explaining an empty list or search and offering the next step.           |
+| [MeterGroup](/docs/components/meter-group) | Showing several values as segments of one bar, with a legend or cards.   |
 | [Progress](/docs/components/progress)      | Showing determinate task or process completion.                          |
 | [Sign](/docs/components/sign)              | Marking a status or category with a compact icon in a coloured box.      |
 | [Skeleton](/docs/components/skeleton)      | Reserving layout while content is loading.                               |

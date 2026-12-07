@@ -1,0 +1,243 @@
+// MeterGroup recipe — shared style contract for the takeoff-spar MeterGroup
+// compound: several values as coloured segments of one rail, with a legend or
+// value cards before or after it (Figma "Meter Group", page 18852:47735).
+//
+//   .tk-meter-group               — root (role="group"); lays the parts out
+//                                   along the cross axis of the rail
+//   .tk-meter-group-rail          — the bar; segments sit in it end to end
+//   .tk-meter-group-segment       — one role="meter" per value, sized by the
+//                                   inline --tk-meter-group-segment-size
+//   .tk-meter-group-legend        — colour-key list (also used on its own)
+//   .tk-meter-group-legend-item   — marker + label
+//   .tk-meter-group-legend-marker — the 16px marker box
+//   .tk-meter-group-cards         — value cards row / column
+//   .tk-meter-group-card          — one card: label, value + unit, icon
+//   .tk-meter-group-card-label / -value / -unit / -icon
+//
+// State/variant attributes:
+//   data-orientation — horizontal | vertical (root, legend)
+//   data-size        — small | base | large (root; rail thickness 4/6/8px,
+//                      the linear Progress tokens)
+//   data-variant     — info | success | danger | warning | purple | dark
+//                      (segment, legend item, card)
+//   data-marker      — circle | square | line | icon (legend item)
+
+// Every coloured part maps its data-variant onto --tk-meter-group-color.
+@mixin meter-group-color {
+  --tk-meter-group-color: var(--states-info-base);
+
+  &[data-variant='success'] {
+    --tk-meter-group-color: var(--states-success-base);
+  }
+
+  &[data-variant='danger'] {
+    --tk-meter-group-color: var(--states-danger-base);
+  }
+
+  &[data-variant='warning'] {
+    --tk-meter-group-color: var(--states-warning-base);
+  }
+
+  &[data-variant='purple'] {
+    --tk-meter-group-color: var(--purple-500);
+  }
+
+  &[data-variant='dark'] {
+    --tk-meter-group-color: var(--background-darkest);
+  }
+}
+
+@mixin meter-group {
+  --tk-meter-group-rail-size: var(--spacing-s);
+  --tk-meter-group-gap: var(--spacing-s);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--tk-meter-group-gap);
+  box-sizing: border-box;
+  font-family: var(--family-body);
+
+  &[data-size='small'] {
+    --tk-meter-group-rail-size: var(--spacing-xs);
+  }
+
+  &[data-size='large'] {
+    --tk-meter-group-rail-size: var(--spacing-m-base);
+  }
+
+  // Cards sit further from the rail than a legend does.
+  &:has(> .tk-meter-group-cards) {
+    --tk-meter-group-gap: var(--spacing-xl);
+  }
+
+  &[data-orientation='vertical'] {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+@mixin meter-group-rail {
+  display: flex;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: var(--radius-full);
+  background-color: var(--background-light);
+
+  .tk-meter-group[data-orientation='horizontal'] > & {
+    width: 100%;
+    height: var(--tk-meter-group-rail-size);
+  }
+
+  .tk-meter-group[data-orientation='vertical'] > & {
+    flex-direction: column;
+    flex-shrink: 0;
+    align-self: stretch;
+    width: var(--tk-meter-group-rail-size);
+  }
+}
+
+@mixin meter-group-segment {
+  @include meter-group-color;
+
+  flex-shrink: 0;
+  background-color: var(--tk-meter-group-color);
+
+  .tk-meter-group[data-orientation='horizontal'] > .tk-meter-group-rail > & {
+    width: var(--tk-meter-group-segment-size);
+  }
+
+  .tk-meter-group[data-orientation='vertical'] > .tk-meter-group-rail > & {
+    height: var(--tk-meter-group-segment-size);
+  }
+}
+
+@mixin meter-group-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-m-base);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+}
+
+@mixin meter-group-legend-item {
+  @include meter-group-color;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
+  font-size: var(--desktop-body-xs-size);
+  font-weight: var(--weight-regular);
+  line-height: var(--desktop-body-xs-line-height);
+  color: var(--text-darkest);
+  white-space: nowrap;
+}
+
+@mixin meter-group-legend-marker {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-4xl);
+  height: var(--spacing-4xl);
+  color: var(--tk-meter-group-color);
+
+  &::before {
+    content: '';
+    width: var(--spacing-m-base);
+    height: var(--spacing-m-base);
+    border-radius: var(--radius-full);
+    background-color: currentcolor;
+  }
+
+  [data-marker='square'] > & {
+    &::before {
+      border-radius: var(--radius-xxs);
+    }
+  }
+
+  [data-marker='line'] > & {
+    &::before {
+      width: var(--spacing-xl);
+      height: var(--spacing-xs);
+    }
+  }
+
+  // An icon replaces the shape and fills the box.
+  [data-marker='icon'] > & {
+    &::before {
+      content: none;
+    }
+
+    > svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+@mixin meter-group-cards {
+  display: flex;
+  gap: var(--spacing-xl);
+
+  .tk-meter-group[data-orientation='vertical'] > & {
+    flex-direction: column;
+  }
+}
+
+@mixin meter-group-card {
+  @include meter-group-color;
+
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'label icon'
+    'value icon';
+  column-gap: var(--spacing-m-base);
+  align-items: start;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--spacing-xl);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-m-base);
+}
+
+@mixin meter-group-card-label {
+  grid-area: label;
+  overflow: hidden;
+  font-size: var(--desktop-body-s-size);
+  font-weight: var(--weight-regular);
+  line-height: var(--spacing-4xl);
+  color: var(--text-sub-base);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin meter-group-card-value {
+  display: flex;
+  grid-area: value;
+  align-items: flex-start;
+  font-size: var(--size-2xl);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-height-xl-normal);
+  color: var(--text-darkest);
+}
+
+@mixin meter-group-card-unit {
+  padding-block: var(--spacing-xs);
+  font-size: var(--size-base);
+  line-height: var(--spacing-4xl);
+  color: var(--text-light);
+}
+
+// Bare status slot: takes any node (e.g. a Sign) and hands it the item colour.
+@mixin meter-group-card-icon {
+  display: inline-flex;
+  grid-area: icon;
+  color: var(--tk-meter-group-color);
+}

@@ -29,6 +29,7 @@ export * from './input';
 export * from './label';
 export * from './listbox';
 export * from './mega-menu';
+export * from './meter-group';
 export * from './onboarding';
 export * from './otp-input';
 export * from './phone-input';

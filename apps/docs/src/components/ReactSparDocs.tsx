@@ -39,6 +39,7 @@ export {
   Label,
   Listbox,
   MegaMenu,
+  MeterGroup,
   Onboarding,
   OtpInput,
   PhoneInput,

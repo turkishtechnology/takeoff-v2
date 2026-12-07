@@ -123,10 +123,11 @@ selection, cascading checkboxes, lazy children)
 **Feedback & status:** `takeoff-alert` · `takeoff-avatar` (picture with
 initials/icon fallback, status badge, `+N` group) · `takeoff-badge` ·
 `takeoff-chip` · `takeoff-empty-state` (illustration, title and actions where
-content is missing) · `takeoff-progress` · `takeoff-sign` (status icon in a
-coloured box) · `takeoff-skeleton` · `takeoff-spinner` · `takeoff-tooltip` ·
-`takeoff-toast` · `takeoff-globe-spinner` (branded circular loader) ·
-`takeoff-flight-loader` (branded loading card)
+content is missing) · `takeoff-meter-group` (several values on one segmented
+bar, with a legend or value cards) · `takeoff-progress` · `takeoff-sign` (status
+icon in a coloured box) · `takeoff-skeleton` · `takeoff-spinner` ·
+`takeoff-tooltip` · `takeoff-toast` · `takeoff-globe-spinner` (branded circular
+loader) · `takeoff-flight-loader` (branded loading card)
 
 **Content & overlays:** `takeoff-calendar` (inline month grid: single, range,
 multiple) · `takeoff-card` · `takeoff-carousel` (slides with arrows, indicators,

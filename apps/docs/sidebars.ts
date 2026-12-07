@@ -52,6 +52,7 @@ const sidebars: SidebarsConfig = {
         'components/label',
         'components/listbox',
         'components/mega-menu',
+        'components/meter-group',
         'components/onboarding',
         'components/otp-input',
         'components/phone-input',

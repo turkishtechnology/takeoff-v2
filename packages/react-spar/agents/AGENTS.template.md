@@ -60,6 +60,7 @@ on headless Spar primitives and styled with Takeoff design tokens.
 | `Label`             | You only need the label primitive — a section title, a caption, or a manual `htmlFor` association to a native control.                                                                       |
 | `Listbox`           | A choice that should stay visible — a filter panel, a destination picker inside a card, a side-by-side list of options.                                                                      |
 | `MegaMenu`          | Main site navigation with many destinations that need grouping, descriptions or imagery.                                                                                                     |
+| `MeterGroup`        | Several parts of one whole side by side — storage by type, seats by cabin, budget by category — with a legend or value cards.                                                                |
 | `Onboarding`        | A first-run or "what is new" walkthrough of an existing screen, or a short welcome sequence.                                                                                                 |
 | `OtpInput`          | SMS / e-mail verification codes, 2FA codes, short PINs and fixed-length references.                                                                                                          |
 | `Pagination`        | Paging a list, card grid or search results whose data lives outside a `Table`.                                                                                                               |

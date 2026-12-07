@@ -41,6 +41,7 @@
 @use 'recipes/pagination';
 @use 'recipes/popconfirm';
 @use 'recipes/popover';
+@use 'recipes/meter-group';
 @use 'recipes/progress';
 @use 'recipes/radio';
 @use 'recipes/rating';
@@ -1002,6 +1003,54 @@
 
 .tk-tree-view-group {
   @include tree-view.tree-view-group;
+}
+
+.tk-meter-group {
+  @include meter-group.meter-group;
+}
+
+.tk-meter-group-rail {
+  @include meter-group.meter-group-rail;
+}
+
+.tk-meter-group-segment {
+  @include meter-group.meter-group-segment;
+}
+
+.tk-meter-group-legend {
+  @include meter-group.meter-group-legend;
+}
+
+.tk-meter-group-legend-item {
+  @include meter-group.meter-group-legend-item;
+}
+
+.tk-meter-group-legend-marker {
+  @include meter-group.meter-group-legend-marker;
+}
+
+.tk-meter-group-cards {
+  @include meter-group.meter-group-cards;
+}
+
+.tk-meter-group-card {
+  @include meter-group.meter-group-card;
+}
+
+.tk-meter-group-card-label {
+  @include meter-group.meter-group-card-label;
+}
+
+.tk-meter-group-card-value {
+  @include meter-group.meter-group-card-value;
+}
+
+.tk-meter-group-card-unit {
+  @include meter-group.meter-group-card-unit;
+}
+
+.tk-meter-group-card-icon {
+  @include meter-group.meter-group-card-icon;
 }
 
 .tk-progress {
