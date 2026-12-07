@@ -1,11 +1,11 @@
 import { useCallback, useRef, useState } from 'react';
 
 /**
- * Manages the controlled/uncontrolled value pattern. Mirrors Spar's
- * `useControlledState` (which Spar does not re-export from its package root) so
- * react-enhancement parts that own state — e.g. `Input.Chips` — share the exact
- * same semantics. Pass `controlledValue` for controlled mode, `defaultValue` for
- * uncontrolled mode; `onChange` fires on every committed change.
+ * Manages the controlled/uncontrolled value pattern. Unlike
+ * `useControlledState`, the mode is fixed on the first render; Stepper,
+ * Slider and the React Spar wrappers use this one. Pass `controlledValue` for
+ * controlled mode, `defaultValue` for uncontrolled mode; `onChange` fires on
+ * every committed change.
  *
  * Mode is latched on the first render (like React's native inputs): a component
  * that mounts controlled stays controlled for its lifetime, and one that mounts
