@@ -1,0 +1,209 @@
+// Anchor recipe — shared style contract for the takeoff-spar Anchor compound
+// (Figma "Takeoff Design System" › Anchore).
+//
+//   .tk-anchor               — root <nav>; sets the size scale
+//   .tk-anchor-list          — the root <ul>; draws the track beside the links
+//   .tk-anchor-item          — <li> around a link or a nested group
+//   .tk-anchor-group         — nested <ul> (a sub-section level), indented
+//   .tk-anchor-link          — the link (`-content` icon / count slots, `-label`)
+//
+// State/variant attributes:
+//   data-size      — small | base | large (root): padding, gap and type size;
+//                    links inside a group use the `nest` tokens, one step down
+//   data-placement — start | end (root): side of the track and the indicator
+//   data-active    — current section (Spar, with aria-current="location")
+//   data-disabled  — inert link (Spar, with aria-disabled)
+//
+// The current link draws its indicator over the track. A group publishes its
+// nesting level as `--tk-anchor-depth`, so the indicator steps back over every
+// indent to reach the root track.
+
+@use '../abstracts/mixins' as mixins;
+
+$track-width: 2px;
+
+@mixin anchor-size($size) {
+  --tk-anchor-h-padding: var(--anchore-items-normal-#{$size}-h-padding);
+  --tk-anchor-v-padding: var(--anchore-items-normal-#{$size}-v-padding);
+  --tk-anchor-gap: var(--anchore-items-normal-#{$size}-gap);
+  --tk-anchor-nest-h-padding: var(--anchore-items-nest-#{$size}-h-padding);
+  --tk-anchor-nest-v-padding: var(--anchore-items-nest-#{$size}-v-padding);
+  --tk-anchor-nest-gap: var(--anchore-items-nest-#{$size}-gap);
+}
+
+@mixin anchor {
+  @include anchor-size(base);
+
+  --tk-anchor-indent: var(--spacing-xl);
+  --tk-anchor-depth: 0;
+  --tk-anchor-font-size: var(--desktop-body-s-size);
+  --tk-anchor-line-height: var(--desktop-body-s-line-height);
+  --tk-anchor-nest-font-size: var(--desktop-body-xs-size);
+  --tk-anchor-nest-line-height: var(--desktop-body-xs-line-height);
+  --tk-anchor-icon-size: var(--spacing-4xl);
+
+  display: block;
+  box-sizing: border-box;
+  color: var(--text-base);
+  font-family: var(--family-body, 'tk-text', sans-serif);
+
+  &[data-size='small'] {
+    @include anchor-size(small);
+
+    --tk-anchor-font-size: var(--desktop-body-2xs-size);
+    --tk-anchor-line-height: var(--desktop-body-2xs-line-height);
+    --tk-anchor-nest-font-size: var(--desktop-body-2xs-size);
+    --tk-anchor-nest-line-height: var(--desktop-body-2xs-line-height);
+    --tk-anchor-icon-size: var(--spacing-2xl);
+  }
+
+  &[data-size='large'] {
+    @include anchor-size(large);
+
+    --tk-anchor-font-size: var(--desktop-body-m-base-size);
+    --tk-anchor-line-height: var(--desktop-body-m-base-line-height);
+    --tk-anchor-nest-font-size: var(--desktop-body-s-size);
+    --tk-anchor-nest-line-height: var(--desktop-body-s-line-height);
+    --tk-anchor-icon-size: var(--spacing-5xl);
+  }
+}
+
+@mixin anchor-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xxs);
+  margin: 0;
+  padding: 0;
+  padding-inline-start: var(--tk-anchor-indent);
+  border-inline-start: $track-width solid var(--border-light);
+  list-style: none;
+  box-sizing: border-box;
+
+  .tk-anchor[data-placement='end'] > & {
+    align-items: flex-end;
+    padding-inline: 0 var(--tk-anchor-indent);
+    border-inline-start: 0;
+    border-inline-end: $track-width solid var(--border-light);
+    text-align: end;
+  }
+}
+
+@mixin anchor-item {
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  gap: var(--spacing-xxs);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+@mixin anchor-group {
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  gap: var(--spacing-xxs);
+  margin: 0;
+  padding: 0;
+  padding-inline-start: var(--tk-anchor-indent);
+  list-style: none;
+  box-sizing: border-box;
+
+  .tk-anchor[data-placement='end'] & {
+    padding-inline: 0 var(--tk-anchor-indent);
+  }
+}
+
+@mixin anchor-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tk-anchor-gap);
+  max-inline-size: 100%;
+  padding: var(--tk-anchor-v-padding) var(--tk-anchor-h-padding);
+  border-radius: var(--radius-m-base);
+  box-sizing: border-box;
+  background: transparent;
+  color: var(--text-base);
+  font-size: var(--tk-anchor-font-size);
+  font-weight: 400;
+  line-height: var(--tk-anchor-line-height);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
+
+  .tk-anchor-group & {
+    gap: var(--tk-anchor-nest-gap);
+    padding: var(--tk-anchor-nest-v-padding) var(--tk-anchor-nest-h-padding);
+    font-size: var(--tk-anchor-nest-font-size);
+    line-height: var(--tk-anchor-nest-line-height);
+  }
+
+  &:hover {
+    background: var(--background-lightest);
+    color: var(--text-darkest);
+  }
+
+  // The current section: a bordered light pill with the brand indicator laid
+  // over the track. The border is an inset shadow so it never shifts layout.
+  &[data-active] {
+    background: var(--background-lightest);
+    box-shadow: inset 0 0 0 1px var(--border-light);
+    color: var(--text-darkest);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(-1 * (var(--tk-anchor-indent) * (var(--tk-anchor-depth) + 1) + #{$track-width}));
+      inline-size: $track-width;
+      border-radius: var(--radius-xs);
+      background: var(--primary-base);
+    }
+  }
+
+  .tk-anchor[data-placement='end'] &[data-active]::before {
+    inset-inline: auto calc(-1 * (var(--tk-anchor-indent) * (var(--tk-anchor-depth) + 1) + #{$track-width}));
+  }
+
+  @include mixins.focus-ring((0 0 0 2px var(--static-light), 0 0 0 4px var(--states-info-base)));
+
+  &:focus-visible {
+    background: var(--static-light);
+    color: var(--text-dark);
+  }
+
+  @include mixins.disabled-state {
+    background: transparent;
+    box-shadow: none;
+    color: var(--text-sub-base);
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@mixin anchor-link-content {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+
+  svg {
+    inline-size: var(--tk-anchor-icon-size);
+    block-size: var(--tk-anchor-icon-size);
+  }
+}
+
+@mixin anchor-link-label {
+  display: inline-flex;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
