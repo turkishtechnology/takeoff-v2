@@ -1,5 +1,5 @@
 import type { ElementType } from 'react';
-import { Button as SparButton, type ButtonProps as SparButtonProps } from '@turkish-technology/spar';
+import { Button as SparButton } from '@turkish-technology/spar';
 
 import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
@@ -25,7 +25,7 @@ export const HeaderAction = <T extends ElementType = 'button'>(props: HeaderActi
   const indicatorSlotAttrs = slot('indicator');
 
   return (
-    <SparButton {...(sparProps as unknown as SparButtonProps)} ref={ref} {...rootAttrs}>
+    <SparButton {...sparProps} ref={ref} {...rootAttrs}>
       {children}
       {indicator && <span {...indicatorSlotAttrs} aria-hidden="true" />}
     </SparButton>

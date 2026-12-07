@@ -1,5 +1,5 @@
 import type { ElementType } from 'react';
-import { Field as SparField, type FieldProps as SparFieldProps } from '@turkish-technology/spar';
+import { Field as SparField } from '@turkish-technology/spar';
 
 import { composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
@@ -17,7 +17,7 @@ export const Field = <T extends ElementType = 'div'>(props: FieldProps<T>) => {
   const { children, ref, ...sparProps } = rest;
 
   return (
-    <SparField {...(sparProps as unknown as SparFieldProps)} ref={ref} {...rootAttrs}>
+    <SparField {...sparProps} ref={ref} {...rootAttrs}>
       {children}
     </SparField>
   );

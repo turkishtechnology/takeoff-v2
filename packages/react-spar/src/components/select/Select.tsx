@@ -1,5 +1,5 @@
 import type { ElementType } from 'react';
-import { Select as SparSelect, type SelectProps as SparSelectProps } from '@turkish-technology/spar';
+import { Select as SparSelect } from '@turkish-technology/spar';
 
 import { composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
@@ -29,7 +29,7 @@ export const Select = <T extends ElementType = 'div'>(props: SelectProps<T>) => 
 
   return (
     <SelectProvider value={{ size, invalid: invalid ?? false, contentWidth }}>
-      <SparSelect {...(sparProps as unknown as SparSelectProps)} invalid={invalid} ref={ref} {...rootAttrs}>
+      <SparSelect {...sparProps} invalid={invalid} ref={ref} {...rootAttrs}>
         {children}
       </SparSelect>
     </SelectProvider>
