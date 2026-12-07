@@ -1,5 +1,5 @@
 import type { ElementType } from 'react';
-import { Button as SparButton, type ButtonProps as SparButtonProps } from '@turkish-technology/spar';
+import { Button as SparButton } from '@turkish-technology/spar';
 
 import { useSlots, composeRootAttrs, isRenderableNode } from '../../core';
 import { useComponentTheme } from '../../provider';
@@ -64,7 +64,7 @@ export const Button = <T extends ElementType = 'button'>(props: ButtonProps<T>) 
   const spinnerSlotAttrs = slot('spinner');
 
   return (
-    <SparButton {...(sparProps as unknown as SparButtonProps)} disabled={disabled} isLoading={loading} isPressed={pressed} ref={ref} {...rootAttrs}>
+    <SparButton {...sparProps} disabled={disabled} isLoading={loading} isPressed={pressed} ref={ref} {...rootAttrs}>
       {loading && <span {...spinnerSlotAttrs} />}
       {isRenderableNode(startContent) && !loading && <span {...contentSlotAttrs}>{startContent}</span>}
       {isRenderableNode(children) && <span {...labelSlotAttrs}>{children}</span>}

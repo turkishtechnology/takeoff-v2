@@ -11,7 +11,7 @@ import '@site/src/css/headless/LandingPage/index.scss';
 export default function Home() {
   const { siteConfig } = useDocusaurusContext();
   return (
-    <Layout title={`${siteConfig.title}`}>
+    <Layout title={`${siteConfig.title}`} description="Takeoff UI headless: unstyled, accessible component primitives for building the Takeoff design system on any stack.">
       <div className="home-container">
         <main className="home-main">
           <section className="home-section">

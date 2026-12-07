@@ -1,10 +1,5 @@
 import type { ElementType } from 'react';
-import {
-  Checkbox as SparCheckbox,
-  type CheckboxProps as SparCheckboxProps,
-  type CheckboxRenderProps as SparCheckboxRenderProps,
-  type CheckedState,
-} from '@turkish-technology/spar';
+import { Checkbox as SparCheckbox, type CheckboxRenderProps as SparCheckboxRenderProps, type CheckedState } from '@turkish-technology/spar';
 
 import { composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
@@ -74,15 +69,7 @@ export const Checkbox = <T extends ElementType = 'span'>(props: CheckboxProps<T>
   };
 
   return (
-    <SparCheckbox
-      {...(sparProps as unknown as SparCheckboxProps)}
-      checked={checked}
-      defaultChecked={defaultChecked}
-      indeterminate={indeterminate}
-      onChange={handleSparChange}
-      ref={ref}
-      {...rootAttrs}
-    >
+    <SparCheckbox {...sparProps} checked={checked} defaultChecked={defaultChecked} indeterminate={indeterminate} onChange={handleSparChange} ref={ref} {...rootAttrs}>
       {(state: SparCheckboxRenderProps) => (
         <CheckboxProvider
           value={{
