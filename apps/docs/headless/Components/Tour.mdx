@@ -1,0 +1,211 @@
+---
+title: Tour
+description:
+  Headless product tour — steps that point at elements on the page, a dimmed
+  overlay with a spotlight cutout, and a step card that is centered when a step
+  has no target.
+---
+
+import React from 'react';
+import LiveCode from '@site/src/components/headless/LiveCode';
+import { Tour } from '@turkish-technology/spar';
+
+# Tour
+
+A guided walkthrough of an interface. `Tour.Root` owns the open state and the
+active step. Each `Tour.Step` names the element it points at; while it is the
+active step its `Tour.Content` is portaled next to that element, or centered on
+screen when the step has no target. `Tour.Overlay` dims the page and cuts a
+rounded hole around the active target.
+
+## Live Demo
+
+<LiveCode
+  code={`() => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className='tour-demo'>
+      <button id='tour-demo-search' className='tour-demo-button' onClick={() => setOpen(true)}>
+        Start tour
+      </button>
+      <button id='tour-demo-filters' className='tour-demo-button'>Filters</button>
+      <Tour.Root open={open} onOpenChange={setOpen}>
+        <Tour.Overlay />
+        <Tour.Step target='#tour-demo-search'>
+          <Tour.Content className='tour-demo-card'>
+            <Tour.Title className='tour-demo-title'>Search</Tour.Title>
+            <Tour.Description>Find any flight by number or route.</Tour.Description>
+            <Tour.Arrow className='tour-demo-arrow' />
+            <div className='tour-demo-actions'>
+              <Tour.Close className='tour-demo-button'>Skip</Tour.Close>
+              <Tour.Next className='tour-demo-button'>Next</Tour.Next>
+            </div>
+          </Tour.Content>
+        </Tour.Step>
+        <Tour.Step target='#tour-demo-filters' side='right'>
+          <Tour.Content className='tour-demo-card'>
+            <Tour.Title className='tour-demo-title'>Filters</Tour.Title>
+            <Tour.Description>Narrow the list by date or airline.</Tour.Description>
+            <Tour.Arrow className='tour-demo-arrow' />
+            <div className='tour-demo-actions'>
+              <Tour.Prev className='tour-demo-button'>Back</Tour.Prev>
+              <Tour.Next className='tour-demo-button'>Next</Tour.Next>
+            </div>
+          </Tour.Content>
+        </Tour.Step>
+        <Tour.Step>
+          <Tour.Content className='tour-demo-card'>
+            <Tour.Title className='tour-demo-title'>All set</Tour.Title>
+            <Tour.Description>A step without a target is centered.</Tour.Description>
+            <div className='tour-demo-actions'>
+              <Tour.Prev className='tour-demo-button'>Back</Tour.Prev>
+              <Tour.Next className='tour-demo-button'>Finish</Tour.Next>
+            </div>
+          </Tour.Content>
+        </Tour.Step>
+      </Tour.Root>
+    </div>
+  );
+}`}
+cssCode={`.tour-demo { display: flex; gap: 12px; }
+
+.tour-demo-button { padding: 6px 12px; border: 1px solid #e1e4ea; border-radius:
+8px; background: #fff; color: #222530; cursor: pointer; }
+
+.tour-demo-card { --tour-surface: #fff; z-index: 1000; width: 280px; padding:
+12px; border: 1px solid #e1e4ea; border-radius: 8px; background:
+var(--tour-surface); color: #222530; font-size: 14px; box-shadow: 0 8px 24px
+rgba(34, 37, 48, 0.12); outline: none; }
+
+.tour-demo-title { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+
+.tour-demo-actions { display: flex; justify-content: flex-end; gap: 8px;
+margin-top: 12px; }
+
+.tour-demo-arrow { color: var(--tour-surface); }
+
+[data-theme='dark'] .tour-demo-card { --tour-surface: #1f232b; border-color:
+#2b303b; color: #f2f5f8; }`} />
+
+## Features
+
+- ✅ Steps target a CSS selector, an element, a ref or a function; a step with
+  no target, or one whose target is not found, is centered
+- ✅ Controlled or uncontrolled open state and active step
+- ✅ `onOpenChange(open, reason)` says why the tour closed: `finish`, `close`,
+  `escape` or `programmatic`
+- ✅ Floating UI placement with flip, shift and an arrow;
+  `data-reference-hidden` when the target scrolls out of view
+- ✅ Scrolls the target into view when a step opens (only when it is not already
+  fully visible)
+- ✅ SVG overlay with a spotlight cutout (`padding`, `radius`); the cutout
+  blocks clicks unless `allowTargetInteraction`
+- ✅ `role="dialog"` content named by its title and described by its
+  description; `aria-modal` and a focus trap in modal tours
+- ✅ Escape closes, ArrowRight / ArrowLeft move between steps
+- ✅ Focus returns to where it was before the tour opened
+
+## Import
+
+```ts
+import { Tour } from '@turkish-technology/spar';
+```
+
+Parts are also exported by name: `Tour` (the root, as `Tour.Root`), `TourStep`,
+`TourOverlay`, `TourContent`, `TourTitle`, `TourDescription`, `TourNext`,
+`TourPrev`, `TourClose`, `TourArrow`, plus `useTourContext`.
+
+## API Reference
+
+### Tour.Root
+
+State only; renders no DOM.
+
+| Name                  | Type      | Default   | Description                                              |
+| --------------------- | --------- | --------- | -------------------------------------------------------- |
+| `id?`                 | `string`  | generated | Base id; step title and description ids derive from it   |
+| `open?`               | `boolean` | —         | Controlled open state                                    |
+| `defaultOpen?`        | `boolean` | `false`   | Initial open state                                       |
+| `active?`             | `number`  | —         | Controlled zero-based active step                        |
+| `defaultActive?`      | `number`  | `0`       | Initial step; an uncontrolled tour returns to it on open |
+| `modal?`              | `boolean` | `true`    | `aria-modal` and a focus trap on the content             |
+| `keyboardNavigation?` | `boolean` | `true`    | ArrowRight / ArrowLeft move between steps                |
+| `closeOnEscape?`      | `boolean` | `true`    | Escape closes the tour                                   |
+
+#### Events
+
+| Name              | Parameters                                | When Triggered                                |
+| ----------------- | ----------------------------------------- | --------------------------------------------- |
+| `onOpenChange?`   | `open: boolean, reason?: TourCloseReason` | The tour opens or closes                      |
+| `onActiveChange?` | `index: number`                           | The active step changes                       |
+| `onFinish?`       | —                                         | Next on the last step, right before it closes |
+
+### Tour.Step
+
+Renders no DOM; its children render only while it is the active step. Steps are
+ordered by mount order.
+
+| Name              | Type                                     | Default    | Description                                 |
+| ----------------- | ---------------------------------------- | ---------- | ------------------------------------------- |
+| `target?`         | `TourTarget`                             | —          | Selector, element, ref or function          |
+| `side?`           | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Preferred side; flips when there is no room |
+| `align?`          | `'start' \| 'center' \| 'end'`           | `'center'` | Alignment along the side                    |
+| `sideOffset?`     | `number`                                 | `12`       | Gap between target and content              |
+| `scrollIntoView?` | `boolean \| ScrollIntoViewOptions`       | `true`     | Scroll the target to the viewport centre    |
+
+### Tour.Overlay
+
+A portaled, fixed `<svg>`: a `path[data-tour-overlay-mask]` with an even-odd
+hole, plus a transparent `rect[data-tour-overlay-shield]` over the hole unless
+`allowTargetInteraction`. Style the dim colour with `fill` on the path.
+
+| Name                      | Type                  | Default         | Description                     |
+| ------------------------- | --------------------- | --------------- | ------------------------------- |
+| `padding?`                | `number`              | `4`             | Space between target and cutout |
+| `radius?`                 | `number`              | `8`             | Corner radius of the cutout     |
+| `allowTargetInteraction?` | `boolean`             | `false`         | Let clicks reach the target     |
+| `container?`              | `HTMLElement \| null` | `document.body` | Portal container                |
+
+| Attribute        | Value  | Purpose                      |
+| ---------------- | ------ | ---------------------------- |
+| `data-state`     | `open` | Always while rendered        |
+| `data-spotlight` | —      | The active step has a target |
+
+### Tour.Content
+
+| Name               | Type                             | Default         | Description                                |
+| ------------------ | -------------------------------- | --------------- | ------------------------------------------ |
+| `container?`       | `HTMLElement \| null`            | `document.body` | Portal container                           |
+| `onOpenAutoFocus?` | `(event: Event) => void`         | —               | `preventDefault()` keeps focus where it is |
+| `onEscapeKeyDown?` | `(event: KeyboardEvent) => void` | —               | `preventDefault()` keeps the tour open     |
+
+| Attribute               | Value                                      | Purpose                                  |
+| ----------------------- | ------------------------------------------ | ---------------------------------------- |
+| `role`                  | `dialog`                                   | Dialog semantics                         |
+| `aria-modal`            | `true`                                     | Modal tours                              |
+| `data-placement`        | `top \| right \| bottom \| left \| center` | Resolved side; `center` without a target |
+| `data-side`             | side                                       | Resolved side (targeted steps)           |
+| `data-align`            | `start \| center \| end`                   | Resolved alignment                       |
+| `data-reference-hidden` | —                                          | The target is out of view                |
+
+### Tour.Next / Tour.Prev / Tour.Close
+
+Plain polymorphic `<button type="button">`s. Children may be a function of
+`{ active, count, isFirst, isLast }`. A consumer `onClick` runs first;
+`event.preventDefault()` in it skips the action. `Tour.Next` finishes the tour
+on the last step and carries `data-last` there. `Tour.Prev` renders nothing on
+the first step.
+
+### Tour.Title / Tour.Description / Tour.Arrow
+
+`Tour.Title` (`<h2>`) and `Tour.Description` (`<p>`) carry the ids the content
+points at. `Tour.Arrow` draws the pointer on the edge facing the target and
+renders nothing on a centered step.
+
+## Keyboard Interactions
+
+| Key                        | Action                                         |
+| -------------------------- | ---------------------------------------------- |
+| `Escape`                   | Closes the tour (`closeOnEscape`)              |
+| `ArrowRight` / `ArrowLeft` | Next / previous step, not from text fields     |
+| `Tab` / `Shift+Tab`        | Cycles focus inside the content in modal tours |

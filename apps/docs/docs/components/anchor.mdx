@@ -1,0 +1,350 @@
+---
+title: Anchor
+description:
+  In-page navigation that follows the scroll position. Highlights the section in
+  view, scrolls smoothly to a section on press and supports nested links, sizes
+  and both sides.
+sidebar_label: Anchor
+sidebar_position: 1
+slug: /components/anchor
+---
+
+import LiveCode from '@site/src/components/LiveCode';
+import { Anchor, ReactSparDemoRoot } from '@site/src/components/ReactSparDocs';
+import { ApiBadge } from '@site/src/components/ApiBadge';
+
+export const anchorScope = {
+  Anchor,
+};
+
+{/* prettier-ignore-start */}
+
+export const playgroundDemo = String.raw`
+const sections = [
+  { id: 'overview', title: 'Overview' },
+  { id: 'baggage', title: 'Baggage' },
+  { id: 'cabin', title: 'Cabin baggage' },
+  { id: 'checked', title: 'Checked baggage' },
+  { id: 'seats', title: 'Seat selection' },
+  { id: 'meals', title: 'Meals' },
+];
+
+function PlaygroundDemo() {
+  const containerRef = React.useRef(null);
+  const getContainer = React.useCallback(() => containerRef.current, []);
+
+  return (
+    <div style={{ display: 'flex', gap: 32, width: '100%' }}>
+      <div ref={containerRef} style={{ flex: 1, height: 320, overflowY: 'auto' }}>
+        {sections.map(section => (
+          <section key={section.id} id={section.id} style={{ minHeight: 240, paddingBottom: 24 }}>
+            <h3 style={{ margin: 0 }}>{section.title}</h3>
+            <p>Content for {section.title.toLowerCase()}.</p>
+          </section>
+        ))}
+      </div>
+      <Anchor getContainer={getContainer} hashMode="none">
+        <Anchor.Link href="#overview">Overview</Anchor.Link>
+        <Anchor.Link href="#baggage">Baggage</Anchor.Link>
+        <Anchor.Group>
+          <Anchor.Link href="#cabin">Cabin baggage</Anchor.Link>
+          <Anchor.Link href="#checked">Checked baggage</Anchor.Link>
+        </Anchor.Group>
+        <Anchor.Link href="#seats">Seat selection</Anchor.Link>
+        <Anchor.Link href="#meals">Meals</Anchor.Link>
+      </Anchor>
+    </div>
+  );
+}
+
+render(<PlaygroundDemo />);
+`;
+
+export const sizesDemo = String.raw`
+function SizesDemo() {
+  return (
+    <div style={{ display: 'flex', gap: 48, flexWrap: 'wrap' }}>
+      {['large', 'base', 'small'].map(size => (
+        <Anchor key={size} size={size} value="#size-install" aria-label={size + ' anchor'}>
+          <Anchor.Link href="#size-intro">Introduction</Anchor.Link>
+          <Anchor.Link href="#size-install">Installation</Anchor.Link>
+          <Anchor.Link href="#size-usage">Usage</Anchor.Link>
+        </Anchor>
+      ))}
+    </div>
+  );
+}
+
+render(<SizesDemo />);
+`;
+
+export const placementDemo = String.raw`
+function PlacementDemo() {
+  return (
+    <div style={{ display: 'flex', gap: 48, flexWrap: 'wrap' }}>
+      {['start', 'end'].map(placement => (
+        <Anchor key={placement} placement={placement} value="#place-install" aria-label={placement + ' anchor'}>
+          <Anchor.Link href="#place-intro">Introduction</Anchor.Link>
+          <Anchor.Link href="#place-install">Installation</Anchor.Link>
+          <Anchor.Link href="#place-usage">Usage</Anchor.Link>
+        </Anchor>
+      ))}
+    </div>
+  );
+}
+
+render(<PlacementDemo />);
+`;
+
+export const nestedDemo = String.raw`
+function NestedDemo() {
+  return (
+    <Anchor value="#nest-props" aria-label="API sections">
+      <Anchor.Link href="#nest-overview">Overview</Anchor.Link>
+      <Anchor.Link href="#nest-api">API</Anchor.Link>
+      <Anchor.Group>
+        <Anchor.Link href="#nest-props">Props</Anchor.Link>
+        <Anchor.Link href="#nest-events">Events</Anchor.Link>
+        <Anchor.Link href="#nest-slots">Slots</Anchor.Link>
+      </Anchor.Group>
+      <Anchor.Link href="#nest-faq">FAQ</Anchor.Link>
+    </Anchor>
+  );
+}
+
+render(<NestedDemo />);
+`;
+
+export const contentDemo = String.raw`
+function ContentDemo() {
+  return (
+    <Anchor aria-label="Inbox folders" value="#content-inbox">
+      <Anchor.Link href="#content-inbox" endContent="12">
+        Inbox
+      </Anchor.Link>
+      <Anchor.Link href="#content-sent">Sent</Anchor.Link>
+      <Anchor.Link href="#content-archive" disabled>
+        Archive
+      </Anchor.Link>
+    </Anchor>
+  );
+}
+
+render(<ContentDemo />);
+`;
+
+{/* prettier-ignore-end */}
+
+# Anchor
+
+`Anchor` is an in-page table of contents. It renders a `<nav>` landmark with a
+list of links to sections of the page and follows the scroll position (scroll
+spy): the link of the section in view is highlighted and carries
+`aria-current="location"`. Pressing a link scrolls its section smoothly into
+place, moves focus to it and writes the hash into the URL.
+
+## Usage
+
+```tsx
+import { Anchor } from '@takeoff-ui/react-spar';
+```
+
+```tsx
+<Anchor>
+  <Anchor.Link />
+  <Anchor.Group>
+    <Anchor.Link />
+  </Anchor.Group>
+</Anchor>
+```
+
+Each `Anchor.Link` points at a section with a fragment `href` (`#install`); the
+section is the element with that `id`. The landmark is named "On this page" by
+default; pass `aria-label` to change it.
+
+## Playground
+
+When the sections scroll inside an element rather than the page, pass
+`getContainer` returning that element. Keep the function stable (`useCallback`)
+so the anchor does not re-subscribe on every render.
+
+<LiveCode
+  code={playgroundDemo}
+  noInline
+  previewMinHeight={340}
+  previewWrapper={ReactSparDemoRoot}
+  scope={anchorScope}
+/>
+
+## Sizes
+
+`size` sets the padding and the type scale: `large` (16px text), `base` (14px,
+the default) and `small` (12px). Links in a group are one step smaller.
+
+<LiveCode
+  code={sizesDemo}
+  editable={false}
+  noInline
+  previewMinHeight={160}
+  previewWrapper={ReactSparDemoRoot}
+  scope={anchorScope}
+/>
+
+## Placement
+
+`placement="end"` moves the track and the indicator after the links and aligns
+the links to that side, for a table of contents on the right of the content.
+
+<LiveCode
+  code={placementDemo}
+  editable={false}
+  noInline
+  previewMinHeight={160}
+  previewWrapper={ReactSparDemoRoot}
+  scope={anchorScope}
+/>
+
+## Nested links
+
+Put the links of sub-sections in an `Anchor.Group` right after the link of their
+parent section. Groups are indented, use the smaller nested type scale, and can
+nest further. The indicator of a nested link still sits on the root track.
+
+<LiveCode
+  code={nestedDemo}
+  editable={false}
+  noInline
+  previewMinHeight={240}
+  previewWrapper={ReactSparDemoRoot}
+  scope={anchorScope}
+/>
+
+## Content and disabled links
+
+`startContent` and `endContent` place an icon or a count beside the label. They
+are hidden from assistive technology, so put anything they mean into the label.
+A `disabled` link keeps its place but cannot be focused or pressed.
+
+<LiveCode
+  code={contentDemo}
+  editable={false}
+  noInline
+  previewMinHeight={140}
+  previewWrapper={ReactSparDemoRoot}
+  scope={anchorScope}
+/>
+
+## Scroll behavior
+
+- **Activation line.** A section becomes current once its top reaches `offset`
+  px below the top of the container (plus a `bounds` tolerance, 5px by default).
+  Set `offset` to the height of a sticky header; a link press scrolls its
+  section to the same line.
+- **End of the page.** When the container cannot scroll further, the last
+  section on screen becomes current even if it never reaches the line.
+- **Link press.** The pressed section stays current until the scroll settles, so
+  the highlight does not run through the sections in between. Scrolling is
+  instant when the user prefers reduced motion, or with `scrollBehavior="auto"`.
+- **History.** `hashMode` decides how the hash is written: `push` (the default,
+  Back returns to the previous section), `replace` or `none`.
+- **Controlled.** `value` decides which link is current; the spy keeps reporting
+  through `onValueChange`, so storing the reported value gives the default
+  behavior and ignoring it pins a link. `''` means no section is current.
+
+## Accessibility
+
+- The root is a `<nav>` landmark (default name "On this page") holding a list;
+  groups are nested lists.
+- The current link carries `aria-current="location"`.
+- A link press moves focus to the section (adding `tabindex="-1"` when it is not
+  focusable), so the next Tab continues from there as with a native jump.
+- Modified clicks (open in a new tab or window) keep the browser's behavior.
+
+## API Reference
+
+{/* api-tables:start (generated by apps/docs/scripts/generate-api-mdx.mjs - do not edit by hand) */}
+
+### Anchor {#anchor}
+
+#### Props {#anchor-props}
+
+| Name                                | Type                                                                                                                              | Default        | Description                                                                                                                                                                                                              |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <ApiBadge label="children" />       | <code>React.ReactNode</code>                                                                                                      | -              | `Anchor.Link` and `Anchor.Group` elements. Rendered inside the `list` slot (`<ul>`).                                                                                                                                     |
+| <ApiBadge label="size" />           | <code><a href="#anchor-td-anchorsize">AnchorSize</a></code>                                                                       | 'base'         | Density scale. Emitted as `data-size` on the root; the recipe sizes every link from there.                                                                                                                               |
+| <ApiBadge label="placement" />      | <code><a href="#anchor-td-anchorplacement">AnchorPlacement</a></code>                                                             | 'start'        | Side of the track and the indicator. Emitted as `data-placement`.                                                                                                                                                        |
+| <ApiBadge label="aria-label" />     | <code>string</code>                                                                                                               | 'On this page' | Accessible name of the navigation landmark.                                                                                                                                                                              |
+| <ApiBadge label="classNames" />     | <code>Partial&lt;Record&lt;<a href="#anchor-td-anchorslot">AnchorSlot</a>, string&gt;&gt;</code>                                  | -              | Per-slot class name overrides.                                                                                                                                                                                           |
+| <ApiBadge label="slotProps" />      | <code>Partial&lt;Record&lt;<a href="#anchor-td-anchorslot">AnchorSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -              | Per-slot HTML attribute overrides.                                                                                                                                                                                       |
+| <ApiBadge label="defaultValue" />   | <code>string</code>                                                                                                               | ''             | Initial current section for uncontrolled usage. The scroll spy replaces it on the first measurement.                                                                                                                     |
+| <ApiBadge label="value" />          | <code>string</code>                                                                                                               | -              | Controlled `href` of the current section (e.g. `'#install'`; `''` for none). The scroll spy keeps reporting through `onValueChange`; while `value` is set it decides which link reads as current.                        |
+| <ApiBadge label="offset" />         | <code>number</code>                                                                                                               | 0              | Distance in px from the top of the container to the activation line. A section becomes current once its top crosses the line, and a link press scrolls its section to the line. Set it to the height of a sticky header. |
+| <ApiBadge label="bounds" />         | <code>number</code>                                                                                                               | 5              | Tolerance in px below the activation line within which a section already counts as reached.                                                                                                                              |
+| <ApiBadge label="getContainer" />   | <code>() =&gt; <a href="#anchor-td-anchorcontainer">AnchorContainer</a> &#124; null</code>                                        | () => window   | Returns the scroll container holding the sections.                                                                                                                                                                       |
+| <ApiBadge label="scrollBehavior" /> | <code>"smooth" &#124; "auto"</code>                                                                                               | 'smooth'       | How a link press scrolls. `'smooth'` falls back to `'auto'` when the user prefers reduced motion.                                                                                                                        |
+| <ApiBadge label="hashMode" />       | <code><a href="#anchor-td-anchorhashmode">AnchorHashMode</a></code>                                                               | 'push'         | How a link press writes its hash into the browser history.                                                                                                                                                               |
+| <ApiBadge label="className" />      | <code>string</code>                                                                                                               | -              | Appends custom classes to the root slot of this part.                                                                                                                                                                    |
+
+#### Events {#anchor-events}
+
+| Name                               | Type                                    | Default | Description                                                                                                                                    |
+| ---------------------------------- | --------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="onValueChange" /> | <code>(value: string) =&gt; void</code> | -       | Called when the current section changes: as the container scrolls past a section, or when a link is pressed. `''` means no section is current. |
+
+#### Data attributes {#anchor-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                                                                             |
+| ----------------------------------------------- | ------------ | --------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot.                                               |
+| <ApiBadge label="data-slot=&quot;list&quot;" /> | Always       | The `<ul>` holding the links; draws the track.                                                      |
+| <ApiBadge label="data-size" />                  | Always       | Reflects the resolved `size` prop (`small` \| `base` \| `large`).                                   |
+| <ApiBadge label="data-placement" />             | Always       | Reflects the resolved `placement` prop (`start` \| `end`): the side of the track and the indicator. |
+
+### Anchor.Link {#anchor-link}
+
+#### Props {#anchor-link-props}
+
+| Name                              | Type                                                                                                                                      | Default | Description                                                                                                                                                  |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <ApiBadge label="children" />     | <code>React.ReactNode</code>                                                                                                              | -       | Link text. Rendered inside the `label` slot.                                                                                                                 |
+| <ApiBadge label="startContent" /> | <code>React.ReactNode</code>                                                                                                              | -       | Content rendered before the label, typically an icon. Wrapped in the `content` slot and hidden from assistive technology.                                    |
+| <ApiBadge label="endContent" />   | <code>React.ReactNode</code>                                                                                                              | -       | Content rendered after the label, such as a count. Wrapped in the `content` slot and hidden from assistive technology: put anything it means into the label. |
+| <ApiBadge label="classNames" />   | <code>Partial&lt;Record&lt;<a href="#anchor-td-anchorlinkslot">AnchorLinkSlot</a>, string&gt;&gt;</code>                                  | -       | Per-slot class name overrides.                                                                                                                               |
+| <ApiBadge label="slotProps" />    | <code>Partial&lt;Record&lt;<a href="#anchor-td-anchorlinkslot">AnchorLinkSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML attribute overrides.                                                                                                                           |
+| <ApiBadge label="disabled" />     | <code>boolean</code>                                                                                                                      | false   | Makes the link inert: it loses `href`, is skipped by Tab, and carries `aria-disabled` and `data-disabled`.                                                   |
+| <ApiBadge label="href" />         | <code>string</code>                                                                                                                       | -       | In-page target as a fragment (`'#install'`). Hrefs that are not fragments navigate as plain links and never become current.                                  |
+| <ApiBadge label="className" />    | <code>string</code>                                                                                                                       | -       | Appends custom classes to the root slot of this part.                                                                                                        |
+
+#### Data attributes {#anchor-link-data-attributes}
+
+| Attribute                                          | Applied when                         | Purpose                                                                                     |
+| -------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" />    | Always                               | Stable selector for wrapper styling on the root slot.                                       |
+| <ApiBadge label="data-slot=&quot;item&quot;" />    | Always                               | The `<li>` around the part (`tk-anchor-item`).                                              |
+| <ApiBadge label="data-slot=&quot;content&quot;" /> | `startContent` / `endContent` is set | The `aria-hidden` wrapper around the start or end content.                                  |
+| <ApiBadge label="data-slot=&quot;label&quot;" />   | Always                               | The link text.                                                                              |
+| <ApiBadge label="data-active" />                   | Its section is current               | Set by Spar next to `aria-current="location"`; the recipe draws the pill and the indicator. |
+| <ApiBadge label="data-disabled" />                 | `disabled` is set                    | Set by Spar next to `aria-disabled`; the link has no `href`.                                |
+
+### Anchor.Group {#anchor-group}
+
+#### Data attributes {#anchor-group-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                               |
+| ----------------------------------------------- | ------------ | ----------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for wrapper styling on the root slot. |
+| <ApiBadge label="data-slot=&quot;item&quot;" /> | Always       | The `<li>` around the part (`tk-anchor-item`).        |
+
+### Type Definitions {#anchor-type-definitions}
+
+| Name                                                                             | Definition                                                        |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| <span id="anchor-td-anchorsize"><ApiBadge label="AnchorSize" /></span>           | <code>'small' &#124; 'base' &#124; 'large'</code>                 |
+| <span id="anchor-td-anchorplacement"><ApiBadge label="AnchorPlacement" /></span> | <code>'start' &#124; 'end'</code>                                 |
+| <span id="anchor-td-anchorslot"><ApiBadge label="AnchorSlot" /></span>           | <code>'root' &#124; 'list'</code>                                 |
+| <span id="anchor-td-anchorcontainer"><ApiBadge label="AnchorContainer" /></span> | <code>HTMLElement &#124; Window</code>                            |
+| <span id="anchor-td-anchorhashmode"><ApiBadge label="AnchorHashMode" /></span>   | <code>'push' &#124; 'replace' &#124; 'none'</code>                |
+| <span id="anchor-td-anchorlinkslot"><ApiBadge label="AnchorLinkSlot" /></span>   | <code>'root' &#124; 'item' &#124; 'content' &#124; 'label'</code> |
+| <span id="anchor-td-anchorgroupslot"><ApiBadge label="AnchorGroupSlot" /></span> | <code>'root' &#124; 'item'</code>                                 |
+
+{/* api-tables:end */}

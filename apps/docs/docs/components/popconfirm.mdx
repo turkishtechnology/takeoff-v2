@@ -1,0 +1,479 @@
+---
+title: Popconfirm
+description:
+  A small confirmation bubble anchored to the control that triggers a risky
+  action. Built on Spar's headless Popconfirm primitive.
+sidebar_label: Popconfirm
+sidebar_position: 5
+slug: /components/popconfirm
+---
+
+import LiveCode from '@site/src/components/LiveCode';
+import {
+  Button,
+  Popconfirm,
+  ReactSparDemoRoot,
+} from '@site/src/components/ReactSparDocs';
+import { ApiBadge } from '@site/src/components/ApiBadge';
+
+export const popconfirmScope = { Button, Popconfirm };
+
+{/* prettier-ignore-start */}
+
+export const playgroundDemo = String.raw`
+function PlaygroundDemo() {
+  return (
+    <Popconfirm onConfirm={() => console.log('deleted')}>
+      <Popconfirm.Trigger as={Button} variant="danger">Delete</Popconfirm.Trigger>
+      <Popconfirm.Content>
+        <Popconfirm.Icon />
+        <Popconfirm.Title>Delete this flight plan?</Popconfirm.Title>
+        <Popconfirm.Description>This cannot be undone.</Popconfirm.Description>
+        <Popconfirm.Actions>
+          <Popconfirm.Cancel />
+          <Popconfirm.Confirm />
+        </Popconfirm.Actions>
+        <Popconfirm.Arrow />
+      </Popconfirm.Content>
+    </Popconfirm>
+  );
+}
+
+render(<PlaygroundDemo />);
+`;
+
+export const variantsDemo = String.raw`
+function VariantsDemo() {
+  const variants = ['white', 'dark', 'info', 'success', 'warning', 'danger'];
+  return (
+    <div className="flex flex-wrap justify-center gap-3">
+      {variants.map(variant => (
+        <Popconfirm key={variant}>
+          <Popconfirm.Trigger as={Button} appearance="outlined">{variant}</Popconfirm.Trigger>
+          <Popconfirm.Content variant={variant}>
+            <Popconfirm.Icon />
+            <Popconfirm.Title>Are you sure to change this?</Popconfirm.Title>
+            <Popconfirm.Actions>
+              <Popconfirm.Cancel />
+              <Popconfirm.Confirm />
+            </Popconfirm.Actions>
+            <Popconfirm.Arrow />
+          </Popconfirm.Content>
+        </Popconfirm>
+      ))}
+    </div>
+  );
+}
+
+render(<VariantsDemo />);
+`;
+
+export const placementDemo = String.raw`
+function PlacementDemo() {
+  const placements = [['top', 'start'], ['top', 'center'], ['top', 'end'], ['bottom', 'start'], ['left', 'center'], ['right', 'center']];
+  return (
+    <div className="flex flex-wrap justify-center gap-3">
+      {placements.map(([side, align]) => (
+        <Popconfirm key={side + align}>
+          <Popconfirm.Trigger as={Button} appearance="outlined">{side} / {align}</Popconfirm.Trigger>
+          <Popconfirm.Content side={side} align={align}>
+            <Popconfirm.Title>Apply the change?</Popconfirm.Title>
+            <Popconfirm.Actions>
+              <Popconfirm.Cancel />
+              <Popconfirm.Confirm />
+            </Popconfirm.Actions>
+            <Popconfirm.Arrow />
+          </Popconfirm.Content>
+        </Popconfirm>
+      ))}
+    </div>
+  );
+}
+
+render(<PlacementDemo />);
+`;
+
+export const asyncDemo = String.raw`
+function AsyncDemo() {
+  const save = () => new Promise(resolve => setTimeout(resolve, 1500));
+  return (
+    <Popconfirm onConfirm={save}>
+      <Popconfirm.Trigger as={Button}>Publish</Popconfirm.Trigger>
+      <Popconfirm.Content variant="info">
+        <Popconfirm.Icon />
+        <Popconfirm.Title>Publish the timetable?</Popconfirm.Title>
+        <Popconfirm.Description>Passengers will see it right away.</Popconfirm.Description>
+        <Popconfirm.Actions>
+          <Popconfirm.Cancel>Not yet</Popconfirm.Cancel>
+          <Popconfirm.Confirm>{({ isPending }) => (isPending ? 'Publishing' : 'Publish')}</Popconfirm.Confirm>
+        </Popconfirm.Actions>
+        <Popconfirm.Arrow />
+      </Popconfirm.Content>
+    </Popconfirm>
+  );
+}
+
+render(<AsyncDemo />);
+`;
+
+export const customDemo = String.raw`
+function CustomDemo() {
+  return (
+    <Popconfirm>
+      <Popconfirm.Trigger as={Button} appearance="outlined">Remove seat</Popconfirm.Trigger>
+      <Popconfirm.Content>
+        <Popconfirm.Title>Remove seat 14C from the booking?</Popconfirm.Title>
+        <Popconfirm.Actions>
+          <Popconfirm.Cancel>Keep</Popconfirm.Cancel>
+          <Popconfirm.Confirm variant="danger">Remove</Popconfirm.Confirm>
+        </Popconfirm.Actions>
+        <Popconfirm.Arrow />
+      </Popconfirm.Content>
+    </Popconfirm>
+  );
+}
+
+render(<CustomDemo />);
+`;
+
+export const controlledDemo = String.raw`
+function ControlledDemo() {
+  const [open, setOpen] = React.useState(false);
+  const [result, setResult] = React.useState('—');
+  return (
+    <div className="flex items-center gap-3">
+      <Popconfirm open={open} onOpenChange={setOpen} onConfirm={() => setResult('confirmed')} onCancel={() => setResult('cancelled')}>
+        <Popconfirm.Trigger as={Button}>Reset filters</Popconfirm.Trigger>
+        <Popconfirm.Content variant="dark">
+          <Popconfirm.Title>Reset all filters?</Popconfirm.Title>
+          <Popconfirm.Actions>
+            <Popconfirm.Cancel />
+            <Popconfirm.Confirm />
+          </Popconfirm.Actions>
+          <Popconfirm.Arrow />
+        </Popconfirm.Content>
+      </Popconfirm>
+      <span>open: {String(open)} · last: {result}</span>
+    </div>
+  );
+}
+
+render(<ControlledDemo />);
+`;
+
+{/* prettier-ignore-end */}
+
+# Popconfirm
+
+`Popconfirm` asks the user to confirm an action in a small bubble next to the
+control that started it, without the weight of a modal `Dialog`. It wraps the
+Spar headless Popconfirm primitive (a non-modal Popover with confirm / cancel
+actions) and adds the Takeoff look: `variant`, the status icon, and Takeoff
+Buttons for the actions.
+
+Use it for reversible or low-impact actions the user started on purpose (delete
+a row, discard a draft). For destructive actions that need more context, use a
+`Dialog`.
+
+## Usage
+
+```tsx
+import { Popconfirm } from '@takeoff-ui/react-spar';
+```
+
+```tsx
+<Popconfirm>
+  <Popconfirm.Trigger />
+  <Popconfirm.Content>
+    <Popconfirm.Icon />
+    <Popconfirm.Title />
+    <Popconfirm.Description />
+    <Popconfirm.Actions>
+      <Popconfirm.Cancel />
+      <Popconfirm.Confirm />
+    </Popconfirm.Actions>
+    <Popconfirm.Arrow />
+  </Popconfirm.Content>
+</Popconfirm>
+```
+
+## Playground
+
+<LiveCode
+  code={playgroundDemo}
+  noInline
+  previewMinHeight={160}
+  previewWrapper={ReactSparDemoRoot}
+  scope={popconfirmScope}
+/>
+
+## Variants
+
+`variant` on `Popconfirm.Content` sets the panel colour and the defaults of the
+icon and the buttons:
+
+| Variant                                   | Icon                        | Confirm button      | Cancel button |
+| ----------------------------------------- | --------------------------- | ------------------- | ------------- |
+| `white` (default)                         | warning circle, primary red | `primary`, filled   | `black`, text |
+| `dark`                                    | warning circle, light       | `white`, filled     | `white`, text |
+| `info` / `success` / `warning` / `danger` | status sign (bordered tile) | same status, filled | `black`, text |
+
+<LiveCode
+  code={variantsDemo}
+  editable={false}
+  noInline
+  previewMinHeight={160}
+  previewWrapper={ReactSparDemoRoot}
+  scope={popconfirmScope}
+/>
+
+## Placement
+
+`side` (default `bottom`) and `align` (default `center`) place the panel; it
+flips and shifts to stay on screen. `Popconfirm.Arrow` follows the trigger —
+Figma's pointer position (top / bottom / left / right) and pointer align (left /
+middle / right) are the result of `side` and `align`.
+
+<LiveCode
+  code={placementDemo}
+  editable={false}
+  noInline
+  previewMinHeight={200}
+  previewWrapper={ReactSparDemoRoot}
+  scope={popconfirmScope}
+/>
+
+## Async confirm
+
+When `onConfirm` returns a promise, the popconfirm stays open and
+`Popconfirm.Confirm` shows its loading state until the promise settles. It
+closes when the promise resolves and stays open when it rejects (handle and show
+the error inside `onConfirm`). Clicks while pending do not start a second
+confirm. Function children receive `{ isPending }`.
+
+<LiveCode
+  code={asyncDemo}
+  editable={false}
+  noInline
+  previewMinHeight={180}
+  previewWrapper={ReactSparDemoRoot}
+  scope={popconfirmScope}
+/>
+
+## Custom labels and buttons
+
+`Popconfirm.Cancel` and `Popconfirm.Confirm` default to `No` / `Yes`; pass
+children to change them (or set them once for the app through
+`TakeoffSparProvider` `components.PopconfirmConfirm.defaultProps.children`).
+`variant`, `appearance`, `startContent` and `endContent` override the button
+look. Leave `Popconfirm.Icon` out for a text-only bubble, or give it children
+for a custom glyph.
+
+<LiveCode
+  code={customDemo}
+  editable={false}
+  noInline
+  previewMinHeight={160}
+  previewWrapper={ReactSparDemoRoot}
+  scope={popconfirmScope}
+/>
+
+## Controlled
+
+<LiveCode
+  code={controlledDemo}
+  editable={false}
+  noInline
+  previewMinHeight={160}
+  previewWrapper={ReactSparDemoRoot}
+  scope={popconfirmScope}
+/>
+
+## Accessibility & Keyboard
+
+- The content is a non-modal `role="alertdialog"`, named by `Popconfirm.Title`
+  (`aria-labelledby`) and described by `Popconfirm.Description`
+  (`aria-describedby`) when they are rendered. Without a title, give
+  `Popconfirm.Content` an `aria-label`.
+- The trigger has `aria-expanded`, `aria-controls` and `aria-haspopup="dialog"`.
+- Opening moves focus to the first focusable element — the cancel button in the
+  standard anatomy, so Enter right after opening never confirms by accident.
+  Closing returns focus to the trigger.
+- Escape and a press outside close it and report `onOpenChange(false)`; they are
+  not a cancel, so `onCancel` is not called.
+- The icon is decorative (`aria-hidden`). While an async confirm is pending the
+  confirm button is `aria-busy` and inert.
+
+| Key                                 | Behavior                                     |
+| ----------------------------------- | -------------------------------------------- |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Open from the trigger; activate a button.    |
+| <kbd>Tab</kbd>                      | Move between the cancel and confirm buttons. |
+| <kbd>Escape</kbd>                   | Close and return focus to the trigger.       |
+
+## API Reference
+
+{/* api-tables:start (generated by apps/docs/scripts/generate-api-mdx.mjs - do not edit by hand) */}
+
+### Popconfirm {#popconfirm}
+
+See
+[Spar Popconfirm docs](https://v2.takeoffui.com/headless/docs/Components/Popconfirm)
+for primitive behavior.
+
+#### Props {#popconfirm-props}
+
+| Name                             | Type                         | Default | Description                                                                                                                                                             |
+| -------------------------------- | ---------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="children" />    | <code>React.ReactNode</code> | -       | The trigger and the content.                                                                                                                                            |
+| <ApiBadge label="id" />          | <code>string</code>          | -       | Base id for ARIA wiring. When omitted one is generated. Derived ids: `${id}-content` (the panel, the trigger's `aria-controls`), `${id}-title` and `${id}-description`. |
+| <ApiBadge label="disabled" />    | <code>boolean</code>         | false   | Disables all popover triggers (prevents opening)                                                                                                                        |
+| <ApiBadge label="open" />        | <code>boolean</code>         | -       | Controlled state for popover visibility                                                                                                                                 |
+| <ApiBadge label="defaultOpen" /> | <code>boolean</code>         | false   | Initial open state for uncontrolled mode                                                                                                                                |
+
+#### Events {#popconfirm-events}
+
+| Name                              | Type                                                         | Default | Description                                                                                                                                                                                                                                                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="onOpenChange" /> | <code>(open: boolean) =&gt; void</code>                      | -       | Callback when popover open state changes                                                                                                                                                                                                                                                                                                    |
+| <ApiBadge label="onConfirm" />    | <code>() =&gt; void &#124; PromiseLike&lt;unknown&gt;</code> | -       | Called when the user confirms (`PopconfirmConfirm`). When it returns a promise the popconfirm stays open and `isPending` is `true` until the promise settles: it closes when the promise resolves and stays open when it rejects (the rejection is handled; report errors from inside `onConfirm`). A synchronous return closes it at once. |
+| <ApiBadge label="onCancel" />     | <code>() =&gt; void</code>                                   | -       | Called when the user cancels (`PopconfirmCancel`), before the popconfirm closes. Escape and outside dismissal are not a cancel: they only report `onOpenChange(false)`.                                                                                                                                                                     |
+
+### Popconfirm.Trigger {#popconfirm-trigger}
+
+#### Data attributes {#popconfirm-trigger-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                          |
+| ----------------------------------------------- | ------------ | -------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for the trigger. |
+| <ApiBadge label="data-state" />                 | Always       | `open` / `closed` (Spar).        |
+
+### Popconfirm.Content {#popconfirm-content}
+
+#### Props {#popconfirm-content-props}
+
+| Name                            | Type                                                                                      | Default       | Description                                                                |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------- |
+| <ApiBadge label="children" />   | <code>React.ReactNode</code>                                                              | -             |                                                                            |
+| <ApiBadge label="variant" />    | <code><a href="#popconfirm-td-popconfirmvariant">PopconfirmVariant</a></code>             | 'white'       | Color variant.                                                             |
+| <ApiBadge label="classNames" /> | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                  | -             | Per-slot extra classes.                                                    |
+| <ApiBadge label="slotProps" />  | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -             | Per-slot HTML-attribute overrides.                                         |
+| <ApiBadge label="side" />       | <code><a href="#popconfirm-td-side">Side</a></code>                                       | 'bottom'      | Side of trigger to position against                                        |
+| <ApiBadge label="align" />      | <code><a href="#popconfirm-td-align">Align</a></code>                                     | 'center'      | Alignment relative to trigger                                              |
+| <ApiBadge label="container" />  | <code>HTMLElement &#124; null</code>                                                      | document.body | Portal container element. Content is portaled to document.body by default. |
+| <ApiBadge label="className" />  | <code>string</code>                                                                       | -             |                                                                            |
+
+#### Events {#popconfirm-content-events}
+
+| Name                                      | Type                                                            | Default | Description                                                                                                                                  |
+| ----------------------------------------- | --------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="onOpenAutoFocus" />      | <code>(event: Event) =&gt; void</code>                          | -       | Called when the popover opens, right before focus is moved into the content (first focusable element, otherwise the content element itself). |
+| <ApiBadge label="onCloseAutoFocus" />     | <code>(event: Event) =&gt; void</code>                          | -       | Called when popover closes and focus returns to trigger                                                                                      |
+| <ApiBadge label="onEscapeKeyDown" />      | <code>(event: KeyboardEvent) =&gt; void</code>                  | -       | Called when escape is pressed                                                                                                                |
+| <ApiBadge label="onPointerDownOutside" /> | <code>(event: PointerEvent) =&gt; void</code>                   | -       | Called when pointer down occurs outside the content                                                                                          |
+| <ApiBadge label="onFocusOutside" />       | <code>(event: FocusEvent) =&gt; void</code>                     | -       | Called when focus moves outside the content and trigger. Only fires while focus is not trapped (neither `modal` nor `trapFocus`).            |
+| <ApiBadge label="onInteractOutside" />    | <code>(event: PointerEvent &#124; FocusEvent) =&gt; void</code> | -       | Called when interaction occurs outside the content and trigger, after `onPointerDownOutside` / `onFocusOutside`.                             |
+
+#### Data attributes {#popconfirm-content-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                                                   |
+| ----------------------------------------------- | ------------ | --------------------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for the panel.                            |
+| <ApiBadge label="data-variant" />               | Always       | Reflects the resolved `variant` for theme recipe scoping. |
+| <ApiBadge label="data-side / data-align" />     | Always       | The resolved placement (Spar).                            |
+
+### Popconfirm.Icon {#popconfirm-icon}
+
+#### Data attributes {#popconfirm-icon-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                       |
+| ----------------------------------------------- | ------------ | ----------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for the icon. |
+
+### Popconfirm.Title {#popconfirm-title}
+
+#### Data attributes {#popconfirm-title-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                        |
+| ----------------------------------------------- | ------------ | ------------------------------ |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for the title. |
+
+### Popconfirm.Description {#popconfirm-description}
+
+#### Data attributes {#popconfirm-description-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                              |
+| ----------------------------------------------- | ------------ | ------------------------------------ |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for the description. |
+
+### Popconfirm.Actions {#popconfirm-actions}
+
+#### Data attributes {#popconfirm-actions-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                             |
+| ----------------------------------------------- | ------------ | ----------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for the button row. |
+
+### Popconfirm.Cancel {#popconfirm-cancel}
+
+#### Props {#popconfirm-cancel-props}
+
+| Name                              | Type                                                                                                                                                      | Default | Description                                                                                            |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| <ApiBadge label="children" />     | <code>React.ReactNode &#124; ((state: <a href="#popconfirm-td-popconfirmactionrenderprops">PopconfirmActionRenderProps</a>) =&gt; React.ReactNode)</code> | -       | Label, or a render function receiving `{ isPending }`. Defaults to the English label in `defaults.ts`. |
+| <ApiBadge label="variant" />      | <code><a href="#popconfirm-td-buttonvariant">ButtonVariant</a></code>                                                                                     | -       | Button color. Defaults from the content variant (see the docs table).                                  |
+| <ApiBadge label="appearance" />   | <code><a href="#popconfirm-td-buttonappearance">ButtonAppearance</a></code>                                                                               | -       | Button appearance.                                                                                     |
+| <ApiBadge label="startContent" /> | <code>React.ReactNode</code>                                                                                                                              | -       | Content before the label (Button's slot vocabulary).                                                   |
+| <ApiBadge label="endContent" />   | <code>React.ReactNode</code>                                                                                                                              | -       | Content after the label (Button's slot vocabulary).                                                    |
+| <ApiBadge label="classNames" />   | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                                                                                  | -       | Per-slot extra classes.                                                                                |
+| <ApiBadge label="slotProps" />    | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code>                                                                 | -       | Per-slot HTML-attribute overrides.                                                                     |
+| <ApiBadge label="className" />    | <code>string</code>                                                                                                                                       | -       |                                                                                                        |
+
+#### Data attributes {#popconfirm-cancel-data-attributes}
+
+| Attribute                                   | Applied when | Purpose                  |
+| ------------------------------------------- | ------------ | ------------------------ |
+| <ApiBadge label="data-popconfirm-cancel" /> | Always       | Marks the cancel button. |
+
+### Popconfirm.Confirm {#popconfirm-confirm}
+
+#### Props {#popconfirm-confirm-props}
+
+| Name                              | Type                                                                                                                                                      | Default | Description                                                                                            |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| <ApiBadge label="children" />     | <code>React.ReactNode &#124; ((state: <a href="#popconfirm-td-popconfirmactionrenderprops">PopconfirmActionRenderProps</a>) =&gt; React.ReactNode)</code> | -       | Label, or a render function receiving `{ isPending }`. Defaults to the English label in `defaults.ts`. |
+| <ApiBadge label="variant" />      | <code><a href="#popconfirm-td-buttonvariant">ButtonVariant</a></code>                                                                                     | -       | Button color. Defaults from the content variant (see the docs table).                                  |
+| <ApiBadge label="appearance" />   | <code><a href="#popconfirm-td-buttonappearance">ButtonAppearance</a></code>                                                                               | -       | Button appearance.                                                                                     |
+| <ApiBadge label="startContent" /> | <code>React.ReactNode</code>                                                                                                                              | -       | Content before the label (Button's slot vocabulary).                                                   |
+| <ApiBadge label="endContent" />   | <code>React.ReactNode</code>                                                                                                                              | -       | Content after the label (Button's slot vocabulary).                                                    |
+| <ApiBadge label="classNames" />   | <code>Partial&lt;Record&lt;"root", string&gt;&gt;</code>                                                                                                  | -       | Per-slot extra classes.                                                                                |
+| <ApiBadge label="slotProps" />    | <code>Partial&lt;Record&lt;"root", React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code>                                                                 | -       | Per-slot HTML-attribute overrides.                                                                     |
+| <ApiBadge label="className" />    | <code>string</code>                                                                                                                                       | -       |                                                                                                        |
+
+#### Data attributes {#popconfirm-confirm-data-attributes}
+
+| Attribute                                    | Applied when                          | Purpose                                      |
+| -------------------------------------------- | ------------------------------------- | -------------------------------------------- |
+| <ApiBadge label="data-popconfirm-confirm" /> | Always                                | Marks the confirm button.                    |
+| <ApiBadge label="data-loading" />            | While an async `onConfirm` is pending | Button loading state (spinner, `aria-busy`). |
+
+### Popconfirm.Arrow {#popconfirm-arrow}
+
+#### Data attributes {#popconfirm-arrow-data-attributes}
+
+| Attribute                                       | Applied when | Purpose                        |
+| ----------------------------------------------- | ------------ | ------------------------------ |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always       | Stable selector for the arrow. |
+
+### Type Definitions {#popconfirm-type-definitions}
+
+| Name                                                                                                         | Definition                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <span id="popconfirm-td-popovertriggerrenderprops"><ApiBadge label="PopoverTriggerRenderProps" /></span>     | <code>&#123; isOpen: boolean; disabled: boolean; open: () =&gt; void; close: () =&gt; void; toggle: () =&gt; void &#125;</code>                          |
+| <span id="popconfirm-td-popconfirmvariant"><ApiBadge label="PopconfirmVariant" /></span>                     | <code>'white' &#124; 'dark' &#124; 'info' &#124; 'success' &#124; 'warning' &#124; 'danger'</code>                                                       |
+| <span id="popconfirm-td-side"><ApiBadge label="Side" /></span>                                               | <code>'top' &#124; 'right' &#124; 'bottom' &#124; 'left'</code>                                                                                          |
+| <span id="popconfirm-td-align"><ApiBadge label="Align" /></span>                                             | <code>'start' &#124; 'center' &#124; 'end'</code>                                                                                                        |
+| <span id="popconfirm-td-popconfirmactionrenderprops"><ApiBadge label="PopconfirmActionRenderProps" /></span> | <code>&#123; isPending: boolean &#125;</code>                                                                                                            |
+| <span id="popconfirm-td-buttonvariant"><ApiBadge label="ButtonVariant" /></span>                             | <code>'primary' &#124; 'secondary' &#124; 'neutral' &#124; 'info' &#124; 'success' &#124; 'danger' &#124; 'warning' &#124; 'white' &#124; 'black'</code> |
+| <span id="popconfirm-td-buttonappearance"><ApiBadge label="ButtonAppearance" /></span>                       | <code>'filled' &#124; 'filledLight' &#124; 'outlined' &#124; 'text'</code>                                                                               |
+
+{/* api-tables:end */}
