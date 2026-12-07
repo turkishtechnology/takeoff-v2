@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "actions",
+  "summary": "Wiring labels, descriptions, validation, and control state.",
+  "skillHint": "form-field wrapper: label, description, and error context for nested controls"
+}

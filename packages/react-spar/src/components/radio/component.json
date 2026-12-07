@@ -1,0 +1,5 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "actions",
+  "summary": "Choosing one option from a mutually exclusive set."
+}

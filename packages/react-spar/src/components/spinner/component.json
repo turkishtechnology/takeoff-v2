@@ -1,0 +1,5 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "feedback",
+  "summary": "Communicating indeterminate loading work."
+}

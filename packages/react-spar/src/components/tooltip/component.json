@@ -1,0 +1,5 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "feedback",
+  "summary": "Adding short contextual information on hover or focus."
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "feedback",
+  "summary": "Showing a branded circular loader with a short status text.",
+  "skillHint": "branded circular loader"
+}

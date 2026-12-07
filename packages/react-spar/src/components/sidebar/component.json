@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../tools/registry/component.schema.json",
+  "category": "navigation",
+  "summary": "Side navigation with groups, submenus and a collapsible rail.",
+  "skillHint": "app-shell side navigation: groups, submenus, collapsible rail"
+}

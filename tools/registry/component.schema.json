@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Takeoff component manifest",
+  "description": "packages/react-spar/src/components/<name>/component.json — the facts about a component that cannot be derived from the file system. `pnpm gen:registry` reads it to build the shared component lists.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["category", "summary"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "category": {
+      "description": "Group in the docs component index and the takeoff-ui skill's component map.",
+      "enum": ["actions", "navigation", "feedback", "content"]
+    },
+    "summary": {
+      "description": "The \"Use it for\" cell of the docs component index: one sentence, ends with a period.",
+      "type": "string",
+      "pattern": "^[A-Z].*\\.$"
+    },
+    "skillHint": {
+      "description": "Optional parenthetical after `takeoff-<name>` in the takeoff-ui component map. Lower-case fragment, no trailing period.",
+      "type": "string",
+      "pattern": "^[^A-Z].*[^.]$"
+    }
+  }
+}
