@@ -1,7 +1,7 @@
 import type { ChangeEvent, ElementType } from 'react';
 import { SearchIconOutlinedRounded } from '@takeoff-icons/react/search';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { ListboxSearchBase } from './base';
@@ -16,6 +16,7 @@ import type { ListboxSearchProps } from './types';
  */
 export const ListboxSearch = <T extends ElementType = 'div'>(props: ListboxSearchProps<T>) => {
   const theme = useComponentTheme('ListboxSearch');
+  const slot = useSlots(ListboxSearchBase, theme, props);
   const { labels } = useListboxOwnContext('Listbox.Search');
   const { rootAttrs, rest } = composeRootAttrs(ListboxSearchBase, props as ListboxSearchProps<'div'>, theme, {
     stateAttrs: ({ type = DEFAULT_SEARCH_TYPE }) => ({ 'data-type': type }),
@@ -23,17 +24,10 @@ export const ListboxSearch = <T extends ElementType = 'div'>(props: ListboxSearc
   const { as, 'type': _type, value, defaultValue, onValueChange, disabled, placeholder, 'aria-label': ariaLabel, ref, ...native } = rest;
   const Component = as ?? 'div';
 
-  const layers = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-
   return (
     <Component role="search" {...native} ref={ref} {...rootAttrs}>
       <input
-        {...buildSlotAttrs(ListboxSearchBase.getSlotProps('input'), 'input', layers)}
+        {...slot('input')}
         type="search"
         value={value}
         defaultValue={defaultValue}
@@ -42,7 +36,7 @@ export const ListboxSearch = <T extends ElementType = 'div'>(props: ListboxSearc
         aria-label={ariaLabel?.trim() ? ariaLabel : labels.search}
         onChange={(event: ChangeEvent<HTMLInputElement>) => onValueChange?.(event.target.value)}
       />
-      <span {...buildSlotAttrs(ListboxSearchBase.getSlotProps('icon'), 'icon', layers)} aria-hidden="true">
+      <span {...slot('icon')} aria-hidden="true">
         <SearchIconOutlinedRounded />
       </span>
     </Component>

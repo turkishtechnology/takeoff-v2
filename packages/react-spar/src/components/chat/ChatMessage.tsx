@@ -20,7 +20,7 @@ import { DoneAllIconOutlinedRounded } from '@takeoff-icons/react/done-all';
 import { KeepIconOutlinedRounded } from '@takeoff-icons/react/keep';
 import { WarningCircleIconOutlinedRounded } from '@takeoff-icons/react/warning-circle';
 
-import { composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { visuallyHidden } from '../../utils';
 import { Button } from '../button';
@@ -31,7 +31,7 @@ import { ChatAvatar } from './ChatAvatar';
 import { ChatMessageActions, ChatMessageItemContext } from './ChatMessageActions';
 import { ChatRowContext, useChatContext, useObserveRow } from './context';
 import { LONG_PRESS_MOVE_PX, LONG_PRESS_MS } from './defaults';
-import { describeQuote, formatTime, slotAttrsFor, toTime } from './helpers';
+import { describeQuote, formatTime, toTime } from './helpers';
 import type { ChatMessageOwnProps, ChatMessageProps, ChatMessageStatus } from './types';
 
 type ChatMessageResolvedProps = Omit<ChatMessageOwnProps, 'classNames' | 'slotProps'> & {
@@ -169,7 +169,7 @@ export const ChatMessage = <T extends ElementType = 'div'>(props: ChatMessagePro
     }),
   });
   const { as, message: _message, children, ref, ...nativeProps } = rest as ChatMessageResolvedProps;
-  const slot = slotAttrsFor(ChatMessageBase, theme, props);
+  const slot = useSlots(ChatMessageBase, theme, props);
 
   // Rows register with the log for read tracking. The element is kept so the
   // registration can be refreshed when the message's state changes.

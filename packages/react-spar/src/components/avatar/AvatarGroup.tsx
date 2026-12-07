@@ -1,6 +1,6 @@
 import { Children, isValidElement, type ElementType } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { formatLabel } from '../../utils';
 
@@ -13,6 +13,7 @@ import type { AvatarGroupProps } from './types';
 
 export const AvatarGroup = <T extends ElementType = 'div'>(props: AvatarGroupProps<T>) => {
   const theme = useComponentTheme('AvatarGroup');
+  const slot = useSlots(AvatarGroupBase, theme, props);
 
   const { rootAttrs, rest } = composeRootAttrs(AvatarGroupBase, props as AvatarGroupProps<'div'>, theme, {
     stateAttrs: ({ size = DEFAULT_SIZE, compact }) => ({
@@ -28,12 +29,7 @@ export const AvatarGroup = <T extends ElementType = 'div'>(props: AvatarGroupPro
   const hidden = avatars.length - limit;
   const Component = as || 'div';
 
-  const overflowAttrs = buildSlotAttrs(AvatarGroupBase.getSlotProps('overflow'), 'overflow', {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const overflowAttrs = slot('overflow');
   const { 'data-slot': _slot, ...overflowProps } = overflowAttrs;
 
   return (

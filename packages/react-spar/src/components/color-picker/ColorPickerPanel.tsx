@@ -1,4 +1,4 @@
-import { composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { ColorPickerAlphaSlider } from './ColorPickerAlphaSlider';
@@ -11,19 +11,19 @@ import { ColorPickerPreview } from './ColorPickerPreview';
 import { ColorPickerSwatches } from './ColorPickerSwatches';
 import { ColorPickerPanelBase } from './base';
 import { useColorPickerContext } from './context';
-import { slotAttrs } from './helpers';
 import type { ColorPickerPanelProps } from './types';
 
 export const ColorPickerPanel = (props: ColorPickerPanelProps) => {
   const theme = useComponentTheme('ColorPickerPanel');
+  const slot = useSlots(ColorPickerPanelBase, theme, props);
   const ctx = useColorPickerContext('ColorPicker.Panel');
   const { rootAttrs, rest } = composeRootAttrs(ColorPickerPanelBase, props, theme, {
     stateAttrs: () => ({ 'data-layout': ctx.orientation }),
   });
   const { children, ref, ...nativeProps } = rest;
-  const controls = slotAttrs(ColorPickerPanelBase, 'controls', theme, props);
-  const sliders = slotAttrs(ColorPickerPanelBase, 'sliders', theme, props);
-  const fields = slotAttrs(ColorPickerPanelBase, 'fields', theme, props);
+  const controls = slot('controls');
+  const sliders = slot('sliders');
+  const fields = slot('fields');
 
   const native = nativeProps as { 'aria-label'?: string; 'aria-labelledby'?: string };
   // Named by the surrounding Field label when there is one, else by the panel label.

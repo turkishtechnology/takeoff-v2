@@ -1,6 +1,6 @@
 import type { ElementType } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs, isRenderableNode } from '../../core';
+import { useSlots, composeRootAttrs, isRenderableNode } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { SignBase } from './base';
@@ -9,6 +9,7 @@ import type { SignProps, SignSlot } from './types';
 
 export const Sign = <T extends ElementType = 'span'>(props: SignProps<T>) => {
   const theme = useComponentTheme('Sign');
+  const slot = useSlots(SignBase, theme, props);
 
   const { rootAttrs, rest } = composeRootAttrs<SignProps<'span'>, SignSlot>(SignBase, props as SignProps<'span'>, theme, {
     stateAttrs: ({ variant = DEFAULT_VARIANT, appearance = DEFAULT_APPEARANCE, size = DEFAULT_SIZE, rounded }) => ({
@@ -21,12 +22,7 @@ export const Sign = <T extends ElementType = 'span'>(props: SignProps<T>) => {
 
   const { variant = DEFAULT_VARIANT, appearance: _appearance, size: _size, rounded: _rounded, as, children, ref, ...nativeProps } = rest;
 
-  const iconAttrs = buildSlotAttrs(SignBase.getSlotProps('icon'), 'icon' as SignSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const iconAttrs = slot('icon');
 
   // Decorative unless the consumer names it; a named sign is announced once as an image.
   const named = Boolean(nativeProps['aria-label'] || nativeProps['aria-labelledby']);

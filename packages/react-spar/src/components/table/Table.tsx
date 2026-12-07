@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type UIEventHandler } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type UIEventHandler } from 'react';
 import {
   functionalUpdate,
   getCoreRowModel,
@@ -17,7 +17,7 @@ import {
   type SortingState,
 } from '@tanstack/react-table';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots } from '../../core';
 import { useControllableState } from '../../hooks';
 import { useComponentTheme } from '../../provider';
 import { resolveLabels } from '../../utils';
@@ -342,17 +342,7 @@ export const Table = <TData,>(props: TableProps<TData>) => {
     table.setPageIndex(paginationConfig.pageIndex);
   }, [paginationControlled, paginationConfig?.pageIndex, table]);
 
-  const slotAttrs = useCallback(
-    (slot: Parameters<TableContextValue['slotAttrs']>[0], attrs?: { className?: string }): SlotAttrs =>
-      buildSlotAttrs(TableBase.getSlotProps(slot, attrs), slot, {
-        themeSlotProps: theme?.slotProps,
-        themeClassNames: theme?.classNames,
-        themeClassName: theme?.className,
-        instanceSlotProps: slotProps,
-        instanceClassNames: classNames,
-      }) as SlotAttrs,
-    [theme, slotProps, classNames],
-  );
+  const slotAttrs: TableContextValue['slotAttrs'] = useSlots(TableBase, theme, { slotProps, classNames });
 
   // `table` keeps one identity for its lifetime, so the inputs that change a
   // column's size (`columnSizing`) are listed explicitly.

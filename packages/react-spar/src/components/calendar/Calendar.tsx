@@ -57,7 +57,7 @@ import {
   type RootProps as DayPickerRootProps,
 } from 'react-day-picker';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { visuallyHidden } from '../../utils';
 
@@ -789,6 +789,7 @@ const createEngineComponents = (
  */
 export const Calendar = (props: CalendarProps) => {
   const theme = useComponentTheme('Calendar');
+  const slotAttrsOf = useSlots(CalendarBase, theme, props);
 
   const { rootAttrs, rest } = composeRootAttrs<CalendarProps, CalendarSlot>(CalendarBase, props, theme, {
     // `data-size` is takeoff-v2's own visual vocabulary. The engine's root
@@ -939,12 +940,7 @@ export const Calendar = (props: CalendarProps) => {
         ? // `data-view` is live state, not a resolved prop, so it is layered on
           // here rather than through `stateAttrs`.
           { ...rootAttrs, 'data-view': view }
-        : buildSlotAttrs(CalendarBase.getSlotProps(slot), slot, {
-            themeSlotProps: theme?.slotProps,
-            themeClassNames: theme?.classNames,
-            instanceSlotProps: props.slotProps,
-            instanceClassNames: props.classNames,
-          });
+        : slotAttrsOf(slot);
 
     const uiKey = SLOT_TO_UI[slot as keyof typeof SLOT_TO_UI] as keyof DayPickerClassNames | undefined;
 

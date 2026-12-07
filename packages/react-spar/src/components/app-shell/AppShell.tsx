@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useState, type CSSProperties, type ElementType } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useControllableState } from '../../hooks';
 import { useComponentTheme } from '../../provider';
 import { resolveLabels } from '../../utils';
@@ -14,6 +14,7 @@ import { useNarrowViewport } from './useNarrowViewport';
 
 export const AppShell = <T extends ElementType = 'div'>(props: AppShellProps<T>) => {
   const theme = useComponentTheme('AppShell');
+  const slot = useSlots(AppShellBase, theme, props);
   const { rootAttrs, rest } = composeRootAttrs<AppShellProps, AppShellSlot>(AppShellBase, props as AppShellProps<'div'>, theme, {
     stateAttrs: ({ layout = DEFAULT_LAYOUT }) => ({ 'data-layout': layout }),
   });
@@ -40,12 +41,7 @@ export const AppShell = <T extends ElementType = 'div'>(props: AppShellProps<T>)
 
   const contextValue = useMemo(() => ({ labels, narrow, setSidebarOpen: setOpen, defaultMainId, setMainId, setHeaderHeight }), [labels, narrow, setOpen, defaultMainId]);
 
-  const skipLinkAttrs = buildSlotAttrs(AppShellBase.getSlotProps('skipLink'), 'skipLink' as AppShellSlot, {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  });
+  const skipLinkAttrs = slot('skipLink');
 
   // The measured header height offsets the sticky sidebar under a sticky
   // header (`layout="header"`).

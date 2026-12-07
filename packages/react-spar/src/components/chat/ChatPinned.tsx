@@ -3,14 +3,14 @@ import { useState, type ElementType, type Ref } from 'react';
 import { KeepIconOutlinedRounded } from '@takeoff-icons/react/keep';
 import { KeepOffIconOutlinedRounded } from '@takeoff-icons/react/keep-off';
 
-import { composeRootAttrs } from '../../core';
+import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
 import { formatLabel } from '../../utils';
 import { Button } from '../button';
 
 import { ChatPinnedBase } from './base';
 import { useChatContext } from './context';
-import { describeQuote, slotAttrsFor } from './helpers';
+import { describeQuote } from './helpers';
 import type { ChatMessage, ChatPinnedOwnProps, ChatPinnedProps } from './types';
 
 type ChatPinnedResolvedProps = Omit<ChatPinnedOwnProps, 'classNames' | 'slotProps'> & {
@@ -24,7 +24,7 @@ export const ChatPinned = <T extends ElementType = 'div'>(props: ChatPinnedProps
 
   const { rootAttrs, rest } = composeRootAttrs(ChatPinnedBase, props as ChatPinnedProps<'div'>, theme);
   const { as, ref, ...nativeProps } = rest as ChatPinnedResolvedProps;
-  const slot = slotAttrsFor(ChatPinnedBase, theme, props);
+  const slot = useSlots(ChatPinnedBase, theme, props);
 
   // Only pins whose message is loaded and still there can be shown and jumped to.
   const pinned = pinnedIds.map(id => messages.find(message => message.id === id)).filter((message): message is ChatMessage => Boolean(message && !message.deleted));

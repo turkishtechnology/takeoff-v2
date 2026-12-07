@@ -2,7 +2,7 @@ import type { ElementType } from 'react';
 import { ChevronBottomIconOutlinedRounded } from '@takeoff-icons/react/chevron-bottom';
 import { MegaMenuTrigger as SparMegaMenuTrigger } from '@turkish-technology/spar';
 
-import { buildSlotAttrs, composeRootAttrs, isRenderableNode } from '../../core';
+import { useSlots, composeRootAttrs, isRenderableNode } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { MegaMenuTriggerBase } from './base';
@@ -11,19 +11,12 @@ import type { MegaMenuTriggerProps, MegaMenuTriggerSlot } from './types';
 
 export const MegaMenuTrigger = <T extends ElementType = 'button'>(props: MegaMenuTriggerProps<T>) => {
   const theme = useComponentTheme('MegaMenuTrigger');
+  const slot = useSlots(MegaMenuTriggerBase, theme, props);
   useMegaMenuOwnContext('MegaMenu.Trigger');
 
   // `aria-expanded`, `aria-controls`, `data-state` and `data-disabled` are Spar's.
   const { rootAttrs, rest } = composeRootAttrs<MegaMenuTriggerProps, MegaMenuTriggerSlot>(MegaMenuTriggerBase, props as MegaMenuTriggerProps<'button'>, theme);
   const { startContent, children, ref, ...sparProps } = rest;
-
-  const layers = {
-    themeSlotProps: theme?.slotProps,
-    themeClassNames: theme?.classNames,
-    instanceSlotProps: props.slotProps,
-    instanceClassNames: props.classNames,
-  };
-  const slot = (name: MegaMenuTriggerSlot) => buildSlotAttrs(MegaMenuTriggerBase.getSlotProps(name), name, layers);
 
   return (
     <SparMegaMenuTrigger {...sparProps} ref={ref} {...rootAttrs}>

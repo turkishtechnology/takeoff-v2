@@ -1,25 +1,19 @@
 import type { ElementType } from 'react';
 
-import { buildSlotAttrs, composeRootAttrs } from '../../core';
+import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
 
 import { MeterGroupCardsBase } from './base';
 import { useMeterGroupContext } from './context';
-import type { MeterGroupCardsProps, MeterGroupCardsSlot } from './types';
+import type { MeterGroupCardsProps } from './types';
 
 export const MeterGroupCards = <T extends ElementType = 'div'>(props: MeterGroupCardsProps<T>) => {
   const theme = useComponentTheme('MeterGroupCards');
+  const slot = useSlots(MeterGroupCardsBase, theme, props);
   const { items, labels } = useMeterGroupContext('MeterGroup.Cards');
 
   const { rootAttrs, rest } = composeRootAttrs(MeterGroupCardsBase, props as MeterGroupCardsProps<'div'>, theme);
   const { as, ref, ...nativeProps } = rest;
-  const slot = (name: Exclude<MeterGroupCardsSlot, 'root'>) =>
-    buildSlotAttrs(MeterGroupCardsBase.getSlotProps(name), name, {
-      themeSlotProps: theme?.slotProps,
-      themeClassNames: theme?.classNames,
-      instanceSlotProps: props.slotProps,
-      instanceClassNames: props.classNames,
-    });
   const Component = (as ?? 'div') as ElementType;
 
   // The meters already announce every label and value, so the cards are

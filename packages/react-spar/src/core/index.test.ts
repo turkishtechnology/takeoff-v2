@@ -8,11 +8,13 @@ import { DEFAULT_DISCLOSURE_COLLAPSE_ICON, DEFAULT_DISCLOSURE_EXPAND_ICON, resol
 import * as core from './index';
 import { isRenderableNode } from './isRenderableNode';
 import { renderPointerArrow } from './pointerArrow';
+import { useSlots } from './useSlots';
 
 describe('core public entry', () => {
   it('re-exports every shared wrapper helper from its source module', () => {
     expect(core.blockDismiss).toBe(blockDismiss);
     expect(core.buildSlotAttrs).toBe(buildSlotAttrs);
+    expect(core.useSlots).toBe(useSlots);
     expect(core.composeRootAttrs).toBe(composeRootAttrs);
     expect(core.createComponentBase).toBe(createComponentBase);
     expect(core.isRenderableNode).toBe(isRenderableNode);
