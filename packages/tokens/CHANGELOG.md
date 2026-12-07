@@ -1,5 +1,302 @@
 # @takeoff-design/tokens
 
+## 0.9.0
+
+### Minor Changes
+
+- [#324](https://github.com/turkishtechnology/takeoff-v2/pull/324)
+  [`b32854e`](https://github.com/turkishtechnology/takeoff-v2/commit/b32854ec8fd935b3f433e89020a3d3908307ec08)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `Anchor`, an
+  in-page table of contents that follows the scroll position: the link of the
+  section in view is highlighted and carries `aria-current="location"`, and a
+  press scrolls smoothly to its section.
+
+  - `Anchor.Link` points at a section with a fragment `href`; `disabled`,
+    `startContent` / `endContent` for an icon or a count.
+  - `Anchor.Group` nests the links of sub-sections, indented and one text step
+    smaller; the current-section bar stays on the root track.
+  - `size` (`small` / `base` / `large`) and `placement` (`start` / `end`, the
+    side of the track and the bar).
+  - `offset` sets the activation line (e.g. under a sticky header), `bounds` its
+    tolerance, `getContainer` the scroll container, `scrollBehavior` and
+    `hashMode` (`push` / `replace` / `none`) the press. `value` / `defaultValue`
+    / `onValueChange` report or control the current section.
+
+  `@turkish-technology/spar` adds the headless `Anchor` / `AnchorLink` primitive
+  (also at `@turkish-technology/spar/anchor`): the scroll spy, the press
+  (scroll, focus, hash), the controlled or uncontrolled current section and
+  `useAnchorContext().scrollTo`. `@takeoff-design/tokens` ships the `tk-anchor`
+  recipe.
+
+- [#316](https://github.com/turkishtechnology/takeoff-v2/pull/316)
+  [`4a504d1`](https://github.com/turkishtechnology/takeoff-v2/commit/4a504d1a49ad716cd6fc196cbe412b841dccda35)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `AppShell`, the
+  frame of an application page: it places a `Header`, a `Sidebar` and the main
+  content on a grid.
+
+  - `layout`: `header` (the header spans the width, the sidebar sits under it)
+    or `sidebar` (the sidebar spans the height, the header sits beside it).
+  - The page scrolls; `AppShell.Header` sticks at the top and `AppShell.Sidebar`
+    sticks under it, offset by the measured header height
+    (`--tk-app-shell-header-height`).
+  - Below 905px of viewport width the sidebar opens as a start-edge `Drawer`
+    from `AppShell.SidebarTrigger` (`sidebarOpen` / `defaultSidebarOpen` /
+    `onSidebarOpenChange`). Escape, the overlay, a link press or widening the
+    window closes it.
+  - `AppShell.Main` is the `<main>` landmark; a "Skip to main content" link
+    jumps to it. Strings are customizable through `labels`.
+
+  `@takeoff-design/tokens` ships the `tk-app-shell` recipe, and `tk-button` no
+  longer delays `visibility` in its `transition: all`: a Button inside a closed
+  `Drawer` panel was still hidden when the panel opened, so the panel's open
+  focus skipped it.
+
+- [#321](https://github.com/turkishtechnology/takeoff-v2/pull/321)
+  [`51e73c6`](https://github.com/turkishtechnology/takeoff-v2/commit/51e73c691ed531e41d7c9ad2308c4b05880aa221)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `Description`, a
+  read-only list of label/value pairs for detail pages, following the Takeoff
+  Figma design. It renders a semantic `<dl>`: `Description.Item` groups a
+  `Description.Label` (`<dt>`, with an optional leading `icon`) and a
+  `Description.Value` (`<dd>`). `type` lines the values up (`aligned`) or puts
+  them right after their labels (`unaligned`), `columns` (1–4) flows the items
+  into a grid that collapses to one column below 32rem of its own width,
+  `orientation` stacks a value under its label (on the root or one item), and
+  `separator` sets the text after each label (`:` by default).
+
+  `@takeoff-design/tokens` ships the `tk-description` recipe on the existing
+  `description` component tokens.
+
+- [#312](https://github.com/turkishtechnology/takeoff-v2/pull/312)
+  [`28450ca`](https://github.com/turkishtechnology/takeoff-v2/commit/28450caf4462e6fc5448ace6b0587fcddedec9d4)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `Header`, the top
+  app bar: a `<header>` banner landmark with the brand, the main navigation,
+  search and icon actions.
+
+  - `Header.Bar` is the main row; the optional `Header.TopBar` (dark utility
+    row) and `Header.SubBar` (light secondary row) sit above and below it.
+  - `Header.Brand`, `Header.Nav` (`variant` `basic` underline / `pill`) and
+    `Header.NavLink` (`active` → `aria-current="page"`, `startContent` /
+    `endContent`).
+  - `Header.Actions` and `Header.Action`, an icon button with an `indicator`
+    dot, `rounded` and a `primary` / `info` open colour; it composes as a
+    `Dropdown.Trigger` / `Popover.Trigger` via `as`, e.g. for an avatar user
+    menu.
+  - `size` (`small` / `base` / `large`: 56 / 64 / 72px), `type` (`basic` /
+    `distributed`, which centres the bar's middle child) and `sticky`.
+  - Below 1248px of header width the main navigation collapses behind
+    `Header.MenuToggle` and opens as a panel under the bar. The root publishes
+    `--tk-header-bar-height` for layouts.
+
+  `@turkish-technology/spar` adds the headless `Header` / `HeaderNav` /
+  `HeaderNavLink` / `HeaderMenuToggle` primitive (also at
+  `@turkish-technology/spar/header`): the menu's controlled or uncontrolled open
+  state, `aria-expanded` / `aria-controls`, Escape closing the menu and
+  returning focus to the toggle, and a link press closing an open menu (router
+  links that call `preventDefault()` included). `@takeoff-design/tokens` ships
+  the `tk-header` recipe.
+
+- [#320](https://github.com/turkishtechnology/takeoff-v2/pull/320)
+  [`a44af65`](https://github.com/turkishtechnology/takeoff-v2/commit/a44af6552c7d2d320b76cf7eb8e7aea41a827075)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `Listbox`, a list
+  of options that stays on the page.
+
+  - Single or `multiple` selection, controlled (`value` / `onValueChange`) or
+    uncontrolled (`defaultValue`); `invalid`, `required` and `disabled` are
+    inherited from a surrounding `Field`, and `name` submits the selection.
+  - `Listbox.Header` with `Listbox.Subheading`, `Listbox.Title` and trailing
+    content such as a `Badge`, and `Listbox.Search`; both take a band `type`
+    (`basic`, `divided`, `light`, `dark`, `primary`). The search reports its
+    text through `onValueChange`; the app renders the matching items.
+  - `Listbox.Item` with `startContent`, `description`, a check while selected,
+    `variant` (`neutral`, `info`, `danger`) and `disabled`; `Listbox.Group` /
+    `Listbox.GroupLabel` and `Listbox.Separator`.
+  - `Listbox.Empty` for an empty list, three item sizes (`small`, `base`,
+    `large`) and `labels.search`.
+
+  `@turkish-technology/spar` adds the headless `Listbox` primitive: the WAI-ARIA
+  listbox pattern with `aria-activedescendant` focus, single and multiple
+  selection, typeahead, ArrowUp / ArrowDown / Home / End movement that skips
+  disabled options, labelled groups and form submission.
+  `@takeoff-design/tokens` ships the `tk-listbox` recipe.
+
+- [#325](https://github.com/turkishtechnology/takeoff-v2/pull/325)
+  [`27506bb`](https://github.com/turkishtechnology/takeoff-v2/commit/27506bb8e6ed2cae675eab3233c060b4b6e49a11)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `MegaMenu`, site
+  navigation whose top-level items open large panels: grouped links with icons
+  and descriptions, a category sidebar, images and promo cards. It follows the
+  WAI-ARIA disclosure navigation pattern (hover intent, click or keyboard to
+  open, Escape and outside press to close) and drops into `Header.Nav` with no
+  Header changes.
+
+- [#322](https://github.com/turkishtechnology/takeoff-v2/pull/322)
+  [`2a10d91`](https://github.com/turkishtechnology/takeoff-v2/commit/2a10d91e8dbdb6a26d6725e32ea5f992674d97f8)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `MeterGroup`,
+  several values as coloured segments of one rail, following the Takeoff Figma
+  design. Pass a `value` array of `{ label, value, color?, icon? }` and compose
+  `MeterGroup.Rail` with `MeterGroup.Legend` or `MeterGroup.Cards` before or
+  after it; `orientation` (`horizontal` | `vertical`) and `size` (`small` |
+  `base` | `large`) set the layout and rail thickness. Each segment is a
+  `role="meter"`. `MeterGroup.Legend` and `MeterGroup.LegendItem` also render on
+  their own.
+
+  `@takeoff-design/tokens` ships the `tk-meter-group-*` recipe.
+
+- [#327](https://github.com/turkishtechnology/takeoff-v2/pull/327)
+  [`812d18d`](https://github.com/turkishtechnology/takeoff-v2/commit/812d18d306d875f7b80108b5e11bb52d0de632cf)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `Onboarding`, a
+  product tour: step cards that point at parts of the page behind a dimmed
+  overlay with a spotlight cutout, or sit centered when a step has no target.
+
+  - `Onboarding.Step` takes a `target` (CSS selector, element, ref or function),
+    `side`, `align`, `sideOffset` and `scrollIntoView`. A step without a target,
+    or whose target is missing, uses the centered modal layout.
+  - `Onboarding.Overlay` dims the page with a rounded spotlight (`padding`,
+    `radius`) and blocks clicks unless `allowTargetInteraction`.
+  - The card: `Onboarding.Content`, `Arrow`, `Header` (`headerType`), `Icon`,
+    `Title`, `Close`, `Body`, `Media`, `Description`, `Footer` (`footerType`),
+    `Actions`, `Prev` and `Next` (Takeoff Buttons; Next becomes Finish on the
+    last step). `type` on the root sets the `basic` / `light` / `dark` surface.
+  - `Onboarding.Progress` shows the step as `text`, `slider`, `dot` or
+    `stepper`.
+  - `onOpenChange(open, reason)` reports `finish`, `close`, `escape` or
+    `programmatic`; `onFinish`, controlled `active`, Escape, arrow keys, a focus
+    trap and focus return are built in. Strings come from `labels`.
+
+  `@turkish-technology/spar` adds the headless `Tour` primitive (also at
+  `@turkish-technology/spar/tour`): `Tour`, `TourStep`, `TourOverlay`,
+  `TourContent`, `TourTitle`, `TourDescription`, `TourNext`, `TourPrev`,
+  `TourClose` and `TourArrow`. `@takeoff-design/tokens` ships the
+  `tk-onboarding` recipe.
+
+- [#328](https://github.com/turkishtechnology/takeoff-v2/pull/328)
+  [`3b4f0a3`](https://github.com/turkishtechnology/takeoff-v2/commit/3b4f0a396649764bc20eef04aed16eacb808bfb4)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `Popconfirm`, a
+  small confirmation bubble anchored to the control that starts an action.
+
+  - Spar: new `Popconfirm` primitive (`./popconfirm` subpath) on top of
+    `Popover`: a non-modal `alertdialog` labelled by `Popconfirm.Title` and
+    described by `Popconfirm.Description`, `Popconfirm.Confirm` /
+    `Popconfirm.Cancel` buttons, `onConfirm` / `onCancel`, and an `isPending`
+    state while a promise returned by `onConfirm` settles (closes on resolve,
+    stays open on reject). `usePopconfirmContext()` exposes the actions.
+  - React Spar: `Popconfirm` with `.Trigger`, `.Content` (`variant` `white` /
+    `dark` / `info` / `success` / `warning` / `danger`, `side`, `align`),
+    `.Icon`, `.Title`, `.Description`, `.Actions`, `.Cancel` / `.Confirm` (small
+    Takeoff Buttons, `No` / `Yes` by default, loading while pending) and
+    `.Arrow`.
+  - Tokens: `_popconfirm.scss` recipe on the `component/popconfirm.json` spacing
+    tokens.
+
+- [#311](https://github.com/turkishtechnology/takeoff-v2/pull/311)
+  [`374d1ef`](https://github.com/turkishtechnology/takeoff-v2/commit/374d1efbe8308df6f95acd8255f58ee7bdc395b4)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `Sidebar`, the
+  side navigation of an application shell.
+
+  - `Sidebar.Header` / `Sidebar.Footer` bands with a `type` (`basic`, `divided`,
+    `light`, `dark`, `primary`); children may be a function of `{ collapsed }`.
+  - `Sidebar.Trigger` collapses the sidebar to an icon rail (`248px` → `80px`,
+    overridable through `--tk-sidebar-expanded-width` /
+    `--tk-sidebar-collapsed-width`). `collapsed` / `defaultCollapsed` /
+    `onCollapsedChange` drive it controlled or uncontrolled.
+  - `Sidebar.Search`, a scrolling `Sidebar.Content`, `Sidebar.Group` with a
+    `Sidebar.GroupLabel`, and `Sidebar.Item` (a link by default, `as` for a
+    router link or a button) with `startContent`, `endContent`, `current` and
+    `disabled`.
+  - `Sidebar.Submenu` / `Sidebar.SubmenuTrigger` / `Sidebar.SubmenuContent` for
+    nested items; on the rail a submenu trigger expands the sidebar and opens
+    it.
+  - Three item sizes (`small`, `base`, `large`) and `labels` for the landmark
+    and trigger names.
+
+  `@turkish-technology/spar` adds the headless `Sidebar` primitive: a `<nav>`
+  landmark that owns the collapsed state, a trigger with `aria-expanded` /
+  `aria-controls`, labelled groups, items with `aria-current="page"`,
+  Collapsible- based submenus, and ArrowUp / ArrowDown / Home / End movement
+  between items. `@takeoff-design/tokens` ships the `tk-sidebar` recipe.
+
+- [#318](https://github.com/turkishtechnology/takeoff-v2/pull/318)
+  [`454ba56`](https://github.com/turkishtechnology/takeoff-v2/commit/454ba56eee039d10d5b106c2f4f872960e344cdc)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `Sign`, a compact
+  status icon in a coloured box, following the Takeoff Figma design. `variant`
+  covers the `info` / `success` / `warning` / `danger` statuses (each with a
+  default icon) and twelve palette colours for a custom icon passed as children;
+  `appearance` (`filled` | `filledLight` | `light` | `outlined` |
+  `outlinedLight`), `size` (`xxsmall` … `xxlarge`, 16–64px) and `rounded` shape
+  the box. A sign is decorative by default and becomes `role="img"` when given
+  an `aria-label`.
+
+  `@takeoff-design/tokens` ships the `tk-sign` recipe on the existing `sign`
+  component tokens.
+
+- [#323](https://github.com/turkishtechnology/takeoff-v2/pull/323)
+  [`0ad541b`](https://github.com/turkishtechnology/takeoff-v2/commit/0ad541b2076759487eddef9f6528e2df744bdc8d)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `SplitButton`: a
+  main action joined to a menu toggle that opens related secondary actions,
+  following the Takeoff Design System "Split Button" design.
+
+  - `SplitButton.Action` is a Takeoff `Button` (`startContent` / `endContent`,
+    `loading`, `disabled`, `as`); `SplitButton.Trigger` is the icon-only menu
+    toggle; `SplitButton.Content` is the menu panel (aligned to the group's
+    end). `SplitButton.Item` / `.Group` / `.Label` / `.Separator` / `.Viewport`
+    are Dropdown's parts.
+  - `variant`, `appearance` (`filled` / `outlined` / `filledLight`), `size`
+    (`small` / `base` / `large`) and `type` (`basic` / `divided` / `relaxed`,
+    the design's combination types) on the root, shared by both halves.
+  - `disabled` on the root disables both halves; `disabled` on the action or the
+    toggle disables only that half.
+  - `triggerLabel` names the toggle (default "More options"); `open` /
+    `defaultOpen` / `onOpenChange`, `modal` and `closeOnSelect` control the
+    menu.
+
+- [#319](https://github.com/turkishtechnology/takeoff-v2/pull/319)
+  [`2391485`](https://github.com/turkishtechnology/takeoff-v2/commit/239148593ba01d419cb2c02dd81b0002287fba2d)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `Splitter`,
+  resizable panels separated by drag handles.
+
+  - `Splitter.Panel` and `Splitter.Handle` between each pair; `orientation`
+    `horizontal` (side by side, the default) or `vertical` (stacked).
+  - `type` `basic` (2px line with a marker) or `divided` (1px line with a pill
+    that shows a grip on hover and while dragging).
+  - Sizes in percent: `defaultSizes`, or `sizes` / `onSizesChange` controlled.
+    Panels take `minSize` / `maxSize`; a `collapsible` panel folds to 0 from a
+    drag, the keyboard or the chevron collapse buttons beside the handle, and
+    restores its previous size.
+  - `disabled` on a handle (or the root) fixes its panels; `labels` names the
+    handles and collapse buttons.
+
+  `@turkish-technology/spar` adds the headless `Splitter` / `SplitterPanel` /
+  `SplitterHandle` / `SplitterSeparator` / `SplitterCollapseTrigger` primitive
+  (also at `@turkish-technology/spar/splitter`): the WAI-ARIA window splitter
+  separator, pointer dragging with pointer capture, arrow / Home / End / Enter
+  keys (right-to-left aware), min / max limits and collapsing.
+  `@takeoff-design/tokens` ships the `tk-splitter` recipe.
+
+- [#326](https://github.com/turkishtechnology/takeoff-v2/pull/326)
+  [`021a517`](https://github.com/turkishtechnology/takeoff-v2/commit/021a517c9bb68c8e81913f7ce2a96f8966cf71a9)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add `TreeView`, a
+  hierarchical list following the WAI-ARIA tree pattern.
+
+  - Compose `TreeView.Item` > `TreeView.ItemContent` (`TreeView.ItemIcon`,
+    `TreeView.ItemLabel`, an optional `Badge`) and nest children in
+    `TreeView.Group`. The expand caret and the checkbox render on their own.
+  - Expansion (`expanded` / `defaultExpanded` / `onExpandedChange`), selection
+    (`selectionMode` `single` / `multiple` / `none`, `value` / `defaultValue` /
+    `onValueChange`) and checkboxes (`checkable`, `checked` / `defaultChecked` /
+    `onCheckedChange`, `checkStrategy` `all` / `leaf` / `independent` with
+    indeterminate parents).
+  - `toggleTrigger` (`item` / `icon`), `disabled` on the tree or an item, and
+    lazy loading: an item with `hasChildren` calls `onLoadChildren(value)` when
+    expanded and shows a spinner while the returned promise is pending.
+  - Keyboard: arrows, Home / End, Enter, Space, `*` and type-ahead; Shift+Arrow
+    and Ctrl/Cmd+A in multiple mode.
+  - `size` (`small` / `base` / `large`), `type` (`basic` / `divided` / `light`)
+    and `showPointer` (the brand bar on selected rows).
+
+  `@turkish-technology/spar` adds the headless `Tree` / `TreeItem` /
+  `TreeItemContent` / `TreeItemIndicator` / `TreeItemCheckbox` / `TreeGroup`
+  primitive (also at `@turkish-technology/spar/tree`). `@takeoff-design/tokens`
+  ships the `tk-tree-view` recipe.
+
 ## 0.8.0
 
 ### Minor Changes
