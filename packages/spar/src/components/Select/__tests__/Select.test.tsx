@@ -92,7 +92,7 @@ describe('Select', () => {
 
   it('supports controlled value and only updates UI after parent rerender', async () => {
     const user = userEvent.setup();
-    const handleValueChange = jest.fn();
+    const handleValueChange = vi.fn();
 
     const Controlled = ({ value }: { value: string }) => (
       <Select value={value} onChange={handleValueChange}>
@@ -123,7 +123,7 @@ describe('Select', () => {
 
   it('does not open or emit value change when root is disabled', async () => {
     const user = userEvent.setup();
-    const handleValueChange = jest.fn();
+    const handleValueChange = vi.fn();
 
     renderSelect({ disabled: true, onChange: handleValueChange });
 
@@ -190,7 +190,7 @@ describe('Select', () => {
   });
 
   it('throws when trigger is rendered outside Select root', () => {
-    const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
     expect(() => {
       render(<SelectTrigger placeholder="Select..." />);
@@ -214,8 +214,8 @@ describe('Select', () => {
 
     it('receives the native event, closes and returns focus to the trigger', async () => {
       const user = userEvent.setup();
-      const onEscapeKeyDown = jest.fn();
-      const onOpenChange = jest.fn();
+      const onEscapeKeyDown = vi.fn();
+      const onOpenChange = vi.fn();
 
       renderWithEscape(onEscapeKeyDown, onOpenChange);
 
@@ -234,8 +234,8 @@ describe('Select', () => {
 
     it('keeps the select open when preventDefault is called on the native event', async () => {
       const user = userEvent.setup();
-      const onEscapeKeyDown = jest.fn((event: KeyboardEvent) => event.preventDefault());
-      const onOpenChange = jest.fn();
+      const onEscapeKeyDown = vi.fn((event: KeyboardEvent) => event.preventDefault());
+      const onOpenChange = vi.fn();
 
       renderWithEscape(onEscapeKeyDown, onOpenChange);
 
@@ -271,7 +271,7 @@ describe('Select', () => {
 
     it('is called before focus returns to the trigger on Escape', async () => {
       const user = userEvent.setup();
-      const onCloseAutoFocus = jest.fn();
+      const onCloseAutoFocus = vi.fn();
 
       renderWithCloseAutoFocus(onCloseAutoFocus);
 
@@ -287,7 +287,7 @@ describe('Select', () => {
 
     it('is called when an item is picked by click or Enter', async () => {
       const user = userEvent.setup();
-      const onCloseAutoFocus = jest.fn();
+      const onCloseAutoFocus = vi.fn();
 
       renderWithCloseAutoFocus(onCloseAutoFocus);
 
@@ -307,7 +307,7 @@ describe('Select', () => {
 
     it('skips the focus return when preventDefault is called', async () => {
       const user = userEvent.setup();
-      const onCloseAutoFocus = jest.fn((event: FocusEvent) => event.preventDefault());
+      const onCloseAutoFocus = vi.fn((event: FocusEvent) => event.preventDefault());
 
       renderWithCloseAutoFocus(onCloseAutoFocus);
 
@@ -322,7 +322,7 @@ describe('Select', () => {
 
     it('is not called for outside pointer dismissal, which moves no focus', async () => {
       const user = userEvent.setup();
-      const onCloseAutoFocus = jest.fn();
+      const onCloseAutoFocus = vi.fn();
 
       renderWithCloseAutoFocus(onCloseAutoFocus);
 
@@ -415,7 +415,7 @@ describe('Select', () => {
     });
 
     it('throws when rendered outside SelectContent', () => {
-      const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
       expect(() => {
         render(<SelectViewport>Viewport</SelectViewport>);
@@ -425,7 +425,7 @@ describe('Select', () => {
     });
 
     it('scrolls the highlighted option into view during keyboard navigation', async () => {
-      const scrollSpy = jest.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(() => {});
+      const scrollSpy = vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(() => {});
       const user = userEvent.setup();
 
       render(
@@ -457,7 +457,7 @@ describe('Select', () => {
     it('keeps the highlighted option in view even when options are not wrapped in a Viewport', async () => {
       // Regression guard: scroll-into-view lives in SelectItem, not the optional
       // Viewport, so an unwrapped long list stays keyboard-accessible.
-      const scrollSpy = jest.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(() => {});
+      const scrollSpy = vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(() => {});
       const user = userEvent.setup();
 
       renderSelect();

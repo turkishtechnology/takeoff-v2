@@ -40,7 +40,7 @@ const BasicTabs = ({
 
 describe('Tabs', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('Rendering', () => {
@@ -103,7 +103,7 @@ describe('Tabs', () => {
     });
 
     it('works as controlled component', () => {
-      const handleValueChange = jest.fn();
+      const handleValueChange = vi.fn();
       const { rerender } = render(<BasicTabs value="tab1" onValueChange={handleValueChange} />);
 
       expect(screen.getByRole('tab', { name: 'Tab 1' })).toHaveAttribute('aria-selected', 'true');
@@ -115,7 +115,7 @@ describe('Tabs', () => {
 
     it('does not update selected tab internally in controlled mode until value prop changes', async () => {
       const user = userEvent.setup();
-      const handleValueChange = jest.fn();
+      const handleValueChange = vi.fn();
 
       render(<BasicTabs value="tab1" onValueChange={handleValueChange} />);
 
@@ -135,7 +135,7 @@ describe('Tabs', () => {
 
     it('calls onValueChange when tab is clicked', async () => {
       const user = userEvent.setup();
-      const handleValueChange = jest.fn();
+      const handleValueChange = vi.fn();
 
       render(<BasicTabs onValueChange={handleValueChange} />);
 
@@ -333,33 +333,33 @@ describe('Tabs', () => {
 
   describe('Error Handling', () => {
     it('throws error when Tabs components are used outside context', () => {
-      jest.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'error').mockImplementation(() => {});
 
       expect(() => {
         render(<TabsList>Test</TabsList>);
       }).toThrow('Tabs components must be used within a Tabs');
 
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     it('throws error when TabsTrigger is used outside context', () => {
-      jest.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'error').mockImplementation(() => {});
 
       expect(() => {
         render(<TabsTrigger value="test">Test</TabsTrigger>);
       }).toThrow('Tabs components must be used within a Tabs');
 
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     it('throws error when TabsContent is used outside context', () => {
-      jest.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'error').mockImplementation(() => {});
 
       expect(() => {
         render(<TabsContent value="test">Test</TabsContent>);
       }).toThrow('Tabs components must be used within a Tabs');
 
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
   });
 
@@ -386,8 +386,8 @@ describe('Tabs', () => {
 
     it('handles custom event handlers', async () => {
       const user = userEvent.setup();
-      const handleClick = jest.fn();
-      const handleKeyDown = jest.fn();
+      const handleClick = vi.fn();
+      const handleKeyDown = vi.fn();
 
       render(
         <BasicTabs>
@@ -458,7 +458,7 @@ describe('Tabs', () => {
 
   describe('onValueChange Contract', () => {
     it('does not call onValueChange for the automatic first-tab selection on mount', () => {
-      const handleValueChange = jest.fn();
+      const handleValueChange = vi.fn();
       render(<BasicTabs onValueChange={handleValueChange} />);
 
       expect(handleValueChange).not.toHaveBeenCalled();
@@ -468,7 +468,7 @@ describe('Tabs', () => {
 
     it('calls onValueChange once on the first user activation after auto-selection', async () => {
       const user = userEvent.setup();
-      const handleValueChange = jest.fn();
+      const handleValueChange = vi.fn();
       render(<BasicTabs onValueChange={handleValueChange} />);
 
       await user.click(screen.getByRole('tab', { name: 'Tab 2' }));
@@ -478,7 +478,7 @@ describe('Tabs', () => {
     });
 
     it('moves the automatic selection to the new first tab when the selected tab unmounts', () => {
-      const handleValueChange = jest.fn();
+      const handleValueChange = vi.fn();
       const DynamicTabs = ({ tabs }: { tabs: string[] }) => (
         <Tabs onValueChange={handleValueChange}>
           <TabsList>
@@ -508,7 +508,7 @@ describe('Tabs', () => {
 
     it('does not call onValueChange when the selected tab is clicked again', async () => {
       const user = userEvent.setup();
-      const handleValueChange = jest.fn();
+      const handleValueChange = vi.fn();
       render(<BasicTabs defaultValue="tab1" onValueChange={handleValueChange} />);
 
       await user.click(screen.getByRole('tab', { name: 'Tab 1' }));
@@ -521,7 +521,7 @@ describe('Tabs', () => {
 
     it('does not call onValueChange when Home/End land on the selected tab in automatic mode', async () => {
       const user = userEvent.setup();
-      const handleValueChange = jest.fn();
+      const handleValueChange = vi.fn();
       render(<BasicTabs defaultValue="tab1" onValueChange={handleValueChange} />);
 
       await user.tab(); // Focus the selected first tab
@@ -539,7 +539,7 @@ describe('Tabs', () => {
 
     it('does not call onValueChange when Enter/Space re-activate the selected tab in manual mode', async () => {
       const user = userEvent.setup();
-      const handleValueChange = jest.fn();
+      const handleValueChange = vi.fn();
       render(<BasicTabs activationMode="manual" defaultValue="tab1" onValueChange={handleValueChange} />);
 
       await user.tab(); // Focus the selected first tab
@@ -577,7 +577,7 @@ describe('Tabs', () => {
 
     it.each(['automatic', 'manual'] as const)('ignores Enter and Space on a focused disabled trigger in %s mode', async activationMode => {
       const user = userEvent.setup();
-      const handleValueChange = jest.fn();
+      const handleValueChange = vi.fn();
       render(<DivTabs activationMode={activationMode} onValueChange={handleValueChange} />);
 
       const disabledTab = screen.getByRole('tab', { name: 'Tab 3' });
@@ -595,7 +595,7 @@ describe('Tabs', () => {
 
     it('activates an enabled trigger exactly once with Enter in manual mode', async () => {
       const user = userEvent.setup();
-      const handleValueChange = jest.fn();
+      const handleValueChange = vi.fn();
       render(<DivTabs activationMode="manual" onValueChange={handleValueChange} />);
 
       const tab2 = screen.getByRole('tab', { name: 'Tab 2' });
@@ -616,7 +616,7 @@ describe('Tabs', () => {
 
     it('activates an enabled trigger exactly once with Space in manual mode', async () => {
       const user = userEvent.setup();
-      const handleValueChange = jest.fn();
+      const handleValueChange = vi.fn();
       render(<DivTabs activationMode="manual" onValueChange={handleValueChange} />);
 
       const tab2 = screen.getByRole('tab', { name: 'Tab 2' });
@@ -631,7 +631,7 @@ describe('Tabs', () => {
 
     it('does not re-fire onValueChange for Enter on the selected trigger in automatic mode', async () => {
       const user = userEvent.setup();
-      const handleValueChange = jest.fn();
+      const handleValueChange = vi.fn();
       render(<DivTabs onValueChange={handleValueChange} />);
 
       await user.tab(); // Focus the selected first tab

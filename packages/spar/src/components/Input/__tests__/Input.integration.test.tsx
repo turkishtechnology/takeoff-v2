@@ -6,12 +6,12 @@ import { Field, FieldDescription, FieldErrorMessage, FieldLabel } from '../../Fi
 
 describe('Input - Integration Tests', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('submits expected FormData values for multiple fields', async () => {
     const user = userEvent.setup();
-    const handleSubmit = jest.fn((event: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = vi.fn((event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
       const formData = new FormData(event.currentTarget);
       expect(formData.get('username')).toBe('demir');

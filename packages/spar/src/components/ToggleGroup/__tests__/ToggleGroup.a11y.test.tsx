@@ -1,10 +1,8 @@
 import * as React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { ToggleGroup, ToggleGroupItem } from '../index';
-
-expect.extend(toHaveNoViolations);
 
 describe('ToggleGroup accessibility', () => {
   it('has no violations in single mode with a pressed and a disabled item', async () => {

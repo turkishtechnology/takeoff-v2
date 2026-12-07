@@ -140,7 +140,7 @@ const SettingsAccordion = () => (
 
 describe('Accordion Integration Tests', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('FAQ User Workflow', () => {
@@ -399,7 +399,7 @@ describe('Accordion Integration Tests', () => {
   describe('Error Handling and Edge Cases', () => {
     it('should handle missing accordion context gracefully in development', () => {
       // Suppress console errors for this test
-      jest.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'error').mockImplementation(() => {});
 
       const BrokenComponent = () => {
         return (
@@ -412,7 +412,7 @@ describe('Accordion Integration Tests', () => {
       };
 
       expect(() => render(<BrokenComponent />)).toThrow('Accordion components must be used within an Accordion');
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     it('should handle accordion with conditional rendering', async () => {

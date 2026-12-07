@@ -6,7 +6,7 @@ import { Switch } from '..';
 describe('Switch Integration', () => {
   it('submits checked uncontrolled switches through form data', async () => {
     const user = userEvent.setup();
-    const handleSubmit = jest.fn();
+    const handleSubmit = vi.fn();
 
     render(
       <form
@@ -38,7 +38,7 @@ describe('Switch Integration', () => {
 
   it('works in controlled form state updates', async () => {
     const user = userEvent.setup();
-    const handleSubmit = jest.fn();
+    const handleSubmit = vi.fn();
 
     const ControlledForm = () => {
       const [settings, setSettings] = React.useState({
@@ -132,7 +132,7 @@ describe('Switch Integration', () => {
 
   it('submits value to an external form when form attribute is provided', async () => {
     const user = userEvent.setup();
-    const handleSubmit = jest.fn();
+    const handleSubmit = vi.fn();
 
     render(
       <>

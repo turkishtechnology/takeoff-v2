@@ -16,6 +16,11 @@
       "type": "string",
       "pattern": "^[A-Z].*\\.$"
     },
+    "since": {
+      "description": "The @takeoff-ui/react-spar version that first exported the component. Shown in the docs component index. Set it when the component's first release is known (the version in the Version Packages PR); omit while unreleased.",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
     "skillHint": {
       "description": "Optional parenthetical after `takeoff-<name>` in the takeoff-ui component map. Lower-case fragment, no trailing period.",
       "type": "string",

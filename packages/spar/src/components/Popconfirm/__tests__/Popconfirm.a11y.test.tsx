@@ -1,9 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Popconfirm, PopconfirmCancel, PopconfirmConfirm, PopconfirmContent, PopconfirmDescription, PopconfirmTitle, PopconfirmTrigger } from '../';
-
-expect.extend(toHaveNoViolations);
 
 afterEach(() => {
   act(() => {});
@@ -36,7 +34,7 @@ describe('Popconfirm Accessibility', () => {
 
   it('is operable from the keyboard: Enter opens, Tab reaches confirm, Enter confirms', async () => {
     const user = userEvent.setup();
-    const onConfirm = jest.fn();
+    const onConfirm = vi.fn();
     render(
       <Popconfirm onConfirm={onConfirm}>
         <PopconfirmTrigger>Delete</PopconfirmTrigger>

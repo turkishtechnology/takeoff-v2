@@ -1,0 +1,29 @@
+[
+  {
+    "name": "react-spar ESM (whole entry)",
+    "path": "dist/index.mjs",
+    "import": "*",
+    "gzip": true,
+    "limit": "233 kB"
+  },
+  {
+    "name": "react-spar ESM (Button only)",
+    "path": "dist/index.mjs",
+    "import": "{ Button }",
+    "gzip": true,
+    "limit": "192 kB"
+  },
+  {
+    "name": "react-spar ESM (Table only)",
+    "path": "dist/index.mjs",
+    "import": "{ Table }",
+    "gzip": true,
+    "limit": "217 kB"
+  },
+  {
+    "name": "react-spar CJS (whole entry)",
+    "path": "dist/index.cjs",
+    "gzip": true,
+    "limit": "280 kB"
+  }
+]

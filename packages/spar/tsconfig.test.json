@@ -1,12 +1,13 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": ["jest", "@testing-library/jest-dom", "jest-axe"],
+    "types": ["vitest/globals", "@testing-library/jest-dom", "vitest-axe/extend-expect"],
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "composite": false,
+    "rootDir": ".",
     "noUnusedLocals": false,
     "noUnusedParameters": false
   },
-  "include": ["./src/**/*"],
+  "include": ["./src/**/*", "./vitest.setup.ts"],
   "exclude": [".turbo", "dist", "node_modules", "build", "coverage"]
 }

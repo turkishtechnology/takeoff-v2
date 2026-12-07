@@ -9,7 +9,7 @@ import { PopoverTrigger } from '../PopoverTrigger';
 describe('Popover Integration Tests', () => {
   it('supports form usage inside content', async () => {
     const user = userEvent.setup();
-    const onSubmit = jest.fn();
+    const onSubmit = vi.fn();
 
     const SettingsPopover = () => {
       const [notifications, setNotifications] = useState(true);
@@ -130,5 +130,5 @@ describe('Popover Integration Tests', () => {
 });
 
 afterEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
 });

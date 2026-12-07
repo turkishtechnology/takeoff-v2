@@ -9,7 +9,7 @@ describe('Checkbox Integration Tests', () => {
   describe('Form Integration', () => {
     it('should integrate with form submission', async () => {
       const user = userEvent.setup();
-      const handleSubmit = jest.fn();
+      const handleSubmit = vi.fn();
 
       const FormComponent = () => {
         const [isAgreed, setIsAgreed] = useState(false);
@@ -62,7 +62,7 @@ describe('Checkbox Integration Tests', () => {
 
     it('should work with form validation', async () => {
       const user = userEvent.setup();
-      const handleValidation = jest.fn();
+      const handleValidation = vi.fn();
 
       const ValidationFormComponent = () => {
         const [isChecked, setIsChecked] = useState(false);
@@ -124,7 +124,7 @@ describe('Checkbox Integration Tests', () => {
 
     it('submits form with Enter key without toggling checkbox state', async () => {
       const user = userEvent.setup();
-      const handleSubmit = jest.fn((event: React.FormEvent) => event.preventDefault());
+      const handleSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
 
       render(
         <form onSubmit={handleSubmit}>
@@ -146,7 +146,7 @@ describe('Checkbox Integration Tests', () => {
   describe('Multi-Checkbox Workflows', () => {
     it('should handle select all functionality', async () => {
       const user = userEvent.setup();
-      const handleSelectionChange = jest.fn();
+      const handleSelectionChange = vi.fn();
 
       const MultiSelectComponent = () => {
         const [items, setItems] = useState([
@@ -246,7 +246,7 @@ describe('Checkbox Integration Tests', () => {
   describe('Accessibility Workflows', () => {
     it('should support keyboard navigation workflow', async () => {
       const user = userEvent.setup();
-      const handleNavigation = jest.fn();
+      const handleNavigation = vi.fn();
 
       const KeyboardNavigationComponent = () => {
         const [selections, setSelections] = useState({

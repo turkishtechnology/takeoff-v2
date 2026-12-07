@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "feedback",
-  "summary": "Showing transient confirmations, alerts, and background task updates."
+  "summary": "Showing transient confirmations, alerts, and background task updates.",
+  "since": "0.2.0"
 }

@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "actions",
-  "summary": "Labeling controls, sections, and compact metadata."
+  "summary": "Labeling controls, sections, and compact metadata.",
+  "since": "0.2.0"
 }

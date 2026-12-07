@@ -14,7 +14,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should manage open state when uncontrolled', () => {
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       render(
         <DropdownMenu defaultOpen={true} onOpenChange={onOpenChange}>
           <DropdownMenuTrigger>Open Menu</DropdownMenuTrigger>
@@ -29,7 +29,7 @@ describe('DropdownMenu', () => {
 
     it('should respect controlled open state', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       const { rerender } = render(
         <DropdownMenu open={false} onOpenChange={onOpenChange}>
           <DropdownMenuTrigger>Open Menu</DropdownMenuTrigger>
@@ -77,7 +77,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should call onOpenChange when state changes', async () => {
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -97,7 +97,7 @@ describe('DropdownMenu', () => {
 
     it('should disable all triggers when root disabled is true', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
 
       render(
         <DropdownMenu disabled onOpenChange={onOpenChange}>
@@ -119,7 +119,7 @@ describe('DropdownMenu', () => {
 
     it('should allow trigger disabled to override root disabled', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
 
       render(
         <DropdownMenu disabled={false} onOpenChange={onOpenChange}>
@@ -139,7 +139,7 @@ describe('DropdownMenu', () => {
 
     it('should allow trigger disabled=false to override root disabled=true', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
 
       render(
         <DropdownMenu disabled onOpenChange={onOpenChange}>
@@ -309,7 +309,7 @@ describe('DropdownMenu', () => {
 
     it('should respect disabled state', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
 
       render(
         <DropdownMenu onOpenChange={onOpenChange}>
@@ -329,7 +329,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should call custom onClick handler', async () => {
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -348,7 +348,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should call custom onKeyDown handler', async () => {
-      const onKeyDown = jest.fn();
+      const onKeyDown = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -556,7 +556,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should call onEscapeKeyDown when provided', async () => {
-      const onEscapeKeyDown = jest.fn();
+      const onEscapeKeyDown = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -664,7 +664,7 @@ describe('DropdownMenu', () => {
         ['non-modal', false],
       ])('calls the handler with the native event and closes (%s)', async (_label, modal) => {
         const user = userEvent.setup();
-        const onEscapeKeyDown = jest.fn();
+        const onEscapeKeyDown = vi.fn();
         renderMenu({ onEscapeKeyDown }, modal);
 
         await act(async () => {
@@ -684,7 +684,7 @@ describe('DropdownMenu', () => {
         ['non-modal', false],
       ])('keeps the menu open when the handler prevents default (%s)', async (_label, modal) => {
         const user = userEvent.setup();
-        const onEscapeKeyDown = jest.fn((event: KeyboardEvent) => event.preventDefault());
+        const onEscapeKeyDown = vi.fn((event: KeyboardEvent) => event.preventDefault());
         renderMenu({ onEscapeKeyDown }, modal);
 
         await act(async () => {
@@ -703,7 +703,7 @@ describe('DropdownMenu', () => {
         ['non-modal', false],
       ])('calls the handler and closes (%s)', async (_label, modal) => {
         const user = userEvent.setup();
-        const onPointerDownOutside = jest.fn();
+        const onPointerDownOutside = vi.fn();
         renderMenu({ onPointerDownOutside }, modal);
 
         await user.click(screen.getByRole('button', { name: 'Outside' }));
@@ -720,7 +720,7 @@ describe('DropdownMenu', () => {
         ['non-modal', false],
       ])('keeps the menu open when the handler prevents default (%s)', async (_label, modal) => {
         const user = userEvent.setup();
-        const onPointerDownOutside = jest.fn((event: PointerEvent) => event.preventDefault());
+        const onPointerDownOutside = vi.fn((event: PointerEvent) => event.preventDefault());
         renderMenu({ onPointerDownOutside }, modal);
 
         await user.click(screen.getByRole('button', { name: 'Outside' }));
@@ -731,7 +731,7 @@ describe('DropdownMenu', () => {
 
       it('does not fire for pointer down on the trigger', async () => {
         const user = userEvent.setup();
-        const onPointerDownOutside = jest.fn();
+        const onPointerDownOutside = vi.fn();
         renderMenu({ onPointerDownOutside });
 
         await user.click(screen.getByRole('button', { name: 'Open Menu' }));
@@ -750,7 +750,7 @@ describe('DropdownMenu', () => {
       };
 
       it('non-modal: calls the handler with a cancelable event and closes', async () => {
-        const onFocusOutside = jest.fn();
+        const onFocusOutside = vi.fn();
         renderMenu({ onFocusOutside }, false);
 
         const outside = await focusOutside();
@@ -768,7 +768,7 @@ describe('DropdownMenu', () => {
       });
 
       it('non-modal: keeps the menu open when the handler prevents default', async () => {
-        const onFocusOutside = jest.fn((event: FocusEvent) => event.preventDefault());
+        const onFocusOutside = vi.fn((event: FocusEvent) => event.preventDefault());
         renderMenu({ onFocusOutside }, false);
 
         const outside = await focusOutside();
@@ -779,7 +779,7 @@ describe('DropdownMenu', () => {
       });
 
       it('modal: calls the handler, stays open and pulls focus back to the first item', async () => {
-        const onFocusOutside = jest.fn();
+        const onFocusOutside = vi.fn();
         renderMenu({ onFocusOutside }, true);
 
         await focusOutside();
@@ -792,7 +792,7 @@ describe('DropdownMenu', () => {
       });
 
       it('modal: leaves focus outside when the handler prevents default', async () => {
-        const onFocusOutside = jest.fn((event: FocusEvent) => event.preventDefault());
+        const onFocusOutside = vi.fn((event: FocusEvent) => event.preventDefault());
         renderMenu({ onFocusOutside }, true);
 
         const outside = await focusOutside();
@@ -853,7 +853,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should call onSelect on click', async () => {
-      const onSelect = jest.fn();
+      const onSelect = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -872,7 +872,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should call onSelect on Enter key', async () => {
-      const onSelect = jest.fn();
+      const onSelect = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -892,7 +892,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should call onSelect on Space key', async () => {
-      const onSelect = jest.fn();
+      const onSelect = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -912,7 +912,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should not call onSelect when disabled', async () => {
-      const onSelect = jest.fn();
+      const onSelect = vi.fn();
       const user = userEvent.setup();
 
       render(
@@ -1064,7 +1064,7 @@ describe('DropdownMenu', () => {
 
   describe('Context errors', () => {
     it('should throw error when DropdownMenuTrigger is used outside DropdownMenu', () => {
-      const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
+      const consoleSpy = vi.spyOn(console, 'error').mockImplementation();
 
       expect(() => {
         render(<DropdownMenuTrigger>Trigger</DropdownMenuTrigger>);
@@ -1074,7 +1074,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should throw error when DropdownMenuContent is used outside DropdownMenu', () => {
-      const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
+      const consoleSpy = vi.spyOn(console, 'error').mockImplementation();
 
       expect(() => {
         render(<DropdownMenuContent>Content</DropdownMenuContent>);
@@ -1084,7 +1084,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should throw error when DropdownMenuItem is used outside DropdownMenu', () => {
-      const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
+      const consoleSpy = vi.spyOn(console, 'error').mockImplementation();
 
       expect(() => {
         render(<DropdownMenuItem>Item</DropdownMenuItem>);
@@ -1094,7 +1094,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should throw error when DropdownMenuViewport is used outside DropdownMenuContent', () => {
-      const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
+      const consoleSpy = vi.spyOn(console, 'error').mockImplementation();
 
       expect(() => {
         render(<DropdownMenuViewport>Viewport</DropdownMenuViewport>);
@@ -1126,7 +1126,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should forward ref to the underlying element', () => {
-      const ref = jest.fn();
+      const ref = vi.fn();
       render(
         <DropdownMenu defaultOpen>
           <DropdownMenuTrigger>Open Menu</DropdownMenuTrigger>
@@ -1159,7 +1159,7 @@ describe('DropdownMenu', () => {
     });
 
     it('should scroll the highlighted item into view during keyboard navigation', async () => {
-      const scrollSpy = jest.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(() => {});
+      const scrollSpy = vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(() => {});
       const user = userEvent.setup();
       render(
         <DropdownMenu>
@@ -1188,7 +1188,7 @@ describe('DropdownMenu', () => {
       // Regression guard for the a11y footgun: items are focused with `preventScroll`,
       // so scroll-into-view must live in Content (not the optional Viewport) or an
       // unwrapped long menu becomes keyboard-inaccessible.
-      const scrollSpy = jest.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(() => {});
+      const scrollSpy = vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(() => {});
       const user = userEvent.setup();
       render(
         <DropdownMenu>
@@ -1213,6 +1213,6 @@ describe('DropdownMenu', () => {
   });
 
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 });

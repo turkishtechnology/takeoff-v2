@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "content",
   "summary": "Showing slides one step at a time with arrows and autoplay.",
+  "since": "0.8.0",
   "skillHint": "slides with arrows, indicators, autoplay"
 }

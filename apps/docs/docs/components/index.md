@@ -20,83 +20,83 @@ and accessibility guidance where the component owns interaction behavior.
 
 ## Actions & form controls
 
-| Component | Use it for |
-| --- | --- |
-| [Button](/docs/components/button) | Triggering actions with loading, toggle, and icon support. |
-| [Checkbox](/docs/components/checkbox) | Selecting multiple options or representing a mixed state. |
-| [ColorPicker](/docs/components/color-picker) | Picking a color by area, sliders, typed values, or presets. |
-| [CurrencyInput](/docs/components/currency-input) | Entering an amount of money with its currency. |
-| [Field](/docs/components/field) | Wiring labels, descriptions, validation, and control state. |
-| [Input](/docs/components/input) | Building text inputs with labels, affixes, icons, chips, and actions. |
-| [Label](/docs/components/label) | Labeling controls, sections, and compact metadata. |
-| [Listbox](/docs/components/listbox) | Picking one or several options from a list that stays on the page. |
-| [OtpInput](/docs/components/otp-input) | Entering a one-time code, one box per character. |
-| [PhoneInput](/docs/components/phone-input) | Entering a phone number with its country. |
-| [Radio](/docs/components/radio) | Choosing one option from a mutually exclusive set. |
-| [Rating](/docs/components/rating) | Picking a score from a row of stars, hearts, dots or numbers. |
-| [Select](/docs/components/select) | Choosing from a keyboard-accessible list with typeahead. |
-| [Slider](/docs/components/slider) | Picking a number or a range from a continuous scale. |
-| [SplitButton](/docs/components/split-button) | A main action joined to a menu of related actions. |
-| [Switch](/docs/components/switch) | Turning a single setting on or off. |
-| [TimePicker](/docs/components/time-picker) | Picking an hour and a minute for a form or a filter. |
-| [ToggleButtonGroup](/docs/components/toggle-button-group) | Switching views or toggling options from a row of buttons. |
-| [Upload](/docs/components/upload) | Selecting and validating files with browse, drag-and-drop, and a list. |
+| Component | Use it for | Since |
+| --- | --- | --- |
+| [Button](/docs/components/button) | Triggering actions with loading, toggle, and icon support. | 0.1.0 |
+| [Checkbox](/docs/components/checkbox) | Selecting multiple options or representing a mixed state. | 0.1.0 |
+| [ColorPicker](/docs/components/color-picker) | Picking a color by area, sliders, typed values, or presets. | 0.8.0 |
+| [CurrencyInput](/docs/components/currency-input) | Entering an amount of money with its currency. | 0.8.0 |
+| [Field](/docs/components/field) | Wiring labels, descriptions, validation, and control state. | 0.1.0 |
+| [Input](/docs/components/input) | Building text inputs with labels, affixes, icons, chips, and actions. | 0.1.0 |
+| [Label](/docs/components/label) | Labeling controls, sections, and compact metadata. | 0.2.0 |
+| [Listbox](/docs/components/listbox) | Picking one or several options from a list that stays on the page. | 0.9.0 |
+| [OtpInput](/docs/components/otp-input) | Entering a one-time code, one box per character. | 0.8.0 |
+| [PhoneInput](/docs/components/phone-input) | Entering a phone number with its country. | 0.8.0 |
+| [Radio](/docs/components/radio) | Choosing one option from a mutually exclusive set. | 0.1.0 |
+| [Rating](/docs/components/rating) | Picking a score from a row of stars, hearts, dots or numbers. | 0.8.0 |
+| [Select](/docs/components/select) | Choosing from a keyboard-accessible list with typeahead. | 0.1.0 |
+| [Slider](/docs/components/slider) | Picking a number or a range from a continuous scale. | 0.3.0 |
+| [SplitButton](/docs/components/split-button) | A main action joined to a menu of related actions. | 0.9.0 |
+| [Switch](/docs/components/switch) | Turning a single setting on or off. | 0.1.0 |
+| [TimePicker](/docs/components/time-picker) | Picking an hour and a minute for a form or a filter. | 0.8.0 |
+| [ToggleButtonGroup](/docs/components/toggle-button-group) | Switching views or toggling options from a row of buttons. | 0.8.0 |
+| [Upload](/docs/components/upload) | Selecting and validating files with browse, drag-and-drop, and a list. | 0.4.0 |
 
 ## Navigation & disclosure
 
-| Component | Use it for |
-| --- | --- |
-| [Accordion](/docs/components/accordion) | Organizing related details into collapsible sections. |
-| [Anchor](/docs/components/anchor) | Jumping between sections of a long page as it scrolls. |
-| [AppShell](/docs/components/app-shell) | Framing a page with a header, a sidebar and the main content. |
-| [Breadcrumb](/docs/components/breadcrumb) | Showing the current location within a hierarchy. |
-| [ContextMenu](/docs/components/context-menu) | Offering actions on right-click or long-press, at the pointer. |
-| [Dropdown](/docs/components/dropdown) | Presenting contextual action menus from a trigger. |
-| [Header](/docs/components/header) | The top app bar: brand, navigation, search and actions. |
-| [MegaMenu](/docs/components/mega-menu) | Site navigation whose items open large panels of grouped links. |
-| [Pagination](/docs/components/pagination) | Moving through pages of results with page size and jump. |
-| [Sidebar](/docs/components/sidebar) | Side navigation with groups, submenus and a collapsible rail. |
-| [Stepper](/docs/components/stepper) | Guiding users through a sequenced multi-step flow. |
-| [Tabs](/docs/components/tabs) | Switching between related panels without leaving the task. |
-| [TreeView](/docs/components/tree-view) | Browsing, selecting and checking items in a nested hierarchy. |
+| Component | Use it for | Since |
+| --- | --- | --- |
+| [Accordion](/docs/components/accordion) | Organizing related details into collapsible sections. | 0.1.0 |
+| [Anchor](/docs/components/anchor) | Jumping between sections of a long page as it scrolls. | 0.9.0 |
+| [AppShell](/docs/components/app-shell) | Framing a page with a header, a sidebar and the main content. | 0.9.0 |
+| [Breadcrumb](/docs/components/breadcrumb) | Showing the current location within a hierarchy. | 0.2.0 |
+| [ContextMenu](/docs/components/context-menu) | Offering actions on right-click or long-press, at the pointer. | 0.8.0 |
+| [Dropdown](/docs/components/dropdown) | Presenting contextual action menus from a trigger. | 0.3.0 |
+| [Header](/docs/components/header) | The top app bar: brand, navigation, search and actions. | 0.9.0 |
+| [MegaMenu](/docs/components/mega-menu) | Site navigation whose items open large panels of grouped links. | 0.9.0 |
+| [Pagination](/docs/components/pagination) | Moving through pages of results with page size and jump. | 0.8.0 |
+| [Sidebar](/docs/components/sidebar) | Side navigation with groups, submenus and a collapsible rail. | 0.9.0 |
+| [Stepper](/docs/components/stepper) | Guiding users through a sequenced multi-step flow. | 0.3.0 |
+| [Tabs](/docs/components/tabs) | Switching between related panels without leaving the task. | 0.2.0 |
+| [TreeView](/docs/components/tree-view) | Browsing, selecting and checking items in a nested hierarchy. | 0.9.0 |
 
 ## Feedback & status
 
-| Component | Use it for |
-| --- | --- |
-| [Alert](/docs/components/alert) | Presenting contextual success, warning, information, or danger messages. |
-| [Avatar](/docs/components/avatar) | Showing a person's picture or initials, status, and groups. |
-| [Badge](/docs/components/badge) | Displaying compact status, count, or category labels. |
-| [Chip](/docs/components/chip) | Representing filters, selections, and removable values. |
-| [EmptyState](/docs/components/empty-state) | Explaining an empty list or search and offering the next step. |
-| [FlightLoader](/docs/components/flight-loader) | Showing a branded loading card while a page or flow starts. |
-| [GlobeSpinner](/docs/components/globe-spinner) | Showing a branded circular loader with a short status text. |
-| [MeterGroup](/docs/components/meter-group) | Showing several values as segments of one bar, with a legend or cards. |
-| [Progress](/docs/components/progress) | Showing determinate task or process completion. |
-| [Sign](/docs/components/sign) | Marking a status or category with a compact icon in a coloured box. |
-| [Skeleton](/docs/components/skeleton) | Reserving layout while content is loading. |
-| [Spinner](/docs/components/spinner) | Communicating indeterminate loading work. |
-| [Toast](/docs/components/toast) | Showing transient confirmations, alerts, and background task updates. |
-| [Tooltip](/docs/components/tooltip) | Adding short contextual information on hover or focus. |
+| Component | Use it for | Since |
+| --- | --- | --- |
+| [Alert](/docs/components/alert) | Presenting contextual success, warning, information, or danger messages. | 0.2.0 |
+| [Avatar](/docs/components/avatar) | Showing a person's picture or initials, status, and groups. | 0.8.0 |
+| [Badge](/docs/components/badge) | Displaying compact status, count, or category labels. | 0.1.0 |
+| [Chip](/docs/components/chip) | Representing filters, selections, and removable values. | 0.2.0 |
+| [EmptyState](/docs/components/empty-state) | Explaining an empty list or search and offering the next step. | 0.8.0 |
+| [FlightLoader](/docs/components/flight-loader) | Showing a branded loading card while a page or flow starts. | 0.8.0 |
+| [GlobeSpinner](/docs/components/globe-spinner) | Showing a branded circular loader with a short status text. | 0.8.0 |
+| [MeterGroup](/docs/components/meter-group) | Showing several values as segments of one bar, with a legend or cards. | 0.9.0 |
+| [Progress](/docs/components/progress) | Showing determinate task or process completion. | 0.3.0 |
+| [Sign](/docs/components/sign) | Marking a status or category with a compact icon in a coloured box. | 0.9.0 |
+| [Skeleton](/docs/components/skeleton) | Reserving layout while content is loading. | 0.3.0 |
+| [Spinner](/docs/components/spinner) | Communicating indeterminate loading work. | 0.2.0 |
+| [Toast](/docs/components/toast) | Showing transient confirmations, alerts, and background task updates. | 0.2.0 |
+| [Tooltip](/docs/components/tooltip) | Adding short contextual information on hover or focus. | 0.1.0 |
 
 ## Content & overlays
 
-| Component | Use it for |
-| --- | --- |
-| [Calendar](/docs/components/calendar) | Picking a day, a date range, or several dates from a month grid. |
-| [Card](/docs/components/card) | Grouping related content, summaries, and actions. |
-| [Carousel](/docs/components/carousel) | Showing slides one step at a time with arrows and autoplay. |
-| [Chat](/docs/components/chat) | Messaging with read receipts, editing, and conversation lists. |
-| [Description](/docs/components/description) | Listing label/value pairs on detail pages, in one to four columns. |
-| [Dialog](/docs/components/dialog) | Handling focused forms, confirmations, and blocking decisions. |
-| [Divider](/docs/components/divider) | Separating content sections with an optional aligned label. |
-| [Drawer](/docs/components/drawer) | Showing navigation, filters, or details over the current page. |
-| [Onboarding](/docs/components/onboarding) | Walking users through a page with spotlight steps or centered cards. |
-| [Popconfirm](/docs/components/popconfirm) | Confirming an action in a small bubble next to its trigger. |
-| [Popover](/docs/components/popover) | Displaying additional content or actions in a floating panel. |
-| [Splitter](/docs/components/splitter) | Resizing side-by-side or stacked panels with drag handles. |
-| [Table](/docs/components/table) | Scanning, sorting, filtering, and paginating structured data. |
-| [Timeline](/docs/components/timeline) | Showing a sequence of events along a horizontal or vertical line. |
+| Component | Use it for | Since |
+| --- | --- | --- |
+| [Calendar](/docs/components/calendar) | Picking a day, a date range, or several dates from a month grid. | 0.5.0 |
+| [Card](/docs/components/card) | Grouping related content, summaries, and actions. | 0.2.0 |
+| [Carousel](/docs/components/carousel) | Showing slides one step at a time with arrows and autoplay. | 0.8.0 |
+| [Chat](/docs/components/chat) | Messaging with read receipts, editing, and conversation lists. | 0.7.0 |
+| [Description](/docs/components/description) | Listing label/value pairs on detail pages, in one to four columns. | 0.9.0 |
+| [Dialog](/docs/components/dialog) | Handling focused forms, confirmations, and blocking decisions. | 0.2.0 |
+| [Divider](/docs/components/divider) | Separating content sections with an optional aligned label. | 0.3.0 |
+| [Drawer](/docs/components/drawer) | Showing navigation, filters, or details over the current page. | 0.1.0 |
+| [Onboarding](/docs/components/onboarding) | Walking users through a page with spotlight steps or centered cards. | 0.9.0 |
+| [Popconfirm](/docs/components/popconfirm) | Confirming an action in a small bubble next to its trigger. | 0.9.0 |
+| [Popover](/docs/components/popover) | Displaying additional content or actions in a floating panel. | 0.1.0 |
+| [Splitter](/docs/components/splitter) | Resizing side-by-side or stacked panels with drag handles. | 0.9.0 |
+| [Table](/docs/components/table) | Scanning, sorting, filtering, and paginating structured data. | 0.2.0 |
+| [Timeline](/docs/components/timeline) | Showing a sequence of events along a horizontal or vertical line. | 0.8.0 |
 
 <!-- prettier-ignore-end -->
 

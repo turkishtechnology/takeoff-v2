@@ -1,17 +1,16 @@
 import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
 import { Dialog, DialogTrigger, DialogOverlay, DialogContent, DialogTitle, DialogDescription, DialogClose } from '../index';
 
 // Mock portal rendering for testing
-jest.mock('react-dom', () => ({
-  ...jest.requireActual('react-dom'),
+vi.mock('react-dom', async () => ({
+  ...(await vi.importActual<typeof import('react-dom')>('react-dom')),
   createPortal: (children: React.ReactNode) => children,
 }));
 
 // Extend Jest matchers
-expect.extend(toHaveNoViolations);
 
 // Test component setup
 const DialogTestComponent = ({
@@ -56,7 +55,7 @@ const AlertDialogTestComponent = () => (
 
 describe('Dialog Accessibility', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('ARIA Compliance', () => {
@@ -174,7 +173,7 @@ describe('Dialog Accessibility', () => {
 
     it('should close dialog with Escape key', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       render(<DialogTestComponent open={true} onOpenChange={onOpenChange} />);
 
       await waitFor(() => {
@@ -527,7 +526,7 @@ describe('Dialog Accessibility', () => {
 
     it('should properly announce open/close state changes', async () => {
       const user = userEvent.setup();
-      const onOpenChange = jest.fn();
+      const onOpenChange = vi.fn();
       render(<DialogTestComponent onOpenChange={onOpenChange} />);
 
       const trigger = screen.getByRole('button', { name: 'Open Dialog' });

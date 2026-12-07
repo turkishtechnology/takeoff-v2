@@ -5,7 +5,7 @@ import type { CheckboxRenderProps } from '../types';
 
 describe('Checkbox - Unit Tests', () => {
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('Rendering', () => {
@@ -93,7 +93,7 @@ describe('Checkbox - Unit Tests', () => {
 
     it('calls onChange when toggled in controlled mode', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(<Checkbox checked={false} onChange={handleChange} />);
       const checkbox = screen.getByRole('checkbox');
@@ -105,7 +105,7 @@ describe('Checkbox - Unit Tests', () => {
 
     it('does not change state internally when controlled', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(<Checkbox checked={false} onChange={handleChange} />);
       const checkbox = screen.getByRole('checkbox');
@@ -149,7 +149,7 @@ describe('Checkbox - Unit Tests', () => {
 
     it('calls onChange with new state in uncontrolled mode', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(<Checkbox defaultChecked={false} onChange={handleChange} />);
       const checkbox = screen.getByRole('checkbox');
@@ -165,7 +165,7 @@ describe('Checkbox - Unit Tests', () => {
   describe('Indeterminate State', () => {
     it('transitions from indeterminate to checked when clicked', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(<Checkbox checked="indeterminate" onChange={handleChange} />);
       const checkbox = screen.getByRole('checkbox');
@@ -186,7 +186,7 @@ describe('Checkbox - Unit Tests', () => {
 
     it('advances the uncontrolled state underneath the indeterminate prop on click', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       const { rerender } = render(<Checkbox indeterminate onChange={handleChange} />);
       const checkbox = screen.getByRole('checkbox');
@@ -212,7 +212,7 @@ describe('Checkbox - Unit Tests', () => {
 
     it('advances the uncontrolled state underneath the indeterminate prop on Space', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       const { rerender } = render(<Checkbox indeterminate onChange={handleChange} />);
       const checkbox = screen.getByRole('checkbox');
@@ -231,7 +231,7 @@ describe('Checkbox - Unit Tests', () => {
 
     it('layers indeterminate over a controlled checked value', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       const { rerender } = render(<Checkbox checked={false} indeterminate onChange={handleChange} />);
       const checkbox = screen.getByRole('checkbox');
@@ -286,7 +286,7 @@ describe('Checkbox - Unit Tests', () => {
 
     it('does not respond to clicks when disabled', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(<Checkbox disabled onChange={handleChange} />);
       const checkbox = screen.getByRole('checkbox');
@@ -299,7 +299,7 @@ describe('Checkbox - Unit Tests', () => {
 
     it('does not respond to keyboard when disabled', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(<Checkbox disabled onChange={handleChange} />);
       const checkbox = screen.getByRole('checkbox');
@@ -316,7 +316,7 @@ describe('Checkbox - Unit Tests', () => {
   describe('Read-only State', () => {
     it('does not change state when read-only', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(<Checkbox readOnly onChange={handleChange} />);
       const checkbox = screen.getByRole('checkbox');
@@ -348,7 +348,7 @@ describe('Checkbox - Unit Tests', () => {
   describe('Keyboard Interaction', () => {
     it('toggles state with Space key', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(<Checkbox onChange={handleChange} />);
       const checkbox = screen.getByRole('checkbox');
@@ -363,7 +363,7 @@ describe('Checkbox - Unit Tests', () => {
 
     it('does not toggle state with Enter key', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(<Checkbox onChange={handleChange} />);
       const checkbox = screen.getByRole('checkbox');
@@ -378,7 +378,7 @@ describe('Checkbox - Unit Tests', () => {
 
     it('calls custom onKeyDown handler', async () => {
       const user = userEvent.setup();
-      const handleKeyDown = jest.fn();
+      const handleKeyDown = vi.fn();
 
       render(<Checkbox onKeyDown={handleKeyDown} />);
       const checkbox = screen.getByRole('checkbox');
@@ -408,8 +408,8 @@ describe('Checkbox - Unit Tests', () => {
 
     it('calls focus and blur handlers', async () => {
       const user = userEvent.setup();
-      const handleFocus = jest.fn();
-      const handleBlur = jest.fn();
+      const handleFocus = vi.fn();
+      const handleBlur = vi.fn();
 
       render(<Checkbox onFocus={handleFocus} onBlur={handleBlur} />);
 
@@ -455,7 +455,7 @@ describe('Checkbox - Unit Tests', () => {
 
     it('calls custom onClick handler', async () => {
       const user = userEvent.setup();
-      const handleClick = jest.fn();
+      const handleClick = vi.fn();
 
       render(<Checkbox onClick={handleClick} />);
       const checkbox = screen.getByRole('checkbox');
@@ -543,7 +543,7 @@ describe('Checkbox - Unit Tests', () => {
   describe('Render Props', () => {
     it('provides correct state to render prop children', async () => {
       const user = userEvent.setup();
-      const renderFn = jest.fn((_props: CheckboxRenderProps) => <span>Render prop content</span>);
+      const renderFn = vi.fn((_props: CheckboxRenderProps) => <span>Render prop content</span>);
 
       render(<Checkbox disabled>{renderFn}</Checkbox>);
 
@@ -578,7 +578,7 @@ describe('Checkbox - Unit Tests', () => {
 
     it('updates render props on interaction', async () => {
       const user = userEvent.setup();
-      const renderFn = jest.fn((_props: CheckboxRenderProps) => <span>Render prop content</span>);
+      const renderFn = vi.fn((_props: CheckboxRenderProps) => <span>Render prop content</span>);
 
       render(<Checkbox>{renderFn}</Checkbox>);
       const checkbox = screen.getByRole('checkbox');
@@ -597,7 +597,7 @@ describe('Checkbox - Unit Tests', () => {
     });
 
     it('provides setChecked function that updates state', async () => {
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
       let setCheckedFn: ((checked: boolean | 'indeterminate') => void) | undefined;
 
       render(
@@ -624,7 +624,7 @@ describe('Checkbox - Unit Tests', () => {
   describe('Edge Cases', () => {
     it('handles rapid state changes', async () => {
       const user = userEvent.setup();
-      const handleChange = jest.fn();
+      const handleChange = vi.fn();
 
       render(<Checkbox onChange={handleChange} />);
       const checkbox = screen.getByRole('checkbox');

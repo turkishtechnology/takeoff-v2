@@ -1,8 +1,6 @@
 import { render } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
+import { axe } from 'vitest-axe';
 import { Pagination, PaginationEllipsis, PaginationItem, PaginationNext, PaginationPrevious } from '../index';
-
-expect.extend(toHaveNoViolations);
 
 const Example = ({ disabled }: { disabled?: boolean }) => (
   <Pagination pageCount={10} defaultPage={6} disabled={disabled}>
