@@ -25,5 +25,6 @@ main navigation, search and icon actions.
 `HeaderNavLink` / `HeaderMenuToggle` primitive (also at
 `@turkish-technology/spar/header`): the menu's controlled or uncontrolled open
 state, `aria-expanded` / `aria-controls`, Escape closing the menu and returning
-focus to the toggle, and a link press closing an open menu.
-`@takeoff-design/tokens` ships the `tk-header` recipe.
+focus to the toggle, and a link press closing an open menu (router links that
+call `preventDefault()` included). `@takeoff-design/tokens` ships the
+`tk-header` recipe.

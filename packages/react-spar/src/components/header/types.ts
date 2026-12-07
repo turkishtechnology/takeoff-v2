@@ -147,7 +147,7 @@ export type HeaderNavLinkProps<T extends ElementType = 'a'> = PolymorphicProps<
     // Spar HeaderNavLink surface: the current-page flag (`aria-current="page"`
     // and `data-active`). The anchor's own props (`href`, `onClick`, …) pass
     // through as native attributes; Spar closes the open menu after the
-    // consumer `onClick` unless it called `preventDefault()`.
+    // consumer `onClick`, also when it called `preventDefault()` (router links).
     Pick<SparHeaderNavLinkProps, 'active'>
 >;
 
