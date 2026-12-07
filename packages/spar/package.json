@@ -138,6 +138,11 @@
       "import": "./dist/splitter.mjs",
       "require": "./dist/splitter.cjs"
     },
+    "./stepper": {
+      "types": "./dist/stepper.d.ts",
+      "import": "./dist/stepper.mjs",
+      "require": "./dist/stepper.cjs"
+    },
     "./switch": {
       "types": "./dist/switch.d.ts",
       "import": "./dist/switch.mjs",
@@ -251,6 +256,9 @@
       ],
       "splitter": [
         "./dist/splitter.d.ts"
+      ],
+      "stepper": [
+        "./dist/stepper.d.ts"
       ],
       "switch": [
         "./dist/switch.d.ts"

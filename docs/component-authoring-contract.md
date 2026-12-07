@@ -117,7 +117,7 @@ contract section (the `Behavior owner` row) and in `base.ts` with
 | Domain state           | The state is product-specific and is not a reusable headless pattern. Spar ships no domain data or domain logic.                                             | Chat, Upload, TimePicker, ColorPicker, AppShell         |
 | State bridge over Spar | Spar owns the interaction (e.g. the mask engine); the wrapper only converts values or holds controlled state with a real React reason.                       | PhoneInput, CurrencyInput, Input.Chips                  |
 | Single control         | One focusable control's activation keys (Enter / Space, Delete / Backspace), with no compound state or registry.                                             | Chip                                                    |
-| Pending upstream       | A reusable headless pattern that belongs in Spar but has no primitive yet. Allowed only until the primitive lands; then the parts migrate to Inherited.      | Stepper, Slider (migration planned)                     |
+| Pending upstream       | A reusable headless pattern that belongs in Spar but has no primitive yet. Allowed only until the primitive lands; then the parts migrate to Inherited.      | Slider (migration planned). Stepper moved to Spar.      |
 
 Rules:
 

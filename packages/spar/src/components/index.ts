@@ -25,6 +25,7 @@ export * from './Radio';
 export * from './Select';
 export * from './Sidebar';
 export * from './Splitter';
+export * from './Stepper';
 export * from './Switch';
 export * from './Tabs';
 export * from './Toast';
