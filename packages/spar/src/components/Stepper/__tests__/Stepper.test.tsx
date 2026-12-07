@@ -35,8 +35,8 @@ describe('Stepper', () => {
   });
 
   it('selects a step on press (uncontrolled) and reports it', async () => {
-    const onActiveChange = jest.fn();
-    const onStepClick = jest.fn();
+    const onActiveChange = vi.fn();
+    const onStepClick = vi.fn();
     render(<Example onActiveChange={onActiveChange} onStepClick={onStepClick} />);
     await userEvent.click(trigger('Payment'));
     expect(onStepClick).toHaveBeenCalledWith({ index: 2, status: 'inactive' });
@@ -45,8 +45,8 @@ describe('Stepper', () => {
   });
 
   it('re-emits onStepClick for the active step without changing it', async () => {
-    const onActiveChange = jest.fn();
-    const onStepClick = jest.fn();
+    const onActiveChange = vi.fn();
+    const onStepClick = vi.fn();
     render(<Example onActiveChange={onActiveChange} onStepClick={onStepClick} />);
     await userEvent.click(trigger('Cart'));
     expect(onStepClick).toHaveBeenCalledWith({ index: 0, status: 'active' });
@@ -54,17 +54,17 @@ describe('Stepper', () => {
   });
 
   it('only reports in controlled mode, and keeps the mode fixed', async () => {
-    const onActiveChange = jest.fn();
+    const onActiveChange = vi.fn();
     const { rerender } = render(<Example active={0} onActiveChange={onActiveChange} />);
     await userEvent.click(trigger('Address'));
     expect(onActiveChange).toHaveBeenCalledWith(1);
     expect(trigger('Cart')).toHaveAttribute('aria-current', 'step');
-    rerender(<Example active={undefined} onActiveChange={onActiveChange} />);
+    rerender(<Example {...({ active: undefined } as Partial<StepperProps>)} onActiveChange={onActiveChange} />);
     expect(trigger('Cart')).toHaveAttribute('aria-current', 'step');
   });
 
   it('gates linear progression on the active step', async () => {
-    const onActiveChange = jest.fn();
+    const onActiveChange = vi.fn();
     render(<Example linear defaultActive={1} onActiveChange={onActiveChange} steps={[{ label: 'Cart' }, { label: 'Address', error: true }, { label: 'Payment' }]} />);
     expect(trigger('Payment')).toHaveAttribute('aria-disabled', 'true');
     await userEvent.click(trigger('Payment'));
@@ -81,7 +81,7 @@ describe('Stepper', () => {
   });
 
   it('disables a disabled step and removes a non-clickable one from the tab order', async () => {
-    const onStepClick = jest.fn();
+    const onStepClick = vi.fn();
     render(<Example onStepClick={onStepClick} steps={[{ label: 'Cart' }, { label: 'Address', disabled: true }, { label: 'Payment', isClickable: false }]} />);
     expect(trigger('Address')).toBeDisabled();
     expect(trigger('Payment')).toHaveAttribute('tabindex', '-1');
@@ -98,7 +98,7 @@ describe('Stepper', () => {
   });
 
   it('locks the trigger type and lets a press handler cancel selection', async () => {
-    const onActiveChange = jest.fn();
+    const onActiveChange = vi.fn();
     render(
       <Stepper onActiveChange={onActiveChange}>
         <Stepper.Item>
@@ -178,7 +178,7 @@ describe('Stepper', () => {
   });
 
   it('does not count text nodes as steps', async () => {
-    const onStepClick = jest.fn();
+    const onStepClick = vi.fn();
     render(
       <Stepper onStepClick={onStepClick}>
         text
@@ -214,7 +214,7 @@ describe('Stepper', () => {
   });
 
   it('throws outside a Stepper', () => {
-    jest.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<Stepper.Item>x</Stepper.Item>)).toThrow('Stepper components must be used within a Stepper');
     expect(() =>
       render(
@@ -223,6 +223,6 @@ describe('Stepper', () => {
         </Stepper>,
       ),
     ).toThrow('Stepper.Trigger and Stepper.Description must be used within a Stepper.Item');
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });

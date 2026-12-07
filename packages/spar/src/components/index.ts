@@ -24,6 +24,7 @@ export * from './Popover';
 export * from './Radio';
 export * from './Select';
 export * from './Sidebar';
+export * from './Slider';
 export * from './Splitter';
 export * from './Stepper';
 export * from './Switch';
