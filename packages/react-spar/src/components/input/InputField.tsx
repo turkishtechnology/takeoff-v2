@@ -1,5 +1,5 @@
 import { useCallback, useEffect, type ChangeEvent, type ElementType, type FormEvent, type Ref, type RefObject } from 'react';
-import { InputField as SparInputField, type InputFieldProps as SparInputFieldProps, type MaskChangeMeta } from '@turkish-technology/spar';
+import { InputField as SparInputField, type MaskChangeMeta } from '@turkish-technology/spar';
 
 import { composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
@@ -81,7 +81,7 @@ export const InputField = <T extends ElementType = 'input'>(props: InputFieldPro
 
   return (
     <SparInputField
-      {...(spar as unknown as SparInputFieldProps)}
+      {...spar}
       as={as}
       type={renderedType}
       onInput={handleInput}
