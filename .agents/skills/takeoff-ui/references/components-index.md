@@ -19,23 +19,27 @@ and accessibility guidance where the component owns interaction behavior.
 | [Radio](/docs/components/radio)                           | Choosing one option from a mutually exclusive set.                    |
 | [Rating](/docs/components/rating)                         | Picking a score from a row of stars, hearts, dots or numbers.         |
 | [Select](/docs/components/select)                         | Choosing from a keyboard-accessible list with typeahead.              |
+| [SplitButton](/docs/components/split-button)              | A main action joined to a menu of related actions.                    |
 | [Switch](/docs/components/switch)                         | Turning a single setting on or off.                                   |
 | [TimePicker](/docs/components/time-picker)                | Picking an hour and a minute for a form or a filter.                  |
 | [ToggleButtonGroup](/docs/components/toggle-button-group) | Switching views or toggling options from a row of buttons.            |
 
 ## Navigation & disclosure
 
-| Component                                    | Use it for                                                     |
-| -------------------------------------------- | -------------------------------------------------------------- |
-| [Accordion](/docs/components/accordion)      | Organizing related details into collapsible sections.          |
-| [AppShell](/docs/components/app-shell)       | Framing a page with a header, a sidebar and the main content.  |
-| [Breadcrumb](/docs/components/breadcrumb)    | Showing the current location within a hierarchy.               |
-| [ContextMenu](/docs/components/context-menu) | Offering actions on right-click or long-press, at the pointer. |
-| [Dropdown](/docs/components/dropdown)        | Presenting a keyboard-accessible menu of contextual actions.   |
-| [Header](/docs/components/header)            | The top app bar: brand, navigation, search and actions.        |
-| [Pagination](/docs/components/pagination)    | Moving through pages of results with page size and jump.       |
-| [Stepper](/docs/components/stepper)          | Showing and navigating progress through an ordered workflow.   |
-| [Tabs](/docs/components/tabs)                | Switching between related panels without leaving the task.     |
+| Component                                    | Use it for                                                      |
+| -------------------------------------------- | --------------------------------------------------------------- |
+| [Accordion](/docs/components/accordion)      | Organizing related details into collapsible sections.           |
+| [Anchor](/docs/components/anchor)            | Jumping between sections of a long page as it scrolls.          |
+| [AppShell](/docs/components/app-shell)       | Framing a page with a header, a sidebar and the main content.   |
+| [Breadcrumb](/docs/components/breadcrumb)    | Showing the current location within a hierarchy.                |
+| [ContextMenu](/docs/components/context-menu) | Offering actions on right-click or long-press, at the pointer.  |
+| [Dropdown](/docs/components/dropdown)        | Presenting a keyboard-accessible menu of contextual actions.    |
+| [Header](/docs/components/header)            | The top app bar: brand, navigation, search and actions.         |
+| [MegaMenu](/docs/components/mega-menu)       | Site navigation whose items open large panels of grouped links. |
+| [Pagination](/docs/components/pagination)    | Moving through pages of results with page size and jump.        |
+| [Stepper](/docs/components/stepper)          | Showing and navigating progress through an ordered workflow.    |
+| [Tabs](/docs/components/tabs)                | Switching between related panels without leaving the task.      |
+| [TreeView](/docs/components/tree-view)       | Browsing, selecting and checking items in a nested hierarchy.   |
 
 ## Feedback & status
 
@@ -54,16 +58,18 @@ and accessibility guidance where the component owns interaction behavior.
 
 ## Content & overlays
 
-| Component                             | Use it for                                                        |
-| ------------------------------------- | ----------------------------------------------------------------- |
-| [Card](/docs/components/card)         | Grouping related content, summaries, and actions.                 |
-| [Carousel](/docs/components/carousel) | Showing slides one step at a time with arrows and autoplay.       |
-| [Dialog](/docs/components/dialog)     | Handling focused forms, confirmations, and blocking decisions.    |
-| [Divider](/docs/components/divider)   | Separating related content sections or item groups.               |
-| [Drawer](/docs/components/drawer)     | Showing navigation, filters, or details over the current page.    |
-| [Popover](/docs/components/popover)   | Displaying additional content or actions in a floating panel.     |
-| [Table](/docs/components/table)       | Presenting sortable, filterable, selectable tabular data.         |
-| [Timeline](/docs/components/timeline) | Showing a sequence of events along a horizontal or vertical line. |
+| Component                                 | Use it for                                                           |
+| ----------------------------------------- | -------------------------------------------------------------------- |
+| [Card](/docs/components/card)             | Grouping related content, summaries, and actions.                    |
+| [Carousel](/docs/components/carousel)     | Showing slides one step at a time with arrows and autoplay.          |
+| [Dialog](/docs/components/dialog)         | Handling focused forms, confirmations, and blocking decisions.       |
+| [Divider](/docs/components/divider)       | Separating related content sections or item groups.                  |
+| [Drawer](/docs/components/drawer)         | Showing navigation, filters, or details over the current page.       |
+| [Onboarding](/docs/components/onboarding) | Walking users through a page with spotlight steps or centered cards. |
+| [Popconfirm](/docs/components/popconfirm) | Confirming an action in a small bubble next to its trigger.          |
+| [Popover](/docs/components/popover)       | Displaying additional content or actions in a floating panel.        |
+| [Table](/docs/components/table)           | Presenting sortable, filterable, selectable tabular data.            |
+| [Timeline](/docs/components/timeline)     | Showing a sequence of events along a horizontal or vertical line.    |
 
 Start with [Composition & styling](/docs/foundations/composition-styling) to
 learn the shared compound, slot, and customization model.
