@@ -12,7 +12,7 @@ import { render as renderPlain, renderWithProvider as render, screen, within } f
 import { Table } from './Table';
 import { TableBody } from './TableBody';
 import { resetTableDevWarnings } from './devWarnings';
-import { getExportRows } from './helpers';
+import { getExportRows } from './columns';
 import { formatLabel } from '../../utils';
 import type { TableColumnDef, TableLabels, TableSlot } from './types';
 
