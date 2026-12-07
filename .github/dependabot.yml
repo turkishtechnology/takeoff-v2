@@ -2,30 +2,46 @@
 # GitHub itself opens the update PRs, so nothing leaves the GitHub boundary.
 #
 # Replaces the Renovate/Mend setup (rejected to avoid granting a third party
-# access to a private company repo). Auto-merge is intentionally NOT configured
-# here — Dependabot config can't auto-merge, and this repo has no branch
-# protection to gate it on anyway. Updates land as reviewable PRs.
+# access to a private company repo). Auto-merge is intentionally NOT set up:
+# every update lands as a reviewable PR, approved and merged by hand under the
+# develop branch protection (required `ci`, strict up-to-date, 1 approval).
 #
-# Labels (dependencies, spar) already exist in the repo via the labels-sync
-# workflow, so they apply rather than silently no-op'ing.
+# Shape of a week:
+# - one `weekly` PR with every patch/minor npm update (dev and production);
+# - one PR per dependency for each major update (majors are left ungrouped);
+# - one PR for GitHub Actions updates.
+# Because develop requires branches to be up to date, every extra PR costs an
+# extra CI cycle and a lockfile rebase, so fewer PRs land faster.
+#
+# Changesets: the `Changeset Check` workflow lets a Dependabot PR through
+# without a changeset when it only bumps devDependencies or private packages
+# (root, apps/*, infra). When it bumps a runtime dependency of a published
+# package, push a short `patch` changeset to the Dependabot branch.
+#
+# Labels (dependencies, spar, area:ci) already exist in the repo via the
+# labels-sync workflow, so they apply rather than silently no-op'ing.
 
 version: 2
 
 updates:
-  # ── npm (pnpm) across the workspace root + every package/app ───────────────
-  # `directories` (glob) covers the root manifest and each workspace member so
-  # transitive workspace deps are surfaced too.
+  # ── npm (pnpm) across the whole workspace ──────────────────────────────────
+  # The root directory is enough: Dependabot reads pnpm-workspace.yaml and
+  # updates every member's package.json plus the single pnpm-lock.yaml in one
+  # PR. Listing each member under `directories` as well made Dependabot open the
+  # same grouped update twice (e.g. #329/#332 and #330/#331, December 2026).
   - package-ecosystem: "npm"
-    directories:
-      - "/"
-      - "/packages/*"
-      - "/apps/*"
-      - "/infra"
+    directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
       time: "06:00"
       timezone: "Europe/Istanbul"
+    # Wait before proposing a fresh release: most broken or compromised
+    # releases are caught and yanked within days. Security updates ignore this.
+    cooldown:
+      default-days: 7
+      semver-patch-days: 3
+      semver-major-days: 14
     open-pull-requests-limit: 8
     labels:
       - "dependencies"
@@ -83,25 +99,19 @@ updates:
       spar-primitives:
         patterns:
           - "@turkish-technology/*"
-      # Group routine tooling devDeps (eslint, prettier, husky, tsup, vitest…)
-      # so they don't each open a separate PR.
-      dev-tooling:
-        dependency-type: "development"
+      # Every other patch/minor update, development and production alike, in
+      # one PR: a single lockfile delta and a single CI cycle a week.
+      weekly:
+        update-types:
+          - "minor"
+          - "patch"
         patterns:
           - "*"
         exclude-patterns:
           - "@turkish-technology/*"
-      # Group all remaining production deps (three, react-hook-form, zod…) into
-      # one PR. Ungrouped prod bumps each open a separate PR that touches
-      # pnpm-lock.yaml, so they collide with each other and with the base branch
-      # the moment one lands. Collapsing them into a single PR means a single
-      # lockfile delta and a single merge — no cross-PR lockfile conflicts.
-      production-deps:
-        dependency-type: "production"
-        patterns:
-          - "*"
-        exclude-patterns:
-          - "@turkish-technology/*"
+      # Majors match no group on purpose: Dependabot opens one PR per
+      # dependency for them, so a breaking upgrade is reviewed on its own and
+      # never blocks the routine updates.
 
   # ── GitHub Actions used in .github/workflows ──────────────────────────────
   - package-ecosystem: "github-actions"
@@ -111,6 +121,8 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "Europe/Istanbul"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
@@ -120,3 +132,8 @@ updates:
       include: "scope"
     reviewers:
       - "harun-demir"
+    groups:
+      # All action bumps in one PR.
+      github-actions:
+        patterns:
+          - "*"

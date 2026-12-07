@@ -74,6 +74,24 @@ This commits a `.changeset/<random>.md` with no body. Changesets consumes it the
 next time a Version Packages PR is opened. Prefer the label when you can — it
 leaves no trace in the repo.
 
+### Dependabot PRs
+
+Dependabot PRs need neither the label nor an empty changeset when they only bump
+devDependencies or private packages (root, `apps/*`, `infra`): the
+`changeset-check` workflow sees that through
+`tools/check-dependabot-release-impact.mjs` and passes. When a Dependabot PR
+bumps a `dependencies` / `peerDependencies` / `optionalDependencies` entry of a
+published package, consumers install the new version, so push a `patch`
+changeset for that package to the Dependabot branch, e.g.:
+
+```md
+---
+'@takeoff-ui/react-spar': patch
+---
+
+Update `libphonenumber-js` from 1.13.17 to 1.13.18.
+```
+
 ## What NOT to do
 
 - Don't write changeset summaries from commit message subjects — write them for

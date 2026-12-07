@@ -8,16 +8,28 @@ name: Changeset Check
 # whole purpose is to *consume* changesets, so they will never carry one of
 # their own. The bot's PRs always come from a branch named
 # "changeset-release/<base>".
+#
+# Dependabot PRs need a changeset only when they change what a published
+# package installs (its dependencies / peerDependencies / optionalDependencies).
+# devDependency, root, apps/* and infra bumps pass without one; see
+# tools/check-dependabot-release-impact.mjs. When a runtime bump does need one,
+# push a short `patch` changeset to the Dependabot branch.
 
 on:
   pull_request:
     branches: [develop, main]
     types: [opened, synchronize, reopened, labeled, unlabeled]
+  # The merge queue needs every required check to report on its temporary
+  # branch. The changeset was already checked on the PR, and a merge_group
+  # event has no PR labels or base_ref, so the job is skipped there; a skipped
+  # job counts as passing for a required check.
+  merge_group:
 
 jobs:
   check:
     runs-on: ubuntu-latest
     if: |
+      github.event_name == 'pull_request' &&
       !contains(github.event.pull_request.labels.*.name, 'release:none') &&
       !startsWith(github.head_ref, 'changeset-release/')
     steps:
@@ -32,7 +44,14 @@ jobs:
           node-version-file: ".nvmrc"
           cache: pnpm
 
+      - name: Check whether the Dependabot bump reaches consumers
+        id: dependabot
+        if: github.event.pull_request.user.login == 'dependabot[bot]'
+        run: node tools/check-dependabot-release-impact.mjs origin/${{ github.base_ref }}
+
       - run: pnpm install --frozen-lockfile
+        if: steps.dependabot.outputs.needs-changeset != 'false'
 
       - name: Verify changeset is present
+        if: steps.dependabot.outputs.needs-changeset != 'false'
         run: pnpm changeset status --since=origin/${{ github.base_ref }}
