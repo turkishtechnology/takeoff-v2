@@ -3,13 +3,14 @@ name: PR Labeler
 # Auto-applies area:* labels based on which files a PR touches (see
 # .github/labeler.yml). Triage only — nothing is blocked on these labels.
 #
-# Runs on pull_request_target so it has write access to label PRs from forks.
-# SECURITY: pull_request_target runs with a write-scoped token against the BASE
-# ref's workflow. actions/labeler does NOT check out or execute PR head code, so
-# this is safe. Never add a step here that checks out / runs PR head code.
+# Runs on pull_request, not pull_request_target: GitHub now restricts
+# pull_request_target on public repositories by default, and every run here
+# failed at startup. The pull_request token can label PRs opened from branches
+# of this repository; PRs from forks get a read-only token and stay unlabeled,
+# which is fine because nothing is blocked on these labels.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
