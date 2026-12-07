@@ -19,11 +19,17 @@ on:
   pull_request:
     branches: [develop, main]
     types: [opened, synchronize, reopened, labeled, unlabeled]
+  # The merge queue needs every required check to report on its temporary
+  # branch. The changeset was already checked on the PR, and a merge_group
+  # event has no PR labels or base_ref, so the job is skipped there; a skipped
+  # job counts as passing for a required check.
+  merge_group:
 
 jobs:
   check:
     runs-on: ubuntu-latest
     if: |
+      github.event_name == 'pull_request' &&
       !contains(github.event.pull_request.labels.*.name, 'release:none') &&
       !startsWith(github.head_ref, 'changeset-release/')
     steps:
