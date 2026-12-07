@@ -1,0 +1,249 @@
+---
+title: MegaMenu
+description:
+  Headless mega menu — site navigation whose items open large panels, following
+  the WAI-ARIA disclosure navigation pattern with hover intent and arrow keys.
+---
+
+import React from 'react';
+import LiveCode from '@site/src/components/headless/LiveCode';
+import { MegaMenu } from '@turkish-technology/spar';
+
+# MegaMenu
+
+Site navigation whose top-level items open large panels of links. `MegaMenu`
+owns which panel is open (one at a time), `MegaMenu.Trigger` is the button that
+opens its item's panel, `MegaMenu.Content` is that panel and `MegaMenu.Link` is
+a link in it or at the top level. It follows the WAI-ARIA disclosure navigation
+pattern, not `role="menu"`: triggers are buttons, links are links, and Tab moves
+through them as usual. Layout, panel positioning and styling are yours.
+
+## Live Demo
+
+<LiveCode
+  code={`<nav aria-label='Main'>
+  <MegaMenu className='mm-demo' openOn='click'>
+    <MegaMenu.List className='mm-demo-list'>
+      <MegaMenu.Item value='travel'>
+        <MegaMenu.Trigger className='mm-demo-trigger'>Plan & travel</MegaMenu.Trigger>
+        <MegaMenu.Content className='mm-demo-panel'>
+          <MegaMenu.Link href='#' className='mm-demo-link'>Book a flight</MegaMenu.Link>
+          <MegaMenu.Link href='#' className='mm-demo-link'>Manage booking</MegaMenu.Link>
+          <MegaMenu.Link href='#' className='mm-demo-link'>Check in</MegaMenu.Link>
+        </MegaMenu.Content>
+      </MegaMenu.Item>
+      <MegaMenu.Item value='miles'>
+        <MegaMenu.Trigger className='mm-demo-trigger'>Miles</MegaMenu.Trigger>
+        <MegaMenu.Content className='mm-demo-panel'>
+          <MegaMenu.Link href='#' className='mm-demo-link'>Earn miles</MegaMenu.Link>
+          <MegaMenu.Link href='#' className='mm-demo-link'>Spend miles</MegaMenu.Link>
+        </MegaMenu.Content>
+      </MegaMenu.Item>
+      <MegaMenu.Item value='help'>
+        <MegaMenu.Link href='#' active className='mm-demo-link'>Help</MegaMenu.Link>
+      </MegaMenu.Item>
+    </MegaMenu.List>
+  </MegaMenu>
+</nav>`}
+  cssCode={`.mm-demo { position: relative; width: 480px; font-size: 14px; padding-bottom: 160px; }
+
+.mm-demo-list { display: flex; gap: 4px; margin: 0; padding: 0; list-style:
+none; }
+
+.mm-demo-trigger, .mm-demo-list > li > .mm-demo-link { padding: 6px 10px;
+border: none; border-radius: 6px; background: none; color: inherit; font:
+inherit; cursor: pointer; text-decoration: none; }
+
+.mm-demo-trigger[aria-expanded='true'] { background: rgba(0, 0, 0, 0.06); }
+
+.mm-demo-panel { position: absolute; top: 40px; left: 0; right: 0; display:
+grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 16px; border:
+1px solid #e1e4ea; border-radius: 12px; }
+
+.mm-demo-link { color: inherit; text-decoration: none; white-space: nowrap; }
+
+.mm-demo-link[aria-current='page'] { font-weight: 600; }
+
+[data-theme='dark'] .mm-demo-trigger[aria-expanded='true'] { background:
+rgba(255, 255, 255, 0.08); }`} />
+
+## Features
+
+- ✅ WAI-ARIA disclosure navigation: triggers are buttons with `aria-expanded`
+  and `aria-controls`; each panel is named by its trigger
+- ✅ One panel open at a time; controlled or uncontrolled
+- ✅ `openOn="hover"` (default) with hover intent: `openDelay` before opening,
+  `closeDelay` grace after leaving, instant switching between open panels; touch
+  and pen never open on hover
+- ✅ Arrow keys, Home and End move between top-level triggers and links;
+  ArrowDown (ArrowRight when vertical) opens a panel and focuses its first link
+- ✅ Escape closes the open panel and refocuses its trigger; it calls
+  `preventDefault()`, so a surrounding `Header` keeps its menu open
+- ✅ Closes on an outside press, on focus leaving the menu and on a link press
+- ✅ Inside a `Header`, a link press also closes the header's collapsed menu
+- ✅ `MegaMenu.Tab`: a `Tabs` trigger that a resting mouse pointer also selects,
+  for a category sidebar inside a panel
+- ✅ Polymorphic parts (`as`) for router links
+
+## Import
+
+```tsx
+import { MegaMenu } from '@turkish-technology/spar';
+```
+
+## Anatomy
+
+```tsx
+<MegaMenu.Root>
+  <MegaMenu.List>
+    <MegaMenu.Item>
+      <MegaMenu.Trigger />
+      <MegaMenu.Content>
+        <MegaMenu.Link />
+      </MegaMenu.Content>
+    </MegaMenu.Item>
+    <MegaMenu.Item>
+      <MegaMenu.Link />
+    </MegaMenu.Item>
+  </MegaMenu.List>
+</MegaMenu.Root>
+```
+
+## Code Examples
+
+### Controlled, opening on click
+
+```tsx
+function SiteMenu() {
+  const [open, setOpen] = React.useState('');
+
+  return (
+    <MegaMenu openOn="click" value={open} onValueChange={setOpen}>
+      <MegaMenu.List>
+        <MegaMenu.Item value="products">
+          <MegaMenu.Trigger>Products</MegaMenu.Trigger>
+          <MegaMenu.Content>
+            <MegaMenu.Link href="/flights">Flights</MegaMenu.Link>
+          </MegaMenu.Content>
+        </MegaMenu.Item>
+      </MegaMenu.List>
+    </MegaMenu>
+  );
+}
+```
+
+### Category sidebar in a panel
+
+```tsx
+<MegaMenu.Content>
+  <Tabs defaultValue="flights" orientation="vertical">
+    <Tabs.List aria-label="Categories">
+      <MegaMenu.Tab value="flights">Flights</MegaMenu.Tab>
+      <MegaMenu.Tab value="extras">Extras</MegaMenu.Tab>
+    </Tabs.List>
+    <Tabs.Content value="flights">
+      <MegaMenu.Link href="/book">Book a flight</MegaMenu.Link>
+    </Tabs.Content>
+    <Tabs.Content value="extras">
+      <MegaMenu.Link href="/seats">Seat selection</MegaMenu.Link>
+    </Tabs.Content>
+  </Tabs>
+</MegaMenu.Content>
+```
+
+## API Reference
+
+### MegaMenu / MegaMenu.Root
+
+#### Props
+
+| Name            | Type                         | Default        | Description                                         |
+| --------------- | ---------------------------- | -------------- | --------------------------------------------------- |
+| `as?`           | `React.ElementType`          | `'div'`        | Element type to render                              |
+| `id?`           | `string`                     | generated      | Base id for trigger and panel ids                   |
+| `value?`        | `string`                     | `undefined`    | Controlled open item; `''` closes every panel       |
+| `defaultValue?` | `string`                     | `''`           | Initially open item for uncontrolled usage          |
+| `openOn?`       | `'hover' \| 'click'`         | `'hover'`      | Whether a resting mouse pointer opens a panel       |
+| `openDelay?`    | `number`                     | `150`          | Hover intent in ms before a panel opens             |
+| `closeDelay?`   | `number`                     | `300`          | Ms after the pointer leaves before the panel closes |
+| `orientation?`  | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction of the list and its arrow keys            |
+| `disabled?`     | `boolean`                    | `false`        | Disables every trigger                              |
+
+#### Events
+
+| Name             | Parameters      | Description                | When Triggered                                                   |
+| ---------------- | --------------- | -------------------------- | ---------------------------------------------------------------- |
+| `onValueChange?` | `value: string` | Reports the next open item | Trigger press or hover, Escape, outside press, focus out, a link |
+
+#### HTML Attributes
+
+| Attribute          | Value                    | Purpose                |
+| ------------------ | ------------------------ | ---------------------- |
+| `data-state`       | `open \| closed`         | Whether any panel open |
+| `data-orientation` | `horizontal \| vertical` | Mirrors `orientation`  |
+| `data-disabled`    | present when `disabled`  | Whole menu disabled    |
+
+### MegaMenu.List
+
+A `<ul>`. Arrow keys, Home and End move focus between the top-level triggers and
+links, wrapping at the ends and skipping disabled ones. Emits
+`data-orientation`.
+
+### MegaMenu.Item
+
+| Name        | Type                | Default | Description                 |
+| ----------- | ------------------- | ------- | --------------------------- |
+| `as?`       | `React.ElementType` | `'li'`  | Element type to render      |
+| `value`     | `string`            | —       | Unique value of the item    |
+| `disabled?` | `boolean`           | `false` | Disables the item's trigger |
+
+Emits `data-state` (`open` | `closed`).
+
+### MegaMenu.Trigger
+
+A `<button>`. Children may be a function of `{ isOpen }`.
+
+| Attribute       | Value            | Purpose                    |
+| --------------- | ---------------- | -------------------------- |
+| `aria-expanded` | `true \| false`  | Whether its panel is open  |
+| `aria-controls` | panel id         | Set while the panel exists |
+| `data-state`    | `open \| closed` | Whether its panel is open  |
+
+A consumer `onClick` / `onKeyDown` runs first; `event.preventDefault()` in it
+skips the default behavior.
+
+### MegaMenu.Content
+
+The panel, rendered only while open. `forceMount` keeps it in the DOM (with
+`hidden`) while closed. Named by its trigger through `aria-labelledby`; emits
+`data-state`.
+
+### MegaMenu.Link
+
+| Name        | Type                | Default | Description                                               |
+| ----------- | ------------------- | ------- | --------------------------------------------------------- |
+| `as?`       | `React.ElementType` | `'a'`   | Element type to render (e.g. a router `Link`)             |
+| `active?`   | `boolean`           | `false` | Sets `aria-current="page"` (a passed `aria-current` wins) |
+| `disabled?` | `boolean`           | `false` | Drops `href` and sets `aria-disabled`                     |
+
+Pressing it closes the open panel, and the collapsed menu of a surrounding
+`Header`. A consumer `onClick` runs first; `event.preventDefault()` in it keeps
+them open. Emits `data-active` and `data-disabled`.
+
+### MegaMenu.Tab
+
+A `Tabs.Trigger` for use inside a `Tabs` in a panel. A mouse pointer resting on
+it selects it, so categories switch on hover; keyboard and click work as in
+`Tabs`.
+
+## Keyboard Interactions
+
+| Key                     | Action                                                                        |
+| ----------------------- | ----------------------------------------------------------------------------- |
+| `Enter` / `Space`       | Toggles the trigger's panel                                                   |
+| `ArrowDown`             | Opens the panel and focuses its first link (horizontal); next item (vertical) |
+| `ArrowRight`            | Next item (horizontal); opens the panel (vertical)                            |
+| `ArrowLeft` / `ArrowUp` | Previous item (horizontal / vertical)                                         |
+| `Home` / `End`          | First / last item                                                             |
+| `Escape`                | Closes the open panel and focuses its trigger                                 |
+| `Tab`                   | Moves through triggers and the open panel's links; leaving the menu closes it |

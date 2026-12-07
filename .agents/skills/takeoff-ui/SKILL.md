@@ -101,17 +101,21 @@ swatches) · `takeoff-currency-input` (amount with a currency picker) ·
 `takeoff-input` · `takeoff-label` · `takeoff-otp-input` (one-time code, one box
 per character) · `takeoff-phone-input` (phone number with a country picker) ·
 `takeoff-radio` · `takeoff-rating` · `takeoff-select` · `takeoff-slider` ·
+`takeoff-split-button` (main action joined to a menu of related actions) ·
 `takeoff-switch` · `takeoff-time-picker` (inline time panel: unit columns or a
 dial) · `takeoff-toggle-button-group` · `takeoff-upload` (file control: browse
 trigger, dropzone, per-file list) · `takeoff-field` (form-field wrapper: label,
 description, and error context for nested controls)
 
-**Navigation & disclosure:** `takeoff-accordion` · `takeoff-breadcrumb` ·
+**Navigation & disclosure:** `takeoff-accordion` · `takeoff-anchor` (in-page
+table of contents that follows the scroll) · `takeoff-breadcrumb` ·
 `takeoff-context-menu` (right-click / long-press menu at the pointer) ·
 `takeoff-dropdown` · `takeoff-header` (top app bar: brand, nav links, search,
-actions; collapses to a menu) · `takeoff-pagination` · `takeoff-sidebar`
-(app-shell side navigation: groups, submenus, collapsible rail) ·
-`takeoff-stepper` · `takeoff-tabs`
+actions; collapses to a menu) · `takeoff-mega-menu` (nav whose items open large
+panels: grouped links, category sidebar, cards) · `takeoff-pagination` ·
+`takeoff-sidebar` (app-shell side navigation: groups, submenus, collapsible
+rail) · `takeoff-stepper` · `takeoff-tabs` · `takeoff-tree-view` (hierarchical
+list: expand/collapse, selection, cascading checkboxes, lazy children)
 
 **Feedback & status:** `takeoff-alert` · `takeoff-avatar` (picture with
 initials/icon fallback, status badge, `+N` group) · `takeoff-badge` ·
@@ -125,7 +129,9 @@ content is missing) · `takeoff-progress` · `takeoff-skeleton` ·
 multiple) · `takeoff-card` · `takeoff-carousel` (slides with arrows, indicators,
 autoplay) · `takeoff-chat` (messaging: conversation log, read receipts, timed
 edit/delete, conversation list) · `takeoff-dialog` · `takeoff-divider` ·
-`takeoff-drawer` · `takeoff-popover` · `takeoff-table` · `takeoff-timeline`
+`takeoff-drawer` · `takeoff-onboarding` (product tour: spotlight steps over a
+dimmed page, or centered cards) · `takeoff-popconfirm` (confirm bubble with
+async confirm) · `takeoff-popover` · `takeoff-table` · `takeoff-timeline`
 (read-only event sequence along a line)
 
 ## Patterns → composition skills
