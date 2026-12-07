@@ -81,13 +81,16 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm build
-
+      # No build here: most develop pushes only open/update the Version Packages
+      # PR, which needs no dist. The packages are built right before publishing
+      # (publish command below) so only the publish path pays for it. The docs
+      # site is not published to npm, so it is not built here; deploy-docs
+      # builds it.
       # Either opens the Version Packages PR or publishes when that PR merges.
       - id: changesets
         uses: changesets/action@v1
         with:
-          publish: pnpm release
+          publish: pnpm release:publish
           version: pnpm changeset version
           commit: "chore: version packages"
           title: "chore: version packages"

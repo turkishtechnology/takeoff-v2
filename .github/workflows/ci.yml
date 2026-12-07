@@ -15,40 +15,29 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Turbo local cache lives in the workspace so actions/cache can persist it.
+  TURBO_CACHE_DIR: .turbo/cache
+
 jobs:
-  ci:
+  # Independent jobs run in parallel; the required `ci` check at the bottom
+  # aggregates them, so branch protection keeps requiring just `ci` + `check`.
+
+  lint:
+    name: Lint and validate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
         with:
-          fetch-depth: 0
-
-      - uses: pnpm/action-setup@v6
-
-      - uses: actions/setup-node@v7
-        with:
-          # Single source of truth for Node — matches the release workflow so a
-          # green CI can't hide a publish-time Node mismatch.
-          node-version-file: ".nvmrc"
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
+          turbo-cache-key: lint
 
       # spar and react-spar must load the same React. Two copies in the lockfile
       # (even two patch versions) make every spar hook throw "Invalid hook call"
       # in react-spar's tests. Fail here instead, with the fix in the message.
       - name: Validate the lockfile is deduped (run `pnpm dedupe` to fix)
         run: pnpm dedupe --check
-
-      # react-spar resolves @turkish-technology/spar through the workspace, and
-      # its types, tests and the docs API tables read spar's built dist. Build
-      # that one package first; everything after this stays pure validation.
-      - name: Build spar (react-spar reads its dist)
-        run: pnpm turbo build --filter=@turkish-technology/spar
-
-      # ── Pure validation boundaries: no codegen, no other package builds ───
-      - name: Validate types (pure tsc --noEmit)
-        run: pnpm turbo check-types
 
       - name: Validate lint (pure eslint)
         run: pnpm turbo lint
@@ -86,6 +75,12 @@ jobs:
       # newer @takeoff-icons version than the changelog covers.
       - name: Validate the icons changelog covers the installed version
         run: pnpm --filter docs gen:icons-changelog:check
+
+  links:
+    name: Markdown links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
 
       - name: Validate markdown link integrity
         uses: lycheeverse/lychee-action@v2
@@ -132,10 +127,40 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # Unit tests are pure too: react-spar tests read source directly, and the
-      # tokens build-tokens test runs its own build in beforeAll — neither needs
-      # `turbo build` first. react-spar runs with coverage so the thresholds in
-      # its vitest.config.ts fail the job when coverage regresses.
+  typecheck:
+    name: Type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+        with:
+          turbo-cache-key: typecheck
+
+      # react-spar resolves @turkish-technology/spar through the workspace, and
+      # its types read spar's built dist. Build that one package first.
+      - name: Build spar (react-spar reads its dist)
+        run: pnpm turbo build --filter=@turkish-technology/spar
+
+      - name: Validate types (pure tsc --noEmit)
+        run: pnpm turbo check-types
+
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+        with:
+          turbo-cache-key: test
+
+      # react-spar tests read spar's built dist.
+      - name: Build spar (react-spar reads its dist)
+        run: pnpm turbo build --filter=@turkish-technology/spar
+
+      # react-spar runs with coverage so the thresholds in its vitest.config.ts
+      # fail the job when coverage regresses.
       - name: Unit tests (react-spar, with coverage thresholds)
         run: pnpm --filter @takeoff-ui/react-spar test:coverage
 
@@ -150,6 +175,38 @@ jobs:
       - name: Unit tests (infra)
         run: pnpm --filter infra test
 
-      # ── Build runs codegen + package + site as preparation steps ──────────
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+        with:
+          turbo-cache-key: build
+
+      # Build runs codegen + package + site as preparation steps.
       - name: Build (packages + docs site)
         run: pnpm turbo build
+
+  # The one check branch protection requires. It stays green only when every
+  # job above succeeded: `if: always()` makes it run (and fail) even when a
+  # needed job failed, was cancelled or was skipped, instead of being skipped,
+  # which a required check would treat as passing.
+  ci:
+    name: ci
+    needs: [lint, links, typecheck, test, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: All CI jobs succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "needs results: $RESULTS"
+          for r in $RESULTS; do
+            if [ "$r" != "success" ]; then
+              echo "::error::a CI job did not succeed ($r)"
+              exit 1
+            fi
+          done
