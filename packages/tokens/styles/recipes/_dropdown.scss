@@ -175,3 +175,44 @@
     fill: var(--border-light);
   }
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 150. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-dropdown-trigger {
+    @include dropdown-trigger;
+  }
+
+  .tk-dropdown-content {
+    @include dropdown-content;
+  }
+
+  .tk-dropdown-viewport {
+    @include dropdown-viewport;
+  }
+
+  .tk-dropdown-item {
+    @include dropdown-item;
+  }
+
+  .tk-dropdown-group {
+    @include dropdown-group;
+  }
+
+  .tk-dropdown-label {
+    @include dropdown-label;
+  }
+
+  .tk-dropdown-separator {
+    @include dropdown-separator;
+  }
+
+  .tk-dropdown-arrow {
+    @include dropdown-arrow;
+  }
+}

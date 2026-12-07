@@ -665,3 +665,108 @@
   background-color: color-mix(in srgb, var(--static-light) 60%, transparent);
   z-index: 4;
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 580. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-table {
+    @include table;
+  }
+
+  .tk-table-viewport {
+    @include table-viewport;
+  }
+
+  .tk-table-table {
+    @include table-table;
+  }
+
+  .tk-table-header {
+    @include table-header;
+  }
+
+  .tk-table-header-row {
+    @include table-header-row;
+  }
+
+  .tk-table-header-cell {
+    @include table-header-cell;
+  }
+
+  .tk-table-header-content {
+    @include table-header-content;
+  }
+
+  .tk-table-header-label {
+    @include table-header-label;
+  }
+
+  .tk-table-sort-trigger {
+    @include table-sort-trigger;
+  }
+
+  .tk-table-sort-icon {
+    @include table-sort-icon;
+  }
+
+  .tk-table-resize-handle {
+    @include table-resize-handle;
+  }
+
+  .tk-table-body {
+    @include table-body;
+  }
+
+  .tk-table-row {
+    @include table-row;
+  }
+
+  .tk-table-cell {
+    @include table-cell;
+  }
+
+  .tk-table-selection-cell {
+    @include table-selection-cell;
+  }
+
+  .tk-table-expand-cell {
+    @include table-expand-cell;
+  }
+
+  .tk-table-expand-button {
+    @include table-expand-button;
+  }
+
+  .tk-table-expanded-row {
+    @include table-expanded-row;
+  }
+
+  .tk-table-filter-button {
+    @include table-filter-button;
+  }
+
+  .tk-table-filter-panel {
+    @include table-filter-panel;
+  }
+
+  .tk-table-filter-panel-body {
+    @include table-filter-panel-body;
+  }
+
+  .tk-table-pagination {
+    @include table-pagination;
+  }
+
+  .tk-table-empty {
+    @include table-empty;
+  }
+
+  .tk-table-loading {
+    @include table-loading;
+  }
+}

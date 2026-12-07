@@ -206,3 +206,30 @@
     }
   }
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 510. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  @include tooltip-keyframes;
+
+  .tk-tooltip-content {
+    @include tooltip-content;
+  }
+
+  .tk-tooltip-header {
+    @include tooltip-header;
+  }
+
+  .tk-tooltip-description {
+    @include tooltip-description;
+  }
+
+  .tk-tooltip-arrow {
+    @include tooltip-arrow;
+  }
+}

@@ -7,3 +7,4 @@ packages/spar/src/components/index.ts linguist-generated=true
 apps/docs/sidebars.components.ts linguist-generated=true
 .github/copilot-instructions.md linguist-generated=true
 packages/react-spar/agents/** linguist-generated=true
+packages/tokens/styles/_recipes.scss linguist-generated=true

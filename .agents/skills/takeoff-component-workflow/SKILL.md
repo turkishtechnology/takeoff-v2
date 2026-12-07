@@ -176,10 +176,11 @@ For takeoff-spar:
 5. Export only intended public surface.
 6. Register the component: add `component.json` (category, summary, optional
    skillHint; schema in `tools/registry/component.schema.json`) next to
-   `base.ts`, then run `pnpm gen`. Never hand-edit the shared lists it writes
-   (barrels, `slot-registry.ts`, Spar `exports`, docs sidebar and index,
-   `takeoff-ui` component map). See "Shared component lists are generated" in
-   the contract.
+   `base.ts`, give the tokens recipe a `@mixin styles` that emits its classes,
+   then run `pnpm gen`. Never hand-edit the shared lists it writes (barrels,
+   `slot-registry.ts`, Spar `exports`, docs sidebar and index, `takeoff-ui`
+   component map, `tokens/styles/_recipes.scss`). See "Shared component lists
+   are generated" in the contract.
 
 ### Forbidden by default
 

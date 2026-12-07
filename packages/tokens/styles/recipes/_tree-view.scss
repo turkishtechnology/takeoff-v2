@@ -300,3 +300,52 @@
     transform: rotate(360deg);
   }
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 360. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-tree-view {
+    @include tree-view;
+  }
+
+  .tk-tree-view-item {
+    @include tree-view-item;
+  }
+
+  .tk-tree-view-item-content {
+    @include tree-view-item-content;
+  }
+
+  .tk-tree-view-item-indicator {
+    @include tree-view-item-indicator;
+  }
+
+  .tk-tree-view-item-spinner {
+    @include tree-view-item-spinner;
+  }
+
+  .tk-tree-view-item-checkbox {
+    @include tree-view-item-checkbox;
+  }
+
+  .tk-tree-view-item-checkbox-icon {
+    @include tree-view-item-checkbox-icon;
+  }
+
+  .tk-tree-view-item-icon {
+    @include tree-view-item-icon;
+  }
+
+  .tk-tree-view-item-label {
+    @include tree-view-item-label;
+  }
+
+  .tk-tree-view-group {
+    @include tree-view-group;
+  }
+}
