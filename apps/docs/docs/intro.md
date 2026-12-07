@@ -21,6 +21,20 @@ side by side.
 pnpm add @takeoff-ui/react-spar @takeoff-design/tokens
 ```
 
+## Which package is for you
+
+This site covers the styled Takeoff components. The headless primitives have
+their own docs under [/headless](/headless).
+
+| You want…                                              | Use                        | Docs                                 |
+| ------------------------------------------------------ | -------------------------- | ------------------------------------ |
+| Ready-made, themed Takeoff components in React         | `@takeoff-ui/react-spar`   | this site                            |
+| The Takeoff design tokens and component CSS            | `@takeoff-design/tokens`   | [Theming](/docs/foundations/theming) |
+| Unstyled, accessible primitives to build your own look | `@turkish-technology/spar` | [Headless docs](/headless)           |
+
+`@takeoff-ui/react-spar` is built on `@turkish-technology/spar`; you do not need
+to install Spar separately to use the Takeoff components.
+
 ## Start Here
 
 - [Installation](/docs/installation) — add `@takeoff-ui/react-spar` to your
