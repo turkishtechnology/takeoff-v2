@@ -23,6 +23,7 @@ const sidebars: SidebarsConfig = {
         'components/accordion',
         'components/alert',
         'components/anchor',
+        'components/app-shell',
         'components/avatar',
         'components/badge',
         'components/breadcrumb',

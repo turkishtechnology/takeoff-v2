@@ -90,6 +90,7 @@ deciding whether the component is a migration target or a v2-only opportunity.
 | v2 component   | v1 mapping status                                    |
 | -------------- | ---------------------------------------------------- |
 | `Anchor`       | No v1 mapping recorded; inspect the component skill. |
+| `AppShell`     | No v1 mapping recorded; inspect the component skill. |
 | `Chat`         | No v1 mapping recorded; inspect the component skill. |
 | `ContextMenu`  | No v1 mapping recorded; inspect the component skill. |
 | `EmptyState`   | No v1 mapping recorded; inspect the component skill. |

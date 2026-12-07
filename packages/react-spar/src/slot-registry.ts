@@ -1,6 +1,7 @@
 import { AccordionBase, AccordionContentBase, AccordionHeaderBase, AccordionIndicatorBase, AccordionItemBase, AccordionTriggerBase } from './components/accordion/base';
 import { AlertActionsBase, AlertBase, AlertCloseBase, AlertContentBase, AlertDescriptionBase, AlertTitleBase } from './components/alert/base';
 import { AnchorBase, AnchorGroupBase, AnchorLinkBase } from './components/anchor/base';
+import { AppShellBase, AppShellHeaderBase, AppShellMainBase, AppShellSidebarBase, AppShellSidebarTriggerBase } from './components/app-shell/base';
 import { AvatarBadgeBase, AvatarBase, AvatarFallbackBase, AvatarGroupBase, AvatarImageBase } from './components/avatar/base';
 import { BadgeBase } from './components/badge/base';
 import { BreadcrumbBase, BreadcrumbItemBase, BreadcrumbLinkBase, BreadcrumbListBase, BreadcrumbPageBase, BreadcrumbSeparatorBase } from './components/breadcrumb/base';
@@ -272,6 +273,11 @@ export const slotClassRegistry = {
   anchor: { slots: AnchorBase.classes },
   anchorLink: { slots: AnchorLinkBase.classes },
   anchorGroup: { slots: AnchorGroupBase.classes },
+  appShell: { slots: AppShellBase.classes },
+  appShellHeader: { slots: AppShellHeaderBase.classes },
+  appShellSidebar: { slots: AppShellSidebarBase.classes },
+  appShellMain: { slots: AppShellMainBase.classes },
+  appShellSidebarTrigger: { slots: AppShellSidebarTriggerBase.classes },
   avatar: { slots: AvatarBase.classes },
   avatarImage: { slots: AvatarImageBase.classes },
   avatarFallback: { slots: AvatarFallbackBase.classes },

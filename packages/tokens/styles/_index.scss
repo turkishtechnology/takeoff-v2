@@ -5,6 +5,7 @@
 @use 'recipes/accordion';
 @use 'recipes/alert';
 @use 'recipes/anchor';
+@use 'recipes/app-shell';
 @use 'recipes/avatar';
 @use 'recipes/badge';
 @use 'recipes/breadcrumb';
@@ -125,6 +126,34 @@
 
 .tk-alert-close {
   @include alert.alert-close;
+}
+
+.tk-app-shell {
+  @include app-shell.app-shell;
+}
+
+.tk-app-shell-skip-link {
+  @include app-shell.app-shell-skip-link;
+}
+
+.tk-app-shell-header {
+  @include app-shell.app-shell-header;
+}
+
+.tk-app-shell-sidebar {
+  @include app-shell.app-shell-sidebar;
+}
+
+.tk-app-shell-main {
+  @include app-shell.app-shell-main;
+}
+
+.tk-app-shell-sidebar-trigger {
+  @include app-shell.app-shell-sidebar-trigger;
+}
+
+.tk-app-shell-drawer {
+  @include app-shell.app-shell-drawer;
 }
 
 .tk-toaster {

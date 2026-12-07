@@ -11,6 +11,7 @@ export {
   Accordion,
   Alert,
   Anchor,
+  AppShell,
   Avatar,
   Badge,
   Breadcrumb,

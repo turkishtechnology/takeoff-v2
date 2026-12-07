@@ -43,6 +43,7 @@ and accessibility guidance where the component owns interaction behavior.
 | ----------------------------------------- | ------------------------------------------------------------- |
 | [Accordion](/docs/components/accordion)   | Organizing related details into collapsible sections.         |
 | [Anchor](/docs/components/anchor)         | Jumping between sections of a long page as it scrolls.        |
+| [AppShell](/docs/components/app-shell)    | Framing a page with a header, a sidebar and the main content. |
 | [Breadcrumb](/docs/components/breadcrumb) | Showing the current location within a hierarchy.              |
 | [Pagination](/docs/components/pagination) | Moving through pages of results with page size and jump.      |
 | [Sidebar](/docs/components/sidebar)       | Side navigation with groups, submenus and a collapsible rail. |
