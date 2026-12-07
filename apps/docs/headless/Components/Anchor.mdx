@@ -1,0 +1,167 @@
+---
+title: Anchor
+description:
+  Headless in-page navigation — a navigation landmark whose links follow the
+  scroll position and scroll smoothly to their section.
+---
+
+import React from 'react';
+import LiveCode from '@site/src/components/headless/LiveCode';
+import { Anchor } from '@turkish-technology/spar';
+
+# Anchor
+
+A table of contents for the current page. `Anchor` renders a `<nav>`, watches a
+scroll container and reports which section is current (scroll spy);
+`Anchor.Link` points at a section with a fragment `href`, carries
+`aria-current="location"` while that section is current, and scrolls to it on
+press. List markup, indentation and the indicator are yours.
+
+## Live Demo
+
+<LiveCode
+  code={`<div className='anchor-demo'>
+  <div id='anchor-demo-scroll' className='anchor-demo-scroll'>
+    <section id='anchor-demo-one'><h4>Overview</h4></section>
+    <section id='anchor-demo-two'><h4>Baggage</h4></section>
+    <section id='anchor-demo-three'><h4>Seats</h4></section>
+    <section id='anchor-demo-four'><h4>Meals</h4></section>
+  </div>
+  <Anchor
+    aria-label='On this page'
+    className='anchor-demo-nav'
+    hashMode='none'
+    getContainer={() => document.getElementById('anchor-demo-scroll')}
+  >
+    <Anchor.Link href='#anchor-demo-one' className='anchor-demo-link'>Overview</Anchor.Link>
+    <Anchor.Link href='#anchor-demo-two' className='anchor-demo-link'>Baggage</Anchor.Link>
+    <Anchor.Link href='#anchor-demo-three' className='anchor-demo-link'>Seats</Anchor.Link>
+    <Anchor.Link href='#anchor-demo-four' className='anchor-demo-link'>Meals</Anchor.Link>
+  </Anchor>
+</div>`}
+cssCode={`.anchor-demo { display: flex; gap: 24px; font-size: 14px; }
+
+.anchor-demo-scroll { flex: 1; height: 200px; overflow-y: auto; border: 1px
+solid #e1e4ea; border-radius: 12px; padding: 0 16px; }
+
+.anchor-demo-scroll section { min-height: 180px; }
+
+.anchor-demo-nav { display: flex; flex-direction: column; gap: 2px; border-left:
+2px solid #e1e4ea; padding-left: 8px; }
+
+.anchor-demo-link { padding: 4px 8px; border-radius: 6px; color: inherit;
+text-decoration: none; }
+
+.anchor-demo-link[aria-current='location'] { background: rgba(0, 0, 0, 0.06);
+font-weight: 600; }
+
+[data-theme='dark'] .anchor-demo-link[aria-current='location'] { background:
+rgba(255, 255, 255, 0.08); }`} />
+
+## Features
+
+- ✅ `<nav>` landmark; the current link gets `aria-current="location"`
+- ✅ Scroll spy on the window or any scroll container, one measurement per frame
+- ✅ Activation line (`offset`) for sticky headers, with a `bounds` tolerance
+- ✅ The last section becomes current at the end of the container
+- ✅ Smooth scroll on press (instant under reduced motion), focus moves to the
+  section, and the hash is pushed, replaced or left alone
+- ✅ The pressed section stays current until the scroll settles
+- ✅ Controlled or uncontrolled current section
+- ✅ Polymorphic parts (`as`) for router links
+
+## Import
+
+```tsx
+import { Anchor } from '@turkish-technology/spar';
+```
+
+## Anatomy
+
+```tsx
+<Anchor.Root>
+  <Anchor.Link />
+</Anchor.Root>
+```
+
+Nest your own lists inside the root for sub-sections; the spy is flat, so every
+`Anchor.Link` takes part wherever it sits.
+
+## Code Examples
+
+### Under a sticky header
+
+```tsx
+<Anchor offset={64}>
+  <Anchor.Link href="#overview">Overview</Anchor.Link>
+  <Anchor.Link href="#baggage">Baggage</Anchor.Link>
+</Anchor>
+```
+
+### Controlled
+
+```tsx
+function Toc() {
+  const [section, setSection] = React.useState('');
+
+  return (
+    <Anchor value={section} onValueChange={setSection}>
+      <Anchor.Link href="#overview">Overview</Anchor.Link>
+      <Anchor.Link href="#baggage">Baggage</Anchor.Link>
+    </Anchor>
+  );
+}
+```
+
+### Scrolling from elsewhere
+
+`useAnchorContext()` exposes `scrollTo(href)` to any component inside the root,
+for example a "Next section" button.
+
+## API Reference
+
+### Anchor / Anchor.Root
+
+#### Props
+
+| Name              | Type                                  | Default        | Description                                                    |
+| ----------------- | ------------------------------------- | -------------- | -------------------------------------------------------------- |
+| `as?`             | `React.ElementType`                   | `'nav'`        | Element type to render                                         |
+| `value?`          | `string`                              | `undefined`    | Controlled `href` of the current section (`''` for none)       |
+| `defaultValue?`   | `string`                              | `''`           | Initial current section for uncontrolled usage                 |
+| `offset?`         | `number`                              | `0`            | Activation line in px from the container top; press target too |
+| `bounds?`         | `number`                              | `5`            | Tolerance in px below the activation line                      |
+| `getContainer?`   | `() => HTMLElement \| Window \| null` | `() => window` | Scroll container; keep it stable                               |
+| `scrollBehavior?` | `'smooth' \| 'auto'`                  | `'smooth'`     | Press scroll; `smooth` becomes `auto` under reduced motion     |
+| `hashMode?`       | `'push' \| 'replace' \| 'none'`       | `'push'`       | How a press writes the hash into the history                   |
+| `children?`       | `ReactNode`                           | —              | Links and your own list markup                                 |
+
+#### Events
+
+| Name             | Parameters      | Description                     | When Triggered                                  |
+| ---------------- | --------------- | ------------------------------- | ----------------------------------------------- |
+| `onValueChange?` | `value: string` | Reports the new current section | The spy crosses a section, or a link is pressed |
+
+### Anchor.Link
+
+| Name        | Type                | Default | Description                                            |
+| ----------- | ------------------- | ------- | ------------------------------------------------------ |
+| `as?`       | `React.ElementType` | `'a'`   | Element type to render (e.g. a router `Link`)          |
+| `href`      | `string`            | —       | `#id` of the section; other hrefs navigate as usual    |
+| `disabled?` | `boolean`           | `false` | Drops `href`, sets `aria-disabled` and `data-disabled` |
+
+A consumer `onClick` runs first; `event.preventDefault()` in it cancels the
+scroll. Modified clicks (new tab, new window) keep the browser's behavior.
+
+| Attribute       | Value      | Purpose                                                |
+| --------------- | ---------- | ------------------------------------------------------ |
+| `aria-current`  | `location` | Set while the section is current (a passed value wins) |
+| `data-active`   | present    | Set while the section is current                       |
+| `data-disabled` | present    | Set while `disabled`                                   |
+
+## Keyboard Interactions
+
+| Key     | Action                                               |
+| ------- | ---------------------------------------------------- |
+| `Tab`   | Moves through the links (disabled links are skipped) |
+| `Enter` | Scrolls to the section and moves focus to it         |
