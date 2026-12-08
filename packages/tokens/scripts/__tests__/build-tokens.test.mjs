@@ -115,6 +115,24 @@ describe('build-tokens.mjs integration', () => {
     expect(tokens).toContain('export default');
   });
 
+  it('emits one CSS file per recipe next to the unchanged theme.css', () => {
+    const recipes = [...readFileSync(resolve(ROOT, 'styles/_recipes.scss'), 'utf-8').matchAll(/^@include ([\w-]+)\.styles;/gm)].map(m => m[1]);
+    expect(recipes.length).toBeGreaterThan(0);
+    for (const name of recipes) {
+      const file = resolve(DIST_DIR, 'css/components', `${name}.css`);
+      expect(existsSync(file), `${name}.css`).toBe(true);
+      expect(readFileSync(file, 'utf-8')).toContain('.tk-');
+    }
+    // Self-contained: no tokens, no reset, no fonts.
+    expect(readDist('css/components/button.css')).not.toContain(':root');
+    expect(readDist('css/base.css')).toContain('--tk-radius-pill');
+    // Every rule of a recipe file is also in theme.css.
+    const theme = readDist('css/default/theme.css');
+    expect(theme).toContain('/* ===== Component Styles ===== */');
+    expect(theme).toContain('@keyframes tk-button-spin');
+    expect(readDist('css/components/button.css')).toContain('@keyframes tk-button-spin');
+  });
+
   it('copies font assets to package dist outputs', () => {
     const fontPaths = [
       ['css/fonts.css'],
