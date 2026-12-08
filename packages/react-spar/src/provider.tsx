@@ -1,21 +1,31 @@
-import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
+import { useContext, useEffect, useMemo, type ReactNode } from 'react';
 
 import type { ComponentName, ComponentThemeRegistry, ComponentsThemeMap } from './core';
+import { TakeoffSparContext } from './provider-context';
 import { isDevelopment } from './utils';
 
 export type ColorMode = 'light' | 'dark';
 
+/** Text direction written to `<html dir>`. */
+export type TextDirection = 'ltr' | 'rtl';
+
 export interface TakeoffSparProviderValue {
   colorMode: ColorMode;
   locale?: string;
+  /**
+   * Text direction of the app. When set, the top-level provider writes it to
+   * `<html dir>`, so the whole page — portalled content (Dialog, Popover,
+   * Select, …) included — lays out in that direction. Omitted, the document's
+   * own direction is left untouched and components follow whatever `dir` they
+   * inherit from the page.
+   */
+  dir?: TextDirection;
   components?: ComponentsThemeMap;
 }
 
 export interface ThemeValue {
   colorMode: ColorMode;
 }
-
-const TakeoffSparContext = createContext<TakeoffSparProviderValue | undefined>(undefined);
 
 interface DocumentAttributeHandle {
   release: () => void;
@@ -75,13 +85,22 @@ const documentLang = createDocumentAttribute(
   () => document.documentElement.removeAttribute('lang'),
 );
 
+const documentDir = createDocumentAttribute(
+  () => (document.documentElement.hasAttribute('dir') ? document.documentElement.dir : undefined),
+  value => {
+    document.documentElement.dir = value;
+  },
+  () => document.documentElement.removeAttribute('dir'),
+);
+
 export interface TakeoffSparProviderProps extends Partial<TakeoffSparProviderValue> {
   children: ReactNode;
 }
 
 /**
- * Top-level provider for Takeoff React components. Writes `data-theme` and
- * `lang` to `document.documentElement` so styling and language attributes
+ * Top-level provider for Takeoff React components. Writes `data-theme`, `lang`
+ * and (when `dir` is set) `dir` to `document.documentElement` so styling,
+ * language and text direction
  * propagate to portal-mounted descendants (Dialog, Popover, Tooltip, …) and
  * are picked up by global CSS selectors. The previous values are restored
  * once every provider has unmounted, whatever order they leave in.
@@ -98,7 +117,7 @@ export interface TakeoffSparProviderProps extends Partial<TakeoffSparProviderVal
  * script that reads stored preferences) to avoid a first-paint flash before
  * the provider's effect runs.
  */
-export const TakeoffSparProvider = ({ children, colorMode = 'light', locale, components }: TakeoffSparProviderProps) => {
+export const TakeoffSparProvider = ({ children, colorMode = 'light', locale, dir, components }: TakeoffSparProviderProps) => {
   const ownsDocument = useContext(TakeoffSparContext) === undefined;
 
   useEffect(() => {
@@ -111,7 +130,12 @@ export const TakeoffSparProvider = ({ children, colorMode = 'light', locale, com
     return documentLang.claim(locale).release;
   }, [locale, ownsDocument]);
 
-  const value = useMemo(() => ({ colorMode, locale, components }), [colorMode, locale, components]);
+  useEffect(() => {
+    if (!ownsDocument || !dir) return;
+    return documentDir.claim(dir).release;
+  }, [dir, ownsDocument]);
+
+  const value = useMemo(() => ({ colorMode, locale, dir, components }), [colorMode, locale, dir, components]);
 
   return <TakeoffSparContext.Provider value={value}>{children}</TakeoffSparContext.Provider>;
 };

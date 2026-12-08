@@ -127,6 +127,59 @@
     transform: translateX(-100%);
   }
 
+  // ─── Placement: end / start ──────────────────────────────────────
+  // The direction-relative pair: `end` is the right edge in a left-to-right
+  // page and the left edge in a right-to-left one; `start` is the opposite.
+  &[data-placement='end'] {
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 344px;
+    border-radius: 0;
+    border-start-start-radius: 8px;
+    border-end-start-radius: 8px;
+
+    .tk-drawer-header {
+      border-start-start-radius: var(--radius-m-base);
+    }
+
+    .tk-drawer-footer {
+      border-end-start-radius: var(--radius-m-base);
+    }
+  }
+
+  &[data-placement='end'][data-state='closed'] {
+    transform: translateX(100%);
+
+    &:dir(rtl) {
+      transform: translateX(-100%);
+    }
+  }
+
+  &[data-placement='start'] {
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 344px;
+    border-radius: 0;
+    border-start-end-radius: 8px;
+    border-end-end-radius: 8px;
+
+    .tk-drawer-header {
+      border-start-end-radius: var(--radius-m-base);
+    }
+
+    .tk-drawer-footer {
+      border-end-end-radius: var(--radius-m-base);
+    }
+  }
+
+  &[data-placement='start'][data-state='closed'] {
+    transform: translateX(-100%);
+
+    &:dir(rtl) {
+      transform: translateX(100%);
+    }
+  }
+
   // ─── Placement: top ──────────────────────────────────────────────
   &[data-placement='top'] {
     inset-block-start: 0;

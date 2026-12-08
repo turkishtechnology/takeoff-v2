@@ -1,13 +1,14 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { DayPicker, type ClassNames as DayPickerClassNames, type DayPickerProps } from 'react-day-picker';
 
 import { useSlots, composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
+import { useProviderDirection } from '../../provider-context';
 
 import { CalendarBase, calendarRangeClassNames } from './base';
 import { DEFAULT_HEADER_TYPE, DEFAULT_MODE, DEFAULT_SIZE, DEFAULT_VIEW } from './defaults';
 import { createEngineComponents, type CalendarViewState } from './engine-components';
-import { buildDisabledMatchers, isSameCalendarMonth, selectionAnchor } from './helpers';
+import { assignRef, buildDisabledMatchers, isSameCalendarMonth, selectionAnchor } from './helpers';
 import { ENGINE_CLASSNAME_RESET, SLOT_TO_UI, type SlotAttrsMap } from './slots';
 import type { CalendarDayRenderer, CalendarHeaderType, CalendarMode, CalendarProps, CalendarSize, CalendarSlot, CalendarValue, CalendarView } from './types';
 
@@ -26,6 +27,9 @@ type CalendarFlatProps = Omit<CalendarProps, 'mode' | 'value' | 'defaultValue' |
   max?: number;
   excludeDisabled?: boolean;
 };
+
+// `useLayoutEffect` warns on the server, where there is nothing to measure.
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /**
  * Calendar — a month grid built on `react-day-picker`.
@@ -212,8 +216,32 @@ export const Calendar = (props: CalendarProps) => {
 
   const attrsRef = useRef(slotAttrs);
   attrsRef.current = slotAttrs;
-  const refRef = useRef(ref);
-  refRef.current = ref;
+  // The engine takes the direction as a prop: it mirrors its own arrow keys
+  // and writes `dir` on the root from it. A page that is right-to-left through
+  // the provider or an inherited `dir` passes no such prop, so it is resolved
+  // here — the `dir` prop first, then the provider's, then the direction the
+  // root inherits. Only an inherited *rtl* is turned into a prop, so a
+  // left-to-right page renders exactly what it always did.
+  const providerDirection = useProviderDirection();
+  const rootNodeRef = useRef<HTMLDivElement | null>(null);
+  const [inheritsRtl, setInheritsRtl] = useState(false);
+  const explicitDirection = engine.dir ?? providerDirection;
+  useIsomorphicLayoutEffect(() => {
+    if (explicitDirection) return;
+    // Asked of the parent: the root's own direction would echo the `dir` this
+    // very effect causes to be written.
+    const parent = rootNodeRef.current?.parentElement;
+    if (parent) setInheritsRtl(getComputedStyle(parent).direction === 'rtl');
+  });
+  const direction = explicitDirection ?? (inheritsRtl ? 'rtl' : undefined);
+
+  const consumerRef = useRef(ref);
+  consumerRef.current = ref;
+  const trackRoot = useCallback((node: HTMLDivElement | null) => {
+    rootNodeRef.current = node;
+    assignRef(consumerRef.current, node);
+  }, []);
+  const refRef = useRef<typeof ref>(trackRoot);
   const renderDayRef = useRef<CalendarDayRenderer | undefined>(renderDay);
   renderDayRef.current = renderDay;
 
@@ -226,6 +254,7 @@ export const Calendar = (props: CalendarProps) => {
   // hence the cast, immediately after the props that vary by mode are assembled.
   const engineProps = {
     ...engine,
+    dir: direction,
     // A board belongs to the calendar, not to a month, so only one month is
     // displayed while one is open — the board would otherwise be repeated per
     // month, `id` and all. Mapped on the prop rather than by dropping the extra

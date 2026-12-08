@@ -247,7 +247,7 @@ describe('Drawer (compound)', () => {
       expect(getPanel()).toHaveAttribute('data-placement', 'right');
     });
 
-    it.each(['left', 'right', 'top', 'bottom'] as const)('reflects placement="%s" on the panel', placement => {
+    it.each(['left', 'right', 'top', 'bottom', 'start', 'end'] as const)('reflects placement="%s" on the panel', placement => {
       renderDrawer({ defaultOpen: true, placement });
 
       expect(getPanel()).toHaveAttribute('data-placement', placement);

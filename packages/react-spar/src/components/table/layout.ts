@@ -23,10 +23,18 @@ export interface StickyColumnPlacement {
 /** Resolved sticky placement per column key (only sticky columns are present). */
 export type StickyLayout = Map<string, StickyColumnPlacement>;
 
+/** Pinned to the edge the columns start from: `left`, or the direction-relative `start`. */
+const isLeadingSide = (side: TableStickySide | undefined): side is 'left' | 'start' => side === 'left' || side === 'start';
+
+/** Pinned to the edge the columns end at: `right`, or the direction-relative `end`. */
+const isTrailingSide = (side: TableStickySide | undefined): side is 'right' | 'end' => side === 'right' || side === 'end';
+
 /**
  * Compute each sticky column's edge offset. Left-pinned columns accumulate the
  * widths of preceding left-pinned columns; right-pinned columns accumulate the
- * widths of following right-pinned columns. The offset/z-index math owner is
+ * widths of following right-pinned columns. `start` and `end` are the same two
+ * groups, measured from the inline-start and inline-end edges instead, so they
+ * land on the right and left edges of a right-to-left table. The offset/z-index math owner is
  * the scroll-container part, per RFC §6.5 ("Zorunlu styling-contract uyarısı").
  *
  * **Constraint: pinned columns must be contiguous against their edge.** The
@@ -44,8 +52,8 @@ export const computeStickyLayout = (ordered: OrderedColumn[]): StickyLayout => {
 
   let leftOffset = 0;
   for (const column of ordered) {
-    if (column.side === 'left') {
-      layout.set(column.key, { side: 'left', offset: leftOffset });
+    if (isLeadingSide(column.side)) {
+      layout.set(column.key, { side: column.side, offset: leftOffset });
       leftOffset += column.width;
     }
   }
@@ -53,8 +61,8 @@ export const computeStickyLayout = (ordered: OrderedColumn[]): StickyLayout => {
   let rightOffset = 0;
   for (let i = ordered.length - 1; i >= 0; i -= 1) {
     const column = ordered[i];
-    if (column?.side === 'right') {
-      layout.set(column.key, { side: 'right', offset: rightOffset });
+    if (column && isTrailingSide(column.side)) {
+      layout.set(column.key, { side: column.side, offset: rightOffset });
       rightOffset += column.width;
     }
   }
@@ -72,8 +80,8 @@ const warnNonContiguousPinning = (ordered: OrderedColumn[]): void => {
   // later column may be left-pinned.
   let seenNonLeft = false;
   for (const column of ordered) {
-    if (column.side === 'left') {
-      if (seenNonLeft) return warnPinning('left');
+    if (isLeadingSide(column.side)) {
+      if (seenNonLeft) return warnPinning(column.side);
     } else {
       seenNonLeft = true;
     }
@@ -84,8 +92,8 @@ const warnNonContiguousPinning = (ordered: OrderedColumn[]): void => {
   let seenNonRight = false;
   for (let i = ordered.length - 1; i >= 0; i -= 1) {
     const column = ordered[i];
-    if (column?.side === 'right') {
-      if (seenNonRight) return warnPinning('right');
+    if (column && isTrailingSide(column.side)) {
+      if (seenNonRight) return warnPinning(column.side);
     } else {
       seenNonRight = true;
     }
@@ -110,8 +118,9 @@ const warnPinning = (side: TableStickySide): void => {
  */
 export const buildOrderedColumns = <TData>(table: TanStackTable<TData>, options: { hasSelection: boolean; hasExpansion: boolean }): OrderedColumn[] => {
   const leaf = table.getVisibleLeafColumns();
-  const hasLeftPinned = leaf.some(column => column.columnDef.meta?.sticky === 'left');
-  const utilitySide: TableStickySide | undefined = hasLeftPinned ? 'left' : undefined;
+  // The utility cells join the leading pins under the same value (`left` or
+  // `start`), so the whole group is offset from one edge.
+  const utilitySide: TableStickySide | undefined = leaf.map(column => column.columnDef.meta?.sticky).find(isLeadingSide);
 
   // Visual order is selection → expand → data; the layout and every render
   // part follow this ordering.
@@ -154,8 +163,10 @@ export const resolveStickyCell = (layout: StickyLayout, key: string, options: { 
   // directly trips the dts-rollup type worker on some `csstype` resolutions.
   const style: Record<string, string | number> = { position: 'sticky' };
   if (placement) {
-    if (placement.side === 'left') style.left = placement.offset;
-    else style.right = placement.offset;
+    // `left` / `right` are physical offsets; `start` / `end` follow the table's
+    // text direction.
+    const edge = { left: 'left', right: 'right', start: 'insetInlineStart', end: 'insetInlineEnd' }[placement.side];
+    style[edge] = placement.offset;
   }
   if (stickyHeaderActive) style.top = 0;
   style.zIndex = isStickyColumn && stickyHeaderActive ? 3 : stickyHeaderActive ? 2 : 1;
