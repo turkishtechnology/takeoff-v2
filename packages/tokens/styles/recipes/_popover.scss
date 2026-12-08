@@ -169,7 +169,7 @@
 }
 
 @mixin popover-header {
-  text-align: left;
+  text-align: start;
   font-weight: 400;
   font-size: var(--desktop-body-s-size, 0.75rem);
   font-style: normal;

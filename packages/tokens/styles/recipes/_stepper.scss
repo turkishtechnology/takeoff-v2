@@ -276,7 +276,7 @@
       }
 
       .tk-stepper-content {
-        text-align: right;
+        text-align: end;
         align-items: flex-end;
       }
     }
@@ -339,7 +339,7 @@
       .tk-stepper-rail {
         top: 7px;
         width: calc(100% - 16px - 2 * var(--stepper-items-rail-gap));
-        left: calc(40px + 16px + var(--stepper-items-rail-gap));
+        inset-inline-start: calc(40px + 16px + var(--stepper-items-rail-gap));
       }
 
       &[data-reverse] {
@@ -362,12 +362,12 @@
       .tk-stepper-rail {
         height: calc(100% - 16px - 2 * var(--stepper-items-rail-gap));
         top: calc(16px + var(--stepper-items-rail-gap));
-        left: 7px;
+        inset-inline-start: 7px;
       }
 
       &[data-reverse] .tk-stepper-rail {
-        right: 7px;
-        left: unset;
+        inset-inline-end: 7px;
+        inset-inline-start: unset;
       }
     }
   }
@@ -414,7 +414,7 @@
       .tk-stepper-rail {
         top: 11px;
         width: calc(100% - 24px - 2 * var(--stepper-items-rail-gap));
-        left: calc(40px + 24px + var(--stepper-items-rail-gap));
+        inset-inline-start: calc(40px + 24px + var(--stepper-items-rail-gap));
       }
 
       &[data-reverse] {
@@ -442,12 +442,12 @@
       .tk-stepper-rail {
         height: calc(100% - 24px - 2 * var(--stepper-items-rail-gap));
         top: calc(24px + var(--stepper-items-rail-gap));
-        left: 11px;
+        inset-inline-start: 11px;
       }
 
       &[data-reverse] .tk-stepper-rail {
-        right: 11px;
-        left: unset;
+        inset-inline-end: 11px;
+        inset-inline-start: unset;
       }
     }
   }
@@ -493,7 +493,7 @@
 
       .tk-stepper-rail {
         top: 15px;
-        left: calc(40px + 32px + var(--stepper-items-rail-gap));
+        inset-inline-start: calc(40px + 32px + var(--stepper-items-rail-gap));
         width: calc(100% - 32px - 2 * var(--stepper-items-rail-gap));
       }
 
@@ -522,12 +522,12 @@
       .tk-stepper-rail {
         height: calc(100% - 32px - 2 * var(--stepper-items-rail-gap));
         top: calc(32px + var(--stepper-items-rail-gap));
-        left: 15px;
+        inset-inline-start: 15px;
       }
 
       &[data-reverse] .tk-stepper-rail {
-        right: 15px;
-        left: unset;
+        inset-inline-end: 15px;
+        inset-inline-start: unset;
       }
     }
   }
@@ -574,7 +574,7 @@
       .tk-stepper-rail {
         top: 19px;
         width: calc(100% - 40px - 2 * var(--stepper-items-rail-gap));
-        left: calc(40px + 40px + var(--stepper-items-rail-gap));
+        inset-inline-start: calc(40px + 40px + var(--stepper-items-rail-gap));
       }
 
       &[data-reverse] {
@@ -602,12 +602,12 @@
       .tk-stepper-rail {
         height: calc(100% - 40px - 2 * var(--stepper-items-rail-gap));
         top: calc(40px + var(--stepper-items-rail-gap));
-        left: 19px;
+        inset-inline-start: 19px;
       }
 
       &[data-reverse] .tk-stepper-rail {
-        right: 19px;
-        left: unset;
+        inset-inline-end: 19px;
+        inset-inline-start: unset;
       }
     }
   }
@@ -691,46 +691,48 @@
         display: flex;
         width: 100%;
         gap: var(--stepper-segment-gap);
-        border-left: 2px solid var(--border-light);
-        transition: border-left-color 0.2s ease-in-out;
+        border-inline-start: 2px solid var(--border-light);
+        transition: border-inline-start-color 0.2s ease-in-out;
       }
 
       .tk-stepper-item[data-state='active'] .tk-stepper-trigger,
       .tk-stepper-item[data-state='completed']:not([data-error]):not([data-disabled]) .tk-stepper-trigger {
-        border-left-color: var(--primary-base);
+        border-inline-start-color: var(--primary-base);
       }
 
       .tk-stepper-item[data-error] .tk-stepper-trigger {
-        border-left-color: var(--states-danger-base);
+        border-inline-start-color: var(--states-danger-base);
       }
 
       .tk-stepper-indicator {
-        margin: 0 0 0 4px;
+        margin: 0;
+        margin-inline-start: 4px;
       }
 
       .tk-stepper-content {
-        margin-left: 4px;
+        margin-inline-start: 4px;
         min-height: 0;
       }
 
       &[data-reverse] {
         .tk-stepper-trigger {
           border: 0;
-          border-right: 2px solid var(--border-light);
-          transition: border-right-color 0.2s ease-in-out;
+          border-inline-end: 2px solid var(--border-light);
+          transition: border-inline-end-color 0.2s ease-in-out;
         }
 
         .tk-stepper-item[data-state='active'] .tk-stepper-trigger,
         .tk-stepper-item[data-state='completed']:not([data-error]):not([data-disabled]) .tk-stepper-trigger {
-          border-right-color: var(--primary-base);
+          border-inline-end-color: var(--primary-base);
         }
 
         .tk-stepper-item[data-error] .tk-stepper-trigger {
-          border-right-color: var(--states-danger-base);
+          border-inline-end-color: var(--states-danger-base);
         }
 
         .tk-stepper-indicator {
-          margin: 0 4px 0 0;
+          margin: 0;
+          margin-inline-end: 4px;
           align-self: flex-start;
         }
 

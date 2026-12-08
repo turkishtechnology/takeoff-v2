@@ -221,6 +221,11 @@ $stack-below: 768px; // primitives/shared/breakpoint.json › md
   // A vertical menu opens its panel to the side.
   .tk-mega-menu-list[data-orientation='vertical'] & {
     transform: rotate(-90deg);
+
+    // The panel opens toward the inline end, which is the left in RTL.
+    &:dir(rtl) {
+      transform: rotate(90deg);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -432,6 +437,11 @@ $stack-below: 768px; // primitives/shared/breakpoint.json › md
 
   .tk-mega-menu-tab[data-state='active'] & {
     visibility: visible;
+  }
+
+  // The chevron points at the panel, which sits toward the inline end.
+  &:dir(rtl) svg {
+    transform: scaleX(-1);
   }
 
   .tk-mega-menu-sidebar:is([data-variant='dark'], [data-variant='primary']) & {

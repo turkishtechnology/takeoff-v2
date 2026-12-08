@@ -271,6 +271,11 @@
 
   .tk-chat-back {
     display: none;
+
+    // "Back" points toward the inline start, which is the right in RTL.
+    &:dir(rtl) svg {
+      transform: scaleX(-1);
+    }
   }
 
   .tk-chat-title {
@@ -464,7 +469,8 @@
   }
 
   .tk-chat-message-author {
-    margin: 0 0 2px 12px;
+    margin: 0 0 2px;
+    margin-inline-start: 12px;
     color: var(--text-base);
     font-size: var(--desktop-body-2xs-size);
     line-height: var(--desktop-body-2xs-line-height);
@@ -616,7 +622,8 @@
     flex: none;
     gap: 4px;
     align-items: center;
-    padding: 4px 8px 4px 16px;
+    padding-block: 4px;
+    padding-inline: 16px 8px;
     border-bottom: 1px solid var(--border-light);
     // A quiet surface one step off the chat's own, in both themes
     // (`--background-base` is a mid grey, not a surface).
@@ -771,7 +778,8 @@
     display: flex;
     gap: 8px;
     align-items: center;
-    padding: 4px 4px 4px 12px;
+    padding-block: 4px;
+    padding-inline: 12px 4px;
     border-radius: var(--radius-l);
     background: var(--primary-lightest);
     font-size: var(--desktop-body-xs-size);

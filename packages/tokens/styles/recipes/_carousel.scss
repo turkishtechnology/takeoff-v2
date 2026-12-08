@@ -104,6 +104,12 @@ $indicator-room: var(--spacing-8xl);
     &:disabled {
       visibility: hidden;
     }
+
+    // The default chevrons point along the reading direction. Mirroring is a
+    // no-op for the vertical (up / down) pair.
+    &:dir(rtl) .tk-button-content svg {
+      transform: scaleX(-1);
+    }
   }
 
   // Distributed: arrows on the two sides, indicators along the bottom

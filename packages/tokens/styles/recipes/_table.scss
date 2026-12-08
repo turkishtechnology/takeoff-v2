@@ -48,7 +48,8 @@
       padding: var(--table-items-head-base-text-v-padding) var(--table-items-head-base-text-h-padding);
     }
     .tk-table-cell {
-      padding: var(--table-items-body-base-text-v-padding) 12px var(--table-items-body-base-text-v-padding) var(--table-items-body-base-text-h-padding);
+      padding-block: var(--table-items-body-base-text-v-padding);
+      padding-inline: var(--table-items-body-base-text-h-padding) 12px;
     }
 
     .tk-table-selection-cell,
@@ -63,7 +64,8 @@
     }
 
     .tk-table-cell {
-      padding: var(--table-items-body-small-text-v-padding) 12px var(--table-items-body-small-text-v-padding) var(--table-items-body-small-text-h-padding);
+      padding-block: var(--table-items-body-small-text-v-padding);
+      padding-inline: var(--table-items-body-small-text-h-padding) 12px;
     }
 
     .tk-table-selection-cell,
@@ -237,8 +239,8 @@
 // ---------------------------------------------------------------------------
 
 @mixin table-header {
-  border-top-left-radius: var(--radius-m-base);
-  border-top-right-radius: var(--radius-m-base);
+  border-start-start-radius: var(--radius-m-base);
+  border-start-end-radius: var(--radius-m-base);
   background-color: var(--background-lightest);
 }
 
@@ -502,6 +504,12 @@
   color: var(--icon-base);
   transition: background-color 0.15s ease-in-out;
 
+  // The collapsed chevron points toward the inline end (the open one points
+  // down, which mirroring leaves alone).
+  &:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+
   svg {
     width: 16px;
     height: 16px;
@@ -611,6 +619,11 @@
       height: 16px;
     }
 
+    // First / previous / next / last point along the reading direction.
+    > .tk-button:dir(rtl) .tk-button-content svg {
+      transform: scaleX(-1);
+    }
+
     > span {
       display: inline-flex;
       align-items: center;
@@ -639,6 +652,10 @@
     .tk-button .tk-button-content svg {
       width: 16px;
       height: 16px;
+    }
+
+    .tk-button:dir(rtl) .tk-button-content svg {
+      transform: scaleX(-1);
     }
   }
 }
