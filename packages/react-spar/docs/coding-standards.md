@@ -518,6 +518,10 @@ export { MyComponentCompound as MyComponent };
 - Every emitted class or `data-*` hook must have a real consumer in styling,
   semantics, or docs.
 - Avoid anonymous wrapper nodes that only add DOM weight.
+- Right-to-left support is a goal but is not yet verified. Prefer logical CSS
+  properties and avoid new physical `left` / `right` assumptions; see "Text
+  direction (RTL)" in the
+  [authoring contract](../../../docs/component-authoring-contract.md).
 
 ### DOM ownership
 

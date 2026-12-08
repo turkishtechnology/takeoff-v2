@@ -546,6 +546,31 @@ For naming, slot vocabulary, callback conventions, and the `composeRootAttrs` /
 `useSlots` API, see
 [Coding Standards](../packages/react-spar/docs/coding-standards.md).
 
+## Text direction (RTL)
+
+Right-to-left support is a goal for this library, but it is not yet verified or
+guaranteed. Only a few parts read the text direction today: Calendar,
+Table column resizing, and the Spar Carousel and Splitter. No component has had
+a full right-to-left review, so do not describe any component as RTL-ready in
+docs, API tables, or PR descriptions.
+
+Until that review happens, new code should not make the work larger:
+
+- Prefer logical CSS properties (`margin-inline-start`, `padding-inline-end`,
+  `inset-inline-start`, `border-start-start-radius`, `text-align: start`) over
+  physical `left` / `right` ones. Existing physical rules stay as they are.
+- Do not add new `left` / `right` assumptions in JS, such as reading
+  `getBoundingClientRect().left` for a start edge or mapping `ArrowLeft` to
+  "previous". When a component must read the direction, use the computed
+  `direction` of its own root, as Splitter and Table resizing do.
+- Directional icons (chevrons, arrows) that mean "forward" or "back" should be
+  able to mirror. Breadcrumb's `:dir(rtl)` rule is the pattern.
+- Do not add a `dir` prop or a direction provider as part of a component change.
+  How direction is supplied is an open design question.
+
+Changing how an existing component looks or behaves in left-to-right layouts is
+out of scope for RTL work and needs its own decision.
+
 ## User-facing strings
 
 New components make every visible string and accessible name customizable, with
