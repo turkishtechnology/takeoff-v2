@@ -20,6 +20,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-s, 0.75rem);
+  // A one-time code is a number, and numbers read left to right in every
+  // script: the first box stays on the left in a right-to-left page too.
+  direction: ltr;
   font-family: var(--family-body, 'tk-text', sans-serif);
 
   &[data-size='large'] {

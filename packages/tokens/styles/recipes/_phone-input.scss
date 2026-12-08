@@ -96,6 +96,15 @@
     font-variant-numeric: tabular-nums;
   }
 
+  // A dial code is a number with a leading sign. Left on its own in
+  // right-to-left text the plus would move to the other end ("90+").
+  .tk-phone-input-dial-code,
+  .tk-phone-input-country-select-dial-code,
+  .tk-phone-input-country-select-value > span:not(.tk-phone-input-country-select-icon) {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
   .tk-phone-input-country-select-option {
     width: 100%;
   }
