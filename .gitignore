@@ -15,3 +15,7 @@ playwright-report/
 test-results/
 blob-report/
 .playwright/
+
+# Vitest browser mode
+.vitest-attachments/
+__screenshots__/
