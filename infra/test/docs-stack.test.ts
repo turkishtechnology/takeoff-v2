@@ -170,5 +170,58 @@ describe('DocsStack', () => {
         },
       });
     });
+
+    it('adds no pull request role or lifecycle rule without a preview', () => {
+      const template = synth(baseConfig);
+      template.resourceCountIs('AWS::IAM::Role', 1);
+      template.hasResourceProperties('AWS::S3::Bucket', { LifecycleConfiguration: Match.absent() });
+    });
+
+    describe('pull request previews', () => {
+      const roles = (template: Template) =>
+        Object.values(template.findResources('AWS::IAM::Role')) as Array<{
+          Properties: { AssumeRolePolicyDocument: { Statement: Array<{ Condition: { StringEquals: Record<string, string> } }> } };
+        }>;
+      const subs = (template: Template) =>
+        roles(template).map(role => role.Properties.AssumeRolePolicyDocument.Statement[0].Condition.StringEquals['token.actions.githubusercontent.com:sub']);
+
+      it('trusts pull_request runs only through a second, separate role', () => {
+        const template = synth(withPreview);
+        template.resourceCountIs('AWS::IAM::Role', 2);
+        assert.deepEqual(subs(template).sort(), ['repo:turkishtechnology/takeoff-v2:pull_request', 'repo:turkishtechnology/takeoff-v2:ref:refs/heads/develop']);
+      });
+
+      it('confines that role to next/pr/ and the preview distribution', () => {
+        const template = synth(withPreview);
+        const policies = Object.values(template.findResources('AWS::IAM::ManagedPolicy')) as Array<{
+          Properties: { PolicyDocument: { Statement: Array<{ Action: string[]; Resource: unknown; Condition?: unknown }> } };
+        }>;
+        const pr = policies.find(p => JSON.stringify(p).includes('next/pr/'));
+        assert.ok(pr, 'pull request preview policy exists');
+        const text = JSON.stringify(pr);
+        // Every object resource is under next/pr/, the listing is limited to that prefix, and
+        // nothing else (bucket-wide object access, other distributions) is granted.
+        assert.equal((text.match(/\/next\/pr\/\*/g) ?? []).length, 1);
+        assert.match(text, /"s3:prefix":\["next\/pr\/\*"\]/);
+        assert.doesNotMatch(text, /"\/\*"/);
+        const invalidations = pr.Properties.PolicyDocument.Statement.filter(st => st.Action.includes('cloudfront:CreateInvalidation'));
+        assert.equal(invalidations.length, 1);
+        assert.equal(JSON.stringify(invalidations[0].Resource).match(/PreviewDistribution/g)?.length, 1);
+        assert.doesNotMatch(JSON.stringify(invalidations[0].Resource), /"Fn::GetAtt":\["Distribution/);
+      });
+
+      it('expires stale previews under next/pr/ only', () => {
+        synth(withPreview).hasResourceProperties('AWS::S3::Bucket', {
+          LifecycleConfiguration: {
+            Rules: [Match.objectLike({ Id: 'ExpirePullRequestPreviews', Prefix: 'next/pr/', ExpirationInDays: 30, Status: 'Enabled' })],
+          },
+        });
+      });
+
+      it('has no pull request role with the IAM user fallback', () => {
+        const template = synth({ ...withPreview, github: { ...withPreview.github, oidcProvider: 'none' } });
+        template.resourceCountIs('AWS::IAM::Role', 0);
+      });
+    });
   });
 });

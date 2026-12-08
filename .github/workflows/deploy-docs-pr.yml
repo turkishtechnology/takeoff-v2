@@ -1,0 +1,132 @@
+name: Docs preview (pull request)
+
+# Builds the docs of a pull request and publishes them on the preview host under
+# /pr/<number>/, e.g. https://next.v2.takeoffui.com/pr/123/, then comments the link.
+# docs-pr-cleanup.yml removes it when the pull request closes.
+#
+# Security model (this repository is public):
+# - Only pull requests from this repository get a preview. A fork run never receives an
+#   OIDC token (GitHub withholds it), and the condition below skips it explicitly. Fork
+#   authors still get the normal CI. There is no pull_request_target here, on purpose.
+# - The build job runs the pull request's code with no credentials at all. Only the deploy
+#   job has `id-token: write`, and it runs no pull request build or install scripts.
+# - The deploy job assumes PrPreviewRole, which can only write under next/pr/ in the bucket
+#   and only invalidate the preview distribution. It is not the production DeployRole.
+#
+# Skipped until DOCS_PR_PREVIEW_ROLE_ARN is set, so it can land before the AWS side exists.
+# Repository variables (stack outputs): AWS_REGION, DOCS_BUCKET, DOCS_NEXT_DISTRIBUTION_ID
+# (PreviewDistributionId), DOCS_NEXT_URL (PreviewSiteUrl), DOCS_PR_PREVIEW_ROLE_ARN
+# (PrPreviewRoleArn).
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "apps/docs/**"
+      - "packages/**"
+      - "infra/scripts/publish-pr-preview.sh"
+      - ".github/workflows/deploy-docs-pr.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-pr-preview-${{ github.event.pull_request.number }}
+  # An upload is never cancelled halfway; a newer push waits for it.
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build docs
+    if: >-
+      vars.DOCS_PR_PREVIEW_ROLE_ARN != ''
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+        with:
+          turbo-cache-key: docs-pr
+
+      - name: Build docs for /pr/${{ github.event.pull_request.number }}/
+        run: pnpm --filter docs build
+        env:
+          DOCS_BASE_URL: /pr/${{ github.event.pull_request.number }}/
+          DOCS_SITE_URL: ${{ vars.DOCS_NEXT_URL }}
+          DOCS_NOINDEX: "true"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs-pr-build
+          path: apps/docs/build
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    name: Publish preview
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC → AWS PrPreviewRole
+      pull-requests: write # the preview link comment
+    steps:
+      # Only for infra/scripts/publish-pr-preview.sh: nothing from the pull request is
+      # installed or built in this job.
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: docs-pr-build
+          path: apps/docs/build
+
+      - name: AWS credentials (PrPreviewRole, OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ vars.DOCS_PR_PREVIEW_ROLE_ARN }}
+          role-session-name: docs-pr-${{ github.event.pull_request.number }}-${{ github.run_id }}
+
+      - name: Upload and invalidate
+        run: bash infra/scripts/publish-pr-preview.sh publish "$PR_NUMBER" apps/docs/build
+        env:
+          DOCS_BUCKET: ${{ vars.DOCS_BUCKET }}
+          DOCS_DISTRIBUTION_ID: ${{ vars.DOCS_NEXT_DISTRIBUTION_ID }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          for path in "" docs/components/button headless; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$DOCS_NEXT_URL/pr/$PR_NUMBER/$path")
+            echo "$code /pr/$PR_NUMBER/$path"
+            [ "$code" = 200 ] || exit 1
+          done
+        env:
+          DOCS_NEXT_URL: ${{ vars.DOCS_NEXT_URL }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
+      - name: Comment the preview link
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          URL: ${{ vars.DOCS_NEXT_URL }}/pr/${{ github.event.pull_request.number }}/
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          {
+            echo '<!-- docs-pr-preview -->'
+            echo "**Docs preview:** $URL"
+            echo
+            echo "Built from \`${SHA:0:7}\`. Updated on every push, removed when this pull request closes."
+          } > "$RUNNER_TEMP/preview.md"
+          # One comment per PR, updated in place (same approach as the size report).
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments?per_page=100" \
+            --jq '[.[] | select(.body | startswith("<!-- docs-pr-preview -->"))][0].id // empty')
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/preview.md" > /dev/null
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" -F body=@"$RUNNER_TEMP/preview.md" > /dev/null
+          fi
+          echo "Preview: $URL" >> "$GITHUB_STEP_SUMMARY"
