@@ -14,7 +14,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Foundations',
       collapsed: false,
-      items: ['foundations/theming', 'foundations/composition-styling'],
+      items: ['foundations/theming', 'foundations/composition-styling', 'foundations/right-to-left'],
     },
     {
       type: 'category',

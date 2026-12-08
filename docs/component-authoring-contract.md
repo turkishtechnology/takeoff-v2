@@ -548,25 +548,45 @@ For naming, slot vocabulary, callback conventions, and the `composeRootAttrs` /
 
 ## Text direction (RTL)
 
-Right-to-left support is a goal for this library, but it is not yet verified or
-guaranteed. Only a few parts read the text direction today: Calendar, Table
-column resizing, and the Spar Carousel and Splitter. No component has had a full
-right-to-left review, so do not describe any component as RTL-ready in docs, API
-tables, or PR descriptions.
+Components follow the text direction of the page. Arabic is the language this
+was built and reviewed for; every live demo on the docs site has an RTL switch,
+and the consumer-facing rules are in
+`apps/docs/docs/foundations/right-to-left.md`. Number systems and calendars for
+Persian and Urdu have not been reviewed.
 
-Until that review happens, new code should not make the work larger:
+How direction is supplied:
 
-- Prefer logical CSS properties (`margin-inline-start`, `padding-inline-end`,
-  `inset-inline-start`, `border-start-start-radius`, `text-align: start`) over
-  physical `left` / `right` ones. Existing physical rules stay as they are.
-- Do not add new `left` / `right` assumptions in JS, such as reading
-  `getBoundingClientRect().left` for a start edge or mapping `ArrowLeft` to
-  "previous". When a component must read the direction, use the computed
-  `direction` of its own root, as Splitter and Table resizing do.
-- Directional icons (chevrons, arrows) that mean "forward" or "back" should be
-  able to mirror. Breadcrumb's `:dir(rtl)` rule is the pattern.
-- Do not add a `dir` prop or a direction provider as part of a component change.
-  How direction is supplied is an open design question.
+- The app sets `dir` on `TakeoffSparProvider` (it writes `<html dir>`) or sets
+  `<html dir>` itself. A `dir` attribute on any ancestor also works.
+- Components take no `dir` prop. Calendar is the one exception: it had one
+  before this rule, and it falls back to the provider and then the page.
+- Floating content that is portalled out of a local `dir` container gets the
+  anchor's direction from `useFloating`. Dialog, Drawer and Toast have no anchor
+  and follow the document.
+
+Rules for component code:
+
+- Use logical CSS properties (`margin-inline-start`, `padding-inline-end`,
+  `inset-inline-start`, `border-start-start-radius`, `text-align: start`) for
+  anything that describes a start or end edge.
+- A transform is always physical. When a rule offsets an element with a
+  transform, mirror it under `:dir(rtl)` (Switch thumb, Slider thumb), or keep
+  the offset physical too when the intent is centring: `left: 50%` with
+  `translateX(-50%)`, never `inset-inline-start: 50%`.
+- In JS, read the direction with `isRtl(element)` from Spar's `utils`, and map
+  horizontal arrow keys with `toLtrArrowKey(event.key, event.currentTarget)`
+  before comparing them. Do not read `getBoundingClientRect().left` as a start
+  edge without checking the direction.
+- Built-in icons that mean "next", "previous", "back" or "expand" mirror under
+  `:dir(rtl)` with `transform: scaleX(-1)` on the `svg`. Icons without a
+  direction (check, close, search) do not.
+- A prop value that names a side keeps its meaning: `left` and `right` are
+  physical in every direction. Offer `start` / `end` next to them when the side
+  should follow the direction (Drawer `placement`, Table `sticky`).
+- Content that reads left to right in every language stays that way with
+  `direction: ltr`: one-time codes, hour and minute, phone dial codes.
+- Test direction-dependent behaviour inside `<div dir="rtl">`; jsdom resolves
+  the inherited direction.
 
 Changing how an existing component looks or behaves in left-to-right layouts is
 out of scope for RTL work and needs its own decision.

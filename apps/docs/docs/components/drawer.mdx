@@ -52,7 +52,7 @@ function PlacementDemo() {
 
   return (
     <div className="flex flex-wrap justify-center gap-3">
-      {['left', 'right', 'top', 'bottom'].map((p) => (
+      {['left', 'right', 'start', 'end', 'top', 'bottom'].map((p) => (
         <Drawer key={p} placement={p}>
           <Drawer.Trigger as={Button}>{p}</Drawer.Trigger>
           <Drawer.Overlay />
@@ -304,7 +304,11 @@ import { Drawer } from '@takeoff-ui/react-spar';
 
 ## Placement
 
-The `placement` prop controls from which side the drawer slides in.
+The `placement` prop controls from which side the drawer slides in. `left` and
+`right` name a side of the screen and stay there in every text direction. Use
+`start` or `end` for a drawer that should follow the direction: `start` opens on
+the left in a left-to-right page and on the right in a
+[right-to-left](../foundations/right-to-left.md) one.
 
 <LiveCode
   code={placementDemo}
@@ -584,11 +588,11 @@ animation library is required.
 
 ### Type Definitions {#drawer-type-definitions}
 
-| Name                                                                                           | Definition                                                                          |
-| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| <span id="drawer-td-drawerplacement"><ApiBadge label="DrawerPlacement" /></span>               | <code>'left' &#124; 'right' &#124; 'top' &#124; 'bottom'</code>                     |
-| <span id="drawer-td-draweroverlayintensity"><ApiBadge label="DrawerOverlayIntensity" /></span> | <code>'lightest' &#124; 'light' &#124; 'base' &#124; 'dark' &#124; 'darkest'</code> |
-| <span id="drawer-td-drawerheadertype"><ApiBadge label="DrawerHeaderType" /></span>             | <code>'basic' &#124; 'divided' &#124; 'light' &#124; 'dark' &#124; 'primary'</code> |
-| <span id="drawer-td-drawerfootertype"><ApiBadge label="DrawerFooterType" /></span>             | <code>'basic' &#124; 'divided' &#124; 'light'</code>                                |
+| Name                                                                                           | Definition                                                                                  |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| <span id="drawer-td-drawerplacement"><ApiBadge label="DrawerPlacement" /></span>               | <code>'left' &#124; 'right' &#124; 'top' &#124; 'bottom' &#124; 'start' &#124; 'end'</code> |
+| <span id="drawer-td-draweroverlayintensity"><ApiBadge label="DrawerOverlayIntensity" /></span> | <code>'lightest' &#124; 'light' &#124; 'base' &#124; 'dark' &#124; 'darkest'</code>         |
+| <span id="drawer-td-drawerheadertype"><ApiBadge label="DrawerHeaderType" /></span>             | <code>'basic' &#124; 'divided' &#124; 'light' &#124; 'dark' &#124; 'primary'</code>         |
+| <span id="drawer-td-drawerfootertype"><ApiBadge label="DrawerFooterType" /></span>             | <code>'basic' &#124; 'divided' &#124; 'light'</code>                                        |
 
 {/* api-tables:end */}
