@@ -22,7 +22,7 @@ import { dirname, extname, join, relative, resolve } from 'node:path';
 const SOURCE_EXTENSIONS = ['.ts', '.tsx'];
 
 /** Source files that are not shipped: tests, test helpers, mocks, stories. */
-const IGNORED = [/\.test\.tsx?$/, /\.stories\.tsx?$/, /(^|\/)__tests__\//, /(^|\/)__mocks__\//, /(^|\/)test-setup\.ts$/, /(^|\/)test-utils\.tsx?$/];
+const IGNORED = [/\.test\.tsx?$/, /\.test-helpers\.tsx?$/, /\.stories\.tsx?$/, /(^|\/)__tests__\//, /(^|\/)__mocks__\//, /(^|\/)test-setup\.ts$/, /(^|\/)test-utils\.tsx?$/];
 
 /**
  * Every shipped source file under `srcDir`, as tsup entries keyed by their
