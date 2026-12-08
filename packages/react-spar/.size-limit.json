@@ -11,14 +11,14 @@
     "path": "dist/index.mjs",
     "import": "{ Button }",
     "gzip": true,
-    "limit": "192 kB"
+    "limit": "3 kB"
   },
   {
     "name": "react-spar ESM (Table only)",
     "path": "dist/index.mjs",
     "import": "{ Table }",
     "gzip": true,
-    "limit": "217 kB"
+    "limit": "62 kB"
   },
   {
     "name": "react-spar CJS (whole entry)",
