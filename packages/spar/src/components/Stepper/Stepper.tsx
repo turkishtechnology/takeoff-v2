@@ -1,4 +1,5 @@
 import { Children, isValidElement, useCallback, useMemo, useRef, useState, type ElementType, type KeyboardEvent } from 'react';
+import { toLtrArrowKey } from '@/utils';
 import { useControllableState } from '@/hooks';
 import { StepperContext, StepperItemIndexContext } from './hooks';
 import type { StepperContextValue, StepperProps, StepperStepClickDetail, StepperStepMeta } from './types';
@@ -126,7 +127,8 @@ export const Stepper = <T extends ElementType = 'ol'>({
 
     const forwardKey = orientation === 'horizontal' ? 'ArrowRight' : 'ArrowDown';
     const backwardKey = orientation === 'horizontal' ? 'ArrowLeft' : 'ArrowUp';
-    if (event.key !== forwardKey && event.key !== backwardKey && event.key !== 'Home' && event.key !== 'End') return;
+    const key = toLtrArrowKey(event.key, event.currentTarget);
+    if (key !== forwardKey && key !== backwardKey && key !== 'Home' && key !== 'End') return;
 
     // Only this stepper's own triggers: a nested stepper registers its
     // triggers with its own root, so its keydowns (bubbling up) are ignored.
@@ -141,9 +143,9 @@ export const Stepper = <T extends ElementType = 'ol'>({
     // Same candidates as the tab order: enabled, clickable triggers.
     const triggers = ordered.filter(trigger => !trigger.disabled && trigger.getAttribute('tabindex') !== '-1');
     const currentIndex = triggers.indexOf(pressedTrigger);
-    if (triggers.length === 0 || (currentIndex === -1 && event.key !== 'Home' && event.key !== 'End')) return;
+    if (triggers.length === 0 || (currentIndex === -1 && key !== 'Home' && key !== 'End')) return;
 
-    const nextIndex = event.key === 'Home' ? 0 : event.key === 'End' ? triggers.length - 1 : event.key === forwardKey ? currentIndex + 1 : currentIndex - 1;
+    const nextIndex = key === 'Home' ? 0 : key === 'End' ? triggers.length - 1 : key === forwardKey ? currentIndex + 1 : currentIndex - 1;
     triggers[nextIndex]?.focus();
   };
 

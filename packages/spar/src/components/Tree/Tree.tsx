@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useRef, useState, type ElementType, type KeyboardEvent } from 'react';
+import { toLtrArrowKey } from '@/utils';
 import { useControlledState, useTypeahead } from '@/hooks';
 import { TreeContext } from './hooks';
 import type { TreeContextValue, TreeItemRecord, TreeProps } from './types';
@@ -201,7 +202,9 @@ export const Tree = <T extends ElementType = 'ul'>({
     const extend = selectionMode === 'multiple' && event.shiftKey;
     let handled = true;
 
-    switch (event.key) {
+    // ArrowRight means "toward the inline end": it expands in LTR, and in RTL
+    // (where children are indented to the left) ArrowLeft does.
+    switch (toLtrArrowKey(event.key, event.currentTarget)) {
       case 'ArrowDown':
       case 'ArrowUp': {
         const target = navigable[index + (event.key === 'ArrowDown' ? 1 : -1)]?.value;

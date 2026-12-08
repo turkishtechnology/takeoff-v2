@@ -1,4 +1,5 @@
 import React, { useCallback, type ElementType } from 'react';
+import { toLtrArrowKey } from '@/utils';
 import { useTabsContext } from './hooks';
 import type { TabsListProps } from './types';
 
@@ -44,7 +45,8 @@ export const TabsList = <T extends ElementType = 'div'>({ as, children, onKeyDow
       let nextValue: string | undefined;
       const shouldActivate = activationMode === 'automatic';
 
-      switch (event.key) {
+      // In RTL the tabs run right to left, so the horizontal arrows trade places.
+      switch (toLtrArrowKey(event.key, event.currentTarget)) {
         case 'ArrowRight':
           if (orientation === 'horizontal') {
             nextValue = getNextTab(currentValue, 1);

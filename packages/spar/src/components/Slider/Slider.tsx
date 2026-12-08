@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ElementType } from 'react';
 import { useControllableState } from '@/hooks';
+import { isRtl } from '@/utils';
 import { useOptionalFieldContext } from '../Field/hooks';
 import { InputField } from '../Input';
 import { SliderContext } from './hooks';
@@ -95,7 +96,8 @@ export const Slider = <T extends ElementType = 'div'>({
     (point: number): number => {
       const track = trackRef.current;
       if (!track) return bounds.min;
-      return valueFromPointer(track.getBoundingClientRect(), point, bounds, orientation);
+      // Read per gesture, so a direction change needs no re-render to take effect.
+      return valueFromPointer(track.getBoundingClientRect(), point, bounds, orientation, isRtl(track));
     },
     [bounds.min, bounds.max, bounds.step, orientation],
   );

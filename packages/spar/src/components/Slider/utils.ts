@@ -85,10 +85,13 @@ export const pointerCoord = (event: { clientX: number; clientY: number }, orient
 
 /**
  * Maps a pointer coordinate onto the value scale using the measured rail. A
- * vertical rail runs bottom-to-top: its bottom edge is `min`.
+ * vertical rail runs bottom-to-top: its bottom edge is `min`. A horizontal
+ * rail runs along the text direction: `min` is its left edge, or its right
+ * edge when `rtl` is set.
  */
-export const valueFromPointer = (rect: RailRect, point: number, bounds: SliderBounds, orientation: Orientation): number => {
-  const ratio = orientation === 'vertical' ? (rect.height === 0 ? 0 : (rect.bottom - point) / rect.height) : rect.width === 0 ? 0 : (point - rect.left) / rect.width;
+export const valueFromPointer = (rect: RailRect, point: number, bounds: SliderBounds, orientation: Orientation, rtl = false): number => {
+  const horizontalOffset = rtl ? rect.left + rect.width - point : point - rect.left;
+  const ratio = orientation === 'vertical' ? (rect.height === 0 ? 0 : (rect.bottom - point) / rect.height) : rect.width === 0 ? 0 : horizontalOffset / rect.width;
   return snap(fromRatio(clamp(ratio, 0, 1), bounds), bounds);
 };
 
