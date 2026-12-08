@@ -256,7 +256,7 @@ describe('Input.Field', () => {
       const field = screen.getByRole('textbox', { name: 'Search' });
       expect(field).toHaveClass('tk-input-field', 'instance-class', 'slot-class');
       expect(field).toHaveAttribute('title', 'Where to?');
-      expect(field).toHaveStyle({ fontWeight: 500 });
+      expect(field).toHaveStyle({ fontWeight: '500' });
       expect(container.querySelector('.tk-input')).not.toHaveClass('slot-class');
       expect(container.querySelector('.tk-input')).not.toHaveAttribute('title');
     });
