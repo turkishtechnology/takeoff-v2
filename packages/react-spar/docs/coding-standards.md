@@ -575,6 +575,12 @@ const sharedProps = {
 ### Test file placement
 
 - Keep tests next to the component as `ComponentName.test.tsx`.
+- A large component may split its tests by topic into
+  `ComponentName.<topic>.test.tsx` files in the same folder (e.g.
+  `Table.filtering.test.tsx`). Do this once one file grows past roughly 1,000
+  lines. Share fixtures and setup through `ComponentName.test-helpers.tsx`
+  (excluded from coverage). Each topic file keeps the same top-level
+  `describe('ComponentName ...')` so test names stay greppable.
 - Group cases by behavior, not by private implementation detail.
 
 ### Test structure
