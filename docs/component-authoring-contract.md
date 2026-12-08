@@ -549,10 +549,10 @@ For naming, slot vocabulary, callback conventions, and the `composeRootAttrs` /
 ## Text direction (RTL)
 
 Right-to-left support is a goal for this library, but it is not yet verified or
-guaranteed. Only a few parts read the text direction today: Calendar,
-Table column resizing, and the Spar Carousel and Splitter. No component has had
-a full right-to-left review, so do not describe any component as RTL-ready in
-docs, API tables, or PR descriptions.
+guaranteed. Only a few parts read the text direction today: Calendar, Table
+column resizing, and the Spar Carousel and Splitter. No component has had a full
+right-to-left review, so do not describe any component as RTL-ready in docs, API
+tables, or PR descriptions.
 
 Until that review happens, new code should not make the work larger:
 
