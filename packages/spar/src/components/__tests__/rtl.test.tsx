@@ -5,6 +5,7 @@ import { isRtl, toLtrArrowKey } from '@/utils';
 import { Accordion, AccordionContent, AccordionHeader, AccordionItem, AccordionTrigger } from '../Accordion';
 import { MegaMenu, MegaMenuContent, MegaMenuItem, MegaMenuLink, MegaMenuList, MegaMenuTrigger } from '../MegaMenu';
 import { OtpInput, OtpInputSlot } from '../OtpInput';
+import { Popover, PopoverContent, PopoverTrigger } from '../Popover';
 import { Radio, RadioItem } from '../Radio';
 import { Slider, useSliderContext } from '../Slider';
 import { valueFromPointer } from '../Slider/utils';
@@ -392,5 +393,44 @@ describe('right-to-left Slider', () => {
     thumb.focus();
     await user.keyboard('{ArrowRight}');
     expect(thumb).toHaveAttribute('aria-valuenow', '51');
+  });
+});
+
+describe('portalled content direction', () => {
+  const popover = (contentProps: { dir?: 'ltr' | 'rtl' } = {}) => (
+    <Popover defaultOpen>
+      <PopoverTrigger>Open</PopoverTrigger>
+      <PopoverContent data-testid="content" {...contentProps}>
+        Body
+      </PopoverContent>
+    </Popover>
+  );
+
+  it('carries a local dir from the trigger over to the portalled content', () => {
+    render(<Rtl>{popover()}</Rtl>);
+    const content = screen.getByTestId('content');
+    expect(content.closest('[dir="rtl"]')).toBe(content);
+    expect(isRtl(content)).toBe(true);
+  });
+
+  it('writes nothing in a left-to-right page', () => {
+    render(popover());
+    expect(screen.getByTestId('content')).not.toHaveAttribute('dir');
+  });
+
+  it('writes nothing when the whole document is right-to-left', () => {
+    document.documentElement.dir = 'rtl';
+    try {
+      render(popover());
+      expect(screen.getByTestId('content')).not.toHaveAttribute('dir');
+      expect(isRtl(screen.getByTestId('content'))).toBe(true);
+    } finally {
+      document.documentElement.removeAttribute('dir');
+    }
+  });
+
+  it("leaves the content's own dir alone", () => {
+    render(<Rtl>{popover({ dir: 'ltr' })}</Rtl>);
+    expect(screen.getByTestId('content')).toHaveAttribute('dir', 'ltr');
   });
 });
