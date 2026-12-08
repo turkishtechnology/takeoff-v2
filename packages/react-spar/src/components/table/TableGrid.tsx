@@ -26,7 +26,12 @@ export const TableGrid = ({
   busy: boolean;
   children: ReactNode;
 }) => {
-  const liveMinWidth = useSyncExternalStore(liveDraft?.subscribe ?? subscribeNothing, () => liveDraft?.get()?.minWidth);
+  const liveMinWidth = useSyncExternalStore(
+    liveDraft?.subscribe ?? subscribeNothing,
+    () => liveDraft?.get()?.minWidth,
+    // A live draft only exists during a pointer drag, so the server snapshot is always empty.
+    () => undefined,
+  );
   const width = liveMinWidth ?? minWidth;
   const style: CSSProperties | undefined = width != null ? { ...attrs.style, minWidth: width, ...(expandMode ? { width } : undefined) } : attrs.style;
   return (
