@@ -183,6 +183,54 @@ jobs:
       - name: Unit tests (infra)
         run: pnpm --filter infra test
 
+  # Real-browser tests (vitest browser mode + Playwright Chromium): the
+  # behaviour a simulated DOM cannot prove. Kept to a handful of high-value
+  # specs, so the job stays short; see packages/react-spar/docs/browser-testing.md.
+  browser:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+        with:
+          turbo-cache-key: browser
+
+      # react-spar tests read spar's built dist.
+      - name: Build spar (react-spar reads its dist)
+        run: pnpm turbo build --filter=@turkish-technology/spar
+
+      # Cache the browser binary by Playwright version; the OS libraries are
+      # installed every run (cheap), the download only on a cache miss.
+      - name: Resolve Playwright version
+        id: pw
+        run: echo "version=$(pnpm --filter @takeoff-ui/react-spar exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v4
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+
+      - name: Install Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: pnpm --filter @takeoff-ui/react-spar exec playwright install --with-deps chromium
+
+      - name: Install Chromium system libraries
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: pnpm --filter @takeoff-ui/react-spar exec playwright install-deps chromium
+
+      - name: Browser tests (react-spar)
+        run: pnpm --filter @takeoff-ui/react-spar test:browser
+
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-test-screenshots
+          path: packages/react-spar/src/**/__screenshots__/
+          if-no-files-found: ignore
+
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -298,7 +346,7 @@ jobs:
   # which a required check would treat as passing.
   ci:
     name: ci
-    needs: [lint, links, typecheck, test, build, size]
+    needs: [lint, links, typecheck, test, browser, build, size]
     if: always()
     runs-on: ubuntu-latest
     steps:
