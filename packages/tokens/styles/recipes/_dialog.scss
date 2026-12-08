@@ -78,7 +78,9 @@
   font-family: var(--family-body, 'tk-text', sans-serif);
   position: fixed;
   inset-block-start: 50%;
-  inset-inline-start: 50%;
+  // Centring is physical: the transform below moves the panel left by half its
+  // width in both directions, so the offset it corrects has to be `left` too.
+  left: 50%;
   transform: translate(-50%, -50%) scale(1);
   z-index: 1501;
   display: flex;

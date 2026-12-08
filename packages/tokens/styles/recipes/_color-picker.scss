@@ -203,6 +203,11 @@
     background: linear-gradient(to right, red 0%, #ff0 17%, lime 33%, cyan 50%, blue 67%, #f0f 83%, red 100%);
   }
 
+  // The Slider runs right-to-left in RTL, so the rail it sits on does too.
+  &:dir(rtl) .tk-slider-track {
+    background: linear-gradient(to left, red 0%, #ff0 17%, lime 33%, cyan 50%, blue 67%, #f0f 83%, red 100%);
+  }
+
   &[data-orientation='vertical'] .tk-slider-track {
     // A vertical Slider runs bottom-to-top.
     background: linear-gradient(to top, red 0%, #ff0 17%, lime 33%, cyan 50%, blue 67%, #f0f 83%, red 100%);
@@ -215,6 +220,12 @@
   .tk-slider-track {
     background:
       linear-gradient(to right, transparent, var(--tk-color-picker-opaque, #000)),
+      repeating-conic-gradient(var(--background-light) 0% 25%, var(--static-light) 0% 50%) 0 0 / 8px 8px;
+  }
+
+  &:dir(rtl) .tk-slider-track {
+    background:
+      linear-gradient(to left, transparent, var(--tk-color-picker-opaque, #000)),
       repeating-conic-gradient(var(--background-light) 0% 25%, var(--static-light) 0% 50%) 0 0 / 8px 8px;
   }
 

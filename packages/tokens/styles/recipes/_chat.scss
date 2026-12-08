@@ -383,7 +383,7 @@
   .tk-chat-jump {
     position: absolute;
     inset-block-end: 12px;
-    inset-inline-start: 50%;
+    left: 50%;
     translate: -50% 0;
     box-shadow: 0 4px 12px var(--shadow-black-alpha-light, rgba(82, 88, 102, 0.12));
   }
@@ -821,6 +821,12 @@
       resize: none;
       field-sizing: content;
     }
+  }
+
+  // The send arrow flies toward the inline end. The save check that replaces
+  // it while editing has no direction.
+  .tk-chat-composer:not([data-editing]) .tk-chat-composer-send:dir(rtl) svg {
+    transform: scaleX(-1);
   }
 }
 
