@@ -29,6 +29,7 @@ const loadFreshProvider = async () => {
 beforeEach(() => {
   delete html.dataset.theme;
   html.removeAttribute('lang');
+  html.removeAttribute('dir');
 });
 
 afterEach(() => {
@@ -169,6 +170,56 @@ describe('TakeoffSparProvider', () => {
       unmount();
 
       expect(html).toHaveAttribute('data-theme', 'dark');
+    });
+  });
+
+  describe('dir', () => {
+    it('writes dir to the document element when set', () => {
+      render(<TakeoffSparProvider dir="rtl">content</TakeoffSparProvider>);
+
+      expect(html).toHaveAttribute('dir', 'rtl');
+    });
+
+    it('leaves dir untouched when omitted', () => {
+      html.dir = 'rtl';
+      render(<TakeoffSparProvider>content</TakeoffSparProvider>);
+
+      expect(html).toHaveAttribute('dir', 'rtl');
+    });
+
+    it('updates dir when the prop changes', () => {
+      const { rerender } = render(<TakeoffSparProvider dir="rtl">content</TakeoffSparProvider>);
+
+      rerender(<TakeoffSparProvider dir="ltr">content</TakeoffSparProvider>);
+
+      expect(html).toHaveAttribute('dir', 'ltr');
+    });
+
+    it('removes dir on unmount when the document had none', () => {
+      const { unmount } = render(<TakeoffSparProvider dir="rtl">content</TakeoffSparProvider>);
+
+      unmount();
+
+      expect(html).not.toHaveAttribute('dir');
+    });
+
+    it('restores the previous dir on unmount', () => {
+      html.dir = 'ltr';
+      const { unmount } = render(<TakeoffSparProvider dir="rtl">content</TakeoffSparProvider>);
+
+      unmount();
+
+      expect(html).toHaveAttribute('dir', 'ltr');
+    });
+
+    it('lets only the outermost provider write the document dir when providers nest', () => {
+      render(
+        <TakeoffSparProvider dir="rtl">
+          <TakeoffSparProvider dir="ltr">content</TakeoffSparProvider>
+        </TakeoffSparProvider>,
+      );
+
+      expect(html).toHaveAttribute('dir', 'rtl');
     });
   });
 

@@ -5,9 +5,19 @@ import { isDevelopment } from './utils';
 
 export type ColorMode = 'light' | 'dark';
 
+/** Text direction written to `<html dir>`. */
+export type TextDirection = 'ltr' | 'rtl';
+
 export interface TakeoffSparProviderValue {
   colorMode: ColorMode;
   locale?: string;
+  /**
+   * Text direction of the app. When set, the top-level provider writes it to
+   * `<html dir>` so portalled content (Dialog, Popover, Select, …) inherits it.
+   * Omitted, the document's own direction is left untouched. RTL support is a
+   * goal and not yet verified for every component.
+   */
+  dir?: TextDirection;
   components?: ComponentsThemeMap;
 }
 
@@ -75,13 +85,21 @@ const documentLang = createDocumentAttribute(
   () => document.documentElement.removeAttribute('lang'),
 );
 
+const documentDir = createDocumentAttribute(
+  () => (document.documentElement.hasAttribute('dir') ? document.documentElement.dir : undefined),
+  value => {
+    document.documentElement.dir = value;
+  },
+  () => document.documentElement.removeAttribute('dir'),
+);
+
 export interface TakeoffSparProviderProps extends Partial<TakeoffSparProviderValue> {
   children: ReactNode;
 }
 
 /**
- * Top-level provider for Takeoff React components. Writes `data-theme` and
- * `lang` to `document.documentElement` so styling and language attributes
+ * Top-level provider for Takeoff React components. Writes `data-theme`, `lang`
+ * and (when `dir` is set) `dir` to `document.documentElement` so styling and language attributes
  * propagate to portal-mounted descendants (Dialog, Popover, Tooltip, …) and
  * are picked up by global CSS selectors. The previous values are restored
  * once every provider has unmounted, whatever order they leave in.
@@ -98,7 +116,7 @@ export interface TakeoffSparProviderProps extends Partial<TakeoffSparProviderVal
  * script that reads stored preferences) to avoid a first-paint flash before
  * the provider's effect runs.
  */
-export const TakeoffSparProvider = ({ children, colorMode = 'light', locale, components }: TakeoffSparProviderProps) => {
+export const TakeoffSparProvider = ({ children, colorMode = 'light', locale, dir, components }: TakeoffSparProviderProps) => {
   const ownsDocument = useContext(TakeoffSparContext) === undefined;
 
   useEffect(() => {
@@ -111,7 +129,12 @@ export const TakeoffSparProvider = ({ children, colorMode = 'light', locale, com
     return documentLang.claim(locale).release;
   }, [locale, ownsDocument]);
 
-  const value = useMemo(() => ({ colorMode, locale, components }), [colorMode, locale, components]);
+  useEffect(() => {
+    if (!ownsDocument || !dir) return;
+    return documentDir.claim(dir).release;
+  }, [dir, ownsDocument]);
+
+  const value = useMemo(() => ({ colorMode, locale, dir, components }), [colorMode, locale, dir, components]);
 
   return <TakeoffSparContext.Provider value={value}>{children}</TakeoffSparContext.Provider>;
 };

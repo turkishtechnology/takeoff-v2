@@ -55,8 +55,20 @@ The provider also writes `lang` to the document element when `locale` is set:
 </TakeoffSparProvider>
 ```
 
-For server-rendered applications, set the initial `data-theme` and `lang` on
-`<html>` before hydration. This avoids a light-theme flash while the provider
+Set `dir` to write the text direction to the document element. Portalled content
+(Dialog, Popover, Select) lives under `<html>`, so it inherits the direction
+from there. Leave `dir` out and the document's own direction is left alone.
+Right-to-left support is a goal and is still being verified component by
+component.
+
+```tsx
+<TakeoffSparProvider locale="ar" dir="rtl">
+  {children}
+</TakeoffSparProvider>
+```
+
+For server-rendered applications, set the initial `data-theme`, `lang` and `dir`
+on `<html>` before hydration. This avoids a light-theme flash while the provider
 effect starts.
 
 Only a provider with no provider ancestor writes to `<html>`. A nested
