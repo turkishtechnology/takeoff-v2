@@ -283,6 +283,93 @@ Promise toasts automatically map lifecycle states to toast types: loading to
 `loading`, resolved to `success`, and rejected to `error`. Passing an explicit
 `type` overrides the default.
 
+### Global Controller
+
+`createToaster` returns a plain object. It is not a hook and it does not read
+React context, so one controller can live at module scope and be called from
+anywhere, including code that runs outside React.
+
+```ts title="src/lib/toaster.ts"
+import { createToaster } from '@turkish-technology/spar';
+
+export const toaster = createToaster({ placement: 'top-end' });
+```
+
+```tsx title="src/App.tsx"
+import { Toast, Toaster } from '@turkish-technology/spar';
+
+import { toaster } from './lib/toaster';
+
+export function App() {
+  return (
+    <>
+      <AppRoutes />
+      <Toaster toaster={toaster}>
+        {toast => (
+          <Toast.Root key={toast.id} toast={toast} toaster={toaster}>
+            <Toast.Title />
+            <Toast.Description />
+            <Toast.Close />
+          </Toast.Root>
+        )}
+      </Toaster>
+    </>
+  );
+}
+```
+
+```ts title="src/lib/api.ts"
+import { toaster } from './toaster';
+
+export async function request<T>(url: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(url, init);
+
+  if (!response.ok) {
+    toaster.error({
+      id: 'request-failed',
+      title: 'Request failed',
+      description: `The server responded with ${response.status}.`,
+    });
+
+    throw new Error(`Request failed with ${response.status}`);
+  }
+
+  return response.json();
+}
+```
+
+- Mount a single `Toaster` per controller. A second one renders every toast
+  twice.
+- The auto-dismiss timer starts when the toast is created, not when it is
+  rendered. A toast fired before `Toaster` mounts can expire unseen.
+- On the server a module-scope controller is shared by every request. Fire
+  toasts only from code that runs in the browser.
+- A controller created inside a component belongs in `useMemo` or a ref, and
+  needs `toaster.destroy()` when the component unmounts.
+
+### Stable ID
+
+Every create method returns the toast `id`. Creating a toast with an `id` that
+is already in the queue replaces that toast and restarts its timer, so a
+repeating event keeps a single toast instead of stacking new ones.
+
+```tsx
+toaster.error({ id: 'connection-lost', title: 'Connection lost' });
+
+// Later: same id, so the existing toast is replaced.
+toaster.error({ id: 'connection-lost', title: 'Still offline' });
+```
+
+### Pause and Resume
+
+```tsx
+toaster.pause(); // every visible toast
+toaster.resume();
+
+toaster.pause(id); // one toast
+toaster.resume(id);
+```
+
 ### Custom Action
 
 ```tsx
@@ -382,6 +469,23 @@ Toast separates controller behavior from rendering concerns:
 | `promise(promise, options)` | Creates a loading toast and updates it after resolution or rejection.                                    |
 | `subscribe(listener)`       | Subscribes to controller changes.                                                                        |
 | `getSnapshot()`             | Returns the current toast list.                                                                          |
+
+### Toast Options
+
+Options accepted by `create`, `success`, `error`, `warning`, `info`, and
+`loading`. `update` accepts the same options except `id`.
+
+| Option         | Type                           | Default               | Description                                                                               |
+| -------------- | ------------------------------ | --------------------- | ----------------------------------------------------------------------------------------- |
+| `id`           | `string`                       | generated             | Stable identifier. Reusing the `id` of an existing toast replaces that toast.             |
+| `title`        | `ReactNode`                    | -                     | Toast title.                                                                              |
+| `description`  | `ReactNode`                    | -                     | Supporting text.                                                                          |
+| `type`         | `ToastType`                    | `'default'`           | Semantic intent. The shortcut methods set it for you.                                     |
+| `duration`     | `number \| null`               | controller `duration` | Auto-dismiss duration in milliseconds. `null` keeps the toast open until it is dismissed. |
+| `announcement` | `'polite' \| 'assertive'`      | by type               | Live-region priority.                                                                     |
+| `action`       | `{ label, altText, onClick? }` | -                     | Action rendered by `Toast.Action`.                                                        |
+| `dismissible`  | `boolean`                      | `true`                | When `false`, `Toast.Close` renders nothing.                                              |
+| `data`         | `unknown`                      | -                     | Arbitrary payload, available as `toast.data`.                                             |
 
 ### Types
 

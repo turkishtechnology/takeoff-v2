@@ -31,7 +31,8 @@ import { createToaster, Toaster, Toast } from '@takeoff-ui/react-spar';
 ```
 
 Create one controller (module scope or a ref) and mount its `<Toaster>` once;
-call its methods from anywhere.
+call its methods from anywhere. There is no built-in `toast` singleton and no
+`useToast` hook: the exported controller is the global API.
 
 ## Basic usage
 
@@ -60,11 +61,102 @@ function App() {
 }
 ```
 
-Controller methods: `create`, `success`, `error`, `warning`, `info`, `loading`
-(each returns the toast `id`), plus `update(id, opts)`, `dismiss(id?)`,
-`pause(id?)`, `resume(id?)`, `clear()`, `destroy()`, and `promise(...)`.
+Controller methods:
+
+| Method                                              | Returns          | Notes                                                                   |
+| --------------------------------------------------- | ---------------- | ----------------------------------------------------------------------- |
+| `create` / `success` / `error` / `warning` / `info` | `string` (id)    | `create` is `default` unless `type` is passed.                          |
+| `loading(opts)`                                     | `string` (id)    | `duration: null` by default; update or dismiss it yourself.             |
+| `promise(promise, { loading, success, error })`     | `Promise<TData>` | Returns the same result and rethrows on error.                          |
+| `update(id, opts)`                                  | `void`           | Restarts the timer; no-op for an unknown id.                            |
+| `dismiss(id?)`                                      | `void`           | One toast, or all without an id; exit motion still runs.                |
+| `pause(id?)` / `resume(id?)`                        | `void`           | One visible toast, or all without an id.                                |
+| `clear()`                                           | `void`           | Removes everything immediately, no exit motion.                         |
+| `destroy()`                                         | `void`           | Clears toasts, timers, listeners; for a controller that is thrown away. |
+| `subscribe(listener)` / `getSnapshot()`             | –                | Store API used by `<Toaster>`; rarely needed directly.                  |
 
 ## Examples
+
+### Global toaster (call from outside React)
+
+`createToaster` is not a hook and reads no context. Export one controller from a
+module, mount its `<Toaster>` once at the app root, and import the controller
+anywhere, including non-React code (API clients, interceptors, stores).
+
+```ts
+// src/lib/toaster.ts
+import { createToaster } from '@takeoff-ui/react-spar';
+
+export const toaster = createToaster({ placement: 'top-end' });
+```
+
+```tsx
+// src/App.tsx — root, once
+import { Toaster } from '@takeoff-ui/react-spar';
+import { toaster } from './lib/toaster';
+
+<Toaster toaster={toaster} />;
+```
+
+```ts
+// src/lib/api.ts — no React here
+import { toaster } from './toaster';
+
+export async function request<T>(url: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(url, init);
+  if (!response.ok) {
+    toaster.error({
+      id: 'request-failed', // stable id: repeats replace, not stack
+      title: 'Request failed',
+      description: `The server responded with ${response.status}.`,
+    });
+    throw new Error(`Request failed with ${response.status}`);
+  }
+  return response.json();
+}
+```
+
+Rules:
+
+- One `<Toaster>` per controller; a second one renders every toast twice.
+- Timers start at creation, so a toast fired before `<Toaster>` mounts can
+  expire unseen.
+- With SSR (Next.js etc.) the module-scope controller is shared by all requests
+  on the server: fire toasts only from browser code (handlers, effects).
+- Do not call `createToaster` in a component body on every render. Use module
+  scope, or `useMemo`/a ref plus `toaster.destroy()` on unmount.
+
+### Stable id (no duplicate toasts)
+
+Creating a toast with an `id` that is already on screen replaces it and restarts
+its timer.
+
+```tsx
+toaster.error({ id: 'connection-lost', title: 'Connection lost' });
+toaster.error({ id: 'connection-lost', title: 'Still offline' }); // replaces
+```
+
+### Action button
+
+`onClick` receives the toast; the toast is dismissed after the click.
+
+```tsx
+toaster.success({
+  title: 'Booking removed',
+  action: {
+    label: 'Undo',
+    altText: 'Undo booking removal',
+    onClick: () => restoreBooking(),
+  },
+});
+```
+
+### Pause and resume from code
+
+```tsx
+toaster.pause(); // all visible toasts; pass an id for one
+toaster.resume();
+```
 
 ### Semantic types
 
@@ -203,18 +295,27 @@ read arbitrary payload from `toast.data`.
 | `hotkey`     | `string[]`                                              | `['F8']`                 | Keys that focus the toast viewport.            |
 | `children`   | render fn `(toast) => ReactNode`                        | –                        | Optional custom per-toast renderer.            |
 
+`<Toast>` props (custom rendering only): `toast` (required, the item the render
+function receives), `toaster` (lets the close and action controls dismiss),
+`appearance`, `closeLabel`.
+
 `createToaster(options)` and per-toast options:
 
-| Option                  | Type                 | Default        | Notes                                                        |
-| ----------------------- | -------------------- | -------------- | ------------------------------------------------------------ |
-| `placement`             | `ToastPlacement`     | `'bottom-end'` | `top`/`bottom` + optional `-start`/`-end`.                   |
-| `duration`              | `number \| null`     | `5000`         | Auto-dismiss ms; `null` = persistent. Settable per toast.    |
-| `maxVisibleToasts`      | `number`             | `24`           | Max visible at once; extras stay queued.                     |
-| `pauseOnPageIdle`       | `boolean`            | `false`        | Pause timers while the tab is hidden.                        |
-| `title` / `description` | `ReactNode`          | –              | Toast content (per call).                                    |
-| `type`                  | `ToastType`          | –              | `default \| success \| info \| warning \| error \| loading`. |
-| `action`                | `{ label, altText }` | –              | Optional action affordance.                                  |
-| `data`                  | `unknown`            | –              | Arbitrary payload for custom rendering.                      |
+| Option                                                                      | Type                           | Default        | Notes                                                        |
+| --------------------------------------------------------------------------- | ------------------------------ | -------------- | ------------------------------------------------------------ |
+| `placement`                                                                 | `ToastPlacement`               | `'bottom-end'` | `top`/`bottom` + optional `-start`/`-end`.                   |
+| `duration`                                                                  | `number \| null`               | `5000`         | Auto-dismiss ms; `null` = persistent. Settable per toast.    |
+| `maxVisibleToasts`                                                          | `number`                       | `24`           | Max visible at once; extras stay queued.                     |
+| `pauseOnPageIdle`                                                           | `boolean`                      | `false`        | Pause timers while the tab is hidden.                        |
+| `title` / `description`                                                     | `ReactNode`                    | –              | Toast content (per call).                                    |
+| `type`                                                                      | `ToastType`                    | –              | `default \| success \| info \| warning \| error \| loading`. |
+| `id`                                                                        | `string`                       | generated      | Per toast. Reusing an existing id replaces that toast.       |
+| `action`                                                                    | `{ label, altText, onClick? }` | –              | Action button; the toast is dismissed after the click.       |
+| `dismissible`                                                               | `boolean`                      | `true`         | Per toast. `false` hides the close control.                  |
+| `announcement`                                                              | `'polite' \| 'assertive'`      | by type        | Errors and warnings default to `assertive`.                  |
+| `removeDelay`                                                               | `number`                       | `200`          | Controller. Time a dismissing toast stays mounted.           |
+| `onCreate` / `onUpdate` / `onDismiss` / `onRemove` / `onPause` / `onResume` | `(toast) => void`              | –              | Controller lifecycle callbacks.                              |
+| `data`                                                                      | `unknown`                      | –              | Arbitrary payload for custom rendering.                      |
 
 Full props, events, data attributes & type definitions: see
 `references/full-docs.md`.
