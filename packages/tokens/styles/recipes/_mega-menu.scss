@@ -221,6 +221,11 @@ $stack-below: 768px; // primitives/shared/breakpoint.json › md
   // A vertical menu opens its panel to the side.
   .tk-mega-menu-list[data-orientation='vertical'] & {
     transform: rotate(-90deg);
+
+    // The panel opens toward the inline end, which is the left in RTL.
+    &:dir(rtl) {
+      transform: rotate(90deg);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -432,6 +437,11 @@ $stack-below: 768px; // primitives/shared/breakpoint.json › md
 
   .tk-mega-menu-tab[data-state='active'] & {
     visibility: visible;
+  }
+
+  // The chevron points at the panel, which sits toward the inline end.
+  &:dir(rtl) svg {
+    transform: scaleX(-1);
   }
 
   .tk-mega-menu-sidebar:is([data-variant='dark'], [data-variant='primary']) & {
@@ -805,4 +815,129 @@ $stack-below: 768px; // primitives/shared/breakpoint.json › md
   flex-direction: column;
   gap: var(--spacing-xs);
   padding: var(--spacing-4xl);
+}
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 350. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-mega-menu {
+    @include mega-menu;
+  }
+
+  .tk-mega-menu-list {
+    @include mega-menu-list;
+  }
+
+  .tk-mega-menu-item {
+    @include mega-menu-item;
+  }
+
+  .tk-mega-menu-trigger {
+    @include mega-menu-trigger;
+  }
+
+  .tk-mega-menu-trigger-content {
+    @include mega-menu-trigger-content;
+  }
+
+  .tk-mega-menu-trigger-label {
+    @include mega-menu-trigger-label;
+  }
+
+  .tk-mega-menu-trigger-indicator {
+    @include mega-menu-trigger-indicator;
+  }
+
+  .tk-mega-menu-content {
+    @include mega-menu-content;
+  }
+
+  .tk-mega-menu-sidebar {
+    @include mega-menu-sidebar;
+  }
+
+  .tk-mega-menu-tabs {
+    @include mega-menu-tabs;
+  }
+
+  .tk-mega-menu-tab-list {
+    @include mega-menu-tab-list;
+  }
+
+  .tk-mega-menu-tab {
+    @include mega-menu-tab;
+  }
+
+  .tk-mega-menu-tab-content {
+    @include mega-menu-tab-content;
+  }
+
+  .tk-mega-menu-tab-label {
+    @include mega-menu-tab-label;
+  }
+
+  .tk-mega-menu-tab-indicator {
+    @include mega-menu-tab-indicator;
+  }
+
+  .tk-mega-menu-tab-panel {
+    @include mega-menu-tab-panel;
+  }
+
+  .tk-mega-menu-media {
+    @include mega-menu-media;
+  }
+
+  .tk-mega-menu-body {
+    @include mega-menu-body;
+  }
+
+  .tk-mega-menu-title {
+    @include mega-menu-title;
+  }
+
+  .tk-mega-menu-description {
+    @include mega-menu-description;
+  }
+
+  .tk-mega-menu-grid {
+    @include mega-menu-grid;
+  }
+
+  .tk-mega-menu-group {
+    @include mega-menu-group;
+  }
+
+  .tk-mega-menu-group-title {
+    @include mega-menu-group-title;
+  }
+
+  .tk-mega-menu-link {
+    @include mega-menu-link;
+  }
+
+  .tk-mega-menu-link-content {
+    @include mega-menu-link-content;
+  }
+
+  .tk-mega-menu-link-body {
+    @include mega-menu-link-body;
+  }
+
+  .tk-mega-menu-card {
+    @include mega-menu-card;
+  }
+
+  .tk-mega-menu-card-image {
+    @include mega-menu-card-image;
+  }
+
+  .tk-mega-menu-card-body {
+    @include mega-menu-card-body;
+  }
 }

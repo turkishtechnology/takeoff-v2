@@ -209,6 +209,13 @@
   width: var(--tk-slider-thumb-size);
   height: var(--tk-slider-thumb-size);
   transform: translate(-50%, -50%);
+
+  // The offset runs from the inline-start edge (the right one in RTL), so the
+  // pull-back flips. Declared before the vertical rule, which must still win.
+  &:dir(rtl) {
+    transform: translate(50%, -50%);
+  }
+
   // Target thumb — along the diameter: 1px white ring / fill / 8px white core.
   background: var(--tk-slider-fill);
   border: 1px solid var(--static-light);
@@ -436,6 +443,11 @@
   transform: translateX(-50%);
   background: var(--background-sub-base);
 
+  // Inline-start offset: the pull-back flips in RTL (before the vertical rule).
+  &:dir(rtl) {
+    transform: translateX(50%);
+  }
+
   [data-orientation='vertical'] & {
     top: auto;
     left: 0;
@@ -451,4 +463,49 @@
   font-weight: var(--weight-regular);
   line-height: var(--tk-slider-value-line-height);
   font-variant-numeric: tabular-nums;
+}
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 220. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-slider {
+    @include slider;
+  }
+
+  .tk-slider-track {
+    @include slider-track;
+  }
+
+  .tk-slider-range {
+    @include slider-range;
+  }
+
+  .tk-slider-thumb {
+    @include slider-thumb;
+  }
+
+  .tk-slider-tooltip {
+    @include slider-tooltip;
+  }
+
+  .tk-slider-arrow {
+    @include slider-arrow;
+  }
+
+  .tk-slider-ticks {
+    @include slider-ticks;
+  }
+
+  .tk-slider-tick {
+    @include slider-tick;
+  }
+
+  .tk-slider-value {
+    @include slider-value;
+  }
 }

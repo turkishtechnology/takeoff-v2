@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ElementType, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { toLtrArrowKey } from '@/utils';
 import { createPortal } from 'react-dom';
 import { useDocumentEvent, useFloating, useFocusTrap, useMergedRef } from '@/hooks';
 import type { Align, Side } from '../../types';
@@ -32,17 +33,7 @@ const isEditable = (element: EventTarget | null) => {
  * Escape anywhere closes the tour (`closeOnEscape`), ArrowRight / ArrowLeft
  * inside it move between steps (`keyboardNavigation`).
  */
-export const TourContent = <T extends ElementType = 'div'>({
-  as,
-  container,
-  onOpenAutoFocus,
-  onEscapeKeyDown,
-  onKeyDown,
-  style,
-  ref,
-  children,
-  ...props
-}: TourContentProps<T>) => {
+export const TourContent = <T extends ElementType = 'div'>({ as, container, onOpenAutoFocus, onEscapeKeyDown, onKeyDown, style, ref, children, ...props }: TourContentProps<T>) => {
   const Component = as || 'div';
   const { isOpen, active, count, modal, keyboardNavigation, closeOnEscape, next, prev, close } = useTourContext();
   const { target, side, align, sideOffset, titleId, descriptionId } = useTourStepContext();
@@ -114,11 +105,13 @@ export const TourContent = <T extends ElementType = 'div'>({
     (event: ReactKeyboardEvent<HTMLElement>) => {
       onKeyDown?.(event as ReactKeyboardEvent<HTMLDivElement>);
       if (event.defaultPrevented || !keyboardNavigation || isEditable(event.target)) return;
-      if (event.key === 'ArrowRight') {
+      // "Next" is the arrow that points along the reading direction.
+      const key = toLtrArrowKey(event.key, event.currentTarget);
+      if (key === 'ArrowRight') {
         event.preventDefault();
         // Arrow keys never finish the tour; only Next on the last step does.
         if (active < count - 1) next();
-      } else if (event.key === 'ArrowLeft') {
+      } else if (key === 'ArrowLeft') {
         event.preventDefault();
         prev();
       }
@@ -128,10 +121,7 @@ export const TourContent = <T extends ElementType = 'div'>({
 
   const [placedSide, placedAlign = 'center'] = placement.split('-') as [Side, Align | undefined];
 
-  const contentContextValue = useMemo<TourContentContextValue>(
-    () => ({ arrowRef, arrowStyles, side: placedSide, align: placedAlign }),
-    [arrowStyles, placedSide, placedAlign],
-  );
+  const contentContextValue = useMemo<TourContentContextValue>(() => ({ arrowRef, arrowStyles, side: placedSide, align: placedAlign }), [arrowStyles, placedSide, placedAlign]);
 
   if (!isOpen || !mounted) return null;
 

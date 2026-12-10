@@ -30,7 +30,7 @@
   .tk-toggle-thumb {
     position: absolute;
     top: 2px;
-    left: 2px;
+    inset-inline-start: 2px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -92,7 +92,7 @@
 
         .tk-toggle-thumb {
           top: 1px;
-          left: 1px;
+          inset-inline-start: 1px;
         }
       }
 
@@ -125,7 +125,7 @@
 
     .tk-toggle-thumb {
       top: 1px;
-      left: 1px;
+      inset-inline-start: 1px;
       background: var(--background-light);
       box-shadow: none;
     }
@@ -144,6 +144,10 @@
 
     &[data-checked] .tk-toggle-thumb {
       transform: translateX(28px);
+
+      &:dir(rtl) {
+        transform: translateX(-28px);
+      }
     }
   }
 
@@ -160,6 +164,10 @@
 
     &[data-checked] .tk-toggle-thumb {
       transform: translateX(24px);
+
+      &:dir(rtl) {
+        transform: translateX(-24px);
+      }
     }
   }
 
@@ -176,6 +184,10 @@
 
     &[data-checked] .tk-toggle-thumb {
       transform: translateX(20px);
+
+      &:dir(rtl) {
+        transform: translateX(-20px);
+      }
     }
   }
 
@@ -192,6 +204,10 @@
 
     &[data-checked] .tk-toggle-thumb {
       transform: translateX(16px);
+
+      &:dir(rtl) {
+        transform: translateX(-16px);
+      }
     }
   }
 
@@ -208,6 +224,23 @@
 
     &[data-checked] .tk-toggle-thumb {
       transform: translateX(12px);
+
+      &:dir(rtl) {
+        transform: translateX(-12px);
+      }
     }
+  }
+}
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 430. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-toggle {
+    @include switch;
   }
 }

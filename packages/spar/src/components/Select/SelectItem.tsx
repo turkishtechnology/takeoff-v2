@@ -1,13 +1,8 @@
-import React, { useEffect, useLayoutEffect, useMemo, useCallback, useRef, type ElementType } from 'react';
+import React, { useEffect, useMemo, useCallback, useRef, type ElementType } from 'react';
 import { useSelectContext, useSelectCollectionContext, SelectItemContext } from './hooks';
 import type { SelectItemProps, SelectItemContextValue, SelectItemRenderProps } from './types';
 import { useMergedRef } from '@/hooks';
-
-// Use layout effect on the client so item registration happens before the first
-// paint — otherwise a `<Select defaultValue=…>` flashes the placeholder for one
-// frame before the trigger picks up the selected item's label. On the server
-// `useLayoutEffect` warns; fall back to a no-op (SSR has nothing to register).
-const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+import { useIsomorphicLayoutEffect } from '@/hooks/useIsomorphicLayoutEffect';
 
 /**
  * Individual selectable option within the select dropdown. Handles selection state, focus, and accessibility.

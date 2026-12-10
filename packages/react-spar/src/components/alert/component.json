@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "feedback",
-  "summary": "Presenting contextual success, warning, information, or danger messages."
+  "summary": "Presenting contextual success, warning, information, or danger messages.",
+  "since": "0.2.0"
 }

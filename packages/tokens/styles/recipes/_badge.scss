@@ -106,7 +106,8 @@
     font-size: var(--desktop-body-2xs-size);
     line-height: var(--desktop-body-2xs-line-height);
     border-radius: var(--badge-small-basic-radius);
-    padding: var(--badge-small-basic-v-padding) var(--badge-small-basic-right-padding) var(--badge-small-basic-v-padding) var(--badge-small-basic-left-padding);
+    padding-block: var(--badge-small-basic-v-padding);
+    padding-inline: var(--badge-small-basic-left-padding) var(--badge-small-basic-right-padding);
     gap: var(--badge-small-left-icon-gap);
 
     .tk-badge-icon {
@@ -121,7 +122,8 @@
     font-size: var(--desktop-body-xs-size);
     line-height: var(--desktop-body-xs-line-height);
     border-radius: var(--badge-base-basic-radius);
-    padding: var(--badge-base-basic-v-padding) var(--badge-base-basic-right-padding) var(--badge-base-basic-v-padding) var(--badge-base-basic-left-padding);
+    padding-block: var(--badge-base-basic-v-padding);
+    padding-inline: var(--badge-base-basic-left-padding) var(--badge-base-basic-right-padding);
     gap: var(--badge-base-left-icon-gap);
 
     .tk-badge-icon {
@@ -136,7 +138,8 @@
     font-size: var(--desktop-body-s-size);
     line-height: var(--desktop-body-xs-line-height);
     border-radius: var(--badge-large-basic-radius);
-    padding: var(--badge-large-basic-v-padding) var(--badge-large-basic-right-padding) var(--badge-large-basic-v-padding) var(--badge-large-basic-left-padding);
+    padding-block: var(--badge-large-basic-v-padding);
+    padding-inline: var(--badge-large-basic-left-padding) var(--badge-large-basic-right-padding);
     gap: var(--badge-large-left-icon-gap);
 
     .tk-badge-icon {
@@ -425,5 +428,18 @@
     &[data-type='text'] {
       @include badge-variant-text(var(--text-darkest));
     }
+  }
+}
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 520. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-badge {
+    @include badge;
   }
 }

@@ -1,12 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react';
 import type { ListboxValue } from './types';
-
-/**
- * `useLayoutEffect` on the client so parts register before paint;
- * `useEffect` on the server, where there is nothing to register.
- * @internal
- */
-export const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /**
  * The selection as an array: `''` is no selection in single mode.

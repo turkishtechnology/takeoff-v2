@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "actions",
-  "summary": "Switching views or toggling options from a row of buttons."
+  "summary": "Switching views or toggling options from a row of buttons.",
+  "since": "0.8.0"
 }

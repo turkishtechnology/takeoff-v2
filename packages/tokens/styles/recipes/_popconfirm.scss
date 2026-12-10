@@ -161,3 +161,40 @@ $status-variants: info, success, warning, danger;
 @mixin popconfirm-arrow {
   @include popover.popover-arrow;
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 570. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-popconfirm-trigger {
+    @include popconfirm-trigger;
+  }
+
+  .tk-popconfirm-content {
+    @include popconfirm-content;
+  }
+
+  .tk-popconfirm-icon {
+    @include popconfirm-icon;
+  }
+
+  .tk-popconfirm-title {
+    @include popconfirm-title;
+  }
+
+  .tk-popconfirm-description {
+    @include popconfirm-description;
+  }
+
+  .tk-popconfirm-actions {
+    @include popconfirm-actions;
+  }
+
+  .tk-popconfirm-arrow {
+    @include popconfirm-arrow;
+  }
+}

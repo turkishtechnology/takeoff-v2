@@ -1,0 +1,133 @@
+---
+title: Stepper
+description:
+  Headless stepper primitives - active step state, linear progression gating,
+  step presses and arrow-key focus movement between steps.
+---
+
+import LiveCode from '@site/src/components/headless/LiveCode';
+
+# Stepper
+
+A headless, accessible list of steps. Spar owns the active step (controlled or
+uncontrolled), linear progression gating, the step press, `aria-current="step"`
+and arrow-key focus movement between step triggers; you render the visuals. Spar
+adds no `data-*` attributes: style off `aria-current`, or read the step state
+from `useStepperItemContext()`.
+
+## Live Demo
+
+<LiveCode
+  code={`<Stepper.Root aria-label='Checkout' linear className='stepper-demo'>
+  {['Cart', 'Address', 'Payment'].map(label => (
+    <Stepper.Item key={label}>
+      <Stepper.Trigger className='stepper-trigger'>{label}</Stepper.Trigger>
+    </Stepper.Item>
+  ))}
+</Stepper.Root>`}
+  cssCode={`.stepper-demo { display: flex; gap: 8px; list-style: none; padding: 0; }
+.stepper-demo .stepper-trigger { padding: 8px 12px; border: 1px solid #c0c4cc; border-radius: 8px; background: none; }
+.stepper-demo .stepper-trigger[aria-current='step'] { border-color: #222530; font-weight: 600; }
+.stepper-demo .stepper-trigger[aria-disabled='true'] { opacity: 0.5; }`}
+/>
+
+## Features
+
+- Active step, controlled (`active`) or uncontrolled (`defaultActive`). The mode
+  is fixed on the first render.
+- Each element child is a step; its index is its position. Text nodes do not
+  count.
+- `linear`: only previous steps, or the next step while the active one is
+  neither errored nor disabled, can be selected.
+- `disabled` steps are disabled buttons; `isClickable={false}` steps leave the
+  tab and arrow-key order and never report presses.
+- Pressing the active step calls `onStepClick` again but never `onActiveChange`.
+- `Stepper.Description` is linked with `aria-describedby` and kept out of the
+  trigger's accessible name.
+
+## Import
+
+```tsx
+import {
+  Stepper,
+  useStepperContext,
+  useStepperItemContext,
+} from '@turkish-technology/spar';
+// or: import { Stepper } from '@turkish-technology/spar/stepper';
+```
+
+## Anatomy
+
+```tsx
+<Stepper.Root>
+  <Stepper.Item>
+    <Stepper.Trigger />
+    <Stepper.Description />
+  </Stepper.Item>
+</Stepper.Root>
+```
+
+## API Reference
+
+### Stepper / Stepper.Root
+
+| Name              | Type                                                  | Default        | Description                                 |
+| ----------------- | ----------------------------------------------------- | -------------- | ------------------------------------------- |
+| `active?`         | `number`                                              | —              | Controlled active step index                |
+| `defaultActive?`  | `number`                                              | `0`            | Initial active step for uncontrolled usage  |
+| `onActiveChange?` | `(index: number) => void`                             | —              | Called when a press changes the active step |
+| `onStepClick?`    | `(detail: { index: number; status: string }) => void` | —              | Called on every press of a clickable step   |
+| `orientation?`    | `'horizontal' \| 'vertical'`                          | `'horizontal'` | Selects the arrow keys that move focus      |
+| `linear?`         | `boolean`                                             | `false`        | Linear progression gating                   |
+| `as?`             | `ElementType`                                         | `'ol'`         | Element to render                           |
+
+`onKeyDown` runs first; calling `event.preventDefault()` there skips the focus
+movement.
+
+### Stepper.Item
+
+| Name           | Type          | Default | Description                                       |
+| -------------- | ------------- | ------- | ------------------------------------------------- |
+| `error?`       | `boolean`     | `false` | Errored step; blocks the next step under `linear` |
+| `disabled?`    | `boolean`     | `false` | Disables the step's trigger                       |
+| `isClickable?` | `boolean`     | `true`  | Whether pressing the step can select it           |
+| `as?`          | `ElementType` | `'li'`  | Element to render                                 |
+
+### Stepper.Trigger
+
+`<button type="button">` with `aria-current="step"` on the active step,
+`aria-disabled` on steps whose press cannot change the selection, and
+`aria-describedby` when the step has a description. `type`, `disabled`,
+`tabIndex` and these attributes cannot be overridden. An `onClick` that calls
+`event.preventDefault()` cancels the selection.
+
+### Stepper.Description
+
+Renders a `span` (or `as`) with a generated `id` and `aria-hidden="true"`.
+
+### useStepperContext()
+
+Returns `active`, `orientation`, `linear`, `getStepState(index)`,
+`selectStep(index)` and `emitStepClick(detail)`.
+
+### useStepperItemContext()
+
+Inside a `Stepper.Item`: `index`, `status`
+(`'completed' | 'active' | 'inactive'`), `isActive`, `isSelectable`, `error`,
+`disabled`, `isClickable` and `descriptionId`.
+
+## Keyboard Interactions
+
+| Key          | Action              | Context    |
+| ------------ | ------------------- | ---------- |
+| `ArrowRight` | Focus next step     | Horizontal |
+| `ArrowLeft`  | Focus previous step | Horizontal |
+| `ArrowDown`  | Focus next step     | Vertical   |
+| `ArrowUp`    | Focus previous step | Vertical   |
+| `Home`       | Focus first step    |            |
+| `End`        | Focus last step     |            |
+| `Enter`      | Select focused step | Native     |
+| `Space`      | Select focused step | Native     |
+
+Focus skips disabled and non-clickable steps. Arrow keys never change the active
+step.

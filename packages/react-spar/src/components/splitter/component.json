@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "content",
   "summary": "Resizing side-by-side or stacked panels with drag handles.",
+  "since": "0.9.0",
   "skillHint": "resizable panels with drag handles, collapsible"
 }

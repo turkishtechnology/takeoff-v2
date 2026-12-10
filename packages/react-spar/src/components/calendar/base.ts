@@ -17,8 +17,8 @@ import type { CalendarProps, CalendarSlot } from './types';
  *
  * Data-attribute vocabulary (data-attribute-vocabulary.md rule 10 — Calendar is
  * a v2-owned react-enhancement over a third-party engine, so it records its
- * decisions here; the shipped entry lives under "Component-specific decisions →
- * Calendar"):
+ * decisions here; the shipped entry lives under "Data attributes" in
+ * docs/contracts/calendar.md):
  *   Root:  data-size, data-header-type, data-view (v2 visual vocabulary) +
  *          data-slot.
  *   Caption trigger / month-year board: data-view names the board each one

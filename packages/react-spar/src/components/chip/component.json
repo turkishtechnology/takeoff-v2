@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "feedback",
-  "summary": "Representing filters, selections, and removable values."
+  "summary": "Representing filters, selections, and removable values.",
+  "since": "0.2.0"
 }

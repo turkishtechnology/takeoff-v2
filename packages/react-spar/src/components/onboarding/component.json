@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "content",
   "summary": "Walking users through a page with spotlight steps or centered cards.",
+  "since": "0.9.0",
   "skillHint": "product tour: spotlight steps over a dimmed page, or centered cards"
 }

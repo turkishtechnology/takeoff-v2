@@ -540,3 +540,84 @@
     }
   }
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 270. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  @include onboarding-keyframes;
+
+  .tk-onboarding-overlay {
+    @include onboarding-overlay;
+  }
+
+  .tk-onboarding-content {
+    @include onboarding-content;
+  }
+
+  .tk-onboarding-arrow {
+    @include onboarding-arrow;
+  }
+
+  .tk-onboarding-header {
+    @include onboarding-header;
+  }
+
+  .tk-onboarding-icon {
+    @include onboarding-icon;
+  }
+
+  .tk-onboarding-title {
+    @include onboarding-title;
+  }
+
+  .tk-onboarding-close {
+    @include onboarding-close;
+  }
+
+  .tk-onboarding-body {
+    @include onboarding-body;
+  }
+
+  .tk-onboarding-media {
+    @include onboarding-media;
+  }
+
+  .tk-onboarding-description {
+    @include onboarding-description;
+  }
+
+  .tk-onboarding-footer {
+    @include onboarding-footer;
+  }
+
+  .tk-onboarding-actions {
+    @include onboarding-actions;
+  }
+
+  .tk-onboarding-progress {
+    @include onboarding-progress;
+  }
+
+  .tk-onboarding-progress-current {
+    @include onboarding-progress-current;
+  }
+
+  .tk-onboarding-progress-count {
+    @include onboarding-progress-count;
+  }
+
+  .tk-onboarding-progress-track {
+    @include onboarding-progress-track;
+  }
+
+  .tk-onboarding-progress-bar {
+    @include onboarding-progress-bar;
+  }
+
+  @include onboarding-dark-progress;
+}

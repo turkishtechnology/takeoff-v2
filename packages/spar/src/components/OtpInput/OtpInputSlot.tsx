@@ -1,4 +1,5 @@
 import { useCallback, type ChangeEvent, type ClipboardEvent, type ElementType, type FocusEvent, type KeyboardEvent } from 'react';
+import { toLtrArrowKey } from '@/utils';
 import { useOtpInputContext } from './hooks';
 import type { OtpInputSlotProps } from './types';
 
@@ -67,7 +68,8 @@ export const OtpInputSlot = <T extends ElementType = 'input'>({ ref, as, index, 
     onKeyDown?.(event);
     if (event.defaultPrevented) return;
 
-    switch (event.key) {
+    // The boxes follow the text direction, so the horizontal arrows do too.
+    switch (toLtrArrowKey(event.key, event.currentTarget)) {
       case 'Backspace':
         event.preventDefault();
         if (readOnly) return;

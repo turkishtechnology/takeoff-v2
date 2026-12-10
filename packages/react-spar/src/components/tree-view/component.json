@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "navigation",
   "summary": "Browsing, selecting and checking items in a nested hierarchy.",
+  "since": "0.9.0",
   "skillHint": "hierarchical list: expand/collapse, selection, cascading checkboxes, lazy children"
 }

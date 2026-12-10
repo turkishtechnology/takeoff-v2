@@ -416,3 +416,76 @@
   color: var(--text-darkest);
   text-align: center;
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 290. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-listbox {
+    @include listbox;
+  }
+
+  .tk-listbox-header {
+    @include listbox-header;
+  }
+
+  .tk-listbox-subheading {
+    @include listbox-subheading;
+  }
+
+  .tk-listbox-title {
+    @include listbox-title;
+  }
+
+  .tk-listbox-search {
+    @include listbox-search;
+  }
+
+  .tk-listbox-search-input {
+    @include listbox-search-input;
+  }
+
+  .tk-listbox-search-icon {
+    @include listbox-search-icon;
+  }
+
+  .tk-listbox-content {
+    @include listbox-content;
+  }
+
+  .tk-listbox-item {
+    @include listbox-item;
+  }
+
+  .tk-listbox-item-text {
+    @include listbox-item-text;
+  }
+
+  .tk-listbox-item-label {
+    @include listbox-item-label;
+  }
+
+  .tk-listbox-item-description {
+    @include listbox-item-description;
+  }
+
+  .tk-listbox-group {
+    @include listbox-group;
+  }
+
+  .tk-listbox-group-label {
+    @include listbox-group-label;
+  }
+
+  .tk-listbox-separator {
+    @include listbox-separator;
+  }
+
+  .tk-listbox-empty {
+    @include listbox-empty;
+  }
+}

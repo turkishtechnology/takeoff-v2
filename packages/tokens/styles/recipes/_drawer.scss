@@ -88,7 +88,9 @@
   // ─── Placement: right (default) ──────────────────────────────────
   &[data-placement='right'] {
     inset-block: 0;
-    inset-inline-end: 0;
+    // Physical on purpose: `right` names a side of the screen in every text
+    // direction. `end` (below) is the one that follows the direction.
+    right: 0;
     width: 344px;
     border-radius: 8px 0 0 8px;
 
@@ -108,7 +110,7 @@
   // ─── Placement: left ─────────────────────────────────────────────
   &[data-placement='left'] {
     inset-block: 0;
-    inset-inline-start: 0;
+    left: 0;
     width: 344px;
     border-radius: 0 8px 8px 0;
 
@@ -123,6 +125,59 @@
 
   &[data-placement='left'][data-state='closed'] {
     transform: translateX(-100%);
+  }
+
+  // ─── Placement: end / start ──────────────────────────────────────
+  // The direction-relative pair: `end` is the right edge in a left-to-right
+  // page and the left edge in a right-to-left one; `start` is the opposite.
+  &[data-placement='end'] {
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 344px;
+    border-radius: 0;
+    border-start-start-radius: 8px;
+    border-end-start-radius: 8px;
+
+    .tk-drawer-header {
+      border-start-start-radius: var(--radius-m-base);
+    }
+
+    .tk-drawer-footer {
+      border-end-start-radius: var(--radius-m-base);
+    }
+  }
+
+  &[data-placement='end'][data-state='closed'] {
+    transform: translateX(100%);
+
+    &:dir(rtl) {
+      transform: translateX(-100%);
+    }
+  }
+
+  &[data-placement='start'] {
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 344px;
+    border-radius: 0;
+    border-start-end-radius: 8px;
+    border-end-end-radius: 8px;
+
+    .tk-drawer-header {
+      border-start-end-radius: var(--radius-m-base);
+    }
+
+    .tk-drawer-footer {
+      border-end-end-radius: var(--radius-m-base);
+    }
+  }
+
+  &[data-placement='start'][data-state='closed'] {
+    transform: translateX(-100%);
+
+    &:dir(rtl) {
+      transform: translateX(100%);
+    }
   }
 
   // ─── Placement: top ──────────────────────────────────────────────
@@ -305,5 +360,46 @@
 
   &:hover {
     background-color: var(--overlay-black-lightest);
+  }
+}
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 140. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-drawer-overlay {
+    @include drawer-overlay;
+  }
+
+  .tk-drawer-panel {
+    @include drawer-panel;
+  }
+
+  .tk-drawer-header {
+    @include drawer-header;
+  }
+
+  .tk-drawer-title {
+    @include drawer-title;
+  }
+
+  .tk-drawer-description {
+    @include drawer-description;
+  }
+
+  .tk-drawer-body {
+    @include drawer-body;
+  }
+
+  .tk-drawer-footer {
+    @include drawer-footer;
+  }
+
+  .tk-drawer-close {
+    @include drawer-close;
   }
 }

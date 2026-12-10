@@ -14,13 +14,13 @@ import type { TableProps, TableSlot } from './types';
  *
  * Data-attribute vocabulary (data-attribute-vocabulary.md rule 10 — Table is a
  * v2-owned react-enhancement with no upstream primitive, so it introduces its
- * own hooks; recorded under "Component-specific decisions → Table"):
+ * own hooks; recorded under "Data attributes" in docs/contracts/table.md):
  *   Root:        data-size, data-striped, data-bordered, data-sticky-header,
  *                data-loading, data-fixed-layout (presence once columns are
  *                user-sized), data-resize-mode (fit|expand with
  *                columnResizing)
  *   Viewport:    data-scrolled (presence while scrollTop > 0)
- *   Header/cell: data-align (start|center|end), data-sticky (left|right),
+ *   Header/cell: data-align (start|center|end), data-sticky (left|right|start|end),
  *                data-sortable (presence) + aria-sort (a11y source of truth)
  *   Sort icon:   data-direction (asc|desc|none) — node-local styling hook, NOT
  *                a duplicate of the <th>'s aria-sort

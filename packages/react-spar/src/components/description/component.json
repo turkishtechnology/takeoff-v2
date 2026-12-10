@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "content",
   "summary": "Listing label/value pairs on detail pages, in one to four columns.",
+  "since": "0.9.0",
   "skillHint": "label/value list for detail pages"
 }

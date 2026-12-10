@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "actions",
   "summary": "Entering an amount of money with its currency.",
+  "since": "0.8.0",
   "skillHint": "amount with a currency picker"
 }
