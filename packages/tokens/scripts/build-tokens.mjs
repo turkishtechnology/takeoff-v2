@@ -727,6 +727,25 @@ function compileComponentStyles() {
   return result.css;
 }
 
+/**
+ * Recipe names in cascade order, read from the generated `styles/_recipes.scss`
+ * (one `@include <name>.styles;` per recipe).
+ */
+function listRecipes() {
+  const entry = resolve(STYLES_DIR, '_recipes.scss');
+  if (!existsSync(entry)) return [];
+  return [...readFileSync(entry, 'utf-8').matchAll(/^@include ([\w-]+)\.styles;/gm)].map(m => m[1]);
+}
+
+/**
+ * Compile one recipe on its own: `dist/css/components/<name>.css`. Same rules as
+ * the recipe's slice of `theme.css`, without tokens, reset, typography or fonts.
+ */
+function compileRecipe(name) {
+  const source = `@use 'recipes/${name}';\n@include ${name}.styles;\n`;
+  return sass.compileString(source, { style: 'expanded', loadPaths: [STYLES_DIR] }).css;
+}
+
 function compileFonts() {
   const entry = resolve(STYLES_DIR, 'foundations/_fonts.scss');
   if (!existsSync(entry)) return null;
@@ -816,6 +835,25 @@ async function build() {
     console.log(`  fonts.css: ${fontsCss.length} bytes compiled`);
   }
   copyFontAssets();
+
+  // ── Compile one CSS file per recipe (brand-independent, additive) ──
+  const recipeDir = resolve(DIST_DIR, 'css/components');
+  const recipes = listRecipes();
+  if (recipes.length) mkdirSync(recipeDir, { recursive: true });
+  for (const name of recipes) {
+    const css = compileRecipe(name);
+    if (css.trim()) writeFileSync(resolve(recipeDir, `${name}.css`), `${HEADER}\n${css}\n`);
+  }
+  // Global custom properties the recipes rely on (`--tk-radius-pill`) and the reset.
+  // Fonts and the typography classes stay in fonts.css / theme.css.
+  if (recipes.length) {
+    const baseCss = sass.compileString("@use 'foundations/reset';\n@use 'foundations/variables';", {
+      style: 'expanded',
+      loadPaths: [STYLES_DIR],
+    }).css;
+    writeFileSync(resolve(DIST_DIR, 'css/base.css'), `${HEADER}\n${baseCss}\n`);
+  }
+  if (recipes.length) console.log(`  per-recipe styles: ${recipes.length} recipes`);
 
   for (const brand of sortedBrands) {
     // ── Light build ──────────────────────────────────────────────────

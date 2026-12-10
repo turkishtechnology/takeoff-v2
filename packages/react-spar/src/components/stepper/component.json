@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "navigation",
-  "summary": "Guiding users through a sequenced multi-step flow."
+  "summary": "Guiding users through a sequenced multi-step flow.",
+  "since": "0.3.0"
 }

@@ -495,7 +495,9 @@
   // layout, which renders its buttons outside the nav, flips with `dir`. So RTL
   // is mirrored here; scoping to the nav leaves `around` and the dropdown's
   // down-chevron untouched.
-  .tk-calendar[dir='rtl'] .tk-calendar-nav & {
+  // `:dir()` rather than the root's own `dir` attribute, so a direction
+  // inherited from the page mirrors the chevrons as well.
+  .tk-calendar-nav &:dir(rtl) {
     transform: scaleX(-1);
   }
 }
@@ -898,4 +900,112 @@
   font-size: var(--desktop-body-xs-size);
   line-height: var(--desktop-body-xs-line-height);
   color: var(--text-dark);
+}
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 80. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-calendar {
+    @include calendar;
+  }
+
+  .tk-calendar-months {
+    @include calendar-months;
+  }
+
+  .tk-calendar-month {
+    @include calendar-month;
+  }
+
+  .tk-calendar-month-caption {
+    @include calendar-month-caption;
+  }
+
+  .tk-calendar-caption-label {
+    @include calendar-caption-label;
+  }
+
+  .tk-calendar-nav {
+    @include calendar-nav;
+  }
+
+  .tk-calendar-nav-previous-month,
+  .tk-calendar-nav-next-month,
+  .tk-calendar-nav-previous-year,
+  .tk-calendar-nav-next-year {
+    @include calendar-nav-button;
+  }
+
+  .tk-calendar-chevron {
+    @include calendar-chevron;
+  }
+
+  .tk-calendar-dropdowns {
+    @include calendar-dropdowns;
+  }
+
+  .tk-calendar-dropdown-root {
+    @include calendar-dropdown-root;
+  }
+
+  .tk-calendar-dropdown {
+    @include calendar-dropdown;
+  }
+
+  .tk-calendar-month-grid {
+    @include calendar-month-grid;
+  }
+
+  .tk-calendar-caption-trigger {
+    @include calendar-caption-trigger;
+  }
+
+  .tk-calendar-month-year-grid {
+    @include calendar-month-year-grid;
+  }
+
+  .tk-calendar-month-year-cell {
+    @include calendar-month-year-cell;
+  }
+
+  .tk-calendar-weekdays {
+    @include calendar-weekdays;
+  }
+
+  .tk-calendar-weekday {
+    @include calendar-weekday;
+  }
+
+  .tk-calendar-weeks {
+    @include calendar-weeks;
+  }
+
+  .tk-calendar-week {
+    @include calendar-week;
+  }
+
+  .tk-calendar-week-number {
+    @include calendar-week-number;
+  }
+
+  .tk-calendar-week-number-header {
+    @include calendar-week-number-header;
+  }
+
+  .tk-calendar-day {
+    @include calendar-day;
+  }
+
+  .tk-calendar-day-button {
+    @include calendar-day-button;
+  }
+
+  .tk-calendar-footer {
+    @include calendar-footer;
+  }
 }

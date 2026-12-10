@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "navigation",
-  "summary": "Organizing related details into collapsible sections."
+  "summary": "Organizing related details into collapsible sections.",
+  "since": "0.1.0"
 }

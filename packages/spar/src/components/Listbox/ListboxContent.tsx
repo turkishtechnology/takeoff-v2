@@ -1,7 +1,7 @@
 import { useCallback, useMemo, type ElementType, type FocusEvent, type KeyboardEvent } from 'react';
 import { useTypeahead } from '../../hooks';
 import { useListboxContext } from './hooks';
-import { useIsomorphicLayoutEffect } from './utils';
+import { useIsomorphicLayoutEffect } from '@/hooks/useIsomorphicLayoutEffect';
 import type { ListboxContentProps } from './types';
 
 /**

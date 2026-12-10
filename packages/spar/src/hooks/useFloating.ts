@@ -1,7 +1,8 @@
-import { useMemo, type CSSProperties } from 'react';
+import { useMemo, useRef, type CSSProperties } from 'react';
 import { useFloating as useFloatingUI, autoUpdate, arrow, offset, flip, shift, hide, type Placement, type Strategy } from '@floating-ui/react-dom';
 import type { Side, Align } from '../types';
 import { getPlacement } from '@/utils';
+import { useIsomorphicLayoutEffect } from './useIsomorphicLayoutEffect';
 
 const OPPOSITE_SIDE: Record<Side, Side> = {
   top: 'bottom',
@@ -125,6 +126,35 @@ export const useFloating = (options: UseFloatingOptions = {}): UseFloatingReturn
     middleware,
     whileElementsMounted: autoUpdate,
   });
+
+  // A portalled element leaves its anchor's subtree, and with it any `dir`
+  // set on an ancestor of the anchor. When the two directions differ, carry the
+  // anchor's over as a `dir` attribute (an attribute, not a `direction` style:
+  // `:dir()` selectors and Floating UI's start/end alignment both read it).
+  // Nothing is written when they already agree — a whole-page direction — or
+  // when the element carries a `dir` of its own.
+  const { reference: referenceElement, floating: floatingElement } = floating.elements;
+  const { update } = floating;
+  const writtenDirRef = useRef<string | null>(null);
+  useIsomorphicLayoutEffect(() => {
+    if (!floatingElement || !(referenceElement instanceof Element)) return;
+    const current = floatingElement.getAttribute('dir');
+    if (current !== null && current !== writtenDirRef.current) return;
+
+    const anchorDirection = getComputedStyle(referenceElement).direction;
+    const inherited = floatingElement.parentElement ? getComputedStyle(floatingElement.parentElement).direction : 'ltr';
+    if (anchorDirection !== inherited) {
+      floatingElement.setAttribute('dir', anchorDirection);
+      writtenDirRef.current = anchorDirection;
+    } else if (current !== null) {
+      floatingElement.removeAttribute('dir');
+      writtenDirRef.current = null;
+    } else {
+      return;
+    }
+    // The first measurement may have started before the attribute landed.
+    update();
+  }, [referenceElement, floatingElement, update]);
 
   // Keep the element off-screen until the first measurement is done to
   // prevent a flash of incorrect position (same approach as Radix UI).

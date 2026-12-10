@@ -126,6 +126,17 @@
     padding-inline: 0;
   }
 
+  // The default chevrons point along the reading direction, as Breadcrumb's do.
+  .tk-pagination-first,
+  .tk-pagination-previous,
+  .tk-pagination-next,
+  .tk-pagination-last,
+  .tk-pagination-page-jump-submit {
+    &:dir(rtl) svg {
+      transform: scaleX(-1);
+    }
+  }
+
   // The first/previous and next/last pairs sit closer than the page cells.
   .tk-pagination-first + .tk-pagination-previous,
   .tk-pagination-next + .tk-pagination-last {
@@ -259,5 +270,18 @@
       margin-inline: 0;
       width: 100%;
     }
+  }
+}
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 240. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-pagination {
+    @include pagination;
   }
 }

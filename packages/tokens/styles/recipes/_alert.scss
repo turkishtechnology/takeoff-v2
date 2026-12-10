@@ -22,7 +22,7 @@
   $sub-color,
   $light-color,
   $lightest-color,
-  $gradient,
+  $gradient-tint,
   $filled-text: var(--text-lightest),
   $outlined-border-color: $base-color,
   $gradient-border-color: $base-color
@@ -48,8 +48,13 @@
 
   &[data-type='gradient'] {
     color: var(--text-darkest);
-    background: $gradient;
+    background: linear-gradient(270deg, var(--background-lightest, #f9fafc) 89%, $gradient-tint 100%);
     border-color: $gradient-border-color;
+
+    // The tint sits on the inline-start edge, next to the icon.
+    &:dir(rtl) {
+      background: linear-gradient(90deg, var(--background-lightest, #f9fafc) 89%, $gradient-tint 100%);
+    }
   }
 }
 
@@ -71,7 +76,7 @@
       var(--states-success-sub-base),
       var(--states-success-light),
       var(--states-success-lightest),
-      linear-gradient(270deg, var(--background-lightest, #f9fafc) 89%, var(--states-success-sub-base, #a0e6ba) 100%)
+      var(--states-success-sub-base, #a0e6ba)
     );
   }
 
@@ -81,18 +86,12 @@
       var(--states-warning-sub-base),
       var(--states-warning-light),
       var(--states-warning-lightest),
-      linear-gradient(270deg, var(--background-lightest, #f9fafc) 89%, var(--states-warning-sub-base, #f6de95) 100%)
+      var(--states-warning-sub-base, #f6de95)
     );
   }
 
   &[data-variant='info'] {
-    @include alert-variant(
-      var(--states-info-base),
-      var(--states-info-sub-base),
-      var(--states-info-light),
-      var(--states-info-lightest),
-      linear-gradient(270deg, var(--background-lightest, #f9fafc) 89%, var(--states-info-sub-base, #abc9fb) 100%)
-    );
+    @include alert-variant(var(--states-info-base), var(--states-info-sub-base), var(--states-info-light), var(--states-info-lightest), var(--states-info-sub-base, #abc9fb));
   }
 
   &[data-variant='danger'] {
@@ -101,7 +100,7 @@
       var(--states-danger-sub-base),
       var(--states-danger-light),
       var(--states-danger-lightest),
-      linear-gradient(270deg, var(--background-lightest, #f9fafc) 89%, var(--states-danger-sub-base, #ffaca7) 100%)
+      var(--states-danger-sub-base, #ffaca7)
     );
   }
 
@@ -111,7 +110,7 @@
       var(--border-sub-base),
       var(--background-light),
       var(--background-lightest),
-      linear-gradient(270deg, var(--background-lightest, #f9fafc) 89%, var(--background-sub-base, #cacfd8) 100%),
+      var(--background-sub-base, #cacfd8),
       var(--text-darkest),
       var(--border-sub-base)
     );
@@ -190,5 +189,38 @@
 
   &:hover {
     background-color: var(--overlay-black-lightest);
+  }
+}
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 50. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-alert {
+    @include alert;
+  }
+
+  .tk-alert-content {
+    @include alert-content;
+  }
+
+  .tk-alert-title {
+    @include alert-title;
+  }
+
+  .tk-alert-description {
+    @include alert-description;
+  }
+
+  .tk-alert-actions {
+    @include alert-actions;
+  }
+
+  .tk-alert-close {
+    @include alert-close;
   }
 }

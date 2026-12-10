@@ -48,7 +48,8 @@
       padding: var(--table-items-head-base-text-v-padding) var(--table-items-head-base-text-h-padding);
     }
     .tk-table-cell {
-      padding: var(--table-items-body-base-text-v-padding) 12px var(--table-items-body-base-text-v-padding) var(--table-items-body-base-text-h-padding);
+      padding-block: var(--table-items-body-base-text-v-padding);
+      padding-inline: var(--table-items-body-base-text-h-padding) 12px;
     }
 
     .tk-table-selection-cell,
@@ -63,7 +64,8 @@
     }
 
     .tk-table-cell {
-      padding: var(--table-items-body-small-text-v-padding) 12px var(--table-items-body-small-text-v-padding) var(--table-items-body-small-text-h-padding);
+      padding-block: var(--table-items-body-small-text-v-padding);
+      padding-inline: var(--table-items-body-small-text-h-padding) 12px;
     }
 
     .tk-table-selection-cell,
@@ -237,8 +239,8 @@
 // ---------------------------------------------------------------------------
 
 @mixin table-header {
-  border-top-left-radius: var(--radius-m-base);
-  border-top-right-radius: var(--radius-m-base);
+  border-start-start-radius: var(--radius-m-base);
+  border-start-end-radius: var(--radius-m-base);
   background-color: var(--background-lightest);
 }
 
@@ -290,6 +292,24 @@
 
   &[data-sticky='right'] {
     box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+  }
+
+  // The direction-relative pins cast the same seam shadow, toward the scrolled
+  // columns: away from the inline-start edge, and mirrored in RTL.
+  &[data-sticky='start'] {
+    box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+
+    &:dir(rtl) {
+      box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  &[data-sticky='end'] {
+    box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+
+    &:dir(rtl) {
+      box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+    }
   }
 }
 
@@ -449,7 +469,9 @@
   // Pinned body cell — opaque background so scrolled columns don't show
   // through, plus the same edge shadow as the header.
   &[data-sticky='left'],
-  &[data-sticky='right'] {
+  &[data-sticky='right'],
+  &[data-sticky='start'],
+  &[data-sticky='end'] {
     background-color: var(--static-light);
   }
 
@@ -459,6 +481,24 @@
 
   &[data-sticky='right'] {
     box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+  }
+
+  // The direction-relative pins cast the same seam shadow, toward the scrolled
+  // columns: away from the inline-start edge, and mirrored in RTL.
+  &[data-sticky='start'] {
+    box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+
+    &:dir(rtl) {
+      box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  &[data-sticky='end'] {
+    box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+
+    &:dir(rtl) {
+      box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+    }
   }
 }
 
@@ -476,6 +516,15 @@
     background-color: var(--static-light);
     box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
   }
+
+  &[data-sticky='start'] {
+    background-color: var(--static-light);
+    box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+
+    &:dir(rtl) {
+      box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+    }
+  }
 }
 
 @mixin table-expand-cell {
@@ -487,6 +536,15 @@
   &[data-sticky='left'] {
     background-color: var(--static-light);
     box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+  }
+
+  &[data-sticky='start'] {
+    background-color: var(--static-light);
+    box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+
+    &:dir(rtl) {
+      box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+    }
   }
 }
 
@@ -501,6 +559,12 @@
   cursor: pointer;
   color: var(--icon-base);
   transition: background-color 0.15s ease-in-out;
+
+  // The collapsed chevron points toward the inline end (the open one points
+  // down, which mirroring leaves alone).
+  &:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
 
   svg {
     width: 16px;
@@ -611,6 +675,11 @@
       height: 16px;
     }
 
+    // First / previous / next / last point along the reading direction.
+    > .tk-button:dir(rtl) .tk-button-content svg {
+      transform: scaleX(-1);
+    }
+
     > span {
       display: inline-flex;
       align-items: center;
@@ -640,6 +709,10 @@
       width: 16px;
       height: 16px;
     }
+
+    .tk-button:dir(rtl) .tk-button-content svg {
+      transform: scaleX(-1);
+    }
   }
 }
 
@@ -664,4 +737,109 @@
   background-color: rgba(255, 255, 255, 0.6);
   background-color: color-mix(in srgb, var(--static-light) 60%, transparent);
   z-index: 4;
+}
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 580. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-table {
+    @include table;
+  }
+
+  .tk-table-viewport {
+    @include table-viewport;
+  }
+
+  .tk-table-table {
+    @include table-table;
+  }
+
+  .tk-table-header {
+    @include table-header;
+  }
+
+  .tk-table-header-row {
+    @include table-header-row;
+  }
+
+  .tk-table-header-cell {
+    @include table-header-cell;
+  }
+
+  .tk-table-header-content {
+    @include table-header-content;
+  }
+
+  .tk-table-header-label {
+    @include table-header-label;
+  }
+
+  .tk-table-sort-trigger {
+    @include table-sort-trigger;
+  }
+
+  .tk-table-sort-icon {
+    @include table-sort-icon;
+  }
+
+  .tk-table-resize-handle {
+    @include table-resize-handle;
+  }
+
+  .tk-table-body {
+    @include table-body;
+  }
+
+  .tk-table-row {
+    @include table-row;
+  }
+
+  .tk-table-cell {
+    @include table-cell;
+  }
+
+  .tk-table-selection-cell {
+    @include table-selection-cell;
+  }
+
+  .tk-table-expand-cell {
+    @include table-expand-cell;
+  }
+
+  .tk-table-expand-button {
+    @include table-expand-button;
+  }
+
+  .tk-table-expanded-row {
+    @include table-expanded-row;
+  }
+
+  .tk-table-filter-button {
+    @include table-filter-button;
+  }
+
+  .tk-table-filter-panel {
+    @include table-filter-panel;
+  }
+
+  .tk-table-filter-panel-body {
+    @include table-filter-panel-body;
+  }
+
+  .tk-table-pagination {
+    @include table-pagination;
+  }
+
+  .tk-table-empty {
+    @include table-empty;
+  }
+
+  .tk-table-loading {
+    @include table-loading;
+  }
 }

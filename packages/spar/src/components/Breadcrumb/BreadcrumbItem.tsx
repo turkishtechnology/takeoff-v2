@@ -1,13 +1,8 @@
-import { useEffect, useId, useLayoutEffect, useRef, type ElementType } from 'react';
+import { useId, useRef, type ElementType } from 'react';
 import { useBreadcrumbContext, useBreadcrumbListContext } from './hooks';
+import { useIsomorphicLayoutEffect } from '@/hooks/useIsomorphicLayoutEffect';
 import { useMergedRef } from '@/hooks';
 import type { BreadcrumbItemProps, BreadcrumbItemRenderProps } from './types';
-
-// Use layout effect on the client so item registration happens before the first
-// paint — otherwise every item flashes `data-position="middle"` (and the last
-// item un-current) for one frame until registration lands. On the server
-// `useLayoutEffect` warns; fall back to a no-op (SSR has nothing to register).
-const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /**
  * List item wrapper for breadcrumb content. Registers with the nearest

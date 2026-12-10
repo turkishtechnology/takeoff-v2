@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "navigation",
-  "summary": "Presenting contextual action menus from a trigger."
+  "summary": "Presenting contextual action menus from a trigger.",
+  "since": "0.3.0"
 }

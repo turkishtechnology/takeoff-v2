@@ -20,6 +20,8 @@ const configs = {
       'dist/css/default/theme.css',
       'dist/css/default/variables.css',
       'dist/css/fonts.css',
+      'dist/css/base.css',
+      'dist/css/components/button.css',
       'dist/js/default/tokens.mjs',
       'dist/scss/_components.scss',
       'dist/scss/_variables.scss',

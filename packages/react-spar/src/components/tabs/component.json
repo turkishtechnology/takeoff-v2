@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "navigation",
-  "summary": "Switching between related panels without leaving the task."
+  "summary": "Switching between related panels without leaving the task.",
+  "since": "0.2.0"
 }

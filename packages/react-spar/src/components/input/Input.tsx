@@ -1,5 +1,5 @@
 import { Children, isValidElement, useCallback, useMemo, useRef, useState, type ElementType, type ReactNode } from 'react';
-import { Input as SparInput, type InputProps as SparInputProps } from '@turkish-technology/spar';
+import { Input as SparInput } from '@turkish-technology/spar';
 
 import { composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
@@ -90,7 +90,7 @@ export const Input = <T extends ElementType = 'div'>(props: InputProps<T>) => {
 
   return (
     <InputProvider value={contextValue}>
-      <SparInput {...(sparProps as unknown as SparInputProps)} ref={ref} {...rootAttrs}>
+      <SparInput {...sparProps} ref={ref} {...rootAttrs}>
         {rowChildren}
       </SparInput>
       {belowChildren}

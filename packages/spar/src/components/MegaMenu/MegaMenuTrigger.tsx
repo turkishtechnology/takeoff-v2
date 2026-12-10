@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ElementType, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
+import { toLtrArrowKey } from '@/utils';
 import { useMergedRef } from '@/hooks';
 import { useMegaMenuContext, useMegaMenuItemContext } from './hooks';
 import { NAV_ATTRIBUTE } from './focus';
@@ -53,7 +54,8 @@ export const MegaMenuTrigger = <T extends ElementType = 'button'>({ as, onClick,
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     onKeyDown?.(event);
     const openKey = orientation === 'horizontal' ? 'ArrowDown' : 'ArrowRight';
-    if (event.defaultPrevented || disabled || event.key !== openKey || !hasContent) {
+    // A vertical menu opens its panel toward the inline end: ArrowLeft in RTL.
+    if (event.defaultPrevented || disabled || toLtrArrowKey(event.key, event.currentTarget) !== openKey || !hasContent) {
       return;
     }
     event.preventDefault();

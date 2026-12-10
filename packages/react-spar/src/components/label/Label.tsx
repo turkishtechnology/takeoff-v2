@@ -1,5 +1,5 @@
 import type { ElementType } from 'react';
-import { Label as SparLabel, type LabelProps as SparLabelProps } from '@turkish-technology/spar';
+import { Label as SparLabel } from '@turkish-technology/spar';
 
 import { composeRootAttrs } from '../../core';
 import { useComponentTheme } from '../../provider';
@@ -15,7 +15,7 @@ export const Label = <T extends ElementType = 'label'>(props: LabelProps<T>) => 
   const { as, children, ref, ...sparProps } = rest;
 
   return (
-    <SparLabel {...(sparProps as unknown as SparLabelProps<'label'>)} as={as} ref={ref} {...rootAttrs}>
+    <SparLabel {...sparProps} as={as} ref={ref} {...rootAttrs}>
       {children}
     </SparLabel>
   );

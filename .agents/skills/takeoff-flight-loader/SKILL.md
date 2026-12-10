@@ -85,6 +85,5 @@ in any order — the recipe places them as logo, scene, tagline, progress, statu
 ## Reference
 
 - Full component docs (Copy page): `references/full-docs.md`
-- Live docs:
-  https://takeoff-v2.app.turkishtechlab.com/docs/components/flight-loader
+- Live docs: https://v2.takeoffui.com/docs/components/flight-loader
 - Source: `packages/react-spar/src/components/flight-loader/`

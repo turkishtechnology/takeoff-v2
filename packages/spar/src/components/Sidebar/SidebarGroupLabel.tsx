@@ -1,10 +1,7 @@
-import { useEffect, useLayoutEffect, type ElementType } from 'react';
+import type { ElementType } from 'react';
 import { useSidebarGroupContext } from './hooks';
+import { useIsomorphicLayoutEffect } from '@/hooks/useIsomorphicLayoutEffect';
 import type { SidebarGroupLabelProps } from './types';
-
-// Register before paint on the client so the group is named on first render;
-// `useLayoutEffect` warns on the server, where there is nothing to register.
-const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /**
  * Visible heading of a `SidebarGroup`; the group is labelled by it.

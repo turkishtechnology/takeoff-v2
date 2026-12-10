@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "actions",
-  "summary": "Triggering actions with loading, toggle, and icon support."
+  "summary": "Triggering actions with loading, toggle, and icon support.",
+  "since": "0.1.0"
 }

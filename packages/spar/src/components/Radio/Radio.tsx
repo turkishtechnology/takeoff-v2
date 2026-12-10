@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useId, useRef, useEffect, useMemo, ElementType } from 'react';
+import { toLtrArrowKey } from '@/utils';
 import { useControlledState, useItemRegistry } from '@/hooks';
 import { RadioContext } from './hooks';
 import { useOptionalFieldContext } from '../Field/hooks';
@@ -139,7 +140,8 @@ export const Radio = <T extends ElementType = 'div'>({
       const currentIndex = focusedValue ? getItemIndex(focusedValue) : -1;
       let nextIndex: number | undefined;
 
-      switch (event.key) {
+      // As native radios do: in RTL ArrowLeft moves to the next option.
+      switch (toLtrArrowKey(event.key, event.currentTarget)) {
         case 'ArrowUp':
         case 'ArrowLeft':
           nextIndex = currentIndex <= 0 ? count - 1 : currentIndex - 1;

@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useState, type ElementType } from 'react';
+import { toLtrArrowKey } from '@/utils';
 import { useControlledState, useItemRegistry } from '@/hooks';
 import { ToggleGroupContext } from './hooks';
 import type { ToggleGroupContextValue, ToggleGroupProps, ToggleGroupValue } from './types';
@@ -113,7 +114,7 @@ export const ToggleGroup = <T extends ElementType = 'div'>({
 
       const currentIndex = focusedValue !== null ? getItemIndex(focusedValue) : -1;
       let nextIndex: number;
-      switch (event.key) {
+      switch (toLtrArrowKey(event.key, event.currentTarget)) {
         case PREVIOUS_KEY[orientation]:
           nextIndex = currentIndex <= 0 ? count - 1 : currentIndex - 1;
           break;

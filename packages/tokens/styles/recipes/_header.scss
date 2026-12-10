@@ -389,3 +389,64 @@ $compact-below: 600px; // primitives/shared/breakpoint.json › sm
     display: none;
   }
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 340. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-header {
+    @include header;
+  }
+
+  .tk-header-top-bar {
+    @include header-top-bar;
+  }
+
+  .tk-header-bar {
+    @include header-bar;
+  }
+
+  .tk-header-sub-bar {
+    @include header-sub-bar;
+  }
+
+  .tk-header-brand {
+    @include header-brand;
+  }
+
+  .tk-header-nav {
+    @include header-nav;
+  }
+
+  .tk-header-nav-link {
+    @include header-nav-link;
+  }
+
+  .tk-header-nav-link-content {
+    @include header-nav-link-content;
+  }
+
+  .tk-header-nav-link-label {
+    @include header-nav-link-label;
+  }
+
+  .tk-header-actions {
+    @include header-actions;
+  }
+
+  .tk-header-action {
+    @include header-action;
+  }
+
+  .tk-header-action-indicator {
+    @include header-action-indicator;
+  }
+
+  .tk-header-menu-toggle {
+    @include header-menu-toggle;
+  }
+}

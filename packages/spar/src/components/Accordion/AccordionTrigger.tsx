@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useMemo, ElementType } from 'react';
+import { toLtrArrowKey } from '@/utils';
 import { useMergedRef } from '@/hooks';
 import type { AccordionTriggerProps, AccordionTriggerRenderProps } from './types';
 import { useAccordionContext, useAccordionItemContext } from './hooks';
@@ -28,7 +29,7 @@ export const AccordionTrigger = <T extends ElementType = 'button'>({ as, childre
 
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLElement>) => {
-      const { key } = event;
+      const key = toLtrArrowKey(event.key, event.currentTarget);
       const isHorizontal = orientation === 'horizontal';
 
       switch (key) {

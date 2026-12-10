@@ -144,6 +144,12 @@
       background-color 0.15s ease-in-out;
   }
 
+  // `inset-inline: 50%` pins the bar's inline-start edge to the centre, so the
+  // pull-back flips in RTL. The vertical rule further down still wins.
+  &:dir(rtl)::after {
+    transform: translateX(50%);
+  }
+
   &:hover:not([data-disabled], :disabled, [aria-disabled='true']) {
     color: var(--text-darkest);
   }
@@ -181,7 +187,9 @@
       inset-inline-end: 0;
       width: 2px;
       height: 0;
-      border-radius: var(--radius-full) 0 0 var(--radius-full);
+      border-radius: 0;
+      border-start-start-radius: var(--radius-full);
+      border-end-start-radius: var(--radius-full);
       transform: translateY(-50%);
     }
   }
@@ -262,10 +270,12 @@
 
   &[data-type='divided'][data-orientation='vertical'] {
     border-top: 1px solid var(--border-light);
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--border-light);
-    border-left: 1px solid var(--border-light);
-    border-radius: 8px 0 0 8px;
+    border-inline-start: 1px solid var(--border-light);
+    border-radius: 0;
+    border-start-start-radius: 8px;
+    border-end-start-radius: 8px;
     margin-inline-end: -1px;
   }
 
@@ -274,12 +284,16 @@
     background: var(--static-light);
 
     &:first-child {
-      border-radius: 8px 0 0 8px;
+      border-radius: 0;
+      border-start-start-radius: 8px;
+      border-end-start-radius: 8px;
       border-inline-end: 0;
     }
 
     &:last-child {
-      border-radius: 0 8px 8px 0;
+      border-radius: 0;
+      border-start-end-radius: 8px;
+      border-end-end-radius: 8px;
       border-inline-start: 0;
     }
 
@@ -365,5 +379,30 @@
     outline: none;
     box-shadow: var(--secondary-focus);
     border-radius: var(--radius-m-base, 8px);
+  }
+}
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 470. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-tabs {
+    @include tabs;
+  }
+
+  .tk-tabs-list {
+    @include tabs-list;
+  }
+
+  .tk-tabs-trigger {
+    @include tabs-trigger;
+  }
+
+  .tk-tabs-content {
+    @include tabs-content;
   }
 }

@@ -1,5 +1,5 @@
 import type { ElementType } from 'react';
-import { ToggleGroupItem as SparToggleGroupItem, type ToggleGroupItemProps as SparToggleGroupItemProps } from '@turkish-technology/spar';
+import { ToggleGroupItem as SparToggleGroupItem } from '@turkish-technology/spar';
 
 import { useSlots, composeRootAttrs, isRenderableNode } from '../../core';
 import { useComponentTheme } from '../../provider';
@@ -36,7 +36,7 @@ export const ToggleButtonGroupItem = <T extends ElementType = 'button'>(props: T
   const labelSlotAttrs = slot('label');
 
   return (
-    <SparToggleGroupItem {...(sparProps as unknown as SparToggleGroupItemProps)} {...rootAttrs} ref={ref}>
+    <SparToggleGroupItem {...sparProps} {...rootAttrs} ref={ref}>
       {isRenderableNode(startContent) && <span {...contentSlotAttrs}>{startContent}</span>}
       {isRenderableNode(children) && <span {...labelSlotAttrs}>{children}</span>}
       {isRenderableNode(endContent) && <span {...contentSlotAttrs}>{endContent}</span>}
