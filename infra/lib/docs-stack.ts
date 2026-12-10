@@ -26,6 +26,34 @@ function handler(event) {
   return request;
 }`;
 
+/**
+ * Content-Security-Policy, sent as Report-Only first: the browser logs what it would block
+ * (DevTools console, "Content-Security-Policy-Report-Only") and blocks nothing, so a missing
+ * source shows up as a console message instead of a broken page.
+ *
+ * Why each source is there:
+ * - script `'unsafe-inline'`: Docusaurus inlines the color-mode / theme bootstrap script.
+ * - script `'unsafe-eval'`: the live code examples (react-live) compile and run code at runtime.
+ * - style `'unsafe-inline'`: Docusaurus and the components set inline styles.
+ * - fonts.googleapis.com / fonts.gstatic.com: the JetBrains Mono stylesheet in docusaurus.config.ts.
+ * - algolia hosts: DocSearch queries (`<app id>-dsn.algolia.net` and its fallbacks).
+ * - img `https:` + `data:`: README badges, avatars and inline SVG in the examples.
+ * - worker `blob:`: 3D / canvas helpers create blob workers.
+ * Exported for the test.
+ */
+export const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:",
+  "connect-src 'self' https://*.algolia.net https://*.algolianet.com https://*.algolia.io",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
 export interface DocsStackProps extends cdk.StackProps {
   config: DocsConfig;
 }
@@ -50,10 +78,15 @@ export class DocsStack extends cdk.Stack {
       code: cloudfront.FunctionCode.fromInline(REWRITE_FUNCTION_CODE),
     });
 
-    // No CSP: the site loads Algolia, Google Fonts and runs live code examples, and a
-    // wrong policy breaks pages silently. The rest mirrors the old nginx config.
+    // The CSP is Report-Only on purpose: the site loads Algolia, Google Fonts and runs live
+    // code examples, and an enforced wrong policy breaks pages silently. Switch it to an
+    // enforced `securityHeadersBehavior.contentSecurityPolicy` once the console is quiet
+    // on every page. The rest mirrors the old nginx config.
     const headers = new cloudfront.ResponseHeadersPolicy(this, 'SecurityHeaders', {
       comment: 'Takeoff docs security headers',
+      customHeadersBehavior: {
+        customHeaders: [{ header: 'Content-Security-Policy-Report-Only', value: CONTENT_SECURITY_POLICY, override: true }],
+      },
       securityHeadersBehavior: {
         contentTypeOptions: { override: true },
         frameOptions: { frameOption: cloudfront.HeadersFrameOption.SAMEORIGIN, override: true },

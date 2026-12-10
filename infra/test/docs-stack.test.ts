@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 import * as cdk from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
 import type { DocsConfig } from '../lib/config.ts';
-import { DocsStack, REWRITE_FUNCTION_CODE } from '../lib/docs-stack.ts';
+import { CONTENT_SECURITY_POLICY, DocsStack, REWRITE_FUNCTION_CODE } from '../lib/docs-stack.ts';
 
 type Handler = (event: { request: { uri: string } }) => { uri: string };
 const handler = new Function(`${REWRITE_FUNCTION_CODE}; return handler;`)() as Handler;
@@ -101,6 +101,18 @@ describe('DocsStack', () => {
       DistributionConfig: {
         Aliases: ['v2.takeoffui.com'],
         ViewerCertificate: Match.objectLike({ AcmCertificateArn: certificateArn }),
+      },
+    });
+  });
+
+  it('sends the CSP as Report-Only, never enforced', () => {
+    const template = synth(baseConfig);
+    template.hasResourceProperties('AWS::CloudFront::ResponseHeadersPolicy', {
+      ResponseHeadersPolicyConfig: {
+        CustomHeadersConfig: {
+          Items: [{ Header: 'Content-Security-Policy-Report-Only', Value: CONTENT_SECURITY_POLICY, Override: true }],
+        },
+        SecurityHeadersConfig: Match.not(Match.objectLike({ ContentSecurityPolicy: Match.anyValue() })),
       },
     });
   });
