@@ -9,6 +9,9 @@ import type { DocsConfig } from './config.ts';
 
 const GITHUB_OIDC_HOST = 'token.actions.githubusercontent.com';
 
+/** Prefix of the `develop` preview inside the site bucket (scripts/publish-site.sh DOCS_PREFIX). */
+export const PREVIEW_PREFIX = 'next';
+
 /**
  * Docusaurus writes every route as `<route>/index.html` and links to it without the
  * trailing slash. S3 has no directory index, so map both `/x` and `/x/` to `/x/index.html`.
@@ -136,6 +139,54 @@ export class DocsStack extends cdk.Stack {
       errorResponses: [notFound(403), notFound(404)],
     });
 
+    // Optional `develop` preview: its own distribution, so it has its own host, cache and
+    // noindex header, and serves the `next/` prefix of the same bucket. The production
+    // distribution never reads `next/` (it has no path into it), and publish-site.sh keeps
+    // the production sync away from it.
+    let previewDistribution: cloudfront.Distribution | undefined;
+    if (config.preview) {
+      const previewHeaders = new cloudfront.ResponseHeadersPolicy(this, 'PreviewSecurityHeaders', {
+        comment: 'Takeoff docs preview: security headers + noindex',
+        customHeadersBehavior: {
+          customHeaders: [
+            { header: 'Content-Security-Policy-Report-Only', value: CONTENT_SECURITY_POLICY, override: true },
+            { header: 'X-Robots-Tag', value: 'noindex, nofollow', override: true },
+          ],
+        },
+        securityHeadersBehavior: {
+          contentTypeOptions: { override: true },
+          frameOptions: { frameOption: cloudfront.HeadersFrameOption.SAMEORIGIN, override: true },
+          referrerPolicy: {
+            referrerPolicy: cloudfront.HeadersReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN,
+            override: true,
+          },
+          strictTransportSecurity: {
+            accessControlMaxAge: cdk.Duration.days(365),
+            includeSubdomains: false,
+            override: true,
+          },
+        },
+      });
+      previewDistribution = new cloudfront.Distribution(this, 'PreviewDistribution', {
+        comment: 'Takeoff docs preview (develop)',
+        domainNames: [config.preview.name],
+        certificate: acm.Certificate.fromCertificateArn(this, 'PreviewCertificate', config.preview.certificateArn),
+        minimumProtocolVersion: cloudfront.SecurityPolicyProtocol.TLS_V1_2_2021,
+        httpVersion: cloudfront.HttpVersion.HTTP2_AND_3,
+        priceClass: cloudfront.PriceClass.PRICE_CLASS_ALL,
+        defaultRootObject: 'index.html',
+        defaultBehavior: {
+          origin: origins.S3BucketOrigin.withOriginAccessControl(bucket, { originPath: `/${PREVIEW_PREFIX}` }),
+          viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+          cachePolicy: cloudfront.CachePolicy.CACHING_OPTIMIZED,
+          responseHeadersPolicy: previewHeaders,
+          compress: true,
+          functionAssociations: [{ function: rewrite, eventType: cloudfront.FunctionEventType.VIEWER_REQUEST }],
+        },
+        errorResponses: [notFound(403), notFound(404)],
+      });
+    }
+
     // Exactly what scripts/publish-site.sh needs, nothing else.
     const deployPolicy = new iam.ManagedPolicy(this, 'DeployPolicy', {
       description: 'Upload the docs build and invalidate the CloudFront cache',
@@ -147,7 +198,7 @@ export class DocsStack extends cdk.Stack {
         }),
         new iam.PolicyStatement({
           actions: ['cloudfront:CreateInvalidation', 'cloudfront:GetInvalidation'],
-          resources: [distribution.distributionArn],
+          resources: [distribution.distributionArn, ...(previewDistribution ? [previewDistribution.distributionArn] : [])],
         }),
       ],
     });
@@ -188,6 +239,14 @@ export class DocsStack extends cdk.Stack {
       value: distribution.distributionDomainName,
       description: 'CNAME target for the custom domain',
     });
+    if (previewDistribution && config.preview) {
+      new cdk.CfnOutput(this, 'PreviewSiteUrl', { value: `https://${config.preview.name}` });
+      new cdk.CfnOutput(this, 'PreviewCloudFrontDomain', {
+        value: previewDistribution.distributionDomainName,
+        description: 'CNAME target for the preview host',
+      });
+      new cdk.CfnOutput(this, 'PreviewDistributionId', { value: previewDistribution.distributionId });
+    }
     new cdk.CfnOutput(this, 'BucketName', { value: bucket.bucketName });
     new cdk.CfnOutput(this, 'DistributionId', { value: distribution.distributionId });
   }

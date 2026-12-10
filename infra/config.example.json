@@ -7,6 +7,11 @@
     "name": "v2.takeoffui.com",
     "certificateArn": "arn:aws:acm:us-east-1:111111111111:certificate/00000000-0000-0000-0000-000000000000"
   },
+  "preview": {
+    "$comment": "Optional: develop preview on its own host. The certificate (us-east-1) must cover this name; it may be the same one as domain.certificateArn if it has both names. Remove the block to skip the preview.",
+    "name": "next.v2.takeoffui.com",
+    "certificateArn": "arn:aws:acm:us-east-1:111111111111:certificate/00000000-0000-0000-0000-000000000000"
+  },
   "github": {
     "repository": "turkishtechnology/takeoff-v2",
     "branch": "develop",

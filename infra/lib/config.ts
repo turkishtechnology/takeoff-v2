@@ -15,6 +15,13 @@ export interface DocsConfig {
    * point a CNAME for `name` at the distribution's cloudfront.net name.
    */
   domain?: { name: string; certificateArn: string };
+  /**
+   * Optional second site: the latest `develop` docs (not the last release) on its own host,
+   * e.g. `next.v2.takeoffui.com`. Served by its own CloudFront distribution from the `next/`
+   * prefix of the same bucket, with `X-Robots-Tag: noindex`. Same certificate rules as
+   * `domain`; the certificate may be the one of `domain` if it also covers this name.
+   */
+  preview?: { name: string; certificateArn: string };
   github: {
     /** `owner/repo` allowed to deploy. */
     repository: string;
@@ -56,6 +63,17 @@ export const loadConfig = (): DocsConfig => {
     }
     if (!config.domain.certificateArn.startsWith('arn:aws:acm:us-east-1:')) {
       throw new Error('config.json: domain.certificateArn must be an ACM certificate in us-east-1');
+    }
+  }
+  if (config.preview) {
+    if (!config.preview.name || !config.preview.certificateArn) {
+      throw new Error('config.json: preview needs both name and certificateArn');
+    }
+    if (!config.preview.certificateArn.startsWith('arn:aws:acm:us-east-1:')) {
+      throw new Error('config.json: preview.certificateArn must be an ACM certificate in us-east-1');
+    }
+    if (config.preview.name === config.domain?.name) {
+      throw new Error('config.json: preview.name must differ from domain.name');
     }
   }
   return config;
