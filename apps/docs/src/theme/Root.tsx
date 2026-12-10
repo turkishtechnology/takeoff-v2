@@ -3,6 +3,8 @@ import { useLocation } from '@docusaurus/router';
 import { HtmlClassNameProvider } from '@docusaurus/theme-common';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+import { usePreviewDirection } from '../components/PreviewDirection';
+
 // Sync Docusaurus dark mode (data-theme='dark') → our token system (data-scheme='dark')
 function SchemeSyncer() {
   useEffect(() => {
@@ -36,6 +38,36 @@ function SchemeSyncer() {
   return null;
 }
 
+// The live previews' RTL switch flips the whole document, so portalled content
+// (dialogs, drawers, toasts) is right-to-left too, as it would be in a real
+// right-to-left app. Docusaurus owns `<html dir>` and writes it again on
+// navigation, so the choice is re-applied whenever it is overwritten.
+function PreviewDirectionSyncer() {
+  const direction = usePreviewDirection();
+
+  useEffect(() => {
+    const html = document.documentElement;
+
+    if (direction !== 'rtl') {
+      // Runs after every cleanup of the same commit, so it also undoes a
+      // provider restoring an `rtl` it captured from this syncer.
+      if (html.dir === 'rtl') html.dir = 'ltr';
+      return;
+    }
+
+    const apply = () => {
+      if (html.dir !== 'rtl') html.dir = 'rtl';
+    };
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(html, { attributes: true, attributeFilter: ['dir'] });
+
+    return () => observer.disconnect();
+  }, [direction]);
+
+  return null;
+}
+
 // Every /headless route gets `headless-scope` on <html>; the Takeoff Headless styles
 // only match below it (see plugins/headless-scope.ts). Set during SSR too, so no flash.
 function HeadlessScope({ children }: { children: React.ReactNode }) {
@@ -50,6 +82,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SchemeSyncer />
+      <PreviewDirectionSyncer />
       <HeadlessScope>{children}</HeadlessScope>
     </>
   );

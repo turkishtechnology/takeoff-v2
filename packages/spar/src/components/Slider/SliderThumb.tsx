@@ -1,4 +1,5 @@
 import type { KeyboardEvent, PointerEvent } from 'react';
+import { toLtrArrowKey } from '@/utils';
 import { useSliderContext } from './hooks';
 import type { SliderThumbProps } from './types';
 import { PAGE_STEP_MULTIPLIER, pointerCoord, thumbBounds, thumbLabel } from './utils';
@@ -61,7 +62,9 @@ export const SliderThumb = ({ index = 0, disabled: ownDisabled, children, ref, o
       PageDown: value - page,
       Home: bounds.min,
       End: bounds.max,
-    }[event.key];
+      // A horizontal rail runs along the text direction, so in RTL ArrowLeft
+      // points at the larger values. A vertical rail keeps the physical keys.
+    }[orientation === 'horizontal' ? toLtrArrowKey(event.key, event.currentTarget) : event.key];
 
     if (next === undefined) return;
     event.preventDefault();

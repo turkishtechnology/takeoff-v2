@@ -12,10 +12,13 @@ import type {
 import type { ClassNamesMap, SlotPropsMap, StateOnlyComponentThemeConfig } from '../../core';
 
 /**
- * Side from which the drawer slides in.
+ * Side from which the drawer slides in. `left` and `right` name a side of the
+ * screen and stay there in every text direction. `start` and `end` follow the
+ * direction: `start` is the left edge in a left-to-right page and the right
+ * edge in a right-to-left one, `end` the opposite.
  * @defaultValue 'right'
  */
-export type DrawerPlacement = 'left' | 'right' | 'top' | 'bottom';
+export type DrawerPlacement = 'left' | 'right' | 'top' | 'bottom' | 'start' | 'end';
 
 export type DrawerOverlaySlot = 'root';
 export type DrawerPanelSlot = 'root';

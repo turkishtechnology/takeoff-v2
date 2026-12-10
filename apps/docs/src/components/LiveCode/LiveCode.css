@@ -397,6 +397,21 @@
   color: var(--docs-ink-strong);
 }
 
+.collapsible-code-block .live-code-direction-toggle {
+  width: auto;
+  padding: 0 8px;
+  font-family: var(--docs-mono-family);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.collapsible-code-block .live-code-direction-toggle[aria-pressed='true'] {
+  background: var(--docs-surface-1);
+  border-color: var(--docs-border-subtle);
+  color: var(--docs-ink-strong);
+}
+
 .collapsible-code-block .live-code-action-button[data-copied] {
   color: var(--states-success-base, #188a42);
 }
@@ -465,4 +480,9 @@
 [data-theme='dark'] .live-code-container .collapsible-code-block:hover .live-editor::-webkit-scrollbar-track,
 [data-theme='dark'] .live-code-container .collapsible-code-block .collapsible-content .live-editor:hover pre::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.05);
+}
+
+/* Source code reads left-to-right whatever direction the previews are in. */
+.collapsible-code-block .collapsible-content {
+  direction: ltr;
 }

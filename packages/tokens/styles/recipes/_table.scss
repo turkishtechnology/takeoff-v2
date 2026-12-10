@@ -293,6 +293,24 @@
   &[data-sticky='right'] {
     box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
   }
+
+  // The direction-relative pins cast the same seam shadow, toward the scrolled
+  // columns: away from the inline-start edge, and mirrored in RTL.
+  &[data-sticky='start'] {
+    box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+
+    &:dir(rtl) {
+      box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  &[data-sticky='end'] {
+    box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+
+    &:dir(rtl) {
+      box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+    }
+  }
 }
 
 @mixin table-header-content {
@@ -451,7 +469,9 @@
   // Pinned body cell — opaque background so scrolled columns don't show
   // through, plus the same edge shadow as the header.
   &[data-sticky='left'],
-  &[data-sticky='right'] {
+  &[data-sticky='right'],
+  &[data-sticky='start'],
+  &[data-sticky='end'] {
     background-color: var(--static-light);
   }
 
@@ -461,6 +481,24 @@
 
   &[data-sticky='right'] {
     box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+  }
+
+  // The direction-relative pins cast the same seam shadow, toward the scrolled
+  // columns: away from the inline-start edge, and mirrored in RTL.
+  &[data-sticky='start'] {
+    box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+
+    &:dir(rtl) {
+      box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  &[data-sticky='end'] {
+    box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+
+    &:dir(rtl) {
+      box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+    }
   }
 }
 
@@ -478,6 +516,15 @@
     background-color: var(--static-light);
     box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
   }
+
+  &[data-sticky='start'] {
+    background-color: var(--static-light);
+    box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+
+    &:dir(rtl) {
+      box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+    }
+  }
 }
 
 @mixin table-expand-cell {
@@ -489,6 +536,15 @@
   &[data-sticky='left'] {
     background-color: var(--static-light);
     box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+  }
+
+  &[data-sticky='start'] {
+    background-color: var(--static-light);
+    box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.12);
+
+    &:dir(rtl) {
+      box-shadow: -2px 0 4px -2px rgba(0, 0, 0, 0.12);
+    }
   }
 }
 
