@@ -175,6 +175,13 @@
   color: var(--icon-dark);
   transition: transform 0.15s ease-in-out;
 
+  // A closed caret points toward the inline end: the left in RTL. A half turn
+  // (not a mirror) so it still rotates smoothly to the open, downward state,
+  // whose more specific rule wins in both directions.
+  &:dir(rtl) {
+    transform: rotate(180deg);
+  }
+
   // The caret glyph is drawn inside a 24-unit box; shrink it to Figma's 20px
   // icon frame with the triangle at its visual size.
   svg {

@@ -88,7 +88,9 @@
   // ─── Placement: right (default) ──────────────────────────────────
   &[data-placement='right'] {
     inset-block: 0;
-    inset-inline-end: 0;
+    // Physical on purpose: `right` names a side of the screen in every text
+    // direction. `end` (below) is the one that follows the direction.
+    right: 0;
     width: 344px;
     border-radius: 8px 0 0 8px;
 
@@ -108,7 +110,7 @@
   // ─── Placement: left ─────────────────────────────────────────────
   &[data-placement='left'] {
     inset-block: 0;
-    inset-inline-start: 0;
+    left: 0;
     width: 344px;
     border-radius: 0 8px 8px 0;
 

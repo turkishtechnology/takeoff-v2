@@ -894,6 +894,10 @@
 
   .tk-timepicker-columns {
     @include timepicker-columns;
+
+    // A time reads hour, then minute, left to right in every language, as on
+    // a clock. Without this the units would swap sides in right-to-left text.
+    direction: ltr;
   }
 
   .tk-timepicker-highlight {
@@ -938,6 +942,10 @@
 
   .tk-timepicker-input-group {
     @include timepicker-input-group;
+
+    // A time reads hour, then minute, left to right in every language, as on
+    // a clock. Without this the units would swap sides in right-to-left text.
+    direction: ltr;
   }
 
   .tk-timepicker-input {

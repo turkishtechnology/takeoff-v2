@@ -495,7 +495,9 @@
   // layout, which renders its buttons outside the nav, flips with `dir`. So RTL
   // is mirrored here; scoping to the nav leaves `around` and the dropdown's
   // down-chevron untouched.
-  .tk-calendar[dir='rtl'] .tk-calendar-nav & {
+  // `:dir()` rather than the root's own `dir` attribute, so a direction
+  // inherited from the page mirrors the chevrons as well.
+  .tk-calendar-nav &:dir(rtl) {
     transform: scaleX(-1);
   }
 }

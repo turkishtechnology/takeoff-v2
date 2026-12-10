@@ -348,7 +348,8 @@ $sizes: small, base, large;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 8px 0 8px 16px;
+  padding-block: 8px;
+  padding-inline: 16px 0;
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -383,6 +384,12 @@ $sizes: small, base, large;
 /// it lands after every existing recipe, so its classes win ties against the
 /// components it composes. See tools/registry/generate-registry.mjs.
 @mixin styles {
+  // The default collapse / expand chevron points along the reading direction:
+  // the sidebar sits at the inline start, which is the right edge in RTL.
+  .tk-sidebar-trigger:dir(rtl) .tk-button-content svg {
+    transform: scaleX(-1);
+  }
+
   .tk-sidebar {
     @include sidebar;
   }

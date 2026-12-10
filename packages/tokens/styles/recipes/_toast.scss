@@ -28,7 +28,7 @@
 
   &[data-placement='top-start'] {
     top: var(--spacing-4xl);
-    left: var(--spacing-4xl);
+    inset-inline-start: var(--spacing-4xl);
   }
 
   &[data-placement='top'] {
@@ -39,12 +39,12 @@
 
   &[data-placement='top-end'] {
     top: var(--spacing-4xl);
-    right: var(--spacing-4xl);
+    inset-inline-end: var(--spacing-4xl);
   }
 
   &[data-placement='bottom-start'] {
     bottom: var(--spacing-4xl);
-    left: var(--spacing-4xl);
+    inset-inline-start: var(--spacing-4xl);
     flex-direction: column-reverse;
   }
 
@@ -56,7 +56,7 @@
   }
 
   &[data-placement='bottom-end'] {
-    right: var(--spacing-4xl);
+    inset-inline-end: var(--spacing-4xl);
     bottom: var(--spacing-4xl);
     flex-direction: column-reverse;
   }

@@ -104,6 +104,12 @@ $indicator-room: var(--spacing-8xl);
     &:disabled {
       visibility: hidden;
     }
+
+    // The default chevrons point along the reading direction. Mirroring is a
+    // no-op for the vertical (up / down) pair.
+    &:dir(rtl) .tk-button-content svg {
+      transform: scaleX(-1);
+    }
   }
 
   // Distributed: arrows on the two sides, indicators along the bottom
@@ -141,7 +147,9 @@ $indicator-room: var(--spacing-8xl);
 
     .tk-carousel-prev,
     .tk-carousel-next {
-      inset-inline: 50% auto;
+      // Physical on purpose: `translateX(-50%)` centres from the left edge.
+      right: auto;
+      left: 50%;
       transform: translateX(-50%);
     }
 
@@ -157,7 +165,7 @@ $indicator-room: var(--spacing-8xl);
   // Start / end: one bar holding every control.
   &[data-controls-position='start'] .tk-carousel-controls,
   &[data-controls-position='end'] .tk-carousel-controls {
-    inset-inline-start: 50%;
+    left: 50%;
     transform: translateX(-50%);
   }
 
@@ -236,7 +244,8 @@ $indicator-room: var(--spacing-8xl);
       &[data-orientation='vertical'] {
         .tk-carousel-prev,
         .tk-carousel-next {
-          inset-inline: 50% auto;
+          right: auto;
+          left: 50%;
         }
 
         .tk-carousel-prev {

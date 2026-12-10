@@ -209,6 +209,13 @@
   width: var(--tk-slider-thumb-size);
   height: var(--tk-slider-thumb-size);
   transform: translate(-50%, -50%);
+
+  // The offset runs from the inline-start edge (the right one in RTL), so the
+  // pull-back flips. Declared before the vertical rule, which must still win.
+  &:dir(rtl) {
+    transform: translate(50%, -50%);
+  }
+
   // Target thumb — along the diameter: 1px white ring / fill / 8px white core.
   background: var(--tk-slider-fill);
   border: 1px solid var(--static-light);
@@ -435,6 +442,11 @@
   height: 100%;
   transform: translateX(-50%);
   background: var(--background-sub-base);
+
+  // Inline-start offset: the pull-back flips in RTL (before the vertical rule).
+  &:dir(rtl) {
+    transform: translateX(50%);
+  }
 
   [data-orientation='vertical'] & {
     top: auto;

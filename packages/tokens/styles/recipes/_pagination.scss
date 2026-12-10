@@ -126,6 +126,17 @@
     padding-inline: 0;
   }
 
+  // The default chevrons point along the reading direction, as Breadcrumb's do.
+  .tk-pagination-first,
+  .tk-pagination-previous,
+  .tk-pagination-next,
+  .tk-pagination-last,
+  .tk-pagination-page-jump-submit {
+    &:dir(rtl) svg {
+      transform: scaleX(-1);
+    }
+  }
+
   // The first/previous and next/last pairs sit closer than the page cells.
   .tk-pagination-first + .tk-pagination-previous,
   .tk-pagination-next + .tk-pagination-last {
