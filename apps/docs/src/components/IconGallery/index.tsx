@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import { translate } from '@docusaurus/Translate';
 
 import { ReactSparDemoRoot } from '@site/src/components/ReactSparDocs';
 import { DEFAULT_VARIANT, iconCategories, iconEntries, type IconGalleryEntry } from '@site/src/data/icons.generated';
-import { DEFAULT_ICON_SIZE, ICON_TYPES, titleCase, type IconStyle } from './constants';
+import { DEFAULT_ICON_SIZE, getIconTypes, titleCase, type IconStyle } from './constants';
 import GalleryHero from './GalleryHero';
 import GalleryToolbar from './GalleryToolbar';
 import IconDetailDrawer from './IconDetailDrawer';
@@ -13,7 +14,7 @@ import styles from './styles.module.css';
 const [DEFAULT_STYLE, DEFAULT_TYPE] = DEFAULT_VARIANT.split('/') as [IconStyle, string];
 
 /** Bucket for entries whose category id is missing from `iconCategories`. */
-const UNCATEGORIZED = { id: '__other', label: 'Other' };
+const UNCATEGORIZED_ID = '__other';
 
 interface IconCellProps {
   entry: IconGalleryEntry;
@@ -118,7 +119,11 @@ export default function IconGallery() {
       if (q && !entry.searchText.toLowerCase().includes(q)) return false;
       return true;
     });
-    return new Set(ICON_TYPES.filter(t => inScope.some(entry => entry.variants.includes(`${style}/${t.value}`))).map(t => t.value));
+    return new Set(
+      getIconTypes()
+        .filter(t => inScope.some(entry => entry.variants.includes(`${style}/${t.value}`)))
+        .map(t => t.value),
+    );
   }, [query, category, style]);
 
   const filtered = useMemo(() => {
@@ -144,7 +149,7 @@ export default function IconGallery() {
   const groups = useMemo(() => {
     const byCategory = new Map<string, IconGalleryEntry[]>();
     for (const entry of filtered) {
-      const key = entry.category || UNCATEGORIZED.id;
+      const key = entry.category || UNCATEGORIZED_ID;
       const bucket = byCategory.get(key);
       if (bucket) bucket.push(entry);
       else byCategory.set(key, [entry]);
@@ -155,7 +160,14 @@ export default function IconGallery() {
     // Anything whose category id is not in the metadata still has to render.
     for (const [key, entries] of byCategory) {
       if (iconCategories.some(cat => cat.id === key)) continue;
-      ordered.push({ id: key, label: key === UNCATEGORIZED.id ? UNCATEGORIZED.label : titleCase(key), entries });
+      ordered.push({
+        id: key,
+        label:
+          key === UNCATEGORIZED_ID
+            ? translate({ id: 'icons.gallery.category.other', message: 'Other', description: 'Icon gallery section for icons without a category' })
+            : titleCase(key),
+        entries,
+      });
     }
 
     return ordered;
@@ -187,7 +199,9 @@ export default function IconGallery() {
         />
 
         {filtered.length === 0 ? (
-          <p className={styles.empty}>No icons match your search.</p>
+          <p className={styles.empty}>
+            {translate({ id: 'icons.gallery.empty', message: 'No icons match your search.', description: 'Icon gallery message when the search finds nothing' })}
+          </p>
         ) : (
           // One `color` declaration on the wrapper drives every glyph, since the
           // inlined SVGs paint with `currentColor`. `undefined` falls back to

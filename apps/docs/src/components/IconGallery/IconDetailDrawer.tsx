@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import CodeBlock from '@theme/CodeBlock';
+import { translate } from '@docusaurus/Translate';
 import { useWindowSize } from '@docusaurus/theme-common';
 
 import { Accordion, Button, Checkbox, Divider, Drawer, Field, Input, Select } from '@takeoff-ui/react-spar';
@@ -10,7 +11,7 @@ import { MoonIconOutlinedRounded } from '@takeoff-icons/react/moon';
 import { SunIconOutlinedRounded } from '@takeoff-icons/react/sun';
 import { ArrowDownloadIconOutlinedRounded } from '@takeoff-icons/react/arrow-download';
 import { iconEntries, type IconGalleryEntry, type IconVariantSvg } from '@site/src/data/icons.generated';
-import { ICON_SIZES, ICON_TYPES, PLACEHOLDER_COLOR, titleCase } from './constants';
+import { ICON_SIZES, PLACEHOLDER_COLOR, getIconTypes, titleCase } from './constants';
 import { buildIconFormats } from './snippets';
 import styles from './styles.module.css';
 
@@ -91,8 +92,14 @@ function getShapeVariants(entry: IconGalleryEntry): IconGalleryEntry[] {
 
 function shapeLabel(entry: IconGalleryEntry, variants: IconGalleryEntry[]): string {
   const base = variants[0];
-  if (!base || entry.name === base.name) return 'Default';
-  return titleCase(entry.name.slice(base.name.length + 1));
+  if (!base || entry.name === base.name)
+    return translate({ id: 'icons.gallery.shape.default', message: 'Default', description: 'Shape variant option in the icon detail sheet: the plain icon' });
+  const suffix = entry.name.slice(base.name.length + 1);
+  if (suffix === 'circle')
+    return translate({ id: 'icons.gallery.shape.circle', message: 'Circle', description: 'Shape variant option in the icon detail sheet: the icon inside a circle' });
+  if (suffix === 'square')
+    return translate({ id: 'icons.gallery.shape.square', message: 'Square', description: 'Shape variant option in the icon detail sheet: the icon inside a square' });
+  return titleCase(suffix);
 }
 
 interface IconDetailDrawerProps {
@@ -158,6 +165,14 @@ export default function IconDetailDrawer({ entry, initialVariant, svg, color, on
   /** `add` + `outlined/rounded` -> `add-outlined-rounded`, the downloaded file's stem. */
   const fileStem = `${entry.name}-${variant.replace('/', '-')}`;
 
+  const sizeLabel = translate({ id: 'icons.gallery.detail.size', message: 'Size', description: 'Label of the preview size select in the icon detail sheet' });
+  const variantLabel = translate({
+    id: 'icons.gallery.detail.variant',
+    message: 'Variant',
+    description: 'Label of the shape variant select (default, circle, square) in the icon detail sheet',
+  });
+  const typeLabel = translate({ id: 'icons.gallery.detail.type', message: 'Type', description: 'Label of the icon type (corner shape) select in the icon detail sheet' });
+
   const handleType = (next: string) => {
     setType(next);
     onVariantChange(`${style}/${next}`);
@@ -206,7 +221,9 @@ export default function IconDetailDrawer({ entry, initialVariant, svg, color, on
             <Drawer.Title level={2} className={styles.sheetTitle}>
               {titleCase(entry.name)}
             </Drawer.Title>
-            <Drawer.Close aria-label="Close" />
+            <Drawer.Close
+              aria-label={translate({ id: 'icons.gallery.detail.close', message: 'Close', description: 'Accessible name of the close button of the icon detail sheet' })}
+            />
           </Drawer.Header>
 
           <Drawer.Body className={styles.sheetBody}>
@@ -240,7 +257,19 @@ export default function IconDetailDrawer({ entry, initialVariant, svg, color, on
                       size="small"
                       onClick={() => setPreviewDark(v => !v)}
                       aria-pressed={previewDark}
-                      aria-label={previewDark ? 'Preview on the page background' : 'Preview on the inverted background'}
+                      aria-label={
+                        previewDark
+                          ? translate({
+                              id: 'icons.gallery.detail.previewOnPage',
+                              message: 'Preview on the page background',
+                              description: 'Accessible name of the icon detail sheet button that switches the preview back to the page background',
+                            })
+                          : translate({
+                              id: 'icons.gallery.detail.previewInverted',
+                              message: 'Preview on the inverted background',
+                              description: 'Accessible name of the icon detail sheet button that switches the preview to the inverted background',
+                            })
+                      }
                       startContent={previewDark ? <SunIconOutlinedRounded width={16} height={16} /> : <MoonIconOutlinedRounded width={16} height={16} />}
                     />
                   </div>
@@ -248,9 +277,9 @@ export default function IconDetailDrawer({ entry, initialVariant, svg, color, on
                   <div className={styles.previewControls}>
                     <div className={styles.previewControlRow}>
                       <Field className={styles.field}>
-                        <Field.Label>Size</Field.Label>
+                        <Field.Label>{sizeLabel}</Field.Label>
                         <Select size="small" value={String(size)} onChange={value => setSize(Number(value))}>
-                          <Select.Trigger placeholder="Size" />
+                          <Select.Trigger placeholder={sizeLabel} />
                           <Select.Content container={panel ?? undefined}>
                             <Select.Viewport>
                               {[...ICON_SIZES, PREVIEW_SIZE].map(s => (
@@ -265,7 +294,9 @@ export default function IconDetailDrawer({ entry, initialVariant, svg, color, on
 
                       {/* Plain hex box, matching the toolbar's. */}
                       <Field className={styles.field}>
-                        <Field.Label>Color</Field.Label>
+                        <Field.Label>
+                          {translate({ id: 'icons.gallery.detail.color', message: 'Color', description: 'Label of the colour box in the icon detail sheet' })}
+                        </Field.Label>
                         <Input size="small">
                           <Input.Field
                             value={colorDraft}
@@ -286,9 +317,9 @@ export default function IconDetailDrawer({ entry, initialVariant, svg, color, on
 
                     <div className={styles.previewControlRow}>
                       <Field className={styles.field}>
-                        <Field.Label>Variant</Field.Label>
+                        <Field.Label>{variantLabel}</Field.Label>
                         <Select size="small" value={entry.name} disabled={shapeVariants.length < 2} onChange={value => onEntryChange(entriesByName.get(value) ?? entry)}>
-                          <Select.Trigger placeholder="Variant" />
+                          <Select.Trigger placeholder={variantLabel} />
                           <Select.Content container={panel ?? undefined}>
                             <Select.Viewport>
                               {shapeVariants.map(shape => (
@@ -302,15 +333,15 @@ export default function IconDetailDrawer({ entry, initialVariant, svg, color, on
                       </Field>
 
                       <Field className={styles.field}>
-                        <Field.Label>Type</Field.Label>
+                        <Field.Label>{typeLabel}</Field.Label>
                         <Select size="small" value={type} onChange={handleType}>
-                          <Select.Trigger placeholder="Type" />
+                          <Select.Trigger placeholder={typeLabel} />
                           <Select.Content container={panel ?? undefined}>
                             <Select.Viewport>
                               {/* Coverage is not uniform, so a type this icon has no cut
                                   for is offered but not selectable — picking it would
                                   blank the preview. */}
-                              {ICON_TYPES.map(t => (
+                              {getIconTypes().map(t => (
                                 <Select.Item key={t.value} value={t.value} label={t.label} disabled={!entry.variants.includes(`${style}/${t.value}`)}>
                                   {t.label}
                                 </Select.Item>
@@ -329,14 +360,22 @@ export default function IconDetailDrawer({ entry, initialVariant, svg, color, on
                         <Checkbox checked={filled} onChange={handleFilled}>
                           <Checkbox.Indicator />
                         </Checkbox>
-                        <Field.Label className={styles.checkboxLabel}>Filled</Field.Label>
+                        <Field.Label className={styles.checkboxLabel}>
+                          {translate({
+                            id: 'icons.gallery.detail.filled',
+                            message: 'Filled',
+                            description: 'Checkbox in the icon detail sheet that switches to the filled icon style',
+                          })}
+                        </Field.Label>
                       </Field>
                     ) : null}
                   </div>
                 </div>
 
                 <div className={styles.metaBlock}>
-                  <span className={styles.blockLabel}>Meta:</span>
+                  <span className={styles.blockLabel}>
+                    {translate({ id: 'icons.gallery.detail.meta', message: 'Meta:', description: 'Label before the tags and aliases of an icon in the icon detail sheet' })}
+                  </span>
                   <span className={styles.metaValue}>{meta || '—'}</span>
                   <Button
                     className={styles.metaCopy}
@@ -344,7 +383,11 @@ export default function IconDetailDrawer({ entry, initialVariant, svg, color, on
                     appearance="text"
                     size="small"
                     onClick={copyMeta}
-                    aria-label="Copy tags"
+                    aria-label={translate({
+                      id: 'icons.gallery.detail.copyTags',
+                      message: 'Copy tags',
+                      description: 'Accessible name of the button that copies the icon tags in the icon detail sheet',
+                    })}
                     startContent={copiedMeta ? <CheckIconOutlinedRounded width={16} height={16} /> : <CopyIconOutlinedRounded width={16} height={16} />}
                   />
                 </div>
@@ -352,7 +395,9 @@ export default function IconDetailDrawer({ entry, initialVariant, svg, color, on
             </div>
             <Divider orientation={dividerOrientation} decorative className={styles.sheetDivider} />
             <div className={styles.sheetCode}>
-              <span className={styles.blockLabel}>Code:</span>
+              <span className={styles.blockLabel}>
+                {translate({ id: 'icons.gallery.detail.code', message: 'Code:', description: 'Label before the code snippets in the icon detail sheet' })}
+              </span>
               <Accordion type="divided" className={styles.codeAccordion}>
                 {formats.map(f => (
                   <Accordion.Item key={f.id} value={f.id}>

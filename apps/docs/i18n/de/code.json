@@ -583,5 +583,777 @@
   "markdownActions.status.failed": {
     "message": "Kopieren fehlgeschlagen. Nutzen Sie stattdessen „Als Markdown anzeigen“.",
     "description": "Screen reader announcement after a failed copy"
+  },
+  "changelog.code.before": {
+    "message": "Vorher",
+    "description": "Label of the code sample before a change in a changelog entry"
+  },
+  "changelog.code.after": {
+    "message": "Nachher",
+    "description": "Label of the code sample after a change in a changelog entry"
+  },
+  "changelog.packageDetails": {
+    "message": "Paketdetails",
+    "description": "Summary of the disclosure that lists the package releases of a changelog entry"
+  },
+  "changelog.packageCount": {
+    "message": "{count} Paket|{count} Pakete",
+    "description": "Number of packages in a changelog entry. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "changelog.releaseMeta": {
+    "message": "Release-Informationen",
+    "description": "Accessible name of the version and date column of a changelog entry"
+  },
+  "changelog.meta.title": {
+    "message": "Änderungsprotokoll",
+    "description": "Page title of the Takeoff React changelog"
+  },
+  "changelog.meta.description": {
+    "message": "Release Notes für @takeoff-ui/react-spar.",
+    "description": "Meta description of the Takeoff React changelog"
+  },
+  "changelog.eyebrow": {
+    "message": "Änderungsprotokoll",
+    "description": "Eyebrow above the changelog page title"
+  },
+  "changelog.title": {
+    "message": "Release Notes",
+    "description": "Heading of the Takeoff React changelog page"
+  },
+  "changelog.lead": {
+    "message": "Ein ruhiges Protokoll dessen, was in react-spar ausgeliefert wurde. Neueste zuerst. Jeder Eintrag ist ein Release-Moment: was dazugekommen ist, warum es wichtig ist und wo Sie nachsehen können.",
+    "description": "Intro paragraph of the Takeoff React changelog page"
+  },
+  "landing.meta.description": {
+    "message": "Dokumentation des Takeoff Designsystems für das Web: @takeoff-ui/react-spar-Komponenten, Takeoff Headless-Primitives, Design Tokens, Icons und Skills für KI-Assistenten.",
+    "description": "Meta description of the home page (search results and link previews)"
+  },
+  "icons.changelog.openInGallery": {
+    "message": "{name} in der Galerie öffnen",
+    "description": "Tooltip of an icon tile in the icons changelog; {name} is the icon name"
+  },
+  "icons.changelog.iconCount": {
+    "message": "{count} Icon|{count} Icons",
+    "description": "Number of icons in an icons release. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.new": {
+    "message": "{count} neu",
+    "description": "Icons release stat: number of new icons. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.newVariants": {
+    "message": "{count} mit neuen Varianten",
+    "description": "Icons release stat: number of existing icons that got new variants. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.redrawn": {
+    "message": "{count} neu gezeichnet",
+    "description": "Icons release stat: number of redrawn icons. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.removed": {
+    "message": "{count} entfernt",
+    "description": "Icons release stat: number of removed icons. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.total": {
+    "message": "{count} insgesamt",
+    "description": "Icons release stat: number of icons in the set. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.firstRelease": {
+    "message": "Das erste Release mit {icons}. Sie finden sie alle in der {galleryLink}.",
+    "description": "Text of the first icons release; {icons} is the number of icons (e.g. 1,000 icons), {galleryLink} a link labelled with icons.changelog.firstRelease.gallery"
+  },
+  "icons.changelog.firstRelease.gallery": {
+    "message": "Galerie",
+    "description": "Link text to the icon gallery in the first icons release text"
+  },
+  "icons.changelog.newVariantsSummary": {
+    "message": "Neue Varianten bestehender Icons ({count})",
+    "description": "Disclosure summary in the icons changelog; {count} is a number"
+  },
+  "icons.changelog.redrawnSummary": {
+    "message": "Neu gezeichnete Icons ({count})",
+    "description": "Disclosure summary in the icons changelog; {count} is a number"
+  },
+  "icons.changelog.removedSummary": {
+    "message": "Entfernte Icons ({count})",
+    "description": "Disclosure summary in the icons changelog; {count} is a number"
+  },
+  "icons.gallery.trait.vector": {
+    "message": "Vektorbasiert",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.trait.pixelPerfect": {
+    "message": "Pixelgenau",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.trait.svgAndFont": {
+    "message": "SVG & Icon-Font",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.trait.figma": {
+    "message": "Bereit für Figma",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.trait.react": {
+    "message": "React-Unterstützung",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.hero.eyebrow": {
+    "message": "Über {totalCount} hochwertige Icons in {variantCount} Varianten, sorgfältig gestaltet für Entwickler und Designer.",
+    "description": "Icon gallery header line; {totalCount} and {variantCount} are formatted numbers"
+  },
+  "icons.gallery.hero.title": {
+    "message": "Icon-Galerie",
+    "description": "Heading of the icon gallery page"
+  },
+  "icons.gallery.filter.all": {
+    "message": "Alle",
+    "description": "Icon gallery category filter option that shows every category"
+  },
+  "icons.gallery.filter.type": {
+    "message": "Typ",
+    "description": "Label of the icon type (corner shape) filter in the icon gallery"
+  },
+  "icons.gallery.filter.size": {
+    "message": "Größe",
+    "description": "Label of the icon size filter in the icon gallery"
+  },
+  "icons.gallery.filter.iconStyle": {
+    "message": "Icon-Stil",
+    "description": "Label of the outlined/filled switch in the icon gallery"
+  },
+  "icons.gallery.filter.search": {
+    "message": "Suche",
+    "description": "Label of the icon gallery search box"
+  },
+  "icons.gallery.filter.searchPlaceholder": {
+    "message": "Icons durchsuchen",
+    "description": "Placeholder of the icon gallery search box"
+  },
+  "icons.gallery.filter.category": {
+    "message": "Kategorie",
+    "description": "Label of the icon category filter in the icon gallery"
+  },
+  "icons.gallery.filter.color": {
+    "message": "Farbe",
+    "description": "Label of the icon colour box in the icon gallery"
+  },
+  "icons.gallery.shape.default": {
+    "message": "Standard",
+    "description": "Shape variant option in the icon detail sheet: the plain icon"
+  },
+  "icons.gallery.shape.circle": {
+    "message": "Kreis",
+    "description": "Shape variant option in the icon detail sheet: the icon inside a circle"
+  },
+  "icons.gallery.shape.square": {
+    "message": "Quadrat",
+    "description": "Shape variant option in the icon detail sheet: the icon inside a square"
+  },
+  "icons.gallery.detail.size": {
+    "message": "Größe",
+    "description": "Label of the preview size select in the icon detail sheet"
+  },
+  "icons.gallery.detail.variant": {
+    "message": "Variante",
+    "description": "Label of the shape variant select (default, circle, square) in the icon detail sheet"
+  },
+  "icons.gallery.detail.type": {
+    "message": "Typ",
+    "description": "Label of the icon type (corner shape) select in the icon detail sheet"
+  },
+  "icons.gallery.detail.close": {
+    "message": "Schließen",
+    "description": "Accessible name of the close button of the icon detail sheet"
+  },
+  "icons.gallery.detail.previewOnPage": {
+    "message": "Vorschau auf dem Seitenhintergrund",
+    "description": "Accessible name of the icon detail sheet button that switches the preview back to the page background"
+  },
+  "icons.gallery.detail.previewInverted": {
+    "message": "Vorschau auf invertiertem Hintergrund",
+    "description": "Accessible name of the icon detail sheet button that switches the preview to the inverted background"
+  },
+  "icons.gallery.detail.color": {
+    "message": "Farbe",
+    "description": "Label of the colour box in the icon detail sheet"
+  },
+  "icons.gallery.detail.filled": {
+    "message": "Gefüllt",
+    "description": "Checkbox in the icon detail sheet that switches to the filled icon style"
+  },
+  "icons.gallery.detail.meta": {
+    "message": "Meta:",
+    "description": "Label before the tags and aliases of an icon in the icon detail sheet"
+  },
+  "icons.gallery.detail.copyTags": {
+    "message": "Tags kopieren",
+    "description": "Accessible name of the button that copies the icon tags in the icon detail sheet"
+  },
+  "icons.gallery.detail.code": {
+    "message": "Code:",
+    "description": "Label before the code snippets in the icon detail sheet"
+  },
+  "icons.gallery.style.outlined": {
+    "message": "Kontur",
+    "description": "Icon style option in the icon gallery"
+  },
+  "icons.gallery.style.filled": {
+    "message": "Gefüllt",
+    "description": "Icon style option in the icon gallery"
+  },
+  "icons.gallery.type.rounded": {
+    "message": "Abgerundet",
+    "description": "Icon type option (corner shape) in the icon gallery"
+  },
+  "icons.gallery.type.sharp": {
+    "message": "Spitz",
+    "description": "Icon type option (corner shape) in the icon gallery"
+  },
+  "icons.gallery.type.bevel": {
+    "message": "Abgeschrägt",
+    "description": "Icon type option (corner shape) in the icon gallery"
+  },
+  "icons.gallery.category.other": {
+    "message": "Sonstige",
+    "description": "Icon gallery section for icons without a category"
+  },
+  "icons.gallery.empty": {
+    "message": "Keine Icons passen zu Ihrer Suche.",
+    "description": "Icon gallery message when the search finds nothing"
+  },
+  "icons.gallery.format.font": {
+    "message": "Icon-Font",
+    "description": "Heading of the icon font code snippet in the icon detail sheet"
+  },
+  "icons.gallery.format.svg": {
+    "message": "Reines SVG",
+    "description": "Heading of the plain SVG code snippet in the icon detail sheet"
+  },
+  "landing.cta.eyebrow": {
+    "message": "Apache-2.0-lizenziert · React 19 · öffentliche Doku",
+    "description": "Eyebrow above the closing call to action of the landing page; keep \"Apache-2.0\" and \"React 19\""
+  },
+  "landing.cta.headline.start": {
+    "message": "Eine stabile Grundlage,",
+    "description": "Closing landing headline, part 1 of 2. Whole sentence: \"A stable surface to | build on.\" Part 2 is emphasized and follows after a space."
+  },
+  "landing.cta.headline.emphasis": {
+    "message": "auf der Sie aufbauen.",
+    "description": "Closing landing headline, part 2 of 2 (emphasized). Whole sentence: \"A stable surface to | build on.\""
+  },
+  "landing.cta.subhead": {
+    "message": "Installationsanleitungen, Komponentenreferenzen, RTL-Leitfaden, Migrationspfade und Änderungsprotokoll beziehen sich alle auf denselben Vertrag. Genau diese Übereinstimmung macht die Bibliothek in echter Produktarbeit einsetzbar.",
+    "description": "Paragraph of the closing call to action on the landing page"
+  },
+  "landing.cta.getStarted": {
+    "message": "Loslegen",
+    "description": "Closing landing button to the installation guide"
+  },
+  "landing.cta.browseComponents": {
+    "message": "Komponenten ansehen",
+    "description": "Closing landing button to the component docs"
+  },
+  "landing.grid.demo.status.onTime": {
+    "message": "Pünktlich",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.status.delayed": {
+    "message": "Verspätet",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.passengers": {
+    "message": "Passagiere",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.cabin.economy": {
+    "message": "Economy",
+    "description": "Demo cabin class option in the landing component collage"
+  },
+  "landing.grid.demo.cabin.business": {
+    "message": "Business",
+    "description": "Demo cabin class option in the landing component collage"
+  },
+  "landing.grid.demo.cabin.first": {
+    "message": "First Class",
+    "description": "Demo cabin class option in the landing component collage"
+  },
+  "landing.grid.demo.status.boarding": {
+    "message": "Boarding",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.table.flight": {
+    "message": "Flug",
+    "description": "Table column header in the landing component collage"
+  },
+  "landing.grid.demo.table.from": {
+    "message": "Von",
+    "description": "Table column header (departure airport) in the landing component collage"
+  },
+  "landing.grid.demo.table.to": {
+    "message": "Nach",
+    "description": "Table column header (arrival airport) in the landing component collage"
+  },
+  "landing.grid.demo.table.status": {
+    "message": "Status",
+    "description": "Table column header (flight status) in the landing component collage"
+  },
+  "landing.grid.demo.bookFlight": {
+    "message": "Flug buchen",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.baggage": {
+    "message": "Gepäck",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.cancel": {
+    "message": "Abbrechen",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.status.confirmed": {
+    "message": "Bestätigt",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.status.cancelled": {
+    "message": "Storniert",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.alert.title": {
+    "message": "Gate geändert",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.alert.description": {
+    "message": "Ihr Flug startet jetzt von Gate A8.",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.flight": {
+    "message": "Flug",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.chooseRoute": {
+    "message": "Route wählen",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.travelerDetails": {
+    "message": "Reisedaten",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.payment": {
+    "message": "Zahlung",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.cardOrMiles": {
+    "message": "Karte oder Meilen",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.tabs.label": {
+    "message": "Buchungsdetails",
+    "description": "Accessible name of the demo tab list in the landing component collage"
+  },
+  "landing.grid.demo.tabs.overview": {
+    "message": "Übersicht",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.tabs.overviewText": {
+    "message": "Istanbul nach London · TK1985 · 08:30",
+    "description": "Demo trip summary in the landing component collage; keep the flight number and time"
+  },
+  "landing.grid.demo.tabs.passengersText": {
+    "message": "2 Passagiere · Plätze 12A und 12B",
+    "description": "Demo passenger summary in the landing component collage; keep the seat numbers"
+  },
+  "landing.grid.demo.progress.label": {
+    "message": "Check-in-Fortschritt",
+    "description": "Accessible name of the demo progress bar in the landing component collage"
+  },
+  "landing.grid.demo.form.departureAirport": {
+    "message": "Abflughafen",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.form.departureValue": {
+    "message": "Istanbul (IST)",
+    "description": "Prefilled demo value of the departure airport field; keep the airport code"
+  },
+  "landing.grid.demo.form.cabin": {
+    "message": "Kabine",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.form.cabinPlaceholder": {
+    "message": "Kabine wählen",
+    "description": "Placeholder of the demo cabin select in the landing component collage"
+  },
+  "landing.grid.demo.controls.flexibleDates": {
+    "message": "Flexible Daten",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.controls.cabinTemperature": {
+    "message": "Kabinentemperatur",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.rating.label": {
+    "message": "Bewerten Sie Ihren Flug",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.eyebrow": {
+    "message": "Komponenten",
+    "description": "Eyebrow of the component showcase on the landing page"
+  },
+  "landing.grid.title.line1": {
+    "message": "{count} Komponenten,",
+    "description": "Component showcase title, line 1 of 2; {count} is the number of components. Whole sentence: \"{count} components, | one consistent contract.\" Line 2 is emphasized."
+  },
+  "landing.grid.title.line2": {
+    "message": "ein einheitlicher Vertrag.",
+    "description": "Component showcase title, line 2 of 2 (emphasized). Whole sentence: \"{count} components, | one consistent contract.\""
+  },
+  "landing.grid.lede": {
+    "message": "Formulare, Daten, Feedback und Navigation teilen dieselben Tokens, dieselbe Compound-API und dasselbe Barrierefreiheitsverhalten. Alles unten ist die echte Komponente.",
+    "description": "Paragraph of the component showcase on the landing page"
+  },
+  "landing.grid.browseAll": {
+    "message": "Alle Komponenten ansehen",
+    "description": "Link under the landing component showcase to the component docs"
+  },
+  "landing.ecosystem.react.body": {
+    "message": "{count} typisierte React-19-Komponenten mit Compound-API, integriertem RTL und Theming über Tokens.",
+    "description": "Card body for the React package on the landing ecosystem section; {count} is the number of components"
+  },
+  "landing.ecosystem.react.cta": {
+    "message": "Komponenten ansehen",
+    "description": "Link text of the React package card on the landing ecosystem section"
+  },
+  "landing.ecosystem.headless.body": {
+    "message": "Ungestylte Primitives, die Verhalten und Barrierefreiheit übernehmen. Der Kern, auf dem React Spar aufbaut, auch eigenständig nutzbar.",
+    "description": "Card body for Takeoff Headless on the landing ecosystem section"
+  },
+  "landing.ecosystem.headless.cta": {
+    "message": "Primitives entdecken",
+    "description": "Link text of the Takeoff Headless card on the landing ecosystem section"
+  },
+  "landing.ecosystem.tokens.label": {
+    "message": "Tokens",
+    "description": "Small label of the design tokens card on the landing ecosystem section"
+  },
+  "landing.ecosystem.tokens.name": {
+    "message": "Design Tokens",
+    "description": "Title of the design tokens card on the landing ecosystem section"
+  },
+  "landing.ecosystem.tokens.body": {
+    "message": "Farbe, Abstände, Radius und Elevation als CSS Custom Properties. Rebranding und Theming auf der Token-Ebene.",
+    "description": "Card body for design tokens on the landing ecosystem section"
+  },
+  "landing.ecosystem.tokens.cta": {
+    "message": "Theming-Leitfaden",
+    "description": "Link text of the design tokens card on the landing ecosystem section"
+  },
+  "landing.ecosystem.icons.label": {
+    "message": "Icons",
+    "description": "Small label of the Takeoff Icons card on the landing ecosystem section"
+  },
+  "landing.ecosystem.icons.body": {
+    "message": "Das Takeoff-Iconset mit durchsuchbarer Galerie, Varianten und einem Änderungsprotokoll für jedes Release.",
+    "description": "Card body for Takeoff Icons on the landing ecosystem section"
+  },
+  "landing.ecosystem.icons.cta": {
+    "message": "Galerie öffnen",
+    "description": "Link text of the Takeoff Icons card on the landing ecosystem section"
+  },
+  "landing.ecosystem.eyebrow": {
+    "message": "Ökosystem",
+    "description": "Eyebrow of the ecosystem section on the landing page"
+  },
+  "landing.ecosystem.title": {
+    "message": "Ein Designsystem, jede Ebene, die Sie brauchen.",
+    "description": "Title of the ecosystem section on the landing page"
+  },
+  "landing.ecosystem.lede": {
+    "message": "Komponenten, Headless-Primitives, Tokens und Icons werden aus demselben Repository veröffentlicht und auf dieser Website dokumentiert. Nutzen Sie den ganzen Stack oder nur die Ebene, die passt.",
+    "description": "Paragraph of the ecosystem section on the landing page"
+  },
+  "footer.product.title": {
+    "message": "Produkt",
+    "description": "Footer column heading"
+  },
+  "footer.product.components": {
+    "message": "Komponenten",
+    "description": "Footer link to the component docs"
+  },
+  "footer.product.icons": {
+    "message": "Icons",
+    "description": "Footer link to the Takeoff Icons gallery"
+  },
+  "footer.product.changelog": {
+    "message": "Änderungsprotokoll",
+    "description": "Footer link to the changelog"
+  },
+  "footer.developers.title": {
+    "message": "Entwickler",
+    "description": "Footer column heading"
+  },
+  "footer.developers.docs": {
+    "message": "Dokumentation",
+    "description": "Footer link to the docs"
+  },
+  "footer.developers.installation": {
+    "message": "Installation",
+    "description": "Footer link to the installation guide"
+  },
+  "footer.developers.rightToLeft": {
+    "message": "Rechts nach links",
+    "description": "Footer link to the right-to-left guide"
+  },
+  "footer.developers.aiAssistants": {
+    "message": "KI-Assistenten",
+    "description": "Footer link to the AI assistants page"
+  },
+  "footer.developers.migratingFromV1": {
+    "message": "Migration von v1",
+    "description": "Footer link to the v1 migration guide"
+  },
+  "footer.community.title": {
+    "message": "Community",
+    "description": "Footer column heading"
+  },
+  "footer.community.discussions": {
+    "message": "Diskussionen",
+    "description": "Footer link to GitHub Discussions"
+  },
+  "footer.company.title": {
+    "message": "Unternehmen",
+    "description": "Footer column heading"
+  },
+  "footer.tagline": {
+    "message": "React-Komponentendokumentation für das Takeoff Designsystem auf Basis von Spar-Primitives. Token-basiert, Compound-first, Apache-2.0-lizenziert.",
+    "description": "Footer tagline under the logo"
+  },
+  "footer.copyright": {
+    "message": "© {year} TURKISH TECHNOLOGY · APACHE-2.0-LIZENZ",
+    "description": "Footer copyright line, shown in capitals; {year} is the current year; keep \"TURKISH TECHNOLOGY\" and \"APACHE-2.0\""
+  },
+  "footer.builtIn": {
+    "message": "ENTWICKELT IN ISTANBUL",
+    "description": "Footer line shown in capitals, followed by the coordinates of Istanbul"
+  },
+  "landing.react.hero.releasePill": {
+    "message": "Release Notes, neue Komponenten und wichtige Updates →",
+    "description": "Landing hero pill that links to the changelog; keep the trailing arrow"
+  },
+  "landing.react.hero.headline.line1": {
+    "message": "Die React-Oberfläche",
+    "description": "Landing hero headline, part 1 of 3. Whole sentence: \"The React surface | for the [Takeoff] | design system.\" Parts render in order on separate lines; \"Takeoff\" is fixed between parts 2 and 3."
+  },
+  "landing.react.hero.headline.line2": {
+    "message": "für das",
+    "description": "Landing hero headline, part 2 of 3, followed by the accented word \"Takeoff\". Whole sentence: \"The React surface | for the [Takeoff] | design system.\""
+  },
+  "landing.react.hero.headline.line3": {
+    "message": "Designsystem.",
+    "description": "Landing hero headline, part 3 of 3 (highlighted), right after \"Takeoff\". Whole sentence: \"The React surface | for the [Takeoff] | design system.\""
+  },
+  "landing.react.hero.subhead": {
+    "message": "{packageName} vereint Spar-Primitives, Takeoff Design Tokens und eine stabile Compound-API in einer React-19-Bibliothek. Sie ist darauf ausgelegt, sich sauber anpassen und vorhersehbar kombinieren zu lassen und auch bei wachsendem Komponentenumfang verständlich zu bleiben.",
+    "description": "Landing hero paragraph; {packageName} is the bold package name @takeoff-ui/react-spar"
+  },
+  "landing.react.hero.getStarted": {
+    "message": "Loslegen",
+    "description": "Landing hero primary button to the installation guide"
+  },
+  "landing.react.hero.viewOnGitHub": {
+    "message": "Auf GitHub ansehen",
+    "description": "Landing hero button that opens the GitHub repository"
+  },
+  "landing.react.hero.installCommand": {
+    "message": "Installationsbefehl",
+    "description": "Accessible name of the install command box in the landing hero"
+  },
+  "landing.react.hero.copied": {
+    "message": "Kopiert",
+    "description": "Accessible name of the hero copy button after copying"
+  },
+  "landing.react.hero.copyInstallCommand": {
+    "message": "Installationsbefehl kopieren",
+    "description": "Accessible name of the hero button that copies the install command"
+  },
+  "landing.react.hero.statComponents": {
+    "message": "Komponenten",
+    "description": "Landing hero stat label under the number of components"
+  },
+  "landing.react.hero.statLatestRelease": {
+    "message": "Neueste Version",
+    "description": "Landing hero stat label under the latest version number"
+  },
+  "landing.react.hero.statRtl": {
+    "message": "Rechts-nach-links integriert",
+    "description": "Landing hero stat label under \"RTL\""
+  },
+  "landing.react.hero.statLicense": {
+    "message": "Lizenz",
+    "description": "Landing hero stat label under \"Apache-2.0\""
+  },
+  "landing.install.copiedToClipboard": {
+    "message": "In die Zwischenablage kopiert",
+    "description": "Accessible name of a landing install copy button after copying"
+  },
+  "landing.install.copyToClipboard": {
+    "message": "In die Zwischenablage kopieren",
+    "description": "Accessible name of a landing install copy button"
+  },
+  "landing.install.copied": {
+    "message": "Kopiert",
+    "description": "Label of a landing install copy button after copying"
+  },
+  "landing.install.copy": {
+    "message": "Kopieren",
+    "description": "Label of a landing install copy button"
+  },
+  "landing.install.eyebrow": {
+    "message": "Installation",
+    "description": "Eyebrow of the installation section on the landing page"
+  },
+  "landing.install.title": {
+    "message": "Einmal installieren. Vom Root aus thematisieren.",
+    "description": "Title of the installation section on the landing page"
+  },
+  "landing.install.lede": {
+    "message": "Installieren Sie das React-Paket zusammen mit dem Token-Paket, importieren Sie eine Theme-Datei und umschließen Sie Ihre App einmal. Die Spar-Primitives bringt das React-Paket selbst mit, sofern Sie sie nicht direkt importieren.",
+    "description": "Paragraph of the installation section on the landing page"
+  },
+  "landing.install.step.install": {
+    "message": "Installieren",
+    "description": "Label of installation step 1 on the landing page"
+  },
+  "landing.install.packageManager": {
+    "message": "Paketmanager",
+    "description": "Accessible name of the package manager tabs on the landing page"
+  },
+  "landing.install.step.importTokens": {
+    "message": "Tokens importieren",
+    "description": "Label of installation step 2 on the landing page"
+  },
+  "landing.install.appEntry": {
+    "message": "App-Einstieg",
+    "description": "Lowercase tag naming the file where step 2 goes (the app entry file)"
+  },
+  "landing.install.step.wrapApp": {
+    "message": "App umschließen",
+    "description": "Label of installation step 3 on the landing page"
+  },
+  "landing.surface.eyebrow": {
+    "message": "Ein System, drei Einstiegspunkte",
+    "description": "Eyebrow of the \"one surface\" section on the landing page"
+  },
+  "landing.surface.title.line1": {
+    "message": "React-Ergonomie.",
+    "description": "Title of the \"one surface\" section on the landing page, line 1 of 2. Whole title: \"React ergonomics. | System-level consistency.\""
+  },
+  "landing.surface.title.line2": {
+    "message": "Konsistenz auf Systemebene.",
+    "description": "Title of the \"one surface\" section on the landing page, line 2 of 2. Whole title: \"React ergonomics. | System-level consistency.\""
+  },
+  "landing.surface.lede": {
+    "message": "Dasselbe Designsystem, drei Oberflächen. {sparPackage} ist der Headless-Kern, {takeoffUiCore} liefert framework-unabhängige Web Components und {reactPackage} ist der typisierte React-Wrapper – wählen Sie die Ebene, die zu Ihrem Stack passt.",
+    "description": "Paragraph of the one-surface section on the landing page; {sparPackage} and {reactPackage} are package names in code style, {takeoffUiCore} is the bold product name Takeoff UI Core"
+  },
+  "landing.surface.tabsLabel": {
+    "message": "Ökosystem-Ebene",
+    "description": "Accessible name of the code sample tabs (Spar, Takeoff UI, React-Spar) on the landing page"
+  },
+  "landing.typescript.eyebrow": {
+    "message": "TypeScript durchgängig",
+    "description": "Eyebrow of the TypeScript section on the landing page"
+  },
+  "landing.typescript.title": {
+    "message": "Typen und Doku beschreiben dieselbe Oberfläche.",
+    "description": "Title of the TypeScript section on the landing page"
+  },
+  "landing.typescript.lede": {
+    "message": "Varianten, Slot-Namen und Komponenten-Overrides ergeben sich direkt aus der öffentlichen API. So folgt die Autovervollständigung dem dokumentierten Vertrag statt einer parallelen, zufälligen Typebene.",
+    "description": "Paragraph of the TypeScript section on the landing page"
+  },
+  "landing.value.tokens.label": {
+    "message": "Token-Vertrag",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.tokens.title": {
+    "message": "Design Tokens behalten die Kontrolle",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.tokens.body": {
+    "message": "Farbe, Abstände, Radius und Elevation stammen alle aus @takeoff-design/tokens. Rebranding und Theming erfolgen auf der Token-Ebene, statt Komponenten einzeln zu flicken.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.api.label": {
+    "message": "API-Form",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.api.title": {
+    "message": "Struktur, wo Struktur echt ist",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.api.body": {
+    "message": "Roots verwalten den Zustand, benannte Teile Inhalt und Layout. So bleibt die Oberfläche nah an der gerenderten Anatomie und vermeidet Komfort-Props, die mit der Zeit auseinanderdriften.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.a11y.label": {
+    "message": "Barrierefreiheit",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.a11y.title": {
+    "message": "A11Y bleibt im Wrapper erhalten",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.a11y.body": {
+    "message": "ARIA-Verknüpfungen, Tastaturverhalten, Fokusverwaltung und Reduced-Motion-Erwartungen kommen aus den Spar-Primitives und bleiben in der React-Schicht intakt.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.rtl.label": {
+    "message": "Rechts nach links",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.rtl.title": {
+    "message": "RTL ohne zusätzliche Props",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.rtl.body": {
+    "message": "Geben Sie dem Provider ein dir, und Layout, richtungsabhängige Icons und Tastaturnavigation werden in jeder Komponente gespiegelt, auch in Overlays per Portal. Jedes Live-Beispiel hat einen RTL-Schalter.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.ai.label": {
+    "message": "KI-Assistenten",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.ai.title": {
+    "message": "Generierte Anleitungen für Ihre Tools",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.ai.body": {
+    "message": "Copilot, Cursor, Claude und andere Assistenten erhalten eine generierte Komponentenübersicht und Hausregeln, damit sie keine Props mehr erfinden und denselben Verträgen folgen, die diese Doku beschreibt.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.theming.label": {
+    "message": "Theming",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.theming.title": {
+    "message": "Anpassung bleibt additiv",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.theming.body": {
+    "message": "Komponenten lesen CSS Custom Properties und bieten classNames und slotProps dort an, wo Anpassung vorgesehen ist. Sie erweitern die Oberfläche, ohne die Knoten zu ersetzen, auf die sie angewiesen ist.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.eyebrow": {
+    "message": "Warum Teams sich dafür entscheiden",
+    "description": "Eyebrow of the value section on the landing page"
+  },
+  "landing.value.title.start": {
+    "message": "Eine kleine Oberfläche mit einem",
+    "description": "Value section title, part 1 of 2. Whole sentence: \"A small surface with a | strong contract.\" Part 2 is emphasized and follows after a space."
+  },
+  "landing.value.title.emphasis": {
+    "message": "starken Vertrag.",
+    "description": "Value section title, part 2 of 2 (emphasized). Whole sentence: \"A small surface with a | strong contract.\""
+  },
+  "landing.value.body": {
+    "message": "Das Versprechen lautet nicht „alles für alle“. Es ist eine engere, beständigere Garantie: nur React 19, Compound-Komposition, Token-basiertes Styling, integriertes RTL und Anpassungen, die dauerhaft additiv bleiben.",
+    "description": "Intro paragraph of the value section on the landing page"
   }
 }

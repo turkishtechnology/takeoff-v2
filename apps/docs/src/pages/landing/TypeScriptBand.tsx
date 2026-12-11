@@ -1,4 +1,5 @@
 import type { JSX } from 'react';
+import { translate } from '@docusaurus/Translate';
 import styles from './TypeScriptBand.module.css';
 
 const VARIANTS = ['primary', 'secondary', 'neutral', 'info', 'success', 'danger', 'warning', 'white', 'black'];
@@ -8,13 +9,23 @@ export default function TypeScriptBand(): JSX.Element {
     <section className={styles.section} aria-labelledby="runway-ts-title">
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <span className={styles.eyebrow}>TypeScript, end to end</span>
+          <span className={styles.eyebrow}>
+            {translate({ id: 'landing.typescript.eyebrow', message: 'TypeScript, end to end', description: 'Eyebrow of the TypeScript section on the landing page' })}
+          </span>
           <h2 id="runway-ts-title" className={styles.title}>
-            The types and the docs describe the same surface.
+            {translate({
+              id: 'landing.typescript.title',
+              message: 'The types and the docs describe the same surface.',
+              description: 'Title of the TypeScript section on the landing page',
+            })}
           </h2>
           <p className={styles.lede}>
-            Variants, slot names, and component overrides resolve from the public API itself. That means autocomplete follows the documented contract instead of a parallel,
-            accidental type layer.
+            {translate({
+              id: 'landing.typescript.lede',
+              message:
+                'Variants, slot names, and component overrides resolve from the public API itself. That means autocomplete follows the documented contract instead of a parallel, accidental type layer.',
+              description: 'Paragraph of the TypeScript section on the landing page',
+            })}
           </p>
         </div>
 

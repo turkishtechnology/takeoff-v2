@@ -1,5 +1,7 @@
 import type { JSX } from 'react';
 import Link from '@docusaurus/Link';
+import { translate } from '@docusaurus/Translate';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import styles from './FooterRunway.module.css';
 
 const TAKEOFF_PATH =
@@ -12,45 +14,66 @@ interface ColumnLink {
 }
 
 interface Column {
+  id: string;
   title: string;
   links: ColumnLink[];
 }
 
-const COLUMNS: Column[] = [
+// Built on each render, so the labels are in the language being read.
+const getColumns = (): Column[] => [
   {
-    title: 'Product',
+    id: 'product',
+    title: translate({ id: 'footer.product.title', message: 'Product', description: 'Footer column heading' }),
     links: [
-      { label: 'Components', href: '/docs/' },
+      { label: translate({ id: 'footer.product.components', message: 'Components', description: 'Footer link to the component docs' }), href: '/docs/' },
       { label: 'Headless', href: '/headless/' },
-      { label: 'Icons', href: '/icons/gallery' },
-      { label: 'Changelog', href: '/changelog' },
+      { label: translate({ id: 'footer.product.icons', message: 'Icons', description: 'Footer link to the Takeoff Icons gallery' }), href: '/icons/gallery' },
+      { label: translate({ id: 'footer.product.changelog', message: 'Changelog', description: 'Footer link to the changelog' }), href: '/changelog' },
     ],
   },
   {
-    title: 'Developers',
+    id: 'developers',
+    title: translate({ id: 'footer.developers.title', message: 'Developers', description: 'Footer column heading' }),
     links: [
-      { label: 'Docs', href: '/docs/' },
-      { label: 'Installation', href: '/docs/installation' },
-      { label: 'Right-to-left', href: '/docs/foundations/right-to-left' },
-      { label: 'AI assistants', href: '/docs/ai-assistants' },
-      { label: 'Migrating from v1', href: '/docs/migration-v1' },
+      { label: translate({ id: 'footer.developers.docs', message: 'Docs', description: 'Footer link to the docs' }), href: '/docs/' },
+      { label: translate({ id: 'footer.developers.installation', message: 'Installation', description: 'Footer link to the installation guide' }), href: '/docs/installation' },
+      {
+        label: translate({ id: 'footer.developers.rightToLeft', message: 'Right-to-left', description: 'Footer link to the right-to-left guide' }),
+        href: '/docs/foundations/right-to-left',
+      },
+      { label: translate({ id: 'footer.developers.aiAssistants', message: 'AI assistants', description: 'Footer link to the AI assistants page' }), href: '/docs/ai-assistants' },
+      {
+        label: translate({ id: 'footer.developers.migratingFromV1', message: 'Migrating from v1', description: 'Footer link to the v1 migration guide' }),
+        href: '/docs/migration-v1',
+      },
       { label: 'GitHub', href: 'https://github.com/turkishtechnology/takeoff-v2', external: true },
     ],
   },
   {
-    title: 'Community',
+    id: 'community',
+    title: translate({ id: 'footer.community.title', message: 'Community', description: 'Footer column heading' }),
     links: [
-      { label: 'Discussions', href: 'https://github.com/turkishtechnology/takeoff-v2/discussions', external: true },
+      {
+        label: translate({ id: 'footer.community.discussions', message: 'Discussions', description: 'Footer link to GitHub Discussions' }),
+        href: 'https://github.com/turkishtechnology/takeoff-v2/discussions',
+        external: true,
+      },
       { label: 'NPM', href: 'https://www.npmjs.com/package/@takeoff-ui/react-spar', external: true },
     ],
   },
   {
-    title: 'Company',
+    id: 'company',
+    title: translate({ id: 'footer.company.title', message: 'Company', description: 'Footer column heading' }),
     links: [{ label: 'Turkish Technology', href: 'https://turkishtechnology.com', external: true }],
   },
 ];
 
+const COORDINATES = '41.01°N 28.97°E';
+
 export default function FooterRunway(): JSX.Element {
+  const { i18n } = useDocusaurusContext();
+  // After right-to-left text the coordinates' digits would be reordered, so isolate them there.
+  const rtl = i18n.localeConfigs[i18n.currentLocale]?.direction === 'rtl';
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
@@ -64,15 +87,21 @@ export default function FooterRunway(): JSX.Element {
               </span>
               Takeoff Spar
             </Link>
-            <p className={styles.tagline}>React component docs for the Takeoff design system on Spar primitives. Token-driven, compound-first, Apache-2.0 licensed.</p>
+            <p className={styles.tagline}>
+              {translate({
+                id: 'footer.tagline',
+                message: 'React component docs for the Takeoff design system on Spar primitives. Token-driven, compound-first, Apache-2.0 licensed.',
+                description: 'Footer tagline under the logo',
+              })}
+            </p>
           </div>
 
-          {COLUMNS.map(col => (
-            <div key={col.title} className={styles.column}>
+          {getColumns().map(col => (
+            <div key={col.id} className={styles.column}>
               <h4>{col.title}</h4>
               <ul>
                 {col.links.map(l => (
-                  <li key={l.label}>
+                  <li key={l.href}>
                     {l.external ? (
                       <a href={l.href} target="_blank" rel="noreferrer noopener">
                         {l.label} ↗
@@ -88,8 +117,20 @@ export default function FooterRunway(): JSX.Element {
         </div>
 
         <div className={styles.bottom}>
-          <span>© {new Date().getFullYear()} TURKISH TECHNOLOGY · APACHE-2.0 LICENSE</span>
-          <span>BUILT IN ISTANBUL · 41.01°N 28.97°E</span>
+          <span>
+            {translate(
+              {
+                id: 'footer.copyright',
+                message: '© {year} TURKISH TECHNOLOGY · APACHE-2.0 LICENSE',
+                description: 'Footer copyright line, shown in capitals; {year} is the current year; keep "TURKISH TECHNOLOGY" and "APACHE-2.0"',
+              },
+              { year: new Date().getFullYear() },
+            )}
+          </span>
+          <span>
+            {translate({ id: 'footer.builtIn', message: 'BUILT IN ISTANBUL', description: 'Footer line shown in capitals, followed by the coordinates of Istanbul' })} ·{' '}
+            {rtl ? <bdi>{COORDINATES}</bdi> : COORDINATES}
+          </span>
         </div>
       </div>
     </footer>

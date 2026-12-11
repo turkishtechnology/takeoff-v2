@@ -1,4 +1,5 @@
 import type { JSX } from 'react';
+import { translate } from '@docusaurus/Translate';
 
 import { Badge, Button } from '@takeoff-ui/react-spar';
 import MarkdownActions from '../MarkdownActions';
@@ -26,7 +27,13 @@ const REPO_URL = 'https://github.com/turkishtechnology/takeoff-v2';
    PNG distribution), Figma as the source of truth via `figma:export`, and the
    `@takeoff-icons/react` bindings. `/vue` and `/wc` ship too, but this site does
    not document them, so they are not advertised here. */
-const TRAITS = ['Vector Based', 'Pixel Perfect', 'SVG & Icon Font', 'Figma Ready', 'React Support'];
+const getTraits = (): { id: string; label: string }[] => [
+  { id: 'vector', label: translate({ id: 'icons.gallery.trait.vector', message: 'Vector Based', description: 'Trait pill in the icon gallery header' }) },
+  { id: 'pixel', label: translate({ id: 'icons.gallery.trait.pixelPerfect', message: 'Pixel Perfect', description: 'Trait pill in the icon gallery header' }) },
+  { id: 'formats', label: translate({ id: 'icons.gallery.trait.svgAndFont', message: 'SVG & Icon Font', description: 'Trait pill in the icon gallery header' }) },
+  { id: 'figma', label: translate({ id: 'icons.gallery.trait.figma', message: 'Figma Ready', description: 'Trait pill in the icon gallery header' }) },
+  { id: 'react', label: translate({ id: 'icons.gallery.trait.react', message: 'React Support', description: 'Trait pill in the icon gallery header' }) },
+];
 
 interface GalleryHeroProps {
   /** Total icons in the set, used for the eyebrow's headline number. */
@@ -40,10 +47,17 @@ export default function GalleryHero({ totalCount, variantCount }: GalleryHeroPro
     <header className={styles.hero}>
       <div className={styles.heroText}>
         <p className={styles.heroEyebrow}>
-          Over {totalCount.toLocaleString('en-US')} high-quality icons in {variantCount.toLocaleString('en-US')} variants, meticulously crafted for developers and designers.
+          {translate(
+            {
+              id: 'icons.gallery.hero.eyebrow',
+              message: 'Over {totalCount} high-quality icons in {variantCount} variants, meticulously crafted for developers and designers.',
+              description: 'Icon gallery header line; {totalCount} and {variantCount} are formatted numbers',
+            },
+            { totalCount: totalCount.toLocaleString('en-US'), variantCount: variantCount.toLocaleString('en-US') },
+          )}
         </p>
 
-        <h1 className={styles.heroTitle}>Icon Gallery</h1>
+        <h1 className={styles.heroTitle}>{translate({ id: 'icons.gallery.hero.title', message: 'Icon Gallery', description: 'Heading of the icon gallery page' })}</h1>
       </div>
 
       <div className={styles.heroActions}>
@@ -63,9 +77,9 @@ export default function GalleryHero({ totalCount, variantCount }: GalleryHeroPro
       </div>
 
       <div className={styles.heroTraits}>
-        {TRAITS.map(trait => (
-          <Badge key={trait} variant="neutral" appearance="filledLight" size="small" rounded>
-            {trait}
+        {getTraits().map(trait => (
+          <Badge key={trait.id} variant="neutral" appearance="filledLight" size="small" rounded>
+            {trait.label}
           </Badge>
         ))}
       </div>

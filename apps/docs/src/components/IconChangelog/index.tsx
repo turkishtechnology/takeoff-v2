@@ -1,5 +1,8 @@
 import React, { useMemo } from 'react';
 import Link from '@docusaurus/Link';
+import Translate, { translate } from '@docusaurus/Translate';
+import { usePluralForm } from '@docusaurus/theme-common';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Heading from '@theme/Heading';
 import changelog from '@site/src/data/icons-changelog.json';
 import { iconEntries, type IconVariantSvg } from '@site/src/data/icons.generated';
@@ -22,18 +25,28 @@ function galleryLink(name: string): string {
   return `/icons/gallery?q=${encodeURIComponent(name)}`;
 }
 
-function formatDate(date: string | null): string | null {
+function formatDate(date: string | null, lang: string): string | null {
   if (!date) return null;
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC', numberingSystem: 'latn' });
 }
 
-function plural(count: number, word: string): string {
-  return `${count} ${word}${count === 1 ? '' : 's'}`;
+/** Date language of the locale being read (`en-GB` for English). */
+function useDateLang(): string {
+  const { i18n } = useDocusaurusContext();
+  return i18n.currentLocale === 'en' ? 'en-GB' : (i18n.localeConfigs[i18n.currentLocale]?.htmlLang ?? i18n.currentLocale);
 }
 
 function IconTile({ name, svg }: { name: string; svg: IconVariantSvg | null | undefined }) {
   return (
-    <Link className={styles.tile} data-plain-link to={galleryLink(name)} title={`Open ${name} in the gallery`}>
+    <Link
+      className={styles.tile}
+      data-plain-link
+      to={galleryLink(name)}
+      title={translate(
+        { id: 'icons.changelog.openInGallery', message: 'Open {name} in the gallery', description: 'Tooltip of an icon tile in the icons changelog; {name} is the icon name' },
+        { name },
+      )}
+    >
       {svg ? (
         <svg className={styles.glyph} viewBox={svg.viewBox} width={24} height={24} aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg.svg }} />
       ) : (
@@ -59,15 +72,64 @@ function NameList({ names }: { names: string[] }) {
 }
 
 function Release({ release, svgs }: { release: IconRelease; svgs: Map<string, IconVariantSvg | null> }) {
-  const date = formatDate(release.date);
+  const date = formatDate(release.date, useDateLang());
+  const { selectMessage } = usePluralForm();
+  const PLURAL_HINT = 'Plural forms separated by "|" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)';
+  const iconCount = selectMessage(
+    release.total,
+    translate(
+      { id: 'icons.changelog.iconCount', message: '{count} icon|{count} icons', description: `Number of icons in an icons release. ${PLURAL_HINT}` },
+      { count: release.total },
+    ),
+  );
   const stats = release.initial
-    ? [plural(release.total, 'icon')]
+    ? [iconCount]
     : [
-        `${release.added.length} new`,
-        release.newVariants.length ? `${release.newVariants.length} with new variants` : null,
-        release.redrawn.length ? `${release.redrawn.length} redrawn` : null,
-        release.removed.length ? `${release.removed.length} removed` : null,
-        `${release.total} in total`,
+        selectMessage(
+          release.added.length,
+          translate(
+            { id: 'icons.changelog.stats.new', message: '{count} new', description: `Icons release stat: number of new icons. ${PLURAL_HINT}` },
+            { count: release.added.length },
+          ),
+        ),
+        release.newVariants.length
+          ? selectMessage(
+              release.newVariants.length,
+              translate(
+                {
+                  id: 'icons.changelog.stats.newVariants',
+                  message: '{count} with new variants',
+                  description: `Icons release stat: number of existing icons that got new variants. ${PLURAL_HINT}`,
+                },
+                { count: release.newVariants.length },
+              ),
+            )
+          : null,
+        release.redrawn.length
+          ? selectMessage(
+              release.redrawn.length,
+              translate(
+                { id: 'icons.changelog.stats.redrawn', message: '{count} redrawn', description: `Icons release stat: number of redrawn icons. ${PLURAL_HINT}` },
+                { count: release.redrawn.length },
+              ),
+            )
+          : null,
+        release.removed.length
+          ? selectMessage(
+              release.removed.length,
+              translate(
+                { id: 'icons.changelog.stats.removed', message: '{count} removed', description: `Icons release stat: number of removed icons. ${PLURAL_HINT}` },
+                { count: release.removed.length },
+              ),
+            )
+          : null,
+        selectMessage(
+          release.total,
+          translate(
+            { id: 'icons.changelog.stats.total', message: '{count} in total', description: `Icons release stat: number of icons in the set. ${PLURAL_HINT}` },
+            { count: release.total },
+          ),
+        ),
       ].filter(Boolean);
 
   return (
@@ -82,7 +144,22 @@ function Release({ release, svgs }: { release: IconRelease; svgs: Map<string, Ic
 
       {release.initial ? (
         <p>
-          The first release, with {plural(release.total, 'icon')}. Browse them in the <Link to="/icons/gallery">gallery</Link>.
+          <Translate
+            id="icons.changelog.firstRelease"
+            description="Text of the first icons release; {icons} is the number of icons (e.g. 1,000 icons), {galleryLink} a link labelled with icons.changelog.firstRelease.gallery"
+            values={{
+              icons: iconCount,
+              galleryLink: (
+                <Link to="/icons/gallery">
+                  <Translate id="icons.changelog.firstRelease.gallery" description="Link text to the icon gallery in the first icons release text">
+                    gallery
+                  </Translate>
+                </Link>
+              ),
+            }}
+          >
+            {'The first release, with {icons}. Browse them in the {galleryLink}.'}
+          </Translate>
         </p>
       ) : null}
 
@@ -96,7 +173,16 @@ function Release({ release, svgs }: { release: IconRelease; svgs: Map<string, Ic
 
       {release.newVariants.length ? (
         <details className={styles.disclosure}>
-          <summary>New variants on existing icons ({release.newVariants.length})</summary>
+          <summary>
+            {translate(
+              {
+                id: 'icons.changelog.newVariantsSummary',
+                message: 'New variants on existing icons ({count})',
+                description: 'Disclosure summary in the icons changelog; {count} is a number',
+              },
+              { count: release.newVariants.length },
+            )}
+          </summary>
           <ul className={styles.variants}>
             {release.newVariants.map(({ name, variants }) => (
               <li key={name}>
@@ -112,14 +198,24 @@ function Release({ release, svgs }: { release: IconRelease; svgs: Map<string, Ic
 
       {release.redrawn.length ? (
         <details className={styles.disclosure}>
-          <summary>Redrawn icons ({release.redrawn.length})</summary>
+          <summary>
+            {translate(
+              { id: 'icons.changelog.redrawnSummary', message: 'Redrawn icons ({count})', description: 'Disclosure summary in the icons changelog; {count} is a number' },
+              { count: release.redrawn.length },
+            )}
+          </summary>
           <NameList names={release.redrawn} />
         </details>
       ) : null}
 
       {release.removed.length ? (
         <details className={styles.disclosure} open>
-          <summary>Removed icons ({release.removed.length})</summary>
+          <summary>
+            {translate(
+              { id: 'icons.changelog.removedSummary', message: 'Removed icons ({count})', description: 'Disclosure summary in the icons changelog; {count} is a number' },
+              { count: release.removed.length },
+            )}
+          </summary>
           <NameList names={release.removed} />
         </details>
       ) : null}

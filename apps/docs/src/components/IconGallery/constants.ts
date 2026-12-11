@@ -1,16 +1,19 @@
 /** Shared vocabulary for the gallery's controls. */
+import { translate } from '@docusaurus/Translate';
 
 export type IconStyle = 'outlined' | 'filled';
 
-export const ICON_STYLES: { value: IconStyle; label: string }[] = [
-  { value: 'outlined', label: 'Outlined' },
-  { value: 'filled', label: 'Filled' },
+/** Called at render, so the labels are in the language being read. */
+export const getIconStyles = (): { value: IconStyle; label: string }[] => [
+  { value: 'outlined', label: translate({ id: 'icons.gallery.style.outlined', message: 'Outlined', description: 'Icon style option in the icon gallery' }) },
+  { value: 'filled', label: translate({ id: 'icons.gallery.style.filled', message: 'Filled', description: 'Icon style option in the icon gallery' }) },
 ];
 
-export const ICON_TYPES: { value: string; label: string }[] = [
-  { value: 'rounded', label: 'Rounded' },
-  { value: 'sharp', label: 'Sharp' },
-  { value: 'bevel', label: 'Bevel' },
+/** Called at render, so the labels are in the language being read. `TK` is a name and stays as is. */
+export const getIconTypes = (): { value: string; label: string }[] => [
+  { value: 'rounded', label: translate({ id: 'icons.gallery.type.rounded', message: 'Rounded', description: 'Icon type option (corner shape) in the icon gallery' }) },
+  { value: 'sharp', label: translate({ id: 'icons.gallery.type.sharp', message: 'Sharp', description: 'Icon type option (corner shape) in the icon gallery' }) },
+  { value: 'bevel', label: translate({ id: 'icons.gallery.type.bevel', message: 'Bevel', description: 'Icon type option (corner shape) in the icon gallery' }) },
   { value: 'tk', label: 'TK' },
 ];
 
