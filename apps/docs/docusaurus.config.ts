@@ -10,11 +10,36 @@ import tailwindPlugin from './plugins/tailwind';
 import headlessScopePlugin from './plugins/headless-scope';
 import packageChangelogsPlugin from './plugins/package-changelogs';
 
-function countComponents(): number {
-  const dir = resolve(__dirname, '../../packages/react-spar/src/components');
-
-  return readdirSync(dir, { withFileTypes: true }).filter(entry => entry.isDirectory() && existsSync(resolve(dir, entry.name, 'component.json'))).length;
+interface RegistryComponent {
+  slug: string;
+  title: string;
+  category: string;
 }
+
+// Component list from the per-component registry sources (component.json + docs page title),
+// so the landing page never goes stale.
+function loadRegistryComponents(): RegistryComponent[] {
+  const dir = resolve(__dirname, '../../packages/react-spar/src/components');
+  const components: RegistryComponent[] = [];
+
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const jsonPath = resolve(dir, entry.name, 'component.json');
+
+    if (!entry.isDirectory() || !existsSync(jsonPath)) {
+      continue;
+    }
+
+    const { category } = JSON.parse(readFileSync(jsonPath, 'utf8')) as { category: string };
+    const docPath = resolve(__dirname, 'docs/components', `${entry.name}.mdx`);
+    const title = existsSync(docPath) ? /^title:\s*(.+)$/mu.exec(readFileSync(docPath, 'utf8'))?.[1]?.trim() : undefined;
+
+    components.push({ slug: entry.name, title: title ?? entry.name, category });
+  }
+
+  return components.sort((a, b) => a.title.localeCompare(b.title));
+}
+
+const registryComponents = loadRegistryComponents();
 
 function loadEnvFile(fileName: string): void {
   const filePath = resolve(process.cwd(), fileName);
@@ -78,7 +103,7 @@ const config: Config = {
   onBrokenLinks: 'throw',
   customFields: {
     // Counted from the per-component registry sources so the landing page never goes stale.
-    componentCount: countComponents(),
+    componentCount: registryComponents.length,
     // Shown next to the product name in the navbar switcher.
     productVersions: {
       react: reactSparPackage.version,
