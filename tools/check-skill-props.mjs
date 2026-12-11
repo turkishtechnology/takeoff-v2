@@ -64,7 +64,6 @@ const BASELINE = {
   select: ['autoFocus', 'container', 'name', 'onCloseAutoFocus', 'onEscapeKeyDown', 'onPointerDownOutside'],
   switch: ['autoFocus', 'form'],
   tabs: ['autoFocus'],
-  toast: ['toast'],
   tooltip: ['disableHoverableContent', 'onCloseAutoFocus', 'onEscapeKeyDown', 'onOpenAutoFocus', 'onPointerDownOutside'],
 };
 

@@ -36,6 +36,72 @@ function App() {
 }
 ```
 
+## Global Toaster
+
+`createToaster` returns a plain object. It is not a hook and it does not read
+React context, so the controller can live at module scope and be called from
+anywhere: event handlers, data-layer code, request interceptors, or stores.
+
+Create the controller once and export it:
+
+```ts title="src/lib/toaster.ts"
+import { createToaster } from '@takeoff-ui/react-spar';
+
+export const toaster = createToaster({ placement: 'top-end' });
+```
+
+Mount one `<Toaster>` for it at the application root:
+
+```tsx title="src/App.tsx"
+import { Toaster } from '@takeoff-ui/react-spar';
+
+import { toaster } from './lib/toaster';
+
+export function App() {
+  return (
+    <>
+      <AppRoutes />
+      <Toaster toaster={toaster} />
+    </>
+  );
+}
+```
+
+Then import the controller wherever feedback is needed, including code that runs
+outside React:
+
+```ts title="src/lib/api.ts"
+import { toaster } from './toaster';
+
+export async function request<T>(url: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(url, init);
+
+  if (!response.ok) {
+    toaster.error({
+      id: 'request-failed',
+      title: 'Request failed',
+      description: `The server responded with ${response.status}.`,
+    });
+
+    throw new Error(`Request failed with ${response.status}`);
+  }
+
+  return response.json();
+}
+```
+
+Keep these rules in mind:
+
+- Mount a single `<Toaster>` per controller. A second one renders every toast
+  twice.
+- The auto-dismiss timer starts when the toast is created, not when it is
+  rendered. A toast fired before `<Toaster>` mounts can expire unseen.
+- On the server a module-scope controller is shared by every request. Fire
+  toasts only from code that runs in the browser, such as event handlers and
+  effects.
+- A controller created inside a component belongs in `useMemo` or a ref, and
+  needs `toaster.destroy()` when the component unmounts.
+
 ## Playground
 
 ```tsx
@@ -525,6 +591,71 @@ function ExternalCloseDemo() {
 render(<ExternalCloseDemo />);
 ```
 
+## Stable ID
+
+Every create method returns the toast `id`. Pass your own `id` to keep a single
+toast for a repeating event: creating a toast with an `id` that is already on
+screen replaces that toast and restarts its timer instead of stacking a new one.
+
+```tsx
+const toaster = createToaster({ placement: 'top-end' });
+
+function StableIdDemo() {
+  const [attempts, setAttempts] = React.useState(0);
+
+  const reportOffline = () => {
+    const nextAttempts = attempts + 1;
+
+    toaster.error({
+      id: 'connection-lost',
+      title: 'Connection lost',
+      description: 'Retry attempt ' + nextAttempts + ' failed.',
+    });
+
+    setAttempts(nextAttempts);
+  };
+
+  return (
+    <div>
+      <Button onClick={reportOffline}>Report connection error</Button>
+      <Toaster toaster={toaster} />
+    </div>
+  );
+}
+
+render(<StableIdDemo />);
+```
+
+## Pause and Resume
+
+Timers pause on hover and focus by default. `toaster.pause()` and
+`toaster.resume()` do the same from code, for one toast when an `id` is passed
+or for every visible toast when it is omitted.
+
+```tsx
+const toaster = createToaster({ placement: 'top-end', duration: 8000 });
+
+function PauseResumeDemo() {
+  const showToast = () => {
+    toaster.info({
+      title: 'Boarding starts soon',
+      description: 'This toast closes after 8 seconds unless it is paused.',
+    });
+  };
+
+  return (
+    <div className="flex flex-wrap justify-center gap-2">
+      <Button onClick={showToast}>Show toast</Button>
+      <Button onClick={() => toaster.pause()}>Pause all</Button>
+      <Button onClick={() => toaster.resume()}>Resume all</Button>
+      <Toaster toaster={toaster} />
+    </div>
+  );
+}
+
+render(<PauseResumeDemo />);
+```
+
 ## Custom Rendering
 
 ```tsx
@@ -620,18 +751,18 @@ render(<CustomRenderDemo />);
 
 #### Props {#toaster-props}
 
-| Name       | Type                                                         | Default                | Description                                                    |
-| ---------- | ------------------------------------------------------------ | ---------------------- | -------------------------------------------------------------- |
-| toaster    | `ToasterController`                                          | -                      | Toast controller returned by `createToaster`.                  |
-| children   | `React.ReactNode`                                            | -                      | Optional render function for custom toast item rendering.      |
-| appearance | `ToastAppearance`                                            | 'filled'               | Alert appearance used by the default toast renderer.           |
-| closeLabel | `string`                                                     | 'Dismiss notification' | Accessible label for the default close control.                |
-| overlap    | `boolean`                                                    | false                  | Stacks visible toasts and expands the stack on hover or focus. |
-| classNames | `Partial<Record<"root", string>>`                            | -                      |                                                                |
-| slotProps  | `Partial<Record<"root", React.HTMLAttributes<HTMLElement>>>` | -                      |                                                                |
-| label      | `string`                                                     | 'Notifications (F8)'   | Accessible label for the toast viewport region.                |
-| hotkey     | `string[]`                                                   | ['F8']                 | Keyboard shortcut that focuses the toast viewport.             |
-| className  | `string`                                                     | -                      | Appends custom classes to the root slot of this part.          |
+| Name       | Type                                                         | Default                | Description                                                                                                            |
+| ---------- | ------------------------------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| toaster    | `ToasterController`                                          | -                      | Toast controller returned by `createToaster`.                                                                          |
+| children   | `(toast: ToastData) => React.ReactNode`                      | -                      | Optional render function for custom toast item rendering. Called once per visible toast; a plain node is not accepted. |
+| appearance | `ToastAppearance`                                            | 'filled'               | Alert appearance used by the default toast renderer.                                                                   |
+| closeLabel | `string`                                                     | 'Dismiss notification' | Accessible label for the default close control.                                                                        |
+| overlap    | `boolean`                                                    | false                  | Stacks visible toasts and expands the stack on hover or focus.                                                         |
+| classNames | `Partial<Record<"root", string>>`                            | -                      |                                                                                                                        |
+| slotProps  | `Partial<Record<"root", React.HTMLAttributes<HTMLElement>>>` | -                      |                                                                                                                        |
+| label      | `string`                                                     | 'Notifications (F8)'   | Accessible label for the toast viewport region.                                                                        |
+| hotkey     | `string[]`                                                   | ['F8']                 | Keyboard shortcut that focuses the toast viewport.                                                                     |
+| className  | `string`                                                     | -                      | Appends custom classes to the root slot of this part.                                                                  |
 
 #### Data attributes {#toaster-data-attributes}
 
@@ -671,8 +802,8 @@ render(<CustomRenderDemo />);
 | Name              | Definition                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ToasterController | `{ placement: ToastPlacement; maxVisibleToasts: number; create: (options: ToastOptions) => string; success: (options: ToastOptions) => string; error: (options: ToastOptions) => string; warning: (options: ToastOptions) => string; info: (options: ToastOptions) => string; loading: (options: ToastOptions) => string; update: (id: string, options: ToastUpdateOptions) => void; dismiss: (id?: string) => void; pause: (id?: string) => void; resume: (id?: string) => void; clear: () => void; destroy: () => void; promise: <TData>(promise: Promise<TData>, options: ToastPromiseOptions<TData>) => Promise<TData>; subscribe: (listener: () => void) => () => void; getSnapshot: () => ToastData[] }` |
-| ToastAppearance   | `'filled' \| 'filledLight' \| 'outlined' \| 'gradient'`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ToastData         | `{ id: string; title?: ReactNode; description?: ReactNode; type: ToastType; duration: number \| null; createdAt: number; remaining: number \| null; status: ToastStatus; announcement: ToastAnnouncement; action?: ToastActionOptions \| undefined; dismissible: boolean; data?: unknown }`                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ToastAppearance   | `'filled' \| 'filledLight' \| 'outlined' \| 'gradient'`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ### Controller Values
 
@@ -683,3 +814,57 @@ render(<CustomRenderDemo />);
 | `maxVisibleToasts` | `24`           | Maximum number of toasts to display at once. Extra items stay queued; lower this for denser product screens. |
 | `removeDelay`      | `200`          | Time a dismissing toast remains mounted for exit motion.                                                     |
 | `pauseOnPageIdle`  | `false`        | Timers continue unless this option is enabled.                                                               |
+
+### Toast Options
+
+Options accepted by `create`, `success`, `error`, `warning`, `info`, and
+`loading`. `update` accepts the same options except `id`.
+
+| Option         | Type                           | Default               | Description                                                                                     |
+| -------------- | ------------------------------ | --------------------- | ----------------------------------------------------------------------------------------------- |
+| `id`           | `string`                       | generated             | Stable identifier. Reusing the `id` of an existing toast replaces that toast.                   |
+| `title`        | `ReactNode`                    | -                     | Toast title.                                                                                    |
+| `description`  | `ReactNode`                    | -                     | Supporting text below the title.                                                                |
+| `type`         | `ToastType`                    | `'default'`           | Semantic intent. The shortcut methods set it for you.                                           |
+| `duration`     | `number \| null`               | controller `duration` | Auto-dismiss duration in milliseconds. `null` keeps the toast open until it is dismissed.       |
+| `announcement` | `'polite' \| 'assertive'`      | by type               | Live-region priority. Errors and warnings default to `assertive`, every other type to `polite`. |
+| `action`       | `{ label, altText, onClick? }` | -                     | Action button. `onClick` receives the toast, and the toast is dismissed after the click.        |
+| `dismissible`  | `boolean`                      | `true`                | Set to `false` to hide the close control.                                                       |
+| `data`         | `unknown`                      | -                     | Arbitrary payload, available as `toast.data` in custom rendering.                               |
+
+### Controller Methods
+
+| Method                      | Returns          | Description                                                                                              |
+| --------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------- |
+| `create(options)`           | `string`         | Creates a `default` toast unless `options.type` is provided. Returns the toast `id`.                     |
+| `success(options)`          | `string`         | Creates a success toast.                                                                                 |
+| `error(options)`            | `string`         | Creates an error toast.                                                                                  |
+| `warning(options)`          | `string`         | Creates a warning toast.                                                                                 |
+| `info(options)`             | `string`         | Creates an info toast.                                                                                   |
+| `loading(options)`          | `string`         | Creates a loading toast with `duration: null` by default, so it stays until it is updated or dismissed.  |
+| `promise(promise, options)` | `Promise<TData>` | Shows a loading toast and turns it into success or error. Returns the same result and rethrows on error. |
+| `update(id, options)`       | `void`           | Updates an existing toast and restarts its timer. Does nothing when the `id` is unknown.                 |
+| `dismiss(id?)`              | `void`           | Dismisses one toast, or every toast when no `id` is passed. The exit motion (`removeDelay`) still runs.  |
+| `pause(id?)`                | `void`           | Pauses the timer of one visible toast, or of every visible toast.                                        |
+| `resume(id?)`               | `void`           | Resumes the timer of one visible toast, or of every visible toast.                                       |
+| `clear()`                   | `void`           | Removes every toast immediately, without the exit motion.                                                |
+| `destroy()`                 | `void`           | Clears toasts, timers, and listeners. Call it when a controller is thrown away.                          |
+| `subscribe(listener)`       | `() => void`     | Subscribes to queue changes and returns the unsubscribe function. `<Toaster>` uses this internally.      |
+| `getSnapshot()`             | `ToastData[]`    | Returns the current toast list, newest first.                                                            |
+
+## When to use
+
+Any ephemeral, auto-dismissing notification fired imperatively
+(success/error/info/warning/loading, promise results, undo actions). Not for
+persistent inline status banners on the page — for those use an Alert component
+instead.
+
+## Accessibility
+
+- The viewport is an `aria-live` region; toasts are announced without stealing
+  focus.
+- Press the `hotkey` (default `F8`) to move focus into the toast viewport;
+  `label` names that region.
+- Each toast's default close control is labelled by `closeLabel`.
+- Timers pause on hover/focus (and on page idle when `pauseOnPageIdle` is
+  enabled), giving users time to read and act.
