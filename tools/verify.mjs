@@ -11,10 +11,11 @@
  *   typecheck  turbo check-types
  *   test       react-spar (coverage), spar, tokens, infra
  *   build      turbo build (packages + docs site)
+ *   visual     (--full) screenshot tests, Linux only
  *
  * Usage:
  *   pnpm verify                 all steps above, keeps going after a failure
- *   pnpm verify --full          also: browser tests (Chromium), bundle size
+ *   pnpm verify --full          also: browser + visual tests (Chromium), bundle size
  *   pnpm verify --bail          stop at the first failure
  *   pnpm verify --only lint,test
  *   pnpm verify --skip build
@@ -37,6 +38,7 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const BUILD_SPAR = 'pnpm turbo build --filter=@turkish-technology/spar';
+const BUILD_SPAR_TOKENS = 'pnpm turbo build --filter=@turkish-technology/spar --filter=@takeoff-design/tokens';
 const REACT_SPAR = '@takeoff-ui/react-spar';
 
 /** Each step: group (a ci.yml job), name, and either `cmd` or `run()`. */
@@ -62,6 +64,13 @@ const steps = [
     full: true,
     name: 'Browser tests (needs: pnpm --filter @takeoff-ui/react-spar exec playwright install chromium)',
     cmd: `pnpm --filter ${REACT_SPAR} test:browser`,
+  },
+  { group: 'visual', full: true, name: 'Build spar and tokens (the stories read their dist)', cmd: BUILD_SPAR_TOKENS },
+  {
+    group: 'visual',
+    full: true,
+    name: 'Visual regression (Linux baselines; elsewhere it reports missing baselines, so rely on CI)',
+    cmd: `pnpm --filter ${REACT_SPAR} test:visual`,
   },
   {
     group: 'size',
