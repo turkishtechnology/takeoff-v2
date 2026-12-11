@@ -1,9 +1,28 @@
 # Code owners — auto-requests review when matching files change.
+# The LAST matching pattern wins, so keep specific paths below the default.
 #
-# Single reviewer: the team lead owns the whole repo. Every PR auto-requests
-# review from @harun-demir.
+# Reviewers: @harun-demir (lead) and @pinaryalcinduran (second reviewer).
+# Teams: @turkishtechnology/takeoff-ui (library), @turkishtechnology/devops (CI/infra).
 #
-# CODEOWNERS only *requests* review. To make it *block* merge, enable
-# "Require review from Code Owners" in branch protection for `develop`.
+# When "Require review from Code Owners" is on for `develop`, an approval from
+# ANY ONE owner on the matching line satisfies it. Two approvals are enforced
+# by the "Required approvals" branch protection setting, not by this file.
 
-* @harun-demir
+# Default: library team + both leads.
+*                                   @turkishtechnology/takeoff-ui @harun-demir @pinaryalcinduran
+
+# Packages
+/packages/react-spar/               @turkishtechnology/takeoff-ui @harun-demir @pinaryalcinduran
+/packages/spar/                     @turkishtechnology/takeoff-ui @harun-demir @pinaryalcinduran
+/packages/tokens/                   @turkishtechnology/takeoff-ui @harun-demir @pinaryalcinduran
+/packages/tailwind/                 @turkishtechnology/takeoff-ui @harun-demir @pinaryalcinduran
+
+# Docs site
+/docs/                              @turkishtechnology/takeoff-ui @harun-demir @pinaryalcinduran
+
+# CI, release, infra, repo governance: devops team + both leads
+/.github/                           @turkishtechnology/devops @harun-demir @pinaryalcinduran
+/infra/                             @turkishtechnology/devops @harun-demir @pinaryalcinduran
+/.changeset/config.json             @turkishtechnology/devops @harun-demir @pinaryalcinduran
+/package.json                       @turkishtechnology/devops @harun-demir @pinaryalcinduran
+/pnpm-lock.yaml                     @turkishtechnology/devops @harun-demir @pinaryalcinduran

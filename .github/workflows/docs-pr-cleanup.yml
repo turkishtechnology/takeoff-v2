@@ -29,7 +29,7 @@ jobs:
       pull-requests: write
     steps:
       - name: AWS credentials (PrPreviewRole, OIDC)
-        uses: aws-actions/configure-aws-credentials@v6
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           aws-region: ${{ vars.AWS_REGION }}
           role-to-assume: ${{ vars.DOCS_PR_PREVIEW_ROLE_ARN }}

@@ -25,12 +25,12 @@ fails a PR that touches publishable code without one. Pick one:
 
 ## Pre-merge checks
 
-- [ ] `pnpm turbo check-types` passes
-- [ ] `pnpm turbo lint` passes
-- [ ] `pnpm turbo build` passes
-- [ ] If `react-spar` changed:
-      `pnpm --filter @takeoff-ui/react-spar lint:spar-pick` passes (Spar prop
-      `Pick<>` discipline)
+- [ ] `pnpm verify` passes locally. It runs what CI runs (lint, generated files,
+      types, tests, build); add `pnpm verify:full` when you touched behaviour or
+      bundle size (browser tests, size limits).
+- [ ] Component PR: I kept it to **one layer**. Spar changes and `react-spar`
+      wrapper changes are separate PRs, Spar first (see CONTRIBUTING → "Keep PRs
+      small"), or the diff is small enough that splitting only adds noise.
 
 ## Docs changelog
 

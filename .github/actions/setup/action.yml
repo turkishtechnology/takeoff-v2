@@ -9,9 +9,9 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: pnpm/action-setup@v6
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-    - uses: actions/setup-node@v7
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         # Single source of truth for Node — matches the release workflow so a
         # green CI can't hide a publish-time Node mismatch.
@@ -26,7 +26,7 @@ runs:
     # unique per commit (saves a fresh entry each run) and restores the newest
     # entry of the same job on a miss.
     - if: inputs.turbo-cache-key != ''
-      uses: actions/cache@v4
+      uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: .turbo/cache
         key: turbo-${{ runner.os }}-${{ inputs.turbo-cache-key }}-${{ github.sha }}
