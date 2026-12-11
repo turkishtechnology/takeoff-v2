@@ -1,5 +1,6 @@
 import { useState, type JSX } from 'react';
 import Link from '@docusaurus/Link';
+import Translate, { translate } from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import TakeoffLogo3D from '@site/src/components/TakeoffLogo3D';
 import { ArrowRightIconOutlinedRounded } from '@takeoff-icons/react/arrow-right';
@@ -41,40 +42,94 @@ export default function HeroRunway(): JSX.Element {
         <div className={styles.copy}>
           <Link to="/changelog" className={styles.releasePill}>
             <span className={styles.releaseBadge}>CHANGELOG</span>
-            <span>Release notes, shipped components, and notable updates →</span>
+            <span>
+              {translate({
+                id: 'landing.react.hero.releasePill',
+                message: 'Release notes, shipped components, and notable updates →',
+                description: 'Landing hero pill that links to the changelog; keep the trailing arrow',
+              })}
+            </span>
           </Link>
 
           <h1 id="runway-hero-headline" className={styles.headline}>
-            <span className={styles.line}>The React surface</span>
             <span className={styles.line}>
-              for the <span className={styles.accent}>Takeoff</span>
+              {translate({
+                id: 'landing.react.hero.headline.line1',
+                message: 'The React surface',
+                description:
+                  'Landing hero headline, part 1 of 3. Whole sentence: "The React surface | for the [Takeoff] | design system." Parts render in order on separate lines; "Takeoff" is fixed between parts 2 and 3.',
+              })}
             </span>
             <span className={styles.line}>
-              <span className={styles.highlight}>design system.</span>
+              {translate({
+                id: 'landing.react.hero.headline.line2',
+                message: 'for the',
+                description:
+                  'Landing hero headline, part 2 of 3, followed by the accented word "Takeoff". Whole sentence: "The React surface | for the [Takeoff] | design system."',
+              })}{' '}
+              <span className={styles.accent}>Takeoff</span>
+            </span>
+            <span className={styles.line}>
+              <span className={styles.highlight}>
+                {translate({
+                  id: 'landing.react.hero.headline.line3',
+                  message: 'design system.',
+                  description: 'Landing hero headline, part 3 of 3 (highlighted), right after "Takeoff". Whole sentence: "The React surface | for the [Takeoff] | design system."',
+                })}
+              </span>
             </span>
           </h1>
 
           <p className={styles.subhead}>
-            <strong>@takeoff-ui/react-spar</strong> brings Spar primitives, Takeoff design tokens, and a stable compound API together in one React 19 library. It is built to theme
-            cleanly, compose predictably, and stay understandable as the component set grows.
+            <Translate
+              id="landing.react.hero.subhead"
+              description="Landing hero paragraph; {packageName} is the bold package name @takeoff-ui/react-spar"
+              values={{ packageName: <strong>@takeoff-ui/react-spar</strong> }}
+            >
+              {
+                '{packageName} brings Spar primitives, Takeoff design tokens, and a stable compound API together in one React 19 library. It is built to theme cleanly, compose predictably, and stay understandable as the component set grows.'
+              }
+            </Translate>
           </p>
 
           <div className={styles.ctaRow}>
             <Link to="/docs/installation" className={styles.ctaPrimary}>
-              Get started
+              {translate({ id: 'landing.react.hero.getStarted', message: 'Get started', description: 'Landing hero primary button to the installation guide' })}
               <ArrowRightIconOutlinedRounded aria-hidden="true" height={20} width={20} />
             </Link>
             <a href={GITHUB_REPO_URL} className={styles.ctaGhost} target="_blank" rel="noreferrer">
               <GitHubIcon />
-              View on GitHub
+              {translate({ id: 'landing.react.hero.viewOnGitHub', message: 'View on GitHub', description: 'Landing hero button that opens the GitHub repository' })}
               <OpenIconOutlinedRounded aria-hidden="true" height={20} width={20} />
             </a>
           </div>
 
-          <div className={styles.install} role="group" aria-label="Install command">
+          <div
+            className={styles.install}
+            role="group"
+            aria-label={translate({
+              id: 'landing.react.hero.installCommand',
+              message: 'Install command',
+              description: 'Accessible name of the install command box in the landing hero',
+            })}
+          >
             <span className={styles.installPrompt}>$</span>
             <code className={styles.installCmd}>{INSTALL_CMD}</code>
-            <button type="button" className={styles.installCopy} onClick={onCopy} data-copied={copied ? 'true' : 'false'} aria-label={copied ? 'Copied' : 'Copy install command'}>
+            <button
+              type="button"
+              className={styles.installCopy}
+              onClick={onCopy}
+              data-copied={copied ? 'true' : 'false'}
+              aria-label={
+                copied
+                  ? translate({ id: 'landing.react.hero.copied', message: 'Copied', description: 'Accessible name of the hero copy button after copying' })
+                  : translate({
+                      id: 'landing.react.hero.copyInstallCommand',
+                      message: 'Copy install command',
+                      description: 'Accessible name of the hero button that copies the install command',
+                    })
+              }
+            >
               {copied ? <CheckIconOutlinedRounded aria-hidden="true" height={20} width={20} /> : <CopyIconOutlinedRounded aria-hidden="true" height={20} width={20} />}
             </button>
           </div>
@@ -82,19 +137,27 @@ export default function HeroRunway(): JSX.Element {
           <dl className={styles.stats}>
             <div>
               <dt className={styles.statValue}>{componentCount}</dt>
-              <dd className={styles.statLabel}>Components</dd>
+              <dd className={styles.statLabel}>
+                {translate({ id: 'landing.react.hero.statComponents', message: 'Components', description: 'Landing hero stat label under the number of components' })}
+              </dd>
             </div>
             <div>
               <dt className={styles.statValue}>v{productVersions.react}</dt>
-              <dd className={styles.statLabel}>Latest release</dd>
+              <dd className={styles.statLabel}>
+                {translate({ id: 'landing.react.hero.statLatestRelease', message: 'Latest release', description: 'Landing hero stat label under the latest version number' })}
+              </dd>
             </div>
             <div>
               <dt className={styles.statValue}>RTL</dt>
-              <dd className={styles.statLabel}>Right-to-left built in</dd>
+              <dd className={styles.statLabel}>
+                {translate({ id: 'landing.react.hero.statRtl', message: 'Right-to-left built in', description: 'Landing hero stat label under "RTL"' })}
+              </dd>
             </div>
             <div>
               <dt className={styles.statValue}>Apache-2.0</dt>
-              <dd className={styles.statLabel}>License</dd>
+              <dd className={styles.statLabel}>
+                {translate({ id: 'landing.react.hero.statLicense', message: 'License', description: 'Landing hero stat label under "Apache-2.0"' })}
+              </dd>
             </div>
           </dl>
         </div>

@@ -1,5 +1,9 @@
 import type { JSX } from 'react';
 import Layout from '@theme/Layout';
+import Link from '@docusaurus/Link';
+import { translate } from '@docusaurus/Translate';
+import { usePluralForm } from '@docusaurus/theme-common';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import { useRunwaySurface } from '@site/src/hooks/useRunwaySurface';
 import { CHANGELOG_ENTRIES, type ChangelogEntry, type ChangelogItem, type ChangelogMedia, type ChangelogSection } from '@site/src/data/changelog';
@@ -7,15 +11,16 @@ import type { PackageChangelogsData } from '@site/src/data/package-changelogs-ty
 import { ChevronBottomIconOutlinedRounded } from '@takeoff-icons/react/chevron-bottom';
 import styles from './changelog.module.css';
 
-const DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-});
+/** Date formatter in the language being read (`en-US` for English), with Latin digits everywhere. */
+function useDateFormatter(): Intl.DateTimeFormat {
+  const { i18n } = useDocusaurusContext();
+  const lang = i18n.currentLocale === 'en' ? 'en-US' : (i18n.localeConfigs[i18n.currentLocale]?.htmlLang ?? i18n.currentLocale);
+  return new Intl.DateTimeFormat(lang, { month: 'short', day: 'numeric', year: 'numeric', numberingSystem: 'latn' });
+}
 
-function formatDate(iso: string): string {
+function formatDate(formatter: Intl.DateTimeFormat, iso: string): string {
   const [y, m, d] = iso.split('-').map(Number);
-  return DATE_FORMATTER.format(new Date(Date.UTC(y, m - 1, d)));
+  return formatter.format(new Date(Date.UTC(y, m - 1, d)));
 }
 
 function Chevron(): JSX.Element {
@@ -48,7 +53,9 @@ function ItemCodeBlock({ code }: { code: NonNullable<ChangelogItem['code']> }): 
     <div className={styles.itemCode}>
       {code.before !== undefined ? (
         <div className={styles.itemCodeBlock} data-variant="before">
-          <span className={styles.itemCodeLabel}>Before</span>
+          <span className={styles.itemCodeLabel}>
+            {translate({ id: 'changelog.code.before', message: 'Before', description: 'Label of the code sample before a change in a changelog entry' })}
+          </span>
           <pre className={styles.itemCodePre}>
             <code>{code.before}</code>
           </pre>
@@ -56,7 +63,9 @@ function ItemCodeBlock({ code }: { code: NonNullable<ChangelogItem['code']> }): 
       ) : null}
       {code.after !== undefined ? (
         <div className={styles.itemCodeBlock} data-variant="after">
-          <span className={styles.itemCodeLabel}>After</span>
+          <span className={styles.itemCodeLabel}>
+            {translate({ id: 'changelog.code.after', message: 'After', description: 'Label of the code sample after a change in a changelog entry' })}
+          </span>
           <pre className={styles.itemCodePre}>
             <code>{code.after}</code>
           </pre>
@@ -177,6 +186,7 @@ function PackageBody({ body }: { body: string }): JSX.Element {
 
 function PackageChanges({ entry }: { entry: ChangelogEntry }): JSX.Element | null {
   const data = usePluginData('package-changelogs', undefined, { failfast: false }) as PackageChangelogsData | undefined;
+  const { selectMessage } = usePluralForm();
   if (!entry.packageVersions || !data) return null;
 
   const resolved = Object.entries(entry.packageVersions)
@@ -195,9 +205,22 @@ function PackageChanges({ entry }: { entry: ChangelogEntry }): JSX.Element | nul
   return (
     <details className={styles.packageDisclosure}>
       <summary className={styles.packageSummary}>
-        <span>Package details</span>
+        <span>
+          {translate({ id: 'changelog.packageDetails', message: 'Package details', description: 'Summary of the disclosure that lists the package releases of a changelog entry' })}
+        </span>
         <span className={styles.packageCount}>
-          {resolved.length} package{resolved.length === 1 ? '' : 's'}
+          {selectMessage(
+            resolved.length,
+            translate(
+              {
+                id: 'changelog.packageCount',
+                message: '{count} package|{count} packages',
+                description:
+                  'Number of packages in a changelog entry. Plural forms separated by "|" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)',
+              },
+              { count: resolved.length },
+            ),
+          )}
         </span>
         <Chevron />
       </summary>
@@ -217,14 +240,18 @@ function PackageChanges({ entry }: { entry: ChangelogEntry }): JSX.Element | nul
 }
 
 function Entry({ entry }: { entry: ChangelogEntry }): JSX.Element {
+  const dateFormatter = useDateFormatter();
   const regularSections = entry.sections.filter(s => !s.collapsible);
   const collapsibleSections = entry.sections.filter(s => s.collapsible);
   return (
     <article className={styles.entry}>
-      <aside className={styles.meta} aria-label="Release meta">
+      <aside
+        className={styles.meta}
+        aria-label={translate({ id: 'changelog.releaseMeta', message: 'Release meta', description: 'Accessible name of the version and date column of a changelog entry' })}
+      >
         {entry.version ? <span className={styles.version}>{entry.version}</span> : null}
         <time className={styles.date} dateTime={entry.date}>
-          {formatDate(entry.date)}
+          {formatDate(dateFormatter, entry.date)}
         </time>
       </aside>
       <div className={styles.body}>
@@ -249,9 +276,9 @@ function Entry({ entry }: { entry: ChangelogEntry }): JSX.Element {
         {entry.links && entry.links.length > 0 ? (
           <div className={styles.links}>
             {entry.links.map(link => (
-              <a key={link.href} href={link.href} className={styles.linkItem}>
+              <Link key={link.href} to={link.href} className={styles.linkItem}>
                 {link.label} ↗
-              </a>
+              </Link>
             ))}
           </div>
         ) : null}
@@ -263,13 +290,26 @@ function Entry({ entry }: { entry: ChangelogEntry }): JSX.Element {
 export default function Changelog(): JSX.Element {
   useRunwaySurface();
   return (
-    <Layout title="Changelog" description="Release notes for @takeoff-ui/react-spar.">
+    <Layout
+      title={translate({ id: 'changelog.meta.title', message: 'Changelog', description: 'Page title of the Takeoff React changelog' })}
+      description={translate({
+        id: 'changelog.meta.description',
+        message: 'Release notes for @takeoff-ui/react-spar.',
+        description: 'Meta description of the Takeoff React changelog',
+      })}
+    >
       <main data-runway-landing="true" className={styles.page}>
         <div className={styles.container}>
           <header className={styles.header}>
-            <p className={styles.eyebrow}>Changelog</p>
-            <h1 className={styles.title}>Release notes</h1>
-            <p className={styles.lead}>A quiet log of what shipped in react-spar. Newest first. Each entry is a release beat — what landed, why it matters, and where to look.</p>
+            <p className={styles.eyebrow}>{translate({ id: 'changelog.eyebrow', message: 'Changelog', description: 'Eyebrow above the changelog page title' })}</p>
+            <h1 className={styles.title}>{translate({ id: 'changelog.title', message: 'Release notes', description: 'Heading of the Takeoff React changelog page' })}</h1>
+            <p className={styles.lead}>
+              {translate({
+                id: 'changelog.lead',
+                message: 'A quiet log of what shipped in react-spar. Newest first. Each entry is a release beat — what landed, why it matters, and where to look.',
+                description: 'Intro paragraph of the Takeoff React changelog page',
+              })}
+            </p>
           </header>
           <div className={styles.feed}>
             {CHANGELOG_ENTRIES.map(entry => (

@@ -1,4 +1,5 @@
 import Link from '@docusaurus/Link';
+import Translate, { translate } from '@docusaurus/Translate';
 import { Highlight, type PrismTheme } from 'prism-react-renderer';
 import { useState, type JSX } from 'react';
 import { DocumentSearchIconOutlinedRounded } from '@takeoff-icons/react/document-search';
@@ -179,15 +180,36 @@ export default function OneSurface(): JSX.Element {
     <section className={styles.section} aria-labelledby="runway-surface-title">
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <span className={styles.eyebrow}>One system, three entry points</span>
+          <span className={styles.eyebrow}>
+            {translate({ id: 'landing.surface.eyebrow', message: 'One system, three entry points', description: 'Eyebrow of the "one surface" section on the landing page' })}
+          </span>
           <h2 id="runway-surface-title" className={styles.title}>
-            React ergonomics.
+            {translate({
+              id: 'landing.surface.title.line1',
+              message: 'React ergonomics.',
+              description: 'Title of the "one surface" section on the landing page, line 1 of 2. Whole title: "React ergonomics. | System-level consistency."',
+            })}
             <br />
-            System-level consistency.
+            {translate({
+              id: 'landing.surface.title.line2',
+              message: 'System-level consistency.',
+              description: 'Title of the "one surface" section on the landing page, line 2 of 2. Whole title: "React ergonomics. | System-level consistency."',
+            })}
           </h2>
           <p className={styles.lede}>
-            Same design system, three surfaces. <code>@turkish-technology/spar</code> is the headless core, <strong>Takeoff UI Core</strong> ships framework-agnostic web
-            components, and <code>@takeoff-ui/react-spar</code> is the typed React wrapper — pick the layer that fits your stack.
+            <Translate
+              id="landing.surface.lede"
+              description="Paragraph of the one-surface section on the landing page; {sparPackage} and {reactPackage} are package names in code style, {takeoffUiCore} is the bold product name Takeoff UI Core"
+              values={{
+                sparPackage: <code>@turkish-technology/spar</code>,
+                takeoffUiCore: <strong>Takeoff UI Core</strong>,
+                reactPackage: <code>@takeoff-ui/react-spar</code>,
+              }}
+            >
+              {
+                'Same design system, three surfaces. {sparPackage} is the headless core, {takeoffUiCore} ships framework-agnostic web components, and {reactPackage} is the typed React wrapper — pick the layer that fits your stack.'
+              }
+            </Translate>
           </p>
 
           <div className={styles.pills}>
@@ -221,7 +243,15 @@ export default function OneSurface(): JSX.Element {
               <span />
             </div>
             <span className={styles.editorFilename}>{meta.filename}</span>
-            <div role="tablist" aria-label="Ecosystem layer" className={styles.editorTabs}>
+            <div
+              role="tablist"
+              aria-label={translate({
+                id: 'landing.surface.tabsLabel',
+                message: 'Ecosystem layer',
+                description: 'Accessible name of the code sample tabs (Spar, Takeoff UI, React-Spar) on the landing page',
+              })}
+              className={styles.editorTabs}
+            >
               {SAMPLE_ORDER.map(key => {
                 const entry = SAMPLE_META[key];
                 const selected = active === key;

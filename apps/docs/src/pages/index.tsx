@@ -1,4 +1,5 @@
 import type { JSX } from 'react';
+import { translate } from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import { useRunwaySurface } from '@site/src/hooks/useRunwaySurface';
@@ -20,7 +21,12 @@ export default function Home(): JSX.Element {
   return (
     <Layout
       title={siteConfig.title}
-      description="Documentation for the Takeoff design system on the web: @takeoff-ui/react-spar components, Takeoff Headless primitives, design tokens, icons, and AI assistant skills."
+      description={translate({
+        id: 'landing.meta.description',
+        message:
+          'Documentation for the Takeoff design system on the web: @takeoff-ui/react-spar components, Takeoff Headless primitives, design tokens, icons, and AI assistant skills.',
+        description: 'Meta description of the home page (search results and link previews)',
+      })}
       noFooter
     >
       <main data-runway-landing="true">

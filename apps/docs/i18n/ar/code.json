@@ -583,5 +583,777 @@
   "markdownActions.status.failed": {
     "message": "فشل النسخ. استخدم «عرض بصيغة Markdown» بدلًا من ذلك.",
     "description": "Screen reader announcement after a failed copy"
+  },
+  "changelog.code.before": {
+    "message": "قبل",
+    "description": "Label of the code sample before a change in a changelog entry"
+  },
+  "changelog.code.after": {
+    "message": "بعد",
+    "description": "Label of the code sample after a change in a changelog entry"
+  },
+  "changelog.packageDetails": {
+    "message": "تفاصيل الحزم",
+    "description": "Summary of the disclosure that lists the package releases of a changelog entry"
+  },
+  "changelog.packageCount": {
+    "message": "{count} حزمة|حزمة واحدة|حزمتان|{count} حزم|{count} حزمة|{count} حزمة",
+    "description": "Number of packages in a changelog entry. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "changelog.releaseMeta": {
+    "message": "بيانات الإصدار",
+    "description": "Accessible name of the version and date column of a changelog entry"
+  },
+  "changelog.meta.title": {
+    "message": "سجل التغييرات",
+    "description": "Page title of the Takeoff React changelog"
+  },
+  "changelog.meta.description": {
+    "message": "ملاحظات إصدارات @takeoff-ui/react-spar.",
+    "description": "Meta description of the Takeoff React changelog"
+  },
+  "changelog.eyebrow": {
+    "message": "سجل التغييرات",
+    "description": "Eyebrow above the changelog page title"
+  },
+  "changelog.title": {
+    "message": "ملاحظات الإصدار",
+    "description": "Heading of the Takeoff React changelog page"
+  },
+  "changelog.lead": {
+    "message": "سجل هادئ لما صدر في react-spar، الأحدث أولًا. كل إدخال يلخّص إصدارًا: ما الذي وصل، ولماذا يهم، وأين تجد التفاصيل.",
+    "description": "Intro paragraph of the Takeoff React changelog page"
+  },
+  "landing.meta.description": {
+    "message": "توثيق نظام التصميم Takeoff للويب: مكوّنات @takeoff-ui/react-spar، وعناصر Takeoff Headless الأولية، ورموز التصميم، والأيقونات، ومهارات مساعدي الذكاء الاصطناعي.",
+    "description": "Meta description of the home page (search results and link previews)"
+  },
+  "icons.changelog.openInGallery": {
+    "message": "افتح {name} في المعرض",
+    "description": "Tooltip of an icon tile in the icons changelog; {name} is the icon name"
+  },
+  "icons.changelog.iconCount": {
+    "message": "{count} أيقونة|أيقونة واحدة|أيقونتان|{count} أيقونات|{count} أيقونة|{count} أيقونة",
+    "description": "Number of icons in an icons release. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.new": {
+    "message": "{count} جديدة",
+    "description": "Icons release stat: number of new icons. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.newVariants": {
+    "message": "{count} بمتغيرات جديدة",
+    "description": "Icons release stat: number of existing icons that got new variants. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.redrawn": {
+    "message": "{count} أُعيد رسمها",
+    "description": "Icons release stat: number of redrawn icons. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.removed": {
+    "message": "{count} أُزيلت",
+    "description": "Icons release stat: number of removed icons. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.total": {
+    "message": "{count} إجمالًا",
+    "description": "Icons release stat: number of icons in the set. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.firstRelease": {
+    "message": "الإصدار الأول، ويضم {icons}. تصفّحها في {galleryLink}.",
+    "description": "Text of the first icons release; {icons} is the number of icons (e.g. 1,000 icons), {galleryLink} a link labelled with icons.changelog.firstRelease.gallery"
+  },
+  "icons.changelog.firstRelease.gallery": {
+    "message": "المعرض",
+    "description": "Link text to the icon gallery in the first icons release text"
+  },
+  "icons.changelog.newVariantsSummary": {
+    "message": "متغيرات جديدة لأيقونات موجودة ({count})",
+    "description": "Disclosure summary in the icons changelog; {count} is a number"
+  },
+  "icons.changelog.redrawnSummary": {
+    "message": "أيقونات أُعيد رسمها ({count})",
+    "description": "Disclosure summary in the icons changelog; {count} is a number"
+  },
+  "icons.changelog.removedSummary": {
+    "message": "أيقونات أُزيلت ({count})",
+    "description": "Disclosure summary in the icons changelog; {count} is a number"
+  },
+  "icons.gallery.trait.vector": {
+    "message": "قائمة على المتجهات",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.trait.pixelPerfect": {
+    "message": "دقيقة حتى البكسل",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.trait.svgAndFont": {
+    "message": "SVG وخط أيقونات",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.trait.figma": {
+    "message": "جاهزة لـ Figma",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.trait.react": {
+    "message": "دعم React",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.hero.eyebrow": {
+    "message": "أكثر من {totalCount} أيقونة عالية الجودة في {variantCount} متغيرًا، صُمّمت بعناية للمطوّرين والمصمّمين.",
+    "description": "Icon gallery header line; {totalCount} and {variantCount} are formatted numbers"
+  },
+  "icons.gallery.hero.title": {
+    "message": "معرض الأيقونات",
+    "description": "Heading of the icon gallery page"
+  },
+  "icons.gallery.filter.all": {
+    "message": "الكل",
+    "description": "Icon gallery category filter option that shows every category"
+  },
+  "icons.gallery.filter.type": {
+    "message": "النوع",
+    "description": "Label of the icon type (corner shape) filter in the icon gallery"
+  },
+  "icons.gallery.filter.size": {
+    "message": "الحجم",
+    "description": "Label of the icon size filter in the icon gallery"
+  },
+  "icons.gallery.filter.iconStyle": {
+    "message": "نمط الأيقونة",
+    "description": "Label of the outlined/filled switch in the icon gallery"
+  },
+  "icons.gallery.filter.search": {
+    "message": "بحث",
+    "description": "Label of the icon gallery search box"
+  },
+  "icons.gallery.filter.searchPlaceholder": {
+    "message": "ابحث عن أيقونة",
+    "description": "Placeholder of the icon gallery search box"
+  },
+  "icons.gallery.filter.category": {
+    "message": "الفئة",
+    "description": "Label of the icon category filter in the icon gallery"
+  },
+  "icons.gallery.filter.color": {
+    "message": "اللون",
+    "description": "Label of the icon colour box in the icon gallery"
+  },
+  "icons.gallery.shape.default": {
+    "message": "افتراضي",
+    "description": "Shape variant option in the icon detail sheet: the plain icon"
+  },
+  "icons.gallery.shape.circle": {
+    "message": "دائرة",
+    "description": "Shape variant option in the icon detail sheet: the icon inside a circle"
+  },
+  "icons.gallery.shape.square": {
+    "message": "مربع",
+    "description": "Shape variant option in the icon detail sheet: the icon inside a square"
+  },
+  "icons.gallery.detail.size": {
+    "message": "الحجم",
+    "description": "Label of the preview size select in the icon detail sheet"
+  },
+  "icons.gallery.detail.variant": {
+    "message": "المتغير",
+    "description": "Label of the shape variant select (default, circle, square) in the icon detail sheet"
+  },
+  "icons.gallery.detail.type": {
+    "message": "النوع",
+    "description": "Label of the icon type (corner shape) select in the icon detail sheet"
+  },
+  "icons.gallery.detail.close": {
+    "message": "إغلاق",
+    "description": "Accessible name of the close button of the icon detail sheet"
+  },
+  "icons.gallery.detail.previewOnPage": {
+    "message": "معاينة على خلفية الصفحة",
+    "description": "Accessible name of the icon detail sheet button that switches the preview back to the page background"
+  },
+  "icons.gallery.detail.previewInverted": {
+    "message": "معاينة على خلفية معكوسة",
+    "description": "Accessible name of the icon detail sheet button that switches the preview to the inverted background"
+  },
+  "icons.gallery.detail.color": {
+    "message": "اللون",
+    "description": "Label of the colour box in the icon detail sheet"
+  },
+  "icons.gallery.detail.filled": {
+    "message": "مملوءة",
+    "description": "Checkbox in the icon detail sheet that switches to the filled icon style"
+  },
+  "icons.gallery.detail.meta": {
+    "message": "البيانات الوصفية:",
+    "description": "Label before the tags and aliases of an icon in the icon detail sheet"
+  },
+  "icons.gallery.detail.copyTags": {
+    "message": "نسخ الوسوم",
+    "description": "Accessible name of the button that copies the icon tags in the icon detail sheet"
+  },
+  "icons.gallery.detail.code": {
+    "message": "الشيفرة:",
+    "description": "Label before the code snippets in the icon detail sheet"
+  },
+  "icons.gallery.style.outlined": {
+    "message": "محدّدة",
+    "description": "Icon style option in the icon gallery"
+  },
+  "icons.gallery.style.filled": {
+    "message": "مملوءة",
+    "description": "Icon style option in the icon gallery"
+  },
+  "icons.gallery.type.rounded": {
+    "message": "مستديرة",
+    "description": "Icon type option (corner shape) in the icon gallery"
+  },
+  "icons.gallery.type.sharp": {
+    "message": "حادة",
+    "description": "Icon type option (corner shape) in the icon gallery"
+  },
+  "icons.gallery.type.bevel": {
+    "message": "مشطوفة",
+    "description": "Icon type option (corner shape) in the icon gallery"
+  },
+  "icons.gallery.category.other": {
+    "message": "أخرى",
+    "description": "Icon gallery section for icons without a category"
+  },
+  "icons.gallery.empty": {
+    "message": "لا توجد أيقونات تطابق بحثك.",
+    "description": "Icon gallery message when the search finds nothing"
+  },
+  "icons.gallery.format.font": {
+    "message": "خط الأيقونات",
+    "description": "Heading of the icon font code snippet in the icon detail sheet"
+  },
+  "icons.gallery.format.svg": {
+    "message": "SVG خام",
+    "description": "Heading of the plain SVG code snippet in the icon detail sheet"
+  },
+  "landing.cta.eyebrow": {
+    "message": "مرخّصة بـ Apache-2.0 · React 19 · توثيق مفتوح",
+    "description": "Eyebrow above the closing call to action of the landing page; keep \"Apache-2.0\" and \"React 19\""
+  },
+  "landing.cta.headline.start": {
+    "message": "أساس مستقر",
+    "description": "Closing landing headline, part 1 of 2. Whole sentence: \"A stable surface to | build on.\" Part 2 is emphasized and follows after a space."
+  },
+  "landing.cta.headline.emphasis": {
+    "message": "تبني عليه بثقة.",
+    "description": "Closing landing headline, part 2 of 2 (emphasized). Whole sentence: \"A stable surface to | build on.\""
+  },
+  "landing.cta.subhead": {
+    "message": "أدلة التثبيت ومراجع المكوّنات وإرشادات RTL ومسارات الترحيل وسجل التغييرات تشير جميعها إلى العقد نفسه. وهذا الاتساق هو ما يجعل المكتبة صالحة للعمل في منتجات حقيقية.",
+    "description": "Paragraph of the closing call to action on the landing page"
+  },
+  "landing.cta.getStarted": {
+    "message": "ابدأ",
+    "description": "Closing landing button to the installation guide"
+  },
+  "landing.cta.browseComponents": {
+    "message": "تصفّح المكوّنات",
+    "description": "Closing landing button to the component docs"
+  },
+  "landing.grid.demo.status.onTime": {
+    "message": "في الموعد",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.status.delayed": {
+    "message": "متأخرة",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.passengers": {
+    "message": "الركاب",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.cabin.economy": {
+    "message": "الدرجة الاقتصادية",
+    "description": "Demo cabin class option in the landing component collage"
+  },
+  "landing.grid.demo.cabin.business": {
+    "message": "درجة الأعمال",
+    "description": "Demo cabin class option in the landing component collage"
+  },
+  "landing.grid.demo.cabin.first": {
+    "message": "الدرجة الأولى",
+    "description": "Demo cabin class option in the landing component collage"
+  },
+  "landing.grid.demo.status.boarding": {
+    "message": "صعود",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.table.flight": {
+    "message": "الرحلة",
+    "description": "Table column header in the landing component collage"
+  },
+  "landing.grid.demo.table.from": {
+    "message": "من",
+    "description": "Table column header (departure airport) in the landing component collage"
+  },
+  "landing.grid.demo.table.to": {
+    "message": "إلى",
+    "description": "Table column header (arrival airport) in the landing component collage"
+  },
+  "landing.grid.demo.table.status": {
+    "message": "الحالة",
+    "description": "Table column header (flight status) in the landing component collage"
+  },
+  "landing.grid.demo.bookFlight": {
+    "message": "احجز رحلة",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.baggage": {
+    "message": "الأمتعة",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.cancel": {
+    "message": "إلغاء",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.status.confirmed": {
+    "message": "مؤكدة",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.status.cancelled": {
+    "message": "ملغاة",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.alert.title": {
+    "message": "تغيّرت البوابة",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.alert.description": {
+    "message": "تغادر رحلتك الآن من البوابة A8.",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.flight": {
+    "message": "الرحلة",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.chooseRoute": {
+    "message": "اختر المسار",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.travelerDetails": {
+    "message": "بيانات المسافر",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.payment": {
+    "message": "الدفع",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.cardOrMiles": {
+    "message": "بطاقة أو أميال",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.tabs.label": {
+    "message": "تفاصيل الحجز",
+    "description": "Accessible name of the demo tab list in the landing component collage"
+  },
+  "landing.grid.demo.tabs.overview": {
+    "message": "نظرة عامة",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.tabs.overviewText": {
+    "message": "من إسطنبول إلى لندن · TK1985 · 08:30",
+    "description": "Demo trip summary in the landing component collage; keep the flight number and time"
+  },
+  "landing.grid.demo.tabs.passengersText": {
+    "message": "راكبان · المقعدان 12A و12B",
+    "description": "Demo passenger summary in the landing component collage; keep the seat numbers"
+  },
+  "landing.grid.demo.progress.label": {
+    "message": "تقدّم تسجيل الوصول",
+    "description": "Accessible name of the demo progress bar in the landing component collage"
+  },
+  "landing.grid.demo.form.departureAirport": {
+    "message": "مطار المغادرة",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.form.departureValue": {
+    "message": "إسطنبول (IST)",
+    "description": "Prefilled demo value of the departure airport field; keep the airport code"
+  },
+  "landing.grid.demo.form.cabin": {
+    "message": "الدرجة",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.form.cabinPlaceholder": {
+    "message": "اختر الدرجة",
+    "description": "Placeholder of the demo cabin select in the landing component collage"
+  },
+  "landing.grid.demo.controls.flexibleDates": {
+    "message": "تواريخ مرنة",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.controls.cabinTemperature": {
+    "message": "حرارة المقصورة",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.rating.label": {
+    "message": "قيّم رحلتك",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.eyebrow": {
+    "message": "المكوّنات",
+    "description": "Eyebrow of the component showcase on the landing page"
+  },
+  "landing.grid.title.line1": {
+    "message": "{count} مكوّنًا،",
+    "description": "Component showcase title, line 1 of 2; {count} is the number of components. Whole sentence: \"{count} components, | one consistent contract.\" Line 2 is emphasized."
+  },
+  "landing.grid.title.line2": {
+    "message": "وعقد واحد متّسق.",
+    "description": "Component showcase title, line 2 of 2 (emphasized). Whole sentence: \"{count} components, | one consistent contract.\""
+  },
+  "landing.grid.lede": {
+    "message": "تتشارك النماذج والبيانات والتنبيهات والتنقل الرموزَ نفسها وواجهة API المركّبة نفسها وسلوك إمكانية الوصول نفسه. كل ما تراه أدناه هو المكوّن الحقيقي.",
+    "description": "Paragraph of the component showcase on the landing page"
+  },
+  "landing.grid.browseAll": {
+    "message": "تصفّح جميع المكوّنات",
+    "description": "Link under the landing component showcase to the component docs"
+  },
+  "landing.ecosystem.react.body": {
+    "message": "{count} مكوّنًا مكتوبًا بأنواع TypeScript لـ React 19، بواجهة API مركّبة ودعم مدمج لـ RTL وتخصيص المظهر عبر الرموز.",
+    "description": "Card body for the React package on the landing ecosystem section; {count} is the number of components"
+  },
+  "landing.ecosystem.react.cta": {
+    "message": "تصفّح المكوّنات",
+    "description": "Link text of the React package card on the landing ecosystem section"
+  },
+  "landing.ecosystem.headless.body": {
+    "message": "عناصر أولية بلا تنسيق تتولى السلوك وإمكانية الوصول. هي النواة التي بُني عليها React Spar، ويمكن استخدامها وحدها.",
+    "description": "Card body for Takeoff Headless on the landing ecosystem section"
+  },
+  "landing.ecosystem.headless.cta": {
+    "message": "استكشف العناصر الأولية",
+    "description": "Link text of the Takeoff Headless card on the landing ecosystem section"
+  },
+  "landing.ecosystem.tokens.label": {
+    "message": "الرموز",
+    "description": "Small label of the design tokens card on the landing ecosystem section"
+  },
+  "landing.ecosystem.tokens.name": {
+    "message": "رموز التصميم",
+    "description": "Title of the design tokens card on the landing ecosystem section"
+  },
+  "landing.ecosystem.tokens.body": {
+    "message": "الألوان والمسافات وأنصاف أقطار الزوايا والارتفاع كخصائص CSS مخصّصة. غيّر الهوية أو المظهر على مستوى الرموز.",
+    "description": "Card body for design tokens on the landing ecosystem section"
+  },
+  "landing.ecosystem.tokens.cta": {
+    "message": "دليل تخصيص المظهر",
+    "description": "Link text of the design tokens card on the landing ecosystem section"
+  },
+  "landing.ecosystem.icons.label": {
+    "message": "الأيقونات",
+    "description": "Small label of the Takeoff Icons card on the landing ecosystem section"
+  },
+  "landing.ecosystem.icons.body": {
+    "message": "مجموعة أيقونات Takeoff مع معرض قابل للبحث ومتغيرات وسجل تغييرات لكل إصدار.",
+    "description": "Card body for Takeoff Icons on the landing ecosystem section"
+  },
+  "landing.ecosystem.icons.cta": {
+    "message": "افتح المعرض",
+    "description": "Link text of the Takeoff Icons card on the landing ecosystem section"
+  },
+  "landing.ecosystem.eyebrow": {
+    "message": "المنظومة",
+    "description": "Eyebrow of the ecosystem section on the landing page"
+  },
+  "landing.ecosystem.title": {
+    "message": "نظام تصميم واحد، وكل طبقة تحتاجها.",
+    "description": "Title of the ecosystem section on the landing page"
+  },
+  "landing.ecosystem.lede": {
+    "message": "تصدر المكوّنات والعناصر الأولية والرموز والأيقونات من المستودع نفسه وتُوثَّق في هذا الموقع. استخدم المنظومة كاملة، أو الطبقة التي تناسبك فقط.",
+    "description": "Paragraph of the ecosystem section on the landing page"
+  },
+  "footer.product.title": {
+    "message": "المنتج",
+    "description": "Footer column heading"
+  },
+  "footer.product.components": {
+    "message": "المكوّنات",
+    "description": "Footer link to the component docs"
+  },
+  "footer.product.icons": {
+    "message": "الأيقونات",
+    "description": "Footer link to the Takeoff Icons gallery"
+  },
+  "footer.product.changelog": {
+    "message": "سجل التغييرات",
+    "description": "Footer link to the changelog"
+  },
+  "footer.developers.title": {
+    "message": "المطوّرون",
+    "description": "Footer column heading"
+  },
+  "footer.developers.docs": {
+    "message": "التوثيق",
+    "description": "Footer link to the docs"
+  },
+  "footer.developers.installation": {
+    "message": "التثبيت",
+    "description": "Footer link to the installation guide"
+  },
+  "footer.developers.rightToLeft": {
+    "message": "من اليمين إلى اليسار",
+    "description": "Footer link to the right-to-left guide"
+  },
+  "footer.developers.aiAssistants": {
+    "message": "مساعدو الذكاء الاصطناعي",
+    "description": "Footer link to the AI assistants page"
+  },
+  "footer.developers.migratingFromV1": {
+    "message": "الترحيل من v1",
+    "description": "Footer link to the v1 migration guide"
+  },
+  "footer.community.title": {
+    "message": "المجتمع",
+    "description": "Footer column heading"
+  },
+  "footer.community.discussions": {
+    "message": "النقاشات",
+    "description": "Footer link to GitHub Discussions"
+  },
+  "footer.company.title": {
+    "message": "الشركة",
+    "description": "Footer column heading"
+  },
+  "footer.tagline": {
+    "message": "توثيق مكوّنات React لنظام التصميم Takeoff المبني على عناصر Spar الأولية. قائم على الرموز، ويعتمد التركيب أولًا، ومرخّص بـ Apache-2.0.",
+    "description": "Footer tagline under the logo"
+  },
+  "footer.copyright": {
+    "message": "© {year} TURKISH TECHNOLOGY · ترخيص APACHE-2.0",
+    "description": "Footer copyright line, shown in capitals; {year} is the current year; keep \"TURKISH TECHNOLOGY\" and \"APACHE-2.0\""
+  },
+  "footer.builtIn": {
+    "message": "صُنع في إسطنبول",
+    "description": "Footer line shown in capitals, followed by the coordinates of Istanbul"
+  },
+  "landing.react.hero.releasePill": {
+    "message": "ملاحظات الإصدار والمكوّنات الجديدة وأبرز التحديثات ←",
+    "description": "Landing hero pill that links to the changelog; keep the trailing arrow"
+  },
+  "landing.react.hero.headline.line1": {
+    "message": "طبقة React",
+    "description": "Landing hero headline, part 1 of 3. Whole sentence: \"The React surface | for the [Takeoff] | design system.\" Parts render in order on separate lines; \"Takeoff\" is fixed between parts 2 and 3."
+  },
+  "landing.react.hero.headline.line2": {
+    "message": "المبنية على",
+    "description": "Landing hero headline, part 2 of 3, followed by the accented word \"Takeoff\". Whole sentence: \"The React surface | for the [Takeoff] | design system.\""
+  },
+  "landing.react.hero.headline.line3": {
+    "message": "ونظام تصميمه.",
+    "description": "Landing hero headline, part 3 of 3 (highlighted), right after \"Takeoff\". Whole sentence: \"The React surface | for the [Takeoff] | design system.\""
+  },
+  "landing.react.hero.subhead": {
+    "message": "تجمع {packageName} عناصر Spar الأولية ورموز تصميم Takeoff وواجهة API مركّبة ومستقرة في مكتبة React 19 واحدة. صُمّمت لتتقبّل تخصيص المظهر بسلاسة، وتتركّب بشكل متوقَّع، وتبقى مفهومة مع نمو مجموعة المكوّنات.",
+    "description": "Landing hero paragraph; {packageName} is the bold package name @takeoff-ui/react-spar"
+  },
+  "landing.react.hero.getStarted": {
+    "message": "ابدأ",
+    "description": "Landing hero primary button to the installation guide"
+  },
+  "landing.react.hero.viewOnGitHub": {
+    "message": "اعرضه على GitHub",
+    "description": "Landing hero button that opens the GitHub repository"
+  },
+  "landing.react.hero.installCommand": {
+    "message": "أمر التثبيت",
+    "description": "Accessible name of the install command box in the landing hero"
+  },
+  "landing.react.hero.copied": {
+    "message": "تم النسخ",
+    "description": "Accessible name of the hero copy button after copying"
+  },
+  "landing.react.hero.copyInstallCommand": {
+    "message": "انسخ أمر التثبيت",
+    "description": "Accessible name of the hero button that copies the install command"
+  },
+  "landing.react.hero.statComponents": {
+    "message": "المكوّنات",
+    "description": "Landing hero stat label under the number of components"
+  },
+  "landing.react.hero.statLatestRelease": {
+    "message": "أحدث إصدار",
+    "description": "Landing hero stat label under the latest version number"
+  },
+  "landing.react.hero.statRtl": {
+    "message": "دعم مدمج للكتابة من اليمين إلى اليسار",
+    "description": "Landing hero stat label under \"RTL\""
+  },
+  "landing.react.hero.statLicense": {
+    "message": "الترخيص",
+    "description": "Landing hero stat label under \"Apache-2.0\""
+  },
+  "landing.install.copiedToClipboard": {
+    "message": "تم النسخ إلى الحافظة",
+    "description": "Accessible name of a landing install copy button after copying"
+  },
+  "landing.install.copyToClipboard": {
+    "message": "انسخ إلى الحافظة",
+    "description": "Accessible name of a landing install copy button"
+  },
+  "landing.install.copied": {
+    "message": "تم النسخ",
+    "description": "Label of a landing install copy button after copying"
+  },
+  "landing.install.copy": {
+    "message": "نسخ",
+    "description": "Label of a landing install copy button"
+  },
+  "landing.install.eyebrow": {
+    "message": "التثبيت",
+    "description": "Eyebrow of the installation section on the landing page"
+  },
+  "landing.install.title": {
+    "message": "ثبّت مرة واحدة، وخصّص المظهر من الجذر.",
+    "description": "Title of the installation section on the landing page"
+  },
+  "landing.install.lede": {
+    "message": "ثبّت حزمة React مع حزمة الرموز، واستورد ملف مظهر واحدًا، ثم غلّف تطبيقك مرة واحدة. تجلب حزمة React عناصر Spar الأولية تلقائيًا ما لم تستوردها مباشرة.",
+    "description": "Paragraph of the installation section on the landing page"
+  },
+  "landing.install.step.install": {
+    "message": "التثبيت",
+    "description": "Label of installation step 1 on the landing page"
+  },
+  "landing.install.packageManager": {
+    "message": "مدير الحزم",
+    "description": "Accessible name of the package manager tabs on the landing page"
+  },
+  "landing.install.step.importTokens": {
+    "message": "استيراد الرموز",
+    "description": "Label of installation step 2 on the landing page"
+  },
+  "landing.install.appEntry": {
+    "message": "مدخل التطبيق",
+    "description": "Lowercase tag naming the file where step 2 goes (the app entry file)"
+  },
+  "landing.install.step.wrapApp": {
+    "message": "تغليف التطبيق",
+    "description": "Label of installation step 3 on the landing page"
+  },
+  "landing.surface.eyebrow": {
+    "message": "نظام واحد وثلاث نقاط دخول",
+    "description": "Eyebrow of the \"one surface\" section on the landing page"
+  },
+  "landing.surface.title.line1": {
+    "message": "سهولة React.",
+    "description": "Title of the \"one surface\" section on the landing page, line 1 of 2. Whole title: \"React ergonomics. | System-level consistency.\""
+  },
+  "landing.surface.title.line2": {
+    "message": "واتساق على مستوى النظام.",
+    "description": "Title of the \"one surface\" section on the landing page, line 2 of 2. Whole title: \"React ergonomics. | System-level consistency.\""
+  },
+  "landing.surface.lede": {
+    "message": "نظام التصميم نفسه بثلاث واجهات: {sparPackage} هي النواة دون تنسيق، و{takeoffUiCore} توفّر مكوّنات ويب مستقلة عن أي إطار عمل، و{reactPackage} هي الغلاف المكتوب بالأنواع لـ React. اختر الطبقة التي تناسب بيئتك.",
+    "description": "Paragraph of the one-surface section on the landing page; {sparPackage} and {reactPackage} are package names in code style, {takeoffUiCore} is the bold product name Takeoff UI Core"
+  },
+  "landing.surface.tabsLabel": {
+    "message": "طبقة المنظومة",
+    "description": "Accessible name of the code sample tabs (Spar, Takeoff UI, React-Spar) on the landing page"
+  },
+  "landing.typescript.eyebrow": {
+    "message": "TypeScript من البداية إلى النهاية",
+    "description": "Eyebrow of the TypeScript section on the landing page"
+  },
+  "landing.typescript.title": {
+    "message": "الأنواع والتوثيق يصفان الواجهة نفسها.",
+    "description": "Title of the TypeScript section on the landing page"
+  },
+  "landing.typescript.lede": {
+    "message": "تُستمدّ المتغيرات وأسماء الفتحات وتجاوزات المكوّنات من واجهة API العامة نفسها. وبذلك يتبع الإكمال التلقائي العقد الموثّق بدلًا من طبقة أنواع موازية وعشوائية.",
+    "description": "Paragraph of the TypeScript section on the landing page"
+  },
+  "landing.value.tokens.label": {
+    "message": "عقد الرموز",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.tokens.title": {
+    "message": "رموز التصميم هي المرجع",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.tokens.body": {
+    "message": "تأتي الألوان والمسافات وأنصاف الأقطار والارتفاع كلها من @takeoff-design/tokens. غيّر الهوية والمظهر على مستوى الرموز بدلًا من ترقيع المكوّنات واحدًا تلو الآخر.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.api.label": {
+    "message": "شكل الواجهة البرمجية",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.api.title": {
+    "message": "بنية حيث توجد بنية فعلًا",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.api.body": {
+    "message": "يتولى الجذر الحالة، وتتولى الأجزاء المسمّاة المحتوى والتخطيط. يُبقي ذلك الواجهة قريبة من البنية المعروضة ويتجنّب خصائص الاختصار التي تنحرف مع الوقت.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.a11y.label": {
+    "message": "إمكانية الوصول",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.a11y.title": {
+    "message": "إمكانية الوصول محفوظة في الغلاف",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.a11y.body": {
+    "message": "تأتي روابط ARIA وسلوك لوحة المفاتيح وإدارة التركيز ومراعاة تقليل الحركة من عناصر Spar الأولية، وتبقى سليمة في طبقة React.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.rtl.label": {
+    "message": "من اليمين إلى اليسار",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.rtl.title": {
+    "message": "RTL دون خصائص إضافية",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.rtl.body": {
+    "message": "امنح الـ provider قيمة dir، فينعكس التخطيط والأيقونات الاتجاهية والتنقل بلوحة المفاتيح في كل مكوّن، بما في ذلك الطبقات المعروضة عبر portal. ولكل مثال حيّ مفتاح RTL.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.ai.label": {
+    "message": "مساعدو الذكاء الاصطناعي",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.ai.title": {
+    "message": "إرشادات مولّدة لأدواتك",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.ai.body": {
+    "message": "يحصل Copilot وCursor وClaude وغيرها من المساعدين على خريطة مكوّنات مولّدة وقواعد خاصة، فتتوقف عن اختلاق الخصائص وتلتزم بالعقود نفسها التي يصفها هذا التوثيق.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.theming.label": {
+    "message": "تخصيص المظهر",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.theming.title": {
+    "message": "التخصيص يبقى إضافيًا",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.theming.body": {
+    "message": "تقرأ المكوّنات خصائص CSS المخصّصة وتوفّر classNames وslotProps حيث يُتوقَّع التخصيص. فتوسّع الواجهة دون استبدال العُقد الأساسية التي تعتمد عليها.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.eyebrow": {
+    "message": "لماذا تختارها الفرق",
+    "description": "Eyebrow of the value section on the landing page"
+  },
+  "landing.value.title.start": {
+    "message": "واجهة صغيرة",
+    "description": "Value section title, part 1 of 2. Whole sentence: \"A small surface with a | strong contract.\" Part 2 is emphasized and follows after a space."
+  },
+  "landing.value.title.emphasis": {
+    "message": "بعقد متين.",
+    "description": "Value section title, part 2 of 2 (emphasized). Whole sentence: \"A small surface with a | strong contract.\""
+  },
+  "landing.value.body": {
+    "message": "الوعد ليس «كل شيء للجميع»، بل ضمان أضيق وأكثر ديمومة: React 19 فقط، وتركيب مركّب، وتنسيق قائم على الرموز، ودعم مدمج لـ RTL، وتخصيص يبقى إضافيًا مع مرور الوقت.",
+    "description": "Intro paragraph of the value section on the landing page"
   }
 }

@@ -1,3 +1,4 @@
+import { translate } from '@docusaurus/Translate';
 import { reactExportName } from './reactExportName';
 
 /**
@@ -60,7 +61,7 @@ function svgSnippet(name: string, style: string, type: string): string {
 <img src={iconUrl} alt="${name}" width={24} height={24} />`;
 }
 
-/** Build the full set of format snippets for an icon + variant. */
+/** Build the full set of format snippets for an icon + variant. Called at render, so the labels are in the language being read. */
 export function buildIconFormats(name: string, variant: string = DEFAULT_VARIANT): IconFormat[] {
   const [style, type] = splitVariant(variant);
   return [
@@ -73,14 +74,14 @@ export function buildIconFormats(name: string, variant: string = DEFAULT_VARIANT
     },
     {
       id: 'font',
-      label: 'Icon font',
+      label: translate({ id: 'icons.gallery.format.font', message: 'Icon font', description: 'Heading of the icon font code snippet in the icon detail sheet' }),
       language: 'html',
       install: 'pnpm add @takeoff-icons/font',
       code: fontSnippet(name, style, type),
     },
     {
       id: 'svg',
-      label: 'Raw SVG',
+      label: translate({ id: 'icons.gallery.format.svg', message: 'Raw SVG', description: 'Heading of the plain SVG code snippet in the icon detail sheet' }),
       language: 'tsx',
       install: 'pnpm add @takeoff-icons/svg',
       code: svgSnippet(name, style, type),

@@ -1,4 +1,5 @@
 import { useState, type JSX } from 'react';
+import { translate } from '@docusaurus/Translate';
 import styles from './InstallBlock.module.css';
 
 type PackageManager = 'pnpm' | 'npm' | 'yarn' | 'bun';
@@ -35,8 +36,19 @@ function CopyButton({ value }: { value: string }): JSX.Element {
     }
   };
   return (
-    <button type="button" className={`${styles.copyBtn} ${copied ? styles.copied : ''}`} onClick={onCopy} aria-label={copied ? 'Copied to clipboard' : 'Copy to clipboard'}>
-      {copied ? 'Copied' : 'Copy'}
+    <button
+      type="button"
+      className={`${styles.copyBtn} ${copied ? styles.copied : ''}`}
+      onClick={onCopy}
+      aria-label={
+        copied
+          ? translate({ id: 'landing.install.copiedToClipboard', message: 'Copied to clipboard', description: 'Accessible name of a landing install copy button after copying' })
+          : translate({ id: 'landing.install.copyToClipboard', message: 'Copy to clipboard', description: 'Accessible name of a landing install copy button' })
+      }
+    >
+      {copied
+        ? translate({ id: 'landing.install.copied', message: 'Copied', description: 'Label of a landing install copy button after copying' })
+        : translate({ id: 'landing.install.copy', message: 'Copy', description: 'Label of a landing install copy button' })}
     </button>
   );
 }
@@ -154,13 +166,19 @@ export default function InstallBlock(): JSX.Element {
     <section className={styles.section} aria-labelledby="runway-install-title">
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <span className={styles.eyebrow}>Installation</span>
+          <span className={styles.eyebrow}>
+            {translate({ id: 'landing.install.eyebrow', message: 'Installation', description: 'Eyebrow of the installation section on the landing page' })}
+          </span>
           <h2 id="runway-install-title" className={styles.title}>
-            Install once. Theme from the root.
+            {translate({ id: 'landing.install.title', message: 'Install once. Theme from the root.', description: 'Title of the installation section on the landing page' })}
           </h2>
           <p className={styles.lede}>
-            Install the React package with the token package, import one theme file, and wrap your app once. Spar primitives are pulled in by the React package unless you import
-            them directly.
+            {translate({
+              id: 'landing.install.lede',
+              message:
+                'Install the React package with the token package, import one theme file, and wrap your app once. Spar primitives are pulled in by the React package unless you import them directly.',
+              description: 'Paragraph of the installation section on the landing page',
+            })}
           </p>
         </div>
 
@@ -169,9 +187,17 @@ export default function InstallBlock(): JSX.Element {
             <div className={styles.stepHead}>
               <span className={styles.stepLabel}>
                 <span className={styles.stepIndex}>01</span>
-                Install
+                {translate({ id: 'landing.install.step.install', message: 'Install', description: 'Label of installation step 1 on the landing page' })}
               </span>
-              <div className={styles.tabs} role="tablist" aria-label="Package manager">
+              <div
+                className={styles.tabs}
+                role="tablist"
+                aria-label={translate({
+                  id: 'landing.install.packageManager',
+                  message: 'Package manager',
+                  description: 'Accessible name of the package manager tabs on the landing page',
+                })}
+              >
                 {(['pnpm', 'npm', 'yarn', 'bun'] as PackageManager[]).map(candidate => (
                   <button
                     key={candidate}
@@ -198,9 +224,11 @@ export default function InstallBlock(): JSX.Element {
             <div className={styles.stepHead}>
               <span className={styles.stepLabel}>
                 <span className={styles.stepIndex}>02</span>
-                Import tokens
+                {translate({ id: 'landing.install.step.importTokens', message: 'Import tokens', description: 'Label of installation step 2 on the landing page' })}
               </span>
-              <span className={styles.tab}>app entry</span>
+              <span className={styles.tab}>
+                {translate({ id: 'landing.install.appEntry', message: 'app entry', description: 'Lowercase tag naming the file where step 2 goes (the app entry file)' })}
+              </span>
             </div>
             <div className={styles.codeWrap}>
               <pre>
@@ -214,7 +242,7 @@ export default function InstallBlock(): JSX.Element {
             <div className={styles.stepHead}>
               <span className={styles.stepLabel}>
                 <span className={styles.stepIndex}>03</span>
-                Wrap the app
+                {translate({ id: 'landing.install.step.wrapApp', message: 'Wrap the app', description: 'Label of installation step 3 on the landing page' })}
               </span>
               <span className={styles.tab}>root.tsx</span>
             </div>

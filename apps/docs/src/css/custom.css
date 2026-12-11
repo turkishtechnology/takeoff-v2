@@ -59,3 +59,9 @@ h6 {
  * dropdown INTO the panel for a different reason — to keep picking an option
  * from dismissing the dialog: apps/docs/src/components/IconGallery/IconDetailDialog.tsx.
  */
+
+/* Arabic is a joined script: the runway pages' letter-spaced eyebrows and
+   labels would pull its letters apart, so tracking is dropped there. */
+html[lang='ar'] :is([data-runway-landing], footer) * {
+  letter-spacing: normal !important;
+}

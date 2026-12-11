@@ -583,5 +583,777 @@
   "markdownActions.status.failed": {
     "message": "Kopyalanamadı. Bunun yerine “Markdown olarak görüntüle”yi kullanın.",
     "description": "Screen reader announcement after a failed copy"
+  },
+  "changelog.code.before": {
+    "message": "Önce",
+    "description": "Label of the code sample before a change in a changelog entry"
+  },
+  "changelog.code.after": {
+    "message": "Sonra",
+    "description": "Label of the code sample after a change in a changelog entry"
+  },
+  "changelog.packageDetails": {
+    "message": "Paket ayrıntıları",
+    "description": "Summary of the disclosure that lists the package releases of a changelog entry"
+  },
+  "changelog.packageCount": {
+    "message": "{count} paket|{count} paket",
+    "description": "Number of packages in a changelog entry. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "changelog.releaseMeta": {
+    "message": "Sürüm bilgisi",
+    "description": "Accessible name of the version and date column of a changelog entry"
+  },
+  "changelog.meta.title": {
+    "message": "Değişiklikler",
+    "description": "Page title of the Takeoff React changelog"
+  },
+  "changelog.meta.description": {
+    "message": "@takeoff-ui/react-spar sürüm notları.",
+    "description": "Meta description of the Takeoff React changelog"
+  },
+  "changelog.eyebrow": {
+    "message": "Değişiklikler",
+    "description": "Eyebrow above the changelog page title"
+  },
+  "changelog.title": {
+    "message": "Sürüm notları",
+    "description": "Heading of the Takeoff React changelog page"
+  },
+  "changelog.lead": {
+    "message": "react-spar'da nelerin yayımlandığının sade bir kaydı. En yenisi en üstte. Her kayıt bir sürümün özeti: neler geldi, neden önemli ve nereye bakmalısınız.",
+    "description": "Intro paragraph of the Takeoff React changelog page"
+  },
+  "landing.meta.description": {
+    "message": "Takeoff tasarım sisteminin web dokümantasyonu: @takeoff-ui/react-spar komponentleri, Takeoff Headless primitive'leri, tasarım token'ları, ikonlar ve yapay zekâ asistanı becerileri.",
+    "description": "Meta description of the home page (search results and link previews)"
+  },
+  "icons.changelog.openInGallery": {
+    "message": "{name} ikonunu galeride açın",
+    "description": "Tooltip of an icon tile in the icons changelog; {name} is the icon name"
+  },
+  "icons.changelog.iconCount": {
+    "message": "{count} ikon|{count} ikon",
+    "description": "Number of icons in an icons release. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.new": {
+    "message": "{count} yeni",
+    "description": "Icons release stat: number of new icons. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.newVariants": {
+    "message": "{count} ikonda yeni varyant",
+    "description": "Icons release stat: number of existing icons that got new variants. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.redrawn": {
+    "message": "{count} yeniden çizildi",
+    "description": "Icons release stat: number of redrawn icons. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.removed": {
+    "message": "{count} kaldırıldı",
+    "description": "Icons release stat: number of removed icons. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.stats.total": {
+    "message": "toplam {count}",
+    "description": "Icons release stat: number of icons in the set. Plural forms separated by \"|\" (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "icons.changelog.firstRelease": {
+    "message": "{icons} içeren ilk sürüm. Hepsini {galleryLink} inceleyebilirsiniz.",
+    "description": "Text of the first icons release; {icons} is the number of icons (e.g. 1,000 icons), {galleryLink} a link labelled with icons.changelog.firstRelease.gallery"
+  },
+  "icons.changelog.firstRelease.gallery": {
+    "message": "galeride",
+    "description": "Link text to the icon gallery in the first icons release text"
+  },
+  "icons.changelog.newVariantsSummary": {
+    "message": "Mevcut ikonlardaki yeni varyantlar ({count})",
+    "description": "Disclosure summary in the icons changelog; {count} is a number"
+  },
+  "icons.changelog.redrawnSummary": {
+    "message": "Yeniden çizilen ikonlar ({count})",
+    "description": "Disclosure summary in the icons changelog; {count} is a number"
+  },
+  "icons.changelog.removedSummary": {
+    "message": "Kaldırılan ikonlar ({count})",
+    "description": "Disclosure summary in the icons changelog; {count} is a number"
+  },
+  "icons.gallery.trait.vector": {
+    "message": "Vektör tabanlı",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.trait.pixelPerfect": {
+    "message": "Piksel hassasiyetinde",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.trait.svgAndFont": {
+    "message": "SVG ve ikon fontu",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.trait.figma": {
+    "message": "Figma'ya hazır",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.trait.react": {
+    "message": "React desteği",
+    "description": "Trait pill in the icon gallery header"
+  },
+  "icons.gallery.hero.eyebrow": {
+    "message": "Geliştiriciler ve tasarımcılar için özenle hazırlanmış, {variantCount} varyantta {totalCount} üzerinde yüksek kaliteli ikon.",
+    "description": "Icon gallery header line; {totalCount} and {variantCount} are formatted numbers"
+  },
+  "icons.gallery.hero.title": {
+    "message": "İkon Galerisi",
+    "description": "Heading of the icon gallery page"
+  },
+  "icons.gallery.filter.all": {
+    "message": "Tümü",
+    "description": "Icon gallery category filter option that shows every category"
+  },
+  "icons.gallery.filter.type": {
+    "message": "Tür",
+    "description": "Label of the icon type (corner shape) filter in the icon gallery"
+  },
+  "icons.gallery.filter.size": {
+    "message": "Boyut",
+    "description": "Label of the icon size filter in the icon gallery"
+  },
+  "icons.gallery.filter.iconStyle": {
+    "message": "İkon stili",
+    "description": "Label of the outlined/filled switch in the icon gallery"
+  },
+  "icons.gallery.filter.search": {
+    "message": "Ara",
+    "description": "Label of the icon gallery search box"
+  },
+  "icons.gallery.filter.searchPlaceholder": {
+    "message": "İkon arayın",
+    "description": "Placeholder of the icon gallery search box"
+  },
+  "icons.gallery.filter.category": {
+    "message": "Kategori",
+    "description": "Label of the icon category filter in the icon gallery"
+  },
+  "icons.gallery.filter.color": {
+    "message": "Renk",
+    "description": "Label of the icon colour box in the icon gallery"
+  },
+  "icons.gallery.shape.default": {
+    "message": "Varsayılan",
+    "description": "Shape variant option in the icon detail sheet: the plain icon"
+  },
+  "icons.gallery.shape.circle": {
+    "message": "Daire",
+    "description": "Shape variant option in the icon detail sheet: the icon inside a circle"
+  },
+  "icons.gallery.shape.square": {
+    "message": "Kare",
+    "description": "Shape variant option in the icon detail sheet: the icon inside a square"
+  },
+  "icons.gallery.detail.size": {
+    "message": "Boyut",
+    "description": "Label of the preview size select in the icon detail sheet"
+  },
+  "icons.gallery.detail.variant": {
+    "message": "Varyant",
+    "description": "Label of the shape variant select (default, circle, square) in the icon detail sheet"
+  },
+  "icons.gallery.detail.type": {
+    "message": "Tür",
+    "description": "Label of the icon type (corner shape) select in the icon detail sheet"
+  },
+  "icons.gallery.detail.close": {
+    "message": "Kapat",
+    "description": "Accessible name of the close button of the icon detail sheet"
+  },
+  "icons.gallery.detail.previewOnPage": {
+    "message": "Sayfa arka planında önizleyin",
+    "description": "Accessible name of the icon detail sheet button that switches the preview back to the page background"
+  },
+  "icons.gallery.detail.previewInverted": {
+    "message": "Ters arka planda önizleyin",
+    "description": "Accessible name of the icon detail sheet button that switches the preview to the inverted background"
+  },
+  "icons.gallery.detail.color": {
+    "message": "Renk",
+    "description": "Label of the colour box in the icon detail sheet"
+  },
+  "icons.gallery.detail.filled": {
+    "message": "Dolgulu",
+    "description": "Checkbox in the icon detail sheet that switches to the filled icon style"
+  },
+  "icons.gallery.detail.meta": {
+    "message": "Etiketler:",
+    "description": "Label before the tags and aliases of an icon in the icon detail sheet"
+  },
+  "icons.gallery.detail.copyTags": {
+    "message": "Etiketleri kopyala",
+    "description": "Accessible name of the button that copies the icon tags in the icon detail sheet"
+  },
+  "icons.gallery.detail.code": {
+    "message": "Kod:",
+    "description": "Label before the code snippets in the icon detail sheet"
+  },
+  "icons.gallery.style.outlined": {
+    "message": "Çizgisel",
+    "description": "Icon style option in the icon gallery"
+  },
+  "icons.gallery.style.filled": {
+    "message": "Dolgulu",
+    "description": "Icon style option in the icon gallery"
+  },
+  "icons.gallery.type.rounded": {
+    "message": "Yuvarlak",
+    "description": "Icon type option (corner shape) in the icon gallery"
+  },
+  "icons.gallery.type.sharp": {
+    "message": "Keskin",
+    "description": "Icon type option (corner shape) in the icon gallery"
+  },
+  "icons.gallery.type.bevel": {
+    "message": "Pahlı",
+    "description": "Icon type option (corner shape) in the icon gallery"
+  },
+  "icons.gallery.category.other": {
+    "message": "Diğer",
+    "description": "Icon gallery section for icons without a category"
+  },
+  "icons.gallery.empty": {
+    "message": "Aramanızla eşleşen ikon yok.",
+    "description": "Icon gallery message when the search finds nothing"
+  },
+  "icons.gallery.format.font": {
+    "message": "İkon fontu",
+    "description": "Heading of the icon font code snippet in the icon detail sheet"
+  },
+  "icons.gallery.format.svg": {
+    "message": "Ham SVG",
+    "description": "Heading of the plain SVG code snippet in the icon detail sheet"
+  },
+  "landing.cta.eyebrow": {
+    "message": "Apache-2.0 lisanslı · React 19 · açık dokümantasyon",
+    "description": "Eyebrow above the closing call to action of the landing page; keep \"Apache-2.0\" and \"React 19\""
+  },
+  "landing.cta.headline.start": {
+    "message": "Üzerine inşa edebileceğiniz",
+    "description": "Closing landing headline, part 1 of 2. Whole sentence: \"A stable surface to | build on.\" Part 2 is emphasized and follows after a space."
+  },
+  "landing.cta.headline.emphasis": {
+    "message": "sağlam bir temel.",
+    "description": "Closing landing headline, part 2 of 2 (emphasized). Whole sentence: \"A stable surface to | build on.\""
+  },
+  "landing.cta.subhead": {
+    "message": "Kurulum kılavuzları, komponent referansları, RTL rehberi, geçiş yolları ve değişiklik kayıtları aynı sözleşmeyi işaret eder. Kütüphaneyi gerçek ürün işlerinde kullanılabilir kılan da bu uyumdur.",
+    "description": "Paragraph of the closing call to action on the landing page"
+  },
+  "landing.cta.getStarted": {
+    "message": "Başlayın",
+    "description": "Closing landing button to the installation guide"
+  },
+  "landing.cta.browseComponents": {
+    "message": "Komponentlere göz atın",
+    "description": "Closing landing button to the component docs"
+  },
+  "landing.grid.demo.status.onTime": {
+    "message": "Zamanında",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.status.delayed": {
+    "message": "Rötarlı",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.passengers": {
+    "message": "Yolcular",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.cabin.economy": {
+    "message": "Ekonomi",
+    "description": "Demo cabin class option in the landing component collage"
+  },
+  "landing.grid.demo.cabin.business": {
+    "message": "Business",
+    "description": "Demo cabin class option in the landing component collage"
+  },
+  "landing.grid.demo.cabin.first": {
+    "message": "First Class",
+    "description": "Demo cabin class option in the landing component collage"
+  },
+  "landing.grid.demo.status.boarding": {
+    "message": "Biniş",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.table.flight": {
+    "message": "Uçuş",
+    "description": "Table column header in the landing component collage"
+  },
+  "landing.grid.demo.table.from": {
+    "message": "Kalkış",
+    "description": "Table column header (departure airport) in the landing component collage"
+  },
+  "landing.grid.demo.table.to": {
+    "message": "Varış",
+    "description": "Table column header (arrival airport) in the landing component collage"
+  },
+  "landing.grid.demo.table.status": {
+    "message": "Durum",
+    "description": "Table column header (flight status) in the landing component collage"
+  },
+  "landing.grid.demo.bookFlight": {
+    "message": "Uçuş ayırtın",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.baggage": {
+    "message": "Bagaj",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.cancel": {
+    "message": "İptal",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.status.confirmed": {
+    "message": "Onaylandı",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.status.cancelled": {
+    "message": "İptal edildi",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.alert.title": {
+    "message": "Kapı değişti",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.alert.description": {
+    "message": "Uçuşunuz artık A8 kapısından kalkıyor.",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.flight": {
+    "message": "Uçuş",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.chooseRoute": {
+    "message": "Rota seçin",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.travelerDetails": {
+    "message": "Yolcu bilgileri",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.payment": {
+    "message": "Ödeme",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.stepper.cardOrMiles": {
+    "message": "Kart veya mil",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.tabs.label": {
+    "message": "Rezervasyon ayrıntıları",
+    "description": "Accessible name of the demo tab list in the landing component collage"
+  },
+  "landing.grid.demo.tabs.overview": {
+    "message": "Genel bakış",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.tabs.overviewText": {
+    "message": "İstanbul'dan Londra'ya · TK1985 · 08:30",
+    "description": "Demo trip summary in the landing component collage; keep the flight number and time"
+  },
+  "landing.grid.demo.tabs.passengersText": {
+    "message": "2 yolcu · 12A ve 12B koltukları",
+    "description": "Demo passenger summary in the landing component collage; keep the seat numbers"
+  },
+  "landing.grid.demo.progress.label": {
+    "message": "Check-in ilerlemesi",
+    "description": "Accessible name of the demo progress bar in the landing component collage"
+  },
+  "landing.grid.demo.form.departureAirport": {
+    "message": "Kalkış havalimanı",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.form.departureValue": {
+    "message": "İstanbul (IST)",
+    "description": "Prefilled demo value of the departure airport field; keep the airport code"
+  },
+  "landing.grid.demo.form.cabin": {
+    "message": "Kabin",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.form.cabinPlaceholder": {
+    "message": "Kabin seçin",
+    "description": "Placeholder of the demo cabin select in the landing component collage"
+  },
+  "landing.grid.demo.controls.flexibleDates": {
+    "message": "Esnek tarihler",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.controls.cabinTemperature": {
+    "message": "Kabin sıcaklığı",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.demo.rating.label": {
+    "message": "Uçuşunuzu puanlayın",
+    "description": "Demo content inside the live component collage on the landing page (a flight booking)"
+  },
+  "landing.grid.eyebrow": {
+    "message": "Komponentler",
+    "description": "Eyebrow of the component showcase on the landing page"
+  },
+  "landing.grid.title.line1": {
+    "message": "{count} komponent,",
+    "description": "Component showcase title, line 1 of 2; {count} is the number of components. Whole sentence: \"{count} components, | one consistent contract.\" Line 2 is emphasized."
+  },
+  "landing.grid.title.line2": {
+    "message": "tek ve tutarlı bir sözleşme.",
+    "description": "Component showcase title, line 2 of 2 (emphasized). Whole sentence: \"{count} components, | one consistent contract.\""
+  },
+  "landing.grid.lede": {
+    "message": "Formlar, veri, geri bildirim ve gezinme aynı token'ları, aynı bileşik API'yi ve aynı erişilebilirlik davranışını paylaşır. Aşağıdakilerin hepsi gerçek komponentlerdir.",
+    "description": "Paragraph of the component showcase on the landing page"
+  },
+  "landing.grid.browseAll": {
+    "message": "Tüm komponentlere göz atın",
+    "description": "Link under the landing component showcase to the component docs"
+  },
+  "landing.ecosystem.react.body": {
+    "message": "Bileşik API, yerleşik RTL ve token'larla temalama sunan {count} tipli React 19 komponenti.",
+    "description": "Card body for the React package on the landing ecosystem section; {count} is the number of components"
+  },
+  "landing.ecosystem.react.cta": {
+    "message": "Komponentlere göz atın",
+    "description": "Link text of the React package card on the landing ecosystem section"
+  },
+  "landing.ecosystem.headless.body": {
+    "message": "Davranışı ve erişilebilirliği üstlenen stilsiz primitive'ler. React Spar'ın üzerine kurulduğu çekirdek; tek başına da kullanılabilir.",
+    "description": "Card body for Takeoff Headless on the landing ecosystem section"
+  },
+  "landing.ecosystem.headless.cta": {
+    "message": "Primitive'leri keşfedin",
+    "description": "Link text of the Takeoff Headless card on the landing ecosystem section"
+  },
+  "landing.ecosystem.tokens.label": {
+    "message": "Token'lar",
+    "description": "Small label of the design tokens card on the landing ecosystem section"
+  },
+  "landing.ecosystem.tokens.name": {
+    "message": "Tasarım token'ları",
+    "description": "Title of the design tokens card on the landing ecosystem section"
+  },
+  "landing.ecosystem.tokens.body": {
+    "message": "CSS özel özellikleri olarak renk, boşluk, köşe yarıçapı ve yükseklik. Markayı ve temayı token katmanında değiştirin.",
+    "description": "Card body for design tokens on the landing ecosystem section"
+  },
+  "landing.ecosystem.tokens.cta": {
+    "message": "Temalama kılavuzu",
+    "description": "Link text of the design tokens card on the landing ecosystem section"
+  },
+  "landing.ecosystem.icons.label": {
+    "message": "İkonlar",
+    "description": "Small label of the Takeoff Icons card on the landing ecosystem section"
+  },
+  "landing.ecosystem.icons.body": {
+    "message": "Aranabilir galerisi, varyantları ve her sürüm için değişiklik kaydıyla Takeoff ikon seti.",
+    "description": "Card body for Takeoff Icons on the landing ecosystem section"
+  },
+  "landing.ecosystem.icons.cta": {
+    "message": "Galeriyi açın",
+    "description": "Link text of the Takeoff Icons card on the landing ecosystem section"
+  },
+  "landing.ecosystem.eyebrow": {
+    "message": "Ekosistem",
+    "description": "Eyebrow of the ecosystem section on the landing page"
+  },
+  "landing.ecosystem.title": {
+    "message": "Tek tasarım sistemi, ihtiyacınız olan her katman.",
+    "description": "Title of the ecosystem section on the landing page"
+  },
+  "landing.ecosystem.lede": {
+    "message": "Komponentler, headless primitive'ler, token'lar ve ikonlar aynı depodan yayımlanır ve bu sitede belgelenir. Tüm yığını ya da yalnızca size uyan katmanı kullanın.",
+    "description": "Paragraph of the ecosystem section on the landing page"
+  },
+  "footer.product.title": {
+    "message": "Ürün",
+    "description": "Footer column heading"
+  },
+  "footer.product.components": {
+    "message": "Komponentler",
+    "description": "Footer link to the component docs"
+  },
+  "footer.product.icons": {
+    "message": "İkonlar",
+    "description": "Footer link to the Takeoff Icons gallery"
+  },
+  "footer.product.changelog": {
+    "message": "Değişiklikler",
+    "description": "Footer link to the changelog"
+  },
+  "footer.developers.title": {
+    "message": "Geliştiriciler",
+    "description": "Footer column heading"
+  },
+  "footer.developers.docs": {
+    "message": "Dokümanlar",
+    "description": "Footer link to the docs"
+  },
+  "footer.developers.installation": {
+    "message": "Kurulum",
+    "description": "Footer link to the installation guide"
+  },
+  "footer.developers.rightToLeft": {
+    "message": "Sağdan sola",
+    "description": "Footer link to the right-to-left guide"
+  },
+  "footer.developers.aiAssistants": {
+    "message": "Yapay zekâ asistanları",
+    "description": "Footer link to the AI assistants page"
+  },
+  "footer.developers.migratingFromV1": {
+    "message": "v1'den geçiş",
+    "description": "Footer link to the v1 migration guide"
+  },
+  "footer.community.title": {
+    "message": "Topluluk",
+    "description": "Footer column heading"
+  },
+  "footer.community.discussions": {
+    "message": "Tartışmalar",
+    "description": "Footer link to GitHub Discussions"
+  },
+  "footer.company.title": {
+    "message": "Şirket",
+    "description": "Footer column heading"
+  },
+  "footer.tagline": {
+    "message": "Spar primitive'leri üzerine kurulu Takeoff tasarım sistemi için React komponent dokümantasyonu. Token odaklı, bileşik yapı öncelikli, Apache-2.0 lisanslı.",
+    "description": "Footer tagline under the logo"
+  },
+  "footer.copyright": {
+    "message": "© {year} TURKISH TECHNOLOGY · APACHE-2.0 LİSANSI",
+    "description": "Footer copyright line, shown in capitals; {year} is the current year; keep \"TURKISH TECHNOLOGY\" and \"APACHE-2.0\""
+  },
+  "footer.builtIn": {
+    "message": "İSTANBUL'DA GELİŞTİRİLDİ",
+    "description": "Footer line shown in capitals, followed by the coordinates of Istanbul"
+  },
+  "landing.react.hero.releasePill": {
+    "message": "Sürüm notları, yayımlanan komponentler ve önemli güncellemeler →",
+    "description": "Landing hero pill that links to the changelog; keep the trailing arrow"
+  },
+  "landing.react.hero.headline.line1": {
+    "message": "React katmanı,",
+    "description": "Landing hero headline, part 1 of 3. Whole sentence: \"The React surface | for the [Takeoff] | design system.\" Parts render in order on separate lines; \"Takeoff\" is fixed between parts 2 and 3."
+  },
+  "landing.react.hero.headline.line2": {
+    "message": "doğrudan",
+    "description": "Landing hero headline, part 2 of 3, followed by the accented word \"Takeoff\". Whole sentence: \"The React surface | for the [Takeoff] | design system.\""
+  },
+  "landing.react.hero.headline.line3": {
+    "message": "tasarım sisteminden.",
+    "description": "Landing hero headline, part 3 of 3 (highlighted), right after \"Takeoff\". Whole sentence: \"The React surface | for the [Takeoff] | design system.\""
+  },
+  "landing.react.hero.subhead": {
+    "message": "{packageName}; Spar primitive'lerini, Takeoff tasarım token'larını ve kararlı bir bileşik API'yi tek bir React 19 kütüphanesinde bir araya getirir. Temiz biçimde temalanacak, öngörülebilir biçimde birleşecek ve komponent seti büyüdükçe anlaşılır kalacak şekilde tasarlanmıştır.",
+    "description": "Landing hero paragraph; {packageName} is the bold package name @takeoff-ui/react-spar"
+  },
+  "landing.react.hero.getStarted": {
+    "message": "Başlayın",
+    "description": "Landing hero primary button to the installation guide"
+  },
+  "landing.react.hero.viewOnGitHub": {
+    "message": "GitHub'da görüntüleyin",
+    "description": "Landing hero button that opens the GitHub repository"
+  },
+  "landing.react.hero.installCommand": {
+    "message": "Kurulum komutu",
+    "description": "Accessible name of the install command box in the landing hero"
+  },
+  "landing.react.hero.copied": {
+    "message": "Kopyalandı",
+    "description": "Accessible name of the hero copy button after copying"
+  },
+  "landing.react.hero.copyInstallCommand": {
+    "message": "Kurulum komutunu kopyala",
+    "description": "Accessible name of the hero button that copies the install command"
+  },
+  "landing.react.hero.statComponents": {
+    "message": "Komponent",
+    "description": "Landing hero stat label under the number of components"
+  },
+  "landing.react.hero.statLatestRelease": {
+    "message": "Son sürüm",
+    "description": "Landing hero stat label under the latest version number"
+  },
+  "landing.react.hero.statRtl": {
+    "message": "Yerleşik sağdan sola desteği",
+    "description": "Landing hero stat label under \"RTL\""
+  },
+  "landing.react.hero.statLicense": {
+    "message": "Lisans",
+    "description": "Landing hero stat label under \"Apache-2.0\""
+  },
+  "landing.install.copiedToClipboard": {
+    "message": "Panoya kopyalandı",
+    "description": "Accessible name of a landing install copy button after copying"
+  },
+  "landing.install.copyToClipboard": {
+    "message": "Panoya kopyala",
+    "description": "Accessible name of a landing install copy button"
+  },
+  "landing.install.copied": {
+    "message": "Kopyalandı",
+    "description": "Label of a landing install copy button after copying"
+  },
+  "landing.install.copy": {
+    "message": "Kopyala",
+    "description": "Label of a landing install copy button"
+  },
+  "landing.install.eyebrow": {
+    "message": "Kurulum",
+    "description": "Eyebrow of the installation section on the landing page"
+  },
+  "landing.install.title": {
+    "message": "Bir kez kurun. Temayı kökten yönetin.",
+    "description": "Title of the installation section on the landing page"
+  },
+  "landing.install.lede": {
+    "message": "React paketini token paketiyle birlikte kurun, tek bir tema dosyasını içe aktarın ve uygulamanızı bir kez sarmalayın. Spar primitive'lerini doğrudan içe aktarmadığınız sürece React paketi bunları kendisi getirir.",
+    "description": "Paragraph of the installation section on the landing page"
+  },
+  "landing.install.step.install": {
+    "message": "Kurun",
+    "description": "Label of installation step 1 on the landing page"
+  },
+  "landing.install.packageManager": {
+    "message": "Paket yöneticisi",
+    "description": "Accessible name of the package manager tabs on the landing page"
+  },
+  "landing.install.step.importTokens": {
+    "message": "Token'ları içe aktarın",
+    "description": "Label of installation step 2 on the landing page"
+  },
+  "landing.install.appEntry": {
+    "message": "uygulama girişi",
+    "description": "Lowercase tag naming the file where step 2 goes (the app entry file)"
+  },
+  "landing.install.step.wrapApp": {
+    "message": "Uygulamayı sarmalayın",
+    "description": "Label of installation step 3 on the landing page"
+  },
+  "landing.surface.eyebrow": {
+    "message": "Tek sistem, üç giriş noktası",
+    "description": "Eyebrow of the \"one surface\" section on the landing page"
+  },
+  "landing.surface.title.line1": {
+    "message": "React ergonomisi.",
+    "description": "Title of the \"one surface\" section on the landing page, line 1 of 2. Whole title: \"React ergonomics. | System-level consistency.\""
+  },
+  "landing.surface.title.line2": {
+    "message": "Sistem düzeyinde tutarlılık.",
+    "description": "Title of the \"one surface\" section on the landing page, line 2 of 2. Whole title: \"React ergonomics. | System-level consistency.\""
+  },
+  "landing.surface.lede": {
+    "message": "Aynı tasarım sistemi, üç yüzey. {sparPackage} headless çekirdektir, {takeoffUiCore} framework'ten bağımsız web komponentleri sunar, {reactPackage} ise tipli React sarmalayıcısıdır. Yığınınıza uyan katmanı seçin.",
+    "description": "Paragraph of the one-surface section on the landing page; {sparPackage} and {reactPackage} are package names in code style, {takeoffUiCore} is the bold product name Takeoff UI Core"
+  },
+  "landing.surface.tabsLabel": {
+    "message": "Ekosistem katmanı",
+    "description": "Accessible name of the code sample tabs (Spar, Takeoff UI, React-Spar) on the landing page"
+  },
+  "landing.typescript.eyebrow": {
+    "message": "Baştan sona TypeScript",
+    "description": "Eyebrow of the TypeScript section on the landing page"
+  },
+  "landing.typescript.title": {
+    "message": "Tipler ve dokümantasyon aynı yüzeyi anlatır.",
+    "description": "Title of the TypeScript section on the landing page"
+  },
+  "landing.typescript.lede": {
+    "message": "Varyantlar, slot adları ve komponent geçersiz kılmaları doğrudan açık API'den çözümlenir. Böylece otomatik tamamlama, paralel ve tesadüfi bir tip katmanını değil, belgelenmiş sözleşmeyi izler.",
+    "description": "Paragraph of the TypeScript section on the landing page"
+  },
+  "landing.value.tokens.label": {
+    "message": "Token sözleşmesi",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.tokens.title": {
+    "message": "Kontrol tasarım token'larında",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.tokens.body": {
+    "message": "Renk, boşluk, köşe yarıçapı ve yükseklik değerlerinin tümü @takeoff-design/tokens'tan gelir. Komponentleri tek tek yamamak yerine markayı ve temayı token katmanında değiştirin.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.api.label": {
+    "message": "API yapısı",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.api.title": {
+    "message": "Yapı, gerçekten gerektiği yerde",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.api.body": {
+    "message": "Kök bileşenler durumu, adlandırılmış parçalar içeriği ve yerleşimi yönetir. Bu, yüzeyi işlenen yapıya yakın tutar ve zamanla sapan kolaylık prop'larından kaçınır.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.a11y.label": {
+    "message": "Erişilebilirlik",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.a11y.title": {
+    "message": "A11Y sarmalayıcıda korunur",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.a11y.body": {
+    "message": "ARIA bağlantıları, klavye davranışı, odak yönetimi ve azaltılmış hareket beklentileri Spar primitive'lerinden gelir ve React katmanında bozulmadan kalır.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.rtl.label": {
+    "message": "Sağdan sola",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.rtl.title": {
+    "message": "Ek prop olmadan RTL",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.rtl.body": {
+    "message": "Provider'a bir dir verin; yerleşim, yön bildiren ikonlar ve klavye gezinmesi portal ile açılan katmanlar dahil her komponentte aynalanır. Her canlı örnekte bir RTL anahtarı vardır.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.ai.label": {
+    "message": "Yapay zekâ asistanları",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.ai.title": {
+    "message": "Araçlarınız için üretilmiş rehberlik",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.ai.body": {
+    "message": "Copilot, Cursor, Claude ve diğer asistanlar üretilmiş bir komponent haritası ve kurallar alır; böylece prop uydurmayı bırakıp bu dokümantasyonun anlattığı sözleşmelere uyarlar.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.theming.label": {
+    "message": "Temalama",
+    "description": "Small label of a value card on the landing page"
+  },
+  "landing.value.theming.title": {
+    "message": "Özelleştirme eklemeli kalır",
+    "description": "Title of a value card on the landing page"
+  },
+  "landing.value.theming.body": {
+    "message": "Komponentler CSS özel özelliklerini okur ve özelleştirmenin beklendiği yerlerde classNames ve slotProps sunar. Yüzeyi, dayandığı asıl düğümleri değiştirmeden genişletirsiniz.",
+    "description": "Body of a value card on the landing page; keep package, prop and product names as they are"
+  },
+  "landing.value.eyebrow": {
+    "message": "Ekipler neden tercih ediyor",
+    "description": "Eyebrow of the value section on the landing page"
+  },
+  "landing.value.title.start": {
+    "message": "Küçük bir yüzey,",
+    "description": "Value section title, part 1 of 2. Whole sentence: \"A small surface with a | strong contract.\" Part 2 is emphasized and follows after a space."
+  },
+  "landing.value.title.emphasis": {
+    "message": "güçlü bir sözleşme.",
+    "description": "Value section title, part 2 of 2 (emphasized). Whole sentence: \"A small surface with a | strong contract.\""
+  },
+  "landing.value.body": {
+    "message": "Vaat “herkese her şey” değil. Daha dar ama daha kalıcı bir güvence: yalnızca React 19, bileşik kompozisyon, token odaklı stil, yerleşik RTL ve zaman içinde eklemeli kalan özelleştirme.",
+    "description": "Intro paragraph of the value section on the landing page"
   }
 }

@@ -1,9 +1,10 @@
 import { useEffect, useState, type JSX } from 'react';
+import { translate } from '@docusaurus/Translate';
 
 import { Button, Field, Input, Select } from '@takeoff-ui/react-spar';
 import { SearchIconOutlinedRounded } from '@takeoff-icons/react/search';
 import type { IconGalleryCategory } from '@site/src/data/icons.generated';
-import { ICON_SIZES, ICON_STYLES, ICON_TYPES, PLACEHOLDER_COLOR, type IconStyle } from './constants';
+import { ICON_SIZES, PLACEHOLDER_COLOR, getIconStyles, getIconTypes, type IconStyle } from './constants';
 import styles from './styles.module.css';
 
 /**
@@ -60,12 +61,22 @@ export default function GalleryToolbar({
   const [colorDraft, setColorDraft] = useState(color ?? '');
   useEffect(() => setColorDraft(color ?? ''), [color]);
 
+  const all = translate({ id: 'icons.gallery.filter.all', message: 'All', description: 'Icon gallery category filter option that shows every category' });
+  const typeLabel = translate({ id: 'icons.gallery.filter.type', message: 'Type', description: 'Label of the icon type (corner shape) filter in the icon gallery' });
+  const sizeLabel = translate({ id: 'icons.gallery.filter.size', message: 'Size', description: 'Label of the icon size filter in the icon gallery' });
+  const iconStyleLabel = translate({ id: 'icons.gallery.filter.iconStyle', message: 'Icon style', description: 'Label of the outlined/filled switch in the icon gallery' });
+
   return (
     <div className={styles.toolbar}>
       <Field>
-        <Field.Label>Search</Field.Label>
+        <Field.Label>{translate({ id: 'icons.gallery.filter.search', message: 'Search', description: 'Label of the icon gallery search box' })}</Field.Label>
         <Input>
-          <Input.Field type="search" placeholder="Search icons" value={query} onChange={e => onQueryChange(e.target.value)} />
+          <Input.Field
+            type="search"
+            placeholder={translate({ id: 'icons.gallery.filter.searchPlaceholder', message: 'Search icons', description: 'Placeholder of the icon gallery search box' })}
+            value={query}
+            onChange={e => onQueryChange(e.target.value)}
+          />
           <Input.TrailingIcon>
             <SearchIconOutlinedRounded width={16} height={16} />
           </Input.TrailingIcon>
@@ -73,13 +84,13 @@ export default function GalleryToolbar({
       </Field>
 
       <Field>
-        <Field.Label>Category</Field.Label>
+        <Field.Label>{translate({ id: 'icons.gallery.filter.category', message: 'Category', description: 'Label of the icon category filter in the icon gallery' })}</Field.Label>
         <Select value={category} onChange={onCategoryChange}>
-          <Select.Trigger placeholder="All" />
+          <Select.Trigger placeholder={all} />
           <Select.Content>
             <Select.Viewport>
-              <Select.Item value="all" label="All">
-                All
+              <Select.Item value="all" label={all}>
+                {all}
               </Select.Item>
               {categories.map(cat => (
                 <Select.Item key={cat.id} value={cat.id} label={cat.label}>
@@ -92,12 +103,12 @@ export default function GalleryToolbar({
       </Field>
 
       <Field>
-        <Field.Label>Type</Field.Label>
+        <Field.Label>{typeLabel}</Field.Label>
         <Select value={type} onChange={onTypeChange}>
-          <Select.Trigger placeholder="Type" />
+          <Select.Trigger placeholder={typeLabel} />
           <Select.Content>
             <Select.Viewport>
-              {ICON_TYPES.map(t => (
+              {getIconTypes().map(t => (
                 <Select.Item key={t.value} value={t.value} label={t.label} disabled={!availableTypes.has(t.value)}>
                   {t.label}
                 </Select.Item>
@@ -108,9 +119,9 @@ export default function GalleryToolbar({
       </Field>
 
       <Field>
-        <Field.Label>Size</Field.Label>
+        <Field.Label>{sizeLabel}</Field.Label>
         <Select value={String(size)} onChange={value => onSizeChange(Number(value))}>
-          <Select.Trigger placeholder="Size" />
+          <Select.Trigger placeholder={sizeLabel} />
           <Select.Content>
             <Select.Viewport>
               {ICON_SIZES.map(s => (
@@ -130,7 +141,7 @@ export default function GalleryToolbar({
           schemes. Only a complete six-digit value commits, so the grid does not
           repaint mid-edit. */}
       <Field>
-        <Field.Label>Color</Field.Label>
+        <Field.Label>{translate({ id: 'icons.gallery.filter.color', message: 'Color', description: 'Label of the icon colour box in the icon gallery' })}</Field.Label>
         <Input>
           <Input.Field
             value={colorDraft}
@@ -151,9 +162,9 @@ export default function GalleryToolbar({
       {/* A span, not a <label>: a label may only name a single form control, and
           the group carries its own `aria-label` for the same reason as above. */}
       <Field>
-        <Field.Label as="span">Icon style</Field.Label>
-        <div className={styles.segmented} role="radiogroup" aria-label="Icon style">
-          {ICON_STYLES.map(s => (
+        <Field.Label as="span">{iconStyleLabel}</Field.Label>
+        <div className={styles.segmented} role="radiogroup" aria-label={iconStyleLabel}>
+          {getIconStyles().map(s => (
             <Button
               key={s.value}
               role="radio"
