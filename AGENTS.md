@@ -65,7 +65,7 @@ final verify
 - The wrapper may own behavior only in the cases listed under "When the wrapper
   may own behavior" in the contract (no behavior, third-party engine, domain
   state, state bridge over Spar, pending upstream).
-- takeoff-spar should stay thin.
+- react-spar should stay thin.
 - Do not expose full Spar props through public wrapper types.
 - Wrapper Props inherit Spar props **only** via `Pick<SparXxxProps, ...>` with a
   mandatory intent comment above naming what is EXCLUDED. Enforced by

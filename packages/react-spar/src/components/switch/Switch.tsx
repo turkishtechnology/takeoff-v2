@@ -16,7 +16,7 @@ export const Switch = <T extends ElementType = 'button'>(props: SwitchProps<T>) 
   // `data-required`, `data-invalid`, `data-focus`, `data-hover`, `data-active`
   // are NOT layered here — Spar's Switch already emits them on this element
   // with the same semantics, and duplication is exactly what
-  // `data-attribute-vocabulary.md` rule 7 forbids. takeoff-spar owns the
+  // `data-attribute-vocabulary.md` rule 7 forbids. react-spar owns the
   // Takeoff visual vocabulary only (`data-size`, `data-variant`).
   const { rootAttrs, rest } = composeRootAttrs<SwitchProps, SwitchSlot>(SwitchBase, props as SwitchProps<'button'>, theme, {
     stateAttrs: ({ size = DEFAULT_SIZE, variant = DEFAULT_VARIANT }) => ({

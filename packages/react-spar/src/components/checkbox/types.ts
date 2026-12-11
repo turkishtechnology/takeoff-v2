@@ -10,13 +10,13 @@ export type CheckboxSlot = 'root' | 'indicator' | 'icon';
  * Render props passed to the root `Checkbox` render-prop child. Re-exports
  * Spar's shape verbatim — `checked` is the tri-state `CheckedState` here.
  * Compound consumers should reach for `Checkbox.Indicator` instead so they
- * receive the takeoff-spar `boolean` + `indeterminate` split.
+ * receive the react-spar `boolean` + `indeterminate` split.
  */
 export type CheckboxRenderProps = UpstreamCheckboxRenderProps;
 
 /**
  * Render props passed to `Checkbox.Indicator` function-children. Exposes the
- * takeoff-spar split rather than Spar's tri-state, matching the example in
+ * react-spar split rather than Spar's tri-state, matching the example in
  * `packages/react-spar/docs/coding-standards.md`.
  */
 export interface CheckboxIndicatorRenderProps {
@@ -84,7 +84,7 @@ export type CheckboxProps<T extends ElementType = 'span'> = PolymorphicProps<
   T,
   CheckboxOwnProps &
     // Behavior surface owned by Spar. `checked` / `defaultChecked` / `onChange`
-    // / `indeterminate` are intentionally NOT picked here — takeoff-spar
+    // / `indeterminate` are intentionally NOT picked here — react-spar
     // narrows Spar's `CheckedState` tri-state to a `boolean` (matching Takeoff
     // Core vocabulary) and flattens `onChange` to a boolean; `indeterminate`
     // is redeclared with Spar's own `boolean` shape and passes straight

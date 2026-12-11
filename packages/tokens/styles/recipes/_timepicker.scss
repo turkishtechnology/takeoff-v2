@@ -1,7 +1,7 @@
 @use '../abstracts/mixins' as mixins;
 
 // ---------------------------------------------------------------------------
-// TimePicker recipe — shared style contract for the takeoff-spar TimePicker
+// TimePicker recipe — shared style contract for the react-spar TimePicker
 // compound. Two bodies pick the same time: `columns` stacks the units as spinning
 // columns, `dial` pairs two number fields with a dial.
 //

@@ -11,7 +11,7 @@ export type SwitchSlot = 'root' | 'indicator' | 'thumb';
  * Render props passed to the root `Switch` render-prop child. Re-exports
  * Spar's shape verbatim — consumers reading the state inside compound
  * children should use `Switch.Indicator` render-prop instead, which receives
- * the takeoff-spar split via context.
+ * the react-spar split via context.
  */
 export type SwitchRenderProps = UpstreamSwitchRenderProps;
 
@@ -64,8 +64,8 @@ export type SwitchProps<T extends ElementType = 'button'> = PolymorphicProps<
   T,
   SwitchOwnProps &
     // Behavior surface owned by Spar. `invalid` is intentionally NOT picked
-    // here — takeoff-spar exposes a plain `invalid` boolean (same name as
-    // Spar) declared in SwitchOwnProps so the JSDoc stays under takeoff-spar's
+    // here — react-spar exposes a plain `invalid` boolean (same name as
+    // Spar) declared in SwitchOwnProps so the JSDoc stays under react-spar's
     // authorial control. Like `disabled`/`readOnly`/`required`, it is passed
     // through untouched via `...sparProps` (no eager default) so Spar's
     // `invalid ?? fieldCtx?.invalid` Field inheritance stays intact.

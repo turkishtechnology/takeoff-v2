@@ -1,6 +1,6 @@
 // Design system shared mixins.
 //
-// Recipe convention (consumed by takeoff-spar today, takeoff-ui/core later):
+// Recipe convention (consumed by react-spar today, takeoff-ui/core later):
 //   - Slot identity uses class names (`.tk-foo-bar`).
 //   - State and variant flags use data-attributes (`[data-state='open']`,
 //     `[data-checked]`, `[data-type='card']`, `[data-size='base']`, ...).
