@@ -38,31 +38,17 @@ const CARDS: ValueCard[] = [
   },
   {
     index: '04',
-    label: 'TypeScript',
-    title: 'Types match the docs',
-    body: 'Props, slot names, and documented data-* hooks are typed from the same public surface these docs describe, so autocomplete reflects the contract instead of tribal knowledge.',
-    icon: (
-      <svg className={styles.inlineIcon} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="M7 10 L12 10" />
-        <path d="M9.5 10 L9.5 15" />
-        <path d="M14 10 C 14 10.5 14.5 11 15 11 L 16 11 C 16.5 11 17 11.5 17 12 L 17 13 C 17 13.5 16.5 14 16 14 L 14 14" />
-      </svg>
-    ),
+    label: 'Right-to-left',
+    title: 'RTL without extra props',
+    body: 'Give the provider a dir and layout, directional icons, and keyboard navigation mirror across every component, portalled overlays included. Every live example has an RTL switch.',
+    icon: <ArrowCodeIconOutlinedRounded />,
   },
   {
     index: '05',
-    label: 'React baseline',
-    title: 'One modern support target',
-    body: 'The library targets React 19 on purpose. Peer dependencies, examples, and documentation all align around the same baseline instead of splitting across legacy branches.',
-    icon: (
-      <svg className={styles.inlineIcon} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="12" cy="12" rx="10" ry="4" />
-        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
-        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
-        <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
-      </svg>
-    ),
+    label: 'AI assistants',
+    title: 'Generated guidance for your tools',
+    body: 'Copilot, Cursor, Claude, and other assistants get a generated component map and house rules, so they stop inventing props and follow the same contracts these docs describe.',
+    icon: <SparklesIconOutlinedRounded />,
   },
   {
     index: '06',
@@ -85,8 +71,8 @@ export default function ValueRow(): JSX.Element {
             </h2>
           </div>
           <p className={styles.headBody}>
-            The promise is not “everything for everyone.” It is a narrower, more durable guarantee: React 19 only, compound composition, token-driven styling, and customization
-            that stays additive over time.
+            The promise is not “everything for everyone.” It is a narrower, more durable guarantee: React 19 only, compound composition, token-driven styling, built-in RTL, and
+            customization that stays additive over time.
           </p>
         </div>
 

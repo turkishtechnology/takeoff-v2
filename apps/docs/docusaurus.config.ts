@@ -5,6 +5,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 import { themes as prismThemes } from 'prism-react-renderer';
 import reactSparPackage from '../../packages/react-spar/package.json';
 import sparPackage from '../../packages/spar/package.json';
+import tokensPackage from '../../packages/tokens/package.json';
 import tailwindPlugin from './plugins/tailwind';
 import headlessScopePlugin from './plugins/headless-scope';
 import packageChangelogsPlugin from './plugins/package-changelogs';
@@ -83,6 +84,7 @@ const config: Config = {
       react: reactSparPackage.version,
       headless: sparPackage.version,
       icons: iconsVersion,
+      tokens: tokensPackage.version,
     },
   },
   i18n: {
