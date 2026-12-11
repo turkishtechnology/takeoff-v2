@@ -1,0 +1,107 @@
+import { act, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
+import { axe } from 'vitest-axe';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+
+import { Editor } from './Editor';
+
+const content = (container: HTMLElement) => container.querySelector('.tk-editor-content .ProseMirror') as HTMLElement;
+
+// jsdom has no layout; ProseMirror asks for client rects when it scrolls the selection into view.
+beforeAll(() => {
+  const rects = () => Object.assign([], { item: () => null }) as unknown as DOMRectList;
+  const rect = () => ({ x: 0, y: 0, top: 0, left: 0, right: 0, bottom: 0, width: 0, height: 0, toJSON: () => ({}) }) as DOMRect;
+  Range.prototype.getClientRects = rects;
+  Range.prototype.getBoundingClientRect = rect;
+  Element.prototype.getClientRects = rects;
+});
+
+describe('Editor', () => {
+  it('has no axe violations', async () => {
+    const { container } = render(<Editor defaultValue="<p>a</p>" />);
+    await screen.findByRole('textbox');
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('renders initial HTML and forwards the root ref', async () => {
+    const ref = createRef<HTMLDivElement>();
+    const { container } = render(<Editor ref={ref} defaultValue="<p>Hello <strong>world</strong></p>" />);
+    await waitFor(() => expect(content(container)).toBeTruthy());
+    expect(content(container).innerHTML).toContain('<strong>world</strong>');
+    expect(ref.current).toHaveClass('tk-editor');
+  });
+
+  it('does not steal focus on mount', async () => {
+    render(<Editor defaultValue="<p>a</p>" />);
+    await screen.findByRole('textbox');
+    expect(document.body).toHaveFocus();
+  });
+
+  it('exposes a labelled textbox and a toolbar', async () => {
+    render(<Editor defaultValue="<p>a</p>" />);
+    expect(await screen.findByRole('textbox', { name: 'Rich text editor' })).toBeInTheDocument();
+    expect(screen.getByRole('toolbar', { name: 'Formatting' })).toBeInTheDocument();
+  });
+
+  it('lets every string be overridden', async () => {
+    render(<Editor defaultValue="<p>a</p>" labels={{ bold: 'Kalın', toolbar: 'Biçim', content: 'Metin' }} />);
+    expect(await screen.findByRole('button', { name: 'Kalın' })).toBeInTheDocument();
+    expect(screen.getByRole('toolbar', { name: 'Biçim' })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Metin' })).toBeInTheDocument();
+  });
+
+  it('hides the toolbar and blocks editing when readOnly', async () => {
+    const { container } = render(<Editor readOnly defaultValue="<p>a</p>" />);
+    await waitFor(() => expect(content(container)).toBeTruthy());
+    expect(screen.queryByRole('toolbar')).toBeNull();
+    expect(content(container)).toHaveAttribute('contenteditable', 'false');
+  });
+
+  it('reports HTML through onValueChange when a format is applied', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Editor defaultValue="<p>text</p>" onValueChange={onValueChange} />);
+    const box = await screen.findByRole('textbox');
+    await act(async () => {
+      box.focus();
+      document.getSelection()?.selectAllChildren(box);
+    });
+    await user.click(screen.getByRole('button', { name: 'Heading 1' }));
+    await waitFor(() => expect(onValueChange).toHaveBeenCalled());
+    expect(onValueChange.mock.lastCall?.[0]).toContain('<h1');
+  });
+
+  it('applies external value changes', async () => {
+    const { container, rerender } = render(<Editor value="<p>one</p>" />);
+    await waitFor(() => expect(content(container)).toBeTruthy());
+    rerender(<Editor value="<p>two</p>" />);
+    await waitFor(() => expect(content(container).textContent).toBe('two'));
+  });
+
+  it('edits HTML in source mode and drops unsupported markup on the way back', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const { container } = render(<Editor defaultValue="<p>a</p>" onValueChange={onValueChange} />);
+    await screen.findByRole('textbox');
+    await user.click(screen.getByRole('button', { name: 'HTML source' }));
+    const area = screen.getByRole('textbox', { name: 'HTML source code' });
+    expect(area).toHaveValue('<p>a</p>');
+    await user.clear(area);
+    await user.click(area);
+    await user.paste('<p>b<script>alert(1)</script></p><h2 onclick="x()">c</h2>');
+    await user.click(screen.getByRole('button', { name: 'HTML source' }));
+    await waitFor(() => expect(content(container)).toBeTruthy());
+    const html = content(container).innerHTML;
+    expect(html).toContain('<h2');
+    expect(html).not.toContain('script');
+    expect(html).not.toContain('onclick');
+    expect(onValueChange.mock.lastCall?.[0]).not.toContain('script');
+  });
+
+  it('can hide the source button', async () => {
+    render(<Editor hideSource defaultValue="<p>a</p>" />);
+    await screen.findByRole('toolbar');
+    expect(screen.queryByRole('button', { name: 'HTML source' })).toBeNull();
+  });
+});

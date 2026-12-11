@@ -1,0 +1,45 @@
+/**
+ * API table source-of-truth for the Editor docs page.
+ *
+ * Picked up by `apps/docs/scripts/generate-api-mdx.mjs`, which rewrites the
+ * sibling `editor.mdx` page whenever this file or
+ * `packages/react-spar/src/components/editor/types.ts` changes.
+ */
+
+const editorTypesFile = 'packages/react-spar/src/components/editor/types.ts';
+
+const dataSlot = slot => ({
+  attribute: `data-slot="${slot}"`,
+  appliedWhen: 'Always',
+  purpose: `Stable selector for the ${slot} slot.`,
+});
+
+export default {
+  components: [
+    {
+      sourceFile: editorTypesFile,
+      typeName: 'EditorProps',
+      displayName: 'Editor',
+      headingBase: 'editor',
+      appendPropNames: ['className'],
+      skipPropNames: ['ref'],
+      propOverrides: {
+        className: {
+          type: 'string',
+          description: 'Appends custom classes to the root slot.',
+        },
+      },
+      dataAttributes: [
+        dataSlot('root'),
+        { attribute: 'data-readonly', appliedWhen: 'readOnly is set', purpose: 'Marks a read-only editor (toolbar hidden).' },
+        dataSlot('toolbar'),
+        dataSlot('toolbarGroup'),
+        dataSlot('toolbarButton'),
+        dataSlot('urlBar'),
+        dataSlot('urlInput'),
+        dataSlot('content'),
+        dataSlot('source'),
+      ],
+    },
+  ],
+};

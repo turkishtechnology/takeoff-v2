@@ -4,7 +4,7 @@
     "path": "dist/index.mjs",
     "import": "*",
     "gzip": true,
-    "limit": "233 kB"
+    "limit": "380 kB"
   },
   {
     "name": "react-spar ESM (Button only)",
@@ -21,9 +21,16 @@
     "limit": "62 kB"
   },
   {
+    "name": "react-spar ESM (Editor only)",
+    "path": "dist/index.mjs",
+    "import": "{ Editor }",
+    "gzip": true,
+    "limit": "150 kB"
+  },
+  {
     "name": "react-spar CJS (whole entry)",
     "path": "dist/index.cjs",
     "gzip": true,
-    "limit": "280 kB"
+    "limit": "455 kB"
   }
 ]

@@ -22,6 +22,7 @@ export * from './dialog';
 export * from './divider';
 export * from './drawer';
 export * from './dropdown';
+export * from './editor';
 export * from './empty-state';
 export * from './field';
 export * from './flight-loader';

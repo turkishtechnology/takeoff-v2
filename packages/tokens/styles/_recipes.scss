@@ -62,6 +62,7 @@
 @use 'recipes/chat';
 @use 'recipes/upload';
 @use 'recipes/color-picker';
+@use 'recipes/editor';
 
 @include currency-input.styles;
 @include phone-input.styles;
@@ -124,3 +125,4 @@
 @include chat.styles;
 @include upload.styles;
 @include color-picker.styles;
+@include editor.styles;
