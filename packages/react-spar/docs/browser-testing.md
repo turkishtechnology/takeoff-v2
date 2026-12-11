@@ -50,5 +50,8 @@ pnpm --filter @takeoff-ui/react-spar test:browser
 If your Playwright browser cache does not match the installed Playwright
 version, point `PW_CHROMIUM_PATH` at any Chromium binary.
 
+Screenshot comparison of rendered components (light, dark, RTL) is a separate
+layer: see [visual-regression.md](./visual-regression.md).
+
 CI runs this as the `Browser tests` job, part of the required `ci` check. A
 failure uploads screenshots as the `browser-test-screenshots` artifact.

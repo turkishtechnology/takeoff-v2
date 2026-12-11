@@ -52,6 +52,8 @@
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
     "test:browser": "vitest run --config vitest.browser.config.ts",
+    "test:visual": "vitest run --config vitest.visual.config.ts",
+    "test:visual:update": "vitest run --config vitest.visual.config.ts --update",
     "generate": "node ./scripts/generate-component.mjs",
     "lint:spar-pick": "node ./scripts/check-spar-pick.mjs",
     "prepack": "tsup",
