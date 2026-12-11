@@ -1,5 +1,29 @@
 # @takeoff-design/tokens
 
+## 0.10.1
+
+### Patch Changes
+
+- [#414](https://github.com/turkishtechnology/takeoff-v2/pull/414)
+  [`11da28d`](https://github.com/turkishtechnology/takeoff-v2/commit/11da28db1a208047319004ccc697e1194c96dd96)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Declare the TK Text
+  and TK Display font files under the family names the tokens use.
+  `variables.css` sets `--family-body: 'TK Text'` and
+  `--family-title: 'TK DISPLAY'` (from Figma), but `fonts.css` only declared
+  `tk-text` and `tk-display`, so the shipped fonts applied only when `fonts.css`
+  loaded after `variables.css`. Now they apply in either order. No visible
+  change for apps that import `theme.css`; apps that import `variables.css` and
+  `fonts.css` separately, in that order or alone, get the TK fonts instead of
+  the system fallback.
+
+- [#396](https://github.com/turkishtechnology/takeoff-v2/pull/396)
+  [`8f5ecc2`](https://github.com/turkishtechnology/takeoff-v2/commit/8f5ecc20c5736f9699081d23c6512aa4e1dc81de)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - License and package
+  metadata aligned across all packages: `@turkish-technology/spar` now declares
+  Apache-2.0 (its `LICENSE` file already contained the Apache-2.0 text; versions
+  published earlier with `"license": "MIT"` stay MIT). `homepage`, `bugs` and
+  `author` are now identical in every package.
+
 ## 0.10.0
 
 ### Minor Changes
