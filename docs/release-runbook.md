@@ -200,6 +200,13 @@ Snapshot publishes to the `next` dist-tag don't get a docs entry. They are for
 internal validation only. The narrative entry is written when the stable
 `latest` publish lands.
 
+To publish one: Actions → **Release** → _Run workflow_, choose the branch. The
+`snapshot` job needs pending changesets on that branch. It versions them as
+`<version>-next-<sha>` in the runner only (nothing is committed), builds, and
+runs `changeset publish --tag next`. A guard step aborts if any changed version
+is not `-next-`, so a real version number can never be published this way.
+Install with `pnpm add @takeoff-ui/react-spar@next`.
+
 ### The release goes wrong
 
 If a stable publish gets stuck in a half-shipped state (e.g. `latest` points to
