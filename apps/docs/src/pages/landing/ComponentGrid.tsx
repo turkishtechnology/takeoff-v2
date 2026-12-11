@@ -152,7 +152,7 @@ export default function ComponentGrid(): JSX.Element {
             <em>shipped with the full contract.</em>
           </h2>
           <p className={styles.lede}>
-            Every preview below is the real component, rendered live from <code>@takeoff-ui/react-spar</code> — Button, Input, Badge, Switch, and the TanStack-backed Table.
+            Every preview below is the real component, rendered live from <code>@takeoff-ui/react-spar</code> — Button, Input, Badge, Switch, and the TanStack-backed Table.{' '}
             {componentCount} components are documented, each with examples and API coverage.
           </p>
         </div>
