@@ -38,6 +38,32 @@ push to `develop`. The production publish never deletes `next/`.
    and `DOCS_NEXT_URL` (`PreviewSiteUrl`). The workflow is skipped until the
    first one is set.
 
+### Pull request previews (needs the develop preview)
+
+With `preview` set, every pull request from this repository that touches the
+docs or `packages/` is also published at `<preview host>/pr/<number>/` (e.g.
+`https://next.v2.takeoffui.com/pr/123/`) and gets a comment with the link. It
+uses the same distribution and bucket as the develop preview, under the
+`next/pr/<number>/` prefix, so there is no extra certificate, DNS record or
+distribution. `deploy-docs-pr.yml` builds and uploads on every push to the pull
+request, `docs-pr-cleanup.yml` deletes it when the pull request closes, and a
+bucket lifecycle rule expires anything left under `next/pr/` after 30 days.
+
+Who can publish: a second IAM role, `PrPreviewRole`, trusts the OIDC subject
+`repo:<repository>:pull_request`. It can only write under `next/pr/` and
+invalidate the preview distribution; it cannot touch production, the develop
+preview or the stack. `DeployRole` (production, `develop` only) is unchanged.
+Fork pull requests get no preview: GitHub gives them no OIDC token. Anyone who
+can push a branch to this repository can change the workflow on their branch, so
+treat the role's permissions, not the workflow, as the boundary: the worst a
+branch can do is write or delete other pull requests' previews.
+
+After the stack is deployed, set the repository variable
+`DOCS_PR_PREVIEW_ROLE_ARN` (output `PrPreviewRoleArn`); the workflows are
+skipped until it exists. `AWS_REGION`, `DOCS_BUCKET`,
+`DOCS_NEXT_DISTRIBUTION_ID` and `DOCS_NEXT_URL` are the ones the develop preview
+already uses.
+
 ### Moving an existing stack off `main`
 
 Stacks deployed before the docs deploy moved to the Release workflow trust

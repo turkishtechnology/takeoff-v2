@@ -1,10 +1,12 @@
 import Translate from '@docusaurus/Translate';
 import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import { useColorMode } from '@docusaurus/theme-common';
 
 export default function Theming() {
   const { colorMode } = useColorMode();
   const color = colorMode === 'light' ? 'black' : 'white';
+  const designExampleSrc = useBaseUrl(color === 'white' ? '/img/headless/design-example-dark.png' : '/img/headless/design-example.png');
   return (
     <div className="theming-container">
       <div className="theming-content">
@@ -43,7 +45,7 @@ export default function Theming() {
         </Link>
       </div>
       <div className="theming-image">
-        <img src={color === 'white' ? '/img/headless/design-example-dark.png' : '/img/headless/design-example.png'} alt="Design example"></img>
+        <img src={designExampleSrc} alt="Design example"></img>
       </div>
     </div>
   );

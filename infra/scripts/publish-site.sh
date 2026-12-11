@@ -16,9 +16,11 @@ BUILD_DIR="${1:-apps/docs/build}"
 PREFIX="${DOCS_PREFIX:-}"
 case "$PREFIX" in ""|next) ;; *) echo "✖ DOCS_PREFIX must be empty or 'next' (got '$PREFIX')" >&2; exit 1 ;; esac
 DEST="s3://$DOCS_BUCKET${PREFIX:+/$PREFIX}"
-# At the root, --delete must not remove the preview prefix.
+# --delete must not remove what lives below the prefix: the develop preview under the root,
+# pull request previews (publish-pr-preview.sh) under `next/`.
 ROOT_EXCLUDE=()
 [ -z "$PREFIX" ] && ROOT_EXCLUDE=(--exclude 'next/*')
+[ "$PREFIX" = next ] && ROOT_EXCLUDE=(--exclude 'pr/*')
 
 for file in index.html 404.html; do
   [ -f "$BUILD_DIR/$file" ] || { echo "✖ $BUILD_DIR/$file missing: build the docs first (pnpm --filter docs build)" >&2; exit 1; }

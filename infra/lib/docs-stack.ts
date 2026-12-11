@@ -12,6 +12,12 @@ const GITHUB_OIDC_HOST = 'token.actions.githubusercontent.com';
 /** Prefix of the `develop` preview inside the site bucket (scripts/publish-site.sh DOCS_PREFIX). */
 export const PREVIEW_PREFIX = 'next';
 
+/** Per-pull-request previews live under `next/pr/<number>/`, i.e. at `/pr/<number>/` on the preview host. */
+export const PR_PREVIEW_PREFIX = `${PREVIEW_PREFIX}/pr`;
+
+/** Days before an untouched pull request preview is expired (safety net; the workflow deletes it on close). */
+export const PR_PREVIEW_EXPIRY_DAYS = 30;
+
 /**
  * Docusaurus writes every route as `<route>/index.html` and links to it without the
  * trailing slash. S3 has no directory index, so map both `/x` and `/x/` to `/x/index.html`.
@@ -73,6 +79,18 @@ export class DocsStack extends cdk.Stack {
       encryption: s3.BucketEncryption.S3_MANAGED,
       enforceSSL: true,
       objectOwnership: s3.ObjectOwnership.BUCKET_OWNER_ENFORCED,
+      // Safety net for pull request previews whose cleanup run never happened. Scoped to the
+      // PR prefix: production and the develop preview are never expired.
+      lifecycleRules: config.preview
+        ? [
+            {
+              id: 'ExpirePullRequestPreviews',
+              prefix: `${PR_PREVIEW_PREFIX}/`,
+              expiration: cdk.Duration.days(PR_PREVIEW_EXPIRY_DAYS),
+              abortIncompleteMultipartUploadAfter: cdk.Duration.days(1),
+            },
+          ]
+        : undefined,
     });
 
     const rewrite = new cloudfront.Function(this, 'IndexRewrite', {
@@ -230,6 +248,44 @@ export class DocsStack extends cdk.Stack {
         maxSessionDuration: cdk.Duration.hours(1),
       });
       new cdk.CfnOutput(this, 'DeployRoleArn', { value: role.roleArn });
+
+      // Pull request previews. A pull_request run can be started by anyone who can push a
+      // branch, and the workflow it runs is the one on that branch, so this role gets far
+      // less than DeployRole: it can only write under `next/pr/` and only invalidate the
+      // preview distribution. It cannot touch production, the develop preview or the stack.
+      // Fork pull requests never get an OIDC token from GitHub, so they cannot assume it.
+      if (previewDistribution) {
+        const prPolicy = new iam.ManagedPolicy(this, 'PrPreviewPolicy', {
+          description: 'Upload and remove pull request docs previews under next/pr/',
+          statements: [
+            new iam.PolicyStatement({
+              actions: ['s3:ListBucket'],
+              resources: [bucket.bucketArn],
+              conditions: { StringLike: { 's3:prefix': [`${PR_PREVIEW_PREFIX}/*`] } },
+            }),
+            new iam.PolicyStatement({
+              actions: ['s3:GetObject', 's3:PutObject', 's3:DeleteObject'],
+              resources: [bucket.arnForObjects(`${PR_PREVIEW_PREFIX}/*`)],
+            }),
+            new iam.PolicyStatement({
+              actions: ['cloudfront:CreateInvalidation', 'cloudfront:GetInvalidation'],
+              resources: [previewDistribution.distributionArn],
+            }),
+          ],
+        });
+        const prRole = new iam.Role(this, 'PrPreviewRole', {
+          description: `GitHub Actions pull request docs previews (${repository}, pull_request events)`,
+          assumedBy: new iam.WebIdentityPrincipal(providerArn, {
+            StringEquals: {
+              [`${GITHUB_OIDC_HOST}:aud`]: 'sts.amazonaws.com',
+              [`${GITHUB_OIDC_HOST}:sub`]: `repo:${repository}:pull_request`,
+            },
+          }),
+          managedPolicies: [prPolicy],
+          maxSessionDuration: cdk.Duration.hours(1),
+        });
+        new cdk.CfnOutput(this, 'PrPreviewRoleArn', { value: prRole.roleArn });
+      }
     }
 
     new cdk.CfnOutput(this, 'SiteUrl', {

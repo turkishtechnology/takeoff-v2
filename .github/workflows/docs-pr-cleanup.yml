@@ -1,0 +1,59 @@
+name: Docs preview cleanup
+
+# Removes the docs preview of a pull request when it is closed or merged.
+# See deploy-docs-pr.yml for the security model. This workflow checks nothing out (a merge
+# ref may no longer exist for a closed pull request) and only runs two AWS commands against
+# next/pr/<number>/. S3 also expires anything under next/pr/ after 30 days as a safety net.
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-pr-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: >-
+      vars.DOCS_PR_PREVIEW_ROLE_ARN != ''
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    steps:
+      - name: AWS credentials (PrPreviewRole, OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ vars.DOCS_PR_PREVIEW_ROLE_ARN }}
+          role-session-name: docs-pr-cleanup-${{ github.event.pull_request.number }}-${{ github.run_id }}
+
+      - name: Remove the preview and invalidate
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          DOCS_BUCKET: ${{ vars.DOCS_BUCKET }}
+          DOCS_DISTRIBUTION_ID: ${{ vars.DOCS_NEXT_DISTRIBUTION_ID }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]{0,8}$ ]]
+          aws s3 rm "s3://$DOCS_BUCKET/next/pr/$PR_NUMBER/" --recursive --only-show-errors
+          aws cloudfront create-invalidation --distribution-id "$DOCS_DISTRIBUTION_ID" \
+            --paths "/pr/$PR_NUMBER/*" --query 'Invalidation.Id' --output text
+
+      - name: Update the preview comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments?per_page=100" \
+            --jq '[.[] | select(.body | startswith("<!-- docs-pr-preview -->"))][0].id // empty')
+          [ -n "$id" ] || exit 0
+          printf '%s\n\n%s\n' '<!-- docs-pr-preview -->' '**Docs preview:** removed (pull request closed).' > "$RUNNER_TEMP/preview.md"
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/preview.md" > /dev/null

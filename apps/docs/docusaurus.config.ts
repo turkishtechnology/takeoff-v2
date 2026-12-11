@@ -62,7 +62,8 @@ const config: Config = {
   // The AWS deploy (deploy-docs.yml) sets DOCS_SITE_URL so canonical links and the
   // sitemap name the host the build is served from.
   url: process.env.DOCS_SITE_URL || 'https://v2.takeoffui.com',
-  baseUrl: '/',
+  // A per-PR preview (deploy-docs-pr.yml) is served from a sub-path, e.g. /pr/123/.
+  baseUrl: process.env.DOCS_BASE_URL || '/',
   // The develop preview (next.*) sets DOCS_NOINDEX so it adds <meta name="robots" content="noindex">
   // next to the X-Robots-Tag header CloudFront sends.
   noIndex: process.env.DOCS_NOINDEX === 'true',
