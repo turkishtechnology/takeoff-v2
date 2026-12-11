@@ -31,6 +31,40 @@ versioning and publishing.
    caused snapshot versions to overwrite stable ones. We'll bring it back once
    the prereleaseTemplate config is verified.)
 
+## Verify before you push
+
+```bash
+pnpm verify        # what CI runs: lint, generated files, types, tests, build
+pnpm verify:full   # also browser tests (needs Chromium) and bundle size limits
+```
+
+`pnpm verify` keeps going after a failure and prints a summary, so you see every
+red step in one run. Useful flags: `--bail` (stop at the first failure),
+`--only lint,test`, `--skip build`, `--list`. It does not run the markdown link
+check (`links` job); run `lychee` if you touched many links. A guard inside the
+script fails when `ci.yml` gains a `pnpm` command it does not run, so the two
+cannot drift apart (`pnpm verify --check-ci` runs only that guard).
+
+## Keep PRs small: split Spar and react-spar
+
+A component PR that adds both a Spar primitive and its `react-spar` wrapper is
+hard to review: two layers, two sets of rules (Spar owns behaviour, `react-spar`
+stays a thin wrapper). Split by layer:
+
+1. **Spar PR first** (`packages/spar`): the primitive, its tests and its docs.
+   Add a changeset for `@turkish-technology/spar`.
+2. **react-spar PR second** (`packages/react-spar`): the wrapper, contract,
+   skill, docs page and tests, on top of the merged Spar change. Add a changeset
+   for `@takeoff-ui/react-spar`.
+
+Open the react-spar PR as a draft stacked on the Spar branch if you want to work
+in parallel, and retarget it to `develop` once the Spar PR merges.
+
+Exceptions, where one PR is fine: a Spar fix of a few lines that the wrapper
+needs (say so in the description), or a change that touches only one layer. When
+a PR is large for another reason (a new component with many parts), split it by
+part before asking for review.
+
 ## Bump level guide
 
 | Change                                                                                    | Level   |
