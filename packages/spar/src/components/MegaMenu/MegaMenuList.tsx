@@ -1,4 +1,5 @@
 import type { ElementType, KeyboardEvent } from 'react';
+import { toLtrArrowKey } from '@/utils';
 import { useMegaMenuContext } from './hooks';
 import { NAV_ATTRIBUTE } from './focus';
 import type { MegaMenuListProps } from './types';
@@ -19,7 +20,9 @@ export const MegaMenuList = <T extends ElementType = 'ul'>({ as, onKeyDown, chil
       return;
     }
     const [previousKey, nextKey] = orientation === 'horizontal' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
-    if (![previousKey, nextKey, 'Home', 'End'].includes(event.key)) {
+    // Read after the cheap bail-outs: resolving the direction costs a style read.
+    const key = toLtrArrowKey(event.key, event.currentTarget);
+    if (![previousKey, nextKey, 'Home', 'End'].includes(key)) {
       return;
     }
     const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(`[${NAV_ATTRIBUTE}]`)).filter(
@@ -30,12 +33,12 @@ export const MegaMenuList = <T extends ElementType = 'ul'>({ as, onKeyDown, chil
     }
     const index = controls.indexOf(target);
     let next: HTMLElement | undefined;
-    if (event.key === 'Home') {
+    if (key === 'Home') {
       next = controls[0];
-    } else if (event.key === 'End') {
+    } else if (key === 'End') {
       next = controls[controls.length - 1];
     } else {
-      const step = event.key === nextKey ? 1 : -1;
+      const step = key === nextKey ? 1 : -1;
       next = controls[(index + step + controls.length) % controls.length];
     }
     event.preventDefault();

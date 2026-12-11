@@ -1,7 +1,7 @@
 import { flexRender, type Cell } from '@tanstack/react-table';
 
 import { useTableContext } from './context';
-import { resolveCellWidth, resolveStickyCell } from './helpers';
+import { resolveCellWidth, resolveStickyCell } from './layout';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyCell = Cell<any, unknown>;

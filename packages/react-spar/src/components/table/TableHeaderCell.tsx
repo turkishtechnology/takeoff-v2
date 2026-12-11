@@ -5,7 +5,7 @@ import { ArrowTopIconOutlinedRounded } from '@takeoff-icons/react/arrow-top';
 import { SwapIconOutlinedRounded } from '@takeoff-icons/react/swap';
 
 import { useTableContext } from './context';
-import { getDraftWidth, resolveCellWidth, resolveStickyCell } from './helpers';
+import { getDraftWidth, resolveCellWidth, resolveStickyCell } from './layout';
 import { TableColumnFilter } from './TableColumnFilter';
 import { TableResizeHandle } from './TableResizeHandle';
 
@@ -33,11 +33,16 @@ export const TableHeaderCell = ({ header }: { header: AnyHeader }) => {
   // A later move of a drag draws this cell's width from the live draft, so
   // only the cells it changes re-render.
   const liveDraft = columnResizing?.liveDraft;
-  const liveWidth = useSyncExternalStore(liveDraft?.subscribe ?? subscribeNothing, () => {
-    const live = liveDraft?.get();
-    // The absorber stays auto even when a width is stored for it.
-    return live && column.id !== absorberColumnId ? getDraftWidth(live.draft, column.id) : undefined;
-  });
+  const liveWidth = useSyncExternalStore(
+    liveDraft?.subscribe ?? subscribeNothing,
+    () => {
+      const live = liveDraft?.get();
+      // The absorber stays auto even when a width is stored for it.
+      return live && column.id !== absorberColumnId ? getDraftWidth(live.draft, column.id) : undefined;
+    },
+    // A live draft only exists during a pointer drag, so the server snapshot is always empty.
+    () => undefined,
+  );
   const registerHeaderCell = columnResizing?.registerHeaderCell;
   const headerCellRef = useCallback((element: HTMLTableCellElement | null) => registerHeaderCell?.(column.id, element), [registerHeaderCell, column.id]);
 

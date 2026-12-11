@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "actions",
-  "summary": "Picking a number or a range from a continuous scale."
+  "summary": "Picking a number or a range from a continuous scale.",
+  "since": "0.3.0"
 }

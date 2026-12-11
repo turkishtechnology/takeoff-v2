@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "feedback",
-  "summary": "Reserving layout while content is loading."
+  "summary": "Reserving layout while content is loading.",
+  "since": "0.3.0"
 }

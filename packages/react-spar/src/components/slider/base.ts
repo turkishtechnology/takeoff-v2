@@ -2,17 +2,11 @@ import { createComponentBase } from '../../core';
 
 import type { SliderProps, SliderRangeProps, SliderThumbProps, SliderTicksProps, SliderTrackProps, SliderValueProps } from './types';
 
-// @archetype react-enhancement — Spar ships no Slider primitive (same
-// no-upstream situation as Progress/Table/Stepper). The wrapper therefore owns
-// what would normally be Spar's slice: controlled/uncontrolled reconciliation,
-// the step/clamp math, the keyboard surface, pointer dragging, and the
-// role="slider" ARIA wiring. Takeoff Core's `tk-slider` only implements
-// pointer dragging, so the keyboard and ARIA surfaces are authored here rather
-// than ported.
-//
-// If a Spar Slider primitive lands upstream, these parts must migrate to
-// Inherited in the same release and the behavior above must move to Spar
-// (composition-archetype rule 3 / the upstream-first rule).
+// @archetype inherited — wraps SparSlider. Spar owns controlled/uncontrolled
+// reconciliation, the step/clamp math, the keyboard surface, pointer
+// dragging, thumb crossing, the Field wiring, the range role="group" and the
+// hidden form inputs. Takeoff Core's `tk-slider` only implements pointer
+// dragging, so the keyboard and ARIA surfaces were authored for v2.
 //
 // The root is the layout wrapper and state owner; each thumb is its own a11y
 // owner (Root/Track/Range/Thumb anatomy, as in Base UI / Radix / Ark). It
@@ -30,7 +24,7 @@ export const SliderBase = createComponentBase<SliderProps, 'root'>({
   classes: { root: 'tk-slider' },
 });
 
-// @archetype react-enhancement — no upstream part; the rail the thumbs travel
+// @archetype inherited — wraps SparSliderTrack, the rail the thumbs travel
 // along and the press-to-seek interaction owner.
 export const SliderTrackBase = createComponentBase<SliderTrackProps, 'root'>({
   name: 'SliderTrack',
@@ -47,8 +41,9 @@ export const SliderRangeBase = createComponentBase<SliderRangeProps, 'root'>({
   classes: { root: 'tk-slider-range' },
 });
 
-// @archetype react-enhancement — no upstream part. The handle is the
-// role="slider" a11y owner; the `tooltip` slot is the default value bubble, a
+// @archetype inherited — root wraps SparSliderThumb, the role="slider" a11y
+// owner (keyboard, pointer grab, ARIA value surface). The `tooltip` and
+// `arrow` slots are react-enhancement: the `tooltip` slot is the default value bubble, a
 // CSS-positioned node parented to the handle (NOT the Tooltip component — a
 // floating overlay would observe the moving/resizing bubble with a
 // ResizeObserver, lagging the drag and tripping the browser's benign

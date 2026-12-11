@@ -348,7 +348,8 @@ $sizes: small, base, large;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 8px 0 8px 16px;
+  padding-block: 8px;
+  padding-inline: 16px 0;
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -372,5 +373,64 @@ $sizes: small, base, large;
     align-items: center;
     gap: 4px;
     padding: 12px 8px 20px;
+  }
+}
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 300. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  // The default collapse / expand chevron points along the reading direction:
+  // the sidebar sits at the inline start, which is the right edge in RTL.
+  .tk-sidebar-trigger:dir(rtl) .tk-button-content svg {
+    transform: scaleX(-1);
+  }
+
+  .tk-sidebar {
+    @include sidebar;
+  }
+
+  .tk-sidebar-header {
+    @include sidebar-header;
+  }
+
+  .tk-sidebar-search {
+    @include sidebar-search;
+  }
+
+  .tk-sidebar-content {
+    @include sidebar-content;
+  }
+
+  .tk-sidebar-group {
+    @include sidebar-group;
+  }
+
+  .tk-sidebar-group-label {
+    @include sidebar-group-label;
+  }
+
+  .tk-sidebar-item {
+    @include sidebar-item;
+  }
+
+  .tk-sidebar-submenu {
+    @include sidebar-submenu;
+  }
+
+  .tk-sidebar-submenu-trigger {
+    @include sidebar-submenu-trigger;
+  }
+
+  .tk-sidebar-submenu-content {
+    @include sidebar-submenu-content;
+  }
+
+  .tk-sidebar-footer {
+    @include sidebar-footer;
   }
 }

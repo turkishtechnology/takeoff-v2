@@ -1,6 +1,6 @@
 import type { ElementType } from 'react';
 import { ChevronRightIconOutlinedRounded } from '@takeoff-icons/react/chevron-right';
-import { MegaMenuTab as SparMegaMenuTab, type MegaMenuTabProps as SparMegaMenuTabProps } from '@turkish-technology/spar';
+import { MegaMenuTab as SparMegaMenuTab } from '@turkish-technology/spar';
 
 import { useSlots, composeRootAttrs, isRenderableNode } from '../../core';
 import { useComponentTheme } from '../../provider';
@@ -21,7 +21,7 @@ export const MegaMenuTab = <T extends ElementType = 'button'>(props: MegaMenuTab
   const { startContent, children, ref, ...sparProps } = rest;
 
   return (
-    <SparMegaMenuTab {...(sparProps as unknown as SparMegaMenuTabProps<'button'>)} ref={ref} {...rootAttrs}>
+    <SparMegaMenuTab {...sparProps} ref={ref} {...rootAttrs}>
       {isRenderableNode(startContent) && (
         <span {...slot('content')} aria-hidden="true">
           {startContent}

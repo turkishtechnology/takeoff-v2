@@ -9,3 +9,4 @@ export { createDateMask, dateBlocks } from './mask-date';
 export { createNumberMask, groupDigits } from './mask-number';
 export { createTimeMask, timeBlocks } from './mask-time';
 export { DONE, FAILED, MORE, createIncrementalMatcher, stripAnchors, type IncrementalMatcher, type MatchState, type MatcherCompileResult } from './regex-mask';
+export { isRtl, toLtrArrowKey } from './direction';

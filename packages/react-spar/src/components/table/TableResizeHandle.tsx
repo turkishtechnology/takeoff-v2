@@ -5,7 +5,7 @@ import { formatLabel } from '../../utils';
 
 import { useTableContext, type TableGrowPlan } from './context';
 import { RESIZE_DRAG_THRESHOLD, RESIZE_KEYBOARD_STEP, RESIZE_KEYBOARD_STEP_LARGE } from './defaults';
-import { clampColumnWidth, getColumnResizeBounds, resolveGrowth, type ResolvedGrowth } from './helpers';
+import { clampColumnWidth, getColumnResizeBounds, resolveGrowth, type ResolvedGrowth } from './layout';
 import type { TableColumnFilter, TableColumnSizing } from './types';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

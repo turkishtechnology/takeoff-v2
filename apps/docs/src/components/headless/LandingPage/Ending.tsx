@@ -14,7 +14,7 @@ export default function Ending() {
         </div>
       </div>
       <div>
-        <img src={backgroundSrc} />
+        <img src={backgroundSrc} alt="" />
       </div>
     </div>
   );

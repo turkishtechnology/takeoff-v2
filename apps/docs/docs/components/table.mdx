@@ -657,11 +657,14 @@ mount.
 ## Sticky columns & header
 
 Pin columns to the left or right edge with `sticky: 'left' | 'right'` on a
-column def. Add `stickyHeader` to also pin the header row during vertical
-scroll. Pass `maxHeight` to the viewport via `slotProps.tableViewport` to enable
-vertical scroll — sticky header only activates when the viewport itself scrolls,
-not a parent container. The example below constrains the wrapper to `720px` wide
-and the viewport to `280px` tall so both axes scroll.
+column def. In a table that also renders
+[right-to-left](../foundations/right-to-left.md), use `sticky: 'start' | 'end'`
+instead: `start` is the edge the first column sits at, in either direction. Add
+`stickyHeader` to also pin the header row during vertical scroll. Pass
+`maxHeight` to the viewport via `slotProps.tableViewport` to enable vertical
+scroll — sticky header only activates when the viewport itself scrolls, not a
+parent container. The example below constrains the wrapper to `720px` wide and
+the viewport to `280px` tall so both axes scroll.
 
 <LiveCode
   code={stickyDemo}

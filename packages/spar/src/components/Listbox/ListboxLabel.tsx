@@ -1,6 +1,6 @@
 import type { ElementType } from 'react';
 import { useListboxContext } from './hooks';
-import { useIsomorphicLayoutEffect } from './utils';
+import { useIsomorphicLayoutEffect } from '@/hooks/useIsomorphicLayoutEffect';
 import type { ListboxLabelProps } from './types';
 
 /**

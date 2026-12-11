@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "content",
-  "summary": "Grouping related content, summaries, and actions."
+  "summary": "Grouping related content, summaries, and actions.",
+  "since": "0.2.0"
 }

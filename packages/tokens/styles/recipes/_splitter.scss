@@ -90,7 +90,7 @@ $button-size: 24px;
 
     &::before {
       inset-block: $line-inset;
-      inset-inline-start: 50%;
+      left: 50%;
       width: var(--tk-splitter-line-width);
       transform: translateX(-50%);
     }
@@ -272,5 +272,38 @@ $button-size: 24px;
     &[data-direction='end'] {
       top: calc(50% + var(--tk-splitter-button-offset) - #{$button-size} / 2);
     }
+  }
+}
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 310. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-splitter {
+    @include splitter;
+  }
+
+  .tk-splitter-panel {
+    @include splitter-panel;
+  }
+
+  .tk-splitter-handle {
+    @include splitter-handle;
+  }
+
+  .tk-splitter-handle-separator {
+    @include splitter-handle-separator;
+  }
+
+  .tk-splitter-handle-thumb {
+    @include splitter-handle-thumb;
+  }
+
+  .tk-splitter-handle-collapse-button {
+    @include splitter-handle-collapse-button;
   }
 }

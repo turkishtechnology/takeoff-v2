@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { useControllableState } from './useControllableState';
+import { useControllableState } from '../useControllableState';
 
 interface HookProps<T> {
   value?: T;

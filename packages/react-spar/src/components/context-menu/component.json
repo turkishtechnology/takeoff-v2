@@ -2,5 +2,6 @@
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "navigation",
   "summary": "Offering actions on right-click or long-press, at the pointer.",
+  "since": "0.8.0",
   "skillHint": "right-click / long-press menu at the pointer"
 }

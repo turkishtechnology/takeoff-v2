@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "navigation",
-  "summary": "Moving through pages of results with page size and jump."
+  "summary": "Moving through pages of results with page size and jump.",
+  "since": "0.8.0"
 }

@@ -30,8 +30,14 @@ export type TableSize = 'xsmall' | 'small' | 'base';
 /** Horizontal cell content alignment → `data-align`. */
 export type TableAlign = 'start' | 'center' | 'end';
 
-/** Pins a column to a table edge → `data-sticky`. */
-export type TableStickySide = 'left' | 'right';
+/**
+ * Pins a column to a table edge → `data-sticky`. `left` and `right` are
+ * physical edges. `start` and `end` follow the text direction: `start` is the
+ * edge the first column sits at (left in a left-to-right table, right in a
+ * right-to-left one), which is the pair to use in a table that renders in both
+ * directions.
+ */
+export type TableStickySide = 'left' | 'right' | 'start' | 'end';
 
 /**
  * Slot vocabulary for `classNames` / `slotProps`. Table is props-first with a
@@ -229,8 +235,8 @@ export interface TableColumnDef<TData> {
   filter?: TableColumnFilterType | TableColumnFilter<TData>;
   /**
    * Pin the column to an edge. Pinned columns must be **contiguous** against
-   * their edge — all `left` pins together at the start, all `right` pins
-   * together at the end. An unpinned column between two same-edge pins breaks
+   * their edge — all `left` (or `start`) pins together at the start, all
+   * `right` (or `end`) pins together at the end. An unpinned column between two same-edge pins breaks
    * the sticky-offset math (the later pin overlaps the gap); dev builds warn.
    */
   sticky?: TableStickySide;

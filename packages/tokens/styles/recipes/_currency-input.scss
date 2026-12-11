@@ -12,86 +12,95 @@
 // every rule here is scoped under it and inherits the input row's layout.
 // ---------------------------------------------------------------------------
 
-.tk-currency-input {
-  // ---- Amount ----
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 10. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-currency-input {
+    // ---- Amount ----
 
-  .tk-currency-input-field {
-    // Money reads right-aligned, and tabular figures stop the digits shifting
-    // as the value changes.
-    text-align: end;
-    font-variant-numeric: tabular-nums;
-  }
+    .tk-currency-input-field {
+      // Money reads right-aligned, and tabular figures stop the digits shifting
+      // as the value changes.
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
 
-  // ---- Fixed-currency symbol ----
+    // ---- Fixed-currency symbol ----
 
-  .tk-currency-input-symbol {
-    color: inherit;
-    white-space: nowrap;
-  }
-
-  // ---- Embedded currency selector ----
-
-  .tk-currency-input-currency-select {
-    display: inline-flex;
-    align-items: center;
-    min-width: 0;
-  }
-
-  // `.tk-input-prefix` / `.tk-input-suffix` already own the affix padding and
-  // the hairline divider (see `_input.scss`). Without this reset the nested
-  // trigger would stack its own form-control box on top of them — doubled
-  // padding, a border inside a border, and a second background.
-  .tk-input-prefix,
-  .tk-input-suffix {
-    .tk-select-trigger {
-      height: auto;
-      min-height: 0;
-      min-width: 0;
-      gap: var(--spacing-xs);
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-      // Inherit the affix typography so the symbol matches a static text affix.
+    .tk-currency-input-symbol {
       color: inherit;
-      font: inherit;
+      white-space: nowrap;
+    }
 
-      // The outer input row already renders the focus treatment for the field.
-      // The trigger is independently focusable, so it still needs a visible
-      // focus state — but as a ring on the glyph, not a border on a box that
-      // no longer exists.
-      &:focus-visible {
-        outline: var(--spacing-px) solid var(--states-info-base);
-        outline-offset: var(--spacing-xxs);
-        border-color: transparent;
+    // ---- Embedded currency selector ----
+
+    .tk-currency-input-currency-select {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    // `.tk-input-prefix` / `.tk-input-suffix` already own the affix padding and
+    // the hairline divider (see `_input.scss`). Without this reset the nested
+    // trigger would stack its own form-control box on top of them — doubled
+    // padding, a border inside a border, and a second background.
+    .tk-input-prefix,
+    .tk-input-suffix {
+      .tk-select-trigger {
+        height: auto;
+        min-height: 0;
+        min-width: 0;
+        gap: var(--spacing-xs);
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        // Inherit the affix typography so the symbol matches a static text affix.
+        color: inherit;
+        font: inherit;
+
+        // The outer input row already renders the focus treatment for the field.
+        // The trigger is independently focusable, so it still needs a visible
+        // focus state — but as a ring on the glyph, not a border on a box that
+        // no longer exists.
+        &:focus-visible {
+          outline: var(--spacing-px) solid var(--states-info-base);
+          outline-offset: var(--spacing-xxs);
+          border-color: transparent;
+        }
+      }
+
+      // The trigger is an icon and a code, not a truncating label region.
+      .tk-select-value {
+        overflow: visible;
       }
     }
-
-    // The trigger is an icon and a code, not a truncating label region.
-    .tk-select-value {
-      overflow: visible;
-    }
   }
-}
 
-// Trigger content and list rows: Core's icon · code and icon · symbol · name.
-// Unscoped on purpose: Select.Content is portalled out of `.tk-currency-input`,
-// so a rule nested under the root would never reach the list rows.
-.tk-currency-input-currency-select-value,
-.tk-currency-input-currency-select-option {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-s);
-}
+  // Trigger content and list rows: Core's icon · code and icon · symbol · name.
+  // Unscoped on purpose: Select.Content is portalled out of `.tk-currency-input`,
+  // so a rule nested under the root would never reach the list rows.
+  .tk-currency-input-currency-select-value,
+  .tk-currency-input-currency-select-option {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-s);
+  }
 
-.tk-currency-input-currency-select-icon {
-  display: inline-flex;
-  flex-shrink: 0;
-  line-height: 1;
-}
+  .tk-currency-input-currency-select-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    line-height: 1;
+  }
 
-.tk-currency-input-currency-select-symbol {
-  min-width: var(--spacing-6xl);
-  font-variant-numeric: tabular-nums;
+  .tk-currency-input-currency-select-symbol {
+    min-width: var(--spacing-6xl);
+    font-variant-numeric: tabular-nums;
+  }
 }

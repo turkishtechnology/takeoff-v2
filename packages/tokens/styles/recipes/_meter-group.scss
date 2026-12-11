@@ -241,3 +241,60 @@
   grid-area: icon;
   color: var(--tk-meter-group-color);
 }
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`.
+///
+/// Cascade position: 370. Recipes are emitted in ascending position,
+/// then recipes without one in name order. A new recipe leaves the line out:
+/// it lands after every existing recipe, so its classes win ties against the
+/// components it composes. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-meter-group {
+    @include meter-group;
+  }
+
+  .tk-meter-group-rail {
+    @include meter-group-rail;
+  }
+
+  .tk-meter-group-segment {
+    @include meter-group-segment;
+  }
+
+  .tk-meter-group-legend {
+    @include meter-group-legend;
+  }
+
+  .tk-meter-group-legend-item {
+    @include meter-group-legend-item;
+  }
+
+  .tk-meter-group-legend-marker {
+    @include meter-group-legend-marker;
+  }
+
+  .tk-meter-group-cards {
+    @include meter-group-cards;
+  }
+
+  .tk-meter-group-card {
+    @include meter-group-card;
+  }
+
+  .tk-meter-group-card-label {
+    @include meter-group-card-label;
+  }
+
+  .tk-meter-group-card-value {
+    @include meter-group-card-value;
+  }
+
+  .tk-meter-group-card-unit {
+    @include meter-group-card-unit;
+  }
+
+  .tk-meter-group-card-icon {
+    @include meter-group-card-icon;
+  }
+}

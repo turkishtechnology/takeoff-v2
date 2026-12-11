@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "actions",
-  "summary": "Turning a single setting on or off."
+  "summary": "Turning a single setting on or off.",
+  "since": "0.1.0"
 }

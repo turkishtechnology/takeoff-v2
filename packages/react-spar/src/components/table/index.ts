@@ -4,7 +4,7 @@
 // bespoke-layout need appears (RFC §3.1, §9). `getExportRows` is the data-only
 // export surface (RFC §5); the export engine stays consumer-side.
 export { Table } from './Table';
-export { getExportRows } from './helpers';
+export { getExportRows } from './columns';
 
 export type {
   ControlledState,
