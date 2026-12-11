@@ -1,5 +1,14 @@
 # @takeoff-design/tailwind
 
+## 0.2.3
+
+### Patch Changes
+
+- Updated dependencies
+  [[`82a35d6`](https://github.com/turkishtechnology/takeoff-v2/commit/82a35d611c2efee9d56d4f99d3e5b7b0639bbe4b),
+  [`0383a4d`](https://github.com/turkishtechnology/takeoff-v2/commit/0383a4d70e848ddf0cfe30ec3e3022878ddfc11a)]:
+  - @takeoff-design/tokens@0.10.0
+
 ## 0.2.2
 
 ### Patch Changes
