@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLocation } from '@docusaurus/router';
+import { translate } from '@docusaurus/Translate';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import DefaultNavbarItem from '@theme/NavbarItem/DefaultNavbarItem';
@@ -13,7 +14,7 @@ interface ProductLink {
   label: string;
   to?: string;
   href?: string;
-  /** Marks the link active on matching routes; defaults to an exact `to` match. */
+  /** Marks the link active on matching routes, written from the site root (`^/docs/`); defaults to an exact `to` match. */
   activeBaseRegex?: string;
 }
 
@@ -31,53 +32,61 @@ interface Product {
   getStarted: string;
 }
 
-const PRODUCTS: readonly Product[] = [
-  {
-    id: 'react',
-    label: 'Takeoff React',
-    prefix: null,
-    home: '/docs/',
-    links: [
-      { label: 'Docs', to: '/docs/', activeBaseRegex: '^/docs/(?!ai-assistants)' },
-      { label: 'Changelog', to: '/changelog', activeBaseRegex: '^/changelog' },
-      { label: 'AI assistants', to: '/docs/ai-assistants', activeBaseRegex: '^/docs/ai-assistants' },
-    ],
-    repo: 'https://github.com/turkishtechnology/takeoff-v2',
-    getStarted: '/docs/',
-  },
-  {
-    id: 'headless',
-    label: 'Takeoff Headless',
-    prefix: '/headless',
-    home: '/headless',
-    links: [
-      { label: 'Docs', to: '/headless/docs/introduction', activeBaseRegex: '^/headless/docs/(?!changelog)' },
-      { label: 'Accessibility', to: '/headless/accessibility', activeBaseRegex: '^/headless/accessibility' },
-      { label: 'Changelog', to: '/headless/docs/changelog', activeBaseRegex: '^/headless/docs/changelog' },
-    ],
-    repo: 'https://github.com/turkishtechnology/takeoff-v2/tree/develop/packages/spar',
-    getStarted: '/headless/docs/installation',
-  },
-  {
-    id: 'icons',
-    label: 'Takeoff Icons',
-    prefix: '/icons',
-    home: '/icons/',
-    links: [
-      { label: 'Docs', to: '/icons/', activeBaseRegex: '^/icons/(?!changelog)' },
-      { label: 'Changelog', to: '/icons/changelog', activeBaseRegex: '^/icons/changelog' },
-    ],
-    repo: 'https://github.com/turkishtechnology/takeoff-icons',
-    getStarted: '/icons/installation',
-  },
-];
+// Built on each render, so the labels are in the language being read.
+const getProducts = (): readonly Product[] => {
+  const docs = translate({ id: 'navbar.product.docs', message: 'Docs', description: 'Navbar link to the docs of the product being read' });
+  const changelog = translate({ id: 'navbar.product.changelog', message: 'Changelog', description: 'Navbar link to the changelog of the product being read' });
+  const aiAssistants = translate({ id: 'navbar.product.aiAssistants', message: 'AI assistants', description: 'Navbar link to the AI assistants page' });
+  const accessibility = translate({ id: 'navbar.product.accessibility', message: 'Accessibility', description: 'Navbar link to the Takeoff Headless accessibility page' });
+
+  return [
+    {
+      id: 'react',
+      label: 'Takeoff React',
+      prefix: null,
+      home: '/docs/',
+      links: [
+        { label: docs, to: '/docs/', activeBaseRegex: '^/docs/(?!ai-assistants)' },
+        { label: changelog, to: '/changelog', activeBaseRegex: '^/changelog' },
+        { label: aiAssistants, to: '/docs/ai-assistants', activeBaseRegex: '^/docs/ai-assistants' },
+      ],
+      repo: 'https://github.com/turkishtechnology/takeoff-v2',
+      getStarted: '/docs/',
+    },
+    {
+      id: 'headless',
+      label: 'Takeoff Headless',
+      prefix: '/headless',
+      home: '/headless',
+      links: [
+        { label: docs, to: '/headless/docs/introduction', activeBaseRegex: '^/headless/docs/(?!changelog)' },
+        { label: accessibility, to: '/headless/accessibility', activeBaseRegex: '^/headless/accessibility' },
+        { label: changelog, to: '/headless/docs/changelog', activeBaseRegex: '^/headless/docs/changelog' },
+      ],
+      repo: 'https://github.com/turkishtechnology/takeoff-v2/tree/develop/packages/spar',
+      getStarted: '/headless/docs/installation',
+    },
+    {
+      id: 'icons',
+      label: 'Takeoff Icons',
+      prefix: '/icons',
+      home: '/icons/',
+      links: [
+        { label: docs, to: '/icons/', activeBaseRegex: '^/icons/(?!changelog)' },
+        { label: changelog, to: '/icons/changelog', activeBaseRegex: '^/icons/changelog' },
+      ],
+      repo: 'https://github.com/turkishtechnology/takeoff-icons',
+      getStarted: '/icons/installation',
+    },
+  ];
+};
 
 function useCurrentProduct(): Product {
   const { pathname } = useLocation();
   const baseUrl = useBaseUrl('/');
   const path = `/${pathname.slice(baseUrl.length)}`;
-  const owned = PRODUCTS.find(product => product.prefix !== null && (path === product.prefix || path.startsWith(`${product.prefix}/`)));
-  return owned ?? PRODUCTS[0];
+  const owned = getProducts().find(product => product.prefix !== null && (path === product.prefix || path.startsWith(`${product.prefix}/`)));
+  return owned ?? getProducts()[0];
 }
 
 function useProductVersion(id: ProductId): string | undefined {
@@ -109,7 +118,7 @@ export function ProductSwitcherNavbarItem({ mobile, position }: NavbarItemProps)
       position={position}
       label={label}
       className="navbar__product-switcher"
-      items={PRODUCTS.map(product => ({
+      items={getProducts().map(product => ({
         label: product.label,
         to: product.home,
         className: product.id === current.id ? 'dropdown__link--active' : undefined,
@@ -121,11 +130,23 @@ export function ProductSwitcherNavbarItem({ mobile, position }: NavbarItemProps)
 /** The navbar links of the product being read: its docs plus product-specific pages. */
 export function ProductNavNavbarItem({ mobile, position }: NavbarItemProps) {
   const current = useCurrentProduct();
+  // The regexes are matched against the full pathname, which starts with the base URL:
+  // the language (/tr/) and a pull request preview's sub-path (/pr/123/).
+  const baseUrl = useBaseUrl('/');
+  const fromBase = (regex: string | undefined) => regex?.replace(/^\^\//u, `^${baseUrl.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}`);
 
   return (
     <>
       {current.links.map(link => (
-        <DefaultNavbarItem key={link.label} mobile={mobile} position={position} label={link.label} to={link.to} href={link.href} activeBaseRegex={link.activeBaseRegex} />
+        <DefaultNavbarItem
+          key={link.to ?? link.href}
+          mobile={mobile}
+          position={position}
+          label={link.label}
+          to={link.to}
+          href={link.href}
+          activeBaseRegex={fromBase(link.activeBaseRegex)}
+        />
       ))}
     </>
   );
@@ -138,9 +159,19 @@ export function ProductActionsNavbarItem({ mobile }: NavbarItemProps) {
 
   return (
     <>
-      <DefaultNavbarItem mobile={mobile} position="right" label="GitHub" href={current.repo} className="navbar__github-link" aria-label="GitHub repository" />
+      <DefaultNavbarItem
+        mobile={mobile}
+        position="right"
+        label="GitHub"
+        href={current.repo}
+        className="navbar__github-link"
+        aria-label={translate({ id: 'navbar.github.ariaLabel', message: 'GitHub repository', description: 'Accessible name of the navbar GitHub link' })}
+      />
       {/* Same markup the static html item rendered, so the existing .navbar__cta-primary styles apply. */}
-      <HtmlNavbarItem mobile={mobile} value={`<a class="navbar__cta-primary" href="${getStarted}">Get started</a>`} />
+      <HtmlNavbarItem
+        mobile={mobile}
+        value={`<a class="navbar__cta-primary" href="${getStarted}">${translate({ id: 'navbar.getStarted', message: 'Get started', description: 'Navbar call-to-action button' })}</a>`}
+      />
     </>
   );
 }

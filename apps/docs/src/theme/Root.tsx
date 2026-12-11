@@ -3,7 +3,7 @@ import { useLocation } from '@docusaurus/router';
 import { HtmlClassNameProvider } from '@docusaurus/theme-common';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-import { usePreviewDirection } from '../components/PreviewDirection';
+import { usePreviewDirection, useRtlLocale } from '../components/PreviewDirection';
 
 // Sync Docusaurus dark mode (data-theme='dark') → our token system (data-scheme='dark')
 function SchemeSyncer() {
@@ -42,10 +42,15 @@ function SchemeSyncer() {
 // (dialogs, drawers, toasts) is right-to-left too, as it would be in a real
 // right-to-left app. Docusaurus owns `<html dir>` and writes it again on
 // navigation, so the choice is re-applied whenever it is overwritten.
+// On a right-to-left language (Arabic) Docusaurus already writes `dir="rtl"`
+// and the switch is hidden, so the syncer leaves the document alone.
 function PreviewDirectionSyncer() {
   const direction = usePreviewDirection();
+  const rtlLocale = useRtlLocale();
 
   useEffect(() => {
+    if (rtlLocale) return;
+
     const html = document.documentElement;
 
     if (direction !== 'rtl') {
@@ -63,7 +68,7 @@ function PreviewDirectionSyncer() {
     observer.observe(html, { attributes: true, attributeFilter: ['dir'] });
 
     return () => observer.disconnect();
-  }, [direction]);
+  }, [direction, rtlLocale]);
 
   return null;
 }

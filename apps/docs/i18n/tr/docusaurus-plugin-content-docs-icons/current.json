@@ -1,0 +1,14 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.iconsSidebar.category.Getting started": {
+    "message": "Başlangıç",
+    "description": "The label for category 'Getting started' in sidebar 'iconsSidebar'"
+  },
+  "sidebar.iconsSidebar.category.Usage": {
+    "message": "Kullanım",
+    "description": "The label for category 'Usage' in sidebar 'iconsSidebar'"
+  }
+}

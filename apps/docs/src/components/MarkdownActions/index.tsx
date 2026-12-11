@@ -1,5 +1,6 @@
 import { useState, type JSX } from 'react';
 import { useLocation } from '@docusaurus/router';
+import { translate } from '@docusaurus/Translate';
 import { Button, Dropdown } from '@takeoff-ui/react-spar';
 import { CopyIconOutlinedRounded } from '@takeoff-icons/react/copy';
 import { CheckIconOutlinedRounded } from '@takeoff-icons/react/check';
@@ -72,7 +73,16 @@ export default function MarkdownActions({ className, size = 'small' }: MarkdownA
     window.setTimeout(() => setState('idle'), RESET_MS);
   }
 
-  const copyLabel = state === 'copied' ? 'Copied!' : state === 'error' ? 'Copy failed' : 'Copy page';
+  const copyLabel =
+    state === 'copied'
+      ? translate({ id: 'markdownActions.copied', message: 'Copied!', description: 'Copy page button after a successful copy' })
+      : state === 'error'
+        ? translate({ id: 'markdownActions.copyFailed', message: 'Copy failed', description: 'Copy page button after a failed copy' })
+        : translate({ id: 'markdownActions.copyPage', message: 'Copy page', description: 'Button that copies the page as Markdown' });
+  const copyAsMarkdown = translate({ id: 'markdownActions.copyAsMarkdown', message: 'Copy as Markdown', description: 'Menu item that copies the page as Markdown' });
+  const viewAsMarkdown = translate({ id: 'markdownActions.viewAsMarkdown', message: 'View as Markdown', description: 'Menu item that opens the page as Markdown' });
+  const openInClaude = translate({ id: 'markdownActions.openInClaude', message: 'Open in Claude', description: 'Menu item that opens the page in Claude' });
+  const openInChatGpt = translate({ id: 'markdownActions.openInChatGpt', message: 'Open in ChatGPT', description: 'Menu item that opens the page in ChatGPT' });
   const copyVariant = state === 'copied' ? 'success' : state === 'error' ? 'danger' : 'neutral';
 
   return (
@@ -85,21 +95,21 @@ export default function MarkdownActions({ className, size = 'small' }: MarkdownA
           size={size}
           startContent={state === 'copied' ? <CheckIconOutlinedRounded width={ICON_SIZE} height={ICON_SIZE} /> : <CopyIconOutlinedRounded width={ICON_SIZE} height={ICON_SIZE} />}
           endContent={<ChevronBottomIconOutlinedRounded width={ICON_SIZE} height={ICON_SIZE} />}
-          title="Copy this page as Markdown for an LLM"
+          title={translate({ id: 'markdownActions.copyPage.title', message: 'Copy this page as Markdown for an LLM', description: 'Tooltip of the copy page button' })}
         >
           {copyLabel}
         </Dropdown.Trigger>
 
         <Dropdown.Content align="end" className={styles.menu}>
           <Dropdown.Viewport>
-            <Dropdown.Item onSelect={copyPage} textValue="Copy page as Markdown">
+            <Dropdown.Item onSelect={copyPage} textValue={copyAsMarkdown}>
               <CopyIconOutlinedRounded width={ICON_SIZE} height={ICON_SIZE} />
-              Copy as Markdown
+              {copyAsMarkdown}
             </Dropdown.Item>
 
-            <Dropdown.Item as="a" href={mdUrl} target="_blank" rel="noopener noreferrer" textValue="View as Markdown">
+            <Dropdown.Item as="a" href={mdUrl} target="_blank" rel="noopener noreferrer" textValue={viewAsMarkdown}>
               <OpenIconOutlinedRounded width={ICON_SIZE} height={ICON_SIZE} />
-              View as Markdown
+              {viewAsMarkdown}
             </Dropdown.Item>
 
             <Dropdown.Separator />
@@ -109,10 +119,10 @@ export default function MarkdownActions({ className, size = 'small' }: MarkdownA
               href={`https://claude.ai/new?q=${encodeURIComponent(handoffPrompt(absoluteMdUrl))}`}
               target="_blank"
               rel="noopener noreferrer"
-              textValue="Open in Claude"
+              textValue={openInClaude}
             >
               <OpenIconOutlinedRounded width={ICON_SIZE} height={ICON_SIZE} />
-              Open in Claude
+              {openInClaude}
             </Dropdown.Item>
 
             <Dropdown.Item
@@ -120,10 +130,10 @@ export default function MarkdownActions({ className, size = 'small' }: MarkdownA
               href={`https://chatgpt.com/?q=${encodeURIComponent(handoffPrompt(absoluteMdUrl))}`}
               target="_blank"
               rel="noopener noreferrer"
-              textValue="Open in ChatGPT"
+              textValue={openInChatGpt}
             >
               <OpenIconOutlinedRounded width={ICON_SIZE} height={ICON_SIZE} />
-              Open in ChatGPT
+              {openInChatGpt}
             </Dropdown.Item>
           </Dropdown.Viewport>
         </Dropdown.Content>
@@ -135,7 +145,15 @@ export default function MarkdownActions({ className, size = 'small' }: MarkdownA
         into a live region so screen readers hear success and failure.
       */}
       <span className={styles.srOnly} role="status" aria-live="polite">
-        {state === 'copied' ? 'Page copied as Markdown' : state === 'error' ? 'Copy failed. Use “View as Markdown” instead.' : ''}
+        {state === 'copied'
+          ? translate({ id: 'markdownActions.status.copied', message: 'Page copied as Markdown', description: 'Screen reader announcement after a successful copy' })
+          : state === 'error'
+            ? translate({
+                id: 'markdownActions.status.failed',
+                message: 'Copy failed. Use “View as Markdown” instead.',
+                description: 'Screen reader announcement after a failed copy',
+              })
+            : ''}
       </span>
     </div>
   );

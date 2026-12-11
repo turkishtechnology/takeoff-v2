@@ -398,6 +398,19 @@
 }
 
 /* Site-wide right-to-left switch: a pressed-state pill next to the GitHub link. */
+/* Language menu: icon and language name on one line, sized like the other right-hand controls. */
+.navbar__locale-dropdown {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 13px !important;
+}
+
+.navbar__locale-dropdown svg {
+  flex: none;
+}
+
 .navbar__direction-toggle {
   display: inline-flex;
   align-items: center;

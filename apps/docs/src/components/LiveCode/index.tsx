@@ -1,4 +1,5 @@
 import React, { type ComponentType, type PropsWithChildren, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { translate } from '@docusaurus/Translate';
 import { useColorMode } from '@docusaurus/theme-common';
 import { Highlight, themes } from 'prism-react-renderer';
 import { format } from 'prettier/standalone';
@@ -180,7 +181,11 @@ export const LiveCode = ({ code, previewMinHeight = 220, previewWrapper, scope =
                 className="live-code-action-button"
                 type="button"
                 onClick={handleCopy}
-                aria-label={isCopied ? 'Copied to clipboard' : 'Copy code'}
+                aria-label={
+                  isCopied
+                    ? translate({ id: 'liveCode.copiedToClipboard', message: 'Copied to clipboard', description: 'Accessible name of the code copy button after copying' })
+                    : translate({ id: 'liveCode.copyCode', message: 'Copy code', description: 'Accessible name of the code copy button' })
+                }
                 data-copied={isCopied ? '' : undefined}
               >
                 {isCopied ? <CheckIconOutlinedRounded /> : <CopyIconOutlinedRounded />}
@@ -222,7 +227,9 @@ export const LiveCode = ({ code, previewMinHeight = 220, previewWrapper, scope =
           </div>
           {canExpand && (
             <button className="show-more-toggle" type="button" onClick={() => setIsCodeExpanded(prev => !prev)}>
-              {isCodeExpanded ? 'Show less' : 'Show more'}
+              {isCodeExpanded
+                ? translate({ id: 'liveCode.showLess', message: 'Show less', description: 'Collapses a long code example' })
+                : translate({ id: 'liveCode.showMore', message: 'Show more', description: 'Expands a long code example' })}
               <ChevronBottomIconOutlinedRounded className={`show-more-chevron${isCodeExpanded ? ' rotated' : ''}`} aria-hidden="true" />
             </button>
           )}
