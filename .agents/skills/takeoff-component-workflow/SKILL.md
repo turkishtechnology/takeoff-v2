@@ -342,7 +342,12 @@ Check:
 6. Decorative parts internal.
 7. Tests meaningful.
 8. `pnpm gen:check` clean (no hand-edited generated list).
-9. CI status.
+9. `pnpm verify` passes locally (it runs what CI runs; `pnpm verify:full` adds
+   browser tests and bundle size).
+10. PR scope: Spar changes and react-spar wrapper changes are in separate PRs,
+    Spar first (CONTRIBUTING → "Keep PRs small"). A large combined diff is
+    NOT_READY unless the Spar part is a few lines the wrapper needs.
+11. CI status.
 
 Output:
 
