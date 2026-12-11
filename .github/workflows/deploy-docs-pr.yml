@@ -45,6 +45,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The docs changelog dates each release from git history.
+          fetch-depth: 0
 
       - uses: ./.github/actions/setup
         with:

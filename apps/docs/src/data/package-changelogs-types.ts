@@ -11,6 +11,10 @@
 export type PackageChangelogVersion = {
   version: string;
   body: string;
+  /** ISO day (YYYY-MM-DD) the version was released, from git history. Missing when history is shallow. */
+  date?: string;
+  /** The GitHub Release Changesets opens for this version. */
+  releaseUrl: string;
 };
 
 export type PackageChangelog = {

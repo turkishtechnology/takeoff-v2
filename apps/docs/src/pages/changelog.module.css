@@ -571,3 +571,34 @@
     gap: 28px;
   }
 }
+
+/* ── Links and PR/author meta inside release bodies ──────────── */
+
+.inlineLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--runway-ink-ghost);
+  text-underline-offset: 2px;
+}
+
+.inlineLink:hover {
+  color: var(--runway-ink);
+  text-decoration-color: var(--runway-ink-faint);
+}
+
+.packageBodyMeta {
+  display: inline-flex;
+  gap: 8px;
+  margin-inline-start: 8px;
+  font-family: var(--runway-type-mono-family);
+  font-size: 12px;
+  color: var(--runway-ink-faint);
+}
+
+.packageBodyMeta .inlineLink {
+  text-decoration: none;
+}
+
+.packageBodyItem .itemCodePre {
+  margin-block: 8px 0;
+}

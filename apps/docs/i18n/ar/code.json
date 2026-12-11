@@ -1355,5 +1355,21 @@
   "landing.value.body": {
     "message": "الوعد ليس «كل شيء للجميع»، بل ضمان أضيق وأكثر ديمومة: React 19 فقط، وتركيب مركّب، وتنسيق قائم على الرموز، ودعم مدمج لـ RTL، وتخصيص يبقى إضافيًا مع مرور الوقت.",
     "description": "Intro paragraph of the value section on the landing page"
+  },
+  "changelog.group.major": {
+    "message": "تغييرات كبرى",
+    "description": "Heading of the breaking changes of a package release in the changelog"
+  },
+  "changelog.group.minor": {
+    "message": "ميزات جديدة",
+    "description": "Heading of the new features of a package release in the changelog"
+  },
+  "changelog.group.patch": {
+    "message": "إصلاحات",
+    "description": "Heading of the fixes of a package release in the changelog"
+  },
+  "changelog.githubRelease": {
+    "message": "إصدار GitHub",
+    "description": "Link to the GitHub Release of a package version in the changelog"
   }
 }

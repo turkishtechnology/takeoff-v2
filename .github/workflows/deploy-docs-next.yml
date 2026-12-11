@@ -41,6 +41,9 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The docs changelog dates each release from git history.
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v6
 
