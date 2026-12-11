@@ -31,6 +31,54 @@ versioning and publishing.
    caused snapshot versions to overwrite stable ones. We'll bring it back once
    the prereleaseTemplate config is verified.)
 
+## Adding a component
+
+```bash
+pnpm new:component <Name> [--category actions|navigation|feedback|content] [--summary "One sentence."] [--no-spar]
+```
+
+`<Name>` is PascalCase (`DataGrid`). On a fresh checkout run
+`pnpm --filter docs run build:deps` once first: the docs API generator reads
+types from the built packages.
+
+The command writes a green, contract-shaped skeleton and runs `pnpm gen`:
+
+| Layer      | Files                                                                                                              |
+| ---------- | ------------------------------------------------------------------------------------------------------------------ |
+| Spar       | `packages/spar/src/components/<Name>/` primitive, types, test (skipped with `--no-spar`)                           |
+| react-spar | `packages/react-spar/src/components/<name>/` wrapper, `base.ts`, `types.ts`, `defaults.ts`, test, `component.json` |
+| Tokens     | `packages/tokens/styles/recipes/_<name>.scss` with `@mixin styles`                                                 |
+| Docs       | `apps/docs/docs/components/<name>.mdx` and `<name>.api.config.mjs`                                                 |
+| Contract   | `docs/contracts/<name>.md`                                                                                         |
+| Skill      | `.agents/skills/takeoff-<name>/SKILL.md`                                                                           |
+| Release    | `.changeset/<name>-component.md` (`minor`)                                                                         |
+
+Shared lists (barrels, slot registry, sidebar, component index tables, contract
+indexes, recipe order) are generated from those files. Never edit them by hand.
+
+After scaffolding:
+
+1. Fill `docs/contracts/<name>.md` **before** growing the component
+   (`.agents/skills/takeoff-component-workflow`, mode `contract`). Behaviour
+   that belongs to Spar goes in the Spar primitive, not the wrapper.
+2. Implement Spar primitive, wrapper, recipe, docs demos and skill. Resolve
+   every `TODO`. Prop changes need the skill's "Key props" table updated
+   (`pnpm lint:skill-props`).
+3. Pick the right `category` and `summary` in `component.json`. Set `since` only
+   once the release version is known.
+4. Write the changeset summary for the changelog reader.
+5. Re-run `pnpm gen` and `pnpm --filter docs run gen:api`, then validate:
+
+   ```bash
+   pnpm gen:check
+   pnpm lint:skills && pnpm lint:skill-props
+   pnpm --filter @takeoff-ui/react-spar check-types
+   pnpm --filter @takeoff-ui/react-spar lint
+   pnpm --filter @takeoff-ui/react-spar lint:spar-pick
+   pnpm --filter @takeoff-ui/react-spar test:coverage
+   pnpm --filter @turkish-technology/spar check-types
+   ```
+
 ## Bump level guide
 
 | Change                                                                                    | Level   |
