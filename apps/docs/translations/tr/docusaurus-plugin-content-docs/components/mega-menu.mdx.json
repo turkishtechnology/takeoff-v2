@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/mega-menu.mdx",
+  "segments": {
+    "16ff321bd4e8": {
+      "source": "MegaMenu",
+      "translation": "MegaMenu"
+    },
+    "b9cdc62f00ce": {
+      "source": "Site navigation whose top-level items open large panels of grouped links, categories, images and promo cards — on hover or click, inside a Header or on its own.",
+      "translation": "Üst düzey öğeleri gruplanmış bağlantılar, kategoriler, görseller ve tanıtım kartlarından oluşan büyük paneller açan site navigasyonu; hover veya tıklamayla, bir Header içinde ya da tek başına."
+    },
+    "41ad4748a3ee": {
+      "source": "`MegaMenu` is site navigation whose top-level items open large panels: grouped\nlinks with icons and descriptions, a category list on the side, images and promo\ncards. Behavior — which panel is open, hover intent, the arrow keys, Escape and\nclosing on an outside press — comes from the headless Spar `MegaMenu` primitive\n(the WAI-ARIA disclosure navigation pattern); the look follows the Takeoff\ndesign.",
+      "translation": "`MegaMenu`, üst düzey öğeleri büyük paneller açan site navigasyonudur: ikonlu ve\naçıklamalı gruplanmış bağlantılar, yanda bir kategori listesi, görseller ve tanıtım\nkartları. Davranış (hangi panelin açık olduğu, hover niyeti, ok tuşları, Escape ve\ndışarıya basıldığında kapanma) headless Spar `MegaMenu` primitive'inden\n(WAI-ARIA disclosure navigasyon deseni) gelir; görünüm Takeoff\ntasarımını izler."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "586f60500b86": {
+      "source": "Every panel region is optional: a simple panel is `MegaMenu.Body` with a\n`MegaMenu.Grid` of links. A top-level item with no panel is a `MegaMenu.Link`.",
+      "translation": "Her panel bölgesi isteğe bağlıdır: basit bir panel, bağlantılardan oluşan bir\n`MegaMenu.Grid` içeren bir `MegaMenu.Body` öğesidir. Paneli olmayan üst düzey bir öğe bir `MegaMenu.Link` öğesidir."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "82c28da510d4": {
+      "source": "Placed in `Header.Nav`, the menu takes the header's link look, its panels span\nthe header bar, and the header closes its collapsed menu when a panel link is\npressed. Hover a trigger to open its panel; hover a category to switch it.",
+      "translation": "`Header.Nav` içine yerleştirildiğinde menü header'ın bağlantı görünümünü alır, panelleri\nheader çubuğu boyunca uzanır ve bir panel bağlantısına basıldığında header daraltılmış\nmenüsünü kapatır. Panelini açmak için bir tetikleyicinin üzerine gelin; değiştirmek için bir kategorinin üzerine gelin."
+    },
+    "6b021e079bfc": {
+      "source": "## On its own, opening on click {#on-its-own-opening-on-click}",
+      "translation": "## Tek başına, tıklamayla açılan {#on-its-own-opening-on-click}"
+    },
+    "532165d881be": {
+      "source": "Outside a header the panel opens under the list. `openOn=\"click\"` opens panels\nonly by click or keyboard. `active` marks the current page link; `disabled`\ngreys a link out.",
+      "translation": "Bir header dışında panel listenin altında açılır. `openOn=\"click\"` panelleri\nyalnızca tıklama veya klavyeyle açar. `active` geçerli sayfa bağlantısını işaretler; `disabled`\nbir bağlantıyı soluklaştırır."
+    },
+    "5869f84dcd7a": {
+      "source": "## Media and cards {#media-and-cards}",
+      "translation": "## Medya ve kartlar {#media-and-cards}"
+    },
+    "78350670a7b9": {
+      "source": "`MegaMenu.Media` holds an image or `MegaMenu.Card`s. `placement` puts it before\n(`start`) or after (`end`) the body, or as a full-width band above (`top`) or\nbelow (`bottom`) it. A card is a link with a background `image` behind a scrim;\n`MegaMenu.Title` and `MegaMenu.Description` inside it turn light.",
+      "translation": "`MegaMenu.Media` bir görsel veya `MegaMenu.Card` öğeleri barındırır. `placement` onu gövdeden\nönce (`start`) veya sonra (`end`) ya da gövdenin üstünde (`top`) veya altında (`bottom`)\ntam genişlikte bir bant olarak yerleştirir. Kart, bir perdenin arkasında arka plan `image`\ndeğeri olan bir bağlantıdır; içindeki `MegaMenu.Title` ve `MegaMenu.Description` açık renge döner."
+    },
+    "261194e89b20": {
+      "source": "## Sidebar variants {#sidebar-variants}",
+      "translation": "## Kenar çubuğu varyantları {#sidebar-variants}"
+    },
+    "b80959b43866": {
+      "source": "`MegaMenu.Sidebar` and `MegaMenu.GroupTitle` take a `variant`: `basic`,\n`divided`, `light`, `dark` or `primary`. Category tabs in the sidebar select on\nhover as well as on focus and click; the selected one shows a chevron.",
+      "translation": "`MegaMenu.Sidebar` ve `MegaMenu.GroupTitle` bir `variant` alır: `basic`,\n`divided`, `light`, `dark` veya `primary`. Kenar çubuğundaki kategori sekmeleri odak ve\ntıklamanın yanı sıra hover ile de seçilir; seçili olan bir chevron gösterir."
+    },
+    "cc197ae77601": {
+      "source": "## Vertical {#vertical}",
+      "translation": "## Dikey {#vertical}"
+    },
+    "a5c90e33976e": {
+      "source": "`orientation=\"vertical\"` stacks the triggers (for a side navigation): the arrow\nkeys move with <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd>, <kbd>ArrowRight</kbd>\nopens a panel, and the panel opens beside the list.",
+      "translation": "`orientation=\"vertical\"` tetikleyicileri üst üste dizer (yan navigasyon için): ok\ntuşları <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd> ile gezinir, <kbd>ArrowRight</kbd>\nbir paneli açar ve panel listenin yanında açılır."
+    },
+    "8fc2d96474d0": {
+      "source": "## Responsive behavior {#responsive-behavior}",
+      "translation": "## Duyarlı davranış {#responsive-behavior}"
+    },
+    "832d52aac754": {
+      "source": "Below 768px of viewport a panel stacks its regions (sidebar, media band, body)\nand the grid drops to one column. Inside a `Header` narrower than 1248px the\nmenu moves into the header's collapsed navigation panel: the triggers stack and\neach panel opens in place under its trigger, like an accordion. Hover never\nopens a panel on touch screens.",
+      "translation": "768px'ten dar görünüm alanlarında bir panel bölgelerini (kenar çubuğu, medya bandı, gövde)\nüst üste dizer ve tablo tek sütuna düşer. 1248px'ten dar bir `Header` içinde\nmenü header'ın daraltılmış navigasyon paneline taşınır: tetikleyiciler üst üste dizilir ve\nher panel bir accordion gibi kendi tetikleyicisinin altında yerinde açılır. Dokunmatik ekranlarda\nhover hiçbir zaman panel açmaz."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "6ddbe2feca2c": {
+      "source": "- The menu follows the WAI-ARIA disclosure navigation pattern: each\n  `MegaMenu.Trigger` is a `<button>` with `aria-expanded` and `aria-controls`\n  pointing at its panel, and the panel follows the trigger in the DOM, so\n  <kbd>Tab</kbd> goes from the trigger into the panel.\n- Outside a `Header`, render the root as a landmark with `as=\"nav\"` and an\n  `aria-label`; inside `Header.Nav` the header's `<nav>` is the landmark.\n- `active` on `MegaMenu.Link` sets `aria-current=\"page\"`.\n- Category tabs are a vertical `tablist`, named \"Categories\" by default\n  (`aria-label` on `MegaMenu.TabList`).\n- Icons in triggers, tabs and the link icon tile are hidden from assistive\n  technology; a card's `image` is decorative too, so its text carries the\n  meaning.\n- <kbd>Escape</kbd> closes the open panel and returns focus to its trigger. A\n  surrounding `Header` keeps its own menu open until a second Escape.",
+      "translation": "- Menü WAI-ARIA disclosure navigasyon desenini izler: her\n  `MegaMenu.Trigger`, paneline işaret eden `aria-expanded` ve `aria-controls` içeren\n  bir `<button>` öğesidir ve panel DOM'da tetikleyiciden sonra gelir, böylece\n  <kbd>Tab</kbd> tetikleyiciden panele geçer.\n- Bir `Header` dışında kök öğeyi `as=\"nav\"` ve bir `aria-label` ile landmark olarak\n  render edin; `Header.Nav` içinde landmark, header'ın `<nav>` öğesidir.\n- `MegaMenu.Link` üzerindeki `active`, `aria-current=\"page\"` ayarlar.\n- Kategori sekmeleri, varsayılan olarak \"Categories\" şeklinde adlandırılan dikey bir `tablist` oluşturur\n  (`MegaMenu.TabList` üzerinde `aria-label`).\n- Tetikleyicilerdeki, sekmelerdeki ve bağlantı ikon karosundaki ikonlar yardımcı\n  teknolojilerden gizlenir; bir kartın `image` değeri de dekoratiftir, bu yüzden anlamı\n  metni taşır.\n- <kbd>Escape</kbd> açık paneli kapatır ve odağı tetikleyicisine geri verir.\n  Çevreleyen bir `Header`, ikinci bir Escape'e kadar kendi menüsünü açık tutar."
+    },
+    "2ea691671841": {
+      "source": "| Key                                          | Action                                                                             |\n| -------------------------------------------- | ---------------------------------------------------------------------------------- |\n| `Tab`                                        | Moves through the triggers, then into an open panel                                |\n| `Enter` / `Space`                            | Opens or closes the focused trigger's panel; follows a link                        |\n| `ArrowLeft` / `ArrowRight`                   | Moves between top-level triggers and links (`ArrowUp` / `ArrowDown` when vertical) |\n| `ArrowDown` (`ArrowRight` when vertical)     | Opens the panel and focuses its first link or tab                                  |\n| `Home` / `End`                               | Moves to the first / last top-level trigger or link                                |\n| `ArrowUp` / `ArrowDown` in the category list | Selects the previous / next category                                               |\n| `Escape`                                     | Closes the open panel and focuses its trigger                                      |",
+      "translation": "| Tuş | Eylem |\n| -------------------------------------------- | ---------------------------------------------------------------------------------- |\n| `Tab` | Tetikleyiciler arasında, ardından açık bir panelin içine geçer |\n| `Enter` / `Space` | Odaklanmış tetikleyicinin panelini açar veya kapatır; bir bağlantıyı izler |\n| `ArrowLeft` / `ArrowRight` | Üst düzey tetikleyiciler ve bağlantılar arasında gezinir (dikeyde `ArrowUp` / `ArrowDown`) |\n| `ArrowDown` (dikeyde `ArrowRight`) | Paneli açar ve ilk bağlantısına veya sekmesine odaklanır |\n| `Home` / `End` | İlk / son üst düzey tetikleyiciye veya bağlantıya gider |\n| Kategori listesinde `ArrowUp` / `ArrowDown` | Önceki / sonraki kategoriyi seçer |\n| `Escape` | Açık paneli kapatır ve tetikleyicisine odaklanır |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

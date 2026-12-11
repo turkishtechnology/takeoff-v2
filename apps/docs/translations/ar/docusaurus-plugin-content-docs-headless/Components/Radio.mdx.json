@@ -1,0 +1,221 @@
+{
+  "source": "headless/Components/Radio.mdx",
+  "segments": {
+    "b11bf19e3f65": {
+      "source": "Radio",
+      "translation": "Radio"
+    },
+    "cf94c2bcdbe7": {
+      "source": "Headless radio-group primitives for mutually exclusive selections with accessible keyboard navigation, form support, and controlled or uncontrolled state.",
+      "translation": "عناصر أولية عديمة الواجهة لمجموعات أزرار الراديو للتحديدات المتنافية، مع تنقل سهل الوصول بلوحة المفاتيح، ودعم النماذج، وحالة متحكَّم بها أو غير متحكَّم بها."
+    },
+    "11c6bacf6bbd": {
+      "source": "# Radio {#radio}",
+      "translation": "# Radio {#radio}"
+    },
+    "5f1f0735935c": {
+      "source": "Headless radio component for creating mutually exclusive selections in forms and\ninteractive UIs.",
+      "translation": "مكوّن راديو عديم الواجهة لإنشاء تحديدات متنافية في النماذج\nوواجهات المستخدم التفاعلية."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض توضيحي حي {#live-demo}"
+    },
+    "35cdc34a0b44": {
+      "source": "This demo shows the recommended pattern: a `Field` wrapper supplies the group\nlabel, helper text, and error message — all wired to the radiogroup via\ncoordinated ARIA IDs — while each `Radio.Item` carries its own visible label.\nSetting `invalid` on `Field.Root` cascades to the radiogroup as `aria-invalid`\nand renders the `Field.ErrorMessage`.",
+      "translation": "يعرض هذا العرض التوضيحي النمط الموصى به: يوفّر غلاف `Field` تسمية المجموعة\nوالنص المساعد ورسالة الخطأ — وكلها مرتبطة بمجموعة الراديو عبر\nمعرّفات ARIA منسّقة — بينما يحمل كل `Radio.Item` تسميته المرئية الخاصة.\nوضبط `invalid` على `Field.Root` ينتقل إلى مجموعة الراديو بوصفه `aria-invalid`\nويعرض `Field.ErrorMessage`."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "cdc41e58000b": {
+      "source": "- ✅ Mutually exclusive selection within radio groups\n- ✅ Controlled and uncontrolled state management\n- ✅ Form integration through a visually hidden native radio input per item\n- ✅ Group-level and item-level disabled states\n- ✅ Configurable orientation (`vertical` / `horizontal`)\n- ✅ Configurable selection behavior with `selectOnFocus`\n- ✅ Polymorphic rendering with `as` prop",
+      "translation": "- ✅ تحديد متنافٍ داخل مجموعات الراديو\n- ✅ إدارة الحالة المتحكَّم بها وغير المتحكَّم بها\n- ✅ التكامل مع النماذج عبر حقل راديو أصلي مخفي بصريًا لكل عنصر\n- ✅ حالات تعطيل على مستوى المجموعة وعلى مستوى العنصر\n- ✅ اتجاه قابل للضبط (`vertical` / `horizontal`)\n- ✅ سلوك تحديد قابل للضبط عبر `selectOnFocus`\n- ✅ عرض متعدد الأشكال عبر الخاصية `as`"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "4da420f37ddf": {
+      "source": "The Radio component is built as a compound component with two main parts:",
+      "translation": "بُني مكوّن Radio كمكوّن مركّب من جزأين رئيسيين:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### الهيكل {#structure}"
+    },
+    "adb936045720": {
+      "source": "**Alias Note:** `Radio` and `Radio.Root` are the same component — pick whichever\nimport style fits your project.",
+      "translation": "**ملاحظة حول الاسم البديل:** `Radio` و`Radio.Root` هما المكوّن نفسه — اختر\nأسلوب الاستيراد الذي يناسب مشروعك."
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**تدفق البيانات:**"
+    },
+    "8eeed5eaba5e": {
+      "source": "- `Radio.Root` manages selected value and provides context\n- Each enabled `Radio.Item` registers itself for index-based focus navigation\n  (in DOM order)\n- `Radio.Item` renders a `<span role=\"radio\">` by default; its text content is\n  the radio's accessible name\n- Each `Radio.Item` renders its own visually hidden `input[type=\"radio\"]` for\n  form compatibility — the selected value reaches form data exactly once\n- Consumer `onKeyDown` / `onFocus` / `onBlur` (root) and `onClick` / `onKeyDown`\n  / `onFocus` (item) run before the built-in behavior; calling\n  `event.preventDefault()` in a consumer handler skips the built-in navigation\n  or selection for that event",
+      "translation": "- يدير `Radio.Root` القيمة المحددة ويوفّر السياق\n- يسجّل كل `Radio.Item` مفعّل نفسه للتنقل بالتركيز القائم على الفهرس\n  (بترتيب DOM)\n- يعرض `Radio.Item` عنصر `<span role=\"radio\">` افتراضيًا؛ ومحتواه النصي هو\n  الاسم القابل للوصول لزر الراديو\n- يعرض كل `Radio.Item` حقل `input[type=\"radio\"]` الخاص به مخفيًا بصريًا\n  للتوافق مع النماذج — وتصل القيمة المحددة إلى بيانات النموذج مرة واحدة بالضبط\n- تُنفَّذ `onKeyDown` / `onFocus` / `onBlur` (على العنصر الجذر) و`onClick` / `onKeyDown`\n  / `onFocus` (على العنصر) الخاصة بالمستخدم قبل السلوك المدمج؛ واستدعاء\n  `event.preventDefault()` في معالج المستخدم يتخطى التنقل أو التحديد\n  المدمج لذلك الحدث"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## أمثلة على الشيفرة {#code-examples}"
+    },
+    "9521fcfd51b0": {
+      "source": "### Basic Controlled Radio Group {#basic-controlled-radio-group}",
+      "translation": "### مجموعة راديو أساسية متحكَّم بها {#basic-controlled-radio-group}"
+    },
+    "d2d75c140708": {
+      "source": "Control the selected value from parent state when the chosen option affects\nother parts of the UI.",
+      "translation": "تحكّم في القيمة المحددة من حالة المكوّن الأب عندما يؤثر الخيار المختار على\nأجزاء أخرى من واجهة المستخدم."
+    },
+    "6988cc34c65b": {
+      "source": "### Uncontrolled Radio Group with Default Value {#uncontrolled-radio-group-with-default-value}",
+      "translation": "### مجموعة راديو غير متحكَّم بها مع قيمة افتراضية {#uncontrolled-radio-group-with-default-value}"
+    },
+    "3c630f0de744": {
+      "source": "Use `defaultValue` when the group should start with a selection but does not\nneed ongoing external state management.",
+      "translation": "استخدم `defaultValue` عندما ينبغي أن تبدأ المجموعة بتحديد ما لكنها لا\nتحتاج إلى إدارة مستمرة للحالة من الخارج."
+    },
+    "c6c9e0315c2b": {
+      "source": "### Horizontal Orientation {#horizontal-orientation}",
+      "translation": "### الاتجاه الأفقي {#horizontal-orientation}"
+    },
+    "0e583a82a9f5": {
+      "source": "Switch to horizontal orientation for toolbars, segmented controls, or compact\ninline choices.",
+      "translation": "انتقل إلى الاتجاه الأفقي لأشرطة الأدوات، أو عناصر التحكم المقسّمة، أو الخيارات\nالمضمّنة المختصرة."
+    },
+    "ef2f1ed871ae": {
+      "source": "### Disabled Items and Groups {#disabled-items-and-groups}",
+      "translation": "### العناصر والمجموعات المعطّلة {#disabled-items-and-groups}"
+    },
+    "0c2c601466f4": {
+      "source": "Disable individual options when they are temporarily unavailable while keeping\nthe rest of the group interactive.",
+      "translation": "عطّل الخيارات الفردية عندما تكون غير متاحة مؤقتًا مع إبقاء\nبقية المجموعة تفاعلية."
+    },
+    "314099c1b96b": {
+      "source": "### Toolbar Radio Group {#toolbar-radio-group}",
+      "translation": "### مجموعة راديو في شريط أدوات {#toolbar-radio-group}"
+    },
+    "dabb2b34144b": {
+      "source": "Set `selectOnFocus={false}` in toolbar patterns so arrow keys move focus without\nimmediately changing the current selection.",
+      "translation": "اضبط `selectOnFocus={false}` في أنماط أشرطة الأدوات لتنقل مفاتيح الأسهم التركيز دون\nتغيير التحديد الحالي فورًا."
+    },
+    "9bc653aa241a": {
+      "source": "### Form Integration {#form-integration}",
+      "translation": "### التكامل مع النماذج {#form-integration}"
+    },
+    "1b48c1e141fd": {
+      "source": "Add `name` when the selected value should be submitted through a native HTML\nform.",
+      "translation": "أضف `name` عندما ينبغي إرسال القيمة المحددة عبر نموذج HTML\nأصلي."
+    },
+    "66ab8aea28f3": {
+      "source": "### Custom Elements with Polymorphic API {#custom-elements-with-polymorphic-api}",
+      "translation": "### عناصر مخصصة بواجهة متعددة الأشكال {#custom-elements-with-polymorphic-api}"
+    },
+    "0d8efb78d464": {
+      "source": "Use the polymorphic API when the group or items need to match an existing\nsemantic wrapper or layout structure.",
+      "translation": "استخدم الواجهة متعددة الأشكال عندما تحتاج المجموعة أو العناصر إلى مطابقة غلاف\nدلالي أو بنية تخطيط موجودة."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    },
+    "8f1ef1d2ee23": {
+      "source": "### Radio / Radio.Root {#radio--radioroot}",
+      "translation": "### Radio / Radio.Root {#radio--radioroot}"
+    },
+    "09f1f1116d5b": {
+      "source": "Root container that manages selection state, registration, and keyboard\nbehavior. `Radio` and `Radio.Root` are the same component - the difference is\nonly import/notation style.",
+      "translation": "الحاوية الجذرية التي تدير حالة التحديد والتسجيل وسلوك لوحة\nالمفاتيح. `Radio` و`Radio.Root` هما المكوّن نفسه - والفرق\nيقتصر على أسلوب الاستيراد/الكتابة."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**الخصائص (Props)**"
+    },
+    "535cdc050762": {
+      "source": "| Name                | Type                         | Default      | Description                                                                                          |\n| ------------------- | ---------------------------- | ------------ | ---------------------------------------------------------------------------------------------------- |\n| `id?`               | `string`                     | `undefined`  | Base id used when generating fallback form `name`                                                    |\n| `value?`            | `string`                     | `undefined`  | Controlled selected value                                                                            |\n| `defaultValue?`     | `string`                     | `undefined`  | Uncontrolled initial value                                                                           |\n| `onChange?`         | `(value: string) => void`    | `undefined`  | Selection change handler                                                                             |\n| `name?`             | `string`                     | `undefined`  | Form key for the items' native radio inputs (fallback: `${id}-radio-group` or `useId()-radio-group`) |\n| `disabled?`         | `boolean`                    | `false`      | Disables entire radio group                                                                          |\n| `readOnly?`         | `boolean`                    | `false`      | Read-only state. Group can be inspected but value cannot change; inherited from Field                |\n| `required?`         | `boolean`                    | `false`      | Marks group as required for forms                                                                    |\n| `invalid?`          | `boolean`                    | `false`      | Marks group as invalid (`aria-invalid`); inherited from Field                                        |\n| `orientation?`      | `'horizontal' \\| 'vertical'` | `'vertical'` | Layout direction for keyboard navigation                                                             |\n| `selectOnFocus?`    | `boolean`                    | `true`       | Whether arrow keys automatically select the focused item                                             |\n| `autoFocus?`        | `boolean`                    | `false`      | Whether to focus the first focusable item on mount                                                   |\n| `aria-label?`       | `string`                     | `undefined`  | Accessible name for the group                                                                        |\n| `aria-labelledby?`  | `string`                     | `undefined`  | References element that labels the group                                                             |\n| `aria-describedby?` | `string`                     | `undefined`  | References element that describes the group                                                          |\n| `as?`               | `React.ElementType`          | `'div'`      | Polymorphic root element                                                                             |\n| `children?`         | `React.ReactNode`            | `undefined`  | Radio.Item components                                                                                |",
+      "translation": "| الاسم                | النوع                         | الافتراضي      | الوصف                                                                                          |\n| ------------------- | ---------------------------- | ------------ | ---------------------------------------------------------------------------------------------------- |\n| `id?`               | `string`                     | `undefined`  | المعرّف الأساسي المستخدم عند توليد `name` احتياطي للنموذج                                                    |\n| `value?`            | `string`                     | `undefined`  | القيمة المحددة المتحكَّم بها                                                                            |\n| `defaultValue?`     | `string`                     | `undefined`  | القيمة الأولية غير المتحكَّم بها                                                                           |\n| `onChange?`         | `(value: string) => void`    | `undefined`  | معالج تغيير التحديد                                                                             |\n| `name?`             | `string`                     | `undefined`  | مفتاح النموذج لحقول الراديو الأصلية للعناصر (الاحتياطي: `${id}-radio-group` أو `useId()-radio-group`) |\n| `disabled?`         | `boolean`                    | `false`      | يعطّل مجموعة الراديو بأكملها                                                                          |\n| `readOnly?`         | `boolean`                    | `false`      | حالة القراءة فقط. يمكن فحص المجموعة لكن لا يمكن تغيير القيمة؛ وتُورَث من Field                |\n| `required?`         | `boolean`                    | `false`      | يميّز المجموعة بوصفها مطلوبة في النماذج                                                                    |\n| `invalid?`          | `boolean`                    | `false`      | يميّز المجموعة بوصفها غير صالحة (`aria-invalid`)؛ وتُورَث من Field                                        |\n| `orientation?`      | `'horizontal' \\| 'vertical'` | `'vertical'` | اتجاه التخطيط للتنقل بلوحة المفاتيح                                                             |\n| `selectOnFocus?`    | `boolean`                    | `true`       | ما إذا كانت مفاتيح الأسهم تحدد العنصر المُركَّز عليه تلقائيًا                                             |\n| `autoFocus?`        | `boolean`                    | `false`      | ما إذا كان يتم التركيز على أول عنصر قابل للتركيز عند التركيب                                                   |\n| `aria-label?`       | `string`                     | `undefined`  | الاسم القابل للوصول للمجموعة                                                                        |\n| `aria-labelledby?`  | `string`                     | `undefined`  | تشير إلى العنصر الذي يسمّي المجموعة                                                             |\n| `aria-describedby?` | `string`                     | `undefined`  | تشير إلى العنصر الذي يصف المجموعة                                                          |\n| `as?`               | `React.ElementType`          | `'div'`      | العنصر الجذر متعدد الأشكال                                                                             |\n| `children?`         | `React.ReactNode`            | `undefined`  | مكوّنات Radio.Item                                                                                |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**الأحداث**"
+    },
+    "5d85b4b6641c": {
+      "source": "| Name        | Parameters                     | Description                                                                                   | When Triggered                                                        |\n| ----------- | ------------------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |\n| `onChange`  | `(value: string)`              | Selection state changes (fires only when the value actually changes)                          | User selects a different radio item                                   |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Runs before the internal navigation handler; `preventDefault()` skips Arrow/Home/End handling | Key pressed inside the group                                          |\n| `onFocus`   | `(event: React.FocusEvent)`    | Runs before the internal focus sync                                                           | Root or an item receives focus (root then initializes `focusedValue`) |\n| `onBlur`    | `(event: React.FocusEvent)`    | Runs before the internal focus reset                                                          | Focus leaves the root or an item                                      |",
+      "translation": "| الاسم        | المعاملات                     | الوصف                                                                                   | وقت الإطلاق                                                        |\n| ----------- | ------------------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |\n| `onChange`  | `(value: string)`              | تغيّر حالة التحديد (يُطلَق فقط عندما تتغير القيمة فعليًا)                          | عندما يحدد المستخدم عنصر راديو مختلفًا                                   |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | يُنفَّذ قبل معالج التنقل الداخلي؛ ويتخطى `preventDefault()` معالجة Arrow/Home/End | عند الضغط على مفتاح داخل المجموعة                                          |\n| `onFocus`   | `(event: React.FocusEvent)`    | يُنفَّذ قبل مزامنة التركيز الداخلية                                                           | عندما يتلقى العنصر الجذر أو أحد العناصر التركيز (ثم يهيّئ العنصر الجذر `focusedValue`) |\n| `onBlur`    | `(event: React.FocusEvent)`    | يُنفَّذ قبل إعادة تعيين التركيز الداخلية                                                          | عندما يغادر التركيز العنصر الجذر أو أحد العناصر                                      |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**سمات HTML**"
+    },
+    "67472e0e3c41": {
+      "source": "| Attribute              | Value                        | Purpose                                |\n| ---------------------- | ---------------------------- | -------------------------------------- |\n| `role`                 | `\"radiogroup\"`               | Identifies root as a radio group       |\n| `aria-required`        | `true`                       | Present when `required` is `true`      |\n| `aria-readonly`        | `true`                       | Present when `readOnly` is `true`      |\n| `aria-invalid`         | `true`                       | Present when `invalid` is `true`       |\n| `data-orientation`     | `\"horizontal\" \\| \"vertical\"` | Indicates layout direction             |\n| `data-disabled`        | `\"\"`                         | Present when group disabled            |\n| `data-readonly`        | `\"\"`                         | Present when group is read-only        |\n| `data-required`        | `\"\"`                         | Present when group is required         |\n| `data-invalid`         | `\"\"`                         | Present when group is invalid          |\n| `data-select-on-focus` | `\"\"`                         | Present when `selectOnFocus` is `true` |\n| `data-autofocus`       | `\"\"`                         | Present when `autoFocus` is `true`     |",
+      "translation": "| السمة              | القيمة                        | الغرض                                |\n| ---------------------- | ---------------------------- | -------------------------------------- |\n| `role`                 | `\"radiogroup\"`               | تعرّف العنصر الجذر بوصفه مجموعة راديو       |\n| `aria-required`        | `true`                       | موجودة عندما تكون `required` بقيمة `true`      |\n| `aria-readonly`        | `true`                       | موجودة عندما تكون `readOnly` بقيمة `true`      |\n| `aria-invalid`         | `true`                       | موجودة عندما تكون `invalid` بقيمة `true`       |\n| `data-orientation`     | `\"horizontal\" \\| \"vertical\"` | تشير إلى اتجاه التخطيط             |\n| `data-disabled`        | `\"\"`                         | موجودة عندما تكون المجموعة معطّلة            |\n| `data-readonly`        | `\"\"`                         | موجودة عندما تكون المجموعة للقراءة فقط        |\n| `data-required`        | `\"\"`                         | موجودة عندما تكون المجموعة مطلوبة         |\n| `data-invalid`         | `\"\"`                         | موجودة عندما تكون المجموعة غير صالحة          |\n| `data-select-on-focus` | `\"\"`                         | موجودة عندما تكون `selectOnFocus` بقيمة `true` |\n| `data-autofocus`       | `\"\"`                         | موجودة عندما تكون `autoFocus` بقيمة `true`     |"
+    },
+    "015439b0354f": {
+      "source": "### Radio.Item {#radioitem}",
+      "translation": "### Radio.Item {#radioitem}"
+    },
+    "42fb42afa1d0": {
+      "source": "Individual option inside `Radio.Root`. Renders a `<span role=\"radio\">` by\ndefault whose text content is the radio's accessible name. Use `as` for another\nelement that may carry `role=\"radio\"` — not `<label>`, which allows no ARIA\nrole.",
+      "translation": "خيار فردي داخل `Radio.Root`. يعرض عنصر `<span role=\"radio\">`\nافتراضيًا يكون محتواه النصي هو الاسم القابل للوصول لزر الراديو. استخدم `as` لعنصر\nآخر يمكنه حمل `role=\"radio\"` — وليس `<label>`، الذي لا يسمح بأي دور\nARIA."
+    },
+    "97c09e6e02c7": {
+      "source": "| Name                | Type                                                                    | Default     | Description                                 |\n| ------------------- | ----------------------------------------------------------------------- | ----------- | ------------------------------------------- |\n| `value`             | `string`                                                                | -           | Unique identifier for this radio option     |\n| `disabled?`         | `boolean`                                                               | `false`     | Disables this specific radio item           |\n| `aria-label?`       | `string`                                                                | `undefined` | Accessible name when children insufficient  |\n| `aria-describedby?` | `string`                                                                | `undefined` | References element that describes this item |\n| `as?`               | `React.ElementType`                                                     | `'span'`    | Polymorphic root element                    |\n| `children?`         | `React.ReactNode \\| ((state: RadioItemRenderProps) => React.ReactNode)` | `undefined` | Label content or render props function      |",
+      "translation": "| الاسم                | النوع                                                                    | الافتراضي     | الوصف                                 |\n| ------------------- | ----------------------------------------------------------------------- | ----------- | ------------------------------------------- |\n| `value`             | `string`                                                                | -           | معرّف فريد لخيار الراديو هذا     |\n| `disabled?`         | `boolean`                                                               | `false`     | يعطّل عنصر الراديو هذا تحديدًا           |\n| `aria-label?`       | `string`                                                                | `undefined` | الاسم القابل للوصول عندما لا تكفي العناصر الأبناء  |\n| `aria-describedby?` | `string`                                                                | `undefined` | تشير إلى العنصر الذي يصف هذا العنصر |\n| `as?`               | `React.ElementType`                                                     | `'span'`    | العنصر الجذر متعدد الأشكال                    |\n| `children?`         | `React.ReactNode \\| ((state: RadioItemRenderProps) => React.ReactNode)` | `undefined` | محتوى التسمية أو دالة خصائص العرض      |"
+    },
+    "fffc6d86b41e": {
+      "source": "**Render Props (RadioItemRenderProps)**",
+      "translation": "**خصائص العرض (RadioItemRenderProps)**"
+    },
+    "91edc207e625": {
+      "source": "| Property    | Type         | Description                                         |\n| ----------- | ------------ | --------------------------------------------------- |\n| `isChecked` | `boolean`    | Whether this radio item is currently selected       |\n| `disabled`  | `boolean`    | Whether this radio item is disabled                 |\n| `isFocused` | `boolean`    | Whether this radio item currently has focus         |\n| `select`    | `() => void` | Function to programmatically select this radio item |",
+      "translation": "| الخاصية    | النوع         | الوصف                                         |\n| ----------- | ------------ | --------------------------------------------------- |\n| `isChecked` | `boolean`    | ما إذا كان عنصر الراديو هذا محددًا حاليًا       |\n| `disabled`  | `boolean`    | ما إذا كان عنصر الراديو هذا معطّلًا                 |\n| `isFocused` | `boolean`    | ما إذا كان عنصر الراديو هذا يملك التركيز حاليًا         |\n| `select`    | `() => void` | دالة لتحديد عنصر الراديو هذا برمجيًا |"
+    },
+    "456e231bec86": {
+      "source": "| Name        | Parameters                     | Description                                                              | When Triggered                           |\n| ----------- | ------------------------------ | ------------------------------------------------------------------------ | ---------------------------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | Runs before the internal selection; `preventDefault()` skips selecting   | Item is clicked                          |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Runs before the internal key handler; `preventDefault()` skips selecting | Focused item receives `Space` or `Enter` |\n| `onFocus`   | `(event: React.FocusEvent)`    | Runs before the internal focus tracking                                  | Item receives focus                      |",
+      "translation": "| الاسم        | المعاملات                     | الوصف                                                              | وقت الإطلاق                           |\n| ----------- | ------------------------------ | ------------------------------------------------------------------------ | ---------------------------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | يُنفَّذ قبل التحديد الداخلي؛ ويتخطى `preventDefault()` التحديد   | عند النقر على العنصر                          |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | يُنفَّذ قبل معالج المفاتيح الداخلي؛ ويتخطى `preventDefault()` التحديد | عندما يتلقى العنصر المُركَّز عليه `Space` أو `Enter` |\n| `onFocus`   | `(event: React.FocusEvent)`    | يُنفَّذ قبل تتبع التركيز الداخلي                                  | عندما يتلقى العنصر التركيز                      |"
+    },
+    "d52f2e77310c": {
+      "source": "| Attribute       | Value                      | Purpose                            |\n| --------------- | -------------------------- | ---------------------------------- |\n| `role`          | `\"radio\"`                  | Identifies interactive radio item  |\n| `aria-checked`  | `boolean`                  | Reflects checked state             |\n| `aria-disabled` | `true`                     | Present when item is disabled      |\n| `data-state`    | `\"checked\" \\| \"unchecked\"` | Indicates selection state          |\n| `data-disabled` | `\"\"`                       | Present when item disabled         |\n| `data-focus`    | `\"\"`                       | Present when item has focus        |\n| `data-readonly` | `\"\"`                       | Present when group is read-only    |\n| `tabIndex`      | `0 \\| -1`                  | Manages focus with roving tabindex |",
+      "translation": "| السمة       | القيمة                      | الغرض                            |\n| --------------- | -------------------------- | ---------------------------------- |\n| `role`          | `\"radio\"`                  | تعرّف عنصر الراديو التفاعلي  |\n| `aria-checked`  | `boolean`                  | تعكس حالة التحديد             |\n| `aria-disabled` | `true`                     | موجودة عندما يكون العنصر معطّلًا      |\n| `data-state`    | `\"checked\" \\| \"unchecked\"` | تشير إلى حالة التحديد          |\n| `data-disabled` | `\"\"`                       | موجودة عندما يكون العنصر معطّلًا         |\n| `data-focus`    | `\"\"`                       | موجودة عندما يملك العنصر التركيز        |\n| `data-readonly` | `\"\"`                       | موجودة عندما تكون المجموعة للقراءة فقط    |\n| `tabIndex`      | `0 \\| -1`                  | تدير التركيز عبر roving tabindex |"
+    },
+    "c3d22e620480": {
+      "source": "**Internal Hidden Input (`Radio.Item`)**",
+      "translation": "**حقل الإدخال المخفي الداخلي (`Radio.Item`)**"
+    },
+    "3886fd1aad4f": {
+      "source": "Each `Radio.Item` renders a sibling `<input type=\"radio\">` for form submission\nand native HTML5 validation. The element is hidden via inline\n`style={visuallyHidden}` (a 1px-clipped sr-only style), so consumers do not need\nto add CSS to suppress it.",
+      "translation": "يعرض كل `Radio.Item` عنصر `<input type=\"radio\">` شقيقًا لإرسال النموذج\nوالتحقق الأصلي في HTML5. ويُخفى العنصر عبر\n`style={visuallyHidden}` المضمّن (نمط sr-only مقصوص إلى 1px)، لذا لا يحتاج المستخدمون\nإلى إضافة CSS لإخفائه."
+    },
+    "e277099d14ad": {
+      "source": "| Attribute     | Value            | Purpose                                                                                                              |\n| ------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------- |\n| `type`        | `\"radio\"`        | Native radio semantics for forms                                                                                     |\n| `name`        | `string`         | Comes from `Radio.Root` context                                                                                      |\n| `value`       | `string`         | Item value                                                                                                           |\n| `checked`     | `boolean`        | Mirrors item checked state                                                                                           |\n| `disabled`    | `boolean`        | True when root or item is disabled                                                                                   |\n| `required`    | `boolean`        | True when group/Field marks the selection as required (browsers treat `required` on radios as group-level by `name`) |\n| `tabIndex`    | `-1`             | Excludes hidden input from tab order                                                                                 |\n| `aria-hidden` | `\"true\"`         | Keeps the hidden input out of the AT tree — the visible `role=\"radio\"` element owns assistive semantics              |\n| `onChange`    | no-op            | Silences React's controlled-input warning; the visible `role=\"radio\"` element owns interaction                       |\n| `style`       | `visuallyHidden` | Inline 1px-clipped style applied by the headless package itself                                                      |",
+      "translation": "| السمة     | القيمة            | الغرض                                                                                                              |\n| ------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------- |\n| `type`        | `\"radio\"`        | دلالات الراديو الأصلية للنماذج                                                                                     |\n| `name`        | `string`         | تأتي من سياق `Radio.Root`                                                                                      |\n| `value`       | `string`         | قيمة العنصر                                                                                                           |\n| `checked`     | `boolean`        | تعكس حالة تحديد العنصر                                                                                           |\n| `disabled`    | `boolean`        | صحيحة (true) عندما يكون العنصر الجذر أو العنصر معطّلًا                                                                                   |\n| `required`    | `boolean`        | صحيحة (true) عندما تميّز المجموعة/Field التحديد بوصفه مطلوبًا (تتعامل المتصفحات مع `required` على أزرار الراديو على مستوى المجموعة حسب `name`) |\n| `tabIndex`    | `-1`             | تستبعد حقل الإدخال المخفي من ترتيب التنقل بالمفتاح Tab                                                                                 |\n| `aria-hidden` | `\"true\"`         | تُبقي حقل الإدخال المخفي خارج شجرة التقنيات المساعدة — إذ يملك العنصر المرئي `role=\"radio\"` الدلالات المساعدة              |\n| `onChange`    | بلا عملية (no-op)            | تُسكت تحذير React الخاص بحقول الإدخال المتحكَّم بها؛ إذ يملك العنصر المرئي `role=\"radio\"` التفاعل                       |\n| `style`       | `visuallyHidden` | نمط مضمّن مقصوص إلى 1px تطبّقه الحزمة عديمة الواجهة نفسها                                                      |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## تفاعلات لوحة المفاتيح {#keyboard-interactions}"
+    },
+    "4fe9f849a109": {
+      "source": "Keyboard behavior implemented by `Radio.Root` and `Radio.Item`:",
+      "translation": "سلوك لوحة المفاتيح الذي يطبّقه `Radio.Root` و`Radio.Item`:"
+    },
+    "ce5f00ec55e3": {
+      "source": "| Key           | Action                                             | Context                    | Notes                                                         |\n| ------------- | -------------------------------------------------- | -------------------------- | ------------------------------------------------------------- |\n| `Tab`         | Moves focus into the current tab stop in the group | Tabbing into group         | Initial tab stop is driven by each item's computed `tabIndex` |\n| `Shift + Tab` | Moves focus out of the group                       | Tabbing backward           | Browser default behavior                                      |\n| `ArrowDown`   | Moves focus to next item (wraps)                   | `orientation=\"vertical\"`   | Also selects when `selectOnFocus={true}`                      |\n| `ArrowUp`     | Moves focus to previous item (wraps)               | `orientation=\"vertical\"`   | Also selects when `selectOnFocus={true}`                      |\n| `ArrowRight`  | Moves focus to next item (wraps)                   | `orientation=\"horizontal\"` | Also selects when `selectOnFocus={true}`                      |\n| `ArrowLeft`   | Moves focus to previous item (wraps)               | `orientation=\"horizontal\"` | Also selects when `selectOnFocus={true}`                      |\n| `Home`        | Moves focus to first item                          | Any orientation            | Also selects when `selectOnFocus={true}`                      |\n| `End`         | Moves focus to last item                           | Any orientation            | Also selects when `selectOnFocus={true}`                      |\n| `Space`       | Selects focused item                               | On `Radio.Item`            | Calls internal click/select logic                             |\n| `Enter`       | Selects focused item                               | On `Radio.Item`            | Calls internal click/select logic                             |",
+      "translation": "| المفتاح           | الإجراء                                             | السياق                    | ملاحظات                                                         |\n| ------------- | -------------------------------------------------- | -------------------------- | ------------------------------------------------------------- |\n| `Tab`         | ينقل التركيز إلى محطة التوقف الحالية في المجموعة | الدخول إلى المجموعة بـ Tab         | تتحدد محطة التوقف الأولية بقيمة `tabIndex` المحسوبة لكل عنصر |\n| `Shift + Tab` | ينقل التركيز خارج المجموعة                       | التنقل للخلف بـ Tab           | السلوك الافتراضي للمتصفح                                      |\n| `ArrowDown`   | ينقل التركيز إلى العنصر التالي (مع الالتفاف)                   | `orientation=\"vertical\"`   | يحدد أيضًا عندما يكون `selectOnFocus={true}`                      |\n| `ArrowUp`     | ينقل التركيز إلى العنصر السابق (مع الالتفاف)               | `orientation=\"vertical\"`   | يحدد أيضًا عندما يكون `selectOnFocus={true}`                      |\n| `ArrowRight`  | ينقل التركيز إلى العنصر التالي (مع الالتفاف)                   | `orientation=\"horizontal\"` | يحدد أيضًا عندما يكون `selectOnFocus={true}`                      |\n| `ArrowLeft`   | ينقل التركيز إلى العنصر السابق (مع الالتفاف)               | `orientation=\"horizontal\"` | يحدد أيضًا عندما يكون `selectOnFocus={true}`                      |\n| `Home`        | ينقل التركيز إلى العنصر الأول                          | أي اتجاه            | يحدد أيضًا عندما يكون `selectOnFocus={true}`                      |\n| `End`         | ينقل التركيز إلى العنصر الأخير                           | أي اتجاه            | يحدد أيضًا عندما يكون `selectOnFocus={true}`                      |\n| `Space`       | يحدد العنصر المُركَّز عليه                               | على `Radio.Item`            | يستدعي منطق النقر/التحديد الداخلي                             |\n| `Enter`       | يحدد العنصر المُركَّز عليه                               | على `Radio.Item`            | يستدعي منطق النقر/التحديد الداخلي                             |"
+    },
+    "9c3befe7e22c": {
+      "source": "Notes:",
+      "translation": "ملاحظات:"
+    },
+    "96e82831eca1": {
+      "source": "- `ArrowUp` / `ArrowDown` do not navigate in horizontal mode.\n- `ArrowLeft` / `ArrowRight` do not navigate in vertical mode.\n- Disabled items are skipped by arrow / Home / End navigation and keep their DOM\n  position when re-enabled.\n- In a `readOnly` group arrow keys and Home / End still move focus but never\n  change the value.",
+      "translation": "- لا يتنقل `ArrowUp` / `ArrowDown` في الوضع الأفقي.\n- لا يتنقل `ArrowLeft` / `ArrowRight` في الوضع العمودي.\n- تُتخطى العناصر المعطّلة عند التنقل بالأسهم / Home / End وتحتفظ بموضعها في DOM\n  عند إعادة تفعيلها.\n- في المجموعة `readOnly` تظل مفاتيح الأسهم وHome / End تنقل التركيز لكنها لا\n  تغيّر القيمة أبدًا."
+    }
+  }
+}

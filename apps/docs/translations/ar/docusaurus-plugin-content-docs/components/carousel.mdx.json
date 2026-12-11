@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/carousel.mdx",
+  "segments": {
+    "f1f842e19501": {
+      "source": "Carousel",
+      "translation": "Carousel"
+    },
+    "eabd2585aabc": {
+      "source": "A slide viewer with previous/next arrows, page indicators, several slides per view, and optional autoplay with a play/pause control. Follows the WAI-ARIA carousel pattern.",
+      "translation": "عارض شرائح مع أسهم للسابق/التالي، ومؤشرات للصفحات، وعدة شرائح في العرض الواحد، وتشغيل تلقائي اختياري مع عنصر تحكم للتشغيل/الإيقاف المؤقت. يتبع نمط الدوّار (carousel) في WAI-ARIA."
+    },
+    "4d398e92cb25": {
+      "source": "# Carousel {#carousel}",
+      "translation": "# Carousel {#carousel}"
+    },
+    "e306ef6590ad": {
+      "source": "`Carousel` shows a set of slides one step at a time, with arrows, page\nindicators and optional autoplay. Behavior (the index, the page model, keyboard,\nautoplay and ARIA) comes from Spar's headless `Carousel`; this wrapper adds the\nTakeoff track, controls and layout.",
+      "translation": "يعرض `Carousel` مجموعة من الشرائح خطوةً بخطوة، مع أسهم ومؤشرات للصفحات\nوتشغيل تلقائي اختياري. ويأتي السلوك (الفهرس، ونموذج الصفحات، ولوحة المفاتيح،\nوالتشغيل التلقائي، وARIA) من المكوّن `Carousel` عديم الواجهة في Spar؛ ويضيف هذا الغلاف\nالمسار وعناصر التحكم والتخطيط الخاصة بـ Takeoff."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "d310bc7f611e": {
+      "source": "`Carousel.Controls` without children renders exactly the set above. Name every\ncarousel with `aria-label` or `aria-labelledby`: the root is a `region`\nlandmark.",
+      "translation": "يعرض `Carousel.Controls` دون عناصر فرعية المجموعة المذكورة أعلاه تمامًا. سمِّ كل\nدوّار باستخدام `aria-label` أو `aria-labelledby`: فالعنصر الجذر معلَم من نوع `region`."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "e63c4e99f3e0": {
+      "source": "## Slides per view {#slides-per-view}",
+      "translation": "## عدد الشرائح في العرض الواحد {#slides-per-view}"
+    },
+    "42c3907e7c5c": {
+      "source": "`slidesPerView` shows several slides at once. Navigation still moves one slide\nper step, so there is one indicator per start position\n(`slides - slidesPerView + 1`). Without `loop`, the arrow at an end is hidden.",
+      "translation": "تعرض `slidesPerView` عدة شرائح في آن واحد. ويظل التنقل يتحرك شريحة واحدة\nفي كل خطوة، لذا يوجد مؤشر واحد لكل موضع بداية\n(`slides - slidesPerView + 1`). ودون `loop`، يُخفى السهم عند الطرف."
+    },
+    "de3afa8bb863": {
+      "source": "## Autoplay {#autoplay}",
+      "translation": "## التشغيل التلقائي {#autoplay}"
+    },
+    "67b0e699fa8c": {
+      "source": "`autoplay` advances every `autoplayInterval` milliseconds (3000 by default). The\nplay/pause control appears in front of the indicators. Rotation pauses while the\npointer is over the carousel or focus is inside it, stops for good when the user\npresses pause, and does not start when the user prefers reduced motion. Without\n`loop`, it stops on the last page.",
+      "translation": "تنتقل `autoplay` إلى الشريحة التالية كل `autoplayInterval` ملّي ثانية (3000 افتراضيًا). ويظهر\nعنصر التحكم في التشغيل/الإيقاف المؤقت أمام المؤشرات. ويتوقف الدوران مؤقتًا ما دام\nالمؤشر فوق الدوّار أو التركيز داخله، ويتوقف نهائيًا عندما يضغط المستخدم\nزر الإيقاف المؤقت، ولا يبدأ إذا كان المستخدم يفضّل تقليل الحركة. ودون\n`loop`، يتوقف عند الصفحة الأخيرة."
+    },
+    "4912ff0efc41": {
+      "source": "## Controls placement and position {#controls-placement-and-position}",
+      "translation": "## موضع عناصر التحكم وترتيبها {#controls-placement-and-position}"
+    },
+    "0d8a329030a2": {
+      "source": "`controlsPlacement` puts the controls over the slides (`inside`) or in reserved\nroom around them (`outside`). `controlsPosition` lays them out: `distributed`\n(arrows on the sides, indicators along the bottom), or one bar at the `start` or\n`end` edge.",
+      "translation": "تضع `controlsPlacement` عناصر التحكم فوق الشرائح (`inside`) أو في مساحة\nمحجوزة حولها (`outside`). وتحدد `controlsPosition` ترتيبها: `distributed`\n(الأسهم على الجانبين والمؤشرات على امتداد الأسفل)، أو شريط واحد عند حافة `start` أو\n`end`."
+    },
+    "cc197ae77601": {
+      "source": "## Vertical {#vertical}",
+      "translation": "## الاتجاه العمودي {#vertical}"
+    },
+    "22ec3307efb2": {
+      "source": "With `orientation=\"vertical\"` slides move up and down and ArrowUp / ArrowDown\nnavigate. Give the root a height (it defaults to 300px). `start` / `end` are the\ninline-start / inline-end edges here, and `distributed` puts the arrows at the\ntop and bottom with the indicators on the inline-end side.",
+      "translation": "مع `orientation=\"vertical\"` تتحرك الشرائح إلى الأعلى والأسفل ويتم التنقل بالمفتاحين ArrowUp / ArrowDown.\nامنح العنصر الجذر ارتفاعًا (الافتراضي 300px). وتمثل `start` / `end` هنا\nحافتي البداية/النهاية المضمّنتين (inline-start / inline-end)، وتضع `distributed` الأسهم في\nالأعلى والأسفل مع المؤشرات على جانب inline-end."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## الوضع المتحكَّم به {#controlled}"
+    },
+    "41c418de3e49": {
+      "source": "`value` is the index of the first visible slide; pair it with `onValueChange`.\n`isPlaying` / `onPlayingChange` control autoplay the same way.",
+      "translation": "تمثل `value` فهرس أول شريحة مرئية؛ اقرنها بـ `onValueChange`.\nوتتحكم `isPlaying` / `onPlayingChange` في التشغيل التلقائي بالطريقة نفسها."
+    },
+    "403803909454": {
+      "source": "## Custom controls and labels {#custom-controls-and-labels}",
+      "translation": "## عناصر تحكم وتسميات مخصصة {#custom-controls-and-labels}"
+    },
+    "98df504d286f": {
+      "source": "Place the parts yourself to change the order or leave some out. Every\nuser-facing string is in `labels`; `{index}` and `{count}` are filled in.",
+      "translation": "ضع الأجزاء بنفسك لتغيير ترتيبها أو حذف بعضها. وتوجد كل\nالنصوص الموجّهة إلى المستخدم في `labels`؛ وتُملأ `{index}` و`{count}` تلقائيًا."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "c0d692db4c08": {
+      "source": "The root is a `region` with `aria-roledescription=\"carousel\"`; each slide is a\n`group` with `aria-roledescription=\"slide\"` and a \"2 of 5\" name. Slides outside\nthe visible window are `inert`, so their links and buttons are not tab stops.\nThe viewport is a polite live region except while rotating. The arrows,\nindicators and play/pause control are buttons that point at the viewport with\n`aria-controls`; the current indicator has `aria-current=\"true\"`.",
+      "translation": "العنصر الجذر هو `region` مع `aria-roledescription=\"carousel\"`؛ وكل شريحة هي\n`group` مع `aria-roledescription=\"slide\"` واسم بالصيغة \"2 من 5\". والشرائح الواقعة خارج\nالنافذة المرئية تكون `inert`، فلا تكون روابطها وأزرارها محطات للتنقل بالمفتاح Tab.\nومنفذ العرض منطقة حيّة مهذّبة (polite) إلا أثناء الدوران. والأسهم\nوالمؤشرات وعنصر التحكم في التشغيل/الإيقاف المؤقت أزرار تشير إلى منفذ العرض عبر\n`aria-controls`؛ ويحمل المؤشر الحالي `aria-current=\"true\"`."
+    },
+    "d461b474ddec": {
+      "source": "| Key                        | Action                                             |\n| -------------------------- | -------------------------------------------------- |\n| `ArrowRight` / `ArrowDown` | Next slide (horizontal / vertical).                |\n| `ArrowLeft` / `ArrowUp`    | Previous slide (horizontal / vertical).            |\n| `Tab`                      | Moves through the controls and the visible slides. |",
+      "translation": "| المفتاح                        | الإجراء                                             |\n| -------------------------- | -------------------------------------------------- |\n| `ArrowRight` / `ArrowDown` | الشريحة التالية (أفقي / عمودي).                |\n| `ArrowLeft` / `ArrowUp`    | الشريحة السابقة (أفقي / عمودي).            |\n| `Tab`                      | ينقل التركيز عبر عناصر التحكم والشرائح المرئية. |"
+    },
+    "1e831ecb77b3": {
+      "source": "The horizontal arrows flip in right-to-left layouts. Arrow keys typed in a text\nfield inside a slide stay with the field.",
+      "translation": "تنعكس الأسهم الأفقية في التخطيطات من اليمين إلى اليسار (RTL). وتبقى مفاتيح الأسهم التي تُضغط في حقل\nنصي داخل شريحة خاصةً بذلك الحقل."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

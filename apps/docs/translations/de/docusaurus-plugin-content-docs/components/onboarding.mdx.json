@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/onboarding.mdx",
+  "segments": {
+    "8d49e065a30e": {
+      "source": "Onboarding",
+      "translation": "Onboarding"
+    },
+    "391bcb5b30a9": {
+      "source": "A product tour built on Spar's headless Tour primitive. Point steps at parts of the page behind a dimmed spotlight, or show a centered welcome card when a step has no target.",
+      "translation": "Eine Produkttour auf Basis des Headless-Primitives Tour von Spar. Richten Sie Schritte hinter einem abgedunkelten Spotlight auf Teile der Seite aus oder zeigen Sie eine zentrierte Willkommenskarte, wenn ein Schritt kein Ziel hat."
+    },
+    "2cd7fb385bec": {
+      "source": "# Onboarding {#onboarding}",
+      "translation": "# Onboarding {#onboarding}"
+    },
+    "bc642ba6ff84": {
+      "source": "`Onboarding` is a product tour: a series of step cards that point at parts of\nthe page behind a dimmed overlay with a spotlight cutout, or sit in the middle\nof the screen when a step has no target. Behavior — steps, positioning, the\noverlay, focus and keyboard — comes from the headless Spar `Tour` primitive; the\ncard follows the Takeoff design.",
+      "translation": "`Onboarding` ist eine Produkttour: eine Reihe von Schrittkarten, die hinter einem abgedunkelten Overlay\nmit Spotlight-Ausschnitt auf Teile der Seite zeigen oder in der Mitte des Bildschirms\nstehen, wenn ein Schritt kein Ziel hat. Das Verhalten – Schritte, Positionierung, das\nOverlay, Fokus und Tastatur – stammt vom Headless-Primitive `Tour` von Spar; die\nKarte folgt dem Takeoff-Design."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "d20a2a5adc6e": {
+      "source": "Each `Onboarding.Step` is one card. Steps run in the order they mount. A step's\n`target` is a CSS selector, an element, a ref or a function returning an\nelement; the card sits next to it and the overlay cuts a spotlight around it. A\nstep without a target, or one whose target is not on the page, is shown as a\ncentered card.",
+      "translation": "Jeder `Onboarding.Step` ist eine Karte. Die Schritte laufen in der Reihenfolge ab, in der sie gemountet werden. Das\n`target` eines Schritts ist ein CSS-Selektor, ein Element, eine Ref oder eine Funktion, die ein\nElement zurückgibt; die Karte steht daneben, und das Overlay schneidet ein Spotlight um das Ziel aus. Ein\nSchritt ohne Ziel oder mit einem Ziel, das nicht auf der Seite ist, wird als\nzentrierte Karte angezeigt."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "f36185595fb2": {
+      "source": "## Centered steps {#centered-steps}",
+      "translation": "## Zentrierte Schritte {#centered-steps}"
+    },
+    "1afd80325d83": {
+      "source": "Leave out `target` for a welcome or \"what's new\" card in the middle of the\nscreen. Centered cards use the larger modal layout, and `Onboarding.Media` holds\nan image or illustration.",
+      "translation": "Lassen Sie `target` für eine Willkommens- oder „Was ist neu“-Karte in der Mitte des\nBildschirms weg. Zentrierte Karten verwenden das größere modale Layout, und `Onboarding.Media` nimmt\nein Bild oder eine Illustration auf."
+    },
+    "8bc96532fb6a": {
+      "source": "## Type and band types {#type-and-band-types}",
+      "translation": "## Typ und Bandtypen {#type-and-band-types}"
+    },
+    "660863b8ec46": {
+      "source": "`type` on the root sets the card surface (`basic`, `light`, `dark`).\n`headerType` and `footerType` style the header and footer bands (`basic`,\n`divided`, `light`, `dark`, `primary`). The arrow takes the colour of the band\nit touches, and `Onboarding.Prev` / `Onboarding.Next` turn white on a dark or\nprimary footer unless you pass `variant`.",
+      "translation": "`type` am Root-Element legt die Kartenoberfläche fest (`basic`, `light`, `dark`).\n`headerType` und `footerType` gestalten die Kopf- und Fußbänder (`basic`,\n`divided`, `light`, `dark`, `primary`). Der Pfeil übernimmt die Farbe des Bands,\nan das er grenzt, und `Onboarding.Prev` / `Onboarding.Next` werden auf einem dunklen oder\nprimären Fußband weiß, sofern Sie kein `variant` übergeben."
+    },
+    "6d237f1ee971": {
+      "source": "## Progress {#progress}",
+      "translation": "## Fortschritt {#progress}"
+    },
+    "86df22372440": {
+      "source": "`Onboarding.Progress` shows where the user is: `text` (\"Step 2/5\"), `slider`\n(the default), `dot` or `stepper`. Screen readers hear it as one image named by\n`labels.progress`.",
+      "translation": "`Onboarding.Progress` zeigt, wo sich der Benutzer befindet: `text` („Step 2/5“), `slider`\n(Standard), `dot` oder `stepper`. Screenreader nehmen ihn als ein Bild wahr, das über\n`labels.progress` benannt ist."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## Beschriftungen {#labels}"
+    },
+    "b505aa01680a": {
+      "source": "Every built-in string comes from `labels`: pass a partial object on the root, or\nset `defaultProps.labels` for `Onboarding` in `TakeoffSparProvider` once for the\napp. `{current}` and `{total}` are filled in.",
+      "translation": "Jeder eingebaute Text stammt aus `labels`: Übergeben Sie ein Teilobjekt am Root-Element oder\nsetzen Sie `defaultProps.labels` für `Onboarding` einmalig für die App in `TakeoffSparProvider`.\n`{current}` und `{total}` werden automatisch ausgefüllt."
+    },
+    "433782bd59a4": {
+      "source": "## Overlay and spotlight {#overlay-and-spotlight}",
+      "translation": "## Overlay und Spotlight {#overlay-and-spotlight}"
+    },
+    "75bcd3c0089c": {
+      "source": "- `Onboarding.Overlay` dims the page and leaves a rounded hole around the\n  target. `padding` (4) and `radius` (8) set the hole.\n- Clicks on the dimmed area and on the target are blocked by default. Set\n  `allowTargetInteraction` to let the user use the highlighted element.\n- Leave out `Onboarding.Overlay` for a non-blocking tour, and set\n  `modal={false}` so focus can leave the card.",
+      "translation": "- `Onboarding.Overlay` dunkelt die Seite ab und lässt ein abgerundetes Loch um das\n  Ziel frei. `padding` (4) und `radius` (8) legen das Loch fest.\n- Klicks auf den abgedunkelten Bereich und auf das Ziel werden standardmäßig blockiert. Setzen Sie\n  `allowTargetInteraction`, damit der Benutzer das hervorgehobene Element verwenden kann.\n- Lassen Sie `Onboarding.Overlay` für eine nicht blockierende Tour weg und setzen Sie\n  `modal={false}`, damit der Fokus die Karte verlassen kann."
+    },
+    "f394f97c502a": {
+      "source": "## Behavior {#behavior}",
+      "translation": "## Verhalten {#behavior}"
+    },
+    "f7bd92f77b7c": {
+      "source": "- `onOpenChange(open, reason)` reports why the tour closed: `'finish'`,\n  `'close'`, `'escape'` or `'programmatic'`. Use it to remember that the user\n  has seen the tour.\n- `onFinish` runs when Next is pressed on the last step.\n- `active` / `defaultActive` / `onActiveChange` control the step. An\n  uncontrolled tour starts again from `defaultActive` every time it opens.\n- The target scrolls into view when a step opens, unless it is already visible.\n  `scrollIntoView={false}` on a step turns that off.\n- The card flips to the other side and shifts to stay on screen.",
+      "translation": "- `onOpenChange(open, reason)` meldet, warum die Tour geschlossen wurde: `'finish'`,\n  `'close'`, `'escape'` oder `'programmatic'`. Nutzen Sie dies, um sich zu merken, dass der Benutzer\n  die Tour gesehen hat.\n- `onFinish` wird ausgeführt, wenn im letzten Schritt Next gedrückt wird.\n- `active` / `defaultActive` / `onActiveChange` steuern den Schritt. Eine\n  ungesteuerte Tour beginnt bei jedem Öffnen wieder bei `defaultActive`.\n- Das Ziel wird beim Öffnen eines Schritts in den sichtbaren Bereich gescrollt, sofern es nicht bereits sichtbar ist.\n  `scrollIntoView={false}` an einem Schritt schaltet das ab.\n- Die Karte wechselt auf die andere Seite und verschiebt sich, um auf dem Bildschirm zu bleiben."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "f8866eda775a": {
+      "source": "- The card is a `role=\"dialog\"` named by `Onboarding.Title` and described by\n  `Onboarding.Description`. Modal tours (the default) add `aria-modal` and keep\n  focus inside the card.\n- Each step takes focus when it opens. Focus returns to where it was when the\n  tour closes.\n- `Onboarding.Close` is icon-only and named by `labels.close`.\n- `Onboarding.Progress` is one image named by `labels.progress`.",
+      "translation": "- Die Karte ist ein `role=\"dialog\"`, benannt über `Onboarding.Title` und beschrieben durch\n  `Onboarding.Description`. Modale Touren (der Standard) fügen `aria-modal` hinzu und halten\n  den Fokus innerhalb der Karte.\n- Jeder Schritt erhält beim Öffnen den Fokus. Beim Schließen der Tour kehrt der Fokus\n  dorthin zurück, wo er war.\n- `Onboarding.Close` besteht nur aus einem Icon und ist über `labels.close` benannt.\n- `Onboarding.Progress` ist ein Bild, das über `labels.progress` benannt ist."
+    },
+    "7d25c96b1fc8": {
+      "source": "| Key                                          | Behavior                                                         |\n| -------------------------------------------- | ---------------------------------------------------------------- |\n| <kbd>Escape</kbd>                            | Closes the tour unless `closeOnEscape={false}`.                  |\n| <kbd>ArrowRight</kbd> / <kbd>ArrowLeft</kbd> | Next / previous step (`keyboardNavigation`), not in text fields. |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd>        | Cycles focus within the card in a modal tour.                    |",
+      "translation": "| Taste                                          | Verhalten                                                         |\n| -------------------------------------------- | ---------------------------------------------------------------- |\n| <kbd>Escape</kbd>                            | Schließt die Tour, sofern nicht `closeOnEscape={false}` gesetzt ist.                  |\n| <kbd>ArrowRight</kbd> / <kbd>ArrowLeft</kbd> | Nächster / vorheriger Schritt (`keyboardNavigation`), nicht in Textfeldern. |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd>        | Bewegt den Fokus in einer modalen Tour reihum innerhalb der Karte.                    |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "source": "headless/Components/Checkbox.mdx",
+  "segments": {
+    "1d66c3d0758e": {
+      "source": "Checkbox",
+      "translation": "Checkbox"
+    },
+    "81d98579ff00": {
+      "source": "Headless checkbox component providing accessibility and behavior without styling. Supports dual-state and tri-state functionality with complete ARIA compliance and Field integration.",
+      "translation": "Stil dayatmadan erişilebilirlik ve davranış sağlayan headless checkbox komponenti. Tam ARIA uyumluluğu ve Field entegrasyonuyla iki durumlu ve üç durumlu kullanımı destekler."
+    },
+    "7478040b1cb3": {
+      "source": "# Checkbox {#checkbox}",
+      "translation": "# Checkbox {#checkbox}"
+    },
+    "bc35e1c00f96": {
+      "source": "Headless checkbox component providing accessible form input primitives with zero\nstyling opinions. Pair it with the [Field](./Field.mdx) primitive to get label,\ndescription, and error-message wiring with coordinated ARIA IDs.",
+      "translation": "Hiçbir stil tercihi dayatmayan, erişilebilir form girdisi primitifleri sunan headless\ncheckbox komponenti. Koordineli ARIA ID'leriyle etiket, açıklama ve hata mesajı\nbağlantılarını elde etmek için [Field](./Field.mdx) primitifiyle birlikte kullanın."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "8ea8c1346d1f": {
+      "source": "The live demo shows the recommended pattern: a `Field` wrapper supplying label,\nhelper text, and error message wiring around the `Checkbox` primitive.",
+      "translation": "Canlı demo önerilen deseni gösterir: `Checkbox` primitifinin çevresinde etiket,\nyardımcı metin ve hata mesajı bağlantılarını sağlayan bir `Field` sarmalayıcısı."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "61be922d41dc": {
+      "source": "- ✅ **Field integration** - Inherits `invalid`, `disabled`, `required`,\n  `readOnly` from parent `<Field>`\n- ✅ **Dual-state and tri-state support** - Boolean checked/unchecked and\n  indeterminate states\n- ✅ **Form integration** - Hidden input for native form submission with\n  name/value attributes\n- ✅ **Controlled and uncontrolled modes** - Works with or without external\n  state management\n- ✅ **Render props pattern** - Access to internal state via children function\n- ✅ **Polymorphic rendering** - Customizable root element via `as` prop\n- ✅ **Interaction states** - Focus, hover, pressed, and disabled state tracking\n- ✅ **Auto-focus support** - Focus on mount capability\n- ✅ **Coordinated ARIA IDs** - Automatic `aria-labelledby`, `aria-describedby`\n  wiring with Field",
+      "translation": "- ✅ **Field entegrasyonu** - `invalid`, `disabled`, `required`,\n  `readOnly` değerlerini üstteki `<Field>` öğesinden devralır\n- ✅ **İki durumlu ve üç durumlu destek** - Boolean işaretli/işaretsiz ve\n  belirsiz (indeterminate) durumlar\n- ✅ **Form entegrasyonu** - name/value öznitelikleriyle yerel form gönderimi için\n  gizli input\n- ✅ **Kontrollü ve kontrolsüz modlar** - Harici durum yönetimiyle veya onsuz\n  çalışır\n- ✅ **Render props deseni** - children fonksiyonu üzerinden iç duruma erişim\n- ✅ **Polimorfik render** - `as` prop'u ile özelleştirilebilir kök öğe\n- ✅ **Etkileşim durumları** - Odak, üzerine gelme, basılı ve devre dışı durum takibi\n- ✅ **Otomatik odak desteği** - Mount sırasında odaklanabilme\n- ✅ **Koordineli ARIA ID'leri** - Field ile otomatik `aria-labelledby`, `aria-describedby`\n  bağlantısı"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "41facb7a3e8a": {
+      "source": "`Checkbox` is a self-contained interactive element. Label, description, and\nerror message are owned by the [`Field`](./Field.mdx) primitive:",
+      "translation": "`Checkbox` kendi kendine yeten etkileşimli bir öğedir. Etiket, açıklama ve\nhata mesajı [`Field`](./Field.mdx) primitifine aittir:"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "ca9e6dd291fa": {
+      "source": "The Checkbox component focuses on the interactive element itself. Label,\ndescription, and error message are provided by the `Field` primitive, which\nshares ARIA IDs and state with `Checkbox` via context.",
+      "translation": "Checkbox komponenti etkileşimli öğenin kendisine odaklanır. Etiket, açıklama ve\nhata mesajı, ARIA ID'lerini ve durumu context aracılığıyla `Checkbox` ile paylaşan\n`Field` primitifi tarafından sağlanır."
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Yapı {#structure}"
+    },
+    "d1776151274e": {
+      "source": "**With Field:**",
+      "translation": "**Field ile:**"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Veri Akışı:**"
+    },
+    "3fa81be59e0f": {
+      "source": "- User interaction (click/keyboard) → State change → ARIA updates → Form\n  submission (if form context)\n- Checkbox manages internal checked state (controlled or uncontrolled)\n- When inside a Field, Checkbox inherits `invalid`, `disabled`, `required`,\n  `readOnly` automatically\n- Hidden input synchronizes with checkbox state for native form integration\n- ARIA attributes (`aria-labelledby`, `aria-describedby`) are automatically\n  wired from Field's coordinated IDs",
+      "translation": "- Kullanıcı etkileşimi (tıklama/klavye) → Durum değişikliği → ARIA güncellemeleri → Form\n  gönderimi (form bağlamı varsa)\n- Checkbox iç işaretli durumunu yönetir (kontrollü veya kontrolsüz)\n- Bir Field içindeyken Checkbox `invalid`, `disabled`, `required`,\n  `readOnly` değerlerini otomatik olarak devralır\n- Gizli input, yerel form entegrasyonu için checkbox durumuyla senkronize olur\n- ARIA öznitelikleri (`aria-labelledby`, `aria-describedby`) Field'ın koordineli\n  ID'lerinden otomatik olarak bağlanır"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "36ce4cb5c57a": {
+      "source": "### Basic Usage {#basic-usage}",
+      "translation": "### Temel Kullanım {#basic-usage}"
+    },
+    "ff850a1db7b5": {
+      "source": "Use a render function when you want the visual checkmark to appear only in the\nchecked state.",
+      "translation": "Görsel onay işaretinin yalnızca işaretli durumda görünmesini istediğinizde bir\nrender fonksiyonu kullanın."
+    },
+    "c312c80aec0b": {
+      "source": "### Controlled State {#controlled-state}",
+      "translation": "### Kontrollü Durum {#controlled-state}"
+    },
+    "efa213ab1407": {
+      "source": "Manage the checked value in parent state when the checkbox needs to stay in sync\nwith other UI.",
+      "translation": "Checkbox'ın diğer arayüz öğeleriyle senkron kalması gerektiğinde işaretli değeri\nüst komponentin durumunda yönetin."
+    },
+    "67d1d0882761": {
+      "source": "### Indeterminate State {#indeterminate-state}",
+      "translation": "### Belirsiz Durum {#indeterminate-state}"
+    },
+    "a2bbe10b1a22": {
+      "source": "Use the indeterminate state for mixed selections, such as a parent checkbox that\nrepresents partially selected children.",
+      "translation": "Kısmen seçilmiş alt öğeleri temsil eden bir üst checkbox gibi karma seçimler için\nbelirsiz durumu kullanın."
+    },
+    "3d37700cd785": {
+      "source": "The `indeterminate` prop layers the mixed state (`aria-checked=\"mixed\"`,\n`data-state=\"indeterminate\"`) on top of `checked`/`defaultChecked` without\ntaking ownership of the value, so it works in both modes. A user toggle still\nfires `onChange(true)` and, in uncontrolled mode, advances the internal boolean\nstate underneath, so clearing `indeterminate` from `onChange` lands on the new\nstate instead of a stale mixed value:",
+      "translation": "`indeterminate` prop'u, karma durumu (`aria-checked=\"mixed\"`,\n`data-state=\"indeterminate\"`) değerin sahipliğini almadan `checked`/`defaultChecked`\nüzerine ekler; bu nedenle her iki modda da çalışır. Kullanıcının yaptığı bir geçiş yine\n`onChange(true)` tetikler ve kontrolsüz modda alttaki iç boolean durumu ilerletir;\nböylece `onChange` içinde `indeterminate` temizlendiğinde eski bir karma değer yerine\nyeni duruma geçilir:"
+    },
+    "16fc7f6ccc94": {
+      "source": "Alternatively, keep the whole tri-state value under your control with\n`checked='indeterminate'`:",
+      "translation": "Alternatif olarak, üç durumlu değerin tamamını `checked='indeterminate'` ile\nkendi kontrolünüzde tutabilirsiniz:"
+    },
+    "9bc653aa241a": {
+      "source": "### Form Integration {#form-integration}",
+      "translation": "### Form Entegrasyonu {#form-integration}"
+    },
+    "3304ffda6f94": {
+      "source": "Provide `name` and `value` when the checkbox should participate in native form\nsubmission.",
+      "translation": "Checkbox'ın yerel form gönderimine katılması gerektiğinde `name` ve `value`\nsağlayın."
+    },
+    "aca0fc6be373": {
+      "source": "### Field Integration {#field-integration}",
+      "translation": "### Field Entegrasyonu {#field-integration}"
+    },
+    "990d0c1812e8": {
+      "source": "Wrap a Checkbox in a `<Field.Root>` to automatically inherit validation state\nand wire ARIA relationships.",
+      "translation": "Doğrulama durumunu otomatik olarak devralmak ve ARIA ilişkilerini bağlamak için\nCheckbox'ı bir `<Field.Root>` içine sarın."
+    },
+    "6944a9ce28c9": {
+      "source": "### Render Props Pattern {#render-props-pattern}",
+      "translation": "### Render Props Deseni {#render-props-pattern}"
+    },
+    "26c3a8f309e0": {
+      "source": "The render-props API exposes interaction state so you can build custom visuals\nwithout reimplementing behavior.",
+      "translation": "Render-props API'si etkileşim durumunu sunar; böylece davranışı yeniden yazmadan\nözel görseller oluşturabilirsiniz."
+    },
+    "2240db73f0ab": {
+      "source": "### Disabled State {#disabled-state}",
+      "translation": "### Devre Dışı Durum {#disabled-state}"
+    },
+    "f5932a75adfd": {
+      "source": "Disabled checkboxes remain readable but do not respond to pointer or keyboard\ninput.",
+      "translation": "Devre dışı checkbox'lar okunabilir kalır ancak işaretçi veya klavye girdisine\nyanıt vermez."
+    },
+    "ee03fc2280d8": {
+      "source": "### Custom Element with Polymorphic Rendering {#custom-element-with-polymorphic-rendering}",
+      "translation": "### Polimorfik Render ile Özel Öğe {#custom-element-with-polymorphic-rendering}"
+    },
+    "cfc42bcfa0f8": {
+      "source": "Render the checkbox as another element when your layout needs a custom wrapper.",
+      "translation": "Düzeniniz özel bir sarmalayıcı gerektirdiğinde checkbox'ı başka bir öğe olarak render edin."
+    },
+    "f2ff94f4ea27": {
+      "source": "### Accessibility Enhanced with Field {#accessibility-enhanced-with-field}",
+      "translation": "### Field ile Geliştirilmiş Erişilebilirlik {#accessibility-enhanced-with-field}"
+    },
+    "41816d02f52b": {
+      "source": "Combine Field integration for automatic ARIA wiring with validation feedback.",
+      "translation": "Otomatik ARIA bağlantısı için Field entegrasyonunu doğrulama geri bildirimiyle birleştirin."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "b1272a81c339": {
+      "source": "### Checkbox {#checkbox-1}",
+      "translation": "### Checkbox {#checkbox-1}"
+    },
+    "a0993590f9e9": {
+      "source": "A self-contained headless checkbox component with full accessibility and Field\nintegration. When nested inside a `<Field>`, it reads the Field's state\nautomatically.",
+      "translation": "Tam erişilebilirlik ve Field entegrasyonuna sahip, kendi kendine yeten headless checkbox\nkomponenti. Bir `<Field>` içine yerleştirildiğinde Field'ın durumunu otomatik\nolarak okur."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Prop'lar**"
+    },
+    "aa43327b2984": {
+      "source": "| Name              | Type                                                                   | Default          | Description                                                                         |\n| ----------------- | ---------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------- |\n| `as?`             | `React.ElementType`                                                    | `'span'`         | The element or component to render as                                               |\n| `ref?`            | `React.Ref<HTMLElement>`                                               | `undefined`      | Ref to the underlying DOM element                                                   |\n| `checked?`        | `CheckedState`                                                         | `undefined`      | Controlled checked state. When provided, component operates in controlled mode      |\n| `defaultChecked?` | `CheckedState`                                                         | `false`          | Default checked state for uncontrolled usage                                        |\n| `indeterminate?`  | `boolean`                                                              | `false`          | Shows the mixed state on top of `checked`/`defaultChecked` without owning the value |\n| `onChange?`       | `(checked: CheckedState) => void`                                      | `undefined`      | Callback fired when the checked state changes                                       |\n| `disabled?`       | `boolean`                                                              | `false`          | Disabled state - prevents interaction and is properly announced to screen readers   |\n| `name?`           | `string`                                                               | `undefined`      | Name attribute for form submission                                                  |\n| `value?`          | `string`                                                               | `'on'`           | Value sent in form data when checked                                                |\n| `form?`           | `string`                                                               | `undefined`      | ID of the form this checkbox belongs to                                             |\n| `required?`       | `boolean`                                                              | `false`          | Required state for form validation                                                  |\n| `readOnly?`       | `boolean`                                                              | `false`          | Read-only state - prevents interaction                                              |\n| `invalid?`        | `boolean`                                                              | `false`          | Invalid/error state. Inherited from Field unless explicitly overridden              |\n| `autoFocus?`      | `boolean`                                                              | `false`          | Auto-focus on mount                                                                 |\n| `children?`       | `React.ReactNode \\| ((state: CheckboxRenderProps) => React.ReactNode)` | `undefined`      | Content to display, or render props function                                        |\n| `id?`             | `string`                                                               | `auto-generated` | Unique identifier for the checkbox                                                  |\n| `className?`      | `string`                                                               | `undefined`      | CSS class name                                                                      |\n| `style?`          | `React.CSSProperties`                                                  | `undefined`      | Inline styles                                                                       |\n| `tabIndex?`       | `number`                                                               | `0`              | Tab index for keyboard navigation                                                   |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------------- | ---------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------- |\n| `as?` | `React.ElementType` | `'span'` | Render edilecek öğe veya komponent |\n| `ref?` | `React.Ref<HTMLElement>` | `undefined` | Alttaki DOM öğesine ref |\n| `checked?` | `CheckedState` | `undefined` | Kontrollü işaretli durum. Verildiğinde komponent kontrollü modda çalışır |\n| `defaultChecked?` | `CheckedState` | `false` | Kontrolsüz kullanım için varsayılan işaretli durum |\n| `indeterminate?` | `boolean` | `false` | Değerin sahipliğini almadan karma durumu `checked`/`defaultChecked` üzerinde gösterir |\n| `onChange?` | `(checked: CheckedState) => void` | `undefined` | İşaretli durum değiştiğinde çağrılan callback |\n| `disabled?` | `boolean` | `false` | Devre dışı durum - etkileşimi engeller ve ekran okuyuculara doğru şekilde bildirilir |\n| `name?` | `string` | `undefined` | Form gönderimi için name özniteliği |\n| `value?` | `string` | `'on'` | İşaretliyken form verisinde gönderilen değer |\n| `form?` | `string` | `undefined` | Bu checkbox'ın ait olduğu formun ID'si |\n| `required?` | `boolean` | `false` | Form doğrulaması için zorunlu durum |\n| `readOnly?` | `boolean` | `false` | Salt okunur durum - etkileşimi engeller |\n| `invalid?` | `boolean` | `false` | Geçersiz/hata durumu. Açıkça geçersiz kılınmadıkça Field'dan devralınır |\n| `autoFocus?` | `boolean` | `false` | Mount sırasında otomatik odaklanma |\n| `children?` | `React.ReactNode \\| ((state: CheckboxRenderProps) => React.ReactNode)` | `undefined` | Gösterilecek içerik veya render props fonksiyonu |\n| `id?` | `string` | `auto-generated` | Checkbox için benzersiz tanımlayıcı |\n| `className?` | `string` | `undefined` | CSS sınıf adı |\n| `style?` | `React.CSSProperties` | `undefined` | Satır içi stiller |\n| `tabIndex?` | `number` | `0` | Klavyeyle gezinme için tab indeksi |"
+    },
+    "ed09b47079b7": {
+      "source": "#### CheckboxRenderProps {#checkboxrenderprops}",
+      "translation": "#### CheckboxRenderProps {#checkboxrenderprops}"
+    },
+    "0c0ac5469077": {
+      "source": "When using the render props pattern, the following state properties are passed\nto the children function:",
+      "translation": "Render props deseni kullanılırken children fonksiyonuna aşağıdaki durum\nözellikleri aktarılır:"
+    },
+    "fc9423b9eddf": {
+      "source": "| Property     | Type                              | Description                                                   |\n| ------------ | --------------------------------- | ------------------------------------------------------------- |\n| `checked`    | `CheckedState`                    | Current checked state (`true`, `false`, or `'indeterminate'`) |\n| `setChecked` | `(checked: CheckedState) => void` | Function to programmatically set the checked state            |\n| `disabled`   | `boolean`                         | Whether the checkbox is disabled                              |\n| `readOnly`   | `boolean`                         | Whether the checkbox is read-only                             |\n| `required`   | `boolean`                         | Whether the checkbox is required                              |\n| `invalid`    | `boolean`                         | Whether the checkbox is in an invalid/error state             |\n| `isFocused`  | `boolean`                         | Whether the checkbox currently has focus                      |\n| `isHovered`  | `boolean`                         | Whether the checkbox is being hovered                         |\n| `isPressed`  | `boolean`                         | Whether the checkbox is being pressed                         |",
+      "translation": "| Özellik | Tür | Açıklama |\n| ------------ | --------------------------------- | ------------------------------------------------------------- |\n| `checked` | `CheckedState` | Geçerli işaretli durum (`true`, `false` veya `'indeterminate'`) |\n| `setChecked` | `(checked: CheckedState) => void` | İşaretli durumu programatik olarak ayarlayan fonksiyon |\n| `disabled` | `boolean` | Checkbox'ın devre dışı olup olmadığı |\n| `readOnly` | `boolean` | Checkbox'ın salt okunur olup olmadığı |\n| `required` | `boolean` | Checkbox'ın zorunlu olup olmadığı |\n| `invalid` | `boolean` | Checkbox'ın geçersiz/hata durumunda olup olmadığı |\n| `isFocused` | `boolean` | Checkbox'ın şu anda odakta olup olmadığı |\n| `isHovered` | `boolean` | Checkbox'ın üzerine gelinip gelinmediği |\n| `isPressed` | `boolean` | Checkbox'a basılıp basılmadığı |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Olaylar**"
+    },
+    "c59c6651dc70": {
+      "source": "| Name        | Parameters                     | Description           | When Triggered                                     |\n| ----------- | ------------------------------ | --------------------- | -------------------------------------------------- |\n| `onChange`  | `(checked: CheckedState)`      | Checked state changes | User clicks, presses Space, or programmatic change |\n| `onClick`   | `(event: React.MouseEvent)`    | Element clicked       | Mouse click on checkbox                            |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Key pressed           | Keyboard interaction (Space toggles)               |\n| `onFocus`   | `(event: React.FocusEvent)`    | Element gains focus   | Focus enters checkbox                              |\n| `onBlur`    | `(event: React.FocusEvent)`    | Element loses focus   | Focus leaves checkbox                              |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| ----------- | ------------------------------ | --------------------- | -------------------------------------------------- |\n| `onChange` | `(checked: CheckedState)` | İşaretli durum değişir | Kullanıcı tıklar, Space'e basar veya programatik değişiklik |\n| `onClick` | `(event: React.MouseEvent)` | Öğeye tıklandı | Checkbox'a fare tıklaması |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Tuşa basıldı | Klavye etkileşimi (Space durumu değiştirir) |\n| `onFocus` | `(event: React.FocusEvent)` | Öğe odak kazanır | Odak checkbox'a girer |\n| `onBlur` | `(event: React.FocusEvent)` | Öğe odağı kaybeder | Odak checkbox'tan çıkar |"
+    },
+    "f357f24a7f56": {
+      "source": "**Data Attributes**",
+      "translation": "**Data Öznitelikleri**"
+    },
+    "66a024d5d505": {
+      "source": "| Attribute            | Value | Purpose                                                               |\n| -------------------- | ----- | --------------------------------------------------------------------- |\n| `data-checked`       | `\"\"`  | Present when `checked` is `true`                                      |\n| `data-indeterminate` | `\"\"`  | Present when `checked` is `'indeterminate'` or `indeterminate` is set |\n| `data-disabled`      | `\"\"`  | Present when `disabled` is `true`                                     |\n| `data-readonly`      | `\"\"`  | Present when `readOnly` is `true`                                     |\n| `data-required`      | `\"\"`  | Present when `required` is `true`                                     |\n| `data-invalid`       | `\"\"`  | Present when `invalid` is `true`                                      |\n| `data-focus`         | `\"\"`  | Present when the checkbox has focus                                   |\n| `data-hover`         | `\"\"`  | Present when the checkbox is hovered                                  |\n| `data-active`        | `\"\"`  | Present when the checkbox is being pressed                            |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| -------------------- | ----- | --------------------------------------------------------------------- |\n| `data-checked` | `\"\"` | `checked` değeri `true` olduğunda bulunur |\n| `data-indeterminate` | `\"\"` | `checked` değeri `'indeterminate'` olduğunda veya `indeterminate` ayarlandığında bulunur |\n| `data-disabled` | `\"\"` | `disabled` değeri `true` olduğunda bulunur |\n| `data-readonly` | `\"\"` | `readOnly` değeri `true` olduğunda bulunur |\n| `data-required` | `\"\"` | `required` değeri `true` olduğunda bulunur |\n| `data-invalid` | `\"\"` | `invalid` değeri `true` olduğunda bulunur |\n| `data-focus` | `\"\"` | Checkbox odaktayken bulunur |\n| `data-hover` | `\"\"` | Checkbox'ın üzerine gelindiğinde bulunur |\n| `data-active` | `\"\"` | Checkbox'a basılırken bulunur |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "3768867748cd": {
+      "source": "| Key           | Action               | Context         | Notes                                      |\n| ------------- | -------------------- | --------------- | ------------------------------------------ |\n| `Tab`         | Navigate to checkbox | Always          | Moves focus to the checkbox                |\n| `Shift + Tab` | Navigate backward    | Always          | Moves focus away from checkbox             |\n| `Space`       | Toggle checked state | Focused         | Primary activation method for checkboxes   |\n| `Enter`       | Submit form          | In form context | Does not toggle state, submits parent form |",
+      "translation": "| Tuş | Eylem | Bağlam | Notlar |\n| ------------- | -------------------- | --------------- | ------------------------------------------ |\n| `Tab` | Checkbox'a git | Her zaman | Odağı checkbox'a taşır |\n| `Shift + Tab` | Geriye doğru git | Her zaman | Odağı checkbox'tan uzaklaştırır |\n| `Space` | İşaretli durumu değiştir | Odaktayken | Checkbox'lar için birincil etkinleştirme yöntemi |\n| `Enter` | Formu gönder | Form bağlamında | Durumu değiştirmez, üstteki formu gönderir |"
+    },
+    "a0f6b7d62c6e": {
+      "source": "**Note**: The checkbox follows WCAG guidelines where Space is the primary toggle\nkey, while Enter submits forms without changing checkbox state.",
+      "translation": "**Not**: Checkbox, Space'in birincil geçiş tuşu olduğu WCAG yönergelerini izler;\nEnter ise checkbox durumunu değiştirmeden formları gönderir."
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "source": "docs/components/color-picker.mdx",
+  "segments": {
+    "f337123a75bd": {
+      "source": "ColorPicker",
+      "translation": "ColorPicker"
+    },
+    "b236bdbe9558": {
+      "source": "A color field with a popover panel — saturation/brightness area, hue and alpha sliders, typed HEX / RGB / HSL channels, an eyedropper and preset swatches. Also renders inline.",
+      "translation": "Açılır panele sahip bir renk alanı: doygunluk/parlaklık alanı, ton ve alfa slider'ları, yazılabilir HEX / RGB / HSL kanalları, bir damlalık ve hazır renk örnekleri. Satır içi olarak da render edilebilir."
+    },
+    "3da0e94c23c4": {
+      "source": "# ColorPicker {#colorpicker}",
+      "translation": "# ColorPicker {#colorpicker}"
+    },
+    "84163fc6e968": {
+      "source": "`ColorPicker` is Core `tk-color-picker` for React: a typable field that opens a\npanel with a saturation/brightness area, hue and alpha sliders, typed channel\nfields, an eyedropper and preset swatches. Spar has no slider or 2D area\nprimitive, so the wrapper owns the value model and the area; the disclosure is\n`Popover`, the sliders are `Slider`, and the fields are `Input` and `Select`, so\ntheir keyboard, sizing and accessibility apply unchanged.",
+      "translation": "`ColorPicker`, React için Core `tk-color-picker` karşılığıdır: doygunluk/parlaklık alanı,\nton ve alfa slider'ları, yazılabilir kanal alanları, bir damlalık ve hazır renk örnekleri\niçeren bir paneli açan, içine yazılabilen bir alan. Spar'da slider veya 2B alan\nprimitive'i yoktur; bu yüzden değer modelinin ve alanın sahibi sarmalayıcıdır; açılır yapı\n`Popover`, slider'lar `Slider`, alanlar ise `Input` ve `Select` komponentleridir; böylece\nbunların klavye, boyutlandırma ve erişilebilirlik davranışları değişmeden geçerli olur."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "4c268037b997": {
+      "source": "Compose it inside a `Field` to wire the label, the description and the shared\n`disabled` / `readOnly` / `invalid` / `required` state. The Field names the\ntrigger field and the panel; the controls inside the panel keep their own names\n(Hue, Opacity, Hex…).",
+      "translation": "Etiketi, açıklamayı ve paylaşılan `disabled` / `readOnly` / `invalid` / `required`\ndurumunu bağlamak için onu bir `Field` içinde kullanın. Field, tetikleyici alanı ve paneli\nadlandırır; panel içindeki kontroller kendi adlarını korur\n(Hue, Opacity, Hex…)."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "13f580346634": {
+      "source": "## Value and formats {#value-and-formats}",
+      "translation": "## Değer ve biçimler {#value-and-formats}"
+    },
+    "be296e568777": {
+      "source": "`value` is a CSS color string in the active `format` — `#rrggbb` (`#rrggbbaa`\nbelow full opacity), `rgb(r, g, b)` / `rgba(r, g, b, a)` or `hsl(h, s%, l%)` /\n`hsla(h, s%, l%, a)` — and `''` means no color. The field parses any of the\nthree notations whatever the format (`#rgb`, `#rgba`, the `#` optional, and the\ncomma or space `rgb()` / `hsl()` forms); text that is not a color is rejected\nand the value stays. The format select, or a controlled `format`, re-serializes\nthe same color.",
+      "translation": "`value`, etkin `format` biçimindeki bir CSS renk dizesidir: `#rrggbb` (tam opaklığın\naltında `#rrggbbaa`), `rgb(r, g, b)` / `rgba(r, g, b, a)` veya `hsl(h, s%, l%)` /\n`hsla(h, s%, l%, a)`; `''` ise renk olmadığı anlamına gelir. Alan, biçim ne olursa olsun\nüç gösterimin herhangi birini ayrıştırır (`#rgb`, `#rgba`, isteğe bağlı `#` ve\nvirgüllü veya boşluklu `rgb()` / `hsl()` biçimleri); renk olmayan metin reddedilir\nve değer korunur. Biçim seçimi veya kontrollü bir `format`, aynı rengi yeniden\nserileştirir."
+    },
+    "9725e2d35a6b": {
+      "source": "`onValueChange` streams every change, including each drag frame;\n`onValueChangeEnd` fires once per settled change — pointer release, a key press,\na committed field, a swatch, the eyedropper, or Escape restoring the opened\nvalue.",
+      "translation": "`onValueChange`, her sürükleme karesi dahil her değişikliği iletir;\n`onValueChangeEnd` ise yerleşen her değişiklik için bir kez tetiklenir: işaretçiyi bırakma, bir tuşa basma,\nonaylanan bir alan, bir renk örneği, damlalık veya Escape ile açılıştaki değerin\ngeri yüklenmesi."
+    },
+    "d7b394037146": {
+      "source": "## Inline {#inline}",
+      "translation": "## Satır içi {#inline}"
+    },
+    "8ffe1b7d61ca": {
+      "source": "Render a `ColorPicker.Panel` without the field and popover for an always-visible\npicker.",
+      "translation": "Her zaman görünür bir seçici için alan ve popover olmadan bir `ColorPicker.Panel`\nrender edin."
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Yön {#orientation}"
+    },
+    "c28ea2363393": {
+      "source": "`orientation=\"horizontal\"` is Core’s second layout: preview, upright sliders and\neyedropper beside the area.",
+      "translation": "`orientation=\"horizontal\"`, Core'un ikinci yerleşimidir: önizleme, dikey slider'lar ve\ndamlalık alanın yanında yer alır."
+    },
+    "906c8ca25434": {
+      "source": "## Alpha and swatches {#alpha-and-swatches}",
+      "translation": "## Alfa ve renk örnekleri {#alpha-and-swatches}"
+    },
+    "0444cc3968aa": {
+      "source": "`alpha={false}` hides the alpha slider and field and keeps every value opaque.\n`swatches` replaces Core’s preset row; `[]` removes it.",
+      "translation": "`alpha={false}`, alfa slider'ını ve alanını gizler ve her değeri opak tutar.\n`swatches`, Core'un hazır renk satırının yerini alır; `[]` onu kaldırır."
+    },
+    "11c281760391": {
+      "source": "## Composition {#composition}",
+      "translation": "## Kompozisyon {#composition}"
+    },
+    "edb9cd978d9d": {
+      "source": "Every part of the default panel is public, so a panel can drop or reorder\ncontrols. `ColorPicker.Swatches` with children shows your own swatches instead\nof the root list.",
+      "translation": "Varsayılan panelin her parçası herkese açıktır, böylece bir panel kontrolleri çıkarabilir veya\nyeniden sıralayabilir. Children içeren `ColorPicker.Swatches`, kök listesi yerine\nkendi renk örneklerinizi gösterir."
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## Durumlar {#states}"
+    },
+    "8ba5483e761d": {
+      "source": "A disabled or read-only picker never opens its panel.",
+      "translation": "Devre dışı veya salt okunur bir seçici panelini asla açmaz."
+    },
+    "f4f3556d08fa": {
+      "source": "## Forms {#forms}",
+      "translation": "## Formlar {#forms}"
+    },
+    "85a37437602a": {
+      "source": "With `name`, a hidden input submits the committed value. Typed text that was\nnever committed is not submitted, and a disabled picker submits nothing.",
+      "translation": "`name` ile gizli bir input onaylanmış değeri gönderir. Hiç onaylanmamış yazılı metin\ngönderilmez ve devre dışı bir seçici hiçbir şey göndermez."
+    },
+    "187a076356f9": {
+      "source": "## Keyboard {#keyboard}",
+      "translation": "## Klavye {#keyboard}"
+    },
+    "8f71a4f07593": {
+      "source": "| Element        | Key                                        | Action                                            |\n| -------------- | ------------------------------------------ | ------------------------------------------------- |\n| Field          | <kbd>Enter</kbd>, blur                     | Parse and commit the typed text                   |\n| Field          | <kbd>Escape</kbd>                          | Restore the typed text to the value               |\n| Field          | <kbd>↓</kbd>                               | Open the panel                                    |\n| Area           | <kbd>←</kbd> <kbd>→</kbd>                  | Saturation −1 / +1 (<kbd>Shift</kbd>: ±10)        |\n| Area           | <kbd>↑</kbd> <kbd>↓</kbd>                  | Brightness +1 / −1 (<kbd>Shift</kbd>: ±10)        |\n| Area           | <kbd>Page Up</kbd> <kbd>Page Down</kbd>    | Brightness ±10                                    |\n| Area           | <kbd>Home</kbd> <kbd>End</kbd>             | Saturation 0 / 100                                |\n| Hue, alpha     | Slider keys                                | See [Slider](/docs/components/slider#keyboard)    |\n| Channel fields | <kbd>↑</kbd> <kbd>↓</kbd>                  | Step the channel (<kbd>Shift</kbd>: ±10)          |\n| Channel fields | <kbd>Enter</kbd>, blur / <kbd>Escape</kbd> | Commit / revert the typed channel                 |\n| Open panel     | <kbd>Escape</kbd>                          | Close and restore the value the panel opened with |",
+      "translation": "| Öğe | Tuş | Eylem |\n| -------------- | ------------------------------------------ | ------------------------------------------------- |\n| Metin alanı | <kbd>Enter</kbd>, odak kaybı | Yazılan metni ayrıştırır ve onaylar |\n| Metin alanı | <kbd>Escape</kbd> | Yazılan metni değere geri döndürür |\n| Metin alanı | <kbd>↓</kbd> | Paneli açar |\n| Renk alanı | <kbd>←</kbd> <kbd>→</kbd> | Doygunluk −1 / +1 (<kbd>Shift</kbd>: ±10) |\n| Renk alanı | <kbd>↑</kbd> <kbd>↓</kbd> | Parlaklık +1 / −1 (<kbd>Shift</kbd>: ±10) |\n| Renk alanı | <kbd>Page Up</kbd> <kbd>Page Down</kbd> | Parlaklık ±10 |\n| Renk alanı | <kbd>Home</kbd> <kbd>End</kbd> | Doygunluk 0 / 100 |\n| Ton, alfa | Slider tuşları | Bkz. [Slider](/docs/components/slider#keyboard) |\n| Kanal alanları | <kbd>↑</kbd> <kbd>↓</kbd> | Kanalı bir adım değiştirir (<kbd>Shift</kbd>: ±10) |\n| Kanal alanları | <kbd>Enter</kbd>, odak kaybı / <kbd>Escape</kbd> | Yazılan kanalı onaylar / geri alır |\n| Açık panel | <kbd>Escape</kbd> | Kapatır ve panelin açıldığı andaki değeri geri yükler |"
+    },
+    "52578fe7c691": {
+      "source": "An outside click closes the panel and keeps the current value.",
+      "translation": "Dışarıya tıklamak paneli kapatır ve geçerli değeri korur."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

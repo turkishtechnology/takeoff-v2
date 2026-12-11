@@ -1,0 +1,121 @@
+{
+  "source": "headless/Components/OtpInput.mdx",
+  "segments": {
+    "646f8128c6b8": {
+      "source": "OtpInput",
+      "translation": "OtpInput"
+    },
+    "97ebe66a912c": {
+      "source": "Headless one-time-code field with one box per character, paste and SMS autofill, and Field integration.",
+      "translation": "Champ headless de code à usage unique avec une case par caractère, prise en charge du collage et du remplissage automatique par SMS, et intégration à Field."
+    },
+    "002e5afa6099": {
+      "source": "# OtpInput {#otpinput}",
+      "translation": "# OtpInput {#otpinput}"
+    },
+    "2330ac52cce4": {
+      "source": "A headless one-time-code field: one native `<input>` per character inside a\n`role=\"group\"`. The value is one contiguous string. Typing fills a box and moves\non, Backspace and Delete remove characters (later ones shift left), and a paste\nor an SMS autofill spreads across the boxes.",
+      "translation": "Un champ headless de code à usage unique : un `<input>` natif par caractère dans un\n`role=\"group\"`. La valeur est une chaîne continue. La saisie remplit une case et passe\nà la suivante, Backspace et Delete suppriment des caractères (les suivants se décalent vers la gauche), et un collage\nou un remplissage automatique par SMS se répartit sur les cases."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "0ca1ca9660ee": {
+      "source": "- ✅ One labelled `<input>` per character; `autocomplete=\"one-time-code\"` on the\n  first box for SMS autofill\n- ✅ `numeric`, `alphanumeric` or `alphabetic`; rejected characters are dropped\n- ✅ Contiguous value: focus never rests past the first empty box\n- ✅ Paste fills from the focused box; a full-length paste replaces the value\n- ✅ `onValueComplete` fires once when the last box fills\n- ✅ Inherits `disabled` / `readOnly` / `invalid` / `required`, the label and\n  the messages from `Field`\n- ✅ `name` submits the value through a hidden input\n- ✅ Polymorphic root and boxes via `as`",
+      "translation": "- ✅ Un `<input>` étiqueté par caractère ; `autocomplete=\"one-time-code\"` sur la\n  première case pour le remplissage automatique par SMS\n- ✅ `numeric`, `alphanumeric` ou `alphabetic` ; les caractères refusés sont ignorés\n- ✅ Valeur continue : le focus ne reste jamais au-delà de la première case vide\n- ✅ Le collage remplit à partir de la case focalisée ; un collage de longueur complète remplace la valeur\n- ✅ `onValueComplete` se déclenche une fois lorsque la dernière case est remplie\n- ✅ Hérite de `disabled` / `readOnly` / `invalid` / `required`, du libellé et\n  des messages de `Field`\n- ✅ `name` soumet la valeur via un input masqué\n- ✅ Racine et cases polymorphes via `as`"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Importation {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "a32d59d44582": {
+      "source": "`OtpInput` and `OtpInput.Root` are the same component; `OtpInputSlot` is also\nexported on its own. `useOtpInputContext()` reads the value and length in a\ncustom part.",
+      "translation": "`OtpInput` et `OtpInput.Root` sont le même composant ; `OtpInputSlot` est aussi\nexporté séparément. `useOtpInputContext()` lit la valeur et la longueur dans une\npartie personnalisée."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Exemples de code {#code-examples}"
+    },
+    "277ed7a87860": {
+      "source": "### Inside a Field, completing a form {#inside-a-field-completing-a-form}",
+      "translation": "### Dans un Field, pour compléter un formulaire {#inside-a-field-completing-a-form}"
+    },
+    "63a5304401bb": {
+      "source": "### Hidden PIN with letters {#hidden-pin-with-letters}",
+      "translation": "### Code PIN masqué avec des lettres {#hidden-pin-with-letters}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "7c649ed1569e": {
+      "source": "### OtpInput / OtpInput.Root {#otpinput--otpinputroot}",
+      "translation": "### OtpInput / OtpInput.Root {#otpinput--otpinputroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Props {#props}"
+    },
+    "5cd5d79cd218": {
+      "source": "| Name            | Type                                          | Default            | Description                                    |\n| --------------- | --------------------------------------------- | ------------------ | ---------------------------------------------- |\n| `value?`        | `string`                                      | `undefined`        | Controlled value                               |\n| `defaultValue?` | `string`                                      | `undefined`        | Initial value for uncontrolled usage           |\n| `length?`       | `number`                                      | `6`                | Number of boxes                                |\n| `type?`         | `'numeric' \\| 'alphanumeric' \\| 'alphabetic'` | `'numeric'`        | Accepted characters                            |\n| `obscure?`      | `boolean`                                     | `false`            | Hides the characters (`type=\"password\"` boxes) |\n| `placeholder?`  | `string`                                      | `undefined`        | Placeholder in every empty box                 |\n| `autoFocus?`    | `boolean`                                     | `false`            | Focuses the first box on mount                 |\n| `name?`         | `string`                                      | `undefined`        | Submits the value through a hidden input       |\n| `form?`         | `string`                                      | `undefined`        | The form the hidden input belongs to           |\n| `invalid?`      | `boolean`                                     | inherited / false  | Validation state                               |\n| `disabled?`     | `boolean`                                     | inherited / false  | Disables every box                             |\n| `required?`     | `boolean`                                     | inherited / false  | Required state                                 |\n| `readOnly?`     | `boolean`                                     | inherited / false  | Boxes stay focusable but cannot be edited      |\n| `getSlotLabel?` | `(index: number, length: number) => string`   | `Character n of m` | Accessible name of each box (0-based `index`)  |\n| `as?`           | `React.ElementType`                           | `'div'`            | Element type to render                         |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| --------------- | --------------------------------------------- | ------------------ | ---------------------------------------------- |\n| `value?` | `string` | `undefined` | Valeur contrôlée |\n| `defaultValue?` | `string` | `undefined` | Valeur initiale en mode non contrôlé |\n| `length?` | `number` | `6` | Nombre de cases |\n| `type?` | `'numeric' \\| 'alphanumeric' \\| 'alphabetic'` | `'numeric'` | Caractères acceptés |\n| `obscure?` | `boolean` | `false` | Masque les caractères (cases `type=\"password\"`) |\n| `placeholder?` | `string` | `undefined` | Texte indicatif dans chaque case vide |\n| `autoFocus?` | `boolean` | `false` | Place le focus sur la première case au montage |\n| `name?` | `string` | `undefined` | Soumet la valeur via un input masqué |\n| `form?` | `string` | `undefined` | Le formulaire auquel appartient l'input masqué |\n| `invalid?` | `boolean` | hérité / false | État de validation |\n| `disabled?` | `boolean` | hérité / false | Désactive toutes les cases |\n| `required?` | `boolean` | hérité / false | État requis |\n| `readOnly?` | `boolean` | hérité / false | Les cases restent focalisables mais ne sont pas modifiables |\n| `getSlotLabel?` | `(index: number, length: number) => string` | `Character n of m` | Nom accessible de chaque case (`index` à partir de 0) |\n| `as?` | `React.ElementType` | `'div'` | Type d'élément à afficher |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Événements {#events}"
+    },
+    "056666d5df26": {
+      "source": "| Name               | Parameters      | Description           | When Triggered                        |\n| ------------------ | --------------- | --------------------- | ------------------------------------- |\n| `onValueChange?`   | `value: string` | Reports the new value | Every change                          |\n| `onValueComplete?` | `value: string` | Reports a full code   | The value reaches `length` characters |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ------------------ | --------------- | --------------------- | ------------------------------------- |\n| `onValueChange?` | `value: string` | Signale la nouvelle valeur | À chaque changement |\n| `onValueComplete?` | `value: string` | Signale un code complet | La valeur atteint `length` caractères |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### Attributs HTML {#html-attributes}"
+    },
+    "c09d50ad3cfa": {
+      "source": "| Attribute         | Value                         | Purpose                    |\n| ----------------- | ----------------------------- | -------------------------- |\n| `role`            | `group`                       | Groups the boxes           |\n| `aria-labelledby` | the Field label id            | Names the group in a Field |\n| `data-complete`   | present when the code is full | Styling hook               |\n| `data-invalid`    | present when invalid          | Styling hook               |\n| `data-disabled`   | present when disabled         | Styling hook               |\n| `data-readonly`   | present when read-only        | Styling hook               |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ----------------- | ----------------------------- | -------------------------- |\n| `role` | `group` | Regroupe les cases |\n| `aria-labelledby` | l'id du libellé du Field | Nomme le groupe dans un Field |\n| `data-complete` | présent lorsque le code est complet | Point d'accroche de style |\n| `data-invalid` | présent lorsque invalide | Point d'accroche de style |\n| `data-disabled` | présent lorsque désactivé | Point d'accroche de style |\n| `data-readonly` | présent en lecture seule | Point d'accroche de style |"
+    },
+    "d66aa66f34c7": {
+      "source": "### OtpInput.Slot {#otpinputslot}",
+      "translation": "### OtpInput.Slot {#otpinputslot}"
+    },
+    "e3a0acf442bd": {
+      "source": "#### Props {#props-1}",
+      "translation": "#### Props {#props-1}"
+    },
+    "37bb16c1af00": {
+      "source": "| Name    | Type                | Default   | Description          |\n| ------- | ------------------- | --------- | -------------------- |\n| `index` | `number`            | —         | 0-based box position |\n| `as?`   | `React.ElementType` | `'input'` | Element type         |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ------- | ------------------- | --------- | -------------------- |\n| `index` | `number` | — | Position de la case (à partir de 0) |\n| `as?` | `React.ElementType` | `'input'` | Type d'élément |"
+    },
+    "94538073f022": {
+      "source": "Consumer `onKeyDown`, `onChange`, `onPaste` and `onFocus` run first;\n`preventDefault()` in `onKeyDown` or `onPaste` vetoes the built-in handling.",
+      "translation": "Les `onKeyDown`, `onChange`, `onPaste` et `onFocus` du consommateur s'exécutent en premier ;\n`preventDefault()` dans `onKeyDown` ou `onPaste` empêche le traitement intégré."
+    },
+    "bf1ebe3e4545": {
+      "source": "#### HTML Attributes {#html-attributes-1}",
+      "translation": "#### Attributs HTML {#html-attributes-1}"
+    },
+    "9fa999b4ae6c": {
+      "source": "| Attribute          | Value                                | Purpose                          |\n| ------------------ | ------------------------------------ | -------------------------------- |\n| `aria-label`       | `getSlotLabel(index, length)`        | Names the box                    |\n| `aria-describedby` | the Field description / error id     | Reads the Field message on focus |\n| `autocomplete`     | `one-time-code` on box 1, else `off` | SMS autofill                     |\n| `inputmode`        | `numeric` or `text`                  | Mobile keyboard                  |\n| `data-filled`      | present when the box holds a value   | Styling hook                     |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ------------------ | ------------------------------------ | -------------------------------- |\n| `aria-label` | `getSlotLabel(index, length)` | Nomme la case |\n| `aria-describedby` | l'id de la description / de l'erreur du Field | Lit le message du Field au focus |\n| `autocomplete` | `one-time-code` sur la case 1, sinon `off` | Remplissage automatique par SMS |\n| `inputmode` | `numeric` ou `text` | Clavier mobile |\n| `data-filled` | présent lorsque la case contient une valeur | Point d'accroche de style |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "98475b7abbf6": {
+      "source": "| Key                | Action                                                      |\n| ------------------ | ----------------------------------------------------------- |\n| Accepted character | Fills the focused box and moves to the next                 |\n| `Backspace`        | Removes the focused character, or the previous one if empty |\n| `Delete`           | Removes the focused character without moving                |\n| `ArrowLeft/Right`  | Previous / next box (not past the first empty one)          |\n| `Home` / `End`     | First / last reachable box                                  |",
+      "translation": "| Touche | Action |\n| ------------------ | ----------------------------------------------------------- |\n| Caractère accepté | Remplit la case focalisée et passe à la suivante |\n| `Backspace` | Supprime le caractère focalisé, ou le précédent si la case est vide |\n| `Delete` | Supprime le caractère focalisé sans se déplacer |\n| `ArrowLeft/Right` | Case précédente / suivante (sans dépasser la première case vide) |\n| `Home` / `End` | Première / dernière case accessible |"
+    }
+  }
+}

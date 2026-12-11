@@ -1,0 +1,41 @@
+{
+  "source": "docs/components/card.mdx",
+  "segments": {
+    "4d4ce73b1566": {
+      "source": "Card",
+      "translation": "Card"
+    },
+    "d31d97ae7594": {
+      "source": "A flexible content container for grouped information, summaries, and actions. Provides composable header, title, description, body, and footer parts.",
+      "translation": "Gruplanmış bilgiler, özetler ve eylemler için esnek bir içerik kapsayıcısı. Birleştirilebilir header, title, description, body ve footer parçaları sunar."
+    },
+    "cb066b5c9a70": {
+      "source": "# Card {#card}",
+      "translation": "# Card {#card}"
+    },
+    "ea9d70d92e96": {
+      "source": "`Card` groups related content and actions in a flexible surface. It is a\nTakeoff-owned wrapper with compound parts for consistent spacing, typography,\nand theming.",
+      "translation": "`Card`, ilişkili içerikleri ve eylemleri esnek bir yüzeyde gruplar. Tutarlı boşluk,\ntipografi ve tema için birleşik parçalara sahip, Takeoff'a ait bir sarmalayıcıdır."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "812f79b7b2c5": {
+      "source": "## Header Type {#header-type}",
+      "translation": "## Header Türü {#header-type}"
+    },
+    "e7bbc43f58d8": {
+      "source": "## Footer Type {#footer-type}",
+      "translation": "## Footer Türü {#footer-type}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

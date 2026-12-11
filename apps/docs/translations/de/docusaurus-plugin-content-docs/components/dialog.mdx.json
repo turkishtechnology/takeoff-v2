@@ -1,0 +1,105 @@
+{
+  "source": "docs/components/dialog.mdx",
+  "segments": {
+    "a31bda55fa9a": {
+      "source": "Dialog",
+      "translation": "Dialog"
+    },
+    "fabba8db0dc0": {
+      "source": "A modal surface built on top of Spar's headless Dialog primitive. Use it for confirmations, focused forms, and blocking decisions that need full user attention.",
+      "translation": "Eine modale Fläche auf Basis des Headless-Dialog-Primitives von Spar. Verwenden Sie sie für Bestätigungen, fokussierte Formulare und blockierende Entscheidungen, die die volle Aufmerksamkeit des Benutzers erfordern."
+    },
+    "c5b5ad6539a8": {
+      "source": "# Dialog {#dialog}",
+      "translation": "# Dialog {#dialog}"
+    },
+    "079582a683ac": {
+      "source": "`Dialog` wraps Spar's headless dialog primitive and adds Takeoff styling hooks\nfor overlay intensity, header types, and compound anatomy.",
+      "translation": "`Dialog` umschließt das Headless-Dialog-Primitive von Spar und ergänzt Takeoff-Styling-Hooks\nfür Overlay-Intensität, Header-Typen und eine zusammengesetzte Anatomie."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "6c16be444596": {
+      "source": "## Intensity {#intensity}",
+      "translation": "## Intensität {#intensity}"
+    },
+    "89aaf7f49583": {
+      "source": "Use `intensity` to control how strong the backdrop appears behind the dialog.",
+      "translation": "Mit `intensity` steuern Sie, wie stark der Hintergrund hinter dem Dialog erscheint."
+    },
+    "1865232e45cc": {
+      "source": "## Overlay Behavior {#overlay-behavior}",
+      "translation": "## Overlay-Verhalten {#overlay-behavior}"
+    },
+    "539eb72976cf": {
+      "source": "Use `blur` for a softened backdrop and `invisible` when the overlay should stay\ninteractive but visually disappear.",
+      "translation": "Verwenden Sie `blur` für einen weichgezeichneten Hintergrund und `invisible`, wenn das Overlay\ninteraktiv bleiben, aber optisch verschwinden soll."
+    },
+    "812f79b7b2c5": {
+      "source": "## Header Type {#header-type}",
+      "translation": "## Header-Typ {#header-type}"
+    },
+    "9bb1484478ba": {
+      "source": "Use `headerType` to switch the visual treatment of the dialog header without\nchanging the rest of the panel structure.",
+      "translation": "Mit `headerType` wechseln Sie die visuelle Gestaltung des Dialog-Headers, ohne\nden Rest der Panel-Struktur zu ändern."
+    },
+    "745ba8714995": {
+      "source": "## Dismissible {#dismissible}",
+      "translation": "## Schließbar {#dismissible}"
+    },
+    "2f428f6a28ad": {
+      "source": "Set `dismissible={false}` when the dialog should stay open until the user\nexplicitly closes it.",
+      "translation": "Setzen Sie `dismissible={false}`, wenn der Dialog geöffnet bleiben soll, bis der Benutzer\nihn ausdrücklich schließt."
+    },
+    "e7bbc43f58d8": {
+      "source": "## Footer Type {#footer-type}",
+      "translation": "## Footer-Typ {#footer-type}"
+    },
+    "7315676c4a7f": {
+      "source": "Use `footerType` to switch the footer treatment without changing the action\nlayout.",
+      "translation": "Mit `footerType` wechseln Sie die Gestaltung des Footers, ohne das Layout der Aktionen\nzu ändern."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrolliert {#controlled}"
+    },
+    "a64658185481": {
+      "source": "Use `open` and `onOpenChange` when the dialog state needs to be managed from\noutside the component.",
+      "translation": "Verwenden Sie `open` und `onOpenChange`, wenn der Dialog-Zustand von\naußerhalb der Komponente verwaltet werden muss."
+    },
+    "e91d0ca548ff": {
+      "source": "## Alert dialog {#alert-dialog}",
+      "translation": "## Alert-Dialog {#alert-dialog}"
+    },
+    "98b82e753a64": {
+      "source": "An alert dialog is a `Dialog` with `role=\"alertdialog\"` on `Dialog.Panel`. Use\nit when an action interrupts the user and needs an explicit answer, such as\nconfirming something destructive. It is not the `Alert` component: `Alert` is an\ninline, non-modal status message.",
+      "translation": "Ein Alert-Dialog ist ein `Dialog` mit `role=\"alertdialog\"` an `Dialog.Panel`. Verwenden Sie\nihn, wenn eine Aktion den Benutzer unterbricht und eine ausdrückliche Antwort erfordert, etwa\ndie Bestätigung einer destruktiven Aktion. Er ist nicht die Komponente `Alert`: `Alert` ist eine\ninline angezeigte, nicht-modale Statusmeldung."
+    },
+    "8594ad67ca9a": {
+      "source": "- An outside press does not close an alert dialog; Escape still does (the same\n  as Cancel).\n- Pass `initialFocus` to put focus on the least destructive action, here Cancel.\n- `Dialog.Title` names the dialog and `Dialog.Description` holds the question or\n  consequence, so a screen reader announces both when it opens.\n- Leave out `Dialog.Close` in the header: the footer actions are the answers.",
+      "translation": "- Ein Klick außerhalb schließt einen Alert-Dialog nicht; Escape hingegen schon (wie\n  Cancel).\n- Übergeben Sie `initialFocus`, um den Fokus auf die am wenigsten destruktive Aktion zu setzen, hier Cancel.\n- `Dialog.Title` benennt den Dialog und `Dialog.Description` enthält die Frage oder\n  Konsequenz, sodass ein Screenreader beim Öffnen beides ansagt.\n- Lassen Sie `Dialog.Close` im Header weg: Die Footer-Aktionen sind die Antworten."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "97ad80b253c0": {
+      "source": "- The dialog renders with the proper `role`, `aria-labelledby`, and\n  `aria-describedby` wiring through Spar.\n- Focus is trapped inside the content while open and restored on close.\n- `Dialog.Title` provides the accessible label and `Dialog.Description` provides\n  the accessible description.\n- `Dialog.Body` provides the default content spacing area between header and\n  footer.\n- When `dismissible={false}`, Escape and outside interaction do not close the\n  dialog.\n- With `role=\"alertdialog\"` on `Dialog.Panel`, outside interaction does not\n  close the dialog; Escape still does.",
+      "translation": "- Der Dialog wird über Spar mit der passenden `role` sowie der Verknüpfung von `aria-labelledby` und\n  `aria-describedby` gerendert.\n- Der Fokus bleibt im Inhalt gefangen, solange der Dialog geöffnet ist, und wird beim Schließen wiederhergestellt.\n- `Dialog.Title` liefert das zugängliche Label und `Dialog.Description` liefert\n  die zugängliche Beschreibung.\n- `Dialog.Body` stellt den Standard-Inhaltsbereich mit Abständen zwischen Header und\n  Footer bereit.\n- Bei `dismissible={false}` schließen Escape und Interaktionen außerhalb den\n  Dialog nicht.\n- Mit `role=\"alertdialog\"` an `Dialog.Panel` schließen Interaktionen außerhalb den\n  Dialog nicht; Escape hingegen schon."
+    },
+    "805da3e7c959": {
+      "source": "| Key                                   | Behavior                                        |\n| ------------------------------------- | ----------------------------------------------- |\n| <kbd>Escape</kbd>                     | Closes the dialog unless `dismissible={false}`. |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Cycles focus within the dialog content.         |",
+      "translation": "| Taste                                 | Verhalten                                       |\n| ------------------------------------- | ----------------------------------------------- |\n| <kbd>Escape</kbd>                     | Schließt den Dialog, außer bei `dismissible={false}`. |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Bewegt den Fokus zyklisch durch den Dialog-Inhalt. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

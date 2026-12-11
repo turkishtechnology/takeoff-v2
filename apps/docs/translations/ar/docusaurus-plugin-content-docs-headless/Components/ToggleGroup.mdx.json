@@ -1,0 +1,125 @@
+{
+  "source": "headless/Components/ToggleGroup.mdx",
+  "segments": {
+    "f612a84958d1": {
+      "source": "ToggleGroup",
+      "translation": "ToggleGroup"
+    },
+    "5a2e46f053c0": {
+      "source": "Headless toggle-button group with single or multiple selection, a roving tab stop and arrow-key navigation.",
+      "translation": "مجموعة أزرار تبديل عديمة الواجهة مع تحديد مفرد أو متعدد، ومحطة Tab متنقلة، وتنقل بمفاتيح الأسهم."
+    },
+    "424ac046e17f": {
+      "source": "# ToggleGroup {#togglegroup}",
+      "translation": "# ToggleGroup {#togglegroup}"
+    },
+    "0d4da67db46e": {
+      "source": "A headless group of toggle buttons. In single mode one item is pressed at a\ntime; with `multiple` any number can be. The group is one tab stop and the arrow\nkeys move focus between its items. Each item is a Spar [`Button`](./Button.mdx)\ntoggle, so `aria-pressed`, `data-pressed` and Space/Enter activation are the\nButton's.",
+      "translation": "مجموعة عديمة الواجهة من أزرار التبديل. في الوضع المفرد يُضغط عنصر واحد في\nكل مرة؛ ومع `multiple` يمكن ضغط أي عدد منها. والمجموعة محطة Tab واحدة، ومفاتيح\nالأسهم تنقل التركيز بين عناصرها. وكل عنصر هو زر تبديل [`Button`](./Button.mdx) من Spar،\nلذا فإن `aria-pressed` و`data-pressed` والتفعيل بـ Space/Enter كلها خاصة\nبـ Button."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض حي {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "f814763eebd3": {
+      "source": "- ✅ Single (`string`) or `multiple` (`string[]`) selection, controlled or\n  uncontrolled\n- ✅ Single mode releases the pressed item on a second press (reports `''`);\n  `deselectable={false}` keeps one pressed\n- ✅ Roving tabindex: one tab stop — the focused item, else the first pressed\n  enabled item, else the first enabled item\n- ✅ Arrow keys along `orientation`, Home / End, wrapping, disabled items\n  skipped; moving focus never changes the value\n- ✅ `role=\"group\"` with `aria-pressed` items (WAI-ARIA toggle buttons)\n- ✅ Polymorphic root and items via `as`",
+      "translation": "- ✅ تحديد مفرد (`string`) أو `multiple` (`string[]`)، متحكَّم به أو غير متحكَّم به\n- ✅ يحرّر الوضع المفرد العنصر المضغوط عند الضغطة الثانية (ويُبلغ عن `''`)؛ وتُبقي `deselectable={false}` عنصرًا واحدًا مضغوطًا\n- ✅ tabindex متنقل: محطة Tab واحدة، وهي العنصر الذي عليه التركيز، وإلا فأول عنصر مضغوط مفعّل، وإلا فأول عنصر مفعّل\n- ✅ مفاتيح الأسهم على امتداد `orientation`، وHome / End، والالتفاف، وتخطي العناصر المعطّلة؛ ونقل التركيز لا يغيّر القيمة أبدًا\n- ✅ `role=\"group\"` مع عناصر `aria-pressed` (أزرار التبديل في WAI-ARIA)\n- ✅ عنصر جذر وعناصر متعددة الأشكال عبر `as`"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "1471985498a3": {
+      "source": "`ToggleGroup` and `ToggleGroup.Root` are the same component; `ToggleGroupItem`\nis also exported on its own.",
+      "translation": "`ToggleGroup` و`ToggleGroup.Root` هما المكوّن نفسه؛ ويُصدَّر `ToggleGroupItem`\nأيضًا بشكل مستقل."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## أمثلة برمجية {#code-examples}"
+    },
+    "382210e16cfb": {
+      "source": "### Multiple selection {#multiple-selection}",
+      "translation": "### التحديد المتعدد {#multiple-selection}"
+    },
+    "a247078f3661": {
+      "source": "### Controlled, one item always pressed {#controlled-one-item-always-pressed}",
+      "translation": "### متحكَّم به، مع عنصر مضغوط دائمًا {#controlled-one-item-always-pressed}"
+    },
+    "32656bac5be1": {
+      "source": "### Vertical {#vertical}",
+      "translation": "### الاتجاه العمودي {#vertical}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    },
+    "a9c9ed7d5ca7": {
+      "source": "### ToggleGroup / ToggleGroup.Root {#togglegroup--togglegrouproot}",
+      "translation": "### ToggleGroup / ToggleGroup.Root {#togglegroup--togglegrouproot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### الخصائص (Props) {#props}"
+    },
+    "53eb203b25b0": {
+      "source": "| Name            | Type                                                | Default        | Description                                                               |\n| --------------- | --------------------------------------------------- | -------------- | ------------------------------------------------------------------------- |\n| `multiple?`     | `boolean`                                           | `false`        | Any number of items can be pressed                                        |\n| `value?`        | `string \\| string[]`                                | `undefined`    | Controlled pressed value(s)                                               |\n| `defaultValue?` | `string \\| string[]`                                | `undefined`    | Initial pressed value(s) for uncontrolled usage                           |\n| `deselectable?` | `boolean`                                           | `true`         | Single mode: a second press releases the item. Ignored with `multiple`    |\n| `disabled?`     | `boolean`                                           | `false`        | Disables every item                                                       |\n| `orientation?`  | `'horizontal' \\| 'vertical'`                        | `'horizontal'` | Arrow-key axis: Left/Right or Up/Down                                     |\n| `as?`           | `React.ElementType`                                 | `'div'`        | Element type to render                                                    |\n| `...props`      | `ComponentPropsWithRef<'div'>` + `as` element props | —              | Forwards supported HTML attributes/events to the root (name it with ARIA) |",
+      "translation": "| الاسم            | النوع                                                | الافتراضي        | الوصف                                                               |\n| --------------- | --------------------------------------------------- | -------------- | ------------------------------------------------------------------------- |\n| `multiple?`     | `boolean`                                           | `false`        | يمكن ضغط أي عدد من العناصر                                        |\n| `value?`        | `string \\| string[]`                                | `undefined`    | القيمة (القيم) المضغوطة المتحكَّم بها                                               |\n| `defaultValue?` | `string \\| string[]`                                | `undefined`    | القيمة (القيم) المضغوطة الأولية للاستخدام غير المتحكَّم به                           |\n| `deselectable?` | `boolean`                                           | `true`         | الوضع المفرد: الضغطة الثانية تحرّر العنصر. تُتجاهل مع `multiple`    |\n| `disabled?`     | `boolean`                                           | `false`        | تعطّل كل العناصر                                                       |\n| `orientation?`  | `'horizontal' \\| 'vertical'`                        | `'horizontal'` | محور مفاتيح الأسهم: يسار/يمين أو أعلى/أسفل                                     |\n| `as?`           | `React.ElementType`                                 | `'div'`        | نوع العنصر المراد عرضه                                                    |\n| `...props`      | `ComponentPropsWithRef<'div'>` + `as` element props | —              | تمرّر سمات/أحداث HTML المدعومة إلى العنصر الجذر (سمّه باستخدام ARIA) |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### الأحداث {#events}"
+    },
+    "6a5fe91eb76c": {
+      "source": "| Name             | Parameters                                   | Description                    | When Triggered                                                         |\n| ---------------- | -------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------- |\n| `onValueChange?` | `value: string \\| string[]`                  | Reports the next pressed value | An item is pressed or released; `string` in single mode, else an array |\n| `onKeyDown?`     | `event: React.KeyboardEvent<HTMLDivElement>` | Custom key handler (composed)  | Runs first; `preventDefault()` vetoes the built-in navigation          |",
+      "translation": "| الاسم             | المعاملات                                   | الوصف                    | متى تُطلق                                                         |\n| ---------------- | -------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------- |\n| `onValueChange?` | `value: string \\| string[]`                  | تُبلغ عن القيمة المضغوطة التالية | عند ضغط عنصر أو تحريره؛ `string` في الوضع المفرد، وإلا فمصفوفة |\n| `onKeyDown?`     | `event: React.KeyboardEvent<HTMLDivElement>` | معالج مفاتيح مخصص (مركّب)  | يعمل أولًا؛ ويلغي `preventDefault()` التنقل المدمج          |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### سمات HTML {#html-attributes}"
+    },
+    "5b119d6af9ea": {
+      "source": "| Attribute          | Value                    | Purpose                     |\n| ------------------ | ------------------------ | --------------------------- |\n| `role`             | `group`                  | Groups the toggle buttons   |\n| `data-orientation` | `horizontal \\| vertical` | Exposes the navigation axis |\n| `data-multiple`    | present when `multiple`  | Marks multiple selection    |\n| `data-disabled`    | present when `disabled`  | Marks a disabled group      |",
+      "translation": "| السمة          | القيمة                    | الغرض                     |\n| ------------------ | ------------------------ | --------------------------- |\n| `role`             | `group`                  | تجميع أزرار التبديل   |\n| `data-orientation` | `horizontal \\| vertical` | كشف محور التنقل |\n| `data-multiple`    | موجودة عند `multiple`  | تمييز التحديد المتعدد    |\n| `data-disabled`    | موجودة عند `disabled`  | تمييز المجموعة المعطّلة      |"
+    },
+    "b30858dee491": {
+      "source": "### ToggleGroup.Item {#togglegroupitem}",
+      "translation": "### ToggleGroup.Item {#togglegroupitem}"
+    },
+    "455f8babf068": {
+      "source": "Accepts every [`Button`](./Button.mdx) prop except `isPressed`, `defaultPressed`\nand `onPressedChange`, which the group owns.",
+      "translation": "يقبل كل خصائص [`Button`](./Button.mdx) باستثناء `isPressed` و`defaultPressed`\nو`onPressedChange`، التي تملكها المجموعة."
+    },
+    "e3a0acf442bd": {
+      "source": "#### Props {#props-1}",
+      "translation": "#### الخصائص (Props) {#props-1}"
+    },
+    "590db072d210": {
+      "source": "| Name        | Type                | Default    | Description                              |\n| ----------- | ------------------- | ---------- | ---------------------------------------- |\n| `value`     | `string`            | —          | Value this item contributes when pressed |\n| `disabled?` | `boolean`           | `false`    | Disables the item; navigation skips it   |\n| `as?`       | `React.ElementType` | `'button'` | Element type to render                   |",
+      "translation": "| الاسم        | النوع                | الافتراضي    | الوصف                              |\n| ----------- | ------------------- | ---------- | ---------------------------------------- |\n| `value`     | `string`            | —          | القيمة التي يساهم بها هذا العنصر عند ضغطه |\n| `disabled?` | `boolean`           | `false`    | تعطّل العنصر؛ ويتخطاه التنقل   |\n| `as?`       | `React.ElementType` | `'button'` | نوع العنصر المراد عرضه                   |"
+    },
+    "bf1ebe3e4545": {
+      "source": "#### HTML Attributes {#html-attributes-1}",
+      "translation": "#### سمات HTML {#html-attributes-1}"
+    },
+    "c21d4df9859e": {
+      "source": "| Attribute      | Value                          | Purpose                     |\n| -------------- | ------------------------------ | --------------------------- |\n| `aria-pressed` | `true \\| false`                | Pressed state (Spar Button) |\n| `data-pressed` | present when pressed           | Styling hook (Spar Button)  |\n| `data-value`   | the item `value`               | Identifies the item         |\n| `tabindex`     | `0` on the tab stop, else `-1` | Roving tabindex             |",
+      "translation": "| السمة      | القيمة                          | الغرض                     |\n| -------------- | ------------------------------ | --------------------------- |\n| `aria-pressed` | `true \\| false`                | حالة الضغط (Spar Button) |\n| `data-pressed` | موجودة عند الضغط           | نقطة ربط للتنسيق (Spar Button)  |\n| `data-value`   | قيمة `value` للعنصر               | تعريف العنصر         |\n| `tabindex`     | `0` على محطة Tab، وإلا `-1` | tabindex متنقل             |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## تفاعلات لوحة المفاتيح {#keyboard-interactions}"
+    },
+    "dfac159238fc": {
+      "source": "| Key               | Action                                                |\n| ----------------- | ----------------------------------------------------- |\n| `Tab`             | Moves focus into the group (one stop), then out of it |\n| `ArrowRight/Left` | Next / previous item when horizontal; wraps           |\n| `ArrowDown/Up`    | Next / previous item when vertical; wraps             |\n| `Home` / `End`    | First / last enabled item                             |\n| `Space` / `Enter` | Presses or releases the focused item                  |",
+      "translation": "| المفتاح               | الإجراء                                                |\n| ----------------- | ----------------------------------------------------- |\n| `Tab`             | ينقل التركيز إلى المجموعة (محطة واحدة)، ثم خارجها |\n| `ArrowRight/Left` | العنصر التالي / السابق في الاتجاه الأفقي؛ مع الالتفاف           |\n| `ArrowDown/Up`    | العنصر التالي / السابق في الاتجاه العمودي؛ مع الالتفاف             |\n| `Home` / `End`    | أول / آخر عنصر مفعّل                             |\n| `Space` / `Enter` | يضغط العنصر الذي عليه التركيز أو يحرّره                  |"
+    }
+  }
+}

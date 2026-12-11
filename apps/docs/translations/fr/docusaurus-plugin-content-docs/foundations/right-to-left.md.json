@@ -1,0 +1,81 @@
+{
+  "source": "docs/foundations/right-to-left.md",
+  "segments": {
+    "fe82ba6f5d66": {
+      "source": "Right-to-left",
+      "translation": "De droite à gauche (RTL)"
+    },
+    "be042ae5026a": {
+      "source": "How Takeoff components follow the text direction, how to switch an app to right-to-left, and which values are direction-relative.",
+      "translation": "Comment les composants Takeoff suivent le sens du texte, comment basculer une application de droite à gauche (RTL), et quelles valeurs dépendent du sens."
+    },
+    "4a9ca284e342": {
+      "source": "# Right-to-left {#right-to-left}",
+      "translation": "# De droite à gauche (RTL) {#right-to-left}"
+    },
+    "6df7f61fbffb": {
+      "source": "Takeoff components lay out along the text direction of the page. In a\nright-to-left page (Arabic is the language this was built for) the layout, the\ndirectional icons and the keyboard all mirror, with no per-component prop.",
+      "translation": "Les composants Takeoff se disposent selon le sens du texte de la page. Dans une\npage de droite à gauche (RTL) (l'arabe est la langue pour laquelle cela a été conçu), la mise en page, les\nicônes directionnelles et le clavier sont tous inversés en miroir, sans aucune prop par composant."
+    },
+    "816a95294b99": {
+      "source": "The **RTL** switch in the top bar of this site flips the whole site, so you can\ncheck any component in both directions.",
+      "translation": "Le bouton **RTL** de la barre supérieure de ce site inverse l'ensemble du site : vous pouvez ainsi\nvérifier n'importe quel composant dans les deux sens."
+    },
+    "fb085c557b55": {
+      "source": "## Turn it on {#turn-it-on}",
+      "translation": "## L'activer {#turn-it-on}"
+    },
+    "35de61ee11ee": {
+      "source": "Give the provider a `dir`. It writes the value to `<html dir>`, which is where\nboth the page and portalled content (dialogs, drawers, popovers, toasts) take\ntheir direction from:",
+      "translation": "Donnez un `dir` au provider. Il écrit la valeur dans `<html dir>`, d'où\nla page comme le contenu rendu dans un portail (boîtes de dialogue, tiroirs, popovers, toasts) tirent\nleur sens :"
+    },
+    "54315647b60c": {
+      "source": "Setting `<html dir=\"rtl\">` yourself works the same way, and is what a\nserver-rendered app should do so the first paint is already mirrored. The\nprovider's `dir` is optional: without it the document's direction is left alone.",
+      "translation": "Définir vous-même `<html dir=\"rtl\">` fonctionne de la même manière, et c'est ce que devrait faire une\napplication rendue côté serveur pour que le premier affichage soit déjà inversé. Le\n`dir` du provider est facultatif : sans lui, le sens du document reste inchangé."
+    },
+    "4e8147092fe5": {
+      "source": "A `dir=\"rtl\"` on any element also works for the part of the page inside it.\nPopovers, tooltips, dropdown menus and selects opened from there carry the\ndirection over to their portalled content. A dialog, drawer or toast has no\nanchor to take it from and follows the document.",
+      "translation": "Un `dir=\"rtl\"` sur n'importe quel élément fonctionne aussi pour la partie de la page qu'il contient.\nLes popovers, infobulles, menus déroulants et selects ouverts depuis cet endroit transmettent le\nsens à leur contenu rendu dans un portail. Une boîte de dialogue, un tiroir ou un toast n'ont pas\nd'ancre dont le tirer et suivent le document."
+    },
+    "5a8910720ce5": {
+      "source": "## What follows the direction {#what-follows-the-direction}",
+      "translation": "## Ce qui suit le sens {#what-follows-the-direction}"
+    },
+    "af05634b7a20": {
+      "source": "| Area             | In a right-to-left page                                                                                                                                                    |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Layout           | Paddings, borders, radii and offsets that describe a start or end edge swap sides. Switch thumbs, Slider rails, Stepper rails and Tabs indicators run from the right.      |\n| Icons            | The built-in chevrons and arrows that mean \"next\", \"previous\", \"back\" or \"expand\" point the other way (Pagination, Carousel, Sidebar, Breadcrumb, Tree View, Table, Chat). |\n| Arrow keys       | `ArrowLeft` moves to the next tab, radio, toggle, step, slide or menu item, and `ArrowRight` to the previous one. In Tree View `ArrowLeft` expands a branch.               |\n| Slider           | The smallest value is on the right. A track press, a drag and the horizontal arrow keys all follow that. A vertical slider is unaffected.                                  |\n| Calendar         | The grid, its navigation and its arrow keys mirror. It takes the direction from its own `dir`, then the provider, then the page.                                           |\n| Floating content | `align=\"start\"` and `align=\"end\"` on Popover, Tooltip, Dropdown and Select resolve against the direction.                                                                  |",
+      "translation": "| Domaine | Dans une page de droite à gauche (RTL) |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Mise en page | Les paddings, bordures, rayons et décalages qui décrivent un bord de début ou de fin changent de côté. Les curseurs de Switch, les rails de Slider, les rails de Stepper et les indicateurs de Tabs partent de la droite. |\n| Icônes | Les chevrons et flèches intégrés qui signifient « suivant », « précédent », « retour » ou « déplier » pointent dans l'autre sens (Pagination, Carousel, Sidebar, Breadcrumb, Tree View, Table, Chat). |\n| Touches fléchées | `ArrowLeft` passe à l'onglet, au bouton radio, à la bascule, à l'étape, à la diapositive ou à l'élément de menu suivant, et `ArrowRight` au précédent. Dans Tree View, `ArrowLeft` déplie une branche. |\n| Slider | La plus petite valeur se trouve à droite. Un appui sur le rail, un glisser et les touches fléchées horizontales suivent tous ce sens. Un slider vertical n'est pas affecté. |\n| Calendar | La grille, sa navigation et ses touches fléchées sont inversées. Il tire son sens de son propre `dir`, puis du provider, puis de la page. |\n| Contenu flottant | `align=\"start\"` et `align=\"end\"` sur Popover, Tooltip, Dropdown et Select sont résolus en fonction du sens. |"
+    },
+    "6af9d416b776": {
+      "source": "## Direction-relative values {#direction-relative-values}",
+      "translation": "## Valeurs relatives au sens {#direction-relative-values}"
+    },
+    "a71b2adc9b35": {
+      "source": "`left` and `right` name a side of the screen and mean the same thing in every\ndirection. Where a component should follow the direction instead, use the\n`start` / `end` values:",
+      "translation": "`left` et `right` désignent un côté de l'écran et ont la même signification quel que soit le\nsens. Lorsqu'un composant doit plutôt suivre le sens, utilisez les valeurs\n`start` / `end` :"
+    },
+    "f4165c7e5f45": {
+      "source": "| Component | Prop        | Physical        | Follows the direction                                |\n| --------- | ----------- | --------------- | ---------------------------------------------------- |\n| Drawer    | `placement` | `left`, `right` | `start`, `end`                                       |\n| Table     | `sticky`    | `left`, `right` | `start`, `end`                                       |\n| Toast     | `placement` | (none)          | `top-start`, `top-end`, `bottom-start`, `bottom-end` |\n| Table     | `align`     | (none)          | `start`, `end`                                       |",
+      "translation": "| Composant | Prop | Physique | Suit le sens |\n| --------- | ----------- | --------------- | ---------------------------------------------------- |\n| Drawer | `placement` | `left`, `right` | `start`, `end` |\n| Table | `sticky` | `left`, `right` | `start`, `end` |\n| Toast | `placement` | (aucune) | `top-start`, `top-end`, `bottom-start`, `bottom-end` |\n| Table | `align` | (aucune) | `start`, `end` |"
+    },
+    "204a6963d7e0": {
+      "source": "A Table that renders in both directions should pin with `start` / `end`: a\n`left` pin stays a physical offset, which only suits a left-to-right table.",
+      "translation": "Une Table qui s'affiche dans les deux sens doit fixer ses colonnes avec `start` / `end` : une\nfixation `left` reste un décalage physique, qui ne convient qu'à un tableau de gauche à droite."
+    },
+    "60a551969f91": {
+      "source": "## What stays the same on purpose {#what-stays-the-same-on-purpose}",
+      "translation": "## Ce qui reste volontairement identique {#what-stays-the-same-on-purpose}"
+    },
+    "5da3052b5523": {
+      "source": "- **One-time codes.** OTP Input keeps its first box on the left: a code is a\n  number, and numbers read left to right in every script.\n- **Times.** Time Picker keeps the hour on the left of the minute, as on a\n  clock, and its dial is not mirrored.\n- **Phone dial codes.** Phone Input shows `+90` with the plus sign in front in\n  both directions.\n- **Color Picker area.** The saturation and brightness plane is a picture, not\n  text, so it and its arrow keys are not mirrored. The hue and alpha rails are\n  sliders and do run from the right.\n- **Vertical controls.** A vertical Slider, vertical Tabs and the vertical arrow\n  keys do not depend on the direction.\n- **Your own icons.** Only the built-in directional glyphs are mirrored. An icon\n  you pass in is rendered as given, except inside the parts listed above, which\n  mirror any `svg` they hold.",
+      "translation": "- **Codes à usage unique.** OTP Input garde sa première case à gauche : un code est un\n  nombre, et les nombres se lisent de gauche à droite dans toutes les écritures.\n- **Heures.** Time Picker garde l'heure à gauche des minutes, comme sur une\n  horloge, et son cadran n'est pas inversé.\n- **Indicatifs téléphoniques.** Phone Input affiche `+90` avec le signe plus devant dans\n  les deux sens.\n- **Zone du Color Picker.** Le plan de saturation et de luminosité est une image, pas du\n  texte : ni lui ni ses touches fléchées ne sont donc inversés. Les rails de teinte et d'alpha sont\n  des sliders et partent bien de la droite.\n- **Contrôles verticaux.** Un Slider vertical, des Tabs verticaux et les touches fléchées\n  verticales ne dépendent pas du sens.\n- **Vos propres icônes.** Seuls les glyphes directionnels intégrés sont inversés. Une icône\n  que vous fournissez est affichée telle quelle, sauf dans les parties listées ci-dessus, qui\n  inversent tout `svg` qu'elles contiennent."
+    },
+    "c95645048c6a": {
+      "source": "## Not covered yet {#not-covered-yet}",
+      "translation": "## Pas encore pris en charge {#not-covered-yet}"
+    },
+    "7ce99bb2263f": {
+      "source": "- Number systems and calendars other than the Gregorian one with Western digits.\n  Calendar accepts `numerals` and a `locale`, but Persian and Urdu conventions\n  have not been reviewed.\n- Decorative motion (Skeleton shimmer, the indeterminate Progress bar, Flight\n  Loader) keeps its left-to-right travel.\n- Direction is read from the `dir` attribute. A CSS `direction` property set\n  without a matching `dir` attribute is not supported: styles follow the\n  attribute, and the two would disagree.",
+      "translation": "- Les systèmes de numération et calendriers autres que le calendrier grégorien avec chiffres occidentaux.\n  Calendar accepte `numerals` et une `locale`, mais les conventions persanes et ourdoues\n  n'ont pas été vérifiées.\n- Les animations décoratives (scintillement de Skeleton, barre de Progress indéterminée, Flight\n  Loader) conservent leur déplacement de gauche à droite.\n- Le sens est lu dans l'attribut `dir`. Une propriété CSS `direction` définie\n  sans attribut `dir` correspondant n'est pas prise en charge : les styles suivent\n  l'attribut, et les deux seraient en désaccord."
+    }
+  }
+}

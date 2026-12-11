@@ -1,0 +1,81 @@
+{
+  "source": "docs/foundations/right-to-left.md",
+  "segments": {
+    "fe82ba6f5d66": {
+      "source": "Right-to-left",
+      "translation": "Sağdan sola (RTL)"
+    },
+    "be042ae5026a": {
+      "source": "How Takeoff components follow the text direction, how to switch an app to right-to-left, and which values are direction-relative.",
+      "translation": "Takeoff komponentlerinin metin yönünü nasıl izlediği, bir uygulamanın sağdan sola (RTL) düzene nasıl geçirileceği ve hangi değerlerin yöne göreli olduğu."
+    },
+    "4a9ca284e342": {
+      "source": "# Right-to-left {#right-to-left}",
+      "translation": "# Sağdan sola (RTL) {#right-to-left}"
+    },
+    "6df7f61fbffb": {
+      "source": "Takeoff components lay out along the text direction of the page. In a\nright-to-left page (Arabic is the language this was built for) the layout, the\ndirectional icons and the keyboard all mirror, with no per-component prop.",
+      "translation": "Takeoff komponentleri sayfanın metin yönü boyunca yerleşir. Sağdan sola (RTL) bir sayfada\n(bu özellik Arapça için geliştirilmiştir) yerleşim, yön bildiren ikonlar ve klavye,\nkomponent başına bir prop gerektirmeden tümüyle aynalanır."
+    },
+    "816a95294b99": {
+      "source": "The **RTL** switch in the top bar of this site flips the whole site, so you can\ncheck any component in both directions.",
+      "translation": "Bu sitenin üst çubuğundaki **RTL** anahtarı tüm siteyi çevirir; böylece herhangi bir\nkomponenti her iki yönde de kontrol edebilirsiniz."
+    },
+    "fb085c557b55": {
+      "source": "## Turn it on {#turn-it-on}",
+      "translation": "## Etkinleştirme {#turn-it-on}"
+    },
+    "35de61ee11ee": {
+      "source": "Give the provider a `dir`. It writes the value to `<html dir>`, which is where\nboth the page and portalled content (dialogs, drawers, popovers, toasts) take\ntheir direction from:",
+      "translation": "Provider'a bir `dir` verin. Değeri `<html dir>`'e yazar; hem sayfa hem de portal ile taşınan\niçerik (dialog'lar, drawer'lar, popover'lar, toast'lar) yönünü buradan alır:"
+    },
+    "54315647b60c": {
+      "source": "Setting `<html dir=\"rtl\">` yourself works the same way, and is what a\nserver-rendered app should do so the first paint is already mirrored. The\nprovider's `dir` is optional: without it the document's direction is left alone.",
+      "translation": "`<html dir=\"rtl\">` değerini kendiniz ayarlamak da aynı şekilde çalışır ve ilk boyamanın\nzaten aynalanmış olması için sunucu tarafında oluşturulan bir uygulamanın yapması gereken\nbudur. Provider'ın `dir` değeri isteğe bağlıdır: verilmezse belgenin yönüne dokunulmaz."
+    },
+    "4e8147092fe5": {
+      "source": "A `dir=\"rtl\"` on any element also works for the part of the page inside it.\nPopovers, tooltips, dropdown menus and selects opened from there carry the\ndirection over to their portalled content. A dialog, drawer or toast has no\nanchor to take it from and follows the document.",
+      "translation": "Herhangi bir öğedeki `dir=\"rtl\"`, sayfanın o öğe içindeki kısmı için de çalışır. Oradan\naçılan popover'lar, tooltip'ler, açılır menüler ve select'ler yönü portal ile taşınan\niçeriklerine aktarır. Bir dialog, drawer veya toast'un yönü alabileceği bir bağlantı\nnoktası yoktur; bunlar belgeyi izler."
+    },
+    "5a8910720ce5": {
+      "source": "## What follows the direction {#what-follows-the-direction}",
+      "translation": "## Yönü izleyenler {#what-follows-the-direction}"
+    },
+    "af05634b7a20": {
+      "source": "| Area             | In a right-to-left page                                                                                                                                                    |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Layout           | Paddings, borders, radii and offsets that describe a start or end edge swap sides. Switch thumbs, Slider rails, Stepper rails and Tabs indicators run from the right.      |\n| Icons            | The built-in chevrons and arrows that mean \"next\", \"previous\", \"back\" or \"expand\" point the other way (Pagination, Carousel, Sidebar, Breadcrumb, Tree View, Table, Chat). |\n| Arrow keys       | `ArrowLeft` moves to the next tab, radio, toggle, step, slide or menu item, and `ArrowRight` to the previous one. In Tree View `ArrowLeft` expands a branch.               |\n| Slider           | The smallest value is on the right. A track press, a drag and the horizontal arrow keys all follow that. A vertical slider is unaffected.                                  |\n| Calendar         | The grid, its navigation and its arrow keys mirror. It takes the direction from its own `dir`, then the provider, then the page.                                           |\n| Floating content | `align=\"start\"` and `align=\"end\"` on Popover, Tooltip, Dropdown and Select resolve against the direction.                                                                  |",
+      "translation": "| Alan             | Sağdan sola (RTL) bir sayfada                                                                                                                                              |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Yerleşim         | Bir başlangıç veya bitiş kenarını tanımlayan dolgular, kenarlıklar, köşe yarıçapları ve kaydırmalar taraf değiştirir. Switch tutamaçları, Slider rayları, Stepper rayları ve Tabs göstergeleri sağdan başlar. |\n| İkonlar          | \"Sonraki\", \"önceki\", \"geri\" veya \"genişlet\" anlamına gelen yerleşik köşeli oklar ve oklar ters yönü gösterir (Pagination, Carousel, Sidebar, Breadcrumb, Tree View, Table, Chat). |\n| Ok tuşları       | `ArrowLeft` sonraki sekmeye, radio'ya, toggle'a, adıma, slayta veya menü öğesine, `ArrowRight` ise öncekine geçer. Tree View'da `ArrowLeft` bir dalı genişletir.           |\n| Slider           | En küçük değer sağdadır. İze basma, sürükleme ve yatay ok tuşlarının tümü bunu izler. Dikey bir slider etkilenmez.                                                          |\n| Calendar         | Izgara, gezinmesi ve ok tuşları aynalanır. Yönü önce kendi `dir` değerinden, sonra provider'dan, sonra sayfadan alır.                                                        |\n| Kayan içerik     | Popover, Tooltip, Dropdown ve Select üzerindeki `align=\"start\"` ve `align=\"end\"` yöne göre çözümlenir.                                                                      |"
+    },
+    "6af9d416b776": {
+      "source": "## Direction-relative values {#direction-relative-values}",
+      "translation": "## Yöne göreli değerler {#direction-relative-values}"
+    },
+    "a71b2adc9b35": {
+      "source": "`left` and `right` name a side of the screen and mean the same thing in every\ndirection. Where a component should follow the direction instead, use the\n`start` / `end` values:",
+      "translation": "`left` ve `right` ekranın bir tarafını adlandırır ve her yönde aynı anlama gelir. Bir\nkomponentin bunun yerine yönü izlemesi gereken durumlarda `start` / `end` değerlerini\nkullanın:"
+    },
+    "f4165c7e5f45": {
+      "source": "| Component | Prop        | Physical        | Follows the direction                                |\n| --------- | ----------- | --------------- | ---------------------------------------------------- |\n| Drawer    | `placement` | `left`, `right` | `start`, `end`                                       |\n| Table     | `sticky`    | `left`, `right` | `start`, `end`                                       |\n| Toast     | `placement` | (none)          | `top-start`, `top-end`, `bottom-start`, `bottom-end` |\n| Table     | `align`     | (none)          | `start`, `end`                                       |",
+      "translation": "| Komponent | Prop        | Fiziksel        | Yönü izleyen                                         |\n| --------- | ----------- | --------------- | ---------------------------------------------------- |\n| Drawer    | `placement` | `left`, `right` | `start`, `end`                                       |\n| Table     | `sticky`    | `left`, `right` | `start`, `end`                                       |\n| Toast     | `placement` | (yok)           | `top-start`, `top-end`, `bottom-start`, `bottom-end` |\n| Table     | `align`     | (yok)           | `start`, `end`                                       |"
+    },
+    "204a6963d7e0": {
+      "source": "A Table that renders in both directions should pin with `start` / `end`: a\n`left` pin stays a physical offset, which only suits a left-to-right table.",
+      "translation": "Her iki yönde de oluşturulan bir Table, `start` / `end` ile sabitlemelidir: bir `left`\nsabitlemesi fiziksel bir kaydırma olarak kalır ve bu yalnızca soldan sağa bir tabloya uyar."
+    },
+    "60a551969f91": {
+      "source": "## What stays the same on purpose {#what-stays-the-same-on-purpose}",
+      "translation": "## Bilinçli olarak aynı kalanlar {#what-stays-the-same-on-purpose}"
+    },
+    "5da3052b5523": {
+      "source": "- **One-time codes.** OTP Input keeps its first box on the left: a code is a\n  number, and numbers read left to right in every script.\n- **Times.** Time Picker keeps the hour on the left of the minute, as on a\n  clock, and its dial is not mirrored.\n- **Phone dial codes.** Phone Input shows `+90` with the plus sign in front in\n  both directions.\n- **Color Picker area.** The saturation and brightness plane is a picture, not\n  text, so it and its arrow keys are not mirrored. The hue and alpha rails are\n  sliders and do run from the right.\n- **Vertical controls.** A vertical Slider, vertical Tabs and the vertical arrow\n  keys do not depend on the direction.\n- **Your own icons.** Only the built-in directional glyphs are mirrored. An icon\n  you pass in is rendered as given, except inside the parts listed above, which\n  mirror any `svg` they hold.",
+      "translation": "- **Tek kullanımlık kodlar.** OTP Input ilk kutusunu solda tutar: kod bir sayıdır ve sayılar\n  her yazı sisteminde soldan sağa okunur.\n- **Saatler.** Time Picker, bir saatte olduğu gibi saati dakikanın solunda tutar ve kadranı\n  aynalanmaz.\n- **Telefon alan kodları.** Phone Input, `+90` değerini her iki yönde de artı işareti önde\n  olacak şekilde gösterir.\n- **Color Picker alanı.** Doygunluk ve parlaklık düzlemi metin değil bir resimdir; bu yüzden\n  o ve ok tuşları aynalanmaz. Ton ve alfa rayları slider'dır ve sağdan başlar.\n- **Dikey kontroller.** Dikey bir Slider, dikey Tabs ve dikey ok tuşları yöne bağlı değildir.\n- **Kendi ikonlarınız.** Yalnızca yerleşik yön simgeleri aynalanır. Geçirdiğiniz bir ikon\n  olduğu gibi oluşturulur; ancak yukarıda listelenen ve içerdikleri her `svg`'yi aynalayan\n  parçaların içinde bu geçerli değildir."
+    },
+    "c95645048c6a": {
+      "source": "## Not covered yet {#not-covered-yet}",
+      "translation": "## Henüz kapsanmayanlar {#not-covered-yet}"
+    },
+    "7ce99bb2263f": {
+      "source": "- Number systems and calendars other than the Gregorian one with Western digits.\n  Calendar accepts `numerals` and a `locale`, but Persian and Urdu conventions\n  have not been reviewed.\n- Decorative motion (Skeleton shimmer, the indeterminate Progress bar, Flight\n  Loader) keeps its left-to-right travel.\n- Direction is read from the `dir` attribute. A CSS `direction` property set\n  without a matching `dir` attribute is not supported: styles follow the\n  attribute, and the two would disagree.",
+      "translation": "- Batı rakamlı Gregoryen takvim dışındaki sayı sistemleri ve takvimler. Calendar\n  `numerals` ve bir `locale` kabul eder, ancak Farsça ve Urduca gelenekleri henüz\n  incelenmemiştir.\n- Dekoratif hareketler (Skeleton parıltısı, belirsiz Progress çubuğu, Flight Loader)\n  soldan sağa hareketlerini korur.\n- Yön, `dir` niteliğinden okunur. Eşleşen bir `dir` niteliği olmadan ayarlanan bir CSS\n  `direction` özelliği desteklenmez: stiller niteliği izler ve ikisi çelişirdi."
+    }
+  }
+}

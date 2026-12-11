@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/popover.mdx",
+  "segments": {
+    "6c858e4aec30": {
+      "source": "Popover",
+      "translation": "Popover"
+    },
+    "a921cb5efac2": {
+      "source": "A floating panel that appears on click to display additional content or actions. Built on Spar's headless Popover primitive.",
+      "translation": "Ein schwebendes Panel, das bei einem Klick erscheint, um zusätzliche Inhalte oder Aktionen anzuzeigen. Basiert auf dem Headless-Popover-Primitive von Spar."
+    },
+    "792bc587814a": {
+      "source": "# Popover {#popover}",
+      "translation": "# Popover {#popover}"
+    },
+    "09337df6b7ad": {
+      "source": "`Popover` displays a floating panel on click or hover to surface additional\ncontent, forms, or actions. It wraps the Spar headless Popover primitive and\nadds Takeoff visual vocabulary — `variant`, close button, and arrow slots.",
+      "translation": "`Popover` zeigt bei Klick oder Hover ein schwebendes Panel an, um zusätzliche\nInhalte, Formulare oder Aktionen bereitzustellen. Es umschließt das Headless-Popover-Primitive von Spar und\nergänzt das visuelle Vokabular von Takeoff — `variant`, Schließen-Button und Arrow-Slots."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "d21226557c5a": {
+      "source": "## Header & Description {#header--description}",
+      "translation": "## Header & Beschreibung {#header--description}"
+    },
+    "2e34038a8376": {
+      "source": "Use `Popover.Header` and `Popover.Description` to structure the content with a\ntitle and supporting text. Both are styling slots — no behavior is attached.",
+      "translation": "Verwenden Sie `Popover.Header` und `Popover.Description`, um den Inhalt mit einem\nTitel und ergänzendem Text zu strukturieren. Beide sind reine Styling-Slots — es ist kein Verhalten damit verknüpft."
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varianten {#variants}"
+    },
+    "08ea303f2b17": {
+      "source": "The `variant` prop controls the visual appearance of the popover content.",
+      "translation": "Das Prop `variant` steuert das visuelle Erscheinungsbild des Popover-Inhalts."
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Platzierung {#placement}"
+    },
+    "be4ba985929d": {
+      "source": "## Arrow {#arrow}",
+      "translation": "## Pfeil {#arrow}"
+    },
+    "787f3b8d0a4d": {
+      "source": "Add `Popover.Arrow` as the last child of `Popover.Content` to point at the\ntrigger. The arrow is bordered by default — its two outer edges continue the\ncontent's outline in the variant's border color, and the neck stays open where\nit joins the bubble. This is matched automatically for every variant and\nplacement.",
+      "translation": "Fügen Sie `Popover.Arrow` als letztes Child von `Popover.Content` hinzu, um auf den\nTrigger zu zeigen. Der Pfeil ist standardmäßig umrandet — seine beiden Außenkanten setzen die\nKontur des Inhalts in der Rahmenfarbe der Variante fort, und der Hals bleibt dort offen, wo\ner an die Blase anschließt. Dies wird für jede Variante und\nPlatzierung automatisch angepasst."
+    },
+    "d4b5c20f2304": {
+      "source": "Pass your own `children` to `Popover.Arrow` to replace the default shape (and\nits border). The default draws its border with the `.tk-arrow-border` layer and\nits fill with `.tk-arrow-fill` — target those classes to restyle it.",
+      "translation": "Übergeben Sie eigene `children` an `Popover.Arrow`, um die Standardform (und\nihren Rahmen) zu ersetzen. Die Standardform zeichnet ihren Rahmen mit der Ebene `.tk-arrow-border` und\nihre Füllung mit `.tk-arrow-fill` — sprechen Sie diese Klassen an, um sie umzugestalten."
+    },
+    "332294decbd8": {
+      "source": "## Scrollable content {#scrollable-content}",
+      "translation": "## Scrollbarer Inhalt {#scrollable-content}"
+    },
+    "3477e61fb12d": {
+      "source": "For long content, put `max-height` and `overflow` on an **inner wrapper** and\nkeep `Popover.Arrow` a direct child of `Popover.Content`. Applying `overflow` to\n`Popover.Content` itself would clip the arrow, because the arrow is positioned\njust outside the content box.",
+      "translation": "Bei langem Inhalt setzen Sie `max-height` und `overflow` auf einen **inneren Wrapper** und\nbelassen `Popover.Arrow` als direktes Child von `Popover.Content`. Würden Sie `overflow` auf\n`Popover.Content` selbst anwenden, würde der Pfeil abgeschnitten, da er\ndirekt außerhalb der Inhaltsbox positioniert ist."
+    },
+    "35273106189b": {
+      "source": "## Close Button {#close-button}",
+      "translation": "## Schließen-Button {#close-button}"
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrolliert {#controlled}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "ddab75868f3d": {
+      "source": "- Trigger uses `aria-expanded`, `aria-controls` pointing to the content and\n  `aria-haspopup=\"dialog\"`.\n- Non-modal content is a plain focusable container with no `role`; label it\n  yourself (`aria-label` / `aria-labelledby`) when it needs a name. With\n  `modal`, the content gets `role=\"dialog\"` and `aria-modal=\"true\"`.\n- Focus is trapped inside the content when `modal` is `true` (or `trapFocus` is\n  set on `Popover.Content`). No backdrop is rendered.\n- Escape key dismisses the popover and returns focus to the trigger.\n- Pointer down outside the popover dismisses it in both modal and non-modal\n  mode. Moving focus outside dismisses it only when focus is not trapped.",
+      "translation": "- Der Trigger verwendet `aria-expanded`, `aria-controls` mit Verweis auf den Inhalt und\n  `aria-haspopup=\"dialog\"`.\n- Nicht-modaler Inhalt ist ein einfacher fokussierbarer Container ohne `role`; beschriften Sie ihn\n  selbst (`aria-label` / `aria-labelledby`), wenn er einen Namen benötigt. Mit\n  `modal` erhält der Inhalt `role=\"dialog\"` und `aria-modal=\"true\"`.\n- Der Fokus bleibt im Inhalt gefangen, wenn `modal` `true` ist (oder `trapFocus` an\n  `Popover.Content` gesetzt ist). Es wird kein Backdrop gerendert.\n- Die Escape-Taste schließt den Popover und gibt den Fokus an den Trigger zurück.\n- Ein Pointer-Down außerhalb des Popovers schließt ihn sowohl im modalen als auch im nicht-modalen\n  Modus. Ein Verschieben des Fokus nach außen schließt ihn nur, wenn der Fokus nicht gefangen ist."
+    },
+    "42162319f480": {
+      "source": "| Key               | Behavior                         |\n| ----------------- | -------------------------------- |\n| <kbd>Escape</kbd> | Dismiss the popover.             |\n| <kbd>Tab</kbd>    | Navigate focusable content.      |\n| <kbd>Enter</kbd>  | Activate trigger / close button. |",
+      "translation": "| Taste             | Verhalten                        |\n| ----------------- | -------------------------------- |\n| <kbd>Escape</kbd> | Popover schließen.               |\n| <kbd>Tab</kbd>    | Durch fokussierbare Inhalte navigieren. |\n| <kbd>Enter</kbd>  | Trigger / Schließen-Button aktivieren. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

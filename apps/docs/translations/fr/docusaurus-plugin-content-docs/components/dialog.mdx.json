@@ -1,0 +1,105 @@
+{
+  "source": "docs/components/dialog.mdx",
+  "segments": {
+    "a31bda55fa9a": {
+      "source": "Dialog",
+      "translation": "Dialog"
+    },
+    "fabba8db0dc0": {
+      "source": "A modal surface built on top of Spar's headless Dialog primitive. Use it for confirmations, focused forms, and blocking decisions that need full user attention.",
+      "translation": "Une surface modale construite sur la primitive headless Dialog de Spar. Utilisez-la pour les confirmations, les formulaires ciblés et les décisions bloquantes qui exigent toute l'attention de l'utilisateur."
+    },
+    "c5b5ad6539a8": {
+      "source": "# Dialog {#dialog}",
+      "translation": "# Dialog {#dialog}"
+    },
+    "079582a683ac": {
+      "source": "`Dialog` wraps Spar's headless dialog primitive and adds Takeoff styling hooks\nfor overlay intensity, header types, and compound anatomy.",
+      "translation": "`Dialog` enveloppe la primitive de dialogue headless de Spar et ajoute des points d'accroche de style Takeoff\npour l'intensité de l'overlay, les types d'en-tête et l'anatomie composée."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "6c16be444596": {
+      "source": "## Intensity {#intensity}",
+      "translation": "## Intensité {#intensity}"
+    },
+    "89aaf7f49583": {
+      "source": "Use `intensity` to control how strong the backdrop appears behind the dialog.",
+      "translation": "Utilisez `intensity` pour régler l'intensité de l'arrière-plan derrière la boîte de dialogue."
+    },
+    "1865232e45cc": {
+      "source": "## Overlay Behavior {#overlay-behavior}",
+      "translation": "## Comportement de l'overlay {#overlay-behavior}"
+    },
+    "539eb72976cf": {
+      "source": "Use `blur` for a softened backdrop and `invisible` when the overlay should stay\ninteractive but visually disappear.",
+      "translation": "Utilisez `blur` pour un arrière-plan adouci et `invisible` lorsque l'overlay doit rester\ninteractif tout en disparaissant visuellement."
+    },
+    "812f79b7b2c5": {
+      "source": "## Header Type {#header-type}",
+      "translation": "## Type d'en-tête {#header-type}"
+    },
+    "9bb1484478ba": {
+      "source": "Use `headerType` to switch the visual treatment of the dialog header without\nchanging the rest of the panel structure.",
+      "translation": "Utilisez `headerType` pour changer le traitement visuel de l'en-tête de la boîte de dialogue sans\nmodifier le reste de la structure du panneau."
+    },
+    "745ba8714995": {
+      "source": "## Dismissible {#dismissible}",
+      "translation": "## Fermeture possible {#dismissible}"
+    },
+    "2f428f6a28ad": {
+      "source": "Set `dismissible={false}` when the dialog should stay open until the user\nexplicitly closes it.",
+      "translation": "Définissez `dismissible={false}` lorsque la boîte de dialogue doit rester ouverte jusqu'à ce que l'utilisateur\nla ferme explicitement."
+    },
+    "e7bbc43f58d8": {
+      "source": "## Footer Type {#footer-type}",
+      "translation": "## Type de pied de page {#footer-type}"
+    },
+    "7315676c4a7f": {
+      "source": "Use `footerType` to switch the footer treatment without changing the action\nlayout.",
+      "translation": "Utilisez `footerType` pour changer le traitement du pied de page sans modifier la disposition\ndes actions."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Mode contrôlé {#controlled}"
+    },
+    "a64658185481": {
+      "source": "Use `open` and `onOpenChange` when the dialog state needs to be managed from\noutside the component.",
+      "translation": "Utilisez `open` et `onOpenChange` lorsque l'état de la boîte de dialogue doit être géré depuis\nl'extérieur du composant."
+    },
+    "e91d0ca548ff": {
+      "source": "## Alert dialog {#alert-dialog}",
+      "translation": "## Boîte de dialogue d'alerte {#alert-dialog}"
+    },
+    "98b82e753a64": {
+      "source": "An alert dialog is a `Dialog` with `role=\"alertdialog\"` on `Dialog.Panel`. Use\nit when an action interrupts the user and needs an explicit answer, such as\nconfirming something destructive. It is not the `Alert` component: `Alert` is an\ninline, non-modal status message.",
+      "translation": "Une boîte de dialogue d'alerte est un `Dialog` avec `role=\"alertdialog\"` sur `Dialog.Panel`. Utilisez-la\nlorsqu'une action interrompt l'utilisateur et requiert une réponse explicite, par exemple pour\nconfirmer une opération destructrice. Ce n'est pas le composant `Alert` : `Alert` est un\nmessage de statut en ligne et non modal."
+    },
+    "8594ad67ca9a": {
+      "source": "- An outside press does not close an alert dialog; Escape still does (the same\n  as Cancel).\n- Pass `initialFocus` to put focus on the least destructive action, here Cancel.\n- `Dialog.Title` names the dialog and `Dialog.Description` holds the question or\n  consequence, so a screen reader announces both when it opens.\n- Leave out `Dialog.Close` in the header: the footer actions are the answers.",
+      "translation": "- Un appui à l'extérieur ne ferme pas une boîte de dialogue d'alerte ; Escape la ferme toujours (comme\n  Annuler).\n- Passez `initialFocus` pour placer le focus sur l'action la moins destructrice, ici Annuler.\n- `Dialog.Title` nomme la boîte de dialogue et `Dialog.Description` contient la question ou la\n  conséquence, de sorte qu'un lecteur d'écran annonce les deux à l'ouverture.\n- Omettez `Dialog.Close` dans l'en-tête : les actions du pied de page sont les réponses."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Accessibilité et clavier {#accessibility--keyboard}"
+    },
+    "97ad80b253c0": {
+      "source": "- The dialog renders with the proper `role`, `aria-labelledby`, and\n  `aria-describedby` wiring through Spar.\n- Focus is trapped inside the content while open and restored on close.\n- `Dialog.Title` provides the accessible label and `Dialog.Description` provides\n  the accessible description.\n- `Dialog.Body` provides the default content spacing area between header and\n  footer.\n- When `dismissible={false}`, Escape and outside interaction do not close the\n  dialog.\n- With `role=\"alertdialog\"` on `Dialog.Panel`, outside interaction does not\n  close the dialog; Escape still does.",
+      "translation": "- La boîte de dialogue est rendue avec le câblage `role`, `aria-labelledby` et\n  `aria-describedby` approprié via Spar.\n- Le focus est piégé dans le contenu tant qu'elle est ouverte, puis restauré à la fermeture.\n- `Dialog.Title` fournit le libellé accessible et `Dialog.Description` fournit\n  la description accessible.\n- `Dialog.Body` fournit la zone d'espacement par défaut du contenu entre l'en-tête et le\n  pied de page.\n- Avec `dismissible={false}`, Escape et les interactions à l'extérieur ne ferment pas la\n  boîte de dialogue.\n- Avec `role=\"alertdialog\"` sur `Dialog.Panel`, les interactions à l'extérieur ne\n  ferment pas la boîte de dialogue ; Escape la ferme toujours."
+    },
+    "805da3e7c959": {
+      "source": "| Key                                   | Behavior                                        |\n| ------------------------------------- | ----------------------------------------------- |\n| <kbd>Escape</kbd>                     | Closes the dialog unless `dismissible={false}`. |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Cycles focus within the dialog content.         |",
+      "translation": "| Touche                                | Comportement                                            |\n| ------------------------------------- | ------------------------------------------------------- |\n| <kbd>Escape</kbd>                     | Ferme la boîte de dialogue, sauf si `dismissible={false}`. |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Fait circuler le focus dans le contenu de la boîte de dialogue. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

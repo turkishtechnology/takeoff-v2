@@ -1,0 +1,45 @@
+{
+  "source": "icons/usage/svg.mdx",
+  "segments": {
+    "3700b8b07010": {
+      "source": "Raw SVG",
+      "translation": "Ham SVG"
+    },
+    "49b27d8674f0": {
+      "source": "# Raw SVG {#raw-svg}",
+      "translation": "# Ham SVG {#raw-svg}"
+    },
+    "d080d0755a8d": {
+      "source": "`@takeoff-icons/svg` ships the optimized source `.svg` files. Use it when you\nwant the raw assets — for a build-time pipeline, an `<img>` tag, or your own\nloader.",
+      "translation": "`@takeoff-icons/svg`, optimize edilmiş kaynak `.svg` dosyalarını sunar. Ham\nvarlıklara ihtiyaç duyduğunuzda kullanın: derleme zamanı bir işlem hattı, bir\n`<img>` etiketi veya kendi yükleyiciniz için."
+    },
+    "155843eada05": {
+      "source": "## Layout {#layout}",
+      "translation": "## Düzen {#layout}"
+    },
+    "5550d01df9a2": {
+      "source": "Files are organized by `style/type/name`:",
+      "translation": "Dosyalar `style/type/name` yapısına göre düzenlenmiştir:"
+    },
+    "d0d9e5bdd1cf": {
+      "source": "## Using a file {#using-a-file}",
+      "translation": "## Bir dosyayı kullanma {#using-a-file}"
+    },
+    "6c3e451e711e": {
+      "source": "Reference it however your bundler resolves assets — for example as an image\nsource:",
+      "translation": "Dosyaya, bundler'ınızın varlıkları çözümlediği şekilde başvurun; örneğin bir görsel\nkaynağı olarak:"
+    },
+    "38c4b9aa6a87": {
+      "source": "Or import the URL with a bundler that supports asset imports:",
+      "translation": "Ya da varlık içe aktarmayı destekleyen bir bundler ile URL'yi içe aktarın:"
+    },
+    "b69db52251f5": {
+      "source": ":::tip The SVGs use `fill=\"currentColor\"`, so when inlined into the DOM they\ninherit the surrounding `color`. An `<img>` tag does not — use the React, Web\nComponent, or font packages if you need color inheritance. :::",
+      "translation": ":::tip SVG'ler `fill=\"currentColor\"` kullanır; bu nedenle DOM'a satır içi\neklendiklerinde çevreleyen `color` değerini devralırlar. Bir `<img>` etiketi bunu\nyapmaz; renk devralmaya ihtiyacınız varsa React, Web Component veya font paketlerini kullanın. :::"
+    },
+    "79573479ee5a": {
+      "source": "Browse every icon name in the [Gallery](../gallery).",
+      "translation": "Tüm ikon adlarına [Galeri](../gallery) sayfasından göz atın."
+    }
+  }
+}

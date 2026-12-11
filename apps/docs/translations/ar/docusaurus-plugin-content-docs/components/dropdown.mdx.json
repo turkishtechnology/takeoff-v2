@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/dropdown.mdx",
+  "segments": {
+    "fc2d12b944ac": {
+      "source": "Dropdown",
+      "translation": "Dropdown"
+    },
+    "3360dd531423": {
+      "source": "A keyboard-accessible action menu built on Spar's headless DropdownMenu primitive.",
+      "translation": "قائمة إجراءات قابلة للوصول عبر لوحة المفاتيح مبنية على العنصر الأساسي عديم الواجهة DropdownMenu في Spar."
+    },
+    "3448cdb66616": {
+      "source": "# Dropdown {#dropdown}",
+      "translation": "# Dropdown {#dropdown}"
+    },
+    "ad33364b60da": {
+      "source": "`Dropdown` is an action menu for commands, secondary navigation, and compact\ngrouped choices that should not write a selected value back into the trigger. It\nwraps Spar's headless `DropdownMenu` primitive and adds Takeoff slot classes,\nsize styling, and compound anatomy.",
+      "translation": "`Dropdown` قائمة إجراءات للأوامر والتنقل الثانوي والخيارات المجمّعة\nالمدمجة التي لا ينبغي أن تكتب قيمة مختارة في أداة التشغيل. وهو\nيغلّف العنصر الأساسي عديم الواجهة `DropdownMenu` في Spar ويضيف أصناف المواضع الخاصة بـ Takeoff،\nوتنسيق الأحجام، والبنية المركّبة."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "66bf6e31972c": {
+      "source": "`Dropdown.Viewport` is the panel's scroll container — it bounds the height and\nprovides the scrollable region. Wrap the items in it whenever the list can grow\nlong enough to need scrolling. Keeping the highlighted item in view during\nkeyboard navigation is handled by `Dropdown.Content` (it scrolls the item into\nthe nearest scrollable region), so it works with or without a viewport. The\ncontent panel itself does not scroll, so a long menu without a viewport will\noverflow; omit the viewport only for short menus that always fit.",
+      "translation": "`Dropdown.Viewport` هو حاوية التمرير الخاصة باللوحة — فهو يحدّ الارتفاع\nويوفّر المنطقة القابلة للتمرير. غلّف العناصر به كلما أمكن أن تطول القائمة\nبما يكفي لتحتاج إلى التمرير. أما إبقاء العنصر المُبرَز ظاهرًا أثناء\nالتنقل بلوحة المفاتيح فيتولاه `Dropdown.Content` (إذ يمرّر العنصر إلى\nأقرب منطقة قابلة للتمرير)، لذا يعمل مع إطار العرض أو بدونه. لوحة\nالمحتوى نفسها لا تُمرَّر، لذا فإن القائمة الطويلة بلا إطار عرض ستفيض؛\nلا تحذف إطار العرض إلا للقوائم القصيرة التي تتسع دائمًا."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "dc1d07154936": {
+      "source": "## Groups {#groups}",
+      "translation": "## المجموعات {#groups}"
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## الموضع {#placement}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "c2311c970631": {
+      "source": "## Content Width {#content-width}",
+      "translation": "## عرض المحتوى {#content-width}"
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## الوضع المتحكَّم به {#controlled}"
+    },
+    "1334ad6cc5d6": {
+      "source": "## Custom Content {#custom-content}",
+      "translation": "## محتوى مخصص {#custom-content}"
+    },
+    "f6bb55c2b886": {
+      "source": "The same slot layout also carries a single-select menu. Keep it open with\n`closeOnSelect={false}`, then mark the active row with an info border, a tinted\nsurface, and a trailing check so the current choice reads at a glance.",
+      "translation": "يحمل تخطيط المواضع نفسه أيضًا قائمة اختيار مفرد. أبقها مفتوحة باستخدام\n`closeOnSelect={false}`، ثم ميّز الصف النشط بحدّ info، وسطح ملوّن بدرجة خفيفة،\nوعلامة صح في النهاية ليُقرأ الخيار الحالي بنظرة واحدة."
+    },
+    "b473f3999658": {
+      "source": "## Disabled {#disabled}",
+      "translation": "## التعطيل {#disabled}"
+    },
+    "be4ba985929d": {
+      "source": "## Arrow {#arrow}",
+      "translation": "## السهم {#arrow}"
+    },
+    "82ef33a11de0": {
+      "source": "Add `Dropdown.Arrow` as the last child of `Dropdown.Content` to render a pointer\ntoward the trigger. It is automatically positioned by the underlying primitive\nand inherits the panel's surface color, so no extra styling is required.",
+      "translation": "أضف `Dropdown.Arrow` كآخر عنصر ابن لـ `Dropdown.Content` لعرض مؤشر\nنحو أداة التشغيل. يُحدَّد موضعه تلقائيًا بواسطة العنصر الأساسي الذي يقوم عليه\nويرث لون سطح اللوحة، لذا لا حاجة إلى تنسيق إضافي."
+    },
+    "652f448d11b6": {
+      "source": "## Scrolling {#scrolling}",
+      "translation": "## التمرير {#scrolling}"
+    },
+    "c98e2ecf4475": {
+      "source": "Wrap the items in `Dropdown.Viewport` to keep a long list within a bounded,\nscrollable area. The viewport owns the scroll bounds, and keyboard navigation\nand typeahead keep the highlighted item in view. It renders a slim branded\nscrollbar; you can also scroll with the wheel, trackpad, or keyboard.",
+      "translation": "غلّف العناصر في `Dropdown.Viewport` لإبقاء القائمة الطويلة ضمن منطقة محدودة\nوقابلة للتمرير. يمتلك إطار العرض حدود التمرير، ويُبقي التنقل بلوحة المفاتيح\nوالبحث بالكتابة العنصرَ المُبرَز ظاهرًا. يعرض شريط تمرير رفيعًا بهوية العلامة؛\nويمكنك أيضًا التمرير بعجلة الفأرة أو لوحة اللمس أو لوحة المفاتيح."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "ee5b302beb22": {
+      "source": "- Trigger uses `aria-expanded`, `aria-haspopup=\"menu\"`, and `aria-controls`.\n- Content renders as a menu and items render as menu items.\n- Disabled items remain visible but cannot be highlighted or selected.\n- Escape closes the menu and returns focus to the trigger.",
+      "translation": "- تستخدم أداة التشغيل `aria-expanded` و`aria-haspopup=\"menu\"` و`aria-controls`.\n- يُعرض المحتوى كقائمة وتُعرض العناصر كعناصر قائمة.\n- تبقى العناصر المعطّلة ظاهرة لكن لا يمكن إبرازها أو اختيارها.\n- يغلق Escape القائمة ويعيد التركيز إلى أداة التشغيل."
+    },
+    "4384b5d48966": {
+      "source": "| Key                                 | Behavior                                        |\n| ----------------------------------- | ----------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Open the menu or activate the highlighted item. |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Move highlight to the next or previous item.    |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | Move highlight to the first or last item.       |\n| <kbd>Esc</kbd>                      | Close the menu without selecting an item.       |",
+      "translation": "| المفتاح | السلوك |\n| ----------------------------------- | ----------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | فتح القائمة أو تفعيل العنصر المُبرَز. |\n| <kbd>↓</kbd> / <kbd>↑</kbd> | نقل الإبراز إلى العنصر التالي أو السابق. |\n| <kbd>Home</kbd> / <kbd>End</kbd> | نقل الإبراز إلى العنصر الأول أو الأخير. |\n| <kbd>Esc</kbd> | إغلاق القائمة دون اختيار عنصر. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

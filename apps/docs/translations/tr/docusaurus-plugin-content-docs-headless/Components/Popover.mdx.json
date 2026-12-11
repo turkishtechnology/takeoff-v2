@@ -1,0 +1,277 @@
+{
+  "source": "headless/Components/Popover.mdx",
+  "segments": {
+    "6c858e4aec30": {
+      "source": "Popover",
+      "translation": "Popover"
+    },
+    "72e7abbf669e": {
+      "source": "Headless popover primitives for building anchored floating panels with smart positioning, dismiss behavior, and accessible focus management.",
+      "translation": "Akıllı konumlandırma, kapatma davranışı ve erişilebilir odak yönetimiyle bir öğeye bağlı kayan paneller oluşturmak için headless popover primitive'leri."
+    },
+    "792bc587814a": {
+      "source": "# Popover {#popover}",
+      "translation": "# Popover {#popover}"
+    },
+    "dd8770b33a59": {
+      "source": "A floating panel component anchored to a trigger element with smart positioning,\ncollision detection, and comprehensive accessibility features.",
+      "translation": "Akıllı konumlandırma, çakışma algılama ve kapsamlı erişilebilirlik özellikleriyle\nbir tetikleyici öğeye bağlı kayan panel komponenti."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "d81296047510": {
+      "source": "The live demo opens a small informational panel with a title, supporting copy,\nclose action, and directional arrow.",
+      "translation": "Canlı demo; başlık, açıklayıcı metin, kapatma eylemi ve yön oku içeren\nküçük bir bilgilendirme paneli açar."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "60d3d920410e": {
+      "source": "- ✅ Controlled and uncontrolled open state (`open`, `defaultOpen`,\n  `onOpenChange`)\n- ✅ Floating positioning with preferred `side` and `align`\n- ✅ Automatic collision handling (flip/shift/hide middleware)\n- ✅ Portaled content rendering (`document.body` by default, custom `container`\n  supported)\n- ✅ Dismiss behavior for pointer and focus interactions outside content\n- ✅ Optional modal mode and optional focus trap\n- ✅ Polymorphic rendering support via `as` prop on Trigger, Content, Arrow, and\n  Close",
+      "translation": "- ✅ Kontrollü ve kontrolsüz açık durum (`open`, `defaultOpen`,\n  `onOpenChange`)\n- ✅ Tercih edilen `side` ve `align` ile kayan konumlandırma\n- ✅ Otomatik çakışma yönetimi (flip/shift/hide middleware)\n- ✅ Portal ile içerik render etme (varsayılan olarak `document.body`, özel `container`\n  desteklenir)\n- ✅ İçeriğin dışındaki işaretçi ve odak etkileşimleri için kapatma davranışı\n- ✅ İsteğe bağlı modal mod ve isteğe bağlı odak tuzağı\n- ✅ Trigger, Content, Arrow ve Close üzerinde `as` prop'u ile polimorfik\n  render desteği"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "3c89ba34535a": {
+      "source": "The Popover component is built as a compound component with multiple parts:",
+      "translation": "Popover komponenti, birden çok parçadan oluşan bileşik bir komponent olarak oluşturulmuştur:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Yapı {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Veri Akışı:**"
+    },
+    "38acea87d3b2": {
+      "source": "- `Popover.Root` owns shared state (`isOpen`, refs, ids, options) and exposes it\n  through context.\n- `Popover.Trigger` reads context and toggles/open state while applying trigger\n  ARIA attributes.\n- `Popover.Content` reads context, handles focus/dismiss behavior, computes\n  placement, and portals the panel.\n- `Popover.Close` calls shared close logic from inside content.\n- `Popover.Arrow` reads computed placement from content context and syncs arrow\n  positioning.",
+      "translation": "- `Popover.Root` paylaşılan durumun (`isOpen`, ref'ler, id'ler, seçenekler) sahibidir ve bunu\n  context aracılığıyla sunar.\n- `Popover.Trigger` context'i okur ve tetikleyici ARIA özniteliklerini uygularken\n  açık durumu açar/kapatır.\n- `Popover.Content` context'i okur, odak/kapatma davranışını yönetir,\n  yerleşimi hesaplar ve paneli portal ile render eder.\n- `Popover.Close` içeriğin içinden paylaşılan kapatma mantığını çağırır.\n- `Popover.Arrow` hesaplanan yerleşimi content context'inden okur ve okun\n  konumunu eşitler."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "234cf8bb675e": {
+      "source": "### Basic Popover {#basic-popover}",
+      "translation": "### Temel Popover {#basic-popover}"
+    },
+    "edcf6f2aee6c": {
+      "source": "Simple popover with trigger and content:",
+      "translation": "Tetikleyici ve içerik içeren basit popover:"
+    },
+    "261d01e364fb": {
+      "source": "### Controlled Popover {#controlled-popover}",
+      "translation": "### Kontrollü Popover {#controlled-popover}"
+    },
+    "4224731ff854": {
+      "source": "Popover with external state control:",
+      "translation": "Durumu dışarıdan kontrol edilen popover:"
+    },
+    "57a688ae32c6": {
+      "source": "### Modal Popover with Focus Trap {#modal-popover-with-focus-trap}",
+      "translation": "### Odak Tuzaklı Modal Popover {#modal-popover-with-focus-trap}"
+    },
+    "62aaed5f5834": {
+      "source": "Modal popover. In modal mode, content is rendered with `role=\"dialog\"` and focus\nis trapped while open:",
+      "translation": "Modal popover. Modal modda içerik `role=\"dialog\"` ile render edilir ve açıkken\nodak içeride hapsedilir:"
+    },
+    "20eb99e80add": {
+      "source": "### Custom Positioning {#custom-positioning}",
+      "translation": "### Özel Konumlandırma {#custom-positioning}"
+    },
+    "8692c1f42a4c": {
+      "source": "Popover with specific side and alignment preferences:",
+      "translation": "Belirli kenar ve hizalama tercihlerine sahip popover:"
+    },
+    "611770307e16": {
+      "source": "### Popover with Arrow {#popover-with-arrow}",
+      "translation": "### Oklu Popover {#popover-with-arrow}"
+    },
+    "e2e66c615183": {
+      "source": "Popover with a decorative arrow pointing to the trigger:",
+      "translation": "Tetikleyiciyi gösteren dekoratif bir oka sahip popover:"
+    },
+    "5f5d50df0a7e": {
+      "source": "### With Focus Management Callbacks {#with-focus-management-callbacks}",
+      "translation": "### Odak Yönetimi Callback'leriyle {#with-focus-management-callbacks}"
+    },
+    "cb889ce5f2cd": {
+      "source": "Popover with custom focus management logic:",
+      "translation": "Özel odak yönetimi mantığına sahip popover:"
+    },
+    "4ede161ccd80": {
+      "source": "### With Outside Interaction Handling {#with-outside-interaction-handling}",
+      "translation": "### Dış Etkileşim Yönetimiyle {#with-outside-interaction-handling}"
+    },
+    "c325d5e08904": {
+      "source": "Popover with custom outside interaction logic:",
+      "translation": "Özel dış etkileşim mantığına sahip popover:"
+    },
+    "41ffcecb8da4": {
+      "source": "### Custom Portal Container {#custom-portal-container}",
+      "translation": "### Özel Portal Kapsayıcısı {#custom-portal-container}"
+    },
+    "8374629055b9": {
+      "source": "Popover rendered in a specific container element:",
+      "translation": "Belirli bir kapsayıcı öğe içinde render edilen popover:"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "a108f5559999": {
+      "source": "### Popover / Popover.Root {#popover--popoverroot}",
+      "translation": "### Popover / Popover.Root {#popover--popoverroot}"
+    },
+    "71f7939c0277": {
+      "source": "The root container that provides context and manages state for all popover\ncomponents within it. `Popover` and `Popover.Root` are the same component - the\ndifference is only import/notation style.",
+      "translation": "İçindeki tüm popover komponentleri için context sağlayan ve durumu yöneten\nkök kapsayıcı. `Popover` ve `Popover.Root` aynı komponenttir;\nfark yalnızca içe aktarma/yazım biçimindedir."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Prop'lar**"
+    },
+    "27567124d52d": {
+      "source": "| Name            | Type                      | Default     | Description                                                              |\n| --------------- | ------------------------- | ----------- | ------------------------------------------------------------------------ |\n| `id?`           | `string`                  | `undefined` | Custom base ID for ARIA relationships (`${id}-trigger`, `${id}-content`) |\n| `open?`         | `boolean`                 | `undefined` | Controlled open state                                                    |\n| `onOpenChange?` | `(open: boolean) => void` | `undefined` | Called when open state changes                                           |\n| `defaultOpen?`  | `boolean`                 | `false`     | Initial open state in uncontrolled mode                                  |\n| `modal?`        | `boolean`                 | `false`     | Enables modal behavior for content                                       |\n| `disabled?`     | `boolean`                 | `false`     | Disables trigger-driven opening/toggling                                 |\n| `children?`     | `React.ReactNode`         | `undefined` | Compound parts (`Popover.Trigger`, `Popover.Content`, optional children) |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| --------------- | ------------------------- | ----------- | ------------------------------------------------------------------------ |\n| `id?` | `string` | `undefined` | ARIA ilişkileri için özel temel ID (`${id}-trigger`, `${id}-content`) |\n| `open?` | `boolean` | `undefined` | Kontrollü açık durum |\n| `onOpenChange?` | `(open: boolean) => void` | `undefined` | Açık durum değiştiğinde çağrılır |\n| `defaultOpen?` | `boolean` | `false` | Kontrolsüz modda başlangıç açık durumu |\n| `modal?` | `boolean` | `false` | İçerik için modal davranışı etkinleştirir |\n| `disabled?` | `boolean` | `false` | Tetikleyici üzerinden açmayı/açıp kapatmayı devre dışı bırakır |\n| `children?` | `React.ReactNode` | `undefined` | Bileşik parçalar (`Popover.Trigger`, `Popover.Content`, isteğe bağlı children) |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Olaylar**"
+    },
+    "cf8b8268eb00": {
+      "source": "| Name           | Parameters        | Description                      | When Triggered                          |\n| -------------- | ----------------- | -------------------------------- | --------------------------------------- |\n| `onOpenChange` | `(open: boolean)` | State changes when opened/closed | User interaction or programmatic change |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| -------------- | ----------------- | -------------------------------- | --------------------------------------- |\n| `onOpenChange` | `(open: boolean)` | Açıldığında/kapandığında durum değişir | Kullanıcı etkileşimi veya programatik değişiklik |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**HTML Öznitelikleri**"
+    },
+    "d366d8a575d4": {
+      "source": "| Attribute    | Value                | Purpose                 |\n| ------------ | -------------------- | ----------------------- |\n| `data-state` | `\"open\" \\| \"closed\"` | Indicates popover state |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ------------ | -------------------- | ----------------------- |\n| `data-state` | `\"open\" \\| \"closed\"` | Popover durumunu belirtir |"
+    },
+    "85b68ea4d059": {
+      "source": "### Popover.Trigger {#popovertrigger}",
+      "translation": "### Popover.Trigger {#popovertrigger}"
+    },
+    "e3c65bf756ac": {
+      "source": "Button element that toggles the popover visibility. Extends all `Button`\ncomponent props including polymorphic rendering via the `as` prop.",
+      "translation": "Popover görünürlüğünü açıp kapatan button öğesi. `as` prop'u ile polimorfik render dahil\ntüm `Button` komponenti prop'larını genişletir."
+    },
+    "aab84ddc8fee": {
+      "source": "| Name               | Type                                                                         | Default     | Description                                                                  |\n| ------------------ | ---------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------- |\n| `as?`              | `React.ElementType`                                                          | `\"button\"`  | Polymorphic element type                                                     |\n| `children?`        | `React.ReactNode \\| ((state: PopoverTriggerRenderProps) => React.ReactNode)` | `undefined` | Trigger content or render function                                           |\n| `disabled?`        | `boolean`                                                                    | `false`     | Disables trigger interaction (also respects `Popover.Root disabled`)         |\n| `isLoading?`       | `boolean`                                                                    | `false`     | Inherited from `Button`; blocks interactive activation                       |\n| `isPressed?`       | `boolean`                                                                    | `undefined` | Inherited toggle state from `Button`                                         |\n| `onPressedChange?` | `(pressed: boolean) => void`                                                 | `undefined` | Inherited toggle callback from `Button`                                      |\n| `...props`         | `PopoverTriggerProps<T>`                                                     | `undefined` | Inherits polymorphic button props (including native HTML and event handlers) |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------------------ | ---------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------- |\n| `as?` | `React.ElementType` | `\"button\"` | Polimorfik öğe türü |\n| `children?` | `React.ReactNode \\| ((state: PopoverTriggerRenderProps) => React.ReactNode)` | `undefined` | Tetikleyici içeriği veya render fonksiyonu |\n| `disabled?` | `boolean` | `false` | Tetikleyici etkileşimini devre dışı bırakır (`Popover.Root disabled` değerini de dikkate alır) |\n| `isLoading?` | `boolean` | `false` | `Button` komponentinden devralınır; etkileşimli etkinleştirmeyi engeller |\n| `isPressed?` | `boolean` | `undefined` | `Button` komponentinden devralınan toggle durumu |\n| `onPressedChange?` | `(pressed: boolean) => void` | `undefined` | `Button` komponentinden devralınan toggle callback'i |\n| `...props` | `PopoverTriggerProps<T>` | `undefined` | Polimorfik button prop'larını devralır (yerel HTML ve olay işleyicileri dahil) |"
+    },
+    "f3b7c1616f1d": {
+      "source": "**Render Props (PopoverTriggerRenderProps)**",
+      "translation": "**Render Prop'ları (PopoverTriggerRenderProps)**"
+    },
+    "1405b53273e8": {
+      "source": "| Property   | Type         | Description                                     |\n| ---------- | ------------ | ----------------------------------------------- |\n| `isOpen`   | `boolean`    | Whether the popover is currently visible        |\n| `disabled` | `boolean`    | Whether the trigger is disabled                 |\n| `open`     | `() => void` | Function to programmatically open the popover   |\n| `close`    | `() => void` | Function to programmatically close the popover  |\n| `toggle`   | `() => void` | Function to programmatically toggle the popover |",
+      "translation": "| Özellik | Tür | Açıklama |\n| ---------- | ------------ | ----------------------------------------------- |\n| `isOpen` | `boolean` | Popover'ın şu anda görünür olup olmadığı |\n| `disabled` | `boolean` | Tetikleyicinin devre dışı olup olmadığı |\n| `open` | `() => void` | Popover'ı programatik olarak açan fonksiyon |\n| `close` | `() => void` | Popover'ı programatik olarak kapatan fonksiyon |\n| `toggle` | `() => void` | Popover'ı programatik olarak açıp kapatan fonksiyon |"
+    },
+    "4edb78585959": {
+      "source": "| Name        | Parameters                                        | Description            | When Triggered         |\n| ----------- | ------------------------------------------------- | ---------------------- | ---------------------- |\n| `onClick`   | `(event: React.MouseEvent<HTMLButtonElement>)`    | Trigger clicked        | Mouse click on trigger |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLButtonElement>)` | Key pressed on trigger | Keyboard interaction   |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ----------- | ------------------------------------------------- | ---------------------- | ---------------------- |\n| `onClick` | `(event: React.MouseEvent<HTMLButtonElement>)` | Tetikleyiciye tıklandı | Tetikleyiciye fareyle tıklama |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLButtonElement>)` | Tetikleyici üzerinde tuşa basıldı | Klavye etkileşimi |"
+    },
+    "0883af578afc": {
+      "source": "| Attribute       | Value                | Purpose                                                                            |\n| --------------- | -------------------- | ---------------------------------------------------------------------------------- |\n| `id`            | `string`             | `${id}-trigger` from root context (overridable via the `id` prop)                  |\n| `aria-expanded` | `boolean`            | Reflects open state                                                                |\n| `aria-controls` | `string`             | Points to content ID from root context                                             |\n| `aria-haspopup` | `\"dialog\"`           | Announces popup type                                                               |\n| `data-state`    | `\"open\" \\| \"closed\"` | Styling/state hook                                                                 |\n| `data-disabled` | `\"\"`                 | Present when disabled (inherited from `Button`)                                    |\n| `disabled`      | `boolean`            | Native disabled attribute when rendered as a native `<button>`                     |\n| `aria-disabled` | `true`               | Applied when disabled and rendered as non-button element (inherited from `Button`) |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| --------------- | -------------------- | ---------------------------------------------------------------------------------- |\n| `id` | `string` | Kök context'ten gelen `${id}-trigger` (`id` prop'u ile geçersiz kılınabilir) |\n| `aria-expanded` | `boolean` | Açık durumu yansıtır |\n| `aria-controls` | `string` | Kök context'teki içerik ID'sini gösterir |\n| `aria-haspopup` | `\"dialog\"` | Açılır pencere türünü duyurur |\n| `data-state` | `\"open\" \\| \"closed\"` | Stil/durum kancası |\n| `data-disabled` | `\"\"` | Devre dışıyken bulunur (`Button` komponentinden devralınır) |\n| `disabled` | `boolean` | Yerel bir `<button>` olarak render edildiğinde yerel disabled özniteliği |\n| `aria-disabled` | `true` | Devre dışıyken ve button olmayan bir öğe olarak render edildiğinde uygulanır (`Button` komponentinden devralınır) |"
+    },
+    "9dab10f80210": {
+      "source": "### Popover.Content {#popovercontent}",
+      "translation": "### Popover.Content {#popovercontent}"
+    },
+    "f8814751eecd": {
+      "source": "Floating panel container that holds the popover content.",
+      "translation": "Popover içeriğini barındıran kayan panel kapsayıcısı."
+    },
+    "f66137477d46": {
+      "source": "| Name                    | Type                                          | Default         | Description                                                                                |\n| ----------------------- | --------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------ |\n| `as?`                   | `React.ElementType`                           | `\"div\"`         | Polymorphic element type                                                                   |\n| `side?`                 | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"`      | `\"bottom\"`      | Preferred side                                                                             |\n| `align?`                | `\"start\" \\| \"center\" \\| \"end\"`                | `\"center\"`      | Preferred alignment                                                                        |\n| `container?`            | `HTMLElement \\| null`                         | `document.body` | Portal container                                                                           |\n| `onOpenAutoFocus?`      | `(event: Event) => void`                      | `undefined`     | Called before open-time focus move into content; `event.preventDefault()` skips it         |\n| `onCloseAutoFocus?`     | `(event: Event) => void`                      | `undefined`     | Called during close; `event.preventDefault()` prevents restoring focus to trigger          |\n| `onEscapeKeyDown?`      | `(event: KeyboardEvent) => void`              | `undefined`     | Called on `Escape`; `event.preventDefault()` prevents close                                |\n| `onPointerDownOutside?` | `(event: PointerEvent) => void`               | `undefined`     | Called on pointer-down outside; `event.preventDefault()` prevents close                    |\n| `onFocusOutside?`       | `(event: FocusEvent) => void`                 | `undefined`     | Called on focus moving outside (cancelable event); `event.preventDefault()` prevents close |\n| `onInteractOutside?`    | `(event: PointerEvent \\| FocusEvent) => void` | `undefined`     | Called for both outside pointer and outside focus; `event.preventDefault()` prevents close |\n| `trapFocus?`            | `boolean`                                     | `false`         | Enables focus trap while open (modal also enables focus trap)                              |\n| `children?`             | `React.ReactNode`                             | `undefined`     | Popover panel content                                                                      |\n| `...props`              | `PopoverContentProps<T>`                      | `undefined`     | Inherits polymorphic element props (including `style`, `onKeyDown`, HTML attributes)       |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------------------- | --------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------ |\n| `as?` | `React.ElementType` | `\"div\"` | Polimorfik öğe türü |\n| `side?` | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"` | `\"bottom\"` | Tercih edilen kenar |\n| `align?` | `\"start\" \\| \"center\" \\| \"end\"` | `\"center\"` | Tercih edilen hizalama |\n| `container?` | `HTMLElement \\| null` | `document.body` | Portal kapsayıcısı |\n| `onOpenAutoFocus?` | `(event: Event) => void` | `undefined` | Açılışta odak içeriğe taşınmadan önce çağrılır; `event.preventDefault()` bunu atlar |\n| `onCloseAutoFocus?` | `(event: Event) => void` | `undefined` | Kapanış sırasında çağrılır; `event.preventDefault()` odağın tetikleyiciye geri verilmesini engeller |\n| `onEscapeKeyDown?` | `(event: KeyboardEvent) => void` | `undefined` | `Escape` tuşunda çağrılır; `event.preventDefault()` kapanmayı engeller |\n| `onPointerDownOutside?` | `(event: PointerEvent) => void` | `undefined` | Dışarıda pointer-down olduğunda çağrılır; `event.preventDefault()` kapanmayı engeller |\n| `onFocusOutside?` | `(event: FocusEvent) => void` | `undefined` | Odak dışarı taşındığında çağrılır (iptal edilebilir olay); `event.preventDefault()` kapanmayı engeller |\n| `onInteractOutside?` | `(event: PointerEvent \\| FocusEvent) => void` | `undefined` | Hem dış işaretçi hem dış odak için çağrılır; `event.preventDefault()` kapanmayı engeller |\n| `trapFocus?` | `boolean` | `false` | Açıkken odak tuzağını etkinleştirir (modal da odak tuzağını etkinleştirir) |\n| `children?` | `React.ReactNode` | `undefined` | Popover paneli içeriği |\n| `...props` | `PopoverContentProps<T>` | `undefined` | Polimorfik öğe prop'larını devralır (`style`, `onKeyDown`, HTML öznitelikleri dahil) |"
+    },
+    "3cf4acd7cec9": {
+      "source": "| Name                   | Parameters                                     | Description                             | When Triggered                      |\n| ---------------------- | ---------------------------------------------- | --------------------------------------- | ----------------------------------- |\n| `onOpenAutoFocus`      | `(event: Event)`                               | Open-time focus hook (cancelable)       | Content opens, before auto-focus    |\n| `onCloseAutoFocus`     | `(event: Event)`                               | Close-time focus restore hook           | Content closes                      |\n| `onEscapeKeyDown`      | `(event: KeyboardEvent)`                       | Escape key hook                         | `Escape` is pressed while open      |\n| `onPointerDownOutside` | `(event: PointerEvent)`                        | Pointer outside hook                    | Pointer down occurs outside content |\n| `onFocusOutside`       | `(event: FocusEvent)`                          | Focus outside hook                      | Focus moves outside content         |\n| `onInteractOutside`    | `(event: PointerEvent \\| FocusEvent)`          | Combined outside interaction hook       | Outside pointer/focus interactions  |\n| `onKeyDown`            | `(event: React.KeyboardEvent<HTMLDivElement>)` | Element keydown handler from HTML props | Keydown on the content element      |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ---------------------- | ---------------------------------------------- | --------------------------------------- | ----------------------------------- |\n| `onOpenAutoFocus` | `(event: Event)` | Açılıştaki odak kancası (iptal edilebilir) | İçerik açılır, otomatik odaktan önce |\n| `onCloseAutoFocus` | `(event: Event)` | Kapanışta odağı geri verme kancası | İçerik kapanır |\n| `onEscapeKeyDown` | `(event: KeyboardEvent)` | Escape tuşu kancası | Açıkken `Escape` tuşuna basılır |\n| `onPointerDownOutside` | `(event: PointerEvent)` | Dış işaretçi kancası | İçeriğin dışında pointer down gerçekleşir |\n| `onFocusOutside` | `(event: FocusEvent)` | Dış odak kancası | Odak içeriğin dışına taşınır |\n| `onInteractOutside` | `(event: PointerEvent \\| FocusEvent)` | Birleşik dış etkileşim kancası | Dış işaretçi/odak etkileşimleri |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLDivElement>)` | HTML prop'larından gelen öğe keydown işleyicisi | İçerik öğesinde keydown |"
+    },
+    "5cfe8866d066": {
+      "source": "| Attribute    | Value                                    | Purpose                     |\n| ------------ | ---------------------------------------- | --------------------------- |\n| `id`         | `string`                                 | `${id}-content` from root   |\n| `tabIndex`   | `-1`                                     | Allows programmatic focus   |\n| `data-state` | `\"open\"`                                 | Always open when rendered   |\n| `data-side`  | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"` | Actual positioned side      |\n| `data-align` | `\"start\" \\| \"center\" \\| \"end\"`           | Actual alignment            |\n| `role`       | `\"dialog\"`                               | Applied when `modal={true}` |\n| `aria-modal` | `\"true\"`                                 | Applied when `modal={true}` |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ------------ | ---------------------------------------- | --------------------------- |\n| `id` | `string` | Kökten gelen `${id}-content` |\n| `tabIndex` | `-1` | Programatik odaklanmaya izin verir |\n| `data-state` | `\"open\"` | Render edildiğinde her zaman açıktır |\n| `data-side` | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"` | Gerçekte konumlandırılan kenar |\n| `data-align` | `\"start\" \\| \"center\" \\| \"end\"` | Gerçek hizalama |\n| `role` | `\"dialog\"` | `modal={true}` olduğunda uygulanır |\n| `aria-modal` | `\"true\"` | `modal={true}` olduğunda uygulanır |"
+    },
+    "b88805eec2b8": {
+      "source": "### Popover.Arrow {#popoverarrow}",
+      "translation": "### Popover.Arrow {#popoverarrow}"
+    },
+    "6e929e121858": {
+      "source": "Optional decorative arrow element that points to the trigger. Headless: renders\na plain element with no visual opinions — user provides all styling.",
+      "translation": "Tetikleyiciyi gösteren isteğe bağlı dekoratif ok öğesi. Headless: hiçbir görsel\ntercih içermeyen düz bir öğe render eder; tüm stili kullanıcı sağlar."
+    },
+    "4596b60a0a8e": {
+      "source": "Supports polymorphic rendering via the `as` prop. When rendered as the default\n`svg`, sensible SVG defaults (`width`, `height`, `viewBox`, and a triangle\n`polygon`) are applied automatically. When rendered as another element (e.g.,\n`as=\"div\"`), SVG-specific attributes and default children are omitted.",
+      "translation": "`as` prop'u ile polimorfik render'ı destekler. Varsayılan `svg` olarak render\nedildiğinde makul SVG varsayılanları (`width`, `height`, `viewBox` ve üçgen bir\n`polygon`) otomatik olarak uygulanır. Başka bir öğe olarak render edildiğinde (ör.\n`as=\"div\"`), SVG'ye özgü öznitelikler ve varsayılan children atlanır."
+    },
+    "c3905a09b32c": {
+      "source": "| Name        | Type                   | Default     | Description                                                                         |\n| ----------- | ---------------------- | ----------- | ----------------------------------------------------------------------------------- |\n| `as?`       | `React.ElementType`    | `\"svg\"`     | Polymorphic element type                                                            |\n| `children?` | `React.ReactNode`      | `undefined` | Custom arrow content; when omitted and `as=\"svg\"`, a default triangle is rendered   |\n| `...props`  | `PopoverArrowProps<T>` | `undefined` | Inherits polymorphic element props (including `style`, `className`, SVG attributes) |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | ---------------------- | ----------- | ----------------------------------------------------------------------------------- |\n| `as?` | `React.ElementType` | `\"svg\"` | Polimorfik öğe türü |\n| `children?` | `React.ReactNode` | `undefined` | Özel ok içeriği; verilmezse ve `as=\"svg\"` ise varsayılan bir üçgen render edilir |\n| `...props` | `PopoverArrowProps<T>` | `undefined` | Polimorfik öğe prop'larını devralır (`style`, `className`, SVG öznitelikleri dahil) |"
+    },
+    "028e9690dd9a": {
+      "source": "| Name | Parameters | Description                | When Triggered |\n| ---- | ---------- | -------------------------- | -------------- |\n| None | -          | Arrow is purely decorative | -              |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ---- | ---------- | -------------------------- | -------------- |\n| Yok | - | Ok tamamen dekoratiftir | - |"
+    },
+    "c5ddbed45c7b": {
+      "source": "| Attribute        | Value                                                                                                                                                                | Purpose                                |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |\n| `aria-hidden`    | `\"true\"`                                                                                                                                                             | Hidden from assistive technology       |\n| `data-placement` | `\"top\" \\| \"top-start\" \\| \"top-end\" \\| \"right\" \\| \"right-start\" \\| \"right-end\" \\| \"bottom\" \\| \"bottom-start\" \\| \"bottom-end\" \\| \"left\" \\| \"left-start\" \\| \"left-end\"` | Computed from content `side` + `align` |\n| `width`          | `10`                                                                                                                                                                 | Default SVG width (`as=\"svg\"`)         |\n| `height`         | `5`                                                                                                                                                                  | Default SVG height (`as=\"svg\"`)        |\n| `viewBox`        | `\"0 0 10 5\"`                                                                                                                                                         | Default SVG viewBox (`as=\"svg\"`)       |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |\n| `aria-hidden` | `\"true\"` | Yardımcı teknolojilerden gizlenir |\n| `data-placement` | `\"top\" \\| \"top-start\" \\| \"top-end\" \\| \"right\" \\| \"right-start\" \\| \"right-end\" \\| \"bottom\" \\| \"bottom-start\" \\| \"bottom-end\" \\| \"left\" \\| \"left-start\" \\| \"left-end\"` | İçeriğin `side` + `align` değerlerinden hesaplanır |\n| `width` | `10` | Varsayılan SVG genişliği (`as=\"svg\"`) |\n| `height` | `5` | Varsayılan SVG yüksekliği (`as=\"svg\"`) |\n| `viewBox` | `\"0 0 10 5\"` | Varsayılan SVG viewBox değeri (`as=\"svg\"`) |"
+    },
+    "f588c66a97d7": {
+      "source": "### Popover.Close {#popoverclose}",
+      "translation": "### Popover.Close {#popoverclose}"
+    },
+    "19c62bd86afd": {
+      "source": "Close button component that automatically closes the popover when clicked.\nExtends all `Button` component props including polymorphic rendering via the\n`as` prop.",
+      "translation": "Tıklandığında popover'ı otomatik olarak kapatan kapatma button komponenti.\n`as` prop'u ile polimorfik render dahil tüm `Button` komponenti\nprop'larını genişletir."
+    },
+    "cbe9697b24b5": {
+      "source": "| Name               | Type                                                                       | Default     | Description                                                                  |\n| ------------------ | -------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------- |\n| `as?`              | `React.ElementType`                                                        | `\"button\"`  | Polymorphic element type                                                     |\n| `children?`        | `React.ReactNode \\| ((state: PopoverCloseRenderProps) => React.ReactNode)` | `undefined` | Close content or render function                                             |\n| `disabled?`        | `boolean`                                                                  | `false`     | Inherited from `Button`                                                      |\n| `isLoading?`       | `boolean`                                                                  | `false`     | Inherited from `Button`; blocks interactive activation                       |\n| `isPressed?`       | `boolean`                                                                  | `undefined` | Inherited toggle state from `Button`                                         |\n| `onPressedChange?` | `(pressed: boolean) => void`                                               | `undefined` | Inherited toggle callback from `Button`                                      |\n| `...props`         | `PopoverCloseProps<T>`                                                     | `undefined` | Inherits polymorphic button props (including native HTML and event handlers) |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------------------ | -------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------- |\n| `as?` | `React.ElementType` | `\"button\"` | Polimorfik öğe türü |\n| `children?` | `React.ReactNode \\| ((state: PopoverCloseRenderProps) => React.ReactNode)` | `undefined` | Kapatma içeriği veya render fonksiyonu |\n| `disabled?` | `boolean` | `false` | `Button` komponentinden devralınır |\n| `isLoading?` | `boolean` | `false` | `Button` komponentinden devralınır; etkileşimli etkinleştirmeyi engeller |\n| `isPressed?` | `boolean` | `undefined` | `Button` komponentinden devralınan toggle durumu |\n| `onPressedChange?` | `(pressed: boolean) => void` | `undefined` | `Button` komponentinden devralınan toggle callback'i |\n| `...props` | `PopoverCloseProps<T>` | `undefined` | Polimorfik button prop'larını devralır (yerel HTML ve olay işleyicileri dahil) |"
+    },
+    "6ee67739fc80": {
+      "source": "**Render Props (PopoverCloseRenderProps)**",
+      "translation": "**Render Prop'ları (PopoverCloseRenderProps)**"
+    },
+    "3368293bd729": {
+      "source": "| Property | Type         | Description                              |\n| -------- | ------------ | ---------------------------------------- |\n| `isOpen` | `boolean`    | Whether the popover is currently visible |\n| `close`  | `() => void` | Function to close the popover            |",
+      "translation": "| Özellik | Tür | Açıklama |\n| -------- | ------------ | ---------------------------------------- |\n| `isOpen` | `boolean` | Popover'ın şu anda görünür olup olmadığı |\n| `close` | `() => void` | Popover'ı kapatan fonksiyon |"
+    },
+    "5b36e4a4141a": {
+      "source": "| Name      | Parameters                                     | Description          | When Triggered              |\n| --------- | ---------------------------------------------- | -------------------- | --------------------------- |\n| `onClick` | `(event: React.MouseEvent<HTMLButtonElement>)` | Close button clicked | Mouse click on close button |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| --------- | ---------------------------------------------- | -------------------- | --------------------------- |\n| `onClick` | `(event: React.MouseEvent<HTMLButtonElement>)` | Kapatma button'una tıklandı | Kapatma button'una fareyle tıklama |"
+    },
+    "0713976eead6": {
+      "source": "| Attribute            | Value      | Purpose                                                        |\n| -------------------- | ---------- | -------------------------------------------------------------- |\n| `data-popover-close` | `\"\"`       | Identifies close trigger                                       |\n| `data-disabled`      | `\"\"`       | Present when disabled (inherited from `Button`)                |\n| `type`               | `\"button\"` | Native button type when rendered as a native `<button>`        |\n| `disabled`           | `boolean`  | Native disabled attribute when rendered as a native `<button>` |\n| `aria-disabled`      | `true`     | Applied when disabled and rendered as non-button element       |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| -------------------- | ---------- | -------------------------------------------------------------- |\n| `data-popover-close` | `\"\"` | Kapatma tetikleyicisini tanımlar |\n| `data-disabled` | `\"\"` | Devre dışıyken bulunur (`Button` komponentinden devralınır) |\n| `type` | `\"button\"` | Yerel bir `<button>` olarak render edildiğinde yerel button türü |\n| `disabled` | `boolean` | Yerel bir `<button>` olarak render edildiğinde yerel disabled özniteliği |\n| `aria-disabled` | `true` | Devre dışıyken ve button olmayan bir öğe olarak render edildiğinde uygulanır |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "4b50e8855aa6": {
+      "source": "Complete keyboard behavior for the popover component:",
+      "translation": "Popover komponenti için eksiksiz klavye davranışı:"
+    },
+    "413b1537646f": {
+      "source": "| Key           | Action                | Context                                    | Notes                                                           |\n| ------------- | --------------------- | ------------------------------------------ | --------------------------------------------------------------- |\n| `Enter`       | Toggle popover        | Focused `Popover.Trigger`                  | Trigger inherits `Button` keyboard activation                   |\n| `Space`       | Toggle popover        | Focused `Popover.Trigger`                  | Same activation path as `Enter`                                 |\n| `ArrowDown`   | Open popover          | Focused `Popover.Trigger`                  | Opens only if currently closed (does not toggle closed)         |\n| `Escape`      | Close popover         | While popover is open                      | Can be prevented with `onEscapeKeyDown(event.preventDefault())` |\n| `Home`        | Focus first item      | Focus is inside `Popover.Content`          | Moves focus to first focusable element in content               |\n| `End`         | Focus last item       | Focus is inside `Popover.Content`          | Moves focus to last focusable element in content                |\n| `Tab`         | Wrap to first element | Focus trap active (`modal` or `trapFocus`) | Wrap occurs only when focus is on the last focusable element    |\n| `Shift + Tab` | Wrap to last element  | Focus trap active (`modal` or `trapFocus`) | Wrap occurs only when focus is on the first focusable element   |",
+      "translation": "| Tuş | Eylem | Bağlam | Notlar |\n| ------------- | --------------------- | ------------------------------------------ | --------------------------------------------------------------- |\n| `Enter` | Popover'ı aç/kapat | Odaklanmış `Popover.Trigger` | Tetikleyici, `Button` klavye etkinleştirmesini devralır |\n| `Space` | Popover'ı aç/kapat | Odaklanmış `Popover.Trigger` | `Enter` ile aynı etkinleştirme yolu |\n| `ArrowDown` | Popover'ı aç | Odaklanmış `Popover.Trigger` | Yalnızca şu anda kapalıysa açar (açıkken kapatmaz) |\n| `Escape` | Popover'ı kapat | Popover açıkken | `onEscapeKeyDown(event.preventDefault())` ile engellenebilir |\n| `Home` | İlk öğeye odaklan | Odak `Popover.Content` içindeyken | Odağı içerikteki ilk odaklanabilir öğeye taşır |\n| `End` | Son öğeye odaklan | Odak `Popover.Content` içindeyken | Odağı içerikteki son odaklanabilir öğeye taşır |\n| `Tab` | İlk öğeye sar | Odak tuzağı etkin (`modal` veya `trapFocus`) | Sarma yalnızca odak son odaklanabilir öğedeyken gerçekleşir |\n| `Shift + Tab` | Son öğeye sar | Odak tuzağı etkin (`modal` veya `trapFocus`) | Sarma yalnızca odak ilk odaklanabilir öğedeyken gerçekleşir |"
+    }
+  }
+}

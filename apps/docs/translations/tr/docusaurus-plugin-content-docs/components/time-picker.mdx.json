@@ -1,0 +1,133 @@
+{
+  "source": "docs/components/time-picker.mdx",
+  "segments": {
+    "3d30051e7343": {
+      "source": "TimePicker",
+      "translation": "TimePicker"
+    },
+    "98fe30059671": {
+      "source": "An inline panel for picking a time of day, as spinning unit columns or as a dial with two number fields. Full keyboard control, step and bound support, and a composable header and footer.",
+      "translation": "Günün bir saatini dönen birim sütunlarıyla ya da iki sayı alanlı bir kadranla seçmek için satır içi bir panel. Tam klavye kontrolü, adım ve sınır desteği ile birleştirilebilir bir header ve footer sunar."
+    },
+    "67c77a60c962": {
+      "source": "`TimePicker` picks a time of day inline, as a `Date`. Two bodies pick the same\nvalue: `columns` stacks each unit as a spinning column, `dial` pairs two number\nfields with a clock face.",
+      "translation": "`TimePicker`, günün bir saatini satır içinde bir `Date` olarak seçer. İki gövde aynı değeri\nseçer: `columns` her birimi dönen bir sütun olarak dizer, `dial` ise iki sayı alanını bir\nsaat kadranıyla eşleştirir."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "e571a39b9283": {
+      "source": "`TimePicker.Body` is the picking surface; the root is chrome-free, so a bare\nbody drops into a `Popover.Content`. Add the opt-in `tk-timepicker-panel` class\nfor a standalone panel. Inside a `Field` it inherits the label and the\n`disabled` / `readOnly` / `invalid` / `required` state.",
+      "translation": "`TimePicker.Body` seçim yüzeyidir; kök öğe çerçevesizdir, bu yüzden yalın bir gövde bir\n`Popover.Content` içine doğrudan yerleşir. Bağımsız bir panel için isteğe bağlı\n`tk-timepicker-panel` sınıfını ekleyin. Bir `Field` içinde etiketi ve\n`disabled` / `readOnly` / `invalid` / `required` durumunu devralır."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "132f72dfbcf6": {
+      "source": "## Clock {#clock}",
+      "translation": "## Saat Kadranı {#clock}"
+    },
+    "3c18c16a3625": {
+      "source": "`mode=\"dial\"` swaps the columns for two number fields and a dial. The dial edits\nthe active field, and picking an hour moves the turn to the minutes. It is\nhidden from assistive technology — every value it offers is reachable from the\ntwo fields it drives.",
+      "translation": "`mode=\"dial\"`, sütunların yerine iki sayı alanı ve bir kadran koyar. Kadran etkin alanı\ndüzenler ve bir saat seçmek sırayı dakikalara geçirir. Kadran yardımcı teknolojilerden\ngizlenir — sunduğu her değere, yönettiği iki alandan ulaşılabilir."
+    },
+    "b0b310592398": {
+      "source": "A 24-hour face carries the whole day: 00–11 on the outer ring, 12–23 on the\ninner one. A 12-hour face uses the one ring.",
+      "translation": "24 saatlik bir kadran günün tamamını taşır: dış halkada 00–11, iç halkada 12–23. 12 saatlik\nbir kadran tek halka kullanır."
+    },
+    "477ba4e74cf5": {
+      "source": "## Twelve-hour clock and seconds {#twelve-hour-clock-and-seconds}",
+      "translation": "## On iki saatlik biçim ve saniyeler {#twelve-hour-clock-and-seconds}"
+    },
+    "a7a3b832b2c2": {
+      "source": "`timeFormat=\"12\"` renumbers the hours 1–12 and adds an AM/PM unit; switching it\nkeeps the hour and swaps the half-day. `showSeconds` adds a seconds column —\n`columns` only, since the dial has two fields by design.",
+      "translation": "`timeFormat=\"12\"` saatleri 1–12 olarak yeniden numaralandırır ve bir AM/PM birimi ekler;\nbunu değiştirmek saati korur ve gün yarısını değiştirir. `showSeconds` bir saniye sütunu\nekler — yalnızca `columns` için, çünkü kadranın tasarım gereği iki alanı vardır."
+    },
+    "c9228fed3d80": {
+      "source": "## Where AM/PM lives {#where-ampm-lives}",
+      "translation": "## AM/PM nerede yer alır {#where-ampm-lives}"
+    },
+    "1ddc937128a3": {
+      "source": "Under `timeFormat=\"12\"` the meridiem gets a column of its own.\n`meridiem=\"toggle\"` takes it out of that row and hands it to a composed\n`TimePicker.Meridiem`, a segmented control you place yourself — typically the\nheader, for a panel too narrow for a fourth column.",
+      "translation": "`timeFormat=\"12\"` altında AM/PM kendine ait bir sütun alır. `meridiem=\"toggle\"` onu bu\nsatırdan çıkarır ve kendiniz yerleştirdiğiniz segmentli bir kontrol olan, birleştirilmiş\nbir `TimePicker.Meridiem`'e devreder — genellikle dördüncü bir sütun için fazla dar olan\nbir panelde header'a."
+    },
+    "93a3e8d780dd": {
+      "source": "The part renders nothing under `meridiem=\"column\"` or a 24-hour clock, so it is\nsafe to leave composed. It is a `role=\"radiogroup\"`: one tab stop, with the\narrows moving between the two halves.",
+      "translation": "Bu parça `meridiem=\"column\"` altında veya 24 saatlik bir saatte hiçbir şey oluşturmaz, bu\nyüzden birleştirilmiş olarak bırakmak güvenlidir. Bir `role=\"radiogroup\"` öğesidir: tek\nbir sekme durağı vardır ve oklar iki yarım arasında geçiş yapar."
+    },
+    "2e01e1430c44": {
+      "source": "## Compact {#compact}",
+      "translation": "## Kompakt {#compact}"
+    },
+    "23bd5d3c2577": {
+      "source": "`compact` is the shorter form of whichever body is rendering: the dial stacks\nunder its number fields instead of sitting beside them, and the column body\ndrops the spinning columns for those same fields. AM/PM comes along as a\ntwo-cell box beside them rather than a third number field.",
+      "translation": "`compact`, hangi gövde oluşturuluyorsa onun daha kısa biçimidir: kadran, sayı alanlarının\nyanında durmak yerine altlarına yerleşir; sütun gövdesi ise dönen sütunları bırakıp aynı\nalanları kullanır. AM/PM, üçüncü bir sayı alanı yerine bunların yanında iki hücreli bir\nkutu olarak gelir."
+    },
+    "ccfcfde2c0d8": {
+      "source": "## Steps and bounds {#steps-and-bounds}",
+      "translation": "## Adımlar ve sınırlar {#steps-and-bounds}"
+    },
+    "cc5f8043e919": {
+      "source": "`hourStep` / `minuteStep` / `secondStep` thin out what a column offers.\n`minTime` / `maxTime` are inclusive and read only the time of day.",
+      "translation": "`hourStep` / `minuteStep` / `secondStep` bir sütunun sunduğu değerleri seyreltir.\n`minTime` / `maxTime` kapsayıcıdır ve yalnızca günün saatini dikkate alır."
+    },
+    "7977f8556d62": {
+      "source": "A coarse unit stays selectable while **any** finer value it allows is in bounds:\nunder a 17:30 ceiling the hour 17 works, and picking it pulls the minutes down\nto 30.",
+      "translation": "Kaba bir birim, izin verdiği **herhangi bir** daha ince değer sınırlar içinde olduğu sürece\nseçilebilir kalır: 17:30 üst sınırında 17 saati kullanılabilir ve onu seçmek dakikaları\n30'a indirir."
+    },
+    "9dec21f47c5f": {
+      "source": "## In a popover {#in-a-popover}",
+      "translation": "## Bir popover içinde {#in-a-popover}"
+    },
+    "7135f30b723a": {
+      "source": "The panel ships no trigger. Compose one with `Popover`, and decide there whether\nthe picker commits live or behind an Apply button.",
+      "translation": "Panel bir tetikleyiciyle gelmez. `Popover` ile bir tane oluşturun ve seçicinin değeri\nanında mı yoksa bir Uygula butonunun ardından mı kaydedeceğine orada karar verin."
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## Tür {#type}"
+    },
+    "37b1e16d42a4": {
+      "source": "`divided` rules the header and footer off the picking surface; `light` tints the\nsurface and flips the selection band to white against it; `dark` and `primary`\nrepaint it outright.",
+      "translation": "`divided`, header ve footer'ı seçim yüzeyinden çizgiyle ayırır; `light` yüzeyi renklendirir\nve seçim bandını ona karşı beyaza çevirir; `dark` ve `primary` ise onu tamamen yeniden\nboyar."
+    },
+    "cd0f4a730830": {
+      "source": "It does not reach content composed into the panel — a `Button` carries its own\ncolours, so `dark` and `primary` need `variant=\"white\"`. For a treatment the\npackage does not ship, override the `--tk-timepicker-*` palette on the root.",
+      "translation": "Bu, panele birleştirilmiş içeriğe ulaşmaz — bir `Button` kendi renklerini taşır, bu yüzden\n`dark` ve `primary` için `variant=\"white\"` gerekir. Paketin sunmadığı bir uygulama için\nkök öğede `--tk-timepicker-*` paletini geçersiz kılın."
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## Durumlar {#states}"
+    },
+    "723728f950c4": {
+      "source": "`disabled` blocks every interaction and drops the panel out of the tab order;\n`readOnly` keeps the value readable and focusable but commits nothing.",
+      "translation": "`disabled` her etkileşimi engeller ve paneli sekme sırasından çıkarır; `readOnly` değeri\nokunabilir ve odaklanabilir tutar ancak hiçbir şey kaydetmez."
+    },
+    "187a076356f9": {
+      "source": "## Keyboard {#keyboard}",
+      "translation": "## Klavye {#keyboard}"
+    },
+    "57e85629d886": {
+      "source": "Each unit — a `columns` column or a `dial` field — is one tab stop.",
+      "translation": "Her birim — bir `columns` sütunu veya bir `dial` alanı — tek bir sekme durağıdır."
+    },
+    "80ca6e6b147e": {
+      "source": "| Key                         | Action                                       |\n| --------------------------- | -------------------------------------------- |\n| <kbd>↑</kbd>                | Select the value drawn above the current one |\n| <kbd>↓</kbd>                | Select the value drawn below the current one |\n| <kbd>Page Up</kbd>          | Move five values up                          |\n| <kbd>Page Down</kbd>        | Move five values down                        |\n| <kbd>Home</kbd>             | Jump to the first value the bounds allow     |\n| <kbd>End</kbd>              | Jump to the last value the bounds allow      |\n| <kbd>0</kbd>–<kbd>9</kbd>   | Type the value                               |\n| <kbd>A</kbd> / <kbd>P</kbd> | Set the half-day                             |",
+      "translation": "| Tuş                         | Eylem                                        |\n| --------------------------- | -------------------------------------------- |\n| <kbd>↑</kbd>                | Geçerli değerin üstünde çizilen değeri seçer |\n| <kbd>↓</kbd>                | Geçerli değerin altında çizilen değeri seçer |\n| <kbd>Page Up</kbd>          | Beş değer yukarı gider                       |\n| <kbd>Page Down</kbd>        | Beş değer aşağı gider                        |\n| <kbd>Home</kbd>             | Sınırların izin verdiği ilk değere atlar     |\n| <kbd>End</kbd>              | Sınırların izin verdiği son değere atlar     |\n| <kbd>0</kbd>–<kbd>9</kbd>   | Değeri yazar                                 |\n| <kbd>A</kbd> / <kbd>P</kbd> | Gün yarısını ayarlar                         |"
+    },
+    "1a694718258a": {
+      "source": "Columns read top-to-bottom in clock order, so <kbd>↑</kbd> selects what is drawn\nabove — the earlier value. On a twelve-hour clock that column opens on `12`,\nwhich is where the half-day starts. Values the bounds forbid are stepped over\nrather than landed on.",
+      "translation": "Sütunlar saat sırasına göre yukarıdan aşağıya okunur, bu yüzden <kbd>↑</kbd> yukarıda\nçizileni — daha erken değeri — seçer. On iki saatlik biçimde bu sütun, gün yarısının\nbaşladığı yer olan `12` ile açılır. Sınırların yasakladığı değerlerin üzerine gelinmez,\nbunlar atlanır."
+    },
+    "faee973a6b3c": {
+      "source": "A typed digit lands straight away and waits a second for a second one, so `4`\nselects 4 and `45` selects 45. A pair that names no value starts over from its\nlast digit.",
+      "translation": "Yazılan bir rakam hemen uygulanır ve ikinci bir rakam için bir saniye bekler; böylece `4`\n4'ü, `45` ise 45'i seçer. Hiçbir değere karşılık gelmeyen bir çift, son rakamından\nyeniden başlar."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "source": "icons/usage/font.mdx",
+  "segments": {
+    "89c81de560ba": {
+      "source": "Icon font",
+      "translation": "Police d'icônes"
+    },
+    "a2e9ae4d5dac": {
+      "source": "# Icon font {#icon-font}",
+      "translation": "# Police d'icônes {#icon-font}"
+    },
+    "0472da7ae442": {
+      "source": "`@takeoff-icons/font` ships a webfont plus a stylesheet of utility classes. Use\nit when you want icons via CSS classes with zero JavaScript.",
+      "translation": "`@takeoff-icons/font` fournit une police web ainsi qu'une feuille de style de classes utilitaires. Utilisez-la\nlorsque vous voulez des icônes via des classes CSS, sans aucun JavaScript."
+    },
+    "dd96cf38252c": {
+      "source": "## Setup {#setup}",
+      "translation": "## Mise en place {#setup}"
+    },
+    "835b11c7a175": {
+      "source": "Import the stylesheet once (it pulls in the `@font-face` rules and `woff2`\nfiles):",
+      "translation": "Importez la feuille de style une seule fois (elle charge les règles `@font-face` et les fichiers\n`woff2`) :"
+    },
+    "9af51091e4af": {
+      "source": "## Using an icon {#using-an-icon}",
+      "translation": "## Utiliser une icône {#using-an-icon}"
+    },
+    "c6333a90d947": {
+      "source": "Apply the base `.ti` class plus the per-icon class `.ti-<name>`:",
+      "translation": "Appliquez la classe de base `.ti` ainsi que la classe propre à l'icône `.ti-<name>` :"
+    },
+    "33daed7471a7": {
+      "source": "## Choosing a variant {#choosing-a-variant}",
+      "translation": "## Choisir une variante {#choosing-a-variant}"
+    },
+    "99539451e9a0": {
+      "source": "The default is `outlined/rounded`. Switch **type** with a modifier class and\n**style** with the `-filled` suffix on the icon class:",
+      "translation": "La valeur par défaut est `outlined/rounded`. Changez le **type** avec une classe modificatrice et le\n**style** avec le suffixe `-filled` sur la classe de l'icône :"
+    },
+    "bbbe094677c0": {
+      "source": "## Sizing & color {#sizing--color}",
+      "translation": "## Taille et couleur {#sizing--color}"
+    },
+    "8dbe50626dd2": {
+      "source": "Icons are glyphs, so they size with `font-size` and color with `color`:",
+      "translation": "Les icônes sont des glyphes : leur taille se règle avec `font-size` et leur couleur avec `color` :"
+    },
+    "79573479ee5a": {
+      "source": "Browse every icon name in the [Gallery](../gallery).",
+      "translation": "Parcourez tous les noms d'icônes dans la [galerie](../gallery)."
+    }
+  }
+}

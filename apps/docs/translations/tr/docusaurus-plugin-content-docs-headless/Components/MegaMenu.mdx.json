@@ -1,0 +1,157 @@
+{
+  "source": "headless/Components/MegaMenu.mdx",
+  "segments": {
+    "16ff321bd4e8": {
+      "source": "MegaMenu",
+      "translation": "MegaMenu"
+    },
+    "73a50e37b7c8": {
+      "source": "Headless mega menu — site navigation whose items open large panels, following the WAI-ARIA disclosure navigation pattern with hover intent and arrow keys.",
+      "translation": "Headless mega menü: öğeleri büyük paneller açan, hover niyeti ve ok tuşlarıyla WAI-ARIA disclosure navigasyon desenini izleyen site navigasyonu."
+    },
+    "30e4085ee8db": {
+      "source": "# MegaMenu {#megamenu}",
+      "translation": "# MegaMenu {#megamenu}"
+    },
+    "47237885ff10": {
+      "source": "Site navigation whose top-level items open large panels of links. `MegaMenu`\nowns which panel is open (one at a time), `MegaMenu.Trigger` is the button that\nopens its item's panel, `MegaMenu.Content` is that panel and `MegaMenu.Link` is\na link in it or at the top level. It follows the WAI-ARIA disclosure navigation\npattern, not `role=\"menu\"`: triggers are buttons, links are links, and Tab moves\nthrough them as usual. Layout, panel positioning and styling are yours.",
+      "translation": "Üst düzey öğeleri büyük bağlantı panelleri açan site navigasyonu. Hangi panelin açık\nolduğunu (aynı anda yalnızca biri) `MegaMenu` yönetir; `MegaMenu.Trigger` kendi öğesinin\npanelini açan button'dur, `MegaMenu.Content` o paneldir ve `MegaMenu.Link` de panelin\niçinde veya üst düzeyde yer alan bir bağlantıdır. `role=\"menu\"` değil, WAI-ARIA disclosure\nnavigasyon desenini izler: tetikleyiciler button, bağlantılar bağlantıdır ve Tab her zamanki gibi\naralarında gezinir. Yerleşim, panel konumlandırma ve stil size aittir."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "df6a2a0e0d30": {
+      "source": "- ✅ WAI-ARIA disclosure navigation: triggers are buttons with `aria-expanded`\n  and `aria-controls`; each panel is named by its trigger\n- ✅ One panel open at a time; controlled or uncontrolled\n- ✅ `openOn=\"hover\"` (default) with hover intent: `openDelay` before opening,\n  `closeDelay` grace after leaving, instant switching between open panels; touch\n  and pen never open on hover\n- ✅ Arrow keys, Home and End move between top-level triggers and links;\n  ArrowDown (ArrowRight when vertical) opens a panel and focuses its first link\n- ✅ Escape closes the open panel and refocuses its trigger; it calls\n  `preventDefault()`, so a surrounding `Header` keeps its menu open\n- ✅ Closes on an outside press, on focus leaving the menu and on a link press\n- ✅ Inside a `Header`, a link press also closes the header's collapsed menu\n- ✅ `MegaMenu.Tab`: a `Tabs` trigger that a resting mouse pointer also selects,\n  for a category sidebar inside a panel\n- ✅ Polymorphic parts (`as`) for router links",
+      "translation": "- ✅ WAI-ARIA disclosure navigasyonu: tetikleyiciler `aria-expanded`\n  ve `aria-controls` içeren button'lardır; her panel kendi tetikleyicisiyle adlandırılır\n- ✅ Aynı anda tek panel açık; kontrollü veya kontrolsüz\n- ✅ Hover niyetiyle `openOn=\"hover\"` (varsayılan): açılmadan önce `openDelay`,\n  ayrıldıktan sonra `closeDelay` toleransı, açık paneller arasında anında geçiş; dokunmatik\n  ve kalem girişi hover ile asla açmaz\n- ✅ Ok tuşları, Home ve End üst düzey tetikleyiciler ve bağlantılar arasında gezinir;\n  ArrowDown (dikeyde ArrowRight) bir paneli açar ve ilk bağlantısına odaklanır\n- ✅ Escape açık paneli kapatır ve odağı tetikleyicisine geri verir;\n  `preventDefault()` çağırır, böylece çevreleyen bir `Header` menüsünü açık tutar\n- ✅ Dışarıya basıldığında, odak menüden çıktığında ve bir bağlantıya basıldığında kapanır\n- ✅ Bir `Header` içinde, bir bağlantıya basmak header'ın daraltılmış menüsünü de kapatır\n- ✅ `MegaMenu.Tab`: panel içindeki bir kategori kenar çubuğu için, üzerinde duran\n  fare imlecinin de seçtiği bir `Tabs` tetikleyicisi\n- ✅ Router bağlantıları için polimorfik parçalar (`as`)"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "9882c1095bf1": {
+      "source": "### Controlled, opening on click {#controlled-opening-on-click}",
+      "translation": "### Kontrollü, tıklamayla açılan {#controlled-opening-on-click}"
+    },
+    "b06897009431": {
+      "source": "### Category sidebar in a panel {#category-sidebar-in-a-panel}",
+      "translation": "### Panel içinde kategori kenar çubuğu {#category-sidebar-in-a-panel}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "fbaa9e1e19b7": {
+      "source": "### MegaMenu / MegaMenu.Root {#megamenu--megamenuroot}",
+      "translation": "### MegaMenu / MegaMenu.Root {#megamenu--megamenuroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Prop'lar {#props}"
+    },
+    "b4d9f31a22d9": {
+      "source": "| Name            | Type                         | Default        | Description                                         |\n| --------------- | ---------------------------- | -------------- | --------------------------------------------------- |\n| `as?`           | `React.ElementType`          | `'div'`        | Element type to render                              |\n| `id?`           | `string`                     | generated      | Base id for trigger and panel ids                   |\n| `value?`        | `string`                     | `undefined`    | Controlled open item; `''` closes every panel       |\n| `defaultValue?` | `string`                     | `''`           | Initially open item for uncontrolled usage          |\n| `openOn?`       | `'hover' \\| 'click'`         | `'hover'`      | Whether a resting mouse pointer opens a panel       |\n| `openDelay?`    | `number`                     | `150`          | Hover intent in ms before a panel opens             |\n| `closeDelay?`   | `number`                     | `300`          | Ms after the pointer leaves before the panel closes |\n| `orientation?`  | `'horizontal' \\| 'vertical'` | `'horizontal'` | Direction of the list and its arrow keys            |\n| `disabled?`     | `boolean`                    | `false`        | Disables every trigger                              |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| --------------- | ---------------------------- | -------------- | --------------------------------------------------- |\n| `as?` | `React.ElementType` | `'div'` | Render edilecek öğe türü |\n| `id?` | `string` | otomatik oluşturulur | Tetikleyici ve panel id'leri için temel id |\n| `value?` | `string` | `undefined` | Kontrollü açık öğe; `''` tüm panelleri kapatır |\n| `defaultValue?` | `string` | `''` | Kontrolsüz kullanımda başlangıçta açık olan öğe |\n| `openOn?` | `'hover' \\| 'click'` | `'hover'` | Üzerinde duran fare imlecinin bir paneli açıp açmayacağı |\n| `openDelay?` | `number` | `150` | Bir panel açılmadan önceki hover niyeti süresi (ms) |\n| `closeDelay?` | `number` | `300` | İmleç ayrıldıktan sonra panel kapanana kadar geçen ms |\n| `orientation?` | `'horizontal' \\| 'vertical'` | `'horizontal'` | Listenin ve ok tuşlarının yönü |\n| `disabled?` | `boolean` | `false` | Tüm tetikleyicileri devre dışı bırakır |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Olaylar {#events}"
+    },
+    "e923b17f0359": {
+      "source": "| Name             | Parameters      | Description                | When Triggered                                                   |\n| ---------------- | --------------- | -------------------------- | ---------------------------------------------------------------- |\n| `onValueChange?` | `value: string` | Reports the next open item | Trigger press or hover, Escape, outside press, focus out, a link |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ---------------- | --------------- | -------------------------- | ---------------------------------------------------------------- |\n| `onValueChange?` | `value: string` | Bir sonraki açık öğeyi bildirir | Tetikleyiciye basma veya hover, Escape, dışarıya basma, odak kaybı, bir bağlantı |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### HTML Öznitelikleri {#html-attributes}"
+    },
+    "f490a33dc508": {
+      "source": "| Attribute          | Value                    | Purpose                |\n| ------------------ | ------------------------ | ---------------------- |\n| `data-state`       | `open \\| closed`         | Whether any panel open |\n| `data-orientation` | `horizontal \\| vertical` | Mirrors `orientation`  |\n| `data-disabled`    | present when `disabled`  | Whole menu disabled    |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ------------------ | ------------------------ | ---------------------- |\n| `data-state` | `open \\| closed` | Herhangi bir panelin açık olup olmadığı |\n| `data-orientation` | `horizontal \\| vertical` | `orientation` değerini yansıtır |\n| `data-disabled` | `disabled` olduğunda bulunur | Menünün tamamı devre dışı |"
+    },
+    "bf85330cef1c": {
+      "source": "### MegaMenu.List {#megamenulist}",
+      "translation": "### MegaMenu.List {#megamenulist}"
+    },
+    "733f2456e108": {
+      "source": "A `<ul>`. Arrow keys, Home and End move focus between the top-level triggers and\nlinks, wrapping at the ends and skipping disabled ones. Emits\n`data-orientation`.",
+      "translation": "Bir `<ul>`. Ok tuşları, Home ve End odağı üst düzey tetikleyiciler ve\nbağlantılar arasında taşır; uçlarda başa sarar ve devre dışı olanları atlar.\n`data-orientation` üretir."
+    },
+    "d76b2cc7cad1": {
+      "source": "### MegaMenu.Item {#megamenuitem}",
+      "translation": "### MegaMenu.Item {#megamenuitem}"
+    },
+    "884d019df3eb": {
+      "source": "| Name        | Type                | Default | Description                 |\n| ----------- | ------------------- | ------- | --------------------------- |\n| `as?`       | `React.ElementType` | `'li'`  | Element type to render      |\n| `value`     | `string`            | —       | Unique value of the item    |\n| `disabled?` | `boolean`           | `false` | Disables the item's trigger |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | ------------------- | ------- | --------------------------- |\n| `as?` | `React.ElementType` | `'li'` | Render edilecek öğe türü |\n| `value` | `string` | — | Öğenin benzersiz değeri |\n| `disabled?` | `boolean` | `false` | Öğenin tetikleyicisini devre dışı bırakır |"
+    },
+    "1fc7bb287340": {
+      "source": "Emits `data-state` (`open` | `closed`).",
+      "translation": "`data-state` (`open` | `closed`) üretir."
+    },
+    "063f5d56fe38": {
+      "source": "### MegaMenu.Trigger {#megamenutrigger}",
+      "translation": "### MegaMenu.Trigger {#megamenutrigger}"
+    },
+    "db711a026e00": {
+      "source": "A `<button>`. Children may be a function of `{ isOpen }`.",
+      "translation": "Bir `<button>`. Children, `{ isOpen }` alan bir fonksiyon olabilir."
+    },
+    "488d4d420948": {
+      "source": "| Attribute       | Value            | Purpose                    |\n| --------------- | ---------------- | -------------------------- |\n| `aria-expanded` | `true \\| false`  | Whether its panel is open  |\n| `aria-controls` | panel id         | Set while the panel exists |\n| `data-state`    | `open \\| closed` | Whether its panel is open  |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| --------------- | ---------------- | -------------------------- |\n| `aria-expanded` | `true \\| false` | Panelinin açık olup olmadığı |\n| `aria-controls` | panel id'si | Panel var olduğu sürece ayarlanır |\n| `data-state` | `open \\| closed` | Panelinin açık olup olmadığı |"
+    },
+    "c15542d2e938": {
+      "source": "A consumer `onClick` / `onKeyDown` runs first; `event.preventDefault()` in it\nskips the default behavior.",
+      "translation": "Kullanıcının verdiği `onClick` / `onKeyDown` önce çalışır; bunun içinde çağrılan `event.preventDefault()`\nvarsayılan davranışı atlar."
+    },
+    "b61c189ce0cb": {
+      "source": "### MegaMenu.Content {#megamenucontent}",
+      "translation": "### MegaMenu.Content {#megamenucontent}"
+    },
+    "f9ba95fc16ba": {
+      "source": "The panel, rendered only while open. `forceMount` keeps it in the DOM (with\n`hidden`) while closed. Named by its trigger through `aria-labelledby`; emits\n`data-state`.",
+      "translation": "Yalnızca açıkken render edilen panel. `forceMount`, kapalıyken de paneli DOM'da\n(`hidden` ile) tutar. `aria-labelledby` aracılığıyla tetikleyicisiyle adlandırılır;\n`data-state` üretir."
+    },
+    "31ae026b18a1": {
+      "source": "### MegaMenu.Link {#megamenulink}",
+      "translation": "### MegaMenu.Link {#megamenulink}"
+    },
+    "62bdb01194e7": {
+      "source": "| Name        | Type                | Default | Description                                               |\n| ----------- | ------------------- | ------- | --------------------------------------------------------- |\n| `as?`       | `React.ElementType` | `'a'`   | Element type to render (e.g. a router `Link`)             |\n| `active?`   | `boolean`           | `false` | Sets `aria-current=\"page\"` (a passed `aria-current` wins) |\n| `disabled?` | `boolean`           | `false` | Drops `href` and sets `aria-disabled`                     |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | ------------------- | ------- | --------------------------------------------------------- |\n| `as?` | `React.ElementType` | `'a'` | Render edilecek öğe türü (ör. bir router `Link`) |\n| `active?` | `boolean` | `false` | `aria-current=\"page\"` ayarlar (verilen bir `aria-current` önceliklidir) |\n| `disabled?` | `boolean` | `false` | `href` değerini kaldırır ve `aria-disabled` ayarlar |"
+    },
+    "ed9a9c2469c8": {
+      "source": "Pressing it closes the open panel, and the collapsed menu of a surrounding\n`Header`. A consumer `onClick` runs first; `event.preventDefault()` in it keeps\nthem open. Emits `data-active` and `data-disabled`.",
+      "translation": "Basıldığında açık paneli ve çevreleyen bir `Header` varsa onun daraltılmış\nmenüsünü kapatır. Kullanıcının verdiği `onClick` önce çalışır; bunun içinde çağrılan `event.preventDefault()`\nbunları açık tutar. `data-active` ve `data-disabled` üretir."
+    },
+    "c574a93beefa": {
+      "source": "### MegaMenu.Tab {#megamenutab}",
+      "translation": "### MegaMenu.Tab {#megamenutab}"
+    },
+    "3083682147c2": {
+      "source": "A `Tabs.Trigger` for use inside a `Tabs` in a panel. A mouse pointer resting on\nit selects it, so categories switch on hover; keyboard and click work as in\n`Tabs`.",
+      "translation": "Bir panel içindeki `Tabs` içinde kullanılmak üzere bir `Tabs.Trigger`. Üzerinde duran\nfare imleci onu seçer, böylece kategoriler hover ile değişir; klavye ve tıklama\n`Tabs` içindeki gibi çalışır."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "3bdedaf8b993": {
+      "source": "| Key                     | Action                                                                        |\n| ----------------------- | ----------------------------------------------------------------------------- |\n| `Enter` / `Space`       | Toggles the trigger's panel                                                   |\n| `ArrowDown`             | Opens the panel and focuses its first link (horizontal); next item (vertical) |\n| `ArrowRight`            | Next item (horizontal); opens the panel (vertical)                            |\n| `ArrowLeft` / `ArrowUp` | Previous item (horizontal / vertical)                                         |\n| `Home` / `End`          | First / last item                                                             |\n| `Escape`                | Closes the open panel and focuses its trigger                                 |\n| `Tab`                   | Moves through triggers and the open panel's links; leaving the menu closes it |",
+      "translation": "| Tuş | Eylem |\n| ----------------------- | ----------------------------------------------------------------------------- |\n| `Enter` / `Space` | Tetikleyicinin panelini açar/kapatır |\n| `ArrowDown` | Paneli açar ve ilk bağlantısına odaklanır (yatay); sonraki öğe (dikey) |\n| `ArrowRight` | Sonraki öğe (yatay); paneli açar (dikey) |\n| `ArrowLeft` / `ArrowUp` | Önceki öğe (yatay / dikey) |\n| `Home` / `End` | İlk / son öğe |\n| `Escape` | Açık paneli kapatır ve tetikleyicisine odaklanır |\n| `Tab` | Tetikleyiciler ve açık panelin bağlantıları arasında gezinir; menüden çıkmak menüyü kapatır |"
+    }
+  }
+}

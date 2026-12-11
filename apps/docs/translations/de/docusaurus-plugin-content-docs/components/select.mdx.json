@@ -1,0 +1,117 @@
+{
+  "source": "docs/components/select.mdx",
+  "segments": {
+    "8598222918d3": {
+      "source": "Select",
+      "translation": "Select"
+    },
+    "9fa112597004": {
+      "source": "Accessible custom select with controlled / uncontrolled state, keyboard typeahead, and grouped options.",
+      "translation": "Barrierefreies, benutzerdefiniertes Select mit kontrolliertem / unkontrolliertem Zustand, Tastatur-Typeahead und gruppierten Optionen."
+    },
+    "0ce38e94efb7": {
+      "source": "# Select {#select}",
+      "translation": "# Select {#select}"
+    },
+    "10974ae3d876": {
+      "source": "`Select` is a fully-keyboard, accessible custom select. State (value, open\nstate, disabled, required) lives on the root; the trigger renders the collapsed\nbutton, and the content portals a positioned dropdown. Wrap `Select` in a\n`Field` to attach a label, helper text, or error message — the field-level state\ncascades into the trigger automatically.",
+      "translation": "`Select` ist ein vollständig per Tastatur bedienbares, barrierefreies benutzerdefiniertes Select. Der Zustand (Wert, Öffnungszustand,\ndeaktiviert, erforderlich) liegt an der Root; der Trigger rendert den eingeklappten\nButton, und der Inhalt rendert per Portal ein positioniertes Dropdown. Umschließen Sie `Select` mit einem\n`Field`, um ein Label, einen Hilfetext oder eine Fehlermeldung hinzuzufügen — der Zustand auf Field-Ebene\nwird automatisch an den Trigger weitergegeben."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "5a1bebe3b6a7": {
+      "source": "> `Select.Viewport` is optional — short lists can render items directly in\n> `Select.Content`. Wrap the items in a viewport when the list can grow long\n> enough to need a bounded, scrollable area; the panel itself no longer scrolls,\n> so a long list without a viewport will overflow.",
+      "translation": "> `Select.Viewport` ist optional — kurze Listen können Items direkt in\n> `Select.Content` rendern. Umschließen Sie die Items mit einem Viewport, wenn die Liste so lang werden kann,\n> dass sie einen begrenzten, scrollbaren Bereich benötigt; das Panel selbst scrollt nicht mehr,\n> sodass eine lange Liste ohne Viewport überläuft."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "db7ae5694df9": {
+      "source": "## Using with `Field` {#using-with-field}",
+      "translation": "## Verwendung mit `Field` {#using-with-field}"
+    },
+    "7a6e0c79dae7": {
+      "source": "`Field` is the generic ARIA wrapper. Setting `invalid`, `disabled`, `required`,\n`optional`, or `readOnly` on `Field` cascades into the nested `Select`, and\n`Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\ntrigger through shared IDs.",
+      "translation": "`Field` ist der generische ARIA-Wrapper. Das Setzen von `invalid`, `disabled`, `required`,\n`optional` oder `readOnly` an `Field` wird an das verschachtelte `Select` weitergegeben, und\n`Field.Label`, `Field.Description` und `Field.ErrorMessage` werden über gemeinsame IDs mit dem\nTrigger verknüpft."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "b86b1cebe26f": {
+      "source": "## Groups, Disabled Item {#groups-disabled-item}",
+      "translation": "## Gruppen, deaktiviertes Item {#groups-disabled-item}"
+    },
+    "d620da5f657e": {
+      "source": "## Scrollable options {#scrollable-options}",
+      "translation": "## Scrollbare Optionen {#scrollable-options}"
+    },
+    "d0579a19a973": {
+      "source": "Wrap the items in `Select.Viewport` to cap a long list and scroll within it. The\nviewport is the sole scroll container — the panel itself no longer scrolls — and\nit renders a slim branded scrollbar. Scrolling also works via wheel, trackpad,\nand keyboard, and typeahead / arrow navigation keep the highlighted option in\nview.",
+      "translation": "Umschließen Sie die Items mit `Select.Viewport`, um eine lange Liste zu begrenzen und darin zu scrollen. Der\nViewport ist der einzige Scroll-Container — das Panel selbst scrollt nicht mehr — und\ner rendert eine schmale Scrollbar im Markendesign. Scrollen funktioniert auch per Mausrad, Trackpad\nund Tastatur, und Typeahead / Pfeilnavigation halten die hervorgehobene Option im\nsichtbaren Bereich."
+    },
+    "5edf04b6d75d": {
+      "source": "## Searching {#searching}",
+      "translation": "## Suchen {#searching}"
+    },
+    "230dd7886704": {
+      "source": "Put a `Select.Search` above the viewport to filter a long list. The field takes\nfocus when the list opens; arrows, <kbd>Enter</kbd> and <kbd>Esc</kbd> still\ndrive the list, while characters, <kbd>Space</kbd>, <kbd>Home</kbd> and\n<kbd>End</kbd> edit the text. The search does not filter by itself — render only\nthe items that match its `value`, and a `Select.Empty` when none do. The query\nresets when the list closes, and the trigger keeps showing a selected value even\nwhile the query hides it.",
+      "translation": "Setzen Sie ein `Select.Search` über den Viewport, um eine lange Liste zu filtern. Das Feld erhält den Fokus, wenn sich die Liste öffnet; Pfeiltasten, <kbd>Enter</kbd> und <kbd>Esc</kbd> steuern weiterhin die Liste, während Zeichen, <kbd>Space</kbd>, <kbd>Home</kbd> und <kbd>End</kbd> den Text bearbeiten. Die Suche filtert nicht selbst – rendern Sie nur die Einträge, die zu ihrem `value` passen, und ein `Select.Empty`, wenn keiner passt. Die Suchanfrage wird beim Schließen der Liste zurückgesetzt, und der Trigger zeigt einen ausgewählten Wert weiterhin an, auch wenn die Suchanfrage ihn ausblendet."
+    },
+    "bf30387dad8b": {
+      "source": "With a search present, `Select.Viewport` becomes the listbox (a listbox may not\nhold a text field), so the items must sit inside one.",
+      "translation": "Ist eine Suche vorhanden, wird `Select.Viewport` zur Listbox (eine Listbox darf kein\nTextfeld enthalten), daher müssen sich die Items darin befinden."
+    },
+    "be4ba985929d": {
+      "source": "## Arrow {#arrow}",
+      "translation": "## Pfeil {#arrow}"
+    },
+    "dfa861c8bce4": {
+      "source": "Drop `Select.Arrow` inside `Select.Content` — as a sibling of `Select.Viewport`\n— to render a small pointer from the panel toward the trigger. Spar's Floating\nUI middleware positions and rotates it automatically, and its fill matches the\npanel surface. Keep it outside the viewport so the scroll region never clips it.",
+      "translation": "Platzieren Sie `Select.Arrow` innerhalb von `Select.Content` — als Geschwister von `Select.Viewport` —,\num einen kleinen Zeiger vom Panel zum Trigger zu rendern. Die Floating-UI-Middleware von Spar\npositioniert und dreht ihn automatisch, und seine Füllung entspricht der\nPanel-Oberfläche. Lassen Sie ihn außerhalb des Viewports, damit der Scrollbereich ihn nie abschneidet."
+    },
+    "f3152bb9c287": {
+      "source": "## Indicator {#indicator}",
+      "translation": "## Indikator {#indicator}"
+    },
+    "4d38434a27f4": {
+      "source": "`Select.Trigger` renders a disclosure chevron at its trailing edge by default —\nit flips direction (and switches to the primary color) with the open state, the\nsame visual language as [`Accordion.Indicator`](/docs/components/accordion).\nPass the `indicator` prop to customize it: a node for a custom static icon, a\nrender function `({ isOpen }) => …` to swap icons by open state, or `false` to\nhide it.",
+      "translation": "`Select.Trigger` rendert standardmäßig ein Aufklapp-Chevron an seinem hinteren Rand —\nes kehrt seine Richtung mit dem Öffnungszustand um (und wechselt zur Primärfarbe), in\nderselben visuellen Sprache wie [`Accordion.Indicator`](/docs/components/accordion).\nÜbergeben Sie das Prop `indicator`, um es anzupassen: einen Knoten für ein eigenes statisches Icon, eine\nRender-Funktion `({ isOpen }) => …`, um Icons je nach Öffnungszustand zu wechseln, oder `false`, um\nes auszublenden."
+    },
+    "58c11ae02253": {
+      "source": "For full layout control, drive the trigger's render-prop `children`. A\nrender-function `children` opts the trigger out of its built-in indicator and\nvalue wrapper entirely — you own every node, so place a standalone\n`<Select.Indicator />` wherever you need it. Its `children` accept the same\nnode-or-render-function form, so you can swap the glyph by `isOpen` without\nreaching for a hook.",
+      "translation": "Für volle Kontrolle über das Layout verwenden Sie die Render-Prop-`children` des Triggers. Eine\nRender-Funktion als `children` deaktiviert den eingebauten Indikator und den\nWert-Wrapper des Triggers vollständig — Sie verantworten jeden Knoten selbst, platzieren Sie also ein eigenständiges\n`<Select.Indicator />` dort, wo Sie es benötigen. Seine `children` akzeptieren dieselbe\nForm aus Knoten oder Render-Funktion, sodass Sie das Symbol je nach `isOpen` wechseln können, ohne\nauf einen Hook zurückzugreifen."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrolliert {#controlled}"
+    },
+    "bf2c49c763dd": {
+      "source": "## Invalid State {#invalid-state}",
+      "translation": "## Ungültiger Zustand {#invalid-state}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "7dace92aafdf": {
+      "source": "- `Select.Trigger` renders a button with `role=\"combobox\"`,\n  `aria-haspopup=\"listbox\"`, and `aria-expanded`.\n- `Select.Content` is a `role=\"listbox\"` portalled to `document.body` by default\n  and positioned with Floating UI.\n- The trigger displays the selected item's `label` (or the configured\n  `placeholder`) and exposes that as its accessible name; when nested in a\n  `Field` it also gets `aria-labelledby` pointing at the Field label.",
+      "translation": "- `Select.Trigger` rendert einen Button mit `role=\"combobox\"`,\n  `aria-haspopup=\"listbox\"` und `aria-expanded`.\n- `Select.Content` ist eine `role=\"listbox\"`, die standardmäßig per Portal in `document.body` gerendert\n  und mit Floating UI positioniert wird.\n- Der Trigger zeigt das `label` des ausgewählten Items (oder den konfigurierten\n  `placeholder`) an und stellt dies als seinen zugänglichen Namen bereit; innerhalb eines\n  `Field` erhält er zudem `aria-labelledby` mit Verweis auf das Field-Label."
+    },
+    "241af2a93524": {
+      "source": "| Key                                 | Behavior                                                     |\n| ----------------------------------- | ------------------------------------------------------------ |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Open the dropdown or select the highlighted item.            |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Open the dropdown / move highlight to next or previous item. |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | Move highlight to the first / last item.                     |\n| <kbd>Esc</kbd>                      | Close the dropdown without changing selection.               |\n| typing characters                   | Typeahead — jumps to the first matching item.                |",
+      "translation": "| Taste                               | Verhalten                                                    |\n| ----------------------------------- | ------------------------------------------------------------ |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Dropdown öffnen oder das hervorgehobene Item auswählen.      |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Dropdown öffnen / Hervorhebung zum nächsten oder vorherigen Item verschieben. |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | Hervorhebung zum ersten / letzten Item verschieben.          |\n| <kbd>Esc</kbd>                      | Dropdown schließen, ohne die Auswahl zu ändern.              |\n| Zeichen eingeben                    | Typeahead — springt zum ersten passenden Item.               |"
+    },
+    "46e1b4adaef1": {
+      "source": "With a `Select.Search`, the field is the combobox (`aria-controls` the viewport,\nwhich is the listbox, and `aria-activedescendant` the highlighted option):\ntyping edits the query instead of running typeahead, and <kbd>Space</kbd>,\n<kbd>Home</kbd> and <kbd>End</kbd> stay in the field.",
+      "translation": "Mit einem `Select.Search` ist das Feld die Combobox (`aria-controls` zeigt auf den Viewport, der die Listbox ist, und `aria-activedescendant` auf die hervorgehobene Option): Tippen bearbeitet die Suchanfrage, statt die Typeahead-Suche auszulösen, und <kbd>Space</kbd>, <kbd>Home</kbd> und <kbd>End</kbd> bleiben im Feld."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

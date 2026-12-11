@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/header.mdx",
+  "segments": {
+    "31341c6f0c7a": {
+      "source": "Header",
+      "translation": "Header"
+    },
+    "7d9a68c48f3c": {
+      "source": "The top app bar — brand, navigation links, search and actions in a banner landmark, with a navigation menu that collapses behind a toggle on narrow screens.",
+      "translation": "شريط التطبيق العلوي — العلامة التجارية وروابط التنقل والبحث والإجراءات داخل معلم banner، مع قائمة تنقل تنطوي خلف زر تبديل على الشاشات الضيقة."
+    },
+    "8a8f70df74f1": {
+      "source": "# Header {#header}",
+      "translation": "# Header {#header}"
+    },
+    "fcc002cd3824": {
+      "source": "`Header` is the top app bar: a `<header>` banner landmark holding the brand, the\nmain navigation, a search field and icon actions. Behavior — the navigation\nmenu's open state, `aria-current`, `aria-expanded` and Escape — comes from the\nheadless Spar `Header` primitive; the look follows the Takeoff design.",
+      "translation": "`Header` هو شريط التطبيق العلوي: معلم banner من نوع `<header>` يضم العلامة التجارية،\nوالتنقل الرئيسي، وحقل بحث، وإجراءات بأيقونات. أما السلوك — حالة فتح قائمة\nالتنقل، و`aria-current`، و`aria-expanded`، وEscape — فيأتي من\nالعنصر الأساسي عديم الواجهة `Header` في Spar؛ ويتبع المظهر تصميم Takeoff."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "30388cf2bc76": {
+      "source": "Search, menus and the avatar are the library's own components placed in\n`Header.Actions`: an `Input`, a `Dropdown` or `Popover` whose trigger is\n`Header.Action` (`<Dropdown.Trigger as={Header.Action}>`), an `Avatar`.",
+      "translation": "البحث والقوائم والصورة الرمزية هي مكوّنات المكتبة نفسها موضوعة في\n`Header.Actions`: `Input`، و`Dropdown` أو `Popover` تكون أداة تشغيله\n`Header.Action` (`<Dropdown.Trigger as={Header.Action}>`)، و`Avatar`."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "3e217d566349": {
+      "source": "`size` sets the bar height (`small` 56px, `base` 64px, `large` 72px), the link\npadding and the action size.",
+      "translation": "تحدد `size` ارتفاع الشريط (`small` 56px، `base` 64px، `large` 72px)، وحشو\nالروابط، وحجم الإجراءات."
+    },
+    "325e60010fcb": {
+      "source": "## Distributed layout and the sub bar {#distributed-layout-and-the-sub-bar}",
+      "translation": "## التخطيط الموزّع والشريط الفرعي {#distributed-layout-and-the-sub-bar}"
+    },
+    "1f83caf52742": {
+      "source": "`type=\"distributed\"` centres the bar's middle child between the brand and the\nactions — the navigation, or a search field. `Header.SubBar` adds a light second\nrow; pill links (`variant=\"pill\"`) suit it.",
+      "translation": "يضع `type=\"distributed\"` العنصر الابن الأوسط للشريط في المنتصف بين العلامة التجارية\nوالإجراءات — سواء كان التنقل أو حقل بحث. يضيف `Header.SubBar` صفًا ثانيًا\nفاتحًا؛ وتناسبه روابط الحبة (`variant=\"pill\"`)."
+    },
+    "27593a8422dd": {
+      "source": "## Top bar {#top-bar}",
+      "translation": "## الشريط العلوي {#top-bar}"
+    },
+    "fc9ff22acd78": {
+      "source": "`Header.TopBar` is a dark utility row above the main bar; actions inside it turn\nlight. A link can carry an `endContent` chevron when it opens a menu.",
+      "translation": "`Header.TopBar` صف أدوات داكن فوق الشريط الرئيسي؛ وتصبح الإجراءات داخله\nفاتحة. يمكن أن يحمل الرابط سهمًا `endContent` عندما يفتح قائمة."
+    },
+    "353091a2b623": {
+      "source": "## Responsive navigation {#responsive-navigation}",
+      "translation": "## التنقل المتجاوب {#responsive-navigation}"
+    },
+    "e3aaa27f4874": {
+      "source": "The header measures its own width. Below 1248px the main bar's `Header.Nav`\ncollapses and `Header.MenuToggle` appears; the toggle opens the links as a panel\nunder the bar. Pressing a link or <kbd>Escape</kbd> closes it. Place the toggle\nwhere the design wants it — before the brand, or after the actions.",
+      "translation": "تقيس الترويسة عرضها بنفسها. دون 1248px ينطوي `Header.Nav` في الشريط الرئيسي\nويظهر `Header.MenuToggle`؛ ويفتح زر التبديل الروابط كلوحة\nأسفل الشريط. يؤدي الضغط على رابط أو على <kbd>Escape</kbd> إلى إغلاقها. ضع زر التبديل\nحيث يريده التصميم — قبل العلامة التجارية، أو بعد الإجراءات."
+    },
+    "8c6f86a91542": {
+      "source": "`open` / `onOpenChange` control the menu. A layout whose toggle drives a sidebar\ninstead passes the sidebar's id as `aria-controls` on `Header.MenuToggle` and\nreads `open`.",
+      "translation": "تتحكم `open` / `onOpenChange` في القائمة. أما التخطيط الذي يتحكم فيه زر التبديل بشريط جانبي\nبدلًا من ذلك فيمرّر معرّف الشريط الجانبي كـ `aria-controls` على `Header.MenuToggle`\nويقرأ `open`."
+    },
+    "956b1bd19236": {
+      "source": "## Layout hooks {#layout-hooks}",
+      "translation": "## خطافات التخطيط {#layout-hooks}"
+    },
+    "e4e5b7fc4cb5": {
+      "source": "`sticky` keeps the header at the top of its scroll container. The bar height is\npublished on the root as the `--tk-header-bar-height` custom property for\nlayouts that offset content under a sticky header.",
+      "translation": "تُبقي `sticky` الترويسة في أعلى حاوية التمرير الخاصة بها. يُنشَر ارتفاع الشريط\nعلى الجذر كخاصية مخصصة `--tk-header-bar-height` للتخطيطات\nالتي تزيح المحتوى أسفل ترويسة ثابتة."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "479933581f24": {
+      "source": "- The root is a `<header>`: the page's banner landmark when it is not inside an\n  `<article>`, `<aside>`, `<main>`, `<nav>` or `<section>`.\n- `Header.Nav` is a `<nav>` named \"Main\" by default. Give every nav its own\n  `aria-label` when the header has more than one.\n- `active` on `Header.NavLink` sets `aria-current=\"page\"`.\n- `Header.MenuToggle` is named \"Menu\" by default and reports the menu state with\n  `aria-expanded`; `aria-controls` points at the nav.\n- <kbd>Escape</kbd> inside the header closes the open menu and returns focus to\n  the toggle. Escape inside a dropdown or popover opened from the header closes\n  only that popup.\n- `Header.Action` is icon-only: give it an `aria-label`, and say in it what the\n  `indicator` dot means (\"Notifications, 3 unread\").",
+      "translation": "- الجذر عنصر `<header>`: وهو معلم banner للصفحة عندما لا يكون داخل\n  `<article>` أو `<aside>` أو `<main>` أو `<nav>` أو `<section>`.\n- `Header.Nav` عنصر `<nav>` يُسمّى \"Main\" افتراضيًا. أعطِ كل nav\n  `aria-label` خاصًا به عندما تحتوي الترويسة على أكثر من واحد.\n- تضبط `active` على `Header.NavLink` القيمة `aria-current=\"page\"`.\n- يُسمّى `Header.MenuToggle` \"Menu\" افتراضيًا ويُبلغ عن حالة القائمة عبر\n  `aria-expanded`؛ ويشير `aria-controls` إلى الـ nav.\n- يغلق <kbd>Escape</kbd> داخل الترويسة القائمة المفتوحة ويعيد التركيز إلى\n  زر التبديل. أما Escape داخل قائمة منسدلة أو popover مفتوحة من الترويسة فيغلق\n  تلك النافذة المنبثقة فقط.\n- `Header.Action` بأيقونة فقط: أعطه `aria-label`، واذكر فيه ما تعنيه\n  نقطة `indicator` (\"Notifications, 3 unread\")."
+    },
+    "0c1791045019": {
+      "source": "| Key               | Action                                   |\n| ----------------- | ---------------------------------------- |\n| `Tab`             | Moves through the links and actions      |\n| `Enter` / `Space` | Activates a link, action or the toggle   |\n| `Escape`          | Closes the open menu, focuses the toggle |",
+      "translation": "| المفتاح | الإجراء |\n| ----------------- | ---------------------------------------- |\n| `Tab` | ينتقل عبر الروابط والإجراءات |\n| `Enter` / `Space` | يفعّل رابطًا أو إجراءً أو زر التبديل |\n| `Escape` | يغلق القائمة المفتوحة ويركّز على زر التبديل |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

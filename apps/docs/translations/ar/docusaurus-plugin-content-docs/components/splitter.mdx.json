@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/splitter.mdx",
+  "segments": {
+    "3c9a6d76f1ce": {
+      "source": "Splitter",
+      "translation": "Splitter"
+    },
+    "e2161c45c93f": {
+      "source": "Resizable panels separated by drag handles, side by side or stacked, with min / max sizes, collapsible panels and keyboard support.",
+      "translation": "لوحات قابلة لتغيير الحجم تفصل بينها مقابض سحب، متجاورة أو متراصّة، مع أحجام دنيا / قصوى، ولوحات قابلة للطي، ودعم للوحة المفاتيح."
+    },
+    "07326e777822": {
+      "source": "# Splitter {#splitter}",
+      "translation": "# Splitter {#splitter}"
+    },
+    "a33b85d6110a": {
+      "source": "`Splitter` lays out panels side by side or stacked, with a drag handle between\neach pair. Dragging a handle, or moving it with the keyboard, resizes the two\npanels next to it. Panels can have a minimum and a maximum size, and a\ncollapsible panel can be folded away entirely.",
+      "translation": "يرتّب `Splitter` اللوحات متجاورة أو متراصّة، مع مقبض سحب بين\nكل لوحتين. يؤدي سحب المقبض، أو تحريكه بلوحة المفاتيح، إلى تغيير حجم اللوحتين\nالمجاورتين له. ويمكن أن يكون للوحات حجم أدنى وحجم أقصى، ويمكن طي\nاللوحة القابلة للطي بالكامل."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "066dd76d1c98": {
+      "source": "Sizes are percentages of the splitter, one per panel, summing to 100. Give the\nsplitter a size: it fills its container (`width` and `height` `100%`), so a\nvertical splitter needs a parent with a height.",
+      "translation": "الأحجام نسب مئوية من المقسِّم، واحدة لكل لوحة، ومجموعها 100. امنح\nالمقسِّم حجمًا: فهو يملأ حاويته (`width` و`height` بقيمة `100%`)، لذا يحتاج\nالمقسِّم العمودي إلى عنصر أب ذي ارتفاع."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## الاتجاه {#orientation}"
+    },
+    "83752c5d590b": {
+      "source": "`orientation=\"horizontal\"` (the default) places the panels side by side with\nvertical handles; `orientation=\"vertical\"` stacks them with horizontal handles.\nIn the Figma library these are the _vertical_ and _horizontal_ splitters, named\nafter the line.",
+      "translation": "يضع `orientation=\"horizontal\"` (الافتراضي) اللوحات متجاورة مع\nمقابض عمودية؛ ويرصّها `orientation=\"vertical\"` فوق بعضها مع مقابض أفقية.\nوفي مكتبة Figma تُسمّى هذه المقسِّمات _العمودية_ و_الأفقية_، نسبةً\nإلى الخط."
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## النوع {#type}"
+    },
+    "9e6c6d46109c": {
+      "source": "`type` sets the look of every handle: `basic` (the default) is a 2px line with a\nshort marker; `divided` is a 1px line with a pill that shows a grip on hover and\nwhile dragging. Hover a handle, and drag it, to see its states.",
+      "translation": "يضبط `type` مظهر كل مقبض: `basic` (الافتراضي) خط بسُمك 2px مع\nعلامة قصيرة؛ و`divided` خط بسُمك 1px مع كبسولة تُظهر مقبض إمساك عند التمرير بالمؤشر\nوأثناء السحب. مرّر المؤشر فوق مقبض واسحبه لرؤية حالاته."
+    },
+    "f50e6f848603": {
+      "source": "## Sizes and limits {#sizes-and-limits}",
+      "translation": "## الأحجام والحدود {#sizes-and-limits}"
+    },
+    "e55c027fd037": {
+      "source": "`defaultSizes` sets the starting sizes; panels share the space equally without\nit. `minSize` and `maxSize` on a panel (percentages, default `0` and `100`) stop\na handle from moving past them. A list that does not have one valid size per\npanel is ignored, and the panels share the space equally.",
+      "translation": "يضبط `defaultSizes` أحجام البداية؛ وبدونه تتقاسم اللوحات المساحة بالتساوي. ويمنع\n`minSize` و`maxSize` على اللوحة (نسب مئوية، الافتراضي `0` و`100`)\nالمقبض من تجاوزهما. وتُتجاهل القائمة التي لا تحتوي على حجم صالح واحد لكل\nلوحة، وتتقاسم اللوحات المساحة بالتساوي."
+    },
+    "d2593fb3f5de": {
+      "source": "## Collapsible panels {#collapsible-panels}",
+      "translation": "## اللوحات القابلة للطي {#collapsible-panels}"
+    },
+    "0c4ac0e669ce": {
+      "source": "A `collapsible` panel can shrink to 0: drag the handle past half its `minSize`,\npress <kbd>Enter</kbd>, <kbd>Home</kbd> or <kbd>End</kbd> on the handle, or use\nthe chevron buttons that appear beside the line. Expanding brings the panel back\nto the size it had before. A collapsed panel carries `data-collapsed`.",
+      "translation": "يمكن للوحة `collapsible` أن تتقلص إلى 0: اسحب المقبض إلى ما بعد نصف `minSize` الخاص بها،\nأو اضغط <kbd>Enter</kbd> أو <kbd>Home</kbd> أو <kbd>End</kbd> على المقبض، أو استخدم\nأزرار الأسهم التي تظهر بجانب الخط. ويُعيد التوسيع اللوحة إلى\nالحجم الذي كانت عليه من قبل. وتحمل اللوحة المطويّة `data-collapsed`."
+    },
+    "3cab575aac7a": {
+      "source": "## Nested and disabled {#nested-and-disabled}",
+      "translation": "## التداخل والتعطيل {#nested-and-disabled}"
+    },
+    "01127b96d10d": {
+      "source": "A splitter inside a panel splits it again along the other axis. `disabled` on a\n`Splitter.Handle` (or on the root, for every handle) keeps its panels at a fixed\nsize; here the stacked sections cannot be resized.",
+      "translation": "المقسِّم داخل لوحة يقسمها مرة أخرى على المحور الآخر. ويُبقي `disabled` على\n`Splitter.Handle` (أو على العنصر الجذر، لكل المقابض) لوحاته بحجم\nثابت؛ وهنا لا يمكن تغيير حجم الأقسام المتراصّة."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## الوضع المتحكَّم به {#controlled}"
+    },
+    "4548cd97c199": {
+      "source": "`sizes` / `onSizesChange` are a controlled pair. `onSizesChange` fires on every\npointer move while dragging, on every key press and on every collapse button\npress, with one size per panel.",
+      "translation": "`sizes` / `onSizesChange` زوج للتحكم. ويُطلَق `onSizesChange` عند كل حركة\nللمؤشر أثناء السحب، وعند كل ضغطة مفتاح، وعند كل ضغطة على زر الطي،\nمع حجم واحد لكل لوحة."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## التسميات {#labels}"
+    },
+    "42ab13903c86": {
+      "source": "`labels` names every handle's separator and the collapse buttons, merged per key\nover provider `defaultProps.labels`. `aria-label` on a `Splitter.Handle` wins\nover `labels.handle`, for example to name the panel it resizes.",
+      "translation": "تُسمّي `labels` فاصل كل مقبض وأزرار الطي، وتُدمج لكل مفتاح على حدة\nمتقدّمةً على `defaultProps.labels` في المزوّد. وتكون الأولوية لـ `aria-label` على `Splitter.Handle`\nعلى `labels.handle`، مثلًا لتسمية اللوحة التي يغيّر حجمها."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "4018d04c9556": {
+      "source": "- Each handle holds a focusable `role=\"separator\"` (the WAI-ARIA window splitter\n  pattern) named by `labels.handle` (`\"Resize panels\"`).\n- `aria-valuenow` is the previous panel's size in percent, `aria-valuemin` /\n  `aria-valuemax` how far the handle can move it (0 when the panel can\n  collapse), and `aria-controls` points at the previous panel.\n  `aria-orientation` is `vertical` for side-by-side panels.\n- <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> (side by side) or\n  <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd> (stacked) move the handle 10%; the\n  left and right keys flip in a right-to-left layout.\n- <kbd>Home</kbd> / <kbd>End</kbd> move it to its minimum / maximum, collapsing\n  a collapsible panel.\n- <kbd>Enter</kbd> collapses the previous panel, or restores it, when it is\n  collapsible (otherwise the next panel).\n- The collapse buttons are named by `labels` and stay out of the tab order,\n  since the keys above do the same.\n- A disabled handle is not focusable and carries `aria-disabled=\"true\"`.",
+      "translation": "- يحتوي كل مقبض على `role=\"separator\"` قابل للتركيز (نمط مقسِّم النوافذ في WAI-ARIA)\n  يُسمّى عبر `labels.handle` (`\"Resize panels\"`).\n- `aria-valuenow` هو حجم اللوحة السابقة بالنسبة المئوية، و`aria-valuemin` /\n  `aria-valuemax` مدى ما يمكن للمقبض تحريكه (0 عندما تكون اللوحة قابلة\n  للطي)، ويشير `aria-controls` إلى اللوحة السابقة.\n  وتكون `aria-orientation` بقيمة `vertical` للوحات المتجاورة.\n- ينقل <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> (للوحات المتجاورة) أو\n  <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd> (للوحات المتراصّة) المقبض بمقدار 10%؛ ويتبادل\n  مفتاحا اليسار واليمين دوريهما في التخطيط من اليمين إلى اليسار (RTL).\n- ينقله <kbd>Home</kbd> / <kbd>End</kbd> إلى حده الأدنى / الأقصى، مع طي\n  اللوحة القابلة للطي.\n- يطوي <kbd>Enter</kbd> اللوحة السابقة، أو يستعيدها، عندما تكون\n  قابلة للطي (وإلا فاللوحة التالية).\n- تُسمّى أزرار الطي عبر `labels` وتبقى خارج ترتيب التنقل بالمفتاح Tab،\n  لأن المفاتيح المذكورة أعلاه تؤدي الوظيفة نفسها.\n- المقبض المعطّل غير قابل للتركيز ويحمل `aria-disabled=\"true\"`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    }
+  }
+}

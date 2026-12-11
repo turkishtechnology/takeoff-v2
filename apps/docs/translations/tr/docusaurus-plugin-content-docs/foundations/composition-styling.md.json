@@ -1,0 +1,105 @@
+{
+  "source": "docs/foundations/composition-styling.md",
+  "segments": {
+    "8c34f4a29e35": {
+      "source": "Composition & Styling",
+      "translation": "Kompozisyon ve Stil"
+    },
+    "e2bc5e5805cb": {
+      "source": "Understand compound component anatomy, slots, classes, and stable data attributes.",
+      "translation": "Bileşik komponent anatomisini, slot'ları, sınıfları ve kararlı data niteliklerini anlayın."
+    },
+    "c31d0b52f2fe": {
+      "source": "Composition & styling",
+      "translation": "Kompozisyon ve stil"
+    },
+    "b81f8f515f29": {
+      "source": "# Composition & Styling {#composition--styling}",
+      "translation": "# Kompozisyon ve Stil {#composition--styling}"
+    },
+    "de5b8ee479ef": {
+      "source": "Takeoff Spar uses compound components when a UI surface has meaningful parts.\nThe parent owns shared state and behavior; child parts preserve semantic DOM,\naccessibility relationships, and stable styling hooks.",
+      "translation": "Takeoff Spar, bir arayüz yüzeyinin anlamlı parçaları olduğunda bileşik\nkomponentler kullanır. Üst komponent ortak durumu ve davranışı yönetir; alt\nparçalar anlamsal DOM'u, erişilebilirlik ilişkilerini ve kararlı stil kancalarını korur."
+    },
+    "82f2cf770188": {
+      "source": "## Compose the documented anatomy {#compose-the-documented-anatomy}",
+      "translation": "## Belgelenen anatomiyi oluşturun {#compose-the-documented-anatomy}"
+    },
+    "adde6749632f": {
+      "source": "This is intentionally more explicit than a single component with many shortcut\nprops. You control composition and placement without rebuilding keyboard or\naccessibility behavior.",
+      "translation": "Bu, çok sayıda kısayol prop'una sahip tek bir komponentten bilerek daha açıktır.\nKlavye veya erişilebilirlik davranışını yeniden oluşturmadan kompozisyonu ve\nyerleşimi siz kontrol edersiniz."
+    },
+    "36d6250c639c": {
+      "source": "## Customization layers {#customization-layers}",
+      "translation": "## Özelleştirme katmanları {#customization-layers}"
+    },
+    "4678aba1e18e": {
+      "source": "Every DOM-rendering public part can expose these layers:",
+      "translation": "DOM oluşturan her herkese açık parça şu katmanları sunabilir:"
+    },
+    "0900df45341a": {
+      "source": "- `className` appends a class to the part's root slot.\n- `classNames` appends classes by named slot.\n- `slotProps` supplies HTML attributes by named slot.\n- Provider `components` entries set shared defaults and slot customization.",
+      "translation": "- `className`, parçanın kök slot'una bir sınıf ekler.\n- `classNames`, adlandırılmış slot'a göre sınıflar ekler.\n- `slotProps`, adlandırılmış slot'a göre HTML nitelikleri sağlar.\n- Sağlayıcının `components` girdileri ortak varsayılanları ve slot özelleştirmesini ayarlar."
+    },
+    "29787f00d759": {
+      "source": "Available slot names differ by component part. Use the API table on each\ncomponent page rather than guessing a slot name.",
+      "translation": "Kullanılabilir slot adları komponent parçasına göre değişir. Bir slot adını\ntahmin etmek yerine her komponent sayfasındaki API tablosunu kullanın."
+    },
+    "8859a27eac3b": {
+      "source": "## Stable selectors {#stable-selectors}",
+      "translation": "## Kararlı seçiciler {#stable-selectors}"
+    },
+    "b69a66648848": {
+      "source": "The wrappers preserve two selector families:",
+      "translation": "Sarmalayıcılar iki seçici ailesini korur:"
+    },
+    "5a98cf8d7758": {
+      "source": "- Canonical `tk-*` classes connect components to Takeoff token recipes.\n- `data-slot` identifies the rendered part, such as `root`, `indicator`, or\n  `icon`.",
+      "translation": "- Standart `tk-*` sınıfları komponentleri Takeoff token tariflerine bağlar.\n- `data-slot`, `root`, `indicator` veya `icon` gibi oluşturulan parçayı\n  tanımlar."
+    },
+    "3c650138e873": {
+      "source": "Components also expose documented state attributes such as `data-size`,\n`data-variant`, `data-disabled`, or `data-invalid` where applicable.",
+      "translation": "Komponentler ayrıca uygun olduğu yerlerde `data-size`, `data-variant`,\n`data-disabled` veya `data-invalid` gibi belgelenmiş durum niteliklerini sunar."
+    },
+    "0c5706eae7a6": {
+      "source": "Only rely on attributes listed in the component's **Data attributes** table.\nInternal DOM structure is not a public styling contract.",
+      "translation": "Yalnızca komponentin **Data nitelikleri** tablosunda listelenen niteliklere\ngüvenin. İç DOM yapısı herkese açık bir stil sözleşmesi değildir."
+    },
+    "0d25bba755d8": {
+      "source": "## Precedence rules {#precedence-rules}",
+      "translation": "## Öncelik kuralları {#precedence-rules}"
+    },
+    "17fb4942b312": {
+      "source": "Component props resolve from lowest to highest priority:",
+      "translation": "Komponent prop'ları en düşük öncelikten en yükseğe doğru çözümlenir:"
+    },
+    "8304bc815a63": {
+      "source": "1. Library-authored defaults\n2. Provider `components` defaults\n3. Instance props",
+      "translation": "1. Kütüphanenin tanımladığı varsayılanlar\n2. Sağlayıcının `components` varsayılanları\n3. Örnek prop'ları"
+    },
+    "d9cabf0bffb5": {
+      "source": "Classes are concatenated rather than replaced: canonical class, provider class,\nthen instance class. `slotProps` are shallow-merged, while canonical wrapper\nattributes such as `data-slot` and component-owned state hooks remain\nauthoritative.",
+      "translation": "Sınıflar değiştirilmez, birleştirilir: standart sınıf, sağlayıcı sınıfı, ardından\nörnek sınıfı. `slotProps` yüzeysel olarak birleştirilir; `data-slot` gibi\nstandart sarmalayıcı nitelikleri ve komponentin yönettiği durum kancaları ise\nbelirleyici olmaya devam eder."
+    },
+    "b1179c98758a": {
+      "source": "Provider `slotProps` sit below the instance too: an attribute the instance sets\ndirectly wins, and a provider `style` merges key by key under the instance\n`style`.",
+      "translation": "Sağlayıcının `slotProps` değerleri de örneğin altında kalır: örneğin doğrudan\nayarladığı bir nitelik önceliklidir ve sağlayıcının `style` değeri, örneğin\n`style` değerinin altında anahtar bazında birleştirilir."
+    },
+    "d3b62ce4d396": {
+      "source": "## Preserve accessibility behavior {#preserve-accessibility-behavior}",
+      "translation": "## Erişilebilirlik davranışını koruyun {#preserve-accessibility-behavior}"
+    },
+    "4cc1e9637ce3": {
+      "source": "Compound parts are not decorative wrappers. Triggers, labels, content panels,\nand portal surfaces establish keyboard and ARIA relationships. Keep the\ndocumented parts in place, provide visible labels, and use consumer-supplied\nicons as decorative content unless they carry meaning not present in text.",
+      "translation": "Bileşik parçalar dekoratif sarmalayıcılar değildir. Tetikleyiciler, label'lar,\niçerik panelleri ve portal yüzeyleri klavye ve ARIA ilişkilerini kurar.\nBelgelenen parçaları yerinde tutun, görünür etiketler sağlayın ve kullanıcı\ntarafından sağlanan ikonları, metinde bulunmayan bir anlam taşımadıkları sürece\ndekoratif içerik olarak kullanın."
+    },
+    "26559942744e": {
+      "source": "Component pages describe their specific keyboard model and labeling requirements\nunder **Accessibility & Keyboard**.",
+      "translation": "Komponent sayfaları kendi klavye modellerini ve etiketleme gereksinimlerini\n**Erişilebilirlik ve Klavye** başlığı altında açıklar."
+    },
+    "a595078f038f": {
+      "source": "See [Theming & tokens](./theming) for color mode, token bundles, and shared\nprovider defaults.",
+      "translation": "Renk modu, token paketleri ve ortak sağlayıcı varsayılanları için\n[Tema ve token'lar](./theming) sayfasına bakın."
+    }
+  }
+}

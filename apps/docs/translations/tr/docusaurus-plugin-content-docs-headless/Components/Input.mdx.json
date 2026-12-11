@@ -1,0 +1,181 @@
+{
+  "source": "headless/Components/Input.mdx",
+  "segments": {
+    "b568d47f2e24": {
+      "source": "Input",
+      "translation": "Input"
+    },
+    "d758d85b98cf": {
+      "source": "A headless input component with compound pattern support, full accessibility features, and validation states for building custom form inputs without styling opinions.",
+      "translation": "Stil dayatmadan özel form girdileri oluşturmak için bileşik (compound) desen desteği, tam erişilebilirlik özellikleri ve doğrulama durumları sunan headless bir input komponenti."
+    },
+    "d8fd59c9e02c": {
+      "source": "# Input {#input}",
+      "translation": "# Input {#input}"
+    },
+    "21fa10b4281c": {
+      "source": "A headless input component providing accessible form input primitives with zero\nstyling opinions. Pair it with the [Field](./Field.mdx) primitive to get label,\ndescription, and error-message wiring with coordinated ARIA IDs.",
+      "translation": "Hiçbir stil tercihi dayatmayan, erişilebilir form girdisi primitifleri sunan headless bir\ninput komponenti. Koordineli ARIA ID'leriyle etiket, açıklama ve hata mesajı\nbağlantılarını elde etmek için [Field](./Field.mdx) primitifiyle birlikte kullanın."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "ccc9a5865d91": {
+      "source": "The live demo shows the recommended pattern: a `Field` wrapper supplying label,\nhelper text, and error message wiring around the `Input` primitive.",
+      "translation": "Canlı demo önerilen deseni gösterir: `Input` primitifinin çevresinde etiket,\nyardımcı metin ve hata mesajı bağlantılarını sağlayan bir `Field` sarmalayıcısı."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "8f899dbbaff5": {
+      "source": "- ✅ Text input and textarea support via polymorphic rendering (`input` or\n  `textarea`)\n- ✅ Reads validation, disabled, required, and read-only state from a parent\n  `Field` automatically (direct props still override)\n- ✅ Focus state tracking on the input element\n- ✅ Form integration with name, value, and change event support\n- ✅ Works standalone or composed with `Field`, `Label`, and custom layout\n  wrappers",
+      "translation": "- ✅ Polimorfik render (`input` veya `textarea`) ile metin girişi ve textarea\n  desteği\n- ✅ Doğrulama, devre dışı, zorunlu ve salt okunur durumunu üstteki bir `Field`\n  öğesinden otomatik olarak okur (doğrudan verilen prop'lar yine önceliklidir)\n- ✅ Input öğesinde odak durumu takibi\n- ✅ name, value ve change olayı desteğiyle form entegrasyonu\n- ✅ Tek başına veya `Field`, `Label` ve özel düzen sarmalayıcılarıyla birlikte\n  çalışır"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "97f536a8a986": {
+      "source": "`Input` and `Input.Root` refer to the same component — the difference is only\nnotation style. Label, description, and error message are owned by the\n[`Field`](./Field.mdx) primitive:",
+      "translation": "`Input` ve `Input.Root` aynı komponenti ifade eder; fark yalnızca yazım\nbiçimindedir. Etiket, açıklama ve hata mesajı [`Field`](./Field.mdx)\nprimitifine aittir:"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "f4b2303b6f83": {
+      "source": "The Input component focuses on the field element itself. Label, description, and\nerror message are provided by the `Field` primitive, which shares ARIA IDs and\nstate with `Input` via context.",
+      "translation": "Input komponenti alan öğesinin kendisine odaklanır. Etiket, açıklama ve hata\nmesajı, ARIA ID'lerini ve durumu context aracılığıyla `Input` ile paylaşan\n`Field` primitifi tarafından sağlanır."
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Yapı {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Veri Akışı:**"
+    },
+    "b3e52a017045": {
+      "source": "- **Field.Root**: Owns coordinated IDs and the `invalid` / `disabled` /\n  `required` / `readOnly` state, propagated via context\n- **Field.Label**: Accessible `<label>` auto-linked to the input via `htmlFor`\n- **Input.Root**: Provides visual-input context; inherits state from the\n  enclosing `Field` when present\n- **Input.Field**: Core input element with polymorphic support (input/textarea)\n- **Field.Description**: Helper text linked via `aria-describedby`\n- **Field.ErrorMessage**: Error announcement with `role=\"alert\"`, only rendered\n  when `invalid` is `true`",
+      "translation": "- **Field.Root**: Koordineli ID'leri ve context ile aktarılan `invalid` / `disabled` /\n  `required` / `readOnly` durumunu yönetir\n- **Field.Label**: `htmlFor` ile input'a otomatik bağlanan erişilebilir `<label>`\n- **Input.Root**: Görsel input context'i sağlar; varsa çevreleyen `Field`\n  öğesinden durumu devralır\n- **Input.Field**: Polimorfik desteğe (input/textarea) sahip temel input öğesi\n- **Field.Description**: `aria-describedby` ile bağlanan yardımcı metin\n- **Field.ErrorMessage**: `role=\"alert\"` ile hata bildirimi; yalnızca `invalid`\n  değeri `true` olduğunda render edilir"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "c6dadeab091c": {
+      "source": "### Basic Text Input {#basic-text-input}",
+      "translation": "### Temel Metin Girişi {#basic-text-input}"
+    },
+    "caabeee5866e": {
+      "source": "A simple text input with label and description for user guidance.",
+      "translation": "Kullanıcıya yol göstermek için etiket ve açıklama içeren basit bir metin girişi."
+    },
+    "3157b96e53f1": {
+      "source": "### Input with Validation {#input-with-validation}",
+      "translation": "### Doğrulamalı Input {#input-with-validation}"
+    },
+    "7e8033bd0b3e": {
+      "source": "Demonstrates validation state management with conditional error message display.",
+      "translation": "Koşullu hata mesajı gösterimiyle doğrulama durumu yönetimini gösterir."
+    },
+    "d235e3dcdb8e": {
+      "source": "### Textarea Input {#textarea-input}",
+      "translation": "### Textarea Girişi {#textarea-input}"
+    },
+    "559a8113f26f": {
+      "source": "Shows polymorphic rendering capability for multi-line text input with proper\naccessibility.",
+      "translation": "Çok satırlı metin girişi için uygun erişilebilirlikle polimorfik render\nyeteneğini gösterir."
+    },
+    "7adf16bb101b": {
+      "source": "### Disabled Input {#disabled-input}",
+      "translation": "### Devre Dışı Input {#disabled-input}"
+    },
+    "08952a27c34d": {
+      "source": "Demonstrates disabled state propagation from `Field` down to `Input`\nautomatically.",
+      "translation": "Devre dışı durumunun `Field` öğesinden `Input` öğesine otomatik olarak aktarılmasını\ngösterir."
+    },
+    "9bc653aa241a": {
+      "source": "### Form Integration {#form-integration}",
+      "translation": "### Form Entegrasyonu {#form-integration}"
+    },
+    "d32e8eac715f": {
+      "source": "Complete form example with validation, submission, and error handling.",
+      "translation": "Doğrulama, gönderim ve hata işleme içeren eksiksiz form örneği."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "83e3b747255c": {
+      "source": "### Input / Input.Root {#input--inputroot}",
+      "translation": "### Input / Input.Root {#input--inputroot}"
+    },
+    "5df6792ff3db": {
+      "source": "The root context provider that wraps all compound input parts. `Input` and\n`Input.Root` are the same component - the difference is only import/notation\nstyle. Renders a `<div>` by default and exposes an `InputContext` that all child\ncomponents consume.",
+      "translation": "Tüm bileşik input parçalarını saran kök context sağlayıcısı. `Input` ve\n`Input.Root` aynı komponenttir; fark yalnızca içe aktarma/yazım biçimindedir.\nVarsayılan olarak bir `<div>` render eder ve tüm alt komponentlerin kullandığı bir\n`InputContext` sunar."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Prop'lar**"
+    },
+    "bcaf9f7e7fc4": {
+      "source": "| Name        | Type                      | Default     | Description                                                          |\n| ----------- | ------------------------- | ----------- | -------------------------------------------------------------------- |\n| `id?`       | `string`                  | `undefined` | Base ID used to derive sub-element IDs. Auto-generated when omitted. |\n| `as?`       | `React.ElementType`       | `'div'`     | Element type for the root wrapper                                    |\n| `ref?`      | `React.Ref<T>`            | `undefined` | Ref for the root wrapper element                                     |\n| `children`  | `React.ReactNode`         | -           | Compound input elements                                              |\n| `invalid?`  | `boolean`                 | `false`     | Validation state propagated to all compound parts                    |\n| `disabled?` | `boolean`                 | `false`     | Disabled state propagated to all compound parts                      |\n| `required?` | `boolean`                 | `false`     | Required state propagated to all compound parts                      |\n| `readOnly?` | `boolean`                 | `false`     | Read-only state propagated to all compound parts                     |\n| `...props`  | `React.ComponentProps<T>` | -           | All standard HTML attributes for the root element                    |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | ------------------------- | ----------- | -------------------------------------------------------------------- |\n| `id?` | `string` | `undefined` | Alt öğe ID'lerini türetmek için kullanılan temel ID. Verilmezse otomatik üretilir. |\n| `as?` | `React.ElementType` | `'div'` | Kök sarmalayıcının öğe türü |\n| `ref?` | `React.Ref<T>` | `undefined` | Kök sarmalayıcı öğesi için ref |\n| `children` | `React.ReactNode` | - | Bileşik input öğeleri |\n| `invalid?` | `boolean` | `false` | Tüm bileşik parçalara aktarılan doğrulama durumu |\n| `disabled?` | `boolean` | `false` | Tüm bileşik parçalara aktarılan devre dışı durumu |\n| `required?` | `boolean` | `false` | Tüm bileşik parçalara aktarılan zorunlu durumu |\n| `readOnly?` | `boolean` | `false` | Tüm bileşik parçalara aktarılan salt okunur durumu |\n| `...props` | `React.ComponentProps<T>` | - | Kök öğe için tüm standart HTML öznitelikleri |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**HTML Öznitelikleri**"
+    },
+    "13b305cd2780": {
+      "source": "| Attribute       | Value               | Purpose                    |\n| --------------- | ------------------- | -------------------------- |\n| `data-invalid`  | `\"\"` \\| `undefined` | Indicates validation state |\n| `data-disabled` | `\"\"` \\| `undefined` | Indicates disabled state   |\n| `data-required` | `\"\"` \\| `undefined` | Indicates required state   |\n| `data-readonly` | `\"\"` \\| `undefined` | Indicates read-only state  |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| --------------- | ------------------- | -------------------------- |\n| `data-invalid` | `\"\"` \\| `undefined` | Doğrulama durumunu belirtir |\n| `data-disabled` | `\"\"` \\| `undefined` | Devre dışı durumunu belirtir |\n| `data-required` | `\"\"` \\| `undefined` | Zorunlu durumunu belirtir |\n| `data-readonly` | `\"\"` \\| `undefined` | Salt okunur durumunu belirtir |"
+    },
+    "7426e9aae0ee": {
+      "source": "### Input.Field {#inputfield}",
+      "translation": "### Input.Field {#inputfield}"
+    },
+    "96455f34a9a9": {
+      "source": "The core input element with polymorphic rendering support. Handles focus states,\nvalidation attributes, and ARIA associations automatically.",
+      "translation": "Polimorfik render desteğine sahip temel input öğesi. Odak durumlarını, doğrulama\nözniteliklerini ve ARIA ilişkilendirmelerini otomatik olarak yönetir."
+    },
+    "98a97f28dbed": {
+      "source": "| Name         | Type                                             | Default     | Description                            |\n| ------------ | ------------------------------------------------ | ----------- | -------------------------------------- |\n| `as?`        | `React.ElementType`                              | `'input'`   | Element type for polymorphic rendering |\n| `ref?`       | `React.ComponentPropsWithRef<T>['ref']`          | `undefined` | Ref for the input element              |\n| `autoFocus?` | `boolean`                                        | `false`     | Whether to focus the input on mount    |\n| `onFocus?`   | `(event: React.FocusEvent<HTMLElement>) => void` | `undefined` | Focus event handler                    |\n| `onBlur?`    | `(event: React.FocusEvent<HTMLElement>) => void` | `undefined` | Blur event handler                     |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------------ | ------------------------------------------------ | ----------- | -------------------------------------- |\n| `as?` | `React.ElementType` | `'input'` | Polimorfik render için öğe türü |\n| `ref?` | `React.ComponentPropsWithRef<T>['ref']` | `undefined` | Input öğesi için ref |\n| `autoFocus?` | `boolean` | `false` | Input'un mount sırasında odaklanıp odaklanmayacağı |\n| `onFocus?` | `(event: React.FocusEvent<HTMLElement>) => void` | `undefined` | Odak olayı işleyicisi |\n| `onBlur?` | `(event: React.FocusEvent<HTMLElement>) => void` | `undefined` | Blur olayı işleyicisi |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Olaylar**"
+    },
+    "00f3fdaa528b": {
+      "source": "| Name       | Parameters                                | Description         | When Triggered                           |\n| ---------- | ----------------------------------------- | ------------------- | ---------------------------------------- |\n| `onFocus`  | `(event: React.FocusEvent<HTMLElement>)`  | Input gains focus   | User clicks or tabs to input             |\n| `onBlur`   | `(event: React.FocusEvent<HTMLElement>)`  | Input loses focus   | User clicks away or tabs to next element |\n| `onChange` | `(event: React.ChangeEvent<HTMLElement>)` | Input value changes | User types or modifies input content     |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| ---------- | ----------------------------------------- | ------------------- | ---------------------------------------- |\n| `onFocus` | `(event: React.FocusEvent<HTMLElement>)` | Input odak kazanır | Kullanıcı input'a tıklar veya Tab ile gelir |\n| `onBlur` | `(event: React.FocusEvent<HTMLElement>)` | Input odağı kaybeder | Kullanıcı başka yere tıklar veya Tab ile sonraki öğeye geçer |\n| `onChange` | `(event: React.ChangeEvent<HTMLElement>)` | Input değeri değişir | Kullanıcı yazar veya input içeriğini değiştirir |"
+    },
+    "67cd0e7ebe77": {
+      "source": "| Attribute        | Value               | Purpose                                                                      |\n| ---------------- | ------------------- | ---------------------------------------------------------------------------- |\n| `id`             | `string`            | Unique field identifier; auto-assigned from context when inside `Input.Root` |\n| `data-focused`   | `\"\"` \\| `undefined` | Indicates focus state                                                        |\n| `data-autofocus` | `\"\"` \\| `undefined` | Indicates auto-focus state                                                   |\n| `data-disabled`  | `\"\"` \\| `undefined` | Indicates disabled state                                                     |\n| `data-required`  | `\"\"` \\| `undefined` | Indicates required state                                                     |\n| `data-readonly`  | `\"\"` \\| `undefined` | Indicates read-only state                                                    |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ---------------- | ------------------- | ---------------------------------------------------------------------------- |\n| `id` | `string` | Benzersiz alan tanımlayıcısı; `Input.Root` içindeyken context'ten otomatik atanır |\n| `data-focused` | `\"\"` \\| `undefined` | Odak durumunu belirtir |\n| `data-autofocus` | `\"\"` \\| `undefined` | Otomatik odak durumunu belirtir |\n| `data-disabled` | `\"\"` \\| `undefined` | Devre dışı durumunu belirtir |\n| `data-required` | `\"\"` \\| `undefined` | Zorunlu durumunu belirtir |\n| `data-readonly` | `\"\"` \\| `undefined` | Salt okunur durumunu belirtir |"
+    },
+    "0bfe83a0383d": {
+      "source": "### Label, Description, and Error Message {#label-description-and-error-message}",
+      "translation": "### Etiket, Açıklama ve Hata Mesajı {#label-description-and-error-message}"
+    },
+    "c3228bab65b8": {
+      "source": "Label, helper text, and validation messaging are not part of `Input`. Use the\n[`Field`](./Field.mdx) primitive — `Field.Label`, `Field.Description`, and\n`Field.ErrorMessage` — which share coordinated ARIA IDs and state (`invalid`,\n`disabled`, `required`, `readOnly`) with the enclosed `Input` via context.",
+      "translation": "Etiket, yardımcı metin ve doğrulama mesajları `Input` öğesinin parçası değildir.\nKoordineli ARIA ID'lerini ve durumu (`invalid`, `disabled`, `required`, `readOnly`)\ncontext aracılığıyla içerideki `Input` ile paylaşan [`Field`](./Field.mdx) primitifini\n(`Field.Label`, `Field.Description` ve `Field.ErrorMessage`) kullanın."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "dd78c0d193f9": {
+      "source": "Complete keyboard behavior for the Input component:",
+      "translation": "Input komponentinin eksiksiz klavye davranışı:"
+    },
+    "627e62e013b5": {
+      "source": "| Key           | Action            | Context       | Notes                                                    |\n| ------------- | ----------------- | ------------- | -------------------------------------------------------- |\n| `Tab`         | Navigate forward  | Always        | Moves focus to the input field or next focusable element |\n| `Shift + Tab` | Navigate backward | Always        | Moves focus to previous focusable element                |\n| `Enter`       | Submit form       | Form context  | Submits parent form when input is focused                |\n| `Backspace`   | Delete character  | Text input    | Removes character before cursor                          |\n| `Delete`      | Delete character  | Text input    | Removes character after cursor                           |\n| `Home`        | Move to start     | Text input    | Moves cursor to beginning of text                        |\n| `End`         | Move to end       | Text input    | Moves cursor to end of text                              |\n| `ArrowLeft`   | Move left         | Text input    | Moves cursor one character left                          |\n| `ArrowRight`  | Move right        | Text input    | Moves cursor one character right                         |\n| `Ctrl + A`    | Select all        | Text input    | Selects all text in input                                |\n| `Ctrl + C`    | Copy              | Text selected | Copies selected text to clipboard                        |\n| `Ctrl + X`    | Cut               | Text selected | Cuts selected text to clipboard                          |\n| `Ctrl + V`    | Paste             | Text input    | Pastes text from clipboard                               |\n| `Ctrl + Z`    | Undo              | Text input    | Undoes last edit operation                               |",
+      "translation": "| Tuş | Eylem | Bağlam | Notlar |\n| ------------- | ----------------- | ------------- | -------------------------------------------------------- |\n| `Tab` | İleri git | Her zaman | Odağı input alanına veya sonraki odaklanabilir öğeye taşır |\n| `Shift + Tab` | Geri git | Her zaman | Odağı önceki odaklanabilir öğeye taşır |\n| `Enter` | Formu gönder | Form bağlamı | Input odaktayken üstteki formu gönderir |\n| `Backspace` | Karakter sil | Metin girişi | İmlecin önündeki karakteri siler |\n| `Delete` | Karakter sil | Metin girişi | İmlecin arkasındaki karakteri siler |\n| `Home` | Başa git | Metin girişi | İmleci metnin başına taşır |\n| `End` | Sona git | Metin girişi | İmleci metnin sonuna taşır |\n| `ArrowLeft` | Sola git | Metin girişi | İmleci bir karakter sola taşır |\n| `ArrowRight` | Sağa git | Metin girişi | İmleci bir karakter sağa taşır |\n| `Ctrl + A` | Tümünü seç | Metin girişi | Input'taki tüm metni seçer |\n| `Ctrl + C` | Kopyala | Metin seçili | Seçili metni panoya kopyalar |\n| `Ctrl + X` | Kes | Metin seçili | Seçili metni panoya keser |\n| `Ctrl + V` | Yapıştır | Metin girişi | Panodaki metni yapıştırır |\n| `Ctrl + Z` | Geri al | Metin girişi | Son düzenleme işlemini geri alır |"
+    }
+  }
+}

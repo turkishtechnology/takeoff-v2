@@ -1,0 +1,157 @@
+{
+  "source": "headless/Components/Splitter.mdx",
+  "segments": {
+    "3c9a6d76f1ce": {
+      "source": "Splitter",
+      "translation": "Splitter"
+    },
+    "7a27166fb974": {
+      "source": "Headless resizable panels — window splitter separators with pointer and keyboard resizing, min / max sizes and collapsible panels.",
+      "translation": "Headless yeniden boyutlandırılabilir paneller — işaretçi ve klavyeyle yeniden boyutlandırma, min / max boyutlar ve daraltılabilir paneller sunan window splitter ayırıcıları."
+    },
+    "07326e777822": {
+      "source": "# Splitter {#splitter}",
+      "translation": "# Splitter {#splitter}"
+    },
+    "b23055348fb8": {
+      "source": "Panels side by side or stacked, with a handle between each pair. `Splitter` owns\nthe sizes (percentages summing to 100) and lays the panels out as a flex row or\ncolumn; `Splitter.Handle` is the region between two panels, `Splitter.Separator`\nthe focusable `role=\"separator\"` inside it, and `Splitter.CollapseTrigger` a\nbutton that collapses or expands the panel beside it. The look of the line, its\nhit area and the buttons are yours.",
+      "translation": "Yan yana veya alt alta paneller ve her çiftin arasında bir tutamaç. Boyutlar (toplamı 100\nolan yüzdeler) `Splitter`'a aittir ve panelleri bir flex satırı veya sütunu olarak\nyerleştirir; `Splitter.Handle` iki panel arasındaki bölge, `Splitter.Separator` onun\niçindeki odaklanabilir `role=\"separator\"`, `Splitter.CollapseTrigger` ise yanındaki paneli\ndaraltan veya genişleten bir butondur. Çizginin görünümü, tıklama alanı ve butonlar size\naittir."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "cfe68932a0e4": {
+      "source": "- ✅ WAI-ARIA window splitter: `role=\"separator\"` with `aria-valuenow`,\n  `aria-valuemin`, `aria-valuemax`, `aria-controls` and `aria-orientation`\n- ✅ Pointer dragging with pointer capture; arrow keys, Home and End\n- ✅ Per-panel `minSize` / `maxSize`; a handle moves only its two panels\n- ✅ Collapsible panels that restore their previous size\n- ✅ Controlled or uncontrolled sizes\n- ✅ Right-to-left aware arrow keys\n- ✅ Polymorphic parts (`as`)",
+      "translation": "- ✅ WAI-ARIA window splitter: `aria-valuenow`, `aria-valuemin`, `aria-valuemax`,\n  `aria-controls` ve `aria-orientation` içeren `role=\"separator\"`\n- ✅ Pointer capture ile işaretçiyle sürükleme; ok tuşları, Home ve End\n- ✅ Panel bazında `minSize` / `maxSize`; bir tutamaç yalnızca kendi iki panelini taşır\n- ✅ Önceki boyutlarına geri dönen daraltılabilir paneller\n- ✅ Kontrollü veya kontrolsüz boyutlar\n- ✅ Sağdan sola (RTL) yönü dikkate alan ok tuşları\n- ✅ Polimorfik parçalar (`as`)"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "338b2ec75145": {
+      "source": "The collapse triggers are siblings of the separator: a separator's children are\npresentational.",
+      "translation": "Daraltma tetikleyicileri ayırıcının kardeşleridir: bir ayırıcının çocukları yalnızca\nsunum amaçlıdır."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "e4c519b00305": {
+      "source": "### Controlled {#controlled}",
+      "translation": "### Kontrollü {#controlled}"
+    },
+    "65c0a3b6d51f": {
+      "source": "### Collapse buttons {#collapse-buttons}",
+      "translation": "### Daraltma butonları {#collapse-buttons}"
+    },
+    "0b2ff55e2134": {
+      "source": "`Splitter.CollapseTrigger` renders only while its action is available, and its\nchildren may be a function of `{ action }` (`'collapse'` or `'expand'`):",
+      "translation": "`Splitter.CollapseTrigger` yalnızca eylemi kullanılabilir olduğunda oluşturulur ve\nçocukları `{ action }` (`'collapse'` veya `'expand'`) değerinin bir fonksiyonu olabilir:"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "afa8cbe73ee5": {
+      "source": "### Splitter / Splitter.Root {#splitter--splitterroot}",
+      "translation": "### Splitter / Splitter.Root {#splitter--splitterroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Prop'lar {#props}"
+    },
+    "80af5764e799": {
+      "source": "| Name            | Type                         | Default        | Description                                 |\n| --------------- | ---------------------------- | -------------- | ------------------------------------------- |\n| `as?`           | `React.ElementType`          | `'div'`        | Element type to render                      |\n| `orientation?`  | `'horizontal' \\| 'vertical'` | `'horizontal'` | `horizontal` places the panels side by side |\n| `sizes?`        | `number[]`                   | `undefined`    | Controlled sizes, one percentage per panel  |\n| `defaultSizes?` | `number[]`                   | equal shares   | Initial sizes for uncontrolled usage        |\n| `disabled?`     | `boolean`                    | `false`        | Disables every handle                       |\n| `children?`     | `ReactNode`                  | —              | Panels and handles                          |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| --------------- | ---------------------------- | -------------- | ------------------------------------------- |\n| `as?` | `React.ElementType` | `'div'` | Oluşturulacak öğe türü |\n| `orientation?` | `'horizontal' \\| 'vertical'` | `'horizontal'` | `horizontal` panelleri yan yana yerleştirir |\n| `sizes?` | `number[]` | `undefined` | Kontrollü boyutlar, panel başına bir yüzde |\n| `defaultSizes?` | `number[]` | eşit paylar | Kontrolsüz kullanım için başlangıç boyutları |\n| `disabled?` | `boolean` | `false` | Tüm tutamaçları devre dışı bırakır |\n| `children?` | `ReactNode` | — | Paneller ve tutamaçlar |"
+    },
+    "e316b7171d06": {
+      "source": "A sizes list without exactly one finite, non-negative entry per panel is\nignored, and the panels share the space equally.",
+      "translation": "Panel başına tam olarak bir sonlu, negatif olmayan giriş içermeyen bir boyut listesi yok\nsayılır ve paneller alanı eşit olarak paylaşır."
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Olaylar {#events}"
+    },
+    "db9a815262af": {
+      "source": "| Name             | Parameters        | Description            | When Triggered                                 |\n| ---------------- | ----------------- | ---------------------- | ---------------------------------------------- |\n| `onSizesChange?` | `sizes: number[]` | Reports the next sizes | Each drag move, key press or collapse / expand |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| ---------------- | ----------------- | ---------------------- | ---------------------------------------------- |\n| `onSizesChange?` | `sizes: number[]` | Sonraki boyutları bildirir | Her sürükleme hareketinde, tuş basımında veya daraltma / genişletmede |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### HTML Nitelikleri {#html-attributes}"
+    },
+    "e3f75d841668": {
+      "source": "| Attribute          | Value                    | Purpose                  |\n| ------------------ | ------------------------ | ------------------------ |\n| `data-orientation` | `horizontal \\| vertical` | Layout direction         |\n| `data-disabled`    | present when `disabled`  | Every handle is disabled |",
+      "translation": "| Nitelik | Değer | Amaç |\n| ------------------ | ------------------------ | ------------------------ |\n| `data-orientation` | `horizontal \\| vertical` | Yerleşim yönü |\n| `data-disabled` | `disabled` iken mevcut | Tüm tutamaçlar devre dışıdır |"
+    },
+    "ab28c4343059": {
+      "source": "### Splitter.Panel {#splitterpanel}",
+      "translation": "### Splitter.Panel {#splitterpanel}"
+    },
+    "38b065f35cfa": {
+      "source": "| Name           | Type                | Default   | Description                                      |\n| -------------- | ------------------- | --------- | ------------------------------------------------ |\n| `as?`          | `React.ElementType` | `'div'`   | Element type to render                           |\n| `id?`          | `string`            | generated | Target of the previous handle's `aria-controls`  |\n| `minSize?`     | `number`            | `0`       | Smallest size in percent                         |\n| `maxSize?`     | `number`            | `100`     | Largest size in percent                          |\n| `collapsible?` | `boolean`           | `false`   | Lets the panel collapse to 0 below its `minSize` |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| -------------- | ------------------- | --------- | ------------------------------------------------ |\n| `as?` | `React.ElementType` | `'div'` | Oluşturulacak öğe türü |\n| `id?` | `string` | oluşturulur | Önceki tutamacın `aria-controls` hedefi |\n| `minSize?` | `number` | `0` | Yüzde cinsinden en küçük boyut |\n| `maxSize?` | `number` | `100` | Yüzde cinsinden en büyük boyut |\n| `collapsible?` | `boolean` | `false` | Panelin `minSize` altında 0'a daralmasına izin verir |"
+    },
+    "2a2a2e221ad0": {
+      "source": "The size is applied as an inline `flex: <size> 1 0px`. Emits `data-collapsed`\nwhile a collapsible panel is at 0.",
+      "translation": "Boyut, satır içi bir `flex: <size> 1 0px` olarak uygulanır. Daraltılabilir bir panel 0\niken `data-collapsed` ekler."
+    },
+    "c25cf416b1ad": {
+      "source": "### Splitter.Handle {#splitterhandle}",
+      "translation": "### Splitter.Handle {#splitterhandle}"
+    },
+    "02a14e0d30bb": {
+      "source": "| Name        | Type      | Default | Description                           |\n| ----------- | --------- | ------- | ------------------------------------- |\n| `disabled?` | `boolean` | `false` | Keeps the two panels next to it fixed |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | --------- | ------- | ------------------------------------- |\n| `disabled?` | `boolean` | `false` | Yanındaki iki paneli sabit tutar |"
+    },
+    "8864128a8f33": {
+      "source": "Emits `data-orientation`, `data-dragging` while dragged and `data-disabled`.",
+      "translation": "`data-orientation`, sürüklenirken `data-dragging` ve `data-disabled` ekler."
+    },
+    "a6f253188df3": {
+      "source": "### Splitter.Separator {#splitterseparator}",
+      "translation": "### Splitter.Separator {#splitterseparator}"
+    },
+    "38593b8d4c2f": {
+      "source": "The focusable `role=\"separator\"`; name it with `aria-label`. A consumer\n`onKeyDown` / `onPointerDown` runs first; `event.preventDefault()` in it skips\nthe resize.",
+      "translation": "Odaklanabilir `role=\"separator\"`; onu `aria-label` ile adlandırın. Kullanıcının\n`onKeyDown` / `onPointerDown` işleyicisi önce çalışır; içindeki `event.preventDefault()`\nyeniden boyutlandırmayı atlar."
+    },
+    "a23add2e5c84": {
+      "source": "| Attribute          | Value                    | Purpose                                    |\n| ------------------ | ------------------------ | ------------------------------------------ |\n| `aria-valuenow`    | previous panel's size    | Current position, rounded                  |\n| `aria-valuemin`    | number                   | Lowest reachable size (0 when collapsible) |\n| `aria-valuemax`    | number                   | Highest reachable size                     |\n| `aria-controls`    | previous panel id        | The panel it resizes                       |\n| `aria-orientation` | `vertical \\| horizontal` | The line's direction                       |\n| `aria-disabled`    | `true`                   | Set while disabled (then `tabIndex` is -1) |",
+      "translation": "| Nitelik | Değer | Amaç |\n| ------------------ | ------------------------ | ------------------------------------------ |\n| `aria-valuenow` | önceki panelin boyutu | Geçerli konum, yuvarlanmış |\n| `aria-valuemin` | sayı | Ulaşılabilen en düşük boyut (daraltılabilirse 0) |\n| `aria-valuemax` | sayı | Ulaşılabilen en yüksek boyut |\n| `aria-controls` | önceki panelin id'si | Yeniden boyutlandırdığı panel |\n| `aria-orientation` | `vertical \\| horizontal` | Çizginin yönü |\n| `aria-disabled` | `true` | Devre dışıyken ayarlanır (bu durumda `tabIndex` -1'dir) |"
+    },
+    "2d39d426b0fd": {
+      "source": "### Splitter.CollapseTrigger {#splittercollapsetrigger}",
+      "translation": "### Splitter.CollapseTrigger {#splittercollapsetrigger}"
+    },
+    "3d3e280e6971": {
+      "source": "A Spar `Button` kept out of the tab order. Renders nothing while its action is\nunavailable.",
+      "translation": "Sekme sırasının dışında tutulan bir Spar `Button`'ı. Eylemi kullanılamadığında hiçbir şey\noluşturmaz."
+    },
+    "6d77df97bc86": {
+      "source": "| Name        | Type                                     | Default | Description                                           |\n| ----------- | ---------------------------------------- | ------- | ----------------------------------------------------- |\n| `direction` | `'start' \\| 'end'`                       | —       | `start` acts on the previous panel, `end` on the next |\n| `children?` | `ReactNode \\| ({ action }) => ReactNode` | —       | Content, or a function of the current action          |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | ---------------------------------------- | ------- | ----------------------------------------------------- |\n| `direction` | `'start' \\| 'end'` | — | `start` önceki panele, `end` sonrakine etki eder |\n| `children?` | `ReactNode \\| ({ action }) => ReactNode` | — | İçerik veya geçerli eylemin bir fonksiyonu |"
+    },
+    "2eed93e64e64": {
+      "source": "Emits `data-direction` and `data-action` (`collapse` \\| `expand`). A consumer\n`onClick` runs first; `event.preventDefault()` in it skips the action.",
+      "translation": "`data-direction` ve `data-action` (`collapse` \\| `expand`) ekler. Kullanıcının `onClick`\nişleyicisi önce çalışır; içindeki `event.preventDefault()` eylemi atlar."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "78c9c6d56928": {
+      "source": "| Key                                       | Action                                                   |\n| ----------------------------------------- | -------------------------------------------------------- |\n| `ArrowLeft` / `ArrowRight` (side by side) | Moves the handle 10%; flipped in right-to-left layouts   |\n| `ArrowUp` / `ArrowDown` (stacked)         | Moves the handle 10%                                     |\n| `Home` / `End`                            | Moves it to its minimum / maximum, collapsing if allowed |\n| `Enter`                                   | Collapses or restores the collapsible panel beside it    |",
+      "translation": "| Tuş | Eylem |\n| ----------------------------------------- | -------------------------------------------------------- |\n| `ArrowLeft` / `ArrowRight` (yan yana) | Tutamacı %10 taşır; sağdan sola (RTL) yerleşimlerde ters çevrilir |\n| `ArrowUp` / `ArrowDown` (alt alta) | Tutamacı %10 taşır |\n| `Home` / `End` | Onu minimum / maksimum değerine taşır, izin veriliyorsa daraltır |\n| `Enter` | Yanındaki daraltılabilir paneli daraltır veya geri yükler |"
+    }
+  }
+}

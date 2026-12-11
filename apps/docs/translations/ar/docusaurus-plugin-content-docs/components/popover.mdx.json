@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/popover.mdx",
+  "segments": {
+    "6c858e4aec30": {
+      "source": "Popover",
+      "translation": "Popover"
+    },
+    "a921cb5efac2": {
+      "source": "A floating panel that appears on click to display additional content or actions. Built on Spar's headless Popover primitive.",
+      "translation": "لوحة عائمة تظهر عند النقر لعرض محتوى أو إجراءات إضافية. مبنية على العنصر الأولي Popover عديم الواجهة في Spar."
+    },
+    "792bc587814a": {
+      "source": "# Popover {#popover}",
+      "translation": "# Popover {#popover}"
+    },
+    "09337df6b7ad": {
+      "source": "`Popover` displays a floating panel on click or hover to surface additional\ncontent, forms, or actions. It wraps the Spar headless Popover primitive and\nadds Takeoff visual vocabulary — `variant`, close button, and arrow slots.",
+      "translation": "يعرض `Popover` لوحة عائمة عند النقر أو التمرير فوقه لإظهار محتوى\nأو نماذج أو إجراءات إضافية. وهو يغلّف العنصر الأولي Popover عديم الواجهة في Spar\nويضيف المفردات البصرية لـ Takeoff: `variant`، وزر الإغلاق، وخانات السهم."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "d21226557c5a": {
+      "source": "## Header & Description {#header--description}",
+      "translation": "## الترويسة والوصف {#header--description}"
+    },
+    "2e34038a8376": {
+      "source": "Use `Popover.Header` and `Popover.Description` to structure the content with a\ntitle and supporting text. Both are styling slots — no behavior is attached.",
+      "translation": "استخدم `Popover.Header` و`Popover.Description` لتنظيم المحتوى بعنوان\nونص داعم. وكلاهما خانة تنسيق فقط، دون أي سلوك مرتبط."
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## المتغيرات {#variants}"
+    },
+    "08ea303f2b17": {
+      "source": "The `variant` prop controls the visual appearance of the popover content.",
+      "translation": "تتحكم الخاصية `variant` في المظهر البصري لمحتوى المكوّن."
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## الموضع {#placement}"
+    },
+    "be4ba985929d": {
+      "source": "## Arrow {#arrow}",
+      "translation": "## السهم {#arrow}"
+    },
+    "787f3b8d0a4d": {
+      "source": "Add `Popover.Arrow` as the last child of `Popover.Content` to point at the\ntrigger. The arrow is bordered by default — its two outer edges continue the\ncontent's outline in the variant's border color, and the neck stays open where\nit joins the bubble. This is matched automatically for every variant and\nplacement.",
+      "translation": "أضف `Popover.Arrow` بوصفه آخر عنصر فرعي في `Popover.Content` ليشير إلى\nالمشغّل. يكون للسهم حدود افتراضيًا؛ إذ تُكمل حافتاه الخارجيتان\nحدود المحتوى بلون حدود المتغير، ويبقى عنقه مفتوحًا حيث\nيتصل بالفقاعة. ويُطابَق ذلك تلقائيًا لكل متغير\nوموضع."
+    },
+    "d4b5c20f2304": {
+      "source": "Pass your own `children` to `Popover.Arrow` to replace the default shape (and\nits border). The default draws its border with the `.tk-arrow-border` layer and\nits fill with `.tk-arrow-fill` — target those classes to restyle it.",
+      "translation": "مرّر `children` الخاصة بك إلى `Popover.Arrow` لاستبدال الشكل الافتراضي\n(وحدوده). يرسم الشكل الافتراضي حدوده بالطبقة `.tk-arrow-border`\nوتعبئته بـ `.tk-arrow-fill`؛ استهدف هذين الصنفين لإعادة تنسيقه."
+    },
+    "332294decbd8": {
+      "source": "## Scrollable content {#scrollable-content}",
+      "translation": "## محتوى قابل للتمرير {#scrollable-content}"
+    },
+    "3477e61fb12d": {
+      "source": "For long content, put `max-height` and `overflow` on an **inner wrapper** and\nkeep `Popover.Arrow` a direct child of `Popover.Content`. Applying `overflow` to\n`Popover.Content` itself would clip the arrow, because the arrow is positioned\njust outside the content box.",
+      "translation": "للمحتوى الطويل، ضع `max-height` و`overflow` على **غلاف داخلي**\nوأبقِ `Popover.Arrow` عنصرًا فرعيًا مباشرًا لـ `Popover.Content`. فتطبيق `overflow` على\n`Popover.Content` نفسه سيقص السهم، لأن السهم موضوع\nخارج صندوق المحتوى مباشرةً."
+    },
+    "35273106189b": {
+      "source": "## Close Button {#close-button}",
+      "translation": "## زر الإغلاق {#close-button}"
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## الوضع المتحكَّم به {#controlled}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "ddab75868f3d": {
+      "source": "- Trigger uses `aria-expanded`, `aria-controls` pointing to the content and\n  `aria-haspopup=\"dialog\"`.\n- Non-modal content is a plain focusable container with no `role`; label it\n  yourself (`aria-label` / `aria-labelledby`) when it needs a name. With\n  `modal`, the content gets `role=\"dialog\"` and `aria-modal=\"true\"`.\n- Focus is trapped inside the content when `modal` is `true` (or `trapFocus` is\n  set on `Popover.Content`). No backdrop is rendered.\n- Escape key dismisses the popover and returns focus to the trigger.\n- Pointer down outside the popover dismisses it in both modal and non-modal\n  mode. Moving focus outside dismisses it only when focus is not trapped.",
+      "translation": "- يستخدم المشغّل `aria-expanded`، و`aria-controls` الذي يشير إلى المحتوى، و`aria-haspopup=\"dialog\"`.\n- المحتوى غير المشروط حاوية عادية قابلة للتركيز بلا `role`؛ امنحها تسمية بنفسك (`aria-label` / `aria-labelledby`) عندما تحتاج إلى اسم. ومع `modal`، يحصل المحتوى على `role=\"dialog\"` و`aria-modal=\"true\"`.\n- يُحبس التركيز داخل المحتوى عندما تكون `modal` بقيمة `true` (أو عند ضبط `trapFocus` على `Popover.Content`). ولا تُعرض أي خلفية.\n- يصرف المفتاح Escape المكوّن ويعيد التركيز إلى المشغّل.\n- الضغط بالمؤشر خارج المكوّن يصرفه في الوضعين المشروط وغير المشروط. ونقل التركيز إلى الخارج يصرفه فقط عندما لا يكون التركيز محبوسًا."
+    },
+    "42162319f480": {
+      "source": "| Key               | Behavior                         |\n| ----------------- | -------------------------------- |\n| <kbd>Escape</kbd> | Dismiss the popover.             |\n| <kbd>Tab</kbd>    | Navigate focusable content.      |\n| <kbd>Enter</kbd>  | Activate trigger / close button. |",
+      "translation": "| المفتاح               | السلوك                         |\n| ----------------- | -------------------------------- |\n| <kbd>Escape</kbd> | صرف المكوّن.             |\n| <kbd>Tab</kbd>    | التنقل في المحتوى القابل للتركيز.      |\n| <kbd>Enter</kbd>  | تفعيل المشغّل / زر الإغلاق. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

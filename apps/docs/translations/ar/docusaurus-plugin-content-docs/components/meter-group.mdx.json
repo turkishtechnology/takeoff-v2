@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/meter-group.mdx",
+  "segments": {
+    "a0a610780306": {
+      "source": "MeterGroup",
+      "translation": "MeterGroup"
+    },
+    "4c3ae5332f29": {
+      "source": "Several values as coloured segments of one rail, with a legend or value cards beside it, horizontal or vertical.",
+      "translation": "عدة قيم في صورة مقاطع ملوّنة على مسار واحد، مع مفتاح أو بطاقات قيم بجانبه، أفقيًا أو عموديًا."
+    },
+    "fe5a6a2c69eb": {
+      "source": "# MeterGroup {#metergroup}",
+      "translation": "# MeterGroup {#metergroup}"
+    },
+    "4d99c88aa952": {
+      "source": "`MeterGroup` shows several values as coloured segments of one rail, with a\nlegend or value cards beside it. Use [Progress](/docs/components/progress) for a\nsingle value. It is display only: no state, no keyboard handling.",
+      "translation": "يعرض `MeterGroup` عدة قيم في صورة مقاطع ملوّنة على مسار واحد، مع\nمفتاح أو بطاقات قيم بجانبه. استخدم [Progress](/docs/components/progress) لقيمة\nواحدة. وهو للعرض فقط: بلا حالة، وبلا معالجة للوحة المفاتيح."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "1a9e665862fc": {
+      "source": "`value` is an array of `{ label, value, color?, icon? }`. Each segment takes\n`value / max` of the rail (`max` defaults to `100`), and segments past `max` are\ncut so the rail never overflows. Without children, the root renders the legend\nabove the rail.",
+      "translation": "`value` مصفوفة من `{ label, value, color?, icon? }`. يأخذ كل مقطع\n`value / max` من المسار (القيمة الافتراضية لـ `max` هي `100`)، وتُقتطع المقاطع التي تتجاوز `max`\nحتى لا يفيض المسار أبدًا. وعند عدم وجود عناصر أبناء، يعرض العنصر الجذر المفتاح\nفوق المسار."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "b601be5fd22c": {
+      "source": "## Legend placement {#legend-placement}",
+      "translation": "## موضع المفتاح {#legend-placement}"
+    },
+    "db417aa1567d": {
+      "source": "Parts render in the order you write them: put `MeterGroup.Legend` before the\nrail to show it above, after the rail to show it below.",
+      "translation": "تُعرض الأجزاء بالترتيب الذي تكتبها به: ضع `MeterGroup.Legend` قبل\nالمسار لإظهاره فوقه، وبعد المسار لإظهاره أسفله."
+    },
+    "795b6aa0e01c": {
+      "source": "## Value cards {#value-cards}",
+      "translation": "## بطاقات القيم {#value-cards}"
+    },
+    "fa0a844a286b": {
+      "source": "`MeterGroup.Cards` shows one card per item: the label, the percentage and the\nitem's `icon`. The icon slot has no box of its own. It takes any node and gives\nit the item colour, so a plain icon or a status box fits.",
+      "translation": "يعرض `MeterGroup.Cards` بطاقة واحدة لكل عنصر: التسمية والنسبة المئوية\nو`icon` الخاصة بالعنصر. ليس لموضع الأيقونة صندوق خاص به. فهو يقبل أي عقدة ويمنحها\nلون العنصر، لذا تناسبه أيقونة بسيطة أو صندوق حالة."
+    },
+    "cc197ae77601": {
+      "source": "## Vertical {#vertical}",
+      "translation": "## الاتجاه العمودي {#vertical}"
+    },
+    "dd927d6e1527": {
+      "source": "`orientation=\"vertical\"` turns the rail upright and lays the parts out in a row;\nwithout children the legend sits to the right of the rail. Give the root a\nheight: the rail stretches to it.",
+      "translation": "يجعل `orientation=\"vertical\"` المسار قائمًا ويرتّب الأجزاء في صف؛\nوعند عدم وجود عناصر أبناء يقع المفتاح على يمين المسار. امنح العنصر الجذر\nارتفاعًا: إذ يتمدد المسار ليملأه."
+    },
+    "bfa8c36985cd": {
+      "source": "## Sizes and colours {#sizes-and-colours}",
+      "translation": "## الأحجام والألوان {#sizes-and-colours}"
+    },
+    "32b083a05599": {
+      "source": "`size` sets the rail thickness: `small` 4px, `base` 6px, `large` 8px. Items\nwithout a `color` take the next one of `info`, `success`, `danger`, `warning`,\n`purple` and `dark`.",
+      "translation": "يضبط `size` سُمك المسار: `small` بمقدار 4px، و`base` بمقدار 6px، و`large` بمقدار 8px. وتأخذ العناصر\nالتي لا تملك `color` اللونَ التالي من `info` و`success` و`danger` و`warning`\nو`purple` و`dark`."
+    },
+    "5894751004ec": {
+      "source": "## Legend {#legend}",
+      "translation": "## المفتاح {#legend}"
+    },
+    "7e9b85948f0f": {
+      "source": "`MeterGroup.LegendItem` draws a `circle` (the default), `square` or `line`\nmarker, or an `icon` in its place. The legend also works outside a `MeterGroup`,\nfor example next to a chart: give it `LegendItem` children. On its own it is a\nreadable list.",
+      "translation": "يرسم `MeterGroup.LegendItem` علامة `circle` (الافتراضية) أو `square` أو `line`،\nأو `icon` في مكانها. ويعمل المفتاح أيضًا خارج `MeterGroup`،\nعلى سبيل المثال بجانب مخطط بياني: امنحه عناصر أبناء من نوع `LegendItem`. وهو بمفرده\nقائمة قابلة للقراءة."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## التسميات {#labels}"
+    },
+    "8b74db4c0d85": {
+      "source": "`labels` sets the legend text, the segment value text and the card unit. The\ntemplates take `{label}`, `{value}` and `{percent}`, so a translation can put\nthe percent sign first.",
+      "translation": "تضبط `labels` نص المفتاح ونص قيمة المقطع ووحدة البطاقة. وتقبل\nالقوالب `{label}` و`{value}` و`{percent}`، لذا يمكن للترجمة أن تضع\nعلامة النسبة المئوية أولًا."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "f61411a8f272": {
+      "source": "- The root is a `role=\"group\"` named by `aria-label` (default `Meter group`) or\n  `aria-labelledby`. Name it after what it measures.\n- Each segment is a `role=\"meter\"` named by its `label`, with `aria-valuenow`,\n  `aria-valuemin`, `aria-valuemax` and an `aria-valuetext` such as `16%`.\n- Inside a `MeterGroup`, the legend and the cards repeat what the meters already\n  say, so they are hidden from assistive technology. A legend on its own is a\n  normal list.",
+      "translation": "- العنصر الجذر `role=\"group\"` يُسمّى عبر `aria-label` (القيمة الافتراضية `Meter group`) أو\n  `aria-labelledby`. سمّه بحسب ما يقيسه.\n- كل مقطع هو `role=\"meter\"` يُسمّى عبر `label` الخاصة به، مع `aria-valuenow`\n  و`aria-valuemin` و`aria-valuemax` و`aria-valuetext` مثل `16%`.\n- داخل `MeterGroup`، يكرر المفتاح والبطاقات ما تقوله المقاييس أصلًا،\n  لذا تُخفى عن التقنيات المساعدة. أما المفتاح المستقل فهو قائمة\n  عادية."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "source": "docs/components/field.mdx",
+  "segments": {
+    "c326a4660b67": {
+      "source": "Field",
+      "translation": "Field"
+    },
+    "24eef392a713": {
+      "source": "Wraps a form control with a label, helper text, and validation message, and cascades disabled / required / invalid state to the control inside it.",
+      "translation": "Bir form kontrolünü etiket, yardımcı metin ve doğrulama mesajıyla sarar; disabled / required / invalid durumunu içindeki kontrole aktarır."
+    },
+    "47a9ed9afcb0": {
+      "source": "# Field {#field}",
+      "translation": "# Field {#field}"
+    },
+    "3b3aaed9fb16": {
+      "source": "`Field` is the wrapper you put around a form control. It renders the label,\nhelper text, and validation message, wires them to the control with the right\n`id` / `aria-describedby` / `aria-invalid` associations, and cascades\n`disabled`, `required`, `invalid`, `optional`, and `readOnly` down to whatever\ncontrol sits inside it.",
+      "translation": "`Field`, bir form kontrolünün etrafına yerleştirdiğiniz sarmalayıcıdır. Etiketi, yardımcı\nmetni ve doğrulama mesajını oluşturur, bunları doğru `id` / `aria-describedby` /\n`aria-invalid` ilişkileriyle kontrole bağlar ve `disabled`, `required`, `invalid`,\n`optional` ile `readOnly` değerlerini içindeki kontrol her neyse ona aktarır."
+    },
+    "0678af493cd9": {
+      "source": "You set state once on the `Field`; the control inherits it.",
+      "translation": "Durumu `Field` üzerinde bir kez ayarlarsınız; kontrol bunu devralır."
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "479b46af545c": {
+      "source": "Compose only the parts you need — each is optional except the control itself:",
+      "translation": "Yalnızca ihtiyaç duyduğunuz parçaları birleştirin — kontrolün kendisi dışında hepsi isteğe bağlıdır:"
+    },
+    "09454fbdbce4": {
+      "source": "`Field.ErrorMessage` renders only while the field is `invalid`, so you can leave\nit mounted unconditionally.",
+      "translation": "`Field.ErrorMessage` yalnızca alan `invalid` olduğunda görüntülenir; bu nedenle onu\nkoşulsuz olarak bağlı bırakabilirsiniz."
+    },
+    "aa57945bac1d": {
+      "source": "## Validation state {#validation-state}",
+      "translation": "## Doğrulama durumu {#validation-state}"
+    },
+    "26257fa55f89": {
+      "source": "Drive `invalid` from your own validation and swap the description for the error\nmessage. The control picks up `aria-invalid` from the Field — you don't set it\non the `Input`.",
+      "translation": "`invalid` değerini kendi doğrulamanızla yönetin ve açıklamayı hata mesajıyla değiştirin.\nKontrol `aria-invalid` değerini Field'dan alır — bunu `Input` üzerinde ayarlamazsınız."
+    },
+    "284c8018910d": {
+      "source": "## Any control, not just Input {#any-control-not-just-input}",
+      "translation": "## Yalnızca Input değil, her kontrol {#any-control-not-just-input}"
+    },
+    "f27dd15dfe55": {
+      "source": "The same wrapper works for `Switch`, `Checkbox`, `Radio`, `Select`, and\n`Slider`. Nothing about the markup changes.",
+      "translation": "Aynı sarmalayıcı `Switch`, `Checkbox`, `Radio`, `Select` ve `Slider` için de çalışır.\nİşaretlemede hiçbir şey değişmez."
+    },
+    "b8812f645d17": {
+      "source": ":::tip",
+      "translation": ":::tip"
+    },
+    "de626b429cc0": {
+      "source": "Reach for [`Label`](./label) instead when you only need the label primitive — a\nsection title, or a manual `htmlFor` association to a native control. `Field` is\nfor the full label + description + error layout with shared state.",
+      "translation": "Yalnızca etiket primitive'ine ihtiyaç duyduğunuzda — bir bölüm başlığı ya da yerel bir\nkontrolle elle `htmlFor` ilişkisi için — bunun yerine [`Label`](./label) kullanın. `Field`,\npaylaşılan state ile tam etiket + açıklama + hata yerleşimi içindir."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "419d122488b4": {
+      "source": "- The label is associated with the control via a generated `id`, so\n  `Field.Label` needs no `htmlFor`.\n- `Field.Description` and `Field.ErrorMessage` are linked through\n  `aria-describedby` on the control.\n- `Field.ErrorMessage` carries `role=\"alert\"`, so a validation failure is\n  announced when it appears.\n- `required` renders the asterisk as a decorative slot; the requirement itself\n  is conveyed to assistive technology through the control's `required`\n  attribute, not the glyph.\n- Setting `disabled` or `readOnly` on the Field applies the matching state to\n  the nested control — don't set it in both places.",
+      "translation": "- Etiket, oluşturulan bir `id` aracılığıyla kontrolle ilişkilendirilir; bu nedenle\n  `Field.Label` için `htmlFor` gerekmez.\n- `Field.Description` ve `Field.ErrorMessage`, kontrol üzerindeki\n  `aria-describedby` aracılığıyla bağlanır.\n- `Field.ErrorMessage`, `role=\"alert\"` taşır; böylece bir doğrulama hatası göründüğünde\n  duyurulur.\n- `required`, yıldız işaretini dekoratif bir yuva olarak oluşturur; zorunluluğun kendisi\n  yardımcı teknolojilere simge ile değil, kontrolün `required` niteliği aracılığıyla iletilir.\n- Field üzerinde `disabled` veya `readOnly` ayarlamak, eşleşen durumu iç içe geçmiş\n  kontrole uygular — bunu iki yerde birden ayarlamayın."
+    },
+    "424c23b3df82": {
+      "source": "## API {#api}",
+      "translation": "## API {#api}"
+    }
+  }
+}

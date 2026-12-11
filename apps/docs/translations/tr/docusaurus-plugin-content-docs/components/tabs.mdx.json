@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/tabs.mdx",
+  "segments": {
+    "2a4d562b1d9a": {
+      "source": "Tabs",
+      "translation": "Tabs"
+    },
+    "a15a317e60e7": {
+      "source": "Organizes related content into switchable panels while keeping the current task in place.",
+      "translation": "İlgili içeriği, mevcut görevi yerinde tutarak değiştirilebilir panellerde düzenler."
+    },
+    "4f2d2f85d12c": {
+      "source": "# Tabs {#tabs}",
+      "translation": "# Tabs {#tabs}"
+    },
+    "afa2cfcff061": {
+      "source": "Tabs are built on top of Spar primitives. Use `Tabs.List` for the tablist,\n`Tabs.Trigger` for each selectable tab, and `Tabs.Content` for each matching\npanel.",
+      "translation": "Tabs, Spar primitive'leri üzerine inşa edilmiştir. Sekme listesi için `Tabs.List`, her\nseçilebilir sekme için `Tabs.Trigger` ve her eşleşen panel için `Tabs.Content` kullanın."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "9aa3c30179f7": {
+      "source": "Use `size` on the root to scale all triggers in the set.",
+      "translation": "Kümedeki tüm tetikleyicileri ölçeklendirmek için kök öğede `size` kullanın."
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Yönelim {#orientation}"
+    },
+    "f6e583e5f4d1": {
+      "source": "Use `orientation=\"vertical\"` for side navigation or settings panels where the\nlabels need more room.",
+      "translation": "Etiketlerin daha fazla alana ihtiyaç duyduğu yan gezinme veya ayar panelleri için\n`orientation=\"vertical\"` kullanın."
+    },
+    "37328439f9f8": {
+      "source": "## Controlled State {#controlled-state}",
+      "translation": "## Kontrollü State {#controlled-state}"
+    },
+    "3f8c6de54c6b": {
+      "source": "Use `value` and `onValueChange` when another part of the interface needs to\nreact to the current tab.",
+      "translation": "Arayüzün başka bir bölümünün geçerli sekmeye tepki vermesi gerektiğinde `value` ve\n`onValueChange` kullanın."
+    },
+    "3400fccc5f66": {
+      "source": "## Appearance {#appearance}",
+      "translation": "## Görünüm {#appearance}"
+    },
+    "7e6fbc555e8f": {
+      "source": "Use `appearance` to switch between `basic`, `compact`, `divided`, and\n`expanded`.",
+      "translation": "`basic`, `compact`, `divided` ve `expanded` arasında geçiş yapmak için `appearance`\nkullanın."
+    },
+    "c9f573d95498": {
+      "source": "## Variant {#variant}",
+      "translation": "## Varyant {#variant}"
+    },
+    "d88eefe8be9c": {
+      "source": "Use `variant` to change the active tab color treatment between `primary`,\n`info`, and `neutral`.",
+      "translation": "Etkin sekmenin renk uygulamasını `primary`, `info` ve `neutral` arasında değiştirmek için\n`variant` kullanın."
+    },
+    "b5c58aceb5d1": {
+      "source": "## Render Props {#render-props}",
+      "translation": "## Render Prop'ları {#render-props}"
+    },
+    "328e5c5f9bf8": {
+      "source": "`Tabs.Trigger` children can be a function receiving `isSelected`, `disabled`,\n`isFocused`, `orientation`, and `select`.",
+      "translation": "`Tabs.Trigger` çocukları; `isSelected`, `disabled`, `isFocused`, `orientation` ve `select`\ndeğerlerini alan bir fonksiyon olabilir."
+    },
+    "1db62d9922c6": {
+      "source": "## Closable Triggers {#closable-triggers}",
+      "translation": "## Kapatılabilir Tetikleyiciler {#closable-triggers}"
+    },
+    "ea4d183c1869": {
+      "source": "Render the close affordance inside `Tabs.Trigger` children and stop the click\nfrom bubbling when you remove the tab from your own state.",
+      "translation": "Kapatma öğesini `Tabs.Trigger` çocuklarının içinde oluşturun ve sekmeyi kendi state'inizden\nkaldırırken tıklamanın yukarı yayılmasını durdurun."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "8c6f767e5788": {
+      "source": "- `Tabs.List` renders `role=\"tablist\"` and wires `aria-orientation`.\n- `Tabs.Trigger` renders a `role=\"tab\"` button with `aria-selected` and\n  `aria-controls` connected to its matching panel.\n- `Tabs.Content` renders `role=\"tabpanel\"` and lazy-mounts by default. Use\n  `forceMount` when inactive panels must stay in the DOM.",
+      "translation": "- `Tabs.List`, `role=\"tablist\"` oluşturur ve `aria-orientation` değerini bağlar.\n- `Tabs.Trigger`, eşleşen paneline bağlı `aria-selected` ve `aria-controls` ile\n  `role=\"tab\"` olan bir buton oluşturur.\n- `Tabs.Content`, `role=\"tabpanel\"` oluşturur ve varsayılan olarak tembel (lazy) bağlanır.\n  Etkin olmayan panellerin DOM'da kalması gerektiğinde `forceMount` kullanın."
+    },
+    "b76866df41a5": {
+      "source": "| Key                               | Behavior                                                    |\n| --------------------------------- | ----------------------------------------------------------- |\n| <kbd>Tab</kbd>                    | Move focus into the active tab, then into the active panel. |\n| <kbd>↓</kbd> / <kbd>→</kbd>       | Move to the next tab for matching orientation.              |\n| <kbd>↑</kbd> / <kbd>←</kbd>       | Move to the previous tab for matching orientation.          |\n| <kbd>Home</kbd>                   | Move to the first enabled tab.                              |\n| <kbd>End</kbd>                    | Move to the last enabled tab.                               |\n| <kbd>Enter</kbd>/<kbd>Space</kbd> | Activate the focused tab when `activationMode=\"manual\"`.    |",
+      "translation": "| Tuş                               | Davranış                                                    |\n| --------------------------------- | ----------------------------------------------------------- |\n| <kbd>Tab</kbd>                    | Odağı etkin sekmeye, ardından etkin panele taşır.           |\n| <kbd>↓</kbd> / <kbd>→</kbd>       | Eşleşen yönelimde bir sonraki sekmeye geçer.                |\n| <kbd>↑</kbd> / <kbd>←</kbd>       | Eşleşen yönelimde bir önceki sekmeye geçer.                 |\n| <kbd>Home</kbd>                   | İlk etkin sekmeye geçer.                                    |\n| <kbd>End</kbd>                    | Son etkin sekmeye geçer.                                    |\n| <kbd>Enter</kbd>/<kbd>Space</kbd> | `activationMode=\"manual\"` olduğunda odaktaki sekmeyi etkinleştirir. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "source": "headless/Components/Checkbox.mdx",
+  "segments": {
+    "1d66c3d0758e": {
+      "source": "Checkbox",
+      "translation": "Checkbox"
+    },
+    "81d98579ff00": {
+      "source": "Headless checkbox component providing accessibility and behavior without styling. Supports dual-state and tri-state functionality with complete ARIA compliance and Field integration.",
+      "translation": "Headless-Checkbox-Komponente, die Barrierefreiheit und Verhalten ohne Styling bereitstellt. Unterstützt zwei und drei Zustände mit vollständiger ARIA-Konformität und Field-Integration."
+    },
+    "7478040b1cb3": {
+      "source": "# Checkbox {#checkbox}",
+      "translation": "# Checkbox {#checkbox}"
+    },
+    "bc35e1c00f96": {
+      "source": "Headless checkbox component providing accessible form input primitives with zero\nstyling opinions. Pair it with the [Field](./Field.mdx) primitive to get label,\ndescription, and error-message wiring with coordinated ARIA IDs.",
+      "translation": "Headless-Checkbox-Komponente, die barrierefreie Primitives für Formulareingaben ganz ohne\nStyling-Vorgaben bereitstellt. Kombinieren Sie sie mit dem Primitive [Field](./Field.mdx), um Label,\nBeschreibung und Fehlermeldung mit koordinierten ARIA-IDs zu verknüpfen."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Live-Demo {#live-demo}"
+    },
+    "8ea8c1346d1f": {
+      "source": "The live demo shows the recommended pattern: a `Field` wrapper supplying label,\nhelper text, and error message wiring around the `Checkbox` primitive.",
+      "translation": "Die Live-Demo zeigt das empfohlene Muster: einen `Field`-Wrapper, der Label,\nHilfetext und Fehlermeldung rund um das `Checkbox`-Primitive verknüpft."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Funktionen {#features}"
+    },
+    "61be922d41dc": {
+      "source": "- ✅ **Field integration** - Inherits `invalid`, `disabled`, `required`,\n  `readOnly` from parent `<Field>`\n- ✅ **Dual-state and tri-state support** - Boolean checked/unchecked and\n  indeterminate states\n- ✅ **Form integration** - Hidden input for native form submission with\n  name/value attributes\n- ✅ **Controlled and uncontrolled modes** - Works with or without external\n  state management\n- ✅ **Render props pattern** - Access to internal state via children function\n- ✅ **Polymorphic rendering** - Customizable root element via `as` prop\n- ✅ **Interaction states** - Focus, hover, pressed, and disabled state tracking\n- ✅ **Auto-focus support** - Focus on mount capability\n- ✅ **Coordinated ARIA IDs** - Automatic `aria-labelledby`, `aria-describedby`\n  wiring with Field",
+      "translation": "- ✅ **Field-Integration** - Erbt `invalid`, `disabled`, `required`,\n  `readOnly` vom übergeordneten `<Field>`\n- ✅ **Unterstützung für zwei und drei Zustände** - Boolesche Zustände aktiviert/deaktiviert und\n  unbestimmter Zustand\n- ✅ **Formularintegration** - Verborgenes Input für das native Absenden von Formularen mit\n  name/value-Attributen\n- ✅ **Kontrollierter und unkontrollierter Modus** - Funktioniert mit oder ohne externe\n  Zustandsverwaltung\n- ✅ **Render-Props-Muster** - Zugriff auf den internen Zustand über eine Children-Funktion\n- ✅ **Polymorphes Rendering** - Anpassbares Root-Element über das Prop `as`\n- ✅ **Interaktionszustände** - Verfolgung von Fokus-, Hover-, Gedrückt- und Deaktiviert-Zustand\n- ✅ **Autofokus-Unterstützung** - Fokussierung beim Mounten möglich\n- ✅ **Koordinierte ARIA-IDs** - Automatische Verknüpfung von `aria-labelledby` und `aria-describedby`\n  mit Field"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "41facb7a3e8a": {
+      "source": "`Checkbox` is a self-contained interactive element. Label, description, and\nerror message are owned by the [`Field`](./Field.mdx) primitive:",
+      "translation": "`Checkbox` ist ein eigenständiges interaktives Element. Label, Beschreibung und\nFehlermeldung gehören zum Primitive [`Field`](./Field.mdx):"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "ca9e6dd291fa": {
+      "source": "The Checkbox component focuses on the interactive element itself. Label,\ndescription, and error message are provided by the `Field` primitive, which\nshares ARIA IDs and state with `Checkbox` via context.",
+      "translation": "Die Checkbox-Komponente konzentriert sich auf das interaktive Element selbst. Label,\nBeschreibung und Fehlermeldung werden vom Primitive `Field` bereitgestellt, das\nARIA-IDs und Zustand über den Kontext mit `Checkbox` teilt."
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Struktur {#structure}"
+    },
+    "d1776151274e": {
+      "source": "**With Field:**",
+      "translation": "**Mit Field:**"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Datenfluss:**"
+    },
+    "3fa81be59e0f": {
+      "source": "- User interaction (click/keyboard) → State change → ARIA updates → Form\n  submission (if form context)\n- Checkbox manages internal checked state (controlled or uncontrolled)\n- When inside a Field, Checkbox inherits `invalid`, `disabled`, `required`,\n  `readOnly` automatically\n- Hidden input synchronizes with checkbox state for native form integration\n- ARIA attributes (`aria-labelledby`, `aria-describedby`) are automatically\n  wired from Field's coordinated IDs",
+      "translation": "- Benutzerinteraktion (Klick/Tastatur) → Zustandsänderung → ARIA-Aktualisierungen → Absenden des\n  Formulars (im Formularkontext)\n- Checkbox verwaltet den internen Aktiviert-Zustand (kontrolliert oder unkontrolliert)\n- Innerhalb eines Field erbt Checkbox automatisch `invalid`, `disabled`, `required`\n  und `readOnly`\n- Ein verborgenes Input wird für die native Formularintegration mit dem Checkbox-Zustand synchronisiert\n- ARIA-Attribute (`aria-labelledby`, `aria-describedby`) werden automatisch\n  über die koordinierten IDs von Field verknüpft"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Codebeispiele {#code-examples}"
+    },
+    "36ce4cb5c57a": {
+      "source": "### Basic Usage {#basic-usage}",
+      "translation": "### Grundlegende Verwendung {#basic-usage}"
+    },
+    "ff850a1db7b5": {
+      "source": "Use a render function when you want the visual checkmark to appear only in the\nchecked state.",
+      "translation": "Verwenden Sie eine Render-Funktion, wenn das Häkchen nur im\naktivierten Zustand erscheinen soll."
+    },
+    "c312c80aec0b": {
+      "source": "### Controlled State {#controlled-state}",
+      "translation": "### Kontrollierter Zustand {#controlled-state}"
+    },
+    "efa213ab1407": {
+      "source": "Manage the checked value in parent state when the checkbox needs to stay in sync\nwith other UI.",
+      "translation": "Verwalten Sie den Aktiviert-Wert im Zustand der übergeordneten Komponente, wenn die Checkbox mit anderen\nUI-Elementen synchron bleiben muss."
+    },
+    "67d1d0882761": {
+      "source": "### Indeterminate State {#indeterminate-state}",
+      "translation": "### Unbestimmter Zustand {#indeterminate-state}"
+    },
+    "a2bbe10b1a22": {
+      "source": "Use the indeterminate state for mixed selections, such as a parent checkbox that\nrepresents partially selected children.",
+      "translation": "Verwenden Sie den unbestimmten Zustand für gemischte Auswahlen, etwa bei einer übergeordneten Checkbox, die\nteilweise ausgewählte Unterelemente repräsentiert."
+    },
+    "3d37700cd785": {
+      "source": "The `indeterminate` prop layers the mixed state (`aria-checked=\"mixed\"`,\n`data-state=\"indeterminate\"`) on top of `checked`/`defaultChecked` without\ntaking ownership of the value, so it works in both modes. A user toggle still\nfires `onChange(true)` and, in uncontrolled mode, advances the internal boolean\nstate underneath, so clearing `indeterminate` from `onChange` lands on the new\nstate instead of a stale mixed value:",
+      "translation": "Das Prop `indeterminate` legt den gemischten Zustand (`aria-checked=\"mixed\"`,\n`data-state=\"indeterminate\"`) über `checked`/`defaultChecked`, ohne\nden Wert zu übernehmen, und funktioniert daher in beiden Modi. Ein Umschalten durch den Benutzer löst weiterhin\n`onChange(true)` aus und schaltet im unkontrollierten Modus den darunterliegenden internen booleschen\nZustand weiter, sodass das Entfernen von `indeterminate` in `onChange` beim neuen\nZustand landet statt bei einem veralteten gemischten Wert:"
+    },
+    "16fc7f6ccc94": {
+      "source": "Alternatively, keep the whole tri-state value under your control with\n`checked='indeterminate'`:",
+      "translation": "Alternativ können Sie den gesamten dreiwertigen Zustand mit\n`checked='indeterminate'` selbst kontrollieren:"
+    },
+    "9bc653aa241a": {
+      "source": "### Form Integration {#form-integration}",
+      "translation": "### Formularintegration {#form-integration}"
+    },
+    "3304ffda6f94": {
+      "source": "Provide `name` and `value` when the checkbox should participate in native form\nsubmission.",
+      "translation": "Geben Sie `name` und `value` an, wenn die Checkbox am nativen Absenden von Formularen\nteilnehmen soll."
+    },
+    "aca0fc6be373": {
+      "source": "### Field Integration {#field-integration}",
+      "translation": "### Field-Integration {#field-integration}"
+    },
+    "990d0c1812e8": {
+      "source": "Wrap a Checkbox in a `<Field.Root>` to automatically inherit validation state\nand wire ARIA relationships.",
+      "translation": "Umschließen Sie eine Checkbox mit einem `<Field.Root>`, um den Validierungszustand automatisch zu erben\nund ARIA-Beziehungen zu verknüpfen."
+    },
+    "6944a9ce28c9": {
+      "source": "### Render Props Pattern {#render-props-pattern}",
+      "translation": "### Render-Props-Muster {#render-props-pattern}"
+    },
+    "26c3a8f309e0": {
+      "source": "The render-props API exposes interaction state so you can build custom visuals\nwithout reimplementing behavior.",
+      "translation": "Die Render-Props-API stellt den Interaktionszustand bereit, sodass Sie eigene Darstellungen bauen können,\nohne das Verhalten neu zu implementieren."
+    },
+    "2240db73f0ab": {
+      "source": "### Disabled State {#disabled-state}",
+      "translation": "### Deaktivierter Zustand {#disabled-state}"
+    },
+    "f5932a75adfd": {
+      "source": "Disabled checkboxes remain readable but do not respond to pointer or keyboard\ninput.",
+      "translation": "Deaktivierte Checkboxen bleiben lesbar, reagieren aber nicht auf Zeiger- oder\nTastatureingaben."
+    },
+    "ee03fc2280d8": {
+      "source": "### Custom Element with Polymorphic Rendering {#custom-element-with-polymorphic-rendering}",
+      "translation": "### Eigenes Element mit polymorphem Rendering {#custom-element-with-polymorphic-rendering}"
+    },
+    "cfc42bcfa0f8": {
+      "source": "Render the checkbox as another element when your layout needs a custom wrapper.",
+      "translation": "Rendern Sie die Checkbox als anderes Element, wenn Ihr Layout einen eigenen Wrapper benötigt."
+    },
+    "f2ff94f4ea27": {
+      "source": "### Accessibility Enhanced with Field {#accessibility-enhanced-with-field}",
+      "translation": "### Verbesserte Barrierefreiheit mit Field {#accessibility-enhanced-with-field}"
+    },
+    "41816d02f52b": {
+      "source": "Combine Field integration for automatic ARIA wiring with validation feedback.",
+      "translation": "Kombinieren Sie die Field-Integration für automatische ARIA-Verknüpfungen mit Validierungs-Feedback."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    },
+    "b1272a81c339": {
+      "source": "### Checkbox {#checkbox-1}",
+      "translation": "### Checkbox {#checkbox-1}"
+    },
+    "a0993590f9e9": {
+      "source": "A self-contained headless checkbox component with full accessibility and Field\nintegration. When nested inside a `<Field>`, it reads the Field's state\nautomatically.",
+      "translation": "Eine eigenständige Headless-Checkbox-Komponente mit vollständiger Barrierefreiheit und\nField-Integration. Innerhalb eines `<Field>` liest sie den Zustand des Field\nautomatisch aus."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Props**"
+    },
+    "aa43327b2984": {
+      "source": "| Name              | Type                                                                   | Default          | Description                                                                         |\n| ----------------- | ---------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------- |\n| `as?`             | `React.ElementType`                                                    | `'span'`         | The element or component to render as                                               |\n| `ref?`            | `React.Ref<HTMLElement>`                                               | `undefined`      | Ref to the underlying DOM element                                                   |\n| `checked?`        | `CheckedState`                                                         | `undefined`      | Controlled checked state. When provided, component operates in controlled mode      |\n| `defaultChecked?` | `CheckedState`                                                         | `false`          | Default checked state for uncontrolled usage                                        |\n| `indeterminate?`  | `boolean`                                                              | `false`          | Shows the mixed state on top of `checked`/`defaultChecked` without owning the value |\n| `onChange?`       | `(checked: CheckedState) => void`                                      | `undefined`      | Callback fired when the checked state changes                                       |\n| `disabled?`       | `boolean`                                                              | `false`          | Disabled state - prevents interaction and is properly announced to screen readers   |\n| `name?`           | `string`                                                               | `undefined`      | Name attribute for form submission                                                  |\n| `value?`          | `string`                                                               | `'on'`           | Value sent in form data when checked                                                |\n| `form?`           | `string`                                                               | `undefined`      | ID of the form this checkbox belongs to                                             |\n| `required?`       | `boolean`                                                              | `false`          | Required state for form validation                                                  |\n| `readOnly?`       | `boolean`                                                              | `false`          | Read-only state - prevents interaction                                              |\n| `invalid?`        | `boolean`                                                              | `false`          | Invalid/error state. Inherited from Field unless explicitly overridden              |\n| `autoFocus?`      | `boolean`                                                              | `false`          | Auto-focus on mount                                                                 |\n| `children?`       | `React.ReactNode \\| ((state: CheckboxRenderProps) => React.ReactNode)` | `undefined`      | Content to display, or render props function                                        |\n| `id?`             | `string`                                                               | `auto-generated` | Unique identifier for the checkbox                                                  |\n| `className?`      | `string`                                                               | `undefined`      | CSS class name                                                                      |\n| `style?`          | `React.CSSProperties`                                                  | `undefined`      | Inline styles                                                                       |\n| `tabIndex?`       | `number`                                                               | `0`              | Tab index for keyboard navigation                                                   |",
+      "translation": "| Name              | Typ                                                                    | Standard         | Beschreibung                                                                        |\n| ----------------- | ---------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------- |\n| `as?`             | `React.ElementType`                                                    | `'span'`         | Element oder Komponente, als die gerendert wird                                     |\n| `ref?`            | `React.Ref<HTMLElement>`                                               | `undefined`      | Ref auf das zugrunde liegende DOM-Element                                           |\n| `checked?`        | `CheckedState`                                                         | `undefined`      | Kontrollierter Aktiviert-Zustand. Wenn angegeben, arbeitet die Komponente im kontrollierten Modus |\n| `defaultChecked?` | `CheckedState`                                                         | `false`          | Standard-Aktiviert-Zustand bei unkontrollierter Verwendung                          |\n| `indeterminate?`  | `boolean`                                                              | `false`          | Zeigt den gemischten Zustand über `checked`/`defaultChecked`, ohne den Wert zu verwalten |\n| `onChange?`       | `(checked: CheckedState) => void`                                      | `undefined`      | Callback, der bei Änderung des Aktiviert-Zustands ausgelöst wird                    |\n| `disabled?`       | `boolean`                                                              | `false`          | Deaktiviert-Zustand - verhindert Interaktion und wird Screenreadern korrekt angesagt |\n| `name?`           | `string`                                                               | `undefined`      | Name-Attribut für das Absenden von Formularen                                       |\n| `value?`          | `string`                                                               | `'on'`           | Wert, der im aktivierten Zustand in den Formulardaten gesendet wird                 |\n| `form?`           | `string`                                                               | `undefined`      | ID des Formulars, zu dem diese Checkbox gehört                                      |\n| `required?`       | `boolean`                                                              | `false`          | Erforderlich-Zustand für die Formularvalidierung                                    |\n| `readOnly?`       | `boolean`                                                              | `false`          | Schreibgeschützt-Zustand - verhindert Interaktion                                   |\n| `invalid?`        | `boolean`                                                              | `false`          | Ungültig-/Fehlerzustand. Wird von Field geerbt, sofern nicht ausdrücklich überschrieben |\n| `autoFocus?`      | `boolean`                                                              | `false`          | Autofokus beim Mounten                                                              |\n| `children?`       | `React.ReactNode \\| ((state: CheckboxRenderProps) => React.ReactNode)` | `undefined`      | Anzuzeigender Inhalt oder Render-Props-Funktion                                     |\n| `id?`             | `string`                                                               | `auto-generated` | Eindeutiger Bezeichner der Checkbox                                                 |\n| `className?`      | `string`                                                               | `undefined`      | CSS-Klassenname                                                                     |\n| `style?`          | `React.CSSProperties`                                                  | `undefined`      | Inline-Styles                                                                       |\n| `tabIndex?`       | `number`                                                               | `0`              | Tab-Index für die Tastaturnavigation                                                |"
+    },
+    "ed09b47079b7": {
+      "source": "#### CheckboxRenderProps {#checkboxrenderprops}",
+      "translation": "#### CheckboxRenderProps {#checkboxrenderprops}"
+    },
+    "0c0ac5469077": {
+      "source": "When using the render props pattern, the following state properties are passed\nto the children function:",
+      "translation": "Bei Verwendung des Render-Props-Musters werden die folgenden Zustandseigenschaften an\ndie Children-Funktion übergeben:"
+    },
+    "fc9423b9eddf": {
+      "source": "| Property     | Type                              | Description                                                   |\n| ------------ | --------------------------------- | ------------------------------------------------------------- |\n| `checked`    | `CheckedState`                    | Current checked state (`true`, `false`, or `'indeterminate'`) |\n| `setChecked` | `(checked: CheckedState) => void` | Function to programmatically set the checked state            |\n| `disabled`   | `boolean`                         | Whether the checkbox is disabled                              |\n| `readOnly`   | `boolean`                         | Whether the checkbox is read-only                             |\n| `required`   | `boolean`                         | Whether the checkbox is required                              |\n| `invalid`    | `boolean`                         | Whether the checkbox is in an invalid/error state             |\n| `isFocused`  | `boolean`                         | Whether the checkbox currently has focus                      |\n| `isHovered`  | `boolean`                         | Whether the checkbox is being hovered                         |\n| `isPressed`  | `boolean`                         | Whether the checkbox is being pressed                         |",
+      "translation": "| Eigenschaft  | Typ                               | Beschreibung                                                  |\n| ------------ | --------------------------------- | ------------------------------------------------------------- |\n| `checked`    | `CheckedState`                    | Aktueller Aktiviert-Zustand (`true`, `false` oder `'indeterminate'`) |\n| `setChecked` | `(checked: CheckedState) => void` | Funktion zum programmatischen Setzen des Aktiviert-Zustands   |\n| `disabled`   | `boolean`                         | Ob die Checkbox deaktiviert ist                               |\n| `readOnly`   | `boolean`                         | Ob die Checkbox schreibgeschützt ist                          |\n| `required`   | `boolean`                         | Ob die Checkbox erforderlich ist                              |\n| `invalid`    | `boolean`                         | Ob sich die Checkbox in einem Ungültig-/Fehlerzustand befindet |\n| `isFocused`  | `boolean`                         | Ob die Checkbox aktuell den Fokus hat                         |\n| `isHovered`  | `boolean`                         | Ob sich der Zeiger über der Checkbox befindet                 |\n| `isPressed`  | `boolean`                         | Ob die Checkbox gerade gedrückt wird                          |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Events**"
+    },
+    "c59c6651dc70": {
+      "source": "| Name        | Parameters                     | Description           | When Triggered                                     |\n| ----------- | ------------------------------ | --------------------- | -------------------------------------------------- |\n| `onChange`  | `(checked: CheckedState)`      | Checked state changes | User clicks, presses Space, or programmatic change |\n| `onClick`   | `(event: React.MouseEvent)`    | Element clicked       | Mouse click on checkbox                            |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Key pressed           | Keyboard interaction (Space toggles)               |\n| `onFocus`   | `(event: React.FocusEvent)`    | Element gains focus   | Focus enters checkbox                              |\n| `onBlur`    | `(event: React.FocusEvent)`    | Element loses focus   | Focus leaves checkbox                              |",
+      "translation": "| Name        | Parameter                      | Beschreibung          | Wann ausgelöst                                     |\n| ----------- | ------------------------------ | --------------------- | -------------------------------------------------- |\n| `onChange`  | `(checked: CheckedState)`      | Aktiviert-Zustand ändert sich | Benutzer klickt, drückt Space oder programmatische Änderung |\n| `onClick`   | `(event: React.MouseEvent)`    | Element angeklickt    | Mausklick auf die Checkbox                         |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Taste gedrückt        | Tastaturinteraktion (Space schaltet um)            |\n| `onFocus`   | `(event: React.FocusEvent)`    | Element erhält den Fokus | Fokus gelangt auf die Checkbox                  |\n| `onBlur`    | `(event: React.FocusEvent)`    | Element verliert den Fokus | Fokus verlässt die Checkbox                   |"
+    },
+    "f357f24a7f56": {
+      "source": "**Data Attributes**",
+      "translation": "**Data-Attribute**"
+    },
+    "66a024d5d505": {
+      "source": "| Attribute            | Value | Purpose                                                               |\n| -------------------- | ----- | --------------------------------------------------------------------- |\n| `data-checked`       | `\"\"`  | Present when `checked` is `true`                                      |\n| `data-indeterminate` | `\"\"`  | Present when `checked` is `'indeterminate'` or `indeterminate` is set |\n| `data-disabled`      | `\"\"`  | Present when `disabled` is `true`                                     |\n| `data-readonly`      | `\"\"`  | Present when `readOnly` is `true`                                     |\n| `data-required`      | `\"\"`  | Present when `required` is `true`                                     |\n| `data-invalid`       | `\"\"`  | Present when `invalid` is `true`                                      |\n| `data-focus`         | `\"\"`  | Present when the checkbox has focus                                   |\n| `data-hover`         | `\"\"`  | Present when the checkbox is hovered                                  |\n| `data-active`        | `\"\"`  | Present when the checkbox is being pressed                            |",
+      "translation": "| Attribut             | Wert  | Zweck                                                                 |\n| -------------------- | ----- | --------------------------------------------------------------------- |\n| `data-checked`       | `\"\"`  | Vorhanden, wenn `checked` `true` ist                                  |\n| `data-indeterminate` | `\"\"`  | Vorhanden, wenn `checked` `'indeterminate'` ist oder `indeterminate` gesetzt ist |\n| `data-disabled`      | `\"\"`  | Vorhanden, wenn `disabled` `true` ist                                 |\n| `data-readonly`      | `\"\"`  | Vorhanden, wenn `readOnly` `true` ist                                 |\n| `data-required`      | `\"\"`  | Vorhanden, wenn `required` `true` ist                                 |\n| `data-invalid`       | `\"\"`  | Vorhanden, wenn `invalid` `true` ist                                  |\n| `data-focus`         | `\"\"`  | Vorhanden, wenn die Checkbox den Fokus hat                            |\n| `data-hover`         | `\"\"`  | Vorhanden, wenn sich der Zeiger über der Checkbox befindet            |\n| `data-active`        | `\"\"`  | Vorhanden, wenn die Checkbox gerade gedrückt wird                     |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Tastaturinteraktionen {#keyboard-interactions}"
+    },
+    "3768867748cd": {
+      "source": "| Key           | Action               | Context         | Notes                                      |\n| ------------- | -------------------- | --------------- | ------------------------------------------ |\n| `Tab`         | Navigate to checkbox | Always          | Moves focus to the checkbox                |\n| `Shift + Tab` | Navigate backward    | Always          | Moves focus away from checkbox             |\n| `Space`       | Toggle checked state | Focused         | Primary activation method for checkboxes   |\n| `Enter`       | Submit form          | In form context | Does not toggle state, submits parent form |",
+      "translation": "| Taste         | Aktion               | Kontext         | Hinweise                                   |\n| ------------- | -------------------- | --------------- | ------------------------------------------ |\n| `Tab`         | Zur Checkbox navigieren | Immer        | Verschiebt den Fokus auf die Checkbox      |\n| `Shift + Tab` | Rückwärts navigieren | Immer           | Verschiebt den Fokus von der Checkbox weg  |\n| `Space`       | Aktiviert-Zustand umschalten | Fokussiert | Primäre Aktivierungsmethode für Checkboxen |\n| `Enter`       | Formular absenden    | Im Formularkontext | Schaltet den Zustand nicht um, sendet das übergeordnete Formular ab |"
+    },
+    "a0f6b7d62c6e": {
+      "source": "**Note**: The checkbox follows WCAG guidelines where Space is the primary toggle\nkey, while Enter submits forms without changing checkbox state.",
+      "translation": "**Hinweis**: Die Checkbox folgt den WCAG-Richtlinien, nach denen Space die primäre Taste zum Umschalten\nist, während Enter Formulare absendet, ohne den Zustand der Checkbox zu ändern."
+    }
+  }
+}

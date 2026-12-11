@@ -1,0 +1,97 @@
+{
+  "source": "headless/Components/Slider.mdx",
+  "segments": {
+    "aa5db7d82232": {
+      "source": "Slider",
+      "translation": "Slider"
+    },
+    "5462a5c8de4b": {
+      "source": "Headless slider primitives following the WAI-ARIA slider pattern - single or range values, step snapping, keyboard and pointer dragging, thumb crossing and form submission.",
+      "translation": "Primitives de curseur headless conformes au modèle WAI-ARIA slider - valeurs uniques ou plages, alignement sur le pas, glissement au clavier et au pointeur, croisement des poignées et soumission de formulaire."
+    },
+    "6c36cdb4f121": {
+      "source": "# Slider {#slider}",
+      "translation": "# Slider {#slider}"
+    },
+    "fb0fdc68d152": {
+      "source": "A headless, accessible slider. Spar owns the value (single or range, controlled\nor uncontrolled), step snapping, the keyboard model, pointer dragging, thumb\ncrossing, the `Field` wiring and the hidden form inputs; you position the thumbs\nwith the values from `useSliderContext()`. Spar adds no `data-*` attributes and\nno styles.",
+      "translation": "Un curseur headless et accessible. Spar gère la valeur (unique ou plage, contrôlée\nou non contrôlée), l'alignement sur le pas, le modèle clavier, le glissement au pointeur, le croisement\ndes poignées, le câblage avec `Field` et les inputs de formulaire masqués ; vous positionnez les poignées\navec les valeurs de `useSliderContext()`. Spar n'ajoute aucun attribut `data-*` ni\naucun style."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "f177789a6d1f": {
+      "source": "- Single value or `range` (two or more ascending thumbs).\n- `min` / `max` / `step` with fallbacks for invalid bounds; values snap to the\n  grid without float dust.\n- Arrow keys, PageUp / PageDown (10 steps), Home / End.\n- Press the track to seek the nearest movable thumb and keep dragging it; a\n  thumb grab never jumps the value. A dragged thumb crossing its neighbour swaps\n  with it, unless `minDistance` or a disabled neighbour blocks it.\n- `onValueChange` on every change, `onValueChangeEnd` once per settled\n  interaction.\n- Inside a `Field`: label, description / error, `disabled`, `readOnly`,\n  `invalid`, `required`.\n- `name` submits hidden inputs: `name`, or `name-min` / `name-max` (`name-1`,\n  `name-2`, … past two thumbs). A disabled slider submits nothing.",
+      "translation": "- Valeur unique ou `range` (deux poignées croissantes ou plus).\n- `min` / `max` / `step` avec des valeurs de repli pour les bornes invalides ; les valeurs s'alignent sur la\n  grille sans résidus de virgule flottante.\n- Touches fléchées, PageUp / PageDown (10 pas), Home / End.\n- Appuyez sur le rail pour atteindre la poignée mobile la plus proche et continuer à la faire glisser ; saisir\n  une poignée ne fait jamais sauter la valeur. Une poignée glissée qui croise sa voisine échange sa place\n  avec elle, sauf si `minDistance` ou une voisine désactivée l'en empêche.\n- `onValueChange` à chaque changement, `onValueChangeEnd` une fois par interaction\n  terminée.\n- Dans un `Field` : libellé, description / erreur, `disabled`, `readOnly`,\n  `invalid`, `required`.\n- `name` soumet des inputs masqués : `name`, ou `name-min` / `name-max` (`name-1`,\n  `name-2`, … au-delà de deux poignées). Un curseur désactivé ne soumet rien."
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Importation {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "f61ee6ba5314": {
+      "source": "Position a thumb with `useSliderContext()`: its percentage is\n`((values[index] - bounds.min) * 100) / (bounds.max - bounds.min)`.",
+      "translation": "Positionnez une poignée avec `useSliderContext()` : son pourcentage vaut\n`((values[index] - bounds.min) * 100) / (bounds.max - bounds.min)`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "c5efe0c1682c": {
+      "source": "### Slider / Slider.Root {#slider--sliderroot}",
+      "translation": "### Slider / Slider.Root {#slider--sliderroot}"
+    },
+    "34df7c22e807": {
+      "source": "| Name                | Type                                  | Default        | Description                                         |\n| ------------------- | ------------------------------------- | -------------- | --------------------------------------------------- |\n| `min?`              | `number`                              | `0`            | Lowest value                                        |\n| `max?`              | `number`                              | `100`          | Highest value; at or below `min` falls back to +100 |\n| `step?`             | `number`                              | `1`            | Granularity                                         |\n| `range?`            | `boolean`                             | `false`        | Array value, one thumb per entry                    |\n| `value?`            | `number \\| number[]`                  | —              | Controlled value                                    |\n| `defaultValue?`     | `number \\| number[]`                  | `min`          | Initial value (`[min, max]` in range mode)          |\n| `onValueChange?`    | `(value: number \\| number[]) => void` | —              | Every change                                        |\n| `onValueChangeEnd?` | `(value: number \\| number[]) => void` | —              | Once per settled interaction                        |\n| `minDistance?`      | `number`                              | `0`            | Gap kept between range thumbs; turns crossing off   |\n| `orientation?`      | `'horizontal' \\| 'vertical'`          | `'horizontal'` | Pointer axis; a vertical rail runs bottom to top    |\n| `disabled?`         | `boolean`                             | from `Field`   | Disables every thumb                                |\n| `readOnly?`         | `boolean`                             | from `Field`   | Shows the value, commits nothing                    |\n| `invalid?`          | `boolean`                             | from `Field`   | `aria-invalid` on the thumbs                        |\n| `required?`         | `boolean`                             | from `Field`   | `aria-required` on the thumbs                       |\n| `formatValue?`      | `(value: number) => string`           | —              | Sets `aria-valuetext`                               |\n| `name?` / `form?`   | `string`                              | —              | Hidden form inputs                                  |",
+      "translation": "| Nom | Type | Défaut | Description |\n| ------------------- | ------------------------------------- | -------------- | --------------------------------------------------- |\n| `min?` | `number` | `0` | Valeur la plus basse |\n| `max?` | `number` | `100` | Valeur la plus haute ; si elle est inférieure ou égale à `min`, elle revient à +100 |\n| `step?` | `number` | `1` | Granularité |\n| `range?` | `boolean` | `false` | Valeur tableau, une poignée par entrée |\n| `value?` | `number \\| number[]` | — | Valeur contrôlée |\n| `defaultValue?` | `number \\| number[]` | `min` | Valeur initiale (`[min, max]` en mode plage) |\n| `onValueChange?` | `(value: number \\| number[]) => void` | — | À chaque changement |\n| `onValueChangeEnd?` | `(value: number \\| number[]) => void` | — | Une fois par interaction terminée |\n| `minDistance?` | `number` | `0` | Écart maintenu entre les poignées d'une plage ; désactive le croisement |\n| `orientation?` | `'horizontal' \\| 'vertical'` | `'horizontal'` | Axe du pointeur ; un rail vertical va de bas en haut |\n| `disabled?` | `boolean` | depuis `Field` | Désactive toutes les poignées |\n| `readOnly?` | `boolean` | depuis `Field` | Affiche la valeur, ne valide rien |\n| `invalid?` | `boolean` | depuis `Field` | `aria-invalid` sur les poignées |\n| `required?` | `boolean` | depuis `Field` | `aria-required` sur les poignées |\n| `formatValue?` | `(value: number) => string` | — | Définit `aria-valuetext` |\n| `name?` / `form?` | `string` | — | Inputs de formulaire masqués |"
+    },
+    "26ec794a6edf": {
+      "source": "A range root renders `role=\"group\"` named by its `aria-label` /\n`aria-labelledby` or the Field label. A single slider moves its `aria-label` /\n`aria-labelledby` to the thumb.",
+      "translation": "Une racine en mode plage rend `role=\"group\"`, nommé par son `aria-label` /\n`aria-labelledby` ou par le libellé du Field. Un curseur simple transfère son `aria-label` /\n`aria-labelledby` à la poignée."
+    },
+    "e8b0804b3bbb": {
+      "source": "### Slider.Track {#slidertrack}",
+      "translation": "### Slider.Track {#slidertrack}"
+    },
+    "4c099a3ccc7a": {
+      "source": "The rail. Press-to-seek; measured to map pointer coordinates.",
+      "translation": "Le rail. Un appui permet d'atteindre une position ; il est mesuré pour convertir les coordonnées du pointeur."
+    },
+    "66f42a51f4f8": {
+      "source": "### Slider.Thumb {#sliderthumb}",
+      "translation": "### Slider.Thumb {#sliderthumb}"
+    },
+    "bca103196868": {
+      "source": "| Name        | Type      | Default | Description                                 |\n| ----------- | --------- | ------- | ------------------------------------------- |\n| `index?`    | `number`  | `0`     | Which value this thumb shows                |\n| `disabled?` | `boolean` | `false` | Disables this handle; a wall for neighbours |",
+      "translation": "| Nom | Type | Défaut | Description |\n| ----------- | --------- | ------- | ------------------------------------------- |\n| `index?` | `number` | `0` | La valeur affichée par cette poignée |\n| `disabled?` | `boolean` | `false` | Désactive cette poignée ; elle fait barrière pour ses voisines |"
+    },
+    "29ba0f4cc56a": {
+      "source": "Renders `role=\"slider\"` with `aria-valuemin` / `aria-valuemax` bounded by its\nneighbours, `aria-valuenow`, `aria-orientation` and the state attributes. Range\nthumbs are named Minimum / Maximum (Value N past two). The first thumb takes the\nField id.",
+      "translation": "Rend `role=\"slider\"` avec `aria-valuemin` / `aria-valuemax` bornés par ses\nvoisines, `aria-valuenow`, `aria-orientation` et les attributs d'état. Les poignées\nd'une plage sont nommées Minimum / Maximum (Value N au-delà de deux). La première poignée reçoit\nl'id du Field."
+    },
+    "f54e8f7d2b3a": {
+      "source": "### useSliderContext() {#useslidercontext}",
+      "translation": "### useSliderContext() {#useslidercontext}"
+    },
+    "8bebd6be77b9": {
+      "source": "Returns `values`, `bounds`, `range`, `orientation`, `disabled`, `readOnly`,\n`invalid`, `required`, `draggingIndex`, `minDistance` and the actions.",
+      "translation": "Renvoie `values`, `bounds`, `range`, `orientation`, `disabled`, `readOnly`,\n`invalid`, `required`, `draggingIndex`, `minDistance` et les actions."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "a3d0106a3aeb": {
+      "source": "| Key                       | Action                 |\n| ------------------------- | ---------------------- |\n| `ArrowRight` / `ArrowUp`  | Increase by one step   |\n| `ArrowLeft` / `ArrowDown` | Decrease by one step   |\n| `PageUp`                  | Increase by ten steps  |\n| `PageDown`                | Decrease by ten steps  |\n| `Home`                    | Minimum (or neighbour) |\n| `End`                     | Maximum (or neighbour) |",
+      "translation": "| Touche | Action |\n| ------------------------- | ---------------------- |\n| `ArrowRight` / `ArrowUp` | Augmente d'un pas |\n| `ArrowLeft` / `ArrowDown` | Diminue d'un pas |\n| `PageUp` | Augmente de dix pas |\n| `PageDown` | Diminue de dix pas |\n| `Home` | Minimum (ou voisine) |\n| `End` | Maximum (ou voisine) |"
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "source": "docs/ai-assistants.mdx",
+  "segments": {
+    "91ef40478bdd": {
+      "source": "Using AI assistants",
+      "translation": "استخدام مساعدي الذكاء الاصطناعي"
+    },
+    "e338eaf605e3": {
+      "source": "Teach Copilot, Cursor, Claude, or any LLM to write correct @takeoff-ui/react-spar code.",
+      "translation": "علّم Copilot أو Cursor أو Claude أو أي نموذج لغوي كبير (LLM) كتابة كود صحيح باستخدام @takeoff-ui/react-spar."
+    },
+    "df91e8e36543": {
+      "source": "# Using AI assistants {#using-ai-assistants}",
+      "translation": "# استخدام مساعدي الذكاء الاصطناعي {#using-ai-assistants}"
+    },
+    "b6d8297dc7e7": {
+      "source": "Coding assistants do not know this library's component contracts by default.\nWithout the library guidance, they may invent props, reach for a raw `<div>`\ninstead of a component, or copy patterns from a different design system.",
+      "translation": "لا يعرف مساعدو البرمجة عقود مكوّنات هذه المكتبة افتراضيًا.\nوبدون إرشادات المكتبة، قد يخترعون خصائص (props) غير موجودة، أو يلجؤون إلى `<div>` خام\nبدلًا من مكوّن، أو ينسخون أنماطًا من نظام تصميم مختلف."
+    },
+    "00afd530d1b1": {
+      "source": "Add the generated project guidance for your tool below. It gives the assistant\nthe component map and house rules; use the linked component docs for the full\nAPI and use the migration guide for v1 applications.",
+      "translation": "أضف إرشادات المشروع المُولَّدة الخاصة بأداتك أدناه. فهي تمنح المساعد\nخريطة المكوّنات وقواعد المكتبة؛ واستخدم وثائق المكوّنات المرتبطة للاطلاع على واجهة\nAPI الكاملة، واستخدم دليل الترحيل لتطبيقات v1."
+    },
+    "a52fac8c4b7b": {
+      "source": "For GitHub Copilot, put the generated guidance at\n`.github/copilot-instructions.md`. Copilot loads that file for work in the\nrepository; this is the Copilot-specific path.",
+      "translation": "بالنسبة لـ GitHub Copilot، ضع الإرشادات المُولَّدة في\n`.github/copilot-instructions.md`. يحمّل Copilot ذلك الملف للعمل داخل\nالمستودع؛ وهذا هو المسار الخاص بـ Copilot."
+    },
+    "c14b3e3bcd03": {
+      "source": "If the file already exists, merge the generated Rules and Components sections\ninto it instead of overwriting the repository's instructions. Commit the\nresulting instructions file so the whole team gets the same guidance.",
+      "translation": "إذا كان الملف موجودًا بالفعل، فادمج قسمي Rules وComponents المُولَّدين\nفيه بدلًا من الكتابة فوق تعليمات المستودع. ثم قم بعمل commit لملف التعليمات\nالناتج ليحصل الفريق بأكمله على الإرشادات نفسها."
+    },
+    "44da430b7aa3": {
+      "source": "Copilot's agent mode can also use an `AGENTS.md` file at the repository root.\nInline completions do not load either file as a complete project guide; they\nmainly use the current editor context.",
+      "translation": "يمكن لوضع الوكيل (agent mode) في Copilot أيضًا استخدام ملف `AGENTS.md` في جذر المستودع.\nأما الإكمالات المضمّنة فلا تحمّل أيًّا من الملفين كدليل كامل للمشروع؛ إذ إنها\nتستخدم بشكل أساسي سياق المحرر الحالي."
+    },
+    "d0388b553785": {
+      "source": "**Check it worked:** open Copilot Chat and ask it to _\"add a primary button that\nshows a loading spinner\"_. You should get `Button` from `@takeoff-ui/react-spar`\nwith a `loading` prop — not a hand-rolled `<button>`.",
+      "translation": "**تحقّق من نجاح الإعداد:** افتح Copilot Chat واطلب منه _\"إضافة زر أساسي\nيعرض مؤشر تحميل دوّار\"_. ينبغي أن تحصل على `Button` من `@takeoff-ui/react-spar`\nمع الخاصية `loading` — وليس `<button>` مكتوبًا يدويًا."
+    },
+    "4635ffa18129": {
+      "source": "Cursor reads `AGENTS.md` at the repository root automatically.",
+      "translation": "يقرأ Cursor الملف `AGENTS.md` في جذر المستودع تلقائيًا."
+    },
+    "f72fd48eee22": {
+      "source": "If `AGENTS.md` already exists, merge the generated sections instead of\noverwriting it. Commit the resulting instructions file so the whole team gets\nthe same guidance.",
+      "translation": "إذا كان `AGENTS.md` موجودًا بالفعل، فادمج الأقسام المُولَّدة بدلًا من\nالكتابة فوقه. ثم قم بعمل commit لملف التعليمات الناتج ليحصل الفريق بأكمله على\nالإرشادات نفسها."
+    },
+    "704c7f039c27": {
+      "source": "**Optional —** to scope the rules to your UI code instead of the whole\nrepository, use a rule file at `.cursor/rules/takeoff.mdc` with the same\ncontent, prefixed with:",
+      "translation": "**اختياري —** لقصر القواعد على كود واجهة المستخدم بدلًا من المستودع\nبأكمله، استخدم ملف قواعد في `.cursor/rules/takeoff.mdc` بالمحتوى نفسه،\nمسبوقًا بما يلي:"
+    },
+    "7ce4ec595dfe": {
+      "source": "**Check it worked:** ask Cursor for _\"a primary button that shows a loading\nspinner\"_. You should get `Button` from `@takeoff-ui/react-spar` with a\n`loading` prop — not a hand-rolled `<button>`.",
+      "translation": "**تحقّق من نجاح الإعداد:** اطلب من Cursor _\"زرًا أساسيًا يعرض مؤشر تحميل\nدوّار\"_. ينبغي أن تحصل على `Button` من `@takeoff-ui/react-spar` مع الخاصية\n`loading` — وليس `<button>` مكتوبًا يدويًا."
+    },
+    "e31459102714": {
+      "source": "Claude Code reads `AGENTS.md` (or `CLAUDE.md`) at the repository root\nautomatically.",
+      "translation": "يقرأ Claude Code الملف `AGENTS.md` (أو `CLAUDE.md`) في جذر المستودع\nتلقائيًا."
+    },
+    "e36718a5968f": {
+      "source": "If `AGENTS.md` or `CLAUDE.md` already exists, merge the generated sections\ninstead of overwriting it. Commit the resulting instructions file so the whole\nteam gets the same guidance.",
+      "translation": "إذا كان `AGENTS.md` أو `CLAUDE.md` موجودًا بالفعل، فادمج الأقسام المُولَّدة\nبدلًا من الكتابة فوقه. ثم قم بعمل commit لملف التعليمات الناتج ليحصل الفريق\nبأكمله على الإرشادات نفسها."
+    },
+    "f04870ceae74": {
+      "source": "**Check it worked:** ask for _\"a primary button that shows a loading spinner\"_.\nYou should get `Button` from `@takeoff-ui/react-spar` with a `loading` prop —\nnot a hand-rolled `<button>`.",
+      "translation": "**تحقّق من نجاح الإعداد:** اطلب _\"زرًا أساسيًا يعرض مؤشر تحميل دوّار\"_.\nينبغي أن تحصل على `Button` من `@takeoff-ui/react-spar` مع الخاصية `loading` —\nوليس `<button>` مكتوبًا يدويًا."
+    },
+    "0328b3e7db8d": {
+      "source": "**Another editor or CLI agent?** If the tool supports `AGENTS.md`, copy the\ntemplate to the repository root:",
+      "translation": "**محرر آخر أو وكيل سطر أوامر (CLI)؟** إذا كانت الأداة تدعم `AGENTS.md`، فانسخ\nالقالب إلى جذر المستودع:"
+    },
+    "cdcd1c82545b": {
+      "source": "Some tools need to be pointed at it explicitly. Check the tool's docs if it does\nnot load `AGENTS.md` automatically.",
+      "translation": "تحتاج بعض الأدوات إلى توجيهها إليه صراحةً. راجع وثائق الأداة إذا كانت\nلا تحمّل `AGENTS.md` تلقائيًا."
+    },
+    "5085cdb4bb90": {
+      "source": "**A chat window instead?** For ChatGPT, Gemini, or a self-hosted model, give it\nthe whole library once at the start of the session:",
+      "translation": "**نافذة محادثة بدلًا من ذلك؟** بالنسبة لـ ChatGPT أو Gemini أو نموذج مستضاف ذاتيًا، أعطه\nالمكتبة بأكملها مرة واحدة في بداية الجلسة:"
+    },
+    "7f102b18ff12": {
+      "source": "    https://v2.takeoffui.com/llms-full.txt",
+      "translation": "    https://v2.takeoffui.com/llms-full.txt"
+    },
+    "132480812d59": {
+      "source": "That single file contains every component's API and usage guidance. For a\nsmaller payload, paste just the component you're working on — append `.md` to\nany docs URL:",
+      "translation": "يحتوي ذلك الملف الواحد على واجهة API وإرشادات الاستخدام لكل مكوّن. وللحصول على\nحمولة أصغر، الصق فقط المكوّن الذي تعمل عليه — أضف `.md` إلى\nأي عنوان URL في الوثائق:"
+    },
+    "820dd6350306": {
+      "source": "    https://v2.takeoffui.com/docs/components/button.md",
+      "translation": "    https://v2.takeoffui.com/docs/components/button.md"
+    },
+    "471f41fa1146": {
+      "source": "### Package version note {#package-version-note}",
+      "translation": "### ملاحظة حول إصدار الحزمة {#package-version-note}"
+    },
+    "b371c83aca7d": {
+      "source": "**Requires 0.4.0 or newer.** If the `agents/` directory isn't in your\n`node_modules`, you're on an older version — upgrade, or copy from the\n[template on GitHub](https://github.com/turkishtechnology/takeoff-v2/blob/develop/packages/react-spar/agents/AGENTS.template.md).",
+      "translation": "**يتطلب الإصدار 0.4.0 أو أحدث.** إذا لم يكن الدليل `agents/` موجودًا في\n`node_modules` لديك، فأنت تستخدم إصدارًا أقدم — قم بالترقية، أو انسخ من\n[القالب على GitHub](https://github.com/turkishtechnology/takeoff-v2/blob/develop/packages/react-spar/agents/AGENTS.template.md)."
+    },
+    "d6d180d891fa": {
+      "source": "**Already have that file?** Don't overwrite it — paste the **Rules** and\n**Components** sections from the template into what you have.",
+      "translation": "**لديك ذلك الملف بالفعل؟** لا تكتب فوقه — الصق قسمي **Rules**\nو**Components** من القالب في الملف الموجود لديك."
+    },
+    "df2181a36cfb": {
+      "source": "## Migrating a v1 application {#migrating-a-v1-application}",
+      "translation": "## ترحيل تطبيق v1 {#migrating-a-v1-application}"
+    },
+    "9ea5bc8cc569": {
+      "source": "For a v1-to-v2 migration, use the AI assistant as the primary operator for the\nrepetitive work instead of manually rewriting every screen. The migration skill\nships in the package, so there is nothing to clone:",
+      "translation": "لترحيل من v1 إلى v2، استخدم مساعد الذكاء الاصطناعي كمنفّذ أساسي\nللعمل المتكرر بدلًا من إعادة كتابة كل شاشة يدويًا. تأتي مهارة الترحيل\nضمن الحزمة، لذا لا حاجة إلى استنساخ أي شيء:"
+    },
+    "bad73181af0d": {
+      "source": "`SKILL.md` is the entry point; the `references/` directory beside it holds the\ninventory commands, the v1-to-v2 component map, the prop and event translation,\nthe one-time setup, and the known coverage gaps. To keep it beside the guidance\nyour assistant already loads, copy it into the repository:",
+      "translation": "`SKILL.md` هو نقطة الدخول؛ ويحتوي الدليل `references/` المجاور له على\nأوامر الجرد، وخريطة المكوّنات من v1 إلى v2، وتحويل الخصائص والأحداث،\nوالإعداد لمرة واحدة، وفجوات التغطية المعروفة. ولإبقائه بجانب الإرشادات\nالتي يحمّلها مساعدك بالفعل، انسخه إلى المستودع:"
+    },
+    "f31c196d0d55": {
+      "source": "`migrate v1 ./src` is a request to an AI assistant in Chat or Agent mode. It is\nnot a shell command and there is no `migrate` executable installed by the npm\npackage. Open the consumer repository as the assistant's workspace, then send\nthe request there:",
+      "translation": "`migrate v1 ./src` طلب موجّه إلى مساعد ذكاء اصطناعي في وضع Chat أو Agent. وهو\nليس أمر shell ولا يوجد ملف تنفيذي باسم `migrate` تثبّته حزمة\nnpm. افتح مستودع المستهلك كمساحة عمل للمساعد، ثم أرسل\nالطلب هناك:"
+    },
+    "fe33e1154d7f": {
+      "source": "For a large application, continue with a route or screen boundary:",
+      "translation": "بالنسبة للتطبيقات الكبيرة، تابع بحدود مسار (route) أو شاشة:"
+    },
+    "1b095587743d": {
+      "source": "The assistant must not silently replace a v1-only gap component or remove v1\npackages before the inventory confirms that only explicitly approved gaps\nremain. See [Migrating from v1](./migration-v1) for the complete workflow.",
+      "translation": "يجب ألا يستبدل المساعد بصمت مكوّنًا من فجوات v1 فقط أو يزيل حزم v1\nقبل أن يؤكد الجرد أنه لم يتبقَّ سوى الفجوات المعتمدة صراحةً.\nراجع [الترحيل من v1](./migration-v1) للاطلاع على سير العمل الكامل."
+    },
+    "58015c2a449e": {
+      "source": "## Giving it the full API {#giving-it-the-full-api}",
+      "translation": "## تزويده بواجهة API الكاملة {#giving-it-the-full-api}"
+    },
+    "a50ccccaae81": {
+      "source": "The file you just copied is an index: every component, what it's for, and the\nhouse rules. It deliberately doesn't include full prop tables — that would be\ntoo large to keep in context.",
+      "translation": "الملف الذي نسخته للتو فهرس: كل مكوّن، والغرض منه، وقواعد\nالمكتبة. وهو لا يتضمن عمدًا جداول الخصائص الكاملة — إذ ستكون\nأكبر من أن تبقى في السياق."
+    },
+    "deaed09c26ab": {
+      "source": "When an assistant needs the complete API for a component, point it at the\nMarkdown docs. Every page is available by appending `.md` to its URL:",
+      "translation": "عندما يحتاج المساعد إلى واجهة API الكاملة لمكوّن، وجّهه إلى وثائق\nMarkdown. كل صفحة متاحة بإضافة `.md` إلى عنوان URL الخاص بها:"
+    },
+    "f7de73f6068b": {
+      "source": "| URL                                                        | Use it for                                    |\n| ---------------------------------------------------------- | --------------------------------------------- |\n| `/docs/components/<name>.md`                               | One component. Start here — smallest payload. |\n| [`/llms-full.txt`](https://v2.takeoffui.com/llms-full.txt) | The entire library, in one file.              |\n| [`/llms.txt`](https://v2.takeoffui.com/llms.txt)           | An index of every page, for tools that crawl. |",
+      "translation": "| URL | استخدمه من أجل |\n| ---------------------------------------------------------- | --------------------------------------------- |\n| `/docs/components/<name>.md` | مكوّن واحد. ابدأ من هنا — أصغر حمولة. |\n| [`/llms-full.txt`](https://v2.takeoffui.com/llms-full.txt) | المكتبة بأكملها، في ملف واحد. |\n| [`/llms.txt`](https://v2.takeoffui.com/llms.txt) | فهرس بكل الصفحات، للأدوات التي تزحف عبر المواقع. |"
+    },
+    "343f1dc0bee3": {
+      "source": "These include guidance the API tables alone don't carry: when to reach for a\ncomponent, and which neighbouring component to use instead when it isn't the\nright fit.",
+      "translation": "تتضمن هذه إرشادات لا تحملها جداول API وحدها: متى تلجأ إلى\nمكوّن ما، وأي مكوّن مجاور تستخدمه بدلًا منه عندما لا يكون\nالخيار المناسب."
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/listbox.mdx",
+  "segments": {
+    "3345a20c6180": {
+      "source": "Listbox",
+      "translation": "Listbox"
+    },
+    "2ade4f23ac72": {
+      "source": "An always-visible list of options to pick one or several from, with a header, a search band, groups, descriptions and an empty state.",
+      "translation": "Eine stets sichtbare Liste von Optionen zur Auswahl einer oder mehrerer davon, mit Header, Suchleiste, Gruppen, Beschreibungen und Leerzustand."
+    },
+    "33eb18a09095": {
+      "source": "# Listbox {#listbox}",
+      "translation": "# Listbox {#listbox}"
+    },
+    "6d656ef2ea8d": {
+      "source": "`Listbox` is a list of options that stays on the page, unlike a `Select`, which\nopens one in a popover. Pick one option or, with `multiple`, several. A header\nnames the list, an optional search band narrows it, and items can carry an icon\nor avatar, a description, and group headings.",
+      "translation": "`Listbox` ist eine Liste von Optionen, die auf der Seite bleibt – anders als ein `Select`, das\nsie in einem Popover öffnet. Wählen Sie eine Option oder mit `multiple` mehrere aus. Ein Header\nbenennt die Liste, eine optionale Suchleiste grenzt sie ein, und Items können ein Icon\noder einen Avatar, eine Beschreibung und Gruppenüberschriften tragen."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "5bafb13ba9ba": {
+      "source": "`Listbox.Title` names the list. Without a title, put an `aria-label` on\n`Listbox.Content`, or wrap the Listbox in a `Field` with a `Field.Label`.",
+      "translation": "`Listbox.Title` benennt die Liste. Ohne Titel setzen Sie ein `aria-label` an\n`Listbox.Content` oder umschließen die Listbox mit einem `Field` samt `Field.Label`."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "8c0a6e84d310": {
+      "source": "`value` / `onValueChange` are a controlled pair; `defaultValue` starts an\nuncontrolled listbox. `Listbox.Search` only reports what is typed: render the\nmatching items yourself, and render `Listbox.Empty` in place of\n`Listbox.Content` when nothing matches.",
+      "translation": "`value` / `onValueChange` sind ein kontrolliertes Paar; `defaultValue` startet eine\nunkontrollierte Listbox. `Listbox.Search` meldet nur, was eingegeben wird: Rendern Sie die\npassenden Items selbst und rendern Sie `Listbox.Empty` anstelle von\n`Listbox.Content`, wenn nichts passt."
+    },
+    "4bff4870c9b4": {
+      "source": "## Multiple selection {#multiple-selection}",
+      "translation": "## Mehrfachauswahl {#multiple-selection}"
+    },
+    "82ae635d5c88": {
+      "source": "With `multiple`, the value is an array and every click or <kbd>Space</kbd>\ntoggles one option. Without it, selecting an option replaces the value, and\nselecting the selected option keeps it.",
+      "translation": "Mit `multiple` ist der Wert ein Array, und jeder Klick bzw. jedes <kbd>Space</kbd>\nschaltet eine Option um. Ohne diese Prop ersetzt die Auswahl einer Option den Wert, und\ndie erneute Auswahl der ausgewählten Option behält ihn bei."
+    },
+    "97308902e693": {
+      "source": "## Header and search bands {#header-and-search-bands}",
+      "translation": "## Header- und Suchleisten {#header-and-search-bands}"
+    },
+    "9f7ec0edcb46": {
+      "source": "`Listbox.Header` and `Listbox.Search` take a `type`: `basic`, `divided` (a\nborder toward the list), `light` (a light band), `dark` or `primary` (a filled\nband). The header defaults to `divided` and the search band to `basic`. Content\nafter the title, such as a `Badge`, sits at the end of the header.",
+      "translation": "`Listbox.Header` und `Listbox.Search` akzeptieren einen `type`: `basic`, `divided` (ein\nRahmen zur Liste hin), `light` (eine helle Leiste), `dark` oder `primary` (eine gefüllte\nLeiste). Der Header verwendet standardmäßig `divided`, die Suchleiste `basic`. Inhalte\nnach dem Titel, etwa ein `Badge`, stehen am Ende des Headers."
+    },
+    "381a8b16f23a": {
+      "source": "## Size {#size}",
+      "translation": "## Größe {#size}"
+    },
+    "8ccb9b65392b": {
+      "source": "`size` scales the items: `small`, `base` (the default) or `large`.",
+      "translation": "`size` skaliert die Items: `small`, `base` (Standard) oder `large`."
+    },
+    "e5320ae8b7a2": {
+      "source": "## Items {#items}",
+      "translation": "## Items {#items}"
+    },
+    "9a1747594e8f": {
+      "source": "`startContent` holds an icon or an `Avatar`, and `description` a secondary line\nthat also describes the option to assistive technology. A selected item shows a\ncheck. `variant` colours the label and the selection border: `neutral` (the\ndefault), `info` or `danger`. `disabled` keeps an item visible but out of reach\nof the pointer and the keyboard.",
+      "translation": "`startContent` enthält ein Icon oder einen `Avatar`, und `description` eine zweite Zeile,\ndie die Option auch für assistive Technologien beschreibt. Ein ausgewähltes Item zeigt ein\nHäkchen. `variant` färbt die Beschriftung und den Auswahlrahmen: `neutral` (Standard),\n`info` oder `danger`. `disabled` lässt ein Item sichtbar, entzieht es aber\nZeiger und Tastatur."
+    },
+    "79d2ee2f1acf": {
+      "source": "## Error and empty states {#error-and-empty-states}",
+      "translation": "## Fehler- und Leerzustände {#error-and-empty-states}"
+    },
+    "c2af35347558": {
+      "source": "`invalid` draws the error border and sets `aria-invalid`; inside a `Field`, the\nListbox takes `invalid`, `required`, `disabled` and the label from the field.\n`Listbox.Empty` is what an empty list shows, typically an `EmptyState`, with the\nsearch band disabled.",
+      "translation": "`invalid` zeichnet den Fehlerrahmen und setzt `aria-invalid`; innerhalb eines `Field` übernimmt die\nListbox `invalid`, `required`, `disabled` und die Beschriftung vom Feld.\n`Listbox.Empty` ist das, was eine leere Liste anzeigt, typischerweise ein `EmptyState`, wobei die\nSuchleiste deaktiviert ist."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## Beschriftungen {#labels}"
+    },
+    "09295c824921": {
+      "source": "`labels.search` (`\"Search\"`) is the placeholder and accessible name of\n`Listbox.Search`, merged per key over provider `defaultProps.labels`. An\nexplicit `placeholder` or `aria-label` wins.",
+      "translation": "`labels.search` (`\"Search\"`) ist Platzhalter und barrierefreier Name von\n`Listbox.Search` und wird schlüsselweise über `defaultProps.labels` des Providers gelegt. Ein\nexplizites `placeholder` oder `aria-label` hat Vorrang."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "4cec4c83ac10": {
+      "source": "- `Listbox.Content` is a `role=\"listbox\"` and a single tab stop. Options are\n  `role=\"option\"` with `aria-selected`; the focused option is tracked with\n  `aria-activedescendant`, so focus stays on the list.\n- With `multiple`, the list carries `aria-multiselectable=\"true\"`.\n- `Listbox.Group` is a `role=\"group\"` named by its `Listbox.GroupLabel`.\n- `invalid`, `required` and `disabled` set `aria-invalid`, `aria-required` and\n  `aria-disabled` on the list. A disabled list leaves the tab order.\n- `Listbox.Search` is a `role=\"search\"` region around a native search field.\n- `Listbox.Empty` is a polite `role=\"status\"`, so a search that empties the list\n  is announced.\n- <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> move to the next or previous option\n  and <kbd>Home</kbd> / <kbd>End</kbd> to the first or last, skipping disabled\n  ones. Focus does not wrap.\n- <kbd>Space</kbd> or <kbd>Enter</kbd> selects the focused option (toggles it\n  with `multiple`).\n- Typing characters moves to the next option whose text starts with them.\n- With a `name`, the selection is submitted with the surrounding form.",
+      "translation": "- `Listbox.Content` ist eine `role=\"listbox\"` und ein einzelner Tab-Stopp. Optionen sind\n  `role=\"option\"` mit `aria-selected`; die fokussierte Option wird über\n  `aria-activedescendant` verfolgt, sodass der Fokus auf der Liste bleibt.\n- Mit `multiple` trägt die Liste `aria-multiselectable=\"true\"`.\n- `Listbox.Group` ist eine `role=\"group\"`, benannt durch ihr `Listbox.GroupLabel`.\n- `invalid`, `required` und `disabled` setzen `aria-invalid`, `aria-required` und\n  `aria-disabled` an der Liste. Eine deaktivierte Liste verlässt die Tab-Reihenfolge.\n- `Listbox.Search` ist eine `role=\"search\"`-Region um ein natives Suchfeld.\n- `Listbox.Empty` ist ein höflicher `role=\"status\"`, sodass eine Suche, die die Liste leert,\n  angesagt wird.\n- <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> wechseln zur nächsten bzw. vorherigen Option\n  und <kbd>Home</kbd> / <kbd>End</kbd> zur ersten bzw. letzten, wobei deaktivierte\n  übersprungen werden. Der Fokus springt nicht um.\n- <kbd>Space</kbd> oder <kbd>Enter</kbd> wählt die fokussierte Option aus (schaltet sie\n  bei `multiple` um).\n- Die Eingabe von Zeichen springt zur nächsten Option, deren Text mit ihnen beginnt.\n- Mit einem `name` wird die Auswahl mit dem umgebenden Formular übermittelt."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

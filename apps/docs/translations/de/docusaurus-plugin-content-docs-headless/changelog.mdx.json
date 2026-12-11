@@ -1,0 +1,13 @@
+{
+  "source": "headless/changelog.mdx",
+  "segments": {
+    "164b3d4809f9": {
+      "source": "Changelog",
+      "translation": "Änderungsprotokoll"
+    },
+    "c0180ae22809": {
+      "source": "Release notes for @turkish-technology/spar, the package behind Takeoff Headless.",
+      "translation": "Versionshinweise für @turkish-technology/spar, das Paket hinter Takeoff Headless."
+    }
+  }
+}

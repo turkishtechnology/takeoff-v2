@@ -1,0 +1,129 @@
+{
+  "source": "headless/Components/Tour.mdx",
+  "segments": {
+    "cd9e8f38bcfe": {
+      "source": "Tour",
+      "translation": "Tour"
+    },
+    "9bd39ed080b1": {
+      "source": "Headless product tour — steps that point at elements on the page, a dimmed overlay with a spotlight cutout, and a step card that is centered when a step has no target.",
+      "translation": "Headless ürün turu: sayfadaki öğeleri gösteren adımlar, spot ışığı boşluklu karartılmış bir katman ve adımın hedefi olmadığında ortalanan bir adım kartı."
+    },
+    "20a60f61a79b": {
+      "source": "# Tour {#tour}",
+      "translation": "# Tour {#tour}"
+    },
+    "0a0e8bbfaa15": {
+      "source": "A guided walkthrough of an interface. `Tour.Root` owns the open state and the\nactive step. Each `Tour.Step` names the element it points at; while it is the\nactive step its `Tour.Content` is portaled next to that element, or centered on\nscreen when the step has no target. `Tour.Overlay` dims the page and cuts a\nrounded hole around the active target.",
+      "translation": "Bir arayüzün rehberli turu. `Tour.Root` açık durumu ve aktif adımı yönetir. Her\n`Tour.Step` işaret ettiği öğeyi belirtir; aktif adım olduğu sürece `Tour.Content`\nöğesi portal ile o öğenin yanına yerleştirilir ya da adımın hedefi yoksa ekranda\nortalanır. `Tour.Overlay` sayfayı karartır ve aktif hedefin çevresinde köşeleri\nyuvarlatılmış bir boşluk açar."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "f7f8e931dbcb": {
+      "source": "- ✅ Steps target a CSS selector, an element, a ref or a function; a step with\n  no target, or one whose target is not found, is centered\n- ✅ Controlled or uncontrolled open state and active step\n- ✅ `onOpenChange(open, reason)` says why the tour closed: `finish`, `close`,\n  `escape` or `programmatic`\n- ✅ Floating UI placement with flip, shift and an arrow;\n  `data-reference-hidden` when the target scrolls out of view\n- ✅ Scrolls the target into view when a step opens (only when it is not already\n  fully visible)\n- ✅ SVG overlay with a spotlight cutout (`padding`, `radius`); the cutout\n  blocks clicks unless `allowTargetInteraction`\n- ✅ `role=\"dialog\"` content named by its title and described by its\n  description; `aria-modal` and a focus trap in modal tours\n- ✅ Escape closes, ArrowRight / ArrowLeft move between steps\n- ✅ Focus returns to where it was before the tour opened",
+      "translation": "- ✅ Adımlar bir CSS seçiciyi, bir öğeyi, bir ref'i veya bir fonksiyonu hedefler; hedefi\n  olmayan ya da hedefi bulunamayan adım ortalanır\n- ✅ Kontrollü veya kontrolsüz açık durum ve aktif adım\n- ✅ `onOpenChange(open, reason)` turun neden kapandığını bildirir: `finish`, `close`,\n  `escape` veya `programmatic`\n- ✅ Flip, shift ve ok ile Floating UI konumlandırması; hedef görünümden çıkacak\n  şekilde kaydırıldığında `data-reference-hidden`\n- ✅ Bir adım açıldığında hedefi görünüme kaydırır (yalnızca zaten tamamen görünür\n  değilse)\n- ✅ Spot ışığı boşluklu SVG katmanı (`padding`, `radius`); boşluk,\n  `allowTargetInteraction` olmadıkça tıklamaları engeller\n- ✅ Başlığıyla adlandırılan ve açıklamasıyla tanımlanan `role=\"dialog\"` içerik;\n  modal turlarda `aria-modal` ve odak tuzağı\n- ✅ Escape kapatır, ArrowRight / ArrowLeft adımlar arasında geçiş yapar\n- ✅ Odak, tur açılmadan önceki yerine geri döner"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "5cd9a0c7971d": {
+      "source": "Parts are also exported by name: `Tour` (the root, as `Tour.Root`), `TourStep`,\n`TourOverlay`, `TourContent`, `TourTitle`, `TourDescription`, `TourNext`,\n`TourPrev`, `TourClose`, `TourArrow`, plus `useTourContext`.",
+      "translation": "Parçalar adlarıyla da dışa aktarılır: `Tour` (kök, `Tour.Root` olarak), `TourStep`,\n`TourOverlay`, `TourContent`, `TourTitle`, `TourDescription`, `TourNext`,\n`TourPrev`, `TourClose`, `TourArrow` ve ayrıca `useTourContext`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "9595a8ac48c2": {
+      "source": "### Tour.Root {#tourroot}",
+      "translation": "### Tour.Root {#tourroot}"
+    },
+    "16f60de75009": {
+      "source": "State only; renders no DOM.",
+      "translation": "Yalnızca durum tutar; DOM render etmez."
+    },
+    "bd56a6012af6": {
+      "source": "| Name                  | Type      | Default   | Description                                              |\n| --------------------- | --------- | --------- | -------------------------------------------------------- |\n| `id?`                 | `string`  | generated | Base id; step title and description ids derive from it   |\n| `open?`               | `boolean` | —         | Controlled open state                                    |\n| `defaultOpen?`        | `boolean` | `false`   | Initial open state                                       |\n| `active?`             | `number`  | —         | Controlled zero-based active step                        |\n| `defaultActive?`      | `number`  | `0`       | Initial step; an uncontrolled tour returns to it on open |\n| `modal?`              | `boolean` | `true`    | `aria-modal` and a focus trap on the content             |\n| `keyboardNavigation?` | `boolean` | `true`    | ArrowRight / ArrowLeft move between steps                |\n| `closeOnEscape?`      | `boolean` | `true`    | Escape closes the tour                                   |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| --------------------- | --------- | --------- | -------------------------------------------------------- |\n| `id?` | `string` | üretilir | Temel id; adım başlığı ve açıklama id'leri bundan türetilir |\n| `open?` | `boolean` | — | Kontrollü açık durum |\n| `defaultOpen?` | `boolean` | `false` | Başlangıç açık durumu |\n| `active?` | `number` | — | Sıfır tabanlı kontrollü aktif adım |\n| `defaultActive?` | `number` | `0` | Başlangıç adımı; kontrolsüz bir tur açıldığında buna döner |\n| `modal?` | `boolean` | `true` | İçerikte `aria-modal` ve odak tuzağı |\n| `keyboardNavigation?` | `boolean` | `true` | ArrowRight / ArrowLeft adımlar arasında geçiş yapar |\n| `closeOnEscape?` | `boolean` | `true` | Escape turu kapatır |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Olaylar {#events}"
+    },
+    "ccbf397c6fb9": {
+      "source": "| Name              | Parameters                                | When Triggered                                |\n| ----------------- | ----------------------------------------- | --------------------------------------------- |\n| `onOpenChange?`   | `open: boolean, reason?: TourCloseReason` | The tour opens or closes                      |\n| `onActiveChange?` | `index: number`                           | The active step changes                       |\n| `onFinish?`       | —                                         | Next on the last step, right before it closes |",
+      "translation": "| Ad | Parametreler | Ne Zaman Tetiklenir |\n| ----------------- | ----------------------------------------- | --------------------------------------------- |\n| `onOpenChange?` | `open: boolean, reason?: TourCloseReason` | Tur açılır veya kapanır |\n| `onActiveChange?` | `index: number` | Aktif adım değişir |\n| `onFinish?` | — | Son adımda Next'e basıldığında, tur kapanmadan hemen önce |"
+    },
+    "9a63e3855b86": {
+      "source": "### Tour.Step {#tourstep}",
+      "translation": "### Tour.Step {#tourstep}"
+    },
+    "678d6a747c79": {
+      "source": "Renders no DOM; its children render only while it is the active step. Steps are\nordered by mount order.",
+      "translation": "DOM render etmez; children yalnızca aktif adımken render edilir. Adımlar mount\nsırasına göre sıralanır."
+    },
+    "0f41156f2dd3": {
+      "source": "| Name              | Type                                     | Default    | Description                                 |\n| ----------------- | ---------------------------------------- | ---------- | ------------------------------------------- |\n| `target?`         | `TourTarget`                             | —          | Selector, element, ref or function          |\n| `side?`           | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'bottom'` | Preferred side; flips when there is no room |\n| `align?`          | `'start' \\| 'center' \\| 'end'`           | `'center'` | Alignment along the side                    |\n| `sideOffset?`     | `number`                                 | `12`       | Gap between target and content              |\n| `scrollIntoView?` | `boolean \\| ScrollIntoViewOptions`       | `true`     | Scroll the target to the viewport centre    |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------------- | ---------------------------------------- | ---------- | ------------------------------------------- |\n| `target?` | `TourTarget` | — | Seçici, öğe, ref veya fonksiyon |\n| `side?` | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'bottom'` | Tercih edilen taraf; yer yoksa ters çevrilir |\n| `align?` | `'start' \\| 'center' \\| 'end'` | `'center'` | Taraf boyunca hizalama |\n| `sideOffset?` | `number` | `12` | Hedef ile içerik arasındaki boşluk |\n| `scrollIntoView?` | `boolean \\| ScrollIntoViewOptions` | `true` | Hedefi viewport'un ortasına kaydırır |"
+    },
+    "7921bc746c01": {
+      "source": "### Tour.Overlay {#touroverlay}",
+      "translation": "### Tour.Overlay {#touroverlay}"
+    },
+    "63b858da1446": {
+      "source": "A portaled, fixed `<svg>`: a `path[data-tour-overlay-mask]` with an even-odd\nhole, plus a transparent `rect[data-tour-overlay-shield]` over the hole unless\n`allowTargetInteraction`. Style the dim colour with `fill` on the path.",
+      "translation": "Portal ile render edilen sabit bir `<svg>`: even-odd boşluklu bir `path[data-tour-overlay-mask]`\nve `allowTargetInteraction` olmadıkça boşluğun üzerinde saydam bir\n`rect[data-tour-overlay-shield]`. Karartma rengini path üzerindeki `fill` ile ayarlayın."
+    },
+    "27761752ccd6": {
+      "source": "| Name                      | Type                  | Default         | Description                     |\n| ------------------------- | --------------------- | --------------- | ------------------------------- |\n| `padding?`                | `number`              | `4`             | Space between target and cutout |\n| `radius?`                 | `number`              | `8`             | Corner radius of the cutout     |\n| `allowTargetInteraction?` | `boolean`             | `false`         | Let clicks reach the target     |\n| `container?`              | `HTMLElement \\| null` | `document.body` | Portal container                |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------------------------- | --------------------- | --------------- | ------------------------------- |\n| `padding?` | `number` | `4` | Hedef ile boşluk arasındaki mesafe |\n| `radius?` | `number` | `8` | Boşluğun köşe yarıçapı |\n| `allowTargetInteraction?` | `boolean` | `false` | Tıklamaların hedefe ulaşmasına izin verir |\n| `container?` | `HTMLElement \\| null` | `document.body` | Portal kapsayıcısı |"
+    },
+    "d223024a3ba2": {
+      "source": "| Attribute        | Value  | Purpose                      |\n| ---------------- | ------ | ---------------------------- |\n| `data-state`     | `open` | Always while rendered        |\n| `data-spotlight` | —      | The active step has a target |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ---------------- | ------ | ---------------------------- |\n| `data-state` | `open` | Render edildiği sürece her zaman |\n| `data-spotlight` | — | Aktif adımın bir hedefi var |"
+    },
+    "0d3dc58d16a9": {
+      "source": "### Tour.Content {#tourcontent}",
+      "translation": "### Tour.Content {#tourcontent}"
+    },
+    "3248ee89e29c": {
+      "source": "| Name               | Type                             | Default         | Description                                |\n| ------------------ | -------------------------------- | --------------- | ------------------------------------------ |\n| `container?`       | `HTMLElement \\| null`            | `document.body` | Portal container                           |\n| `onOpenAutoFocus?` | `(event: Event) => void`         | —               | `preventDefault()` keeps focus where it is |\n| `onEscapeKeyDown?` | `(event: KeyboardEvent) => void` | —               | `preventDefault()` keeps the tour open     |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------------------ | -------------------------------- | --------------- | ------------------------------------------ |\n| `container?` | `HTMLElement \\| null` | `document.body` | Portal kapsayıcısı |\n| `onOpenAutoFocus?` | `(event: Event) => void` | — | `preventDefault()` odağı olduğu yerde tutar |\n| `onEscapeKeyDown?` | `(event: KeyboardEvent) => void` | — | `preventDefault()` turu açık tutar |"
+    },
+    "80f9fcbc7733": {
+      "source": "| Attribute               | Value                                      | Purpose                                  |\n| ----------------------- | ------------------------------------------ | ---------------------------------------- |\n| `role`                  | `dialog`                                   | Dialog semantics                         |\n| `aria-modal`            | `true`                                     | Modal tours                              |\n| `data-placement`        | `top \\| right \\| bottom \\| left \\| center` | Resolved side; `center` without a target |\n| `data-side`             | side                                       | Resolved side (targeted steps)           |\n| `data-align`            | `start \\| center \\| end`                   | Resolved alignment                       |\n| `data-reference-hidden` | —                                          | The target is out of view                |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ----------------------- | ------------------------------------------ | ---------------------------------------- |\n| `role` | `dialog` | Dialog semantiği |\n| `aria-modal` | `true` | Modal turlar |\n| `data-placement` | `top \\| right \\| bottom \\| left \\| center` | Çözümlenen taraf; hedef yoksa `center` |\n| `data-side` | taraf | Çözümlenen taraf (hedefli adımlar) |\n| `data-align` | `start \\| center \\| end` | Çözümlenen hizalama |\n| `data-reference-hidden` | — | Hedef görünümün dışında |"
+    },
+    "b13348ed8167": {
+      "source": "### Tour.Next / Tour.Prev / Tour.Close {#tournext--tourprev--tourclose}",
+      "translation": "### Tour.Next / Tour.Prev / Tour.Close {#tournext--tourprev--tourclose}"
+    },
+    "f076677c05b4": {
+      "source": "Plain polymorphic `<button type=\"button\">`s. Children may be a function of\n`{ active, count, isFirst, isLast }`. A consumer `onClick` runs first;\n`event.preventDefault()` in it skips the action. `Tour.Next` finishes the tour\non the last step and carries `data-last` there. `Tour.Prev` renders nothing on\nthe first step.",
+      "translation": "Yalın polimorfik `<button type=\"button\">` öğeleri. Children,\n`{ active, count, isFirst, isLast }` alan bir fonksiyon olabilir. Kullanıcının verdiği `onClick` önce çalışır;\niçinde `event.preventDefault()` çağrılırsa eylem atlanır. `Tour.Next` son adımda turu\nbitirir ve orada `data-last` taşır. `Tour.Prev` ilk adımda hiçbir şey render\netmez."
+    },
+    "e3498b68c279": {
+      "source": "### Tour.Title / Tour.Description / Tour.Arrow {#tourtitle--tourdescription--tourarrow}",
+      "translation": "### Tour.Title / Tour.Description / Tour.Arrow {#tourtitle--tourdescription--tourarrow}"
+    },
+    "5d089129cdec": {
+      "source": "`Tour.Title` (`<h2>`) and `Tour.Description` (`<p>`) carry the ids the content\npoints at. `Tour.Arrow` draws the pointer on the edge facing the target and\nrenders nothing on a centered step.",
+      "translation": "`Tour.Title` (`<h2>`) ve `Tour.Description` (`<p>`), içeriğin işaret ettiği id'leri\ntaşır. `Tour.Arrow` işaretçiyi hedefe bakan kenarda çizer ve ortalanmış bir adımda\nhiçbir şey render etmez."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "a5a50fbab766": {
+      "source": "| Key                        | Action                                         |\n| -------------------------- | ---------------------------------------------- |\n| `Escape`                   | Closes the tour (`closeOnEscape`)              |\n| `ArrowRight` / `ArrowLeft` | Next / previous step, not from text fields     |\n| `Tab` / `Shift+Tab`        | Cycles focus inside the content in modal tours |",
+      "translation": "| Tuş | Eylem |\n| -------------------------- | ---------------------------------------------- |\n| `Escape` | Turu kapatır (`closeOnEscape`) |\n| `ArrowRight` / `ArrowLeft` | Sonraki / önceki adım; metin alanlarında çalışmaz |\n| `Tab` / `Shift+Tab` | Modal turlarda odağı içerik içinde döndürür |"
+    }
+  }
+}

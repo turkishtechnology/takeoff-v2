@@ -1,0 +1,181 @@
+{
+  "source": "headless/Components/Input.mdx",
+  "segments": {
+    "b568d47f2e24": {
+      "source": "Input",
+      "translation": "Input"
+    },
+    "d758d85b98cf": {
+      "source": "A headless input component with compound pattern support, full accessibility features, and validation states for building custom form inputs without styling opinions.",
+      "translation": "Un composant de saisie headless prenant en charge le modèle composé, avec des fonctionnalités d'accessibilité complètes et des états de validation, pour créer des champs de formulaire personnalisés sans parti pris de style."
+    },
+    "d8fd59c9e02c": {
+      "source": "# Input {#input}",
+      "translation": "# Input {#input}"
+    },
+    "21fa10b4281c": {
+      "source": "A headless input component providing accessible form input primitives with zero\nstyling opinions. Pair it with the [Field](./Field.mdx) primitive to get label,\ndescription, and error-message wiring with coordinated ARIA IDs.",
+      "translation": "Un composant de saisie headless qui fournit des primitives de saisie de formulaire accessibles, sans aucun\nparti pris de style. Associez-le à la primitive [Field](./Field.mdx) pour obtenir le câblage du libellé,\nde la description et du message d'erreur avec des identifiants ARIA coordonnés."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "ccc9a5865d91": {
+      "source": "The live demo shows the recommended pattern: a `Field` wrapper supplying label,\nhelper text, and error message wiring around the `Input` primitive.",
+      "translation": "La démo en direct montre le modèle recommandé : un wrapper `Field` qui fournit le câblage du libellé,\ndu texte d'aide et du message d'erreur autour de la primitive `Input`."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "8f899dbbaff5": {
+      "source": "- ✅ Text input and textarea support via polymorphic rendering (`input` or\n  `textarea`)\n- ✅ Reads validation, disabled, required, and read-only state from a parent\n  `Field` automatically (direct props still override)\n- ✅ Focus state tracking on the input element\n- ✅ Form integration with name, value, and change event support\n- ✅ Works standalone or composed with `Field`, `Label`, and custom layout\n  wrappers",
+      "translation": "- ✅ Prise en charge des champs texte et des zones de texte via le rendu polymorphe (`input` ou\n  `textarea`)\n- ✅ Lit automatiquement les états de validation, désactivé, requis et lecture seule depuis un\n  `Field` parent (les props directes restent prioritaires)\n- ✅ Suivi de l'état de focus sur l'élément de saisie\n- ✅ Intégration aux formulaires avec prise en charge de name, value et de l'événement change\n- ✅ Fonctionne seul ou composé avec `Field`, `Label` et des wrappers de mise en page\n  personnalisés"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "97f536a8a986": {
+      "source": "`Input` and `Input.Root` refer to the same component — the difference is only\nnotation style. Label, description, and error message are owned by the\n[`Field`](./Field.mdx) primitive:",
+      "translation": "`Input` et `Input.Root` désignent le même composant — seule la notation\ndiffère. Le libellé, la description et le message d'erreur relèvent de la\nprimitive [`Field`](./Field.mdx) :"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "f4b2303b6f83": {
+      "source": "The Input component focuses on the field element itself. Label, description, and\nerror message are provided by the `Field` primitive, which shares ARIA IDs and\nstate with `Input` via context.",
+      "translation": "Le composant Input se concentre sur l'élément de champ lui-même. Le libellé, la description et\nle message d'erreur sont fournis par la primitive `Field`, qui partage les identifiants ARIA et\nl'état avec `Input` via le contexte."
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Structure {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Flux de données :**"
+    },
+    "b3e52a017045": {
+      "source": "- **Field.Root**: Owns coordinated IDs and the `invalid` / `disabled` /\n  `required` / `readOnly` state, propagated via context\n- **Field.Label**: Accessible `<label>` auto-linked to the input via `htmlFor`\n- **Input.Root**: Provides visual-input context; inherits state from the\n  enclosing `Field` when present\n- **Input.Field**: Core input element with polymorphic support (input/textarea)\n- **Field.Description**: Helper text linked via `aria-describedby`\n- **Field.ErrorMessage**: Error announcement with `role=\"alert\"`, only rendered\n  when `invalid` is `true`",
+      "translation": "- **Field.Root** : gère les identifiants coordonnés et les états `invalid` / `disabled` /\n  `required` / `readOnly`, propagés via le contexte\n- **Field.Label** : `<label>` accessible, relié automatiquement au champ via `htmlFor`\n- **Input.Root** : fournit le contexte visuel du champ ; hérite de l'état du\n  `Field` englobant lorsqu'il existe\n- **Input.Field** : élément de saisie principal avec prise en charge polymorphe (input/textarea)\n- **Field.Description** : texte d'aide relié via `aria-describedby`\n- **Field.ErrorMessage** : annonce de l'erreur avec `role=\"alert\"`, rendu uniquement\n  lorsque `invalid` vaut `true`"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Exemples de code {#code-examples}"
+    },
+    "c6dadeab091c": {
+      "source": "### Basic Text Input {#basic-text-input}",
+      "translation": "### Champ texte de base {#basic-text-input}"
+    },
+    "caabeee5866e": {
+      "source": "A simple text input with label and description for user guidance.",
+      "translation": "Un champ texte simple avec un libellé et une description pour guider l'utilisateur."
+    },
+    "3157b96e53f1": {
+      "source": "### Input with Validation {#input-with-validation}",
+      "translation": "### Champ avec validation {#input-with-validation}"
+    },
+    "7e8033bd0b3e": {
+      "source": "Demonstrates validation state management with conditional error message display.",
+      "translation": "Illustre la gestion de l'état de validation avec l'affichage conditionnel d'un message d'erreur."
+    },
+    "d235e3dcdb8e": {
+      "source": "### Textarea Input {#textarea-input}",
+      "translation": "### Zone de texte {#textarea-input}"
+    },
+    "559a8113f26f": {
+      "source": "Shows polymorphic rendering capability for multi-line text input with proper\naccessibility.",
+      "translation": "Montre la capacité de rendu polymorphe pour une saisie de texte sur plusieurs lignes, avec une\naccessibilité correcte."
+    },
+    "7adf16bb101b": {
+      "source": "### Disabled Input {#disabled-input}",
+      "translation": "### Champ désactivé {#disabled-input}"
+    },
+    "08952a27c34d": {
+      "source": "Demonstrates disabled state propagation from `Field` down to `Input`\nautomatically.",
+      "translation": "Illustre la propagation automatique de l'état désactivé de `Field` vers `Input`."
+    },
+    "9bc653aa241a": {
+      "source": "### Form Integration {#form-integration}",
+      "translation": "### Intégration aux formulaires {#form-integration}"
+    },
+    "d32e8eac715f": {
+      "source": "Complete form example with validation, submission, and error handling.",
+      "translation": "Exemple complet de formulaire avec validation, soumission et gestion des erreurs."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "83e3b747255c": {
+      "source": "### Input / Input.Root {#input--inputroot}",
+      "translation": "### Input / Input.Root {#input--inputroot}"
+    },
+    "5df6792ff3db": {
+      "source": "The root context provider that wraps all compound input parts. `Input` and\n`Input.Root` are the same component - the difference is only import/notation\nstyle. Renders a `<div>` by default and exposes an `InputContext` that all child\ncomponents consume.",
+      "translation": "Le provider de contexte racine qui enveloppe toutes les parties composées du champ. `Input` et\n`Input.Root` sont le même composant - seule la forme d'import/de notation\ndiffère. Rend une `<div>` par défaut et expose un `InputContext` que consomment tous les composants\nenfants."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Props**"
+    },
+    "bcaf9f7e7fc4": {
+      "source": "| Name        | Type                      | Default     | Description                                                          |\n| ----------- | ------------------------- | ----------- | -------------------------------------------------------------------- |\n| `id?`       | `string`                  | `undefined` | Base ID used to derive sub-element IDs. Auto-generated when omitted. |\n| `as?`       | `React.ElementType`       | `'div'`     | Element type for the root wrapper                                    |\n| `ref?`      | `React.Ref<T>`            | `undefined` | Ref for the root wrapper element                                     |\n| `children`  | `React.ReactNode`         | -           | Compound input elements                                              |\n| `invalid?`  | `boolean`                 | `false`     | Validation state propagated to all compound parts                    |\n| `disabled?` | `boolean`                 | `false`     | Disabled state propagated to all compound parts                      |\n| `required?` | `boolean`                 | `false`     | Required state propagated to all compound parts                      |\n| `readOnly?` | `boolean`                 | `false`     | Read-only state propagated to all compound parts                     |\n| `...props`  | `React.ComponentProps<T>` | -           | All standard HTML attributes for the root element                    |",
+      "translation": "| Nom         | Type                      | Défaut      | Description                                                                      |\n| ----------- | ------------------------- | ----------- | -------------------------------------------------------------------------------- |\n| `id?`       | `string`                  | `undefined` | ID de base servant à dériver les ID des sous-éléments. Généré automatiquement s'il est omis. |\n| `as?`       | `React.ElementType`       | `'div'`     | Type d'élément du wrapper racine                                                 |\n| `ref?`      | `React.Ref<T>`            | `undefined` | Ref de l'élément wrapper racine                                                  |\n| `children`  | `React.ReactNode`         | -           | Éléments composés du champ                                                       |\n| `invalid?`  | `boolean`                 | `false`     | État de validation propagé à toutes les parties composées                        |\n| `disabled?` | `boolean`                 | `false`     | État désactivé propagé à toutes les parties composées                            |\n| `required?` | `boolean`                 | `false`     | État requis propagé à toutes les parties composées                               |\n| `readOnly?` | `boolean`                 | `false`     | État lecture seule propagé à toutes les parties composées                        |\n| `...props`  | `React.ComponentProps<T>` | -           | Tous les attributs HTML standard de l'élément racine                             |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**Attributs HTML**"
+    },
+    "13b305cd2780": {
+      "source": "| Attribute       | Value               | Purpose                    |\n| --------------- | ------------------- | -------------------------- |\n| `data-invalid`  | `\"\"` \\| `undefined` | Indicates validation state |\n| `data-disabled` | `\"\"` \\| `undefined` | Indicates disabled state   |\n| `data-required` | `\"\"` \\| `undefined` | Indicates required state   |\n| `data-readonly` | `\"\"` \\| `undefined` | Indicates read-only state  |",
+      "translation": "| Attribut        | Valeur              | Rôle                                 |\n| --------------- | ------------------- | ------------------------------------ |\n| `data-invalid`  | `\"\"` \\| `undefined` | Indique l'état de validation         |\n| `data-disabled` | `\"\"` \\| `undefined` | Indique l'état désactivé             |\n| `data-required` | `\"\"` \\| `undefined` | Indique l'état requis                |\n| `data-readonly` | `\"\"` \\| `undefined` | Indique l'état lecture seule         |"
+    },
+    "7426e9aae0ee": {
+      "source": "### Input.Field {#inputfield}",
+      "translation": "### Input.Field {#inputfield}"
+    },
+    "96455f34a9a9": {
+      "source": "The core input element with polymorphic rendering support. Handles focus states,\nvalidation attributes, and ARIA associations automatically.",
+      "translation": "L'élément de saisie principal, avec prise en charge du rendu polymorphe. Gère automatiquement les états de focus,\nles attributs de validation et les associations ARIA."
+    },
+    "98a97f28dbed": {
+      "source": "| Name         | Type                                             | Default     | Description                            |\n| ------------ | ------------------------------------------------ | ----------- | -------------------------------------- |\n| `as?`        | `React.ElementType`                              | `'input'`   | Element type for polymorphic rendering |\n| `ref?`       | `React.ComponentPropsWithRef<T>['ref']`          | `undefined` | Ref for the input element              |\n| `autoFocus?` | `boolean`                                        | `false`     | Whether to focus the input on mount    |\n| `onFocus?`   | `(event: React.FocusEvent<HTMLElement>) => void` | `undefined` | Focus event handler                    |\n| `onBlur?`    | `(event: React.FocusEvent<HTMLElement>) => void` | `undefined` | Blur event handler                     |",
+      "translation": "| Nom          | Type                                             | Défaut      | Description                                     |\n| ------------ | ------------------------------------------------ | ----------- | ----------------------------------------------- |\n| `as?`        | `React.ElementType`                              | `'input'`   | Type d'élément pour le rendu polymorphe         |\n| `ref?`       | `React.ComponentPropsWithRef<T>['ref']`          | `undefined` | Ref de l'élément de saisie                      |\n| `autoFocus?` | `boolean`                                        | `false`     | Indique si le champ reçoit le focus au montage  |\n| `onFocus?`   | `(event: React.FocusEvent<HTMLElement>) => void` | `undefined` | Gestionnaire de l'événement focus               |\n| `onBlur?`    | `(event: React.FocusEvent<HTMLElement>) => void` | `undefined` | Gestionnaire de l'événement blur                |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Événements**"
+    },
+    "00f3fdaa528b": {
+      "source": "| Name       | Parameters                                | Description         | When Triggered                           |\n| ---------- | ----------------------------------------- | ------------------- | ---------------------------------------- |\n| `onFocus`  | `(event: React.FocusEvent<HTMLElement>)`  | Input gains focus   | User clicks or tabs to input             |\n| `onBlur`   | `(event: React.FocusEvent<HTMLElement>)`  | Input loses focus   | User clicks away or tabs to next element |\n| `onChange` | `(event: React.ChangeEvent<HTMLElement>)` | Input value changes | User types or modifies input content     |",
+      "translation": "| Nom        | Paramètres                                | Description                     | Déclenchement                                                        |\n| ---------- | ----------------------------------------- | ------------------------------- | -------------------------------------------------------------------- |\n| `onFocus`  | `(event: React.FocusEvent<HTMLElement>)`  | Le champ reçoit le focus        | L'utilisateur clique sur le champ ou y accède avec Tab               |\n| `onBlur`   | `(event: React.FocusEvent<HTMLElement>)`  | Le champ perd le focus          | L'utilisateur clique ailleurs ou passe à l'élément suivant avec Tab  |\n| `onChange` | `(event: React.ChangeEvent<HTMLElement>)` | La valeur du champ change       | L'utilisateur saisit ou modifie le contenu du champ                  |"
+    },
+    "67cd0e7ebe77": {
+      "source": "| Attribute        | Value               | Purpose                                                                      |\n| ---------------- | ------------------- | ---------------------------------------------------------------------------- |\n| `id`             | `string`            | Unique field identifier; auto-assigned from context when inside `Input.Root` |\n| `data-focused`   | `\"\"` \\| `undefined` | Indicates focus state                                                        |\n| `data-autofocus` | `\"\"` \\| `undefined` | Indicates auto-focus state                                                   |\n| `data-disabled`  | `\"\"` \\| `undefined` | Indicates disabled state                                                     |\n| `data-required`  | `\"\"` \\| `undefined` | Indicates required state                                                     |\n| `data-readonly`  | `\"\"` \\| `undefined` | Indicates read-only state                                                    |",
+      "translation": "| Attribut         | Valeur              | Rôle                                                                                          |\n| ---------------- | ------------------- | --------------------------------------------------------------------------------------------- |\n| `id`             | `string`            | Identifiant unique du champ ; attribué automatiquement depuis le contexte dans un `Input.Root` |\n| `data-focused`   | `\"\"` \\| `undefined` | Indique l'état de focus                                                                       |\n| `data-autofocus` | `\"\"` \\| `undefined` | Indique l'état d'autofocus                                                                    |\n| `data-disabled`  | `\"\"` \\| `undefined` | Indique l'état désactivé                                                                      |\n| `data-required`  | `\"\"` \\| `undefined` | Indique l'état requis                                                                         |\n| `data-readonly`  | `\"\"` \\| `undefined` | Indique l'état lecture seule                                                                  |"
+    },
+    "0bfe83a0383d": {
+      "source": "### Label, Description, and Error Message {#label-description-and-error-message}",
+      "translation": "### Libellé, description et message d'erreur {#label-description-and-error-message}"
+    },
+    "c3228bab65b8": {
+      "source": "Label, helper text, and validation messaging are not part of `Input`. Use the\n[`Field`](./Field.mdx) primitive — `Field.Label`, `Field.Description`, and\n`Field.ErrorMessage` — which share coordinated ARIA IDs and state (`invalid`,\n`disabled`, `required`, `readOnly`) with the enclosed `Input` via context.",
+      "translation": "Le libellé, le texte d'aide et les messages de validation ne font pas partie d'`Input`. Utilisez la\nprimitive [`Field`](./Field.mdx) — `Field.Label`, `Field.Description` et\n`Field.ErrorMessage` — qui partage des identifiants ARIA coordonnés et l'état (`invalid`,\n`disabled`, `required`, `readOnly`) avec l'`Input` qu'elle englobe via le contexte."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "dd78c0d193f9": {
+      "source": "Complete keyboard behavior for the Input component:",
+      "translation": "Comportement clavier complet du composant Input :"
+    },
+    "627e62e013b5": {
+      "source": "| Key           | Action            | Context       | Notes                                                    |\n| ------------- | ----------------- | ------------- | -------------------------------------------------------- |\n| `Tab`         | Navigate forward  | Always        | Moves focus to the input field or next focusable element |\n| `Shift + Tab` | Navigate backward | Always        | Moves focus to previous focusable element                |\n| `Enter`       | Submit form       | Form context  | Submits parent form when input is focused                |\n| `Backspace`   | Delete character  | Text input    | Removes character before cursor                          |\n| `Delete`      | Delete character  | Text input    | Removes character after cursor                           |\n| `Home`        | Move to start     | Text input    | Moves cursor to beginning of text                        |\n| `End`         | Move to end       | Text input    | Moves cursor to end of text                              |\n| `ArrowLeft`   | Move left         | Text input    | Moves cursor one character left                          |\n| `ArrowRight`  | Move right        | Text input    | Moves cursor one character right                         |\n| `Ctrl + A`    | Select all        | Text input    | Selects all text in input                                |\n| `Ctrl + C`    | Copy              | Text selected | Copies selected text to clipboard                        |\n| `Ctrl + X`    | Cut               | Text selected | Cuts selected text to clipboard                          |\n| `Ctrl + V`    | Paste             | Text input    | Pastes text from clipboard                               |\n| `Ctrl + Z`    | Undo              | Text input    | Undoes last edit operation                               |",
+      "translation": "| Touche        | Action                      | Contexte              | Remarques                                                                   |\n| ------------- | --------------------------- | --------------------- | --------------------------------------------------------------------------- |\n| `Tab`         | Avancer                     | Toujours              | Déplace le focus vers le champ ou vers l'élément focalisable suivant        |\n| `Shift + Tab` | Reculer                     | Toujours              | Déplace le focus vers l'élément focalisable précédent                       |\n| `Enter`       | Soumettre le formulaire     | Dans un formulaire    | Soumet le formulaire parent lorsque le champ a le focus                     |\n| `Backspace`   | Supprimer un caractère      | Saisie de texte       | Supprime le caractère avant le curseur                                      |\n| `Delete`      | Supprimer un caractère      | Saisie de texte       | Supprime le caractère après le curseur                                      |\n| `Home`        | Aller au début              | Saisie de texte       | Place le curseur au début du texte                                          |\n| `End`         | Aller à la fin              | Saisie de texte       | Place le curseur à la fin du texte                                          |\n| `ArrowLeft`   | Aller à gauche              | Saisie de texte       | Déplace le curseur d'un caractère vers la gauche                            |\n| `ArrowRight`  | Aller à droite              | Saisie de texte       | Déplace le curseur d'un caractère vers la droite                            |\n| `Ctrl + A`    | Tout sélectionner           | Saisie de texte       | Sélectionne tout le texte du champ                                          |\n| `Ctrl + C`    | Copier                      | Texte sélectionné     | Copie le texte sélectionné dans le presse-papiers                           |\n| `Ctrl + X`    | Couper                      | Texte sélectionné     | Coupe le texte sélectionné dans le presse-papiers                           |\n| `Ctrl + V`    | Coller                      | Saisie de texte       | Colle le texte du presse-papiers                                            |\n| `Ctrl + Z`    | Annuler                     | Saisie de texte       | Annule la dernière modification                                             |"
+    }
+  }
+}

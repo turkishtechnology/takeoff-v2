@@ -1,0 +1,185 @@
+{
+  "source": "docs/components/calendar.mdx",
+  "segments": {
+    "adab5090ac6a": {
+      "source": "Calendar",
+      "translation": "Calendar"
+    },
+    "c954ccba7835": {
+      "source": "An always-visible month grid for picking a day, a date range, or several separate dates.",
+      "translation": "شبكة شهرية ظاهرة دائمًا لاختيار يوم أو نطاق تواريخ أو عدة تواريخ منفصلة."
+    },
+    "d3d130fe6b43": {
+      "source": "# Calendar {#calendar}",
+      "translation": "# Calendar {#calendar}"
+    },
+    "10a8dba01898": {
+      "source": "`Calendar` shows a month grid so users can pick a date without opening anything\nfirst — the right shape for booking flows, availability views, and filters where\nthe month should stay on screen.",
+      "translation": "يعرض `Calendar` شبكة شهرية ليتمكن المستخدمون من اختيار تاريخ دون فتح أي شيء\nأولًا — وهو الشكل المناسب لمسارات الحجز، وعروض التوفر، وعوامل التصفية التي\nينبغي أن يبقى فيها الشهر ظاهرًا على الشاشة."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "7213be606c2e": {
+      "source": "Calendar is a single component: the month, the grid, and every day cell are\nrendered by the underlying engine, so there are no compound parts to place.\nReach any node through the `classNames` / `slotProps` slot keys instead —\n`root`, `months`, `month`, `nav`, `previousMonthButton`, `nextMonthButton`,\n`chevron`, `monthCaption`, `captionLabel`, `dropdowns`, `dropdownRoot`,\n`dropdown`, `monthGrid`, `weekdays`, `weekday`, `weeks`, `week`, `weekNumber`,\n`weekNumberHeader`, `day`, `dayButton`, `footer`.",
+      "translation": "Calendar مكوّن واحد: الشهر والشبكة وكل خلية يوم\nيعرضها المحرك الذي يقوم عليه، لذا لا توجد أجزاء مركّبة لوضعها.\nبدلًا من ذلك، يمكنك الوصول إلى أي عقدة عبر مفاتيح المواضع `classNames` / `slotProps` —\n`root`، `months`، `month`، `nav`، `previousMonthButton`، `nextMonthButton`،\n`chevron`، `monthCaption`، `captionLabel`، `dropdowns`، `dropdownRoot`،\n`dropdown`، `monthGrid`، `weekdays`، `weekday`، `weeks`، `week`، `weekNumber`،\n`weekNumberHeader`، `day`، `dayButton`، `footer`."
+    },
+    "461c8711044f": {
+      "source": "Values are `Date` objects. `value` + `onValueChange` is the controlled pair;\n`defaultValue` is the uncontrolled one.",
+      "translation": "القيم كائنات `Date`. يشكّل `value` + `onValueChange` الزوج المتحكَّم به؛\nو`defaultValue` هي القيمة غير المتحكَّم بها."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "af22a9e58029": {
+      "source": "## Range {#range}",
+      "translation": "## النطاق {#range}"
+    },
+    "cc2eda1c686d": {
+      "source": "`mode=\"range\"` selects a continuous span and reports `{ from, to }`. `min` and\n`max` bound how many days it may cover, and `excludeDisabled` rejects a range\nthat would swallow a disabled day.",
+      "translation": "يختار `mode=\"range\"` مدة متصلة ويُبلغ عن `{ from, to }`. تحدّ `min`\nو`max` عدد الأيام التي يمكن أن يغطيها، وترفض `excludeDisabled` أي نطاق\nقد يبتلع يومًا معطّلًا."
+    },
+    "0592e11547f3": {
+      "source": "The range edges are styled by class rather than by attribute, because the engine\nexpresses the position that way: `.tk-calendar-day-range-start`,\n`.tk-calendar-day-range-middle`, `.tk-calendar-day-range-end`.",
+      "translation": "تُنسَّق حواف النطاق عبر الأصناف لا عبر السمات، لأن المحرك\nيعبّر عن الموضع بهذه الطريقة: `.tk-calendar-day-range-start`،\n`.tk-calendar-day-range-middle`، `.tk-calendar-day-range-end`."
+    },
+    "644cc5fab287": {
+      "source": "## Multiple dates {#multiple-dates}",
+      "translation": "## تواريخ متعددة {#multiple-dates}"
+    },
+    "af4d39dd581f": {
+      "source": "`mode=\"multiple\"` collects separate days into an array. `min` / `max` bound how\nmany can be selected.",
+      "translation": "يجمع `mode=\"multiple\"` أيامًا منفصلة في مصفوفة. وتحدّ `min` / `max` عدد\nالأيام التي يمكن اختيارها."
+    },
+    "8b7ca60d6f2d": {
+      "source": "## Restricting what can be picked {#restricting-what-can-be-picked}",
+      "translation": "## تقييد ما يمكن اختياره {#restricting-what-can-be-picked}"
+    },
+    "15d286743310": {
+      "source": "`minDate` and `maxDate` are inclusive and bound both navigation and selection.\n`disabledDates` blocks individual days, `disabledWeekDays` blocks whole columns\n(`0` = Sunday), and `firstDayOfWeekIndex` decides which weekday leads the row.",
+      "translation": "`minDate` و`maxDate` شاملتان وتحدّان كلًّا من التنقل والاختيار.\nتحظر `disabledDates` أيامًا فردية، وتحظر `disabledWeekDays` أعمدة كاملة\n(`0` = الأحد)، وتحدد `firstDayOfWeekIndex` يوم الأسبوع الذي يبدأ به الصف."
+    },
+    "8e2f88dae21a": {
+      "source": "For a whitelist, pass `allowedDates` — every unlisted day is then disabled. An\nempty array means \"no whitelist\", so a list that has not loaded yet does not\ndisable the whole month:",
+      "translation": "للقائمة البيضاء، مرّر `allowedDates` — عندئذٍ يُعطَّل كل يوم غير مدرج. وتعني\nالمصفوفة الفارغة \"لا قائمة بيضاء\"، بحيث لا تؤدي القائمة التي لم تُحمَّل بعد إلى\nتعطيل الشهر بأكمله:"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "a943b203a0f2": {
+      "source": "Two scales, `base` (40px day cells) and `small` (32px) — the two the design\nsystem defines for a picking grid.",
+      "translation": "مقياسان، `base` (خلايا أيام 40px) و`small` (32px) — وهما المقياسان اللذان يحددهما نظام\nالتصميم لشبكة الاختيار."
+    },
+    "abc2f9473b3e": {
+      "source": "## Header types {#header-types}",
+      "translation": "## أنواع الترويسة {#header-types}"
+    },
+    "891558c8904e": {
+      "source": "`headerType` is Takeoff Core's `tk-datepicker` header vocabulary. `basic`\ndivides the month row from the grid; `divided`, `light`, `primary` and `dark`\ndrop that divider and put the month and its arrows inside a boxed surface\ninstead.",
+      "translation": "`headerType` هي مفردات ترويسة `tk-datepicker` في Takeoff Core. يفصل `basic`\nصف الشهر عن الشبكة؛ بينما تحذف `divided` و`light` و`primary` و`dark`\nذلك الفاصل وتضع الشهر وأسهمه داخل سطح محاط بإطار\nبدلًا منه."
+    },
+    "2339e46c5358": {
+      "source": "## Navigation & layout {#navigation--layout}",
+      "translation": "## التنقل والتخطيط {#navigation--layout}"
+    },
+    "d0a15b31425a": {
+      "source": "`captionLayout` swaps the month label for `<select>` navigation, `navLayout`\nmoves the arrows, `showWeekNumber` adds the week column, `fixedWeeks` keeps the\ngrid six rows tall so the box does not resize between months, and\n`showOutsideDays` fills the leading and trailing week.",
+      "translation": "تستبدل `captionLayout` تسمية الشهر بتنقل عبر `<select>`، وتنقل `navLayout`\nالأسهم، وتضيف `showWeekNumber` عمود الأسبوع، وتُبقي `fixedWeeks`\nالشبكة بارتفاع ستة صفوف كي لا يتغير حجم المربع بين الأشهر،\nوتملأ `showOutsideDays` الأسبوع الأول والأخير."
+    },
+    "a012d6494757": {
+      "source": "## Month and year panels {#month-and-year-panels}",
+      "translation": "## لوحتا الشهر والسنة {#month-and-year-panels}"
+    },
+    "9e2f3cba2536": {
+      "source": "The month and the year in the caption are buttons: they swap the day grid for a\ntwelve-month or twelve-year board — Takeoff Core's view switch. Picking a year\ndrills down to that year's months; picking a month returns to the days.",
+      "translation": "الشهر والسنة في العنوان زران: يستبدلان شبكة الأيام بلوحة من\nاثني عشر شهرًا أو اثنتي عشرة سنة — وهو مبدّل العرض في Takeoff Core. يؤدي اختيار سنة\nإلى التعمق في أشهر تلك السنة؛ ويعيد اختيار شهر إلى الأيام."
+    },
+    "cdbc9d83f92d": {
+      "source": "There is one board however many months are displayed, and it belongs to the\nfirst of them: that month's caption carries the buttons, the later captions stay\nplain labels of their own month. While a board is open the calendar shows that\none month, so the card keeps its navigation and returns to the full row when the\nboard closes.",
+      "translation": "هناك لوحة واحدة مهما كان عدد الأشهر المعروضة، وهي تنتمي إلى\nأولها: يحمل عنوان ذلك الشهر الأزرار، وتبقى العناوين اللاحقة\nتسميات عادية لأشهرها. وأثناء فتح اللوحة يعرض التقويم ذلك\nالشهر الواحد، بحيث تحتفظ البطاقة بتنقلها وتعود إلى الصف الكامل عند\nإغلاق اللوحة."
+    },
+    "61396319f29e": {
+      "source": "Which board is showing is a third controlled pair: `view` + `onViewChange`, with\n`defaultView` to choose the opening board without taking control of it.",
+      "translation": "أما اللوحة المعروضة فيتحكم فيها زوج ثالث: `view` + `onViewChange`، مع\n`defaultView` لاختيار اللوحة الافتتاحية دون التحكم فيها."
+    },
+    "4666774f4bb7": {
+      "source": "The header carries two pairs of arrows, each stepping one rung of the board it\nis on: the single ones move a month, or a year once the year board is showing;\nthe double ones move a year, or a whole twelve-year page. Each arrow is named\nafter what it lands on and stays live while any part of that month, year or page\nis inside `minDate` / `maxDate`.",
+      "translation": "تحمل الترويسة زوجين من الأسهم، يتقدم كل منهما درجة واحدة في اللوحة التي\nهو عليها: الأسهم المفردة تنقل شهرًا، أو سنة عندما تكون لوحة السنوات معروضة؛\nوالأسهم المزدوجة تنقل سنة، أو صفحة كاملة من اثنتي عشرة سنة. يُسمّى كل سهم\nباسم ما ينتقل إليه ويبقى فعّالًا ما دام أي جزء من ذلك الشهر أو السنة أو الصفحة\nضمن `minDate` / `maxDate`."
+    },
+    "14140c8ed102": {
+      "source": "This is the one part of the anatomy `react-day-picker` does not render — it has\nno month or year view — so the wrapper supplies it, and `minDate` / `maxDate`\ndisable the cells that fall outside.",
+      "translation": "هذا هو الجزء الوحيد من البنية الذي لا يعرضه `react-day-picker` — إذ لا يملك\nعرضًا للشهر أو السنة — لذا يوفّره الغلاف، وتعطّل `minDate` / `maxDate`\nالخلايا التي تقع خارجها."
+    },
+    "4130d5998f86": {
+      "source": "A `dropdown*` caption changes two things and nothing else. The caption keeps the\nengine's `<select>` pair rather than gaining switch buttons, since that layout\nowns the same node; and the header drops the year arrows, because the year\n`<select>` already covers them and the row has no width for both. The boards\nthemselves still work, through `view` / `defaultView`.",
+      "translation": "يغيّر العنوان من نوع `dropdown*` أمرين فقط لا غير. يحتفظ العنوان بزوج\n`<select>` الخاص بالمحرك بدلًا من الحصول على أزرار التبديل، لأن ذلك التخطيط\nيمتلك العقدة نفسها؛ وتحذف الترويسة أسهم السنة، لأن `<select>` الخاص بالسنة\nيغطيها بالفعل والصف لا يتسع عرضًا لكليهما. أما اللوحات\nنفسها فلا تزال تعمل، عبر `view` / `defaultView`."
+    },
+    "db32f0cfb020": {
+      "source": "`navLayout=\"around\"` drops the year arrows for the same reason — the engine\nrenders that row itself, as one arrow on each side of the caption. The boards\nwork there too: the single arrows step the board's own rung, so the year board\nstill walks from one twelve-year page to the next.",
+      "translation": "تحذف `navLayout=\"around\"` أسهم السنة للسبب نفسه — إذ يعرض المحرك\nذلك الصف بنفسه، كسهم واحد على كل جانب من العنوان. وتعمل اللوحات\nهناك أيضًا: إذ تتقدم الأسهم المفردة بدرجة اللوحة نفسها، لذا تظل لوحة السنوات\nتنتقل من صفحة من اثنتي عشرة سنة إلى التالية."
+    },
+    "da028cebd178": {
+      "source": "`disableNavigation` reaches the boards as well as the arrows: the cells go\ndisabled, since picking one would move the displayed month.",
+      "translation": "تصل `disableNavigation` إلى اللوحات كما تصل إلى الأسهم: إذ تصبح الخلايا\nمعطّلة، لأن اختيار إحداها سينقل الشهر المعروض."
+    },
+    "98638471f305": {
+      "source": "## Presets {#presets}",
+      "translation": "## الإعدادات المسبقة {#presets}"
+    },
+    "de87d5645fa9": {
+      "source": "`footer` takes any node, which makes it the place for shortcut controls under\nthe grid. Setting the value is all a preset has to do — a date that lands\noutside the visible month brings the grid with it.",
+      "translation": "تقبل `footer` أي عقدة، مما يجعلها المكان المناسب لعناصر التحكم المختصرة أسفل\nالشبكة. كل ما على الإعداد المسبق فعله هو ضبط القيمة — فالتاريخ الذي يقع\nخارج الشهر الظاهر يجلب الشبكة معه."
+    },
+    "a6c0d406d7ac": {
+      "source": "One caveat worth knowing: the engine renders the footer as a polite live region\n(`role=\"status\"`), which is right for the status text it was designed for and\nless so for a row of buttons. Static labels like these do not re-announce, but\nif you would rather keep controls out of a live region, render them as a sibling\nof `<Calendar>` instead of through `footer` — the wiring is identical.",
+      "translation": "ملاحظة جديرة بالمعرفة: يعرض المحرك التذييل كمنطقة حيّة مهذّبة\n(`role=\"status\"`)، وهو أمر مناسب لنص الحالة الذي صُمّم من أجله\nوأقل ملاءمة لصف من الأزرار. لا يُعاد الإعلان عن التسميات الثابتة مثل هذه، لكن\nإذا كنت تفضّل إبقاء عناصر التحكم خارج المنطقة الحيّة، فاعرضها كعنصر شقيق\nلـ `<Calendar>` بدلًا من تمريرها عبر `footer` — فالربط مطابق."
+    },
+    "11e42884ccf8": {
+      "source": "## Localization {#localization}",
+      "translation": "## الترجمة والتوطين {#localization}"
+    },
+    "d7997f8df056": {
+      "source": "`locale` takes a `react-day-picker` locale object, so only the locales you\nimport are bundled:",
+      "translation": "تقبل `locale` كائن إعدادات محلية من `react-day-picker`، لذا لا تُضمَّن في الحزمة إلا الإعدادات\nالمحلية التي تستوردها:"
+    },
+    "f55c8e8bf4d5": {
+      "source": "`numerals` switches the digit system, `dir=\"rtl\"` mirrors the layout, and\n`timeZone` decides which day counts as today.",
+      "translation": "تبدّل `numerals` نظام الأرقام، ويعكس `dir=\"rtl\"` التخطيط،\nوتحدد `timeZone` اليوم الذي يُعدّ اليوم الحالي."
+    },
+    "8fa8f507a94d": {
+      "source": "## Customization {#customization}",
+      "translation": "## التخصيص {#customization}"
+    },
+    "7d36eb7995f2": {
+      "source": "Calendar exposes several customization surfaces without taking ownership of its\nselection or keyboard behavior. Use `classNames` for CSS hooks, `slotProps` for\nHTML attributes, `renderDay` for the content inside each day button, and\n`footer` for status or supporting content.",
+      "translation": "يكشف Calendar عن عدة واجهات للتخصيص دون أن يتخلى عن التحكم في سلوك\nالاختيار أو لوحة المفاتيح. استخدم `classNames` لخطافات CSS، و`slotProps` لسمات\nHTML، و`renderDay` للمحتوى داخل كل زر يوم،\nو`footer` للحالة أو المحتوى الداعم."
+    },
+    "fa1ff1a68232": {
+      "source": "The following example combines all of them. The calendar gets a custom visual\nskin, event markers inside individual days, an accessible grid description, a\ncustom navigation label, a live selection status, and a toggle for outside days:",
+      "translation": "يجمع المثال التالي بينها جميعًا. يحصل التقويم على مظهر مرئي\nمخصص، وعلامات أحداث داخل أيام فردية، ووصف قابل للوصول للشبكة،\nوتسمية تنقل مخصصة، وحالة اختيار حيّة، وزر تبديل للأيام الخارجية:"
+    },
+    "bd52295b97c7": {
+      "source": "Every class in the rendered tree is Takeoff-owned (`tk-calendar-*`) — no engine\nstylesheet is imported. Day state is read from the attributes the engine already\nemits, so recipes can target state without a wrapper mirror:",
+      "translation": "كل صنف في الشجرة المعروضة مملوك لـ Takeoff (`tk-calendar-*`) — ولا يُستورد أي\nملف أنماط للمحرك. تُقرأ حالة اليوم من السمات التي يُصدرها المحرك بالفعل،\nلذا يمكن للوصفات استهداف الحالة دون انعكاس في غلاف:"
+    },
+    "d136df7481f2": {
+      "source": "When styling a slot, prefix selectors with the root class. The recipe styles a\nselected day through `.tk-calendar-day[data-selected] .tk-calendar-day-button`,\nso an override needs at least that much weight — which is also why a bare\nutility class on a slot can lose: utility frameworks usually emit into a cascade\nlayer, and unlayered recipe rules win over layered ones regardless of order.",
+      "translation": "عند تنسيق موضع، أضف صنف الجذر كبادئة للمحددات. تنسّق الوصفة\nاليوم المختار عبر `.tk-calendar-day[data-selected] .tk-calendar-day-button`،\nلذا يحتاج التجاوز إلى هذا القدر من الأولوية على الأقل — وهذا أيضًا سبب احتمال\nخسارة صنف أدوات مساعد مجرد على موضع: فأطر الأصناف المساعدة تُصدر عادةً قواعدها داخل\nطبقة cascade، وقواعد الوصفة غير الموجودة في طبقة تتغلب على القواعد الموجودة في طبقات بغض النظر عن الترتيب."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "ae59ede176e7": {
+      "source": "- The grid is a real `role=\"grid\"` table labelled by the month caption.\n- Arrow keys move by day, `PageUp` / `PageDown` by month, `Home` / `End` to the\n  week edges, and `Enter` / `Space` select the focused day.\n- Each day button carries a localized accessible name; disabled and outside days\n  are announced through the engine's own ARIA.\n- The previous/next buttons stay in the tab order at the boundary and expose\n  `aria-disabled`, so reaching the edge does not shift the layout.\n- Chevrons are `aria-hidden` — the buttons carry the names.\n- `footer` is rendered in a polite live region.\n- The month and year boards are `role=\"grid\"` too, with one tab stop: arrow keys\n  move between cells (vertically by four, the board's column count), `Home` /\n  `End` reach the row edges, and the displayed month or year is `aria-selected`.\n  Cells outside `minDate` / `maxDate` cannot take focus, so every key steps over\n  them and leaves the keypress alone when there is nothing left to reach.\n- Opening a board moves focus into it; picking a month hands focus back to the\n  caption trigger for that board — the one it was opened from, or the caption's\n  own when `defaultView` or `view` opened it. `Escape` closes a board the same\n  way, and stops there rather than reaching a surface the calendar sits in.\n- The caption keeps a polite live region of its own, so the month still\n  announces after the arrows move it.",
+      "translation": "- الشبكة جدول `role=\"grid\"` حقيقي يُسمّيه عنوان الشهر.\n- تنقل مفاتيح الأسهم يومًا بيوم، و`PageUp` / `PageDown` شهرًا بشهر، و`Home` / `End` إلى\n  طرفي الأسبوع، ويختار `Enter` / `Space` اليوم الذي عليه التركيز.\n- يحمل كل زر يوم اسمًا قابلًا للوصول مترجمًا؛ ويُعلَن عن الأيام المعطّلة والخارجية\n  عبر ARIA الخاصة بالمحرك.\n- يبقى زرا السابق/التالي في ترتيب التنقل بـ Tab عند الحدود ويكشفان\n  `aria-disabled`، بحيث لا يؤدي الوصول إلى الحافة إلى إزاحة التخطيط.\n- الأسهم `aria-hidden` — والأزرار هي التي تحمل الأسماء.\n- يُعرض `footer` في منطقة حيّة مهذّبة.\n- لوحتا الشهر والسنة من النوع `role=\"grid\"` أيضًا، بنقطة توقف واحدة لـ Tab: تنقل مفاتيح الأسهم\n  بين الخلايا (عموديًا بمقدار أربع، وهو عدد أعمدة اللوحة)، ويصل `Home` /\n  `End` إلى طرفي الصف، ويكون الشهر أو السنة المعروضة `aria-selected`.\n  لا يمكن للخلايا الواقعة خارج `minDate` / `maxDate` تلقي التركيز، لذا يتخطاها كل مفتاح\n  ويترك ضغطة المفتاح دون معالجة عندما لا يتبقى شيء للوصول إليه.\n- يؤدي فتح لوحة إلى نقل التركيز إليها؛ ويعيد اختيار شهر التركيز إلى\n  زر العنوان الخاص بتلك اللوحة — الذي فُتحت منه، أو زر العنوان\n  نفسه عندما تكون `defaultView` أو `view` هي التي فتحتها. ويغلق `Escape` اللوحة بالطريقة\n  نفسها، ويتوقف عندها بدلًا من الوصول إلى سطح يقع التقويم داخله.\n- يحتفظ العنوان بمنطقة حيّة مهذّبة خاصة به، بحيث يظل الشهر\n  يُعلَن عنه بعد أن تنقله الأسهم."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

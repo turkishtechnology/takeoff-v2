@@ -1,0 +1,73 @@
+{
+  "source": "docs/components/field.mdx",
+  "segments": {
+    "c326a4660b67": {
+      "source": "Field",
+      "translation": "Field"
+    },
+    "24eef392a713": {
+      "source": "Wraps a form control with a label, helper text, and validation message, and cascades disabled / required / invalid state to the control inside it.",
+      "translation": "يغلّف عنصر تحكم في النموذج بتسمية ونص مساعد ورسالة تحقق، وينقل حالات التعطيل / الإلزام / عدم الصلاحية إلى عنصر التحكم الموجود بداخله."
+    },
+    "47a9ed9afcb0": {
+      "source": "# Field {#field}",
+      "translation": "# Field {#field}"
+    },
+    "3b3aaed9fb16": {
+      "source": "`Field` is the wrapper you put around a form control. It renders the label,\nhelper text, and validation message, wires them to the control with the right\n`id` / `aria-describedby` / `aria-invalid` associations, and cascades\n`disabled`, `required`, `invalid`, `optional`, and `readOnly` down to whatever\ncontrol sits inside it.",
+      "translation": "`Field` هو الغلاف الذي تضعه حول عنصر تحكم في النموذج. يعرض التسمية والنص المساعد ورسالة التحقق، ويربطها بعنصر التحكم عبر الارتباطات الصحيحة `id` / `aria-describedby` / `aria-invalid`، وينقل `disabled` و`required` و`invalid` و`optional` و`readOnly` إلى أي عنصر تحكم يقع بداخله."
+    },
+    "0678af493cd9": {
+      "source": "You set state once on the `Field`; the control inherits it.",
+      "translation": "تعيّن الحالة مرة واحدة على `Field`؛ ويرثها عنصر التحكم."
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "479b46af545c": {
+      "source": "Compose only the parts you need — each is optional except the control itself:",
+      "translation": "ركّب الأجزاء التي تحتاجها فقط — فكل منها اختياري باستثناء عنصر التحكم نفسه:"
+    },
+    "09454fbdbce4": {
+      "source": "`Field.ErrorMessage` renders only while the field is `invalid`, so you can leave\nit mounted unconditionally.",
+      "translation": "لا يُعرض `Field.ErrorMessage` إلا عندما يكون الحقل `invalid`، لذا يمكنك إبقاؤه مركّبًا دون شروط."
+    },
+    "aa57945bac1d": {
+      "source": "## Validation state {#validation-state}",
+      "translation": "## حالة التحقق {#validation-state}"
+    },
+    "26257fa55f89": {
+      "source": "Drive `invalid` from your own validation and swap the description for the error\nmessage. The control picks up `aria-invalid` from the Field — you don't set it\non the `Input`.",
+      "translation": "تحكّم في `invalid` من خلال منطق التحقق الخاص بك، واستبدل الوصف برسالة الخطأ. يلتقط عنصر التحكم `aria-invalid` من Field — فلا تعيّنه على `Input`."
+    },
+    "284c8018910d": {
+      "source": "## Any control, not just Input {#any-control-not-just-input}",
+      "translation": "## أي عنصر تحكم، وليس Input فقط {#any-control-not-just-input}"
+    },
+    "f27dd15dfe55": {
+      "source": "The same wrapper works for `Switch`, `Checkbox`, `Radio`, `Select`, and\n`Slider`. Nothing about the markup changes.",
+      "translation": "يعمل الغلاف نفسه مع `Switch` و`Checkbox` و`Radio` و`Select` و`Slider`. ولا يتغير شيء في الترميز."
+    },
+    "b8812f645d17": {
+      "source": ":::tip",
+      "translation": ":::tip"
+    },
+    "de626b429cc0": {
+      "source": "Reach for [`Label`](./label) instead when you only need the label primitive — a\nsection title, or a manual `htmlFor` association to a native control. `Field` is\nfor the full label + description + error layout with shared state.",
+      "translation": "استخدم [`Label`](./label) بدلًا من ذلك عندما تحتاج إلى العنصر الأساسي للتسمية فقط — كعنوان قسم، أو ربط يدوي عبر `htmlFor` بعنصر تحكم أصلي. أما `Field` فهو للتخطيط الكامل للتسمية + الوصف + الخطأ مع حالة مشتركة."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "419d122488b4": {
+      "source": "- The label is associated with the control via a generated `id`, so\n  `Field.Label` needs no `htmlFor`.\n- `Field.Description` and `Field.ErrorMessage` are linked through\n  `aria-describedby` on the control.\n- `Field.ErrorMessage` carries `role=\"alert\"`, so a validation failure is\n  announced when it appears.\n- `required` renders the asterisk as a decorative slot; the requirement itself\n  is conveyed to assistive technology through the control's `required`\n  attribute, not the glyph.\n- Setting `disabled` or `readOnly` on the Field applies the matching state to\n  the nested control — don't set it in both places.",
+      "translation": "- تُربط التسمية بعنصر التحكم عبر `id` مُولَّد، لذا لا يحتاج `Field.Label` إلى `htmlFor`.\n- يُربط `Field.Description` و`Field.ErrorMessage` عبر `aria-describedby` على عنصر التحكم.\n- يحمل `Field.ErrorMessage` الدور `role=\"alert\"`، لذا يُعلَن عن فشل التحقق عند ظهوره.\n- يعرض `required` علامة النجمة كفتحة زخرفية؛ أما الإلزام نفسه فيُبلَّغ للتقنيات المساعدة عبر السمة `required` لعنصر التحكم، لا عبر الرمز.\n- يؤدي تعيين `disabled` أو `readOnly` على Field إلى تطبيق الحالة المطابقة على عنصر التحكم المتداخل — فلا تعيّنها في كلا الموضعين."
+    },
+    "424c23b3df82": {
+      "source": "## API {#api}",
+      "translation": "## واجهة API {#api}"
+    }
+  }
+}

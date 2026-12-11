@@ -1,0 +1,165 @@
+{
+  "source": "docs/forms/tanstack-form.mdx",
+  "segments": {
+    "c4ede98a6b0e": {
+      "source": "TanStack Form",
+      "translation": "TanStack Form"
+    },
+    "86478957e8df": {
+      "source": "Build Takeoff React Spar forms with TanStack Form field state, validators, and consistent error display.",
+      "translation": "أنشئ نماذج Takeoff React Spar باستخدام حالة الحقول والمدققات في TanStack Form مع عرض متّسق للأخطاء."
+    },
+    "108609852091": {
+      "source": "# TanStack Form {#tanstack-form}",
+      "translation": "# TanStack Form {#tanstack-form}"
+    },
+    "c27d3afc1406": {
+      "source": "Build forms by letting TanStack Form manage values, validation, submission, and\nfield state. Use Takeoff `Field` components for the visible field anatomy:\nlabel, description, invalid state, and error message.",
+      "translation": "أنشئ النماذج بترك TanStack Form يدير القيم والتحقق والإرسال\nوحالة الحقول. واستخدم مكوّنات `Field` من Takeoff لبنية الحقل المرئية:\nالتسمية والوصف والحالة غير الصالحة ورسالة الخطأ."
+    },
+    "969e4e658a28": {
+      "source": "## Demo {#demo}",
+      "translation": "## عرض توضيحي {#demo}"
+    },
+    "ee9272d5f180": {
+      "source": "The form below shows the field structure and error display behavior.",
+      "translation": "يوضح النموذج أدناه بنية الحقول وسلوك عرض الأخطاء."
+    },
+    "919c48ea2727": {
+      "source": "## Approach {#approach}",
+      "translation": "## المنهجية {#approach}"
+    },
+    "7d59c05d2683": {
+      "source": "Use TanStack Form's `useForm` hook to create the form instance. Use `form.Field`\nwhen a component is composed or controlled, because the render function gives\nyou a clear place to map form state into Takeoff props.",
+      "translation": "استخدم الخطاف `useForm` من TanStack Form لإنشاء مثيل النموذج. واستخدم `form.Field`\nعندما يكون المكوّن مركّبًا أو متحكَّمًا به، لأن دالة العرض تمنحك\nمكانًا واضحًا لتحويل حالة النموذج إلى خصائص (props) Takeoff."
+    },
+    "00f578d890b8": {
+      "source": "- `field.state.value` contains the current field value.\n- `field.handleChange` and `field.handleBlur` connect the component to the form.\n- `field.state.meta.errors` contains validation messages.\n- `Field invalid={...}` drives the field-level visual state.\n- `aria-invalid={...}` belongs on the interactive control.",
+      "translation": "- يحتوي `field.state.value` على القيمة الحالية للحقل.\n- يربط `field.handleChange` و`field.handleBlur` المكوّن بالنموذج.\n- يحتوي `field.state.meta.errors` على رسائل التحقق.\n- يتحكم `Field invalid={...}` في الحالة المرئية على مستوى الحقل.\n- مكان `aria-invalid={...}` هو عنصر التحكم التفاعلي."
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "aade8f58b864": {
+      "source": "## Form {#form}",
+      "translation": "## النموذج {#form}"
+    },
+    "1128042926b1": {
+      "source": "### Create a Form Schema {#create-a-form-schema}",
+      "translation": "### إنشاء مخطط النموذج {#create-a-form-schema}"
+    },
+    "32a3159557c6": {
+      "source": "Define the shape and validation messages in your validators. TanStack Form lets\nyou attach validation where the field lives, or provide a form-level schema with\na Standard Schema library such as Zod.",
+      "translation": "عرّف البنية ورسائل التحقق في المدققات. يتيح لك TanStack Form\nإرفاق التحقق حيث يوجد الحقل، أو توفير مخطط على مستوى النموذج باستخدام\nمكتبة Standard Schema مثل Zod."
+    },
+    "6ca4be2ae5be": {
+      "source": "### Set Up the Form {#set-up-the-form}",
+      "translation": "### إعداد النموذج {#set-up-the-form}"
+    },
+    "9a98060fd976": {
+      "source": "Create the form instance with `useForm`, pass the schema to `validators`, and\nhandle submit at the form level.",
+      "translation": "أنشئ مثيل النموذج باستخدام `useForm`، ومرّر المخطط إلى `validators`،\nوعالج الإرسال على مستوى النموذج."
+    },
+    "5f9c1961a1a1": {
+      "source": "### Build the Form {#build-the-form}",
+      "translation": "### بناء النموذج {#build-the-form}"
+    },
+    "b45e3cf6f9f0": {
+      "source": "Use `form.Field` for each field and map its state into `Field`.",
+      "translation": "استخدم `form.Field` لكل حقل وحوّل حالته إلى `Field`."
+    },
+    "639956e84900": {
+      "source": "### Done {#done}",
+      "translation": "### تمّ {#done}"
+    },
+    "6305209bfa52": {
+      "source": "When the user submits, TanStack Form validates the data and calls your submit\nhandler with the final values. Invalid fields receive errors through\n`field.state.meta.errors`, and each field can render its own\n`Field.ErrorMessage`.",
+      "translation": "عندما يرسل المستخدم النموذج، يتحقق TanStack Form من البيانات ويستدعي معالج\nالإرسال الخاص بك بالقيم النهائية. تتلقى الحقول غير الصالحة الأخطاء عبر\n`field.state.meta.errors`، ويمكن لكل حقل عرض\n`Field.ErrorMessage` الخاص به."
+    },
+    "5a61511ebef7": {
+      "source": "## Validation {#validation}",
+      "translation": "## التحقق {#validation}"
+    },
+    "c630b39502ab": {
+      "source": "### Client-Side Validation {#client-side-validation}",
+      "translation": "### التحقق من جانب العميل {#client-side-validation}"
+    },
+    "489042d77cfb": {
+      "source": "Validation lives in the field validators. Field rendering does not need to know\nwhere the error came from; it only reads `field.state.meta.errors`.",
+      "translation": "يوجد التحقق في مدققات الحقول. ولا يحتاج عرض الحقل إلى معرفة\nمصدر الخطأ؛ فهو يقرأ `field.state.meta.errors` فقط."
+    },
+    "422d6f06f788": {
+      "source": "### Schema Validation with Zod {#schema-validation-with-zod}",
+      "translation": "### التحقق بالمخطط باستخدام Zod {#schema-validation-with-zod}"
+    },
+    "acc176425d93": {
+      "source": "TanStack Form supports Standard Schema validators, so you can pass a Zod schema\ndirectly to the form or to an individual field validator. This keeps the data\nshape and validation rules in one place.",
+      "translation": "يدعم TanStack Form مدققات Standard Schema، لذا يمكنك تمرير مخطط Zod\nمباشرةً إلى النموذج أو إلى مدقق حقل فردي. وهذا يُبقي بنية البيانات\nوقواعد التحقق في مكان واحد."
+    },
+    "dd7e5e82b7e1": {
+      "source": "### Validation Modes {#validation-modes}",
+      "translation": "### أوضاع التحقق {#validation-modes}"
+    },
+    "a211ae190d36": {
+      "source": "TanStack Form lets you choose when each validator runs:",
+      "translation": "يتيح لك TanStack Form اختيار وقت تشغيل كل مدقق:"
+    },
+    "e094d7fd5a84": {
+      "source": "| Mode       | Description                             |\n| ---------- | --------------------------------------- |\n| `onChange` | Validate on every change.               |\n| `onBlur`   | Validate when a field loses focus.      |\n| `onSubmit` | Validate when the form is submitted.    |\n| `onMount`  | Validate when the form or field mounts. |",
+      "translation": "| الوضع | الوصف |\n| ---------- | --------------------------------------- |\n| `onChange` | التحقق عند كل تغيير. |\n| `onBlur` | التحقق عندما يفقد الحقل التركيز. |\n| `onSubmit` | التحقق عند إرسال النموذج. |\n| `onMount` | التحقق عند تثبيت النموذج أو الحقل. |"
+    },
+    "337c75fa3c09": {
+      "source": "## Displaying Errors {#displaying-errors}",
+      "translation": "## عرض الأخطاء {#displaying-errors}"
+    },
+    "38e34018fce5": {
+      "source": "Display errors next to the field they belong to. For styling and accessibility:",
+      "translation": "اعرض الأخطاء بجوار الحقل الذي تخصه. ولأغراض التنسيق وإمكانية الوصول:"
+    },
+    "0e64ac6bdc28": {
+      "source": "- Compute `invalid` from the field meta.\n- Pass that value to `Field invalid`.\n- Pass the same value to the interactive control with `aria-invalid`.\n- Render `Field.ErrorMessage` only when the field is invalid.",
+      "translation": "- احسب `invalid` من البيانات الوصفية للحقل.\n- مرّر تلك القيمة إلى `Field invalid`.\n- مرّر القيمة نفسها إلى عنصر التحكم التفاعلي باستخدام `aria-invalid`.\n- اعرض `Field.ErrorMessage` فقط عندما يكون الحقل غير صالح."
+    },
+    "8473ad9b86d4": {
+      "source": "If you use field-level string validators, render\n`String(field.state.meta.errors[0])`. If you use a schema validator such as Zod,\nrender the structured error message.",
+      "translation": "إذا كنت تستخدم مدققات نصية على مستوى الحقل، فاعرض\n`String(field.state.meta.errors[0])`. وإذا كنت تستخدم مدقق مخطط مثل Zod،\nفاعرض رسالة الخطأ المهيكلة."
+    },
+    "b8e64614dea1": {
+      "source": "## Working with Different Field Types {#working-with-different-field-types}",
+      "translation": "## العمل مع أنواع الحقول المختلفة {#working-with-different-field-types}"
+    },
+    "0bf32928cf10": {
+      "source": "The field anatomy stays the same. Only the value mapping changes:",
+      "translation": "تبقى بنية الحقل كما هي. ولا يتغير سوى تحويل القيمة:"
+    },
+    "9032aec691a9": {
+      "source": "| Component     | Mapping                                                                                                                  |\n| ------------- | ------------------------------------------------------------------------------------------------------------------------ |\n| `Input.Field` | Use `value={field.state.value}` and pass `event.target.value` to `field.handleChange`.                                   |\n| `Select`      | Use `value={field.state.value}` and `onChange={field.handleChange}` on `Select`; put `aria-invalid` on `Select.Trigger`. |\n| `Checkbox`    | Use `checked={field.state.value}` and `onChange={field.handleChange}`.                                                   |\n| `Switch`      | Use `checked={field.state.value}` and `onChange={field.handleChange}`.                                                   |\n| `Radio`       | Use `value={field.state.value}` and `onChange={field.handleChange}` on the `Radio` root.                                 |\n| Date picker   | Hold `useDatePicker` in the field's own component and give it `onValueChange={field.handleChange}`.                      |",
+      "translation": "| المكوّن | التحويل |\n| ------------- | ------------------------------------------------------------------------------------------------------------------------ |\n| `Input.Field` | استخدم `value={field.state.value}` ومرّر `event.target.value` إلى `field.handleChange`. |\n| `Select` | استخدم `value={field.state.value}` و`onChange={field.handleChange}` على `Select`؛ وضع `aria-invalid` على `Select.Trigger`. |\n| `Checkbox` | استخدم `checked={field.state.value}` و`onChange={field.handleChange}`. |\n| `Switch` | استخدم `checked={field.state.value}` و`onChange={field.handleChange}`. |\n| `Radio` | استخدم `value={field.state.value}` و`onChange={field.handleChange}` على جذر `Radio`. |\n| منتقي التاريخ | احتفظ بـ `useDatePicker` في المكوّن الخاص بالحقل وأعطه `onValueChange={field.handleChange}`. |"
+    },
+    "cd63a8018e0f": {
+      "source": "A date picker is composed and controlled, so it binds through the field render\nfunction rather than a DOM input. Give `field.handleChange` to the **hook**, not\nto `Input.Field`: that is the one channel both halves report through, and it\ncarries a `Date`. `field.handleBlur` has to be added by hand — `inputProps` does\nnot carry it — and a half-typed date holds the value at `undefined` until it is\nwhole.",
+      "translation": "منتقي التاريخ مركّب ومتحكَّم به، لذا يُربط عبر دالة عرض الحقل\nبدلًا من حقل إدخال DOM. أعطِ `field.handleChange` إلى **الخطاف**، وليس\nإلى `Input.Field`: فهذه هي القناة الوحيدة التي يُبلغ عبرها كلا الجزأين، وهي\nتحمل `Date`. يجب إضافة `field.handleBlur` يدويًا — إذ لا تحمله `inputProps`\n— ويُبقي التاريخ المكتوب جزئيًا القيمة عند `undefined` حتى يكتمل."
+    },
+    "7a5d12dfae85": {
+      "source": "## Array Fields {#array-fields}",
+      "translation": "## حقول المصفوفات {#array-fields}"
+    },
+    "2c8b032f56ce": {
+      "source": "Use `mode=\"array\"` when the form needs a repeatable set of fields such as\npassengers, baggage items, or contact methods. Keep the array state in TanStack\nForm, then render one `Field` per item.",
+      "translation": "استخدم `mode=\"array\"` عندما يحتاج النموذج إلى مجموعة حقول قابلة للتكرار مثل\nالمسافرين أو قطع الأمتعة أو وسائل الاتصال. احتفظ بحالة المصفوفة في TanStack\nForm، ثم اعرض `Field` واحدًا لكل عنصر."
+    },
+    "a893bbddf2dc": {
+      "source": "The live demo below mirrors the same add, remove, reset, and submit flow as the\ncode sample.",
+      "translation": "يحاكي العرض التوضيحي الحي أدناه مسار الإضافة والإزالة وإعادة التعيين والإرسال نفسه\nالموجود في نموذج الكود."
+    },
+    "f7241fb32330": {
+      "source": "## Notes {#notes}",
+      "translation": "## ملاحظات {#notes}"
+    },
+    "fd330032771e": {
+      "source": "- Keep validation and value transformation in TanStack Form.\n- Pass visual validation state to `Field invalid`.\n- Put `aria-invalid` on the interactive control.\n- Prefer `Field.ErrorMessage` for new examples. `Field.ErrorMessage` remains\n  supported.",
+      "translation": "- احتفظ بالتحقق وتحويل القيم في TanStack Form.\n- مرّر حالة التحقق المرئية إلى `Field invalid`.\n- ضع `aria-invalid` على عنصر التحكم التفاعلي.\n- يُفضَّل استخدام `Field.ErrorMessage` في الأمثلة الجديدة. ويظل `Field.ErrorMessage`\n  مدعومًا."
+    }
+  }
+}

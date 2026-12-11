@@ -1,0 +1,81 @@
+{
+  "source": "docs/components/accordion.mdx",
+  "segments": {
+    "21191a043a61": {
+      "source": "Accordion",
+      "translation": "Accordion"
+    },
+    "44bad98a555d": {
+      "source": "Organizes related content into collapsible sections so users can scan a page and reveal details as needed.",
+      "translation": "İlgili içeriği daraltılabilir bölümlerde düzenler; böylece kullanıcılar sayfayı hızla tarayıp gerektiğinde ayrıntıları açabilir."
+    },
+    "a5c03b24c027": {
+      "source": "# Accordion {#accordion}",
+      "translation": "# Accordion {#accordion}"
+    },
+    "00db751610b9": {
+      "source": "`Accordion` organizes related content into collapsible sections so users can\nscan dense pages and open the details they need. Keep behavior props on the root\nso Spar owns the open/closed state model.",
+      "translation": "`Accordion`, ilgili içeriği daraltılabilir bölümlerde düzenler; böylece kullanıcılar\nyoğun sayfaları tarayıp ihtiyaç duydukları ayrıntıları açabilir. Açık/kapalı durum modelini\nSpar'ın yönetmesi için davranış prop'larını kök öğede tutun."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## Tür {#type}"
+    },
+    "6d3869d14436": {
+      "source": "`type` sets the visual grouping. `grouped` (default) renders each item as its\nown bordered card; `divided` joins the items into a single list separated by\nrules. The prop is set on the root and cascades to every item via `data-type`.",
+      "translation": "`type`, görsel gruplamayı belirler. `grouped` (varsayılan) her öğeyi kendi\nkenarlıklı kartı olarak render eder; `divided` ise öğeleri çizgilerle ayrılmış tek bir\nlistede birleştirir. Prop kök öğede ayarlanır ve `data-type` aracılığıyla her öğeye aktarılır."
+    },
+    "99660f08cfcd": {
+      "source": "## Multiple Panels {#multiple-panels}",
+      "translation": "## Birden Çok Panel {#multiple-panels}"
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrollü {#controlled}"
+    },
+    "61e29b6a588c": {
+      "source": "## Custom Indicator {#custom-indicator}",
+      "translation": "## Özel Gösterge {#custom-indicator}"
+    },
+    "76115549b469": {
+      "source": "## Disabled Item {#disabled-item}",
+      "translation": "## Devre Dışı Öğe {#disabled-item}"
+    },
+    "a42b869de82f": {
+      "source": "## Without Indicator {#without-indicator}",
+      "translation": "## Göstergesiz {#without-indicator}"
+    },
+    "3687b1c26602": {
+      "source": "## Force-Mounted Content {#force-mounted-content}",
+      "translation": "## Zorla Mount Edilen İçerik {#force-mounted-content}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "13a9757345bb": {
+      "source": "- Each `Accordion.Trigger` renders a native `<button>` and exposes\n  `aria-expanded` plus `aria-controls` pointing at its panel.\n- Each `Accordion.Content` is a `role=\"region\"` labelled by the matching trigger\n  via `aria-labelledby`.\n- `Accordion.Header` renders an `h1`–`h6` heading; pick the level that fits the\n  surrounding document outline.\n- Stable trigger / panel ids (`${id}-trigger` / `${id}-content`) derive from the\n  `id` set on `Accordion.Item`; override there if you need deterministic markup.\n  The item element itself does not receive that `id`.",
+      "translation": "- Her `Accordion.Trigger` yerel bir `<button>` render eder ve kendi paneline işaret eden\n  `aria-expanded` ile `aria-controls` özniteliklerini sunar.\n- Her `Accordion.Content`, eşleşen tetikleyici tarafından `aria-labelledby` aracılığıyla\n  etiketlenen bir `role=\"region\"` öğesidir.\n- `Accordion.Header` bir `h1`–`h6` başlığı render eder; çevreleyen belge yapısına\n  uyan düzeyi seçin.\n- Sabit tetikleyici / panel id'leri (`${id}-trigger` / `${id}-content`),\n  `Accordion.Item` üzerinde ayarlanan `id` değerinden türetilir; deterministik işaretlemeye ihtiyacınız varsa orada geçersiz kılın.\n  Öğenin kendisi bu `id` değerini almaz."
+    },
+    "819c1b483c6f": {
+      "source": "| Key                                 | Behavior                                                                |\n| ----------------------------------- | ----------------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Toggle the focused trigger.                                             |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Move focus to the next / previous trigger (vertical orientation).       |\n| <kbd>→</kbd> / <kbd>←</kbd>         | Move focus to the next / previous trigger (`orientation=\"horizontal\"`). |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | Move focus to the first / last trigger.                                 |",
+      "translation": "| Tuş | Davranış |\n| ----------------------------------- | ----------------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Odaklanmış tetikleyiciyi açar/kapatır. |\n| <kbd>↓</kbd> / <kbd>↑</kbd> | Odağı sonraki / önceki tetikleyiciye taşır (dikey yön). |\n| <kbd>→</kbd> / <kbd>←</kbd> | Odağı sonraki / önceki tetikleyiciye taşır (`orientation=\"horizontal\"`). |\n| <kbd>Home</kbd> / <kbd>End</kbd> | Odağı ilk / son tetikleyiciye taşır. |"
+    },
+    "80a3dc8cbbb3": {
+      "source": "Disabled items skip both pointer and keyboard activation and surface\n`data-disabled` on the item root for theme recipes.",
+      "translation": "Devre dışı öğeler hem işaretçi hem de klavye ile etkinleştirilmez ve tema tarifleri için\nöğe kökünde `data-disabled` sunar."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

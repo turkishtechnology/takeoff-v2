@@ -1,0 +1,17 @@
+{
+  "source": "icons/gallery.mdx",
+  "segments": {
+    "07870f496069": {
+      "source": "Icon Gallery",
+      "translation": "Galerie d'icônes"
+    },
+    "e6c877ed8831": {
+      "source": "Browse every Takeoff icon, filter by category, switch style and type, then copy the React, icon-font, or raw-SVG snippet for the one you picked.",
+      "translation": "Parcourez toutes les icônes Takeoff, filtrez-les par catégorie, changez de style et de type, puis copiez l'extrait React, police d'icônes ou SVG brut de l'icône choisie."
+    },
+    "9c30a3485a58": {
+      "source": "Gallery",
+      "translation": "Galerie"
+    }
+  }
+}

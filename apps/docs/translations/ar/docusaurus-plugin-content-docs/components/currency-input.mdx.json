@@ -1,0 +1,109 @@
+{
+  "source": "docs/components/currency-input.mdx",
+  "segments": {
+    "10081810f8a7": {
+      "source": "Currency Input",
+      "translation": "حقل إدخال العملة"
+    },
+    "73fb9ae326ff": {
+      "source": "Amount field with a currency. Spar's number mask groups the amount as you type; the committed value is a plain number.",
+      "translation": "حقل مبلغ مع عملة. يجمّع قناع الأرقام في Spar خانات المبلغ أثناء الكتابة؛ والقيمة المعتمدة رقم عادي."
+    },
+    "810c03f8e022": {
+      "source": "`CurrencyInput` is an amount field with a currency: the amount on the left, the\ncurrency picker in the suffix, as in Takeoff Core. The amount is grouped as the\nuser types by Spar's `number` mask (`1.234.567,89` in `tr-TR`, `1,234,567.89` in\n`en-US`), and what your code receives is a plain `number`.",
+      "translation": "`CurrencyInput` حقل مبلغ مع عملة: المبلغ على اليسار،\nوأداة اختيار العملة في اللاحقة، كما في Takeoff Core. تُجمَّع خانات المبلغ أثناء\nكتابة المستخدم بواسطة القناع `number` في Spar (`1.234.567,89` في `tr-TR`، و`1,234,567.89` في\n`en-US`)، وما يتلقاه الكود الخاص بك هو `number` عادي."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "c2b802243e93": {
+      "source": "The root renders `Input`'s row, so sizes, the focus ring, `Field` inheritance\nand the `Prefix` / `Suffix` / `ClearButton` parts are `Input`'s own, re-exposed\nso the tree uses one namespace.",
+      "translation": "يعرض الجذر صف `Input`، لذا فإن الأحجام وحلقة التركيز ووراثة `Field`\nوالأجزاء `Prefix` / `Suffix` / `ClearButton` هي أجزاء `Input` نفسها، مُعاد كشفها\nبحيث تستخدم الشجرة مساحة أسماء واحدة."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "fd6ba46fd9b7": {
+      "source": "## The value is a number {#the-value-is-a-number}",
+      "translation": "## القيمة رقم {#the-value-is-a-number}"
+    },
+    "b3bcc635e32c": {
+      "source": "`onValueChange` receives a `number` on every edit that changes the amount, and\n`undefined` once nothing names one — an empty field or a lone `-`. So \"no amount\nyet\" stays distinct from a real `0`. While the user types `1.234,` the field\nkeeps the trailing comma and reports `1234`.",
+      "translation": "تتلقى `onValueChange` قيمة `number` عند كل تعديل يغيّر المبلغ،\nو`undefined` بمجرد ألا يحدد شيءٌ مبلغًا — حقل فارغ أو `-` منفردة. وهكذا تبقى حالة \"لا مبلغ\nبعد\" مختلفة عن `0` حقيقي. وبينما يكتب المستخدم `1.234,` يحتفظ الحقل\nبالفاصلة الأخيرة ويُبلغ عن `1234`."
+    },
+    "d1a7d6f94b30": {
+      "source": "Formatting is the mask's job, not this component's: grouping, the decimal mark\nand the caret come from Spar, driven by `locale`. Nothing is padded on blur — a\ntyped `1.234,5` stays `1.234,5`.",
+      "translation": "التنسيق مهمة القناع، وليس هذا المكوّن: فالتجميع وعلامة الكسر العشري\nوالمؤشر تأتي من Spar، وتتحكم فيها `locale`. لا يُضاف أي حشو عند فقدان التركيز — فالقيمة\nالمكتوبة `1.234,5` تبقى `1.234,5`."
+    },
+    "8eb2a84e05cb": {
+      "source": "## Locale and digits {#locale-and-digits}",
+      "translation": "## الإعدادات المحلية والخانات {#locale-and-digits}"
+    },
+    "2d593cc74974": {
+      "source": "`locale` decides the separators and the symbol. It defaults to the runtime's;\npass it explicitly on server-rendered pages, where the server's locale can\ndiffer from the browser's.",
+      "translation": "تحدد `locale` الفواصل والرمز. وقيمتها الافتراضية هي إعدادات بيئة التشغيل؛\nمرّرها صراحةً في الصفحات المعروضة على الخادم، حيث قد تختلف الإعدادات المحلية للخادم\nعن إعدادات المتصفح."
+    },
+    "80fafe0b31fc": {
+      "source": "The field accepts as many fraction digits as the currency has (TRY 2, JPY 0, KWD\n3). Picking a currency with fewer digits cuts the amount to match.\n`decimalScale` overrides the count, `integerScale` caps the integer digits, and\n`allowNegative` lets a minus sign in.",
+      "translation": "يقبل الحقل عددًا من الخانات العشرية يساوي ما تملكه العملة (TRY 2، JPY 0، KWD\n3). يؤدي اختيار عملة بخانات أقل إلى اقتطاع المبلغ ليتوافق معها.\nتتجاوز `decimalScale` هذا العدد، وتحدّ `integerScale` خانات الجزء الصحيح،\nوتسمح `allowNegative` بإدخال علامة السالب."
+    },
+    "fcd80e45fe51": {
+      "source": "## A fixed currency {#a-fixed-currency}",
+      "translation": "## عملة ثابتة {#a-fixed-currency}"
+    },
+    "533b8d1a9600": {
+      "source": "Without a picker, `CurrencyInput.Symbol` shows the locale's symbol. Place it in\n`Prefix` or `Suffix` — where the symbol goes is expressed by placing it.",
+      "translation": "بدون أداة اختيار، يعرض `CurrencyInput.Symbol` رمز الإعدادات المحلية. ضعه في\n`Prefix` أو `Suffix` — فموضع الرمز يُعبَّر عنه بمكان وضعه."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "7bf24263bc6c": {
+      "source": "## Forms and `Field` {#forms-and-field}",
+      "translation": "## النماذج و`Field` {#forms-and-field}"
+    },
+    "2732d1eb2bb4": {
+      "source": "`name` submits the amount in canonical form (`1234.5`) through a hidden input;\n`CurrencySelect` takes its own `name` for the code. `disabled`, `invalid`,\n`readOnly` and `required` are inherited from a surrounding `Field`.",
+      "translation": "تُرسل `name` المبلغ بالصيغة القياسية (`1234.5`) عبر حقل إدخال مخفي؛\nويأخذ `CurrencySelect` قيمة `name` خاصة به للرمز. وتُورث `disabled` و`invalid`\nو`readOnly` و`required` من `Field` محيط."
+    },
+    "d176b04c9350": {
+      "source": "## Customizing the picker {#customizing-the-picker}",
+      "translation": "## تخصيص أداة الاختيار {#customizing-the-picker}"
+    },
+    "fa517c5191ec": {
+      "source": "Each `CurrencyOption` is `{ code, label?, symbol?, icon? }`. The default trigger\nshows the icon and the code; a search field tops the list; each row shows icon,\nsymbol and name.",
+      "translation": "كل `CurrencyOption` هو `{ code, label?, symbol?, icon? }`. تعرض أداة التشغيل الافتراضية\nالأيقونة والرمز؛ ويعلو القائمةَ حقلُ بحث؛ ويعرض كل صف الأيقونة\nوالرمز والاسم."
+    },
+    "453824daf1b6": {
+      "source": "The search matches the code, the name and the symbol, ignoring case and accents\n— `try`, `turk` and `₺` all find the lira, and the four Turkish i's (`I İ ı i`)\ncount as one letter. Rename it with `searchLabel` / `searchPlaceholder`, change\nthe no-match text with `emptyLabel`, or drop the field with `searchable={false}`\nfor a short list. `icon` is any node — the package ships no flag set. `trigger`\nand `children` replace the content when the default does not fit.",
+      "translation": "يطابق البحث الرمز والاسم والعلامة، متجاهلًا حالة الأحرف وعلامات التشكيل\n— فكل من `try` و`turk` و`₺` يعثر على الليرة، وتُعدّ أحرف i التركية الأربعة (`I İ ı i`)\nحرفًا واحدًا. غيّر تسميته باستخدام `searchLabel` / `searchPlaceholder`، وغيّر\nنص عدم وجود تطابق باستخدام `emptyLabel`، أو احذف الحقل باستخدام `searchable={false}`\nللقوائم القصيرة. يمكن أن تكون `icon` أي عقدة — إذ لا تتضمن الحزمة مجموعة أعلام. وتستبدل `trigger`\nو`children` المحتوى عندما لا يكون الافتراضي مناسبًا."
+    },
+    "d3523ed48d82": {
+      "source": "For a picker that is not a `Select`, `useCurrencyInputContext()` gives the\nactive `currency` and `setCurrency`.",
+      "translation": "لأداة اختيار ليست `Select`، يوفّر `useCurrencyInputContext()` قيمة\n`currency` النشطة و`setCurrency`."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "2488430bbdd3": {
+      "source": "- The trigger shows only an icon and a code, so it is named `\"Currency\"` by\n  default. Pass `aria-label` to translate it.\n- The list opens on its search field, which is the combobox: arrows move through\n  the matches and <kbd>Enter</kbd> picks one. Without the search\n  (`searchable={false}`), each row's `label` is the typeahead key.\n- A search that matches nothing is announced through a polite status.\n- `CurrencyInput.Symbol` is hidden from assistive tech; name the field with a\n  `Field.Label`.\n- The amount field opens a numeric keyboard (`inputMode=\"decimal\"`, or\n  `\"numeric\"` when the currency has no fraction) and turns autocomplete off.",
+      "translation": "- لا تعرض أداة التشغيل إلا أيقونة ورمزًا، لذا تُسمّى `\"Currency\"`\n  افتراضيًا. مرّر `aria-label` لترجمتها.\n- تُفتح القائمة على حقل البحث الخاص بها، وهو الـ combobox: تتنقل الأسهم بين\n  النتائج المطابقة ويختار <kbd>Enter</kbd> واحدة منها. وبدون البحث\n  (`searchable={false}`)، تكون `label` الخاصة بكل صف هي مفتاح البحث بالكتابة.\n- يُعلَن عن البحث الذي لا يطابق شيئًا عبر حالة مهذّبة (polite).\n- يكون `CurrencyInput.Symbol` مخفيًا عن التقنيات المساعدة؛ سمِّ الحقل باستخدام\n  `Field.Label`.\n- يفتح حقل المبلغ لوحة مفاتيح رقمية (`inputMode=\"decimal\"`، أو\n  `\"numeric\"` عندما لا تملك العملة كسورًا) ويوقف الإكمال التلقائي."
+    },
+    "d35d00a55fec": {
+      "source": "## Related {#related}",
+      "translation": "## ذو صلة {#related}"
+    },
+    "3381ffc6de35": {
+      "source": "- [`Input`](./input) — the row, the parts it shares and the mask\n- [`Select`](./select) — the picker used for the currency list",
+      "translation": "- [`Input`](./input) — الصف والأجزاء التي يتشاركها والقناع\n- [`Select`](./select) — أداة الاختيار المستخدمة لقائمة العملات"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

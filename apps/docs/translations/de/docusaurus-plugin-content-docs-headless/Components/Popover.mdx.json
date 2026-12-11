@@ -1,0 +1,277 @@
+{
+  "source": "headless/Components/Popover.mdx",
+  "segments": {
+    "6c858e4aec30": {
+      "source": "Popover",
+      "translation": "Popover"
+    },
+    "72e7abbf669e": {
+      "source": "Headless popover primitives for building anchored floating panels with smart positioning, dismiss behavior, and accessible focus management.",
+      "translation": "Headless-Popover-Primitives zum Erstellen verankerter schwebender Panels mit intelligenter Positionierung, Schließverhalten und barrierefreiem Fokusmanagement."
+    },
+    "792bc587814a": {
+      "source": "# Popover {#popover}",
+      "translation": "# Popover {#popover}"
+    },
+    "dd8770b33a59": {
+      "source": "A floating panel component anchored to a trigger element with smart positioning,\ncollision detection, and comprehensive accessibility features.",
+      "translation": "Eine schwebende Panel-Komponente, die an einem Trigger-Element verankert ist, mit intelligenter Positionierung,\nKollisionserkennung und umfassenden Barrierefreiheitsfunktionen."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Live-Demo {#live-demo}"
+    },
+    "d81296047510": {
+      "source": "The live demo opens a small informational panel with a title, supporting copy,\nclose action, and directional arrow.",
+      "translation": "Die Live-Demo öffnet ein kleines Info-Panel mit Titel, erläuterndem Text,\nSchließen-Aktion und Richtungspfeil."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Funktionen {#features}"
+    },
+    "60d3d920410e": {
+      "source": "- ✅ Controlled and uncontrolled open state (`open`, `defaultOpen`,\n  `onOpenChange`)\n- ✅ Floating positioning with preferred `side` and `align`\n- ✅ Automatic collision handling (flip/shift/hide middleware)\n- ✅ Portaled content rendering (`document.body` by default, custom `container`\n  supported)\n- ✅ Dismiss behavior for pointer and focus interactions outside content\n- ✅ Optional modal mode and optional focus trap\n- ✅ Polymorphic rendering support via `as` prop on Trigger, Content, Arrow, and\n  Close",
+      "translation": "- ✅ Kontrollierter und unkontrollierter Öffnungszustand (`open`, `defaultOpen`,\n  `onOpenChange`)\n- ✅ Schwebende Positionierung mit bevorzugter `side` und `align`\n- ✅ Automatische Kollisionsbehandlung (Middleware für flip/shift/hide)\n- ✅ Rendern des Inhalts über ein Portal (standardmäßig `document.body`, eigener `container`\n  wird unterstützt)\n- ✅ Schließverhalten bei Zeiger- und Fokusinteraktionen außerhalb des Inhalts\n- ✅ Optionaler Modal-Modus und optionale Fokusfalle\n- ✅ Unterstützung für polymorphes Rendering über die Prop `as` bei Trigger, Content, Arrow und\n  Close"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Aufbau {#anatomy}"
+    },
+    "3c89ba34535a": {
+      "source": "The Popover component is built as a compound component with multiple parts:",
+      "translation": "Die Popover-Komponente ist als zusammengesetzte Komponente aus mehreren Teilen aufgebaut:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Struktur {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Datenfluss:**"
+    },
+    "38acea87d3b2": {
+      "source": "- `Popover.Root` owns shared state (`isOpen`, refs, ids, options) and exposes it\n  through context.\n- `Popover.Trigger` reads context and toggles/open state while applying trigger\n  ARIA attributes.\n- `Popover.Content` reads context, handles focus/dismiss behavior, computes\n  placement, and portals the panel.\n- `Popover.Close` calls shared close logic from inside content.\n- `Popover.Arrow` reads computed placement from content context and syncs arrow\n  positioning.",
+      "translation": "- `Popover.Root` besitzt den gemeinsamen Zustand (`isOpen`, Refs, IDs, Optionen) und stellt ihn\n  über den Context bereit.\n- `Popover.Trigger` liest den Context und schaltet den Öffnungszustand um bzw. öffnet, wobei er die\n  ARIA-Attribute des Triggers setzt.\n- `Popover.Content` liest den Context, übernimmt Fokus- und Schließverhalten, berechnet die\n  Platzierung und rendert das Panel über ein Portal.\n- `Popover.Close` ruft aus dem Inhalt heraus die gemeinsame Schließlogik auf.\n- `Popover.Arrow` liest die berechnete Platzierung aus dem Content-Context und synchronisiert die\n  Position des Pfeils."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Codebeispiele {#code-examples}"
+    },
+    "234cf8bb675e": {
+      "source": "### Basic Popover {#basic-popover}",
+      "translation": "### Einfaches Popover {#basic-popover}"
+    },
+    "edcf6f2aee6c": {
+      "source": "Simple popover with trigger and content:",
+      "translation": "Einfaches Popover mit Trigger und Inhalt:"
+    },
+    "261d01e364fb": {
+      "source": "### Controlled Popover {#controlled-popover}",
+      "translation": "### Kontrolliertes Popover {#controlled-popover}"
+    },
+    "4224731ff854": {
+      "source": "Popover with external state control:",
+      "translation": "Popover mit externer Zustandssteuerung:"
+    },
+    "57a688ae32c6": {
+      "source": "### Modal Popover with Focus Trap {#modal-popover-with-focus-trap}",
+      "translation": "### Modales Popover mit Fokusfalle {#modal-popover-with-focus-trap}"
+    },
+    "62aaed5f5834": {
+      "source": "Modal popover. In modal mode, content is rendered with `role=\"dialog\"` and focus\nis trapped while open:",
+      "translation": "Modales Popover. Im Modal-Modus wird der Inhalt mit `role=\"dialog\"` gerendert, und der Fokus\nbleibt gefangen, solange es geöffnet ist:"
+    },
+    "20eb99e80add": {
+      "source": "### Custom Positioning {#custom-positioning}",
+      "translation": "### Eigene Positionierung {#custom-positioning}"
+    },
+    "8692c1f42a4c": {
+      "source": "Popover with specific side and alignment preferences:",
+      "translation": "Popover mit bestimmten Vorgaben für Seite und Ausrichtung:"
+    },
+    "611770307e16": {
+      "source": "### Popover with Arrow {#popover-with-arrow}",
+      "translation": "### Popover mit Pfeil {#popover-with-arrow}"
+    },
+    "e2e66c615183": {
+      "source": "Popover with a decorative arrow pointing to the trigger:",
+      "translation": "Popover mit einem dekorativen Pfeil, der auf den Trigger zeigt:"
+    },
+    "5f5d50df0a7e": {
+      "source": "### With Focus Management Callbacks {#with-focus-management-callbacks}",
+      "translation": "### Mit Callbacks für das Fokusmanagement {#with-focus-management-callbacks}"
+    },
+    "cb889ce5f2cd": {
+      "source": "Popover with custom focus management logic:",
+      "translation": "Popover mit eigener Logik für das Fokusmanagement:"
+    },
+    "4ede161ccd80": {
+      "source": "### With Outside Interaction Handling {#with-outside-interaction-handling}",
+      "translation": "### Mit Behandlung von Interaktionen außerhalb {#with-outside-interaction-handling}"
+    },
+    "c325d5e08904": {
+      "source": "Popover with custom outside interaction logic:",
+      "translation": "Popover mit eigener Logik für Interaktionen außerhalb:"
+    },
+    "41ffcecb8da4": {
+      "source": "### Custom Portal Container {#custom-portal-container}",
+      "translation": "### Eigener Portal-Container {#custom-portal-container}"
+    },
+    "8374629055b9": {
+      "source": "Popover rendered in a specific container element:",
+      "translation": "Popover, das in einem bestimmten Container-Element gerendert wird:"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    },
+    "a108f5559999": {
+      "source": "### Popover / Popover.Root {#popover--popoverroot}",
+      "translation": "### Popover / Popover.Root {#popover--popoverroot}"
+    },
+    "71f7939c0277": {
+      "source": "The root container that provides context and manages state for all popover\ncomponents within it. `Popover` and `Popover.Root` are the same component - the\ndifference is only import/notation style.",
+      "translation": "Der Root-Container, der den Context bereitstellt und den Zustand aller Popover-Komponenten\ndarin verwaltet. `Popover` und `Popover.Root` sind dieselbe Komponente – der\nUnterschied liegt nur im Import- bzw. Schreibstil."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Props**"
+    },
+    "27567124d52d": {
+      "source": "| Name            | Type                      | Default     | Description                                                              |\n| --------------- | ------------------------- | ----------- | ------------------------------------------------------------------------ |\n| `id?`           | `string`                  | `undefined` | Custom base ID for ARIA relationships (`${id}-trigger`, `${id}-content`) |\n| `open?`         | `boolean`                 | `undefined` | Controlled open state                                                    |\n| `onOpenChange?` | `(open: boolean) => void` | `undefined` | Called when open state changes                                           |\n| `defaultOpen?`  | `boolean`                 | `false`     | Initial open state in uncontrolled mode                                  |\n| `modal?`        | `boolean`                 | `false`     | Enables modal behavior for content                                       |\n| `disabled?`     | `boolean`                 | `false`     | Disables trigger-driven opening/toggling                                 |\n| `children?`     | `React.ReactNode`         | `undefined` | Compound parts (`Popover.Trigger`, `Popover.Content`, optional children) |",
+      "translation": "| Name            | Typ                       | Standard    | Beschreibung                                                             |\n| --------------- | ------------------------- | ----------- | ------------------------------------------------------------------------ |\n| `id?`           | `string`                  | `undefined` | Eigene Basis-ID für ARIA-Beziehungen (`${id}-trigger`, `${id}-content`)  |\n| `open?`         | `boolean`                 | `undefined` | Kontrollierter Öffnungszustand                                           |\n| `onOpenChange?` | `(open: boolean) => void` | `undefined` | Wird aufgerufen, wenn sich der Öffnungszustand ändert                    |\n| `defaultOpen?`  | `boolean`                 | `false`     | Anfänglicher Öffnungszustand im unkontrollierten Modus                   |\n| `modal?`        | `boolean`                 | `false`     | Aktiviert modales Verhalten für den Inhalt                               |\n| `disabled?`     | `boolean`                 | `false`     | Deaktiviert das Öffnen/Umschalten über den Trigger                       |\n| `children?`     | `React.ReactNode`         | `undefined` | Zusammengesetzte Teile (`Popover.Trigger`, `Popover.Content`, optionale Children) |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Events**"
+    },
+    "cf8b8268eb00": {
+      "source": "| Name           | Parameters        | Description                      | When Triggered                          |\n| -------------- | ----------------- | -------------------------------- | --------------------------------------- |\n| `onOpenChange` | `(open: boolean)` | State changes when opened/closed | User interaction or programmatic change |",
+      "translation": "| Name           | Parameter         | Beschreibung                     | Auslöser                                |\n| -------------- | ----------------- | -------------------------------- | --------------------------------------- |\n| `onOpenChange` | `(open: boolean)` | Zustandsänderung beim Öffnen/Schließen | Benutzerinteraktion oder programmatische Änderung |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**HTML-Attribute**"
+    },
+    "d366d8a575d4": {
+      "source": "| Attribute    | Value                | Purpose                 |\n| ------------ | -------------------- | ----------------------- |\n| `data-state` | `\"open\" \\| \"closed\"` | Indicates popover state |",
+      "translation": "| Attribut     | Wert                 | Zweck                   |\n| ------------ | -------------------- | ----------------------- |\n| `data-state` | `\"open\" \\| \"closed\"` | Zeigt den Zustand des Popovers an |"
+    },
+    "85b68ea4d059": {
+      "source": "### Popover.Trigger {#popovertrigger}",
+      "translation": "### Popover.Trigger {#popovertrigger}"
+    },
+    "e3c65bf756ac": {
+      "source": "Button element that toggles the popover visibility. Extends all `Button`\ncomponent props including polymorphic rendering via the `as` prop.",
+      "translation": "Button-Element, das die Sichtbarkeit des Popovers umschaltet. Übernimmt alle Props der `Button`-Komponente, einschließlich polymorphem Rendering über die Prop `as`."
+    },
+    "aab84ddc8fee": {
+      "source": "| Name               | Type                                                                         | Default     | Description                                                                  |\n| ------------------ | ---------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------- |\n| `as?`              | `React.ElementType`                                                          | `\"button\"`  | Polymorphic element type                                                     |\n| `children?`        | `React.ReactNode \\| ((state: PopoverTriggerRenderProps) => React.ReactNode)` | `undefined` | Trigger content or render function                                           |\n| `disabled?`        | `boolean`                                                                    | `false`     | Disables trigger interaction (also respects `Popover.Root disabled`)         |\n| `isLoading?`       | `boolean`                                                                    | `false`     | Inherited from `Button`; blocks interactive activation                       |\n| `isPressed?`       | `boolean`                                                                    | `undefined` | Inherited toggle state from `Button`                                         |\n| `onPressedChange?` | `(pressed: boolean) => void`                                                 | `undefined` | Inherited toggle callback from `Button`                                      |\n| `...props`         | `PopoverTriggerProps<T>`                                                     | `undefined` | Inherits polymorphic button props (including native HTML and event handlers) |",
+      "translation": "| Name               | Typ                                                                          | Standard    | Beschreibung                                                                 |\n| ------------------ | ---------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------- |\n| `as?`              | `React.ElementType`                                                          | `\"button\"`  | Polymorpher Elementtyp                                                       |\n| `children?`        | `React.ReactNode \\| ((state: PopoverTriggerRenderProps) => React.ReactNode)` | `undefined` | Trigger-Inhalt oder Render-Funktion                                          |\n| `disabled?`        | `boolean`                                                                    | `false`     | Deaktiviert die Interaktion mit dem Trigger (berücksichtigt auch `Popover.Root disabled`) |\n| `isLoading?`       | `boolean`                                                                    | `false`     | Von `Button` geerbt; blockiert die interaktive Aktivierung                   |\n| `isPressed?`       | `boolean`                                                                    | `undefined` | Von `Button` geerbter Toggle-Zustand                                         |\n| `onPressedChange?` | `(pressed: boolean) => void`                                                 | `undefined` | Von `Button` geerbter Toggle-Callback                                        |\n| `...props`         | `PopoverTriggerProps<T>`                                                     | `undefined` | Erbt polymorphe Button-Props (einschließlich nativer HTML-Attribute und Event-Handler) |"
+    },
+    "f3b7c1616f1d": {
+      "source": "**Render Props (PopoverTriggerRenderProps)**",
+      "translation": "**Render-Props (PopoverTriggerRenderProps)**"
+    },
+    "1405b53273e8": {
+      "source": "| Property   | Type         | Description                                     |\n| ---------- | ------------ | ----------------------------------------------- |\n| `isOpen`   | `boolean`    | Whether the popover is currently visible        |\n| `disabled` | `boolean`    | Whether the trigger is disabled                 |\n| `open`     | `() => void` | Function to programmatically open the popover   |\n| `close`    | `() => void` | Function to programmatically close the popover  |\n| `toggle`   | `() => void` | Function to programmatically toggle the popover |",
+      "translation": "| Eigenschaft | Typ          | Beschreibung                                    |\n| ---------- | ------------ | ----------------------------------------------- |\n| `isOpen`   | `boolean`    | Ob das Popover gerade sichtbar ist              |\n| `disabled` | `boolean`    | Ob der Trigger deaktiviert ist                  |\n| `open`     | `() => void` | Funktion zum programmatischen Öffnen des Popovers |\n| `close`    | `() => void` | Funktion zum programmatischen Schließen des Popovers |\n| `toggle`   | `() => void` | Funktion zum programmatischen Umschalten des Popovers |"
+    },
+    "4edb78585959": {
+      "source": "| Name        | Parameters                                        | Description            | When Triggered         |\n| ----------- | ------------------------------------------------- | ---------------------- | ---------------------- |\n| `onClick`   | `(event: React.MouseEvent<HTMLButtonElement>)`    | Trigger clicked        | Mouse click on trigger |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLButtonElement>)` | Key pressed on trigger | Keyboard interaction   |",
+      "translation": "| Name        | Parameter                                         | Beschreibung           | Auslöser               |\n| ----------- | ------------------------------------------------- | ---------------------- | ---------------------- |\n| `onClick`   | `(event: React.MouseEvent<HTMLButtonElement>)`    | Trigger angeklickt     | Mausklick auf den Trigger |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLButtonElement>)` | Taste auf dem Trigger gedrückt | Tastaturinteraktion |"
+    },
+    "0883af578afc": {
+      "source": "| Attribute       | Value                | Purpose                                                                            |\n| --------------- | -------------------- | ---------------------------------------------------------------------------------- |\n| `id`            | `string`             | `${id}-trigger` from root context (overridable via the `id` prop)                  |\n| `aria-expanded` | `boolean`            | Reflects open state                                                                |\n| `aria-controls` | `string`             | Points to content ID from root context                                             |\n| `aria-haspopup` | `\"dialog\"`           | Announces popup type                                                               |\n| `data-state`    | `\"open\" \\| \"closed\"` | Styling/state hook                                                                 |\n| `data-disabled` | `\"\"`                 | Present when disabled (inherited from `Button`)                                    |\n| `disabled`      | `boolean`            | Native disabled attribute when rendered as a native `<button>`                     |\n| `aria-disabled` | `true`               | Applied when disabled and rendered as non-button element (inherited from `Button`) |",
+      "translation": "| Attribut        | Wert                 | Zweck                                                                              |\n| --------------- | -------------------- | ---------------------------------------------------------------------------------- |\n| `id`            | `string`             | `${id}-trigger` aus dem Root-Context (über die Prop `id` überschreibbar)           |\n| `aria-expanded` | `boolean`            | Spiegelt den Öffnungszustand wider                                                 |\n| `aria-controls` | `string`             | Verweist auf die Content-ID aus dem Root-Context                                   |\n| `aria-haspopup` | `\"dialog\"`           | Sagt den Popup-Typ an                                                              |\n| `data-state`    | `\"open\" \\| \"closed\"` | Styling-/Zustands-Hook                                                             |\n| `data-disabled` | `\"\"`                 | Vorhanden, wenn deaktiviert (von `Button` geerbt)                                  |\n| `disabled`      | `boolean`            | Natives disabled-Attribut, wenn als natives `<button>` gerendert                   |\n| `aria-disabled` | `true`               | Gesetzt, wenn deaktiviert und als Nicht-Button-Element gerendert (von `Button` geerbt) |"
+    },
+    "9dab10f80210": {
+      "source": "### Popover.Content {#popovercontent}",
+      "translation": "### Popover.Content {#popovercontent}"
+    },
+    "f8814751eecd": {
+      "source": "Floating panel container that holds the popover content.",
+      "translation": "Schwebender Panel-Container, der den Inhalt des Popovers enthält."
+    },
+    "f66137477d46": {
+      "source": "| Name                    | Type                                          | Default         | Description                                                                                |\n| ----------------------- | --------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------ |\n| `as?`                   | `React.ElementType`                           | `\"div\"`         | Polymorphic element type                                                                   |\n| `side?`                 | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"`      | `\"bottom\"`      | Preferred side                                                                             |\n| `align?`                | `\"start\" \\| \"center\" \\| \"end\"`                | `\"center\"`      | Preferred alignment                                                                        |\n| `container?`            | `HTMLElement \\| null`                         | `document.body` | Portal container                                                                           |\n| `onOpenAutoFocus?`      | `(event: Event) => void`                      | `undefined`     | Called before open-time focus move into content; `event.preventDefault()` skips it         |\n| `onCloseAutoFocus?`     | `(event: Event) => void`                      | `undefined`     | Called during close; `event.preventDefault()` prevents restoring focus to trigger          |\n| `onEscapeKeyDown?`      | `(event: KeyboardEvent) => void`              | `undefined`     | Called on `Escape`; `event.preventDefault()` prevents close                                |\n| `onPointerDownOutside?` | `(event: PointerEvent) => void`               | `undefined`     | Called on pointer-down outside; `event.preventDefault()` prevents close                    |\n| `onFocusOutside?`       | `(event: FocusEvent) => void`                 | `undefined`     | Called on focus moving outside (cancelable event); `event.preventDefault()` prevents close |\n| `onInteractOutside?`    | `(event: PointerEvent \\| FocusEvent) => void` | `undefined`     | Called for both outside pointer and outside focus; `event.preventDefault()` prevents close |\n| `trapFocus?`            | `boolean`                                     | `false`         | Enables focus trap while open (modal also enables focus trap)                              |\n| `children?`             | `React.ReactNode`                             | `undefined`     | Popover panel content                                                                      |\n| `...props`              | `PopoverContentProps<T>`                      | `undefined`     | Inherits polymorphic element props (including `style`, `onKeyDown`, HTML attributes)       |",
+      "translation": "| Name                    | Typ                                           | Standard        | Beschreibung                                                                               |\n| ----------------------- | --------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------ |\n| `as?`                   | `React.ElementType`                           | `\"div\"`         | Polymorpher Elementtyp                                                                     |\n| `side?`                 | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"`      | `\"bottom\"`      | Bevorzugte Seite                                                                           |\n| `align?`                | `\"start\" \\| \"center\" \\| \"end\"`                | `\"center\"`      | Bevorzugte Ausrichtung                                                                     |\n| `container?`            | `HTMLElement \\| null`                         | `document.body` | Portal-Container                                                                           |\n| `onOpenAutoFocus?`      | `(event: Event) => void`                      | `undefined`     | Wird vor dem Verschieben des Fokus in den Inhalt beim Öffnen aufgerufen; `event.preventDefault()` überspringt es |\n| `onCloseAutoFocus?`     | `(event: Event) => void`                      | `undefined`     | Wird beim Schließen aufgerufen; `event.preventDefault()` verhindert die Rückgabe des Fokus an den Trigger |\n| `onEscapeKeyDown?`      | `(event: KeyboardEvent) => void`              | `undefined`     | Wird bei `Escape` aufgerufen; `event.preventDefault()` verhindert das Schließen            |\n| `onPointerDownOutside?` | `(event: PointerEvent) => void`               | `undefined`     | Wird bei Pointer-Down außerhalb aufgerufen; `event.preventDefault()` verhindert das Schließen |\n| `onFocusOutside?`       | `(event: FocusEvent) => void`                 | `undefined`     | Wird aufgerufen, wenn der Fokus nach außerhalb wechselt (abbrechbares Event); `event.preventDefault()` verhindert das Schließen |\n| `onInteractOutside?`    | `(event: PointerEvent \\| FocusEvent) => void` | `undefined`     | Wird sowohl bei Zeiger- als auch bei Fokusinteraktion außerhalb aufgerufen; `event.preventDefault()` verhindert das Schließen |\n| `trapFocus?`            | `boolean`                                     | `false`         | Aktiviert eine Fokusfalle, solange geöffnet (auch modal aktiviert die Fokusfalle)          |\n| `children?`             | `React.ReactNode`                             | `undefined`     | Inhalt des Popover-Panels                                                                  |\n| `...props`              | `PopoverContentProps<T>`                      | `undefined`     | Erbt polymorphe Element-Props (einschließlich `style`, `onKeyDown`, HTML-Attribute)        |"
+    },
+    "3cf4acd7cec9": {
+      "source": "| Name                   | Parameters                                     | Description                             | When Triggered                      |\n| ---------------------- | ---------------------------------------------- | --------------------------------------- | ----------------------------------- |\n| `onOpenAutoFocus`      | `(event: Event)`                               | Open-time focus hook (cancelable)       | Content opens, before auto-focus    |\n| `onCloseAutoFocus`     | `(event: Event)`                               | Close-time focus restore hook           | Content closes                      |\n| `onEscapeKeyDown`      | `(event: KeyboardEvent)`                       | Escape key hook                         | `Escape` is pressed while open      |\n| `onPointerDownOutside` | `(event: PointerEvent)`                        | Pointer outside hook                    | Pointer down occurs outside content |\n| `onFocusOutside`       | `(event: FocusEvent)`                          | Focus outside hook                      | Focus moves outside content         |\n| `onInteractOutside`    | `(event: PointerEvent \\| FocusEvent)`          | Combined outside interaction hook       | Outside pointer/focus interactions  |\n| `onKeyDown`            | `(event: React.KeyboardEvent<HTMLDivElement>)` | Element keydown handler from HTML props | Keydown on the content element      |",
+      "translation": "| Name                   | Parameter                                      | Beschreibung                            | Auslöser                            |\n| ---------------------- | ---------------------------------------------- | --------------------------------------- | ----------------------------------- |\n| `onOpenAutoFocus`      | `(event: Event)`                               | Fokus-Hook beim Öffnen (abbrechbar)     | Inhalt öffnet sich, vor dem Autofokus |\n| `onCloseAutoFocus`     | `(event: Event)`                               | Hook zur Fokuswiederherstellung beim Schließen | Inhalt schließt sich         |\n| `onEscapeKeyDown`      | `(event: KeyboardEvent)`                       | Hook für die Escape-Taste               | `Escape` wird im geöffneten Zustand gedrückt |\n| `onPointerDownOutside` | `(event: PointerEvent)`                        | Hook für Zeiger außerhalb               | Pointer-Down erfolgt außerhalb des Inhalts |\n| `onFocusOutside`       | `(event: FocusEvent)`                          | Hook für Fokus außerhalb                | Fokus wechselt nach außerhalb des Inhalts |\n| `onInteractOutside`    | `(event: PointerEvent \\| FocusEvent)`          | Kombinierter Hook für Interaktionen außerhalb | Zeiger-/Fokusinteraktionen außerhalb |\n| `onKeyDown`            | `(event: React.KeyboardEvent<HTMLDivElement>)` | Keydown-Handler des Elements aus den HTML-Props | Keydown auf dem Content-Element |"
+    },
+    "5cfe8866d066": {
+      "source": "| Attribute    | Value                                    | Purpose                     |\n| ------------ | ---------------------------------------- | --------------------------- |\n| `id`         | `string`                                 | `${id}-content` from root   |\n| `tabIndex`   | `-1`                                     | Allows programmatic focus   |\n| `data-state` | `\"open\"`                                 | Always open when rendered   |\n| `data-side`  | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"` | Actual positioned side      |\n| `data-align` | `\"start\" \\| \"center\" \\| \"end\"`           | Actual alignment            |\n| `role`       | `\"dialog\"`                               | Applied when `modal={true}` |\n| `aria-modal` | `\"true\"`                                 | Applied when `modal={true}` |",
+      "translation": "| Attribut     | Wert                                     | Zweck                       |\n| ------------ | ---------------------------------------- | --------------------------- |\n| `id`         | `string`                                 | `${id}-content` aus dem Root |\n| `tabIndex`   | `-1`                                     | Ermöglicht programmatischen Fokus |\n| `data-state` | `\"open\"`                                 | Beim Rendern immer geöffnet |\n| `data-side`  | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"` | Tatsächlich positionierte Seite |\n| `data-align` | `\"start\" \\| \"center\" \\| \"end\"`           | Tatsächliche Ausrichtung    |\n| `role`       | `\"dialog\"`                               | Gesetzt bei `modal={true}`  |\n| `aria-modal` | `\"true\"`                                 | Gesetzt bei `modal={true}`  |"
+    },
+    "b88805eec2b8": {
+      "source": "### Popover.Arrow {#popoverarrow}",
+      "translation": "### Popover.Arrow {#popoverarrow}"
+    },
+    "6e929e121858": {
+      "source": "Optional decorative arrow element that points to the trigger. Headless: renders\na plain element with no visual opinions — user provides all styling.",
+      "translation": "Optionales dekoratives Pfeil-Element, das auf den Trigger zeigt. Headless: rendert\nein schlichtes Element ohne visuelle Vorgaben – das gesamte Styling liefern Sie selbst."
+    },
+    "4596b60a0a8e": {
+      "source": "Supports polymorphic rendering via the `as` prop. When rendered as the default\n`svg`, sensible SVG defaults (`width`, `height`, `viewBox`, and a triangle\n`polygon`) are applied automatically. When rendered as another element (e.g.,\n`as=\"div\"`), SVG-specific attributes and default children are omitted.",
+      "translation": "Unterstützt polymorphes Rendering über die Prop `as`. Beim Rendern als Standard-`svg` werden sinnvolle SVG-Standardwerte (`width`, `height`, `viewBox` und ein Dreieck-`polygon`) automatisch gesetzt. Beim Rendern als anderes Element (z. B.\n`as=\"div\"`) entfallen SVG-spezifische Attribute und die Standard-Children."
+    },
+    "c3905a09b32c": {
+      "source": "| Name        | Type                   | Default     | Description                                                                         |\n| ----------- | ---------------------- | ----------- | ----------------------------------------------------------------------------------- |\n| `as?`       | `React.ElementType`    | `\"svg\"`     | Polymorphic element type                                                            |\n| `children?` | `React.ReactNode`      | `undefined` | Custom arrow content; when omitted and `as=\"svg\"`, a default triangle is rendered   |\n| `...props`  | `PopoverArrowProps<T>` | `undefined` | Inherits polymorphic element props (including `style`, `className`, SVG attributes) |",
+      "translation": "| Name        | Typ                    | Standard    | Beschreibung                                                                        |\n| ----------- | ---------------------- | ----------- | ----------------------------------------------------------------------------------- |\n| `as?`       | `React.ElementType`    | `\"svg\"`     | Polymorpher Elementtyp                                                              |\n| `children?` | `React.ReactNode`      | `undefined` | Eigener Pfeil-Inhalt; ohne Angabe und bei `as=\"svg\"` wird ein Standard-Dreieck gerendert |\n| `...props`  | `PopoverArrowProps<T>` | `undefined` | Erbt polymorphe Element-Props (einschließlich `style`, `className`, SVG-Attribute)  |"
+    },
+    "028e9690dd9a": {
+      "source": "| Name | Parameters | Description                | When Triggered |\n| ---- | ---------- | -------------------------- | -------------- |\n| None | -          | Arrow is purely decorative | -              |",
+      "translation": "| Name  | Parameter | Beschreibung               | Auslöser |\n| ---- | ---------- | -------------------------- | -------------- |\n| Keine | -         | Der Pfeil ist rein dekorativ | -      |"
+    },
+    "c5ddbed45c7b": {
+      "source": "| Attribute        | Value                                                                                                                                                                | Purpose                                |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |\n| `aria-hidden`    | `\"true\"`                                                                                                                                                             | Hidden from assistive technology       |\n| `data-placement` | `\"top\" \\| \"top-start\" \\| \"top-end\" \\| \"right\" \\| \"right-start\" \\| \"right-end\" \\| \"bottom\" \\| \"bottom-start\" \\| \"bottom-end\" \\| \"left\" \\| \"left-start\" \\| \"left-end\"` | Computed from content `side` + `align` |\n| `width`          | `10`                                                                                                                                                                 | Default SVG width (`as=\"svg\"`)         |\n| `height`         | `5`                                                                                                                                                                  | Default SVG height (`as=\"svg\"`)        |\n| `viewBox`        | `\"0 0 10 5\"`                                                                                                                                                         | Default SVG viewBox (`as=\"svg\"`)       |",
+      "translation": "| Attribut         | Wert                                                                                                                                                                 | Zweck                                  |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |\n| `aria-hidden`    | `\"true\"`                                                                                                                                                             | Vor assistiven Technologien verborgen  |\n| `data-placement` | `\"top\" \\| \"top-start\" \\| \"top-end\" \\| \"right\" \\| \"right-start\" \\| \"right-end\" \\| \"bottom\" \\| \"bottom-start\" \\| \"bottom-end\" \\| \"left\" \\| \"left-start\" \\| \"left-end\"` | Berechnet aus `side` + `align` des Inhalts |\n| `width`          | `10`                                                                                                                                                                 | Standard-SVG-Breite (`as=\"svg\"`)       |\n| `height`         | `5`                                                                                                                                                                  | Standard-SVG-Höhe (`as=\"svg\"`)         |\n| `viewBox`        | `\"0 0 10 5\"`                                                                                                                                                         | Standard-SVG-viewBox (`as=\"svg\"`)      |"
+    },
+    "f588c66a97d7": {
+      "source": "### Popover.Close {#popoverclose}",
+      "translation": "### Popover.Close {#popoverclose}"
+    },
+    "19c62bd86afd": {
+      "source": "Close button component that automatically closes the popover when clicked.\nExtends all `Button` component props including polymorphic rendering via the\n`as` prop.",
+      "translation": "Schließen-Button-Komponente, die das Popover beim Anklicken automatisch schließt.\nÜbernimmt alle Props der `Button`-Komponente, einschließlich polymorphem Rendering über die\nProp `as`."
+    },
+    "cbe9697b24b5": {
+      "source": "| Name               | Type                                                                       | Default     | Description                                                                  |\n| ------------------ | -------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------- |\n| `as?`              | `React.ElementType`                                                        | `\"button\"`  | Polymorphic element type                                                     |\n| `children?`        | `React.ReactNode \\| ((state: PopoverCloseRenderProps) => React.ReactNode)` | `undefined` | Close content or render function                                             |\n| `disabled?`        | `boolean`                                                                  | `false`     | Inherited from `Button`                                                      |\n| `isLoading?`       | `boolean`                                                                  | `false`     | Inherited from `Button`; blocks interactive activation                       |\n| `isPressed?`       | `boolean`                                                                  | `undefined` | Inherited toggle state from `Button`                                         |\n| `onPressedChange?` | `(pressed: boolean) => void`                                               | `undefined` | Inherited toggle callback from `Button`                                      |\n| `...props`         | `PopoverCloseProps<T>`                                                     | `undefined` | Inherits polymorphic button props (including native HTML and event handlers) |",
+      "translation": "| Name               | Typ                                                                        | Standard    | Beschreibung                                                                 |\n| ------------------ | -------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------- |\n| `as?`              | `React.ElementType`                                                        | `\"button\"`  | Polymorpher Elementtyp                                                       |\n| `children?`        | `React.ReactNode \\| ((state: PopoverCloseRenderProps) => React.ReactNode)` | `undefined` | Schließen-Inhalt oder Render-Funktion                                        |\n| `disabled?`        | `boolean`                                                                  | `false`     | Von `Button` geerbt                                                          |\n| `isLoading?`       | `boolean`                                                                  | `false`     | Von `Button` geerbt; blockiert die interaktive Aktivierung                   |\n| `isPressed?`       | `boolean`                                                                  | `undefined` | Von `Button` geerbter Toggle-Zustand                                         |\n| `onPressedChange?` | `(pressed: boolean) => void`                                               | `undefined` | Von `Button` geerbter Toggle-Callback                                        |\n| `...props`         | `PopoverCloseProps<T>`                                                     | `undefined` | Erbt polymorphe Button-Props (einschließlich nativer HTML-Attribute und Event-Handler) |"
+    },
+    "6ee67739fc80": {
+      "source": "**Render Props (PopoverCloseRenderProps)**",
+      "translation": "**Render-Props (PopoverCloseRenderProps)**"
+    },
+    "3368293bd729": {
+      "source": "| Property | Type         | Description                              |\n| -------- | ------------ | ---------------------------------------- |\n| `isOpen` | `boolean`    | Whether the popover is currently visible |\n| `close`  | `() => void` | Function to close the popover            |",
+      "translation": "| Eigenschaft | Typ          | Beschreibung                             |\n| -------- | ------------ | ---------------------------------------- |\n| `isOpen` | `boolean`    | Ob das Popover gerade sichtbar ist       |\n| `close`  | `() => void` | Funktion zum Schließen des Popovers      |"
+    },
+    "5b36e4a4141a": {
+      "source": "| Name      | Parameters                                     | Description          | When Triggered              |\n| --------- | ---------------------------------------------- | -------------------- | --------------------------- |\n| `onClick` | `(event: React.MouseEvent<HTMLButtonElement>)` | Close button clicked | Mouse click on close button |",
+      "translation": "| Name      | Parameter                                      | Beschreibung         | Auslöser                    |\n| --------- | ---------------------------------------------- | -------------------- | --------------------------- |\n| `onClick` | `(event: React.MouseEvent<HTMLButtonElement>)` | Schließen-Button angeklickt | Mausklick auf den Schließen-Button |"
+    },
+    "0713976eead6": {
+      "source": "| Attribute            | Value      | Purpose                                                        |\n| -------------------- | ---------- | -------------------------------------------------------------- |\n| `data-popover-close` | `\"\"`       | Identifies close trigger                                       |\n| `data-disabled`      | `\"\"`       | Present when disabled (inherited from `Button`)                |\n| `type`               | `\"button\"` | Native button type when rendered as a native `<button>`        |\n| `disabled`           | `boolean`  | Native disabled attribute when rendered as a native `<button>` |\n| `aria-disabled`      | `true`     | Applied when disabled and rendered as non-button element       |",
+      "translation": "| Attribut             | Wert       | Zweck                                                          |\n| -------------------- | ---------- | -------------------------------------------------------------- |\n| `data-popover-close` | `\"\"`       | Kennzeichnet den Schließen-Trigger                             |\n| `data-disabled`      | `\"\"`       | Vorhanden, wenn deaktiviert (von `Button` geerbt)              |\n| `type`               | `\"button\"` | Nativer Button-Typ, wenn als natives `<button>` gerendert      |\n| `disabled`           | `boolean`  | Natives disabled-Attribut, wenn als natives `<button>` gerendert |\n| `aria-disabled`      | `true`     | Gesetzt, wenn deaktiviert und als Nicht-Button-Element gerendert |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Tastaturinteraktionen {#keyboard-interactions}"
+    },
+    "4b50e8855aa6": {
+      "source": "Complete keyboard behavior for the popover component:",
+      "translation": "Vollständiges Tastaturverhalten der Popover-Komponente:"
+    },
+    "413b1537646f": {
+      "source": "| Key           | Action                | Context                                    | Notes                                                           |\n| ------------- | --------------------- | ------------------------------------------ | --------------------------------------------------------------- |\n| `Enter`       | Toggle popover        | Focused `Popover.Trigger`                  | Trigger inherits `Button` keyboard activation                   |\n| `Space`       | Toggle popover        | Focused `Popover.Trigger`                  | Same activation path as `Enter`                                 |\n| `ArrowDown`   | Open popover          | Focused `Popover.Trigger`                  | Opens only if currently closed (does not toggle closed)         |\n| `Escape`      | Close popover         | While popover is open                      | Can be prevented with `onEscapeKeyDown(event.preventDefault())` |\n| `Home`        | Focus first item      | Focus is inside `Popover.Content`          | Moves focus to first focusable element in content               |\n| `End`         | Focus last item       | Focus is inside `Popover.Content`          | Moves focus to last focusable element in content                |\n| `Tab`         | Wrap to first element | Focus trap active (`modal` or `trapFocus`) | Wrap occurs only when focus is on the last focusable element    |\n| `Shift + Tab` | Wrap to last element  | Focus trap active (`modal` or `trapFocus`) | Wrap occurs only when focus is on the first focusable element   |",
+      "translation": "| Taste         | Aktion                | Kontext                                    | Hinweise                                                        |\n| ------------- | --------------------- | ------------------------------------------ | --------------------------------------------------------------- |\n| `Enter`       | Popover umschalten    | Fokussierter `Popover.Trigger`             | Der Trigger erbt die Tastaturaktivierung von `Button`           |\n| `Space`       | Popover umschalten    | Fokussierter `Popover.Trigger`             | Gleicher Aktivierungsweg wie `Enter`                            |\n| `ArrowDown`   | Popover öffnen        | Fokussierter `Popover.Trigger`             | Öffnet nur, wenn es gerade geschlossen ist (schaltet nicht auf geschlossen um) |\n| `Escape`      | Popover schließen     | Solange das Popover geöffnet ist           | Lässt sich mit `onEscapeKeyDown(event.preventDefault())` verhindern |\n| `Home`        | Erstes Element fokussieren | Fokus liegt innerhalb von `Popover.Content` | Verschiebt den Fokus auf das erste fokussierbare Element im Inhalt |\n| `End`         | Letztes Element fokussieren | Fokus liegt innerhalb von `Popover.Content` | Verschiebt den Fokus auf das letzte fokussierbare Element im Inhalt |\n| `Tab`         | Zum ersten Element springen | Fokusfalle aktiv (`modal` oder `trapFocus`) | Der Sprung erfolgt nur, wenn der Fokus auf dem letzten fokussierbaren Element liegt |\n| `Shift + Tab` | Zum letzten Element springen | Fokusfalle aktiv (`modal` oder `trapFocus`) | Der Sprung erfolgt nur, wenn der Fokus auf dem ersten fokussierbaren Element liegt |"
+    }
+  }
+}

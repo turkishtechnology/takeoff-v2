@@ -1,0 +1,61 @@
+{
+  "source": "docs/components/divider.mdx",
+  "segments": {
+    "912fc14508ef": {
+      "source": "Divider",
+      "translation": "Divider"
+    },
+    "f554d59da460": {
+      "source": "A separator between content sections. Supports horizontal and vertical orientation, line styles, and an optional aligned label.",
+      "translation": "فاصل بين أقسام المحتوى. يدعم الاتجاه الأفقي والعمودي وأنماط الخطوط وتسمية اختيارية قابلة للمحاذاة."
+    },
+    "caa35fea3871": {
+      "source": "# Divider {#divider}",
+      "translation": "# Divider {#divider}"
+    },
+    "5aeaa699dfd3": {
+      "source": "`Divider` separates sections of content or groups of items. It is a standalone\ncomponent (no upstream Spar primitive) that renders a semantic\n`role=\"separator\"` by default and draws its line entirely in CSS, so optional\nlabel content can sit anywhere along the line.",
+      "translation": "يفصل `Divider` بين أقسام المحتوى أو مجموعات العناصر. وهو مكوّن مستقل (دون عنصر أساسي مقابل في Spar) يعرض افتراضيًا العنصر الدلالي `role=\"separator\"` ويرسم خطه بالكامل عبر CSS، بحيث يمكن وضع محتوى التسمية الاختياري في أي موضع على امتداد الخط."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## الاتجاه {#orientation}"
+    },
+    "bd175607248d": {
+      "source": "Vertical dividers stretch to the height of their flex container.",
+      "translation": "تمتد الفواصل العمودية بارتفاع حاوية flex التي تحتويها."
+    },
+    "ff01baf861b3": {
+      "source": "## Appearances {#appearances}",
+      "translation": "## المظاهر {#appearances}"
+    },
+    "8fa8f507a94d": {
+      "source": "## Customization {#customization}",
+      "translation": "## التخصيص {#customization}"
+    },
+    "704ff16a433b": {
+      "source": "- **Line color** — the line follows `currentColor`; set `color` on the root via\n  `style` or your own CSS. Dashed and dotted lines pick the color up too.\n- **Spacing** — outer margins default to `16px` (`margin-block` for horizontal,\n  `margin-inline` for vertical). Override them with inline `style` (e.g.\n  `marginBlock`), which always wins over the recipe.\n- **Label** — target the label slot with `classNames={{ label: … }}` for extra\n  classes or `slotProps={{ label: { style: … } }}` for inline styles. The gap\n  between the line and the label is the label's `paddingInline` (`paddingBlock`\n  on vertical dividers), `8px` by default.",
+      "translation": "- **لون الخط** — يتبع الخط القيمة `currentColor`؛ عيّن `color` على العنصر الجذري عبر `style` أو عبر CSS الخاص بك. تأخذ الخطوط المتقطعة والمنقّطة اللون أيضًا.\n- **المسافات** — الهوامش الخارجية افتراضيًا `16px` (`margin-block` للاتجاه الأفقي، و`margin-inline` للاتجاه العمودي). يمكنك تجاوزها باستخدام `style` المضمّن (مثل `marginBlock`)، والذي تكون له الأولوية دائمًا على الوصفة (recipe).\n- **التسمية** — استهدف فتحة التسمية باستخدام `classNames={{ label: … }}` لإضافة أصناف إضافية أو `slotProps={{ label: { style: … } }}` للأنماط المضمّنة. الفجوة بين الخط والتسمية هي `paddingInline` الخاصة بالتسمية (`paddingBlock` في الفواصل العمودية)، وقيمتها `8px` افتراضيًا."
+    },
+    "6bcbf60c7c8e": {
+      "source": "## Align {#align}",
+      "translation": "## المحاذاة {#align}"
+    },
+    "a09234204d08": {
+      "source": "Use `align` to position the label along the line: `start`, `center` (the\ndefault), or `end`.",
+      "translation": "استخدم `align` لتحديد موضع التسمية على امتداد الخط: `start` أو `center` (القيمة الافتراضية) أو `end`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

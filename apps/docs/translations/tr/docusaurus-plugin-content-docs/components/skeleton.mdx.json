@@ -1,0 +1,69 @@
+{
+  "source": "docs/components/skeleton.mdx",
+  "segments": {
+    "4337ef337ecb": {
+      "source": "Skeleton",
+      "translation": "Skeleton"
+    },
+    "f191646c49e3": {
+      "source": "A decorative loading placeholder that reserves layout while content is being fetched. Supports rectangular and circular shapes with optional shimmer.",
+      "translation": "İçerik getirilirken yerleşim alanını ayıran dekoratif bir yükleme yer tutucusu. İsteğe bağlı parıltı efektiyle dikdörtgen ve dairesel şekilleri destekler."
+    },
+    "59c7c2b11716": {
+      "source": "# Skeleton {#skeleton}",
+      "translation": "# Skeleton {#skeleton}"
+    },
+    "d7ce8b172ebd": {
+      "source": "`Skeleton` renders a visual placeholder for content that is still loading. Use\nit when the final layout is known enough to reserve space and avoid a jumpy\ntransition when data arrives.",
+      "translation": "`Skeleton`, hâlâ yüklenmekte olan içerik için görsel bir yer tutucu render eder. Son\nyerleşim, alan ayırmaya ve veri geldiğinde sıçramalı bir geçişi önlemeye yetecek kadar\nbiliniyorsa kullanın."
+    },
+    "8e4c1f429f05": {
+      "source": "The component is decorative by default and renders `aria-hidden=\"true\"`. Pair it\nwith surrounding loading text, a region state, or another status component when\nthe loading state needs to be announced.",
+      "translation": "Komponent varsayılan olarak dekoratiftir ve `aria-hidden=\"true\"` render eder. Yükleme\ndurumunun duyurulması gerektiğinde onu çevreleyen yükleme metni, bir bölge durumu veya\nbaşka bir durum komponentiyle birlikte kullanın."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "02b30712c287": {
+      "source": "## Shapes {#shapes}",
+      "translation": "## Şekiller {#shapes}"
+    },
+    "f5af26092fcd": {
+      "source": "`shape=\"rectangle\"` renders a rounded bar. `shape=\"circle\"` turns the root into\na full-radius disc whose diameter follows `height`.",
+      "translation": "`shape=\"rectangle\"` köşeleri yuvarlatılmış bir çubuk render eder. `shape=\"circle\"` kök öğeyi,\nçapı `height` değerini izleyen tam yuvarlak bir diske dönüştürür."
+    },
+    "ab23c92c094b": {
+      "source": "## Sizing {#sizing}",
+      "translation": "## Boyutlandırma {#sizing}"
+    },
+    "733b5e9d31e7": {
+      "source": "`width` and `height` accept numbers in pixels or any CSS length string. Omitting\n`width` lets the placeholder fill its container.",
+      "translation": "`width` ve `height`, piksel cinsinden sayıları veya herhangi bir CSS uzunluk dizesini kabul eder.\n`width` verilmezse yer tutucu kapsayıcısını doldurur."
+    },
+    "69a1fe35b719": {
+      "source": "## Animation {#animation}",
+      "translation": "## Animasyon {#animation}"
+    },
+    "a73d405abfb9": {
+      "source": "Use `animation=\"none\"` for static placeholders, especially inside surfaces where\nmotion would distract from other loading or status indicators.",
+      "translation": "Statik yer tutucular için `animation=\"none\"` kullanın; özellikle hareketin diğer yükleme\nveya durum göstergelerinden dikkati dağıtacağı yüzeylerde."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "02981753e68d": {
+      "source": "- `Skeleton` is hidden from assistive technology by default because it does not\n  carry meaningful content on its own.\n- Announce loading through nearby copy, a labeled region with `aria-busy`, or a\n  [`Spinner`](/docs/components/spinner) when users need active status feedback.\n- Avoid replacing labels, headings, or controls with focusable placeholders.\n  Render the real interactive element only when it is ready.",
+      "translation": "- `Skeleton`, kendi başına anlamlı bir içerik taşımadığı için varsayılan olarak yardımcı\n  teknolojilerden gizlenir.\n- Kullanıcıların etkin durum geri bildirimine ihtiyaç duyduğu durumlarda yüklemeyi yakındaki bir metinle,\n  `aria-busy` içeren etiketli bir bölgeyle veya bir [`Spinner`](/docs/components/spinner) ile duyurun.\n- Etiketlerin, başlıkların veya kontrollerin yerine odaklanılabilir yer tutucular koymaktan kaçının.\n  Gerçek etkileşimli öğeyi yalnızca hazır olduğunda render edin."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

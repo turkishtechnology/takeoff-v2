@@ -1,0 +1,85 @@
+{
+  "source": "docs/components/context-menu.mdx",
+  "segments": {
+    "dc67d5be6d23": {
+      "source": "ContextMenu",
+      "translation": "ContextMenu"
+    },
+    "809964be04a1": {
+      "source": "An action menu opened by right-click, touch long-press or Shift+F10 on an area, placed at the pointer, with Dropdown's items and look.",
+      "translation": "قائمة إجراءات تُفتح بالنقر بزر الفأرة الأيمن أو الضغط المطوّل باللمس أو Shift+F10 على منطقة ما، وتظهر عند موضع المؤشر، بعناصر Dropdown ومظهره."
+    },
+    "7861770193a4": {
+      "source": "# ContextMenu {#contextmenu}",
+      "translation": "# ContextMenu {#contextmenu}"
+    },
+    "27298017e421": {
+      "source": "`ContextMenu` opens an action menu where the user right-clicks, holds a touch,\nor presses <kbd>Shift</kbd>+<kbd>F10</kbd> / the ContextMenu key inside an area.\nIt shares everything else with [Dropdown](/docs/components/dropdown): the same\nkeyboard model, the same item parts and the same look. Behavior comes from the\nheadless Spar `ContextMenu` primitive.",
+      "translation": "يفتح `ContextMenu` قائمة إجراءات حيث ينقر المستخدم بزر الفأرة الأيمن، أو يضغط مطوّلًا باللمس،\nأو يضغط <kbd>Shift</kbd>+<kbd>F10</kbd> / مفتاح ContextMenu داخل منطقة ما.\nويتشارك كل ما عدا ذلك مع [Dropdown](/docs/components/dropdown): نموذج لوحة المفاتيح نفسه،\nوأجزاء العناصر نفسها، والمظهر نفسه. ويأتي السلوك من العنصر الأولي `ContextMenu`\nعديم الواجهة في Spar."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "8caf02e4766b": {
+      "source": "`ContextMenu.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport` **are**\n`Dropdown.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport`: their props,\nclasses (`tk-dropdown-*`) and provider theme keys (`DropdownItem`, …) are\nshared, so see the [Dropdown API](/docs/components/dropdown#api-reference) for\nthem.",
+      "translation": "إن `ContextMenu.Item` و`.Group` و`.Label` و`.Separator` و`.Viewport` **هي نفسها**\n`Dropdown.Item` و`.Group` و`.Label` و`.Separator` و`.Viewport`: فخصائصها (props)\nوأصنافها (`tk-dropdown-*`) ومفاتيح سمات المزوّد (`DropdownItem`، …) مشتركة،\nلذا راجع [واجهة Dropdown البرمجية](/docs/components/dropdown#api-reference) بشأنها."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "ac15329812b6": {
+      "source": "## Groups, disabled items and long lists {#groups-disabled-items-and-long-lists}",
+      "translation": "## المجموعات والعناصر المعطّلة والقوائم الطويلة {#groups-disabled-items-and-long-lists}"
+    },
+    "749bb122e8b6": {
+      "source": "Group items under a `ContextMenu.Label`, disable the ones that do not apply, and\nwrap a long list in `ContextMenu.Viewport` to bound its height.",
+      "translation": "جمّع العناصر تحت `ContextMenu.Label`، وعطّل العناصر غير المنطبقة،\nوضع القائمة الطويلة داخل `ContextMenu.Viewport` لتقييد ارتفاعها."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "406224f74a7d": {
+      "source": "## Keyboard opening {#keyboard-opening}",
+      "translation": "## الفتح بلوحة المفاتيح {#keyboard-opening}"
+    },
+    "defb4fb29a80": {
+      "source": "<kbd>Shift</kbd>+<kbd>F10</kbd> or the ContextMenu key opens the menu from any\nfocused element inside the area, beside that element, with the first item\nhighlighted. Give an area with no control of its own `tabIndex={0}` and an\n`aria-label` so keyboard users can reach it.",
+      "translation": "<kbd>Shift</kbd>+<kbd>F10</kbd> أو مفتاح قائمة السياق يفتح القائمة من أي عنصر عليه التركيز داخل المنطقة، بجوار ذلك العنصر، مع تمييز أول عنصر فيها. امنح المنطقة التي لا تحتوي على عنصر تحكم خاص بها `tabIndex={0}` و`aria-label` حتى يتمكن مستخدمو لوحة المفاتيح من الوصول إليها."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## الوضع المتحكَّم به {#controlled}"
+    },
+    "b8a50590e733": {
+      "source": "`open` / `onOpenChange` control the menu. Opening it through `open` without a\ngesture places it by the area.",
+      "translation": "تتحكم `open` / `onOpenChange` في القائمة. وعند فتحها عبر `open` دون\nإيماءة، توضع بجوار المنطقة."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "302bc2ac60d8": {
+      "source": "- The area gets no role: it is your content. A right-click is a convention, so\n  keep every action reachable another way too (a row's own button, a toolbar).\n- The panel is `role=\"menu\"`. There is no trigger to label it, so name it with\n  `aria-label` on `ContextMenu.Content`.\n- Opening with the pointer focuses the panel without highlighting an item; the\n  first arrow key highlights one. Closing returns focus to the element that had\n  it before the menu opened.\n- A touch or pen press held still for 500 ms opens the menu (iOS fires no\n  `contextmenu` event); the area sets `-webkit-touch-callout: none` so iOS shows\n  no callout of its own.\n- `disabled` on the root stops the area from opening the menu and leaves the\n  browser's own menu in place.",
+      "translation": "- لا تحصل المنطقة على أي دور: فهي المحتوى الخاص بك. والنقر بزر الفأرة الأيمن مجرد عُرف، لذا اجعل كل إجراء قابلًا للوصول بطريقة أخرى أيضًا (زر خاص بالصف، أو شريط أدوات).\n- اللوحة هي `role=\"menu\"`. ولا يوجد مشغّل يمنحها تسمية، لذا سمّها باستخدام `aria-label` على `ContextMenu.Content`.\n- الفتح بالمؤشر ينقل التركيز إلى اللوحة دون تمييز أي عنصر؛ وأول ضغطة على مفتاح سهم تميّز عنصرًا. والإغلاق يعيد التركيز إلى العنصر الذي كان يملكه قبل فتح القائمة.\n- الضغط باللمس أو بالقلم مع الثبات لمدة 500 ms يفتح القائمة (لا يُطلق iOS أي حدث `contextmenu`)؛ وتضبط المنطقة `-webkit-touch-callout: none` كي لا يعرض iOS نافذته المنبثقة الخاصة.\n- تمنع `disabled` على العنصر الجذر المنطقة من فتح القائمة وتُبقي قائمة المتصفح الأصلية كما هي."
+    },
+    "1358ec6aaa9b": {
+      "source": "| Key                                           | Behavior                                                        |\n| --------------------------------------------- | --------------------------------------------------------------- |\n| <kbd>Shift</kbd>+<kbd>F10</kbd> / ContextMenu | Open from focus inside the area; highlight the first item.      |\n| <kbd>↓</kbd> / <kbd>↑</kbd>                   | Next / previous enabled item; wraps.                            |\n| <kbd>Home</kbd> / <kbd>End</kbd>              | First / last enabled item.                                      |\n| <kbd>Enter</kbd> / <kbd>Space</kbd>           | Select the highlighted item.                                    |\n| <kbd>Esc</kbd>                                | Close and return focus.                                         |\n| <kbd>Tab</kbd>                                | Kept inside a modal menu (the default); closes a non-modal one. |\n| Characters                                    | Typeahead to the matching item.                                 |",
+      "translation": "| المفتاح                                           | السلوك                                                        |\n| --------------------------------------------- | --------------------------------------------------------------- |\n| <kbd>Shift</kbd>+<kbd>F10</kbd> / ContextMenu | الفتح من التركيز داخل المنطقة؛ وتمييز العنصر الأول.      |\n| <kbd>↓</kbd> / <kbd>↑</kbd>                   | العنصر المفعّل التالي / السابق؛ مع الالتفاف.                            |\n| <kbd>Home</kbd> / <kbd>End</kbd>              | أول / آخر عنصر مفعّل.                                      |\n| <kbd>Enter</kbd> / <kbd>Space</kbd>           | اختيار العنصر المميّز.                                    |\n| <kbd>Esc</kbd>                                | الإغلاق وإعادة التركيز.                                         |\n| <kbd>Tab</kbd>                                | يبقى داخل القائمة المشروطة (الافتراضي)؛ ويغلق القائمة غير المشروطة. |\n| الأحرف                                    | البحث أثناء الكتابة للانتقال إلى العنصر المطابق.                                 |"
+    },
+    "16ca1ff1637b": {
+      "source": ":::info Consumer event handlers are composed with Spar's",
+      "translation": ":::info تُركَّب معالجات أحداث المستهلك مع معالجات Spar"
+    },
+    "38713f064160": {
+      "source": "An `onContextMenu`, `onPointerDown` or `onKeyDown` on `ContextMenu.Trigger` runs\n_before_ the built-in handler. Call `event.preventDefault()` in it to keep the\nmenu closed for that event — for example to let the browser's own menu through\non a text selection.",
+      "translation": "يعمل `onContextMenu` أو `onPointerDown` أو `onKeyDown` على `ContextMenu.Trigger`\n_قبل_ المعالج المدمج. استدعِ `event.preventDefault()` داخله لإبقاء\nالقائمة مغلقة لذلك الحدث، مثلًا للسماح بظهور قائمة المتصفح الأصلية\nعند تحديد نص."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

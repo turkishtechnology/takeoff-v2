@@ -1,0 +1,113 @@
+{
+  "source": "headless/installation.md",
+  "segments": {
+    "c81b79df3c64": {
+      "source": "Installation",
+      "translation": "Installation"
+    },
+    "93372060d56e": {
+      "source": "Get started with Spar in a React project. Learn how to install and configure the library with a package manager and styling solution.",
+      "translation": "Démarrez avec Spar dans un projet React. Découvrez comment installer et configurer la bibliothèque avec un gestionnaire de paquets et une solution de style."
+    },
+    "8e7ffd34f883": {
+      "source": "# Installation {#installation}",
+      "translation": "# Installation {#installation}"
+    },
+    "9e5b9af332b1": {
+      "source": "Get started with Spar in minutes. This guide covers installation, setup, and\nbasic configuration for a React project.",
+      "translation": "Démarrez avec Spar en quelques minutes. Ce guide couvre l'installation, la mise en place et la\nconfiguration de base pour un projet React."
+    },
+    "2d6f8bf30d81": {
+      "source": "## Requirements {#requirements}",
+      "translation": "## Prérequis {#requirements}"
+    },
+    "30ff072ac0f8": {
+      "source": "Before installing Spar, ensure the project meets these requirements:",
+      "translation": "Avant d'installer Spar, assurez-vous que le projet remplit ces prérequis :"
+    },
+    "1b225a18a72e": {
+      "source": "- **Node.js:** >=22.18.0\n- **React:** >=19.0.0\n- **TypeScript:** >=5.0.0 (recommended)\n- **pnpm:** >=10.0.0 (if using pnpm)",
+      "translation": "- **Node.js :** >=22.18.0\n- **React :** >=19.0.0\n- **TypeScript :** >=5.0.0 (recommandé)\n- **pnpm :** >=10.0.0 (si vous utilisez pnpm)"
+    },
+    "da94752fa051": {
+      "source": "## Package Manager {#package-manager}",
+      "translation": "## Gestionnaire de paquets {#package-manager}"
+    },
+    "eec045836974": {
+      "source": "Spar is available on\n[npm](https://www.npmjs.com/package/@turkish-technology/spar) and can be\ninstalled with any package manager.",
+      "translation": "Spar est disponible sur\n[npm](https://www.npmjs.com/package/@turkish-technology/spar) et peut être\ninstallé avec n'importe quel gestionnaire de paquets."
+    },
+    "fda7a648d75b": {
+      "source": "## Framework Guides {#framework-guides}",
+      "translation": "## Guides par framework {#framework-guides}"
+    },
+    "b452274a0cbc": {
+      "source": "Spar works seamlessly with modern React frameworks.",
+      "translation": "Spar fonctionne parfaitement avec les frameworks React modernes."
+    },
+    "c8789bfc5f65": {
+      "source": "### React {#react}",
+      "translation": "### React {#react}"
+    },
+    "ee91c5f1502f": {
+      "source": "Import components into React files and start developing:",
+      "translation": "Importez les composants dans vos fichiers React et commencez à développer :"
+    },
+    "697e4a341ade": {
+      "source": "### Next.js {#nextjs}",
+      "translation": "### Next.js {#nextjs}"
+    },
+    "5c855b3230c8": {
+      "source": "Spar is compatible with Next.js 14+ and the App Router.",
+      "translation": "Spar est compatible avec Next.js 14+ et l'App Router."
+    },
+    "64cae4b041cc": {
+      "source": "All published Spar entrypoints are client-marked modules, so importing a Spar\ncomponent from an App Router page or layout creates a client boundary\nautomatically:",
+      "translation": "Tous les points d'entrée publiés de Spar sont des modules marqués client : importer un composant\nSpar depuis une page ou un layout de l'App Router crée donc automatiquement une frontière\nclient :"
+    },
+    "4d0d024afca6": {
+      "source": "#### App Router Page Example {#app-router-page-example}",
+      "translation": "#### Exemple de page App Router {#app-router-page-example}"
+    },
+    "46c340c736f2": {
+      "source": "#### Client Component Example {#client-component-example}",
+      "translation": "#### Exemple de Client Component {#client-component-example}"
+    },
+    "51330e8b7d8a": {
+      "source": "For components that require state (controlled mode), wrap them in a Client\nComponent:",
+      "translation": "Pour les composants qui nécessitent un état (mode contrôlé), enveloppez-les dans un Client\nComponent :"
+    },
+    "30b91c8eb8b0": {
+      "source": "#### Available Sub-path Imports {#available-sub-path-imports}",
+      "translation": "#### Imports de sous-chemins disponibles {#available-sub-path-imports}"
+    },
+    "13af5b27adb5": {
+      "source": "| Import Path                              | Components                                                                    |\n| ---------------------------------------- | ----------------------------------------------------------------------------- |\n| `@turkish-technology/spar/accordion`     | Root, Item, Header, Trigger, Content                                          |\n| `@turkish-technology/spar/breadcrumb`    | Root, List, Item, Link, Page, Separator                                       |\n| `@turkish-technology/spar/button`        | Button                                                                        |\n| `@turkish-technology/spar/checkbox`      | Checkbox                                                                      |\n| `@turkish-technology/spar/collapsible`   | Root, Trigger, Content                                                        |\n| `@turkish-technology/spar/dialog`        | Root, Trigger, Overlay, Content, Title, Description, Close                    |\n| `@turkish-technology/spar/dropdown-menu` | Root, Trigger, Content, Item, Separator, Label, Group, Arrow                  |\n| `@turkish-technology/spar/input`         | Root, Field, Label, Description, ErrorMessage                                 |\n| `@turkish-technology/spar/label`         | Label                                                                         |\n| `@turkish-technology/spar/popover`       | Root, Trigger, Content, Arrow, Close                                          |\n| `@turkish-technology/spar/radio`         | Root, Group, Item                                                             |\n| `@turkish-technology/spar/select`        | Root, Trigger, Value, Content, Item, Group, Label, ItemText, Separator, Arrow |\n| `@turkish-technology/spar/switch`        | Switch, useSwitch                                                             |\n| `@turkish-technology/spar/tabs`          | Root, List, Trigger, Content                                                  |\n| `@turkish-technology/spar/tooltip`       | Provider, Root, Trigger, Content, Arrow                                       |",
+      "translation": "| Chemin d'import | Composants |\n| ---------------------------------------- | ----------------------------------------------------------------------------- |\n| `@turkish-technology/spar/accordion` | Root, Item, Header, Trigger, Content |\n| `@turkish-technology/spar/breadcrumb` | Root, List, Item, Link, Page, Separator |\n| `@turkish-technology/spar/button` | Button |\n| `@turkish-technology/spar/checkbox` | Checkbox |\n| `@turkish-technology/spar/collapsible` | Root, Trigger, Content |\n| `@turkish-technology/spar/dialog` | Root, Trigger, Overlay, Content, Title, Description, Close |\n| `@turkish-technology/spar/dropdown-menu` | Root, Trigger, Content, Item, Separator, Label, Group, Arrow |\n| `@turkish-technology/spar/input` | Root, Field, Label, Description, ErrorMessage |\n| `@turkish-technology/spar/label` | Label |\n| `@turkish-technology/spar/popover` | Root, Trigger, Content, Arrow, Close |\n| `@turkish-technology/spar/radio` | Root, Group, Item |\n| `@turkish-technology/spar/select` | Root, Trigger, Value, Content, Item, Group, Label, ItemText, Separator, Arrow |\n| `@turkish-technology/spar/switch` | Switch, useSwitch |\n| `@turkish-technology/spar/tabs` | Root, List, Trigger, Content |\n| `@turkish-technology/spar/tooltip` | Provider, Root, Trigger, Content, Arrow |"
+    },
+    "a77b205a0503": {
+      "source": "## Next Steps {#next-steps}",
+      "translation": "## Prochaines étapes {#next-steps}"
+    },
+    "6a80b11c50e8": {
+      "source": "After installing Spar:",
+      "translation": "Après avoir installé Spar :"
+    },
+    "f4f0a99acabf": {
+      "source": "1. **Explore Components:** Check out the [Components](/headless/docs/overview)\n   page to see all available components\n2. **Learn Patterns:** Read component documentation for usage examples\n3. **Style Components:** Choose a preferred styling solution and customize\n4. **Build Accessible UIs:** All components come with built-in accessibility",
+      "translation": "1. **Explorez les composants :** consultez la page [Composants](/headless/docs/overview)\n   pour voir tous les composants disponibles\n2. **Apprenez les modèles :** lisez la documentation des composants pour des exemples d'utilisation\n3. **Stylisez les composants :** choisissez votre solution de style préférée et personnalisez\n4. **Créez des interfaces accessibles :** tous les composants intègrent l'accessibilité"
+    },
+    "63cc3cbdc0cb": {
+      "source": "## Getting Help {#getting-help}",
+      "translation": "## Obtenir de l'aide {#getting-help}"
+    },
+    "c32805ffaed3": {
+      "source": "Need help with installation or setup?",
+      "translation": "Besoin d'aide pour l'installation ou la configuration ?"
+    },
+    "5e3f1a9737df": {
+      "source": "- **GitHub Issues:**\n  [Report a bug or issue](https://github.com/turkishtechnology/takeoff-v2/issues)\n- **Documentation:** Browse component docs for detailed usage examples\n- **Contributing:** Check our\n  [Contributing Guide](https://github.com/turkishtechnology/takeoff-v2/blob/develop/CONTRIBUTING.md)",
+      "translation": "- **GitHub Issues :**\n  [Signaler un bug ou un problème](https://github.com/turkishtechnology/takeoff-v2/issues)\n- **Documentation :** parcourez la documentation des composants pour des exemples d'utilisation détaillés\n- **Contribution :** consultez notre\n  [guide de contribution](https://github.com/turkishtechnology/takeoff-v2/blob/develop/CONTRIBUTING.md)"
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "source": "docs/components/phone-input.mdx",
+  "segments": {
+    "5393a0d38ad3": {
+      "source": "Phone Input",
+      "translation": "حقل إدخال الهاتف"
+    },
+    "764e12958000": {
+      "source": "Phone number field with a country picker. libphonenumber-js formats and validates as you type; the committed value is an E.164 string.",
+      "translation": "حقل رقم هاتف مع أداة اختيار الدولة. تتولى libphonenumber-js التنسيق والتحقق أثناء الكتابة؛ والقيمة المعتمدة سلسلة بصيغة E.164."
+    },
+    "24ba1d126b40": {
+      "source": "`PhoneInput` is a phone number field with a country picker: the country in the\nprefix, the number on the right, as in Takeoff Core. The number is formatted as\nthe user types by\n[libphonenumber-js](https://github.com/catamphetamine/libphonenumber-js)\n(`532 123 45 67` in Türkiye, `(201) 555-0123` in the US), and what your code\nreceives is the E.164 string — `+905321234567`.",
+      "translation": "`PhoneInput` حقل رقم هاتف مع أداة اختيار الدولة: الدولة في\nالبادئة، والرقم على اليمين، كما في Takeoff Core. يُنسَّق الرقم أثناء\nكتابة المستخدم بواسطة\n[libphonenumber-js](https://github.com/catamphetamine/libphonenumber-js)\n(`532 123 45 67` في تركيا، و`(201) 555-0123` في الولايات المتحدة)، وما يتلقاه الكود الخاص بك\nهو سلسلة E.164 — `+905321234567`."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "c2b802243e93": {
+      "source": "The root renders `Input`'s row, so sizes, the focus ring, `Field` inheritance\nand the `Prefix` / `Suffix` / `ClearButton` parts are `Input`'s own, re-exposed\nso the tree uses one namespace.",
+      "translation": "يعرض الجذر صف `Input`، لذا فإن الأحجام وحلقة التركيز ووراثة `Field`\nوالأجزاء `Prefix` / `Suffix` / `ClearButton` هي أجزاء `Input` نفسها، مُعاد كشفها\nبحيث تستخدم الشجرة مساحة أسماء واحدة."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "f2b115f82adf": {
+      "source": "## The value is E.164 {#the-value-is-e164}",
+      "translation": "## القيمة بصيغة E.164 {#the-value-is-e164}"
+    },
+    "efc9c6a24dfd": {
+      "source": "`onValueChange` receives the E.164 number on every edit that changes it — also\nwhile the number is still partial (`+90532`) — and `''` once the field is empty.\nIts second argument is `{ national, formatted, isValid, country }`: the digits\nafter the dial code, the text the field shows, whether the number is valid for\nits country, and that country.",
+      "translation": "تتلقى `onValueChange` الرقم بصيغة E.164 عند كل تعديل يغيّره — حتى\nعندما يكون الرقم لا يزال جزئيًا (`+90532`) — و`''` بمجرد أن يصبح الحقل فارغًا.\nووسيطها الثاني هو `{ national, formatted, isValid, country }`: الأرقام\nالتي تلي رمز الاتصال، والنص الذي يعرضه الحقل، وما إذا كان الرقم صالحًا\nلدولته، وتلك الدولة."
+    },
+    "8916c4c9e3a7": {
+      "source": "Formatting and validation are libphonenumber-js's, with its `min` metadata;\nSpar's mask owns the caret. A trunk prefix is the library's call:\n`0532 123 45 67` stays as typed and still reports `+905321234567`, while an\nItalian number keeps its leading `0`. Digits past the longest number the country\nhas are refused. `isValid` only informs you — the field never marks itself\ninvalid while the user is still typing, so decide when to show the error (on\nblur, on submit).",
+      "translation": "التنسيق والتحقق من مسؤولية libphonenumber-js، باستخدام بياناتها الوصفية `min`؛\nبينما يمتلك قناع Spar المؤشر. أما بادئة الاتصال المحلي (trunk prefix) فقرارها للمكتبة:\nتبقى `0532 123 45 67` كما كُتبت وتُبلغ مع ذلك عن `+905321234567`، بينما\nيحتفظ الرقم الإيطالي بالـ `0` في بدايته. تُرفض الأرقام التي تتجاوز أطول رقم لدى\nالدولة. `isValid` للإعلام فقط — فالحقل لا يضع على نفسه علامة عدم\nالصلاحية أبدًا بينما لا يزال المستخدم يكتب، لذا قرّر متى تعرض الخطأ (عند\nفقدان التركيز، أو عند الإرسال)."
+    },
+    "9d51e72a544b": {
+      "source": "## Countries {#countries}",
+      "translation": "## الدول {#countries}"
+    },
+    "deaee6a9e7b8": {
+      "source": "Without `countries`, the picker lists every region libphonenumber-js knows,\nnamed in `locale` through `Intl.DisplayNames` (`Türkiye`, `Almanya` in `tr-TR`)\nand sorted by that name. Pass `countries` to restrict or order the list; a\nconsumer list keeps its own order. Each `PhoneCountry` is\n`{ code, label?, icon? }` — `icon` is any node, which is how a flag reaches the\ntrigger and the rows (the package ships no flag set; these demos use emoji).",
+      "translation": "بدون `countries`، تعرض أداة الاختيار كل منطقة تعرفها libphonenumber-js،\nمُسمّاة وفق `locale` عبر `Intl.DisplayNames` (`Türkiye`، `Almanya` في `tr-TR`)\nومرتبة حسب ذلك الاسم. مرّر `countries` لتقييد القائمة أو ترتيبها؛ إذ تحتفظ\nالقائمة التي يوفّرها المستهلك بترتيبها الخاص. كل `PhoneCountry` هو\n`{ code, label?, icon? }` — ويمكن أن تكون `icon` أي عقدة، وبهذه الطريقة يصل العلم إلى\nأداة التشغيل والصفوف (لا تتضمن الحزمة مجموعة أعلام؛ وتستخدم هذه الأمثلة رموز emoji)."
+    },
+    "43a9025d2571": {
+      "source": "Picking a country clears the number and moves focus to the field, as Core does:\na number typed for one numbering plan is not a number in another. Typing or\npasting `+<code>…` works too — the country's own code collapses into the\nnational format, and another listed country's code moves the picker there. A\n`+1` number keeps a NANP field on its region (`+1` is shared by 25 of them). A\n`value` set from outside that belongs to another listed country moves the picker\nand calls `onCountryChange`.",
+      "translation": "يؤدي اختيار دولة إلى مسح الرقم ونقل التركيز إلى الحقل، كما يفعل Core:\nفالرقم المكتوب وفق خطة ترقيم ما ليس رقمًا في خطة أخرى. وتعمل أيضًا كتابة\n`+<code>…` أو لصقها — إذ يندمج رمز الدولة نفسها في الصيغة\nالوطنية، بينما ينقل رمز دولة أخرى مدرجة أداةَ الاختيار إليها. يُبقي\nالرقم `+1` حقل NANP على منطقته (إذ تشترك 25 منطقة منها في `+1`). وأي\n`value` تُضبط من الخارج وتنتمي إلى دولة أخرى مدرجة تنقل أداة الاختيار\nوتستدعي `onCountryChange`."
+    },
+    "21c0d0491a51": {
+      "source": "## A fixed country {#a-fixed-country}",
+      "translation": "## دولة ثابتة {#a-fixed-country}"
+    },
+    "378a301412f6": {
+      "source": "Without a picker, `PhoneInput.DialCode` shows the country's dial code.",
+      "translation": "بدون أداة اختيار، يعرض `PhoneInput.DialCode` رمز الاتصال الخاص بالدولة."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "7bf24263bc6c": {
+      "source": "## Forms and `Field` {#forms-and-field}",
+      "translation": "## النماذج و`Field` {#forms-and-field}"
+    },
+    "5e91f3e4535a": {
+      "source": "`name` submits the E.164 number through a hidden input; `CountrySelect` takes\nits own `name` for the ISO code. `disabled`, `invalid`, `readOnly` and\n`required` are inherited from a surrounding `Field`. The Field's label names the\nnumber field; the picker keeps its own name, and the row's `disabled` /\n`readOnly` reach it.",
+      "translation": "تُرسل `name` الرقم بصيغة E.164 عبر حقل إدخال مخفي؛ ويأخذ `CountrySelect`\nقيمة `name` خاصة به لرمز ISO. وتُورث `disabled` و`invalid` و`readOnly`\nو`required` من `Field` محيط. تُسمّي تسمية الـ Field حقلَ\nالرقم؛ بينما تحتفظ أداة الاختيار باسمها الخاص، وتصل إليها `disabled` /\n`readOnly` الخاصة بالصف."
+    },
+    "d176b04c9350": {
+      "source": "## Customizing the picker {#customizing-the-picker}",
+      "translation": "## تخصيص أداة الاختيار {#customizing-the-picker}"
+    },
+    "1a23b0fb77e7": {
+      "source": "The default trigger shows the icon and the dial code; a search field tops the\nlist; each row shows icon, name and dial code. The search matches the name, the\nISO code and the dial code, ignoring case and accents — `turkiye`, `tr` and `90`\nall find Türkiye, and the four Turkish i's (`I İ ı i`) count as one letter.\nRename it with `searchLabel` / `searchPlaceholder`, change the no-match text\nwith `emptyLabel`, or drop the field with `searchable={false}` for a short list.\n`trigger` and `children` replace the content when the default does not fit.",
+      "translation": "تعرض أداة التشغيل الافتراضية الأيقونة ورمز الاتصال؛ ويعلو القائمةَ حقلُ\nبحث؛ ويعرض كل صف الأيقونة والاسم ورمز الاتصال. يطابق البحث الاسم ورمز\nISO ورمز الاتصال، متجاهلًا حالة الأحرف وعلامات التشكيل — فكل من `turkiye` و`tr` و`90`\nيعثر على Türkiye، وتُعدّ أحرف i التركية الأربعة (`I İ ı i`) حرفًا واحدًا.\nغيّر تسميته باستخدام `searchLabel` / `searchPlaceholder`، وغيّر نص عدم وجود تطابق\nباستخدام `emptyLabel`، أو احذف الحقل باستخدام `searchable={false}` للقوائم القصيرة.\nوتستبدل `trigger` و`children` المحتوى عندما لا يكون الافتراضي مناسبًا."
+    },
+    "f17bc0f259aa": {
+      "source": "For a picker that is not a `Select`, `usePhoneInputContext()` gives the active\n`country`, the resolved `countries` and `pickCountry`.",
+      "translation": "لأداة اختيار ليست `Select`، يوفّر `usePhoneInputContext()` قيمة\n`country` النشطة، و`countries` المحسوبة، و`pickCountry`."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "b12cad0470c2": {
+      "source": "- The trigger shows only an icon and a dial code, so it is named\n  `\"Country code\"` by default. Pass `aria-label` to translate it.\n- The list opens on its search field, which is the combobox: arrows move through\n  the matches and <kbd>Enter</kbd> picks one. Without the search\n  (`searchable={false}`), each row's name is the typeahead key.\n- A search that matches nothing is announced through a polite status.\n- `PhoneInput.DialCode` is hidden from assistive tech; put the country in the\n  `Field.Label` when it matters.\n- The number field is `type=\"tel\"` with `autoComplete=\"tel-national\"`, so phones\n  open the dial pad and browsers offer saved numbers.",
+      "translation": "- لا تعرض أداة التشغيل إلا أيقونة ورمز اتصال، لذا تُسمّى\n  `\"Country code\"` افتراضيًا. مرّر `aria-label` لترجمتها.\n- تُفتح القائمة على حقل البحث الخاص بها، وهو الـ combobox: تتنقل الأسهم بين\n  النتائج المطابقة ويختار <kbd>Enter</kbd> واحدة منها. وبدون البحث\n  (`searchable={false}`)، يكون اسم كل صف هو مفتاح البحث بالكتابة.\n- يُعلَن عن البحث الذي لا يطابق شيئًا عبر حالة مهذّبة (polite).\n- يكون `PhoneInput.DialCode` مخفيًا عن التقنيات المساعدة؛ ضع الدولة في\n  `Field.Label` عندما تكون مهمة.\n- حقل الرقم من النوع `type=\"tel\"` مع `autoComplete=\"tel-national\"`، لذا تفتح الهواتف\n  لوحة الاتصال وتعرض المتصفحات الأرقام المحفوظة."
+    },
+    "f9ce790d39af": {
+      "source": "## Bundle size {#bundle-size}",
+      "translation": "## حجم الحزمة {#bundle-size}"
+    },
+    "ac520e1e8ab7": {
+      "source": "libphonenumber-js is a dependency of `@takeoff-ui/react-spar`, imported from its\n`min` entry: about 33 KB gzipped (142 KB minified), plus 1.5 KB for the example\nnumbers used as placeholders. Only bundles that import `PhoneInput` include it.",
+      "translation": "libphonenumber-js اعتمادية للحزمة `@takeoff-ui/react-spar`، وتُستورد من\nمدخلها `min`: نحو 33 KB بعد ضغط gzip (142 KB بعد التصغير)، إضافةً إلى 1.5 KB للأرقام\nالنموذجية المستخدمة كنصوص نائبة. ولا تتضمنها إلا الحزم التي تستورد `PhoneInput`."
+    },
+    "d35d00a55fec": {
+      "source": "## Related {#related}",
+      "translation": "## ذو صلة {#related}"
+    },
+    "13b0cb9c883f": {
+      "source": "- [`Input`](./input) — the row, the parts it shares and the mask\n- [`Select`](./select) — the picker used for the country list",
+      "translation": "- [`Input`](./input) — الصف والأجزاء التي يتشاركها والقناع\n- [`Select`](./select) — أداة الاختيار المستخدمة لقائمة الدول"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

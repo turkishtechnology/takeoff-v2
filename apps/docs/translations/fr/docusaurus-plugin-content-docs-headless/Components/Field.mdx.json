@@ -1,0 +1,221 @@
+{
+  "source": "headless/Components/Field.mdx",
+  "segments": {
+    "c326a4660b67": {
+      "source": "Field",
+      "translation": "Field"
+    },
+    "ff428f00de8e": {
+      "source": "A generic headless form-field container that provides shared ARIA context, coordinated IDs, and validation state for any form control.",
+      "translation": "Un conteneur de champ de formulaire headless générique qui fournit un contexte ARIA partagé, des ID coordonnés et un état de validation pour n'importe quel contrôle de formulaire."
+    },
+    "47a9ed9afcb0": {
+      "source": "# Field {#field}",
+      "translation": "# Field {#field}"
+    },
+    "376a75fbdfc0": {
+      "source": "A generic headless form-field container that provides shared ARIA context,\ncoordinated IDs, and validation/disabled/required/read-only state for any form\ncontrol. Does **not** own validation logic — `invalid` is a controlled prop\ndriven by external validators (Zod, etc.).",
+      "translation": "Un conteneur de champ de formulaire headless générique qui fournit un contexte ARIA partagé,\ndes ID coordonnés et un état de validation/désactivé/requis/lecture seule pour n'importe quel\ncontrôle de formulaire. Il ne **gère pas** la logique de validation : `invalid` est une prop contrôlée\npilotée par des validateurs externes (Zod, etc.)."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "547c957af1d6": {
+      "source": "- ✅ Coordinated ARIA IDs for label, description, error, and field elements\n- ✅ Validation, disabled, required, and read-only state propagation\n- ✅ Conditional error message rendering (only when `invalid`)\n- ✅ Polymorphic `as` prop on all compound parts\n- ✅ Render props support for children function with field state\n- ✅ Works with any form control (Input, Switch, Checkbox, Select, etc.)",
+      "translation": "- ✅ ID ARIA coordonnés pour les éléments de libellé, de description, d'erreur et de champ\n- ✅ Propagation des états de validation, désactivé, requis et lecture seule\n- ✅ Affichage conditionnel du message d'erreur (uniquement lorsque `invalid`)\n- ✅ Prop polymorphe `as` sur toutes les parties composées\n- ✅ Prise en charge des render props pour une fonction enfant recevant l'état du champ\n- ✅ Fonctionne avec n'importe quel contrôle de formulaire (Input, Switch, Checkbox, Select, etc.)"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Importation {#import}"
+    },
+    "6c857b8c3d76": {
+      "source": "`Field` and `Field.Root` refer to the same component — the difference is only\nnotation style:",
+      "translation": "`Field` et `Field.Root` désignent le même composant ; la différence ne tient qu'au\nstyle de notation :"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Structure {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Flux de données :**"
+    },
+    "669dee5c10bc": {
+      "source": "- **Field.Root**: Context provider managing coordinated IDs and form state\n- **Field.Label**: Accessible `<label>` auto-linked via `htmlFor` to the field's\n  control\n- **Field.Description**: Helper/hint text linked via `aria-describedby`\n- **Field.ErrorMessage**: Error text with `role=\"alert\"`, only renders when\n  `invalid` is `true`",
+      "translation": "- **Field.Root** : fournisseur de contexte qui gère les ID coordonnés et l'état du formulaire\n- **Field.Label** : `<label>` accessible, lié automatiquement via `htmlFor` au contrôle\n  du champ\n- **Field.Description** : texte d'aide ou d'indication lié via `aria-describedby`\n- **Field.ErrorMessage** : texte d'erreur avec `role=\"alert\"`, affiché uniquement lorsque\n  `invalid` vaut `true`"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Exemples de code {#code-examples}"
+    },
+    "5dc0788503f3": {
+      "source": "### Basic Field with Input {#basic-field-with-input}",
+      "translation": "### Field de base avec un Input {#basic-field-with-input}"
+    },
+    "04fb9bc7ec1d": {
+      "source": "A simple field wrapping a native input with label and description.",
+      "translation": "Un champ simple qui enveloppe un input natif avec un libellé et une description."
+    },
+    "79940f4703c7": {
+      "source": "### Invalid State with Error Message {#invalid-state-with-error-message}",
+      "translation": "### État invalide avec message d'erreur {#invalid-state-with-error-message}"
+    },
+    "c35b18615efa": {
+      "source": "When `invalid` is set, `Field.ErrorMessage` renders and gets announced via\n`role=\"alert\"`.",
+      "translation": "Lorsque `invalid` est défini, `Field.ErrorMessage` s'affiche et est annoncé via\n`role=\"alert\"`."
+    },
+    "4e7b98932065": {
+      "source": "### Disabled Field {#disabled-field}",
+      "translation": "### Field désactivé {#disabled-field}"
+    },
+    "fe0a3222a863": {
+      "source": "Disabled state propagates to all compound children via context.",
+      "translation": "L'état désactivé se propage à tous les enfants composés via le contexte."
+    },
+    "ed5195be0579": {
+      "source": "### Polymorphic Rendering with `as` {#polymorphic-rendering-with-as}",
+      "translation": "### Rendu polymorphe avec `as` {#polymorphic-rendering-with-as}"
+    },
+    "c9c5df497f7a": {
+      "source": "Use the `as` prop to change the rendered element on any part.",
+      "translation": "Utilisez la prop `as` pour changer l'élément rendu sur n'importe quelle partie."
+    },
+    "ec01958ce46a": {
+      "source": "### Render Props {#render-props}",
+      "translation": "### Render props {#render-props}"
+    },
+    "cc44c850fff5": {
+      "source": "Use a children function to access field state and conditionally render content.",
+      "translation": "Utilisez une fonction enfant pour accéder à l'état du champ et afficher du contenu de manière conditionnelle."
+    },
+    "6c56f30335e8": {
+      "source": "### Render Props with Dynamic Styling {#render-props-with-dynamic-styling}",
+      "translation": "### Render props avec style dynamique {#render-props-with-dynamic-styling}"
+    },
+    "867cde0d5919": {
+      "source": "Render props let you apply conditional styles based on field state.",
+      "translation": "Les render props vous permettent d'appliquer des styles conditionnels en fonction de l'état du champ."
+    },
+    "de2dda0c40b6": {
+      "source": "### Render Props with Custom Badge {#render-props-with-custom-badge}",
+      "translation": "### Render props avec un badge personnalisé {#render-props-with-custom-badge}"
+    },
+    "7ab7b593a782": {
+      "source": "Use render props to show status badges alongside field state.",
+      "translation": "Utilisez les render props pour afficher des badges d'état en fonction de l'état du champ."
+    },
+    "2b47e47114c4": {
+      "source": "### Combined with useFieldContext Hook {#combined-with-usefieldcontext-hook}",
+      "translation": "### Combiné avec le hook useFieldContext {#combined-with-usefieldcontext-hook}"
+    },
+    "f7343b87b7e5": {
+      "source": "For components nested deeper than direct children, use the `useFieldContext`\nhook.",
+      "translation": "Pour les composants imbriqués plus profondément que les enfants directs, utilisez le hook\n`useFieldContext`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "b9e0a6af4d02": {
+      "source": "### Field / Field.Root {#field--fieldroot}",
+      "translation": "### Field / Field.Root {#field--fieldroot}"
+    },
+    "0c0a90035c59": {
+      "source": "The root context provider that wraps all compound field parts. `Field` and\n`Field.Root` are the same component. Renders a `<div>` by default.",
+      "translation": "Le fournisseur de contexte racine qui enveloppe toutes les parties composées du champ. `Field` et\n`Field.Root` sont le même composant. Affiche une `<div>` par défaut."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Props**"
+    },
+    "8731581eae25": {
+      "source": "| Name        | Type                                                          | Default     | Description                                                            |\n| ----------- | ------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------- |\n| `id?`       | `string`                                                      | `undefined` | Base ID for ARIA relationships. Sub-element IDs are derived from this. |\n| `as?`       | `React.ElementType`                                           | `'div'`     | Polymorphic element type                                               |\n| `ref?`      | `React.Ref<T>`                                                | `undefined` | Ref for the root element                                               |\n| `children`  | `React.ReactNode \\| ((props: FieldRenderProps) => ReactNode)` | -           | Static content or render function receiving field state                |\n| `invalid?`  | `boolean`                                                     | `false`     | Validation state propagated to all compound parts                      |\n| `disabled?` | `boolean`                                                     | `false`     | Disabled state propagated to all compound parts                        |\n| `required?` | `boolean`                                                     | `false`     | Required state propagated to all compound parts                        |\n| `optional?` | `boolean`                                                     | `false`     | Optional state propagated to all compound parts                        |\n| `readOnly?` | `boolean`                                                     | `false`     | Read-only state propagated to all compound parts                       |\n| `...props`  | `React.ComponentProps<T>`                                     | -           | All standard HTML attributes for the root element                      |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ----------- | ------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------- |\n| `id?` | `string` | `undefined` | ID de base pour les relations ARIA. Les ID des sous-éléments en sont dérivés. |\n| `as?` | `React.ElementType` | `'div'` | Type d'élément polymorphe |\n| `ref?` | `React.Ref<T>` | `undefined` | Ref de l'élément racine |\n| `children` | `React.ReactNode \\| ((props: FieldRenderProps) => ReactNode)` | - | Contenu statique ou fonction de rendu recevant l'état du champ |\n| `invalid?` | `boolean` | `false` | État de validation propagé à toutes les parties composées |\n| `disabled?` | `boolean` | `false` | État désactivé propagé à toutes les parties composées |\n| `required?` | `boolean` | `false` | État requis propagé à toutes les parties composées |\n| `optional?` | `boolean` | `false` | État facultatif propagé à toutes les parties composées |\n| `readOnly?` | `boolean` | `false` | État lecture seule propagé à toutes les parties composées |\n| `...props` | `React.ComponentProps<T>` | - | Tous les attributs HTML standard de l'élément racine |"
+    },
+    "15483c9eede1": {
+      "source": "**FieldRenderProps** (passed to children function)",
+      "translation": "**FieldRenderProps** (transmises à la fonction enfant)"
+    },
+    "3288b9719163": {
+      "source": "| Name       | Type      | Description                         |\n| ---------- | --------- | ----------------------------------- |\n| `invalid`  | `boolean` | Whether the field is in error state |\n| `disabled` | `boolean` | Whether the field is disabled       |\n| `required` | `boolean` | Whether the field is required       |\n| `optional` | `boolean` | Whether the field is optional       |\n| `readOnly` | `boolean` | Whether the field is read-only      |",
+      "translation": "| Nom | Type | Description |\n| ---------- | --------- | ----------------------------------- |\n| `invalid` | `boolean` | Indique si le champ est en état d'erreur |\n| `disabled` | `boolean` | Indique si le champ est désactivé |\n| `required` | `boolean` | Indique si le champ est requis |\n| `optional` | `boolean` | Indique si le champ est facultatif |\n| `readOnly` | `boolean` | Indique si le champ est en lecture seule |"
+    },
+    "f357f24a7f56": {
+      "source": "**Data Attributes**",
+      "translation": "**Attributs data**"
+    },
+    "0bd71c16f0b9": {
+      "source": "| Attribute       | Value               | Purpose                    |\n| --------------- | ------------------- | -------------------------- |\n| `data-invalid`  | `\"\"` \\| `undefined` | Indicates validation state |\n| `data-disabled` | `\"\"` \\| `undefined` | Indicates disabled state   |\n| `data-required` | `\"\"` \\| `undefined` | Indicates required state   |\n| `data-optional` | `\"\"` \\| `undefined` | Indicates optional state   |\n| `data-readonly` | `\"\"` \\| `undefined` | Indicates read-only state  |",
+      "translation": "| Attribut | Valeur | Rôle |\n| --------------- | ------------------- | -------------------------- |\n| `data-invalid` | `\"\"` \\| `undefined` | Indique l'état de validation |\n| `data-disabled` | `\"\"` \\| `undefined` | Indique l'état désactivé |\n| `data-required` | `\"\"` \\| `undefined` | Indique l'état requis |\n| `data-optional` | `\"\"` \\| `undefined` | Indique l'état facultatif |\n| `data-readonly` | `\"\"` \\| `undefined` | Indique l'état lecture seule |"
+    },
+    "cec6f15b9068": {
+      "source": "### Field.Label {#fieldlabel}",
+      "translation": "### Field.Label {#fieldlabel}"
+    },
+    "285c737277bb": {
+      "source": "Accessible label auto-linked to the field's control via `htmlFor`. Renders\n`<label>` by default.",
+      "translation": "Libellé accessible lié automatiquement au contrôle du champ via `htmlFor`. Affiche\n`<label>` par défaut."
+    },
+    "2c9c29a72141": {
+      "source": "| Name       | Type                | Default     | Description               |\n| ---------- | ------------------- | ----------- | ------------------------- |\n| `as?`      | `React.ElementType` | `'label'`   | Polymorphic element type  |\n| `children` | `React.ReactNode`   | -           | Label content             |\n| `ref?`     | `React.Ref<T>`      | `undefined` | Ref for the label element |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ---------- | ------------------- | ----------- | ------------------------- |\n| `as?` | `React.ElementType` | `'label'` | Type d'élément polymorphe |\n| `children` | `React.ReactNode` | - | Contenu du libellé |\n| `ref?` | `React.Ref<T>` | `undefined` | Ref de l'élément label |"
+    },
+    "856f19c238ee": {
+      "source": "**Auto-set from context:**",
+      "translation": "**Défini automatiquement à partir du contexte :**"
+    },
+    "54cf3509213a": {
+      "source": "- `id` → `${rootId}-label`\n- `htmlFor` → `${rootId}-field`\n- `disabled`, `required`, `optional`, `readOnly`, `invalid` mirror the root\n  state",
+      "translation": "- `id` → `${rootId}-label`\n- `htmlFor` → `${rootId}-field`\n- `disabled`, `required`, `optional`, `readOnly`, `invalid` reflètent l'état\n  de la racine"
+    },
+    "09b8b96a52e0": {
+      "source": "### Field.Description {#fielddescription}",
+      "translation": "### Field.Description {#fielddescription}"
+    },
+    "053977796a9e": {
+      "source": "Helper/hint text linked to the control via `aria-describedby`. Renders `<div>`\nby default.",
+      "translation": "Texte d'aide ou d'indication lié au contrôle via `aria-describedby`. Affiche une `<div>`\npar défaut."
+    },
+    "29d4372c4946": {
+      "source": "| Name       | Type                | Default     | Description              |\n| ---------- | ------------------- | ----------- | ------------------------ |\n| `as?`      | `React.ElementType` | `'div'`     | Polymorphic element type |\n| `children` | `React.ReactNode`   | -           | Description content      |\n| `ref?`     | `React.Ref<T>`      | `undefined` | Ref for the element      |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ---------- | ------------------- | ----------- | ------------------------ |\n| `as?` | `React.ElementType` | `'div'` | Type d'élément polymorphe |\n| `children` | `React.ReactNode` | - | Contenu de la description |\n| `ref?` | `React.Ref<T>` | `undefined` | Ref de l'élément |"
+    },
+    "ce11cdd53a43": {
+      "source": "| Attribute       | Value               | Purpose                   |\n| --------------- | ------------------- | ------------------------- |\n| `data-disabled` | `\"\"` \\| `undefined` | Indicates disabled state  |\n| `data-readonly` | `\"\"` \\| `undefined` | Indicates read-only state |",
+      "translation": "| Attribut | Valeur | Rôle |\n| --------------- | ------------------- | ------------------------- |\n| `data-disabled` | `\"\"` \\| `undefined` | Indique l'état désactivé |\n| `data-readonly` | `\"\"` \\| `undefined` | Indique l'état lecture seule |"
+    },
+    "f478ccadc83d": {
+      "source": "### Field.ErrorMessage {#fielderrormessage}",
+      "translation": "### Field.ErrorMessage {#fielderrormessage}"
+    },
+    "777feda688ad": {
+      "source": "Error message that only renders when `invalid` is `true`. Uses `role=\"alert\"`\nfor immediate screen reader announcement.",
+      "translation": "Message d'erreur affiché uniquement lorsque `invalid` vaut `true`. Utilise `role=\"alert\"`\npour une annonce immédiate par les lecteurs d'écran."
+    },
+    "0945bc1e0916": {
+      "source": "| Name       | Type                | Default     | Description              |\n| ---------- | ------------------- | ----------- | ------------------------ |\n| `as?`      | `React.ElementType` | `'div'`     | Polymorphic element type |\n| `children` | `React.ReactNode`   | -           | Error content            |\n| `ref?`     | `React.Ref<T>`      | `undefined` | Ref for the element      |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ---------- | ------------------- | ----------- | ------------------------ |\n| `as?` | `React.ElementType` | `'div'` | Type d'élément polymorphe |\n| `children` | `React.ReactNode` | - | Contenu de l'erreur |\n| `ref?` | `React.Ref<T>` | `undefined` | Ref de l'élément |"
+    },
+    "425f6b295b62": {
+      "source": "| Attribute       | Value               | Purpose                           |\n| --------------- | ------------------- | --------------------------------- |\n| `role`          | `\"alert\"`           | Announces error to screen readers |\n| `data-invalid`  | `\"\"` \\| `undefined` | Indicates validation state        |\n| `data-disabled` | `\"\"` \\| `undefined` | Indicates disabled state          |\n| `data-readonly` | `\"\"` \\| `undefined` | Indicates read-only state         |",
+      "translation": "| Attribut | Valeur | Rôle |\n| --------------- | ------------------- | --------------------------------- |\n| `role` | `\"alert\"` | Annonce l'erreur aux lecteurs d'écran |\n| `data-invalid` | `\"\"` \\| `undefined` | Indique l'état de validation |\n| `data-disabled` | `\"\"` \\| `undefined` | Indique l'état désactivé |\n| `data-readonly` | `\"\"` \\| `undefined` | Indique l'état lecture seule |"
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "8e46deea2952": {
+      "source": "| Feature              | Implementation                                                 |\n| -------------------- | -------------------------------------------------------------- |\n| Label association    | `Field.Label` auto-sets `htmlFor` matching the field's control |\n| Description linking  | `Field.Description` ID used in `aria-describedby`              |\n| Error announcement   | `Field.ErrorMessage` uses `role=\"alert\"` (assertive live)      |\n| Disabled propagation | Context shares `disabled` to all compound parts                |\n| Required propagation | Context shares `required` to all compound parts                |\n| Data attributes      | Styling hooks via `data-invalid`, `data-disabled`, etc.        |",
+      "translation": "| Fonctionnalité | Implémentation |\n| -------------------- | -------------------------------------------------------------- |\n| Association du libellé | `Field.Label` définit automatiquement `htmlFor` correspondant au contrôle du champ |\n| Liaison de la description | L'ID de `Field.Description` est utilisé dans `aria-describedby` |\n| Annonce des erreurs | `Field.ErrorMessage` utilise `role=\"alert\"` (live assertive) |\n| Propagation de l'état désactivé | Le contexte partage `disabled` avec toutes les parties composées |\n| Propagation de l'état requis | Le contexte partage `required` avec toutes les parties composées |\n| Attributs data | Points d'accroche de style via `data-invalid`, `data-disabled`, etc. |"
+    }
+  }
+}

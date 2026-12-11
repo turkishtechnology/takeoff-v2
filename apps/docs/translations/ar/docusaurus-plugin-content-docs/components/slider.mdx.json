@@ -1,0 +1,153 @@
+{
+  "source": "docs/components/slider.mdx",
+  "segments": {
+    "aa5db7d82232": {
+      "source": "Slider",
+      "translation": "Slider"
+    },
+    "beb3bc9a2010": {
+      "source": "A draggable control for picking a number or a range from a continuous scale. Supports single and two-thumb modes, full keyboard control, and opt-in tick marks.",
+      "translation": "عنصر تحكم قابل للسحب لاختيار رقم أو نطاق من مقياس متصل. يدعم وضعي المقبض الواحد والمقبضين، والتحكم الكامل بلوحة المفاتيح، وعلامات التدريج الاختيارية."
+    },
+    "6c36cdb4f121": {
+      "source": "# Slider {#slider}",
+      "translation": "# Slider {#slider}"
+    },
+    "ed467e8b70a3": {
+      "source": "`Slider` picks a number — or a `[min, max]` range — from a continuous scale. It\nis a standalone component (no upstream Spar primitive), so the wrapper owns the\nvalue math, the pointer dragging, and the full keyboard and ARIA surface. Each\nthumb is its own `role=\"slider\"` element, which is what assistive technology\nreads and what the arrow keys drive.",
+      "translation": "يختار `Slider` رقمًا — أو نطاقًا `[min, max]` — من مقياس متصل. وهو مكوّن مستقل (دون عنصر أساسي مقابل في Spar)، لذا يتولى الغلاف حسابات القيمة، والسحب بالمؤشر، وكامل واجهة لوحة المفاتيح وARIA. كل مقبض عنصر مستقل بالدور `role=\"slider\"`، وهو ما تقرؤه التقنيات المساعدة وما تتحكم به مفاتيح الأسهم."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "d4056ee3388f": {
+      "source": "Compose it inside a `Field` to wire the visible label, the description, and the\nshared `disabled` / `readOnly` / `invalid` / `required` state automatically.",
+      "translation": "ركّبه داخل `Field` لربط التسمية المرئية والوصف والحالة المشتركة `disabled` / `readOnly` / `invalid` / `required` تلقائيًا."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "af22a9e58029": {
+      "source": "## Range {#range}",
+      "translation": "## النطاق {#range}"
+    },
+    "964cf7791b55": {
+      "source": "Set `range` to render two thumbs. The value becomes a `[min, max]` tuple, and\n`onValueChange` reports it in the same shape. Dragging one handle past the other\nswaps them, so the committed tuple always stays ascending.",
+      "translation": "عيّن `range` لعرض مقبضين. تصبح القيمة مجموعة `[min, max]`، ويُبلغ عنها `onValueChange` بالشكل نفسه. يؤدي سحب أحد المقبضين متجاوزًا الآخر إلى تبديلهما، لذا تبقى المجموعة المعتمدة دائمًا مرتبة تصاعديًا."
+    },
+    "1b539b19285c": {
+      "source": "## Multiple handles {#multiple-handles}",
+      "translation": "## مقابض متعددة {#multiple-handles}"
+    },
+    "eba74ff59b30": {
+      "source": "The number of thumbs is decided by the value array, not by a separate prop: pass\nthree entries and three handles render, each bounded by its neighbours.\n`onValueChange` reports the whole array, ordered ascending.",
+      "translation": "يُحدَّد عدد المقابض من خلال مصفوفة القيم، لا عبر خاصية منفصلة: مرّر ثلاثة إدخالات فتُعرض ثلاثة مقابض، كلٌّ منها مقيّد بجيرانه. ويُبلغ `onValueChange` عن المصفوفة كاملة مرتبةً تصاعديًا."
+    },
+    "c891994bfa68": {
+      "source": "The outer handles keep the `data-thumb=\"min\"` / `\"max\"` styling hooks; a handle\nin between is neither, so it carries no `data-thumb` at all. Accessible names\nfollow the same logic — a two-handle range reads as _Minimum_ / _Maximum_, while\nthree or more fall back to _Value 1_, _Value 2_, … which consumers can override\nper thumb with `aria-label`.",
+      "translation": "تحتفظ المقابض الخارجية بخطافات التنسيق `data-thumb=\"min\"` / `\"max\"`؛ أما المقبض الواقع بينهما فليس أيًّا منهما، لذا لا يحمل `data-thumb` إطلاقًا. وتتبع الأسماء المتاحة لتقنيات الوصول المنطق نفسه — إذ يُقرأ النطاق ذو المقبضين بوصفه _Minimum_ / _Maximum_، بينما تعود ثلاثة مقابض أو أكثر إلى _Value 1_ و_Value 2_ و… ويمكن للمستخدمين تجاوزها لكل مقبض عبر `aria-label`."
+    },
+    "b713f171c445": {
+      "source": "## Minimum distance {#minimum-distance}",
+      "translation": "## الحد الأدنى للمسافة {#minimum-distance}"
+    },
+    "e0383644c351": {
+      "source": "Set `minDistance` to keep a gap between adjacent range handles. With a positive\ngap the handles can no longer cross — dragging one into another stops it against\nits neighbour instead of swapping. Seed the initial values at least this far\napart; they are not reshaped.",
+      "translation": "عيّن `minDistance` للحفاظ على فجوة بين مقابض النطاق المتجاورة. مع فجوة موجبة لا تعود المقابض قادرة على التقاطع — إذ يتوقف المقبض عند جاره بدلًا من التبديل عند سحبه نحوه. اجعل القيم الأولية متباعدة بهذا القدر على الأقل؛ فهي لا تُعاد صياغتها."
+    },
+    "d7c1a843c5b8": {
+      "source": "## Sync with an input {#sync-with-an-input}",
+      "translation": "## المزامنة مع حقل إدخال {#sync-with-an-input}"
+    },
+    "974e3a4d37c3": {
+      "source": "The slider is controlled like any input — bind `value` / `onValueChange` to\nstate and pair it with a number field for exact entry. Typing moves the thumb;\ndragging updates the field.",
+      "translation": "يُتحكَّم في شريط التمرير كأي حقل إدخال — اربط `value` / `onValueChange` بالحالة وأقرنه بحقل رقمي للإدخال الدقيق. تؤدي الكتابة إلى تحريك المقبض؛ ويؤدي السحب إلى تحديث الحقل."
+    },
+    "bd56bce42e3f": {
+      "source": "## Change events {#change-events}",
+      "translation": "## أحداث التغيير {#change-events}"
+    },
+    "1c15a3142d72": {
+      "source": "`onValueChange` fires on every committed change while interacting — each drag\nframe, keystroke, or track press. `onValueChangeEnd` fires once when the\ninteraction settles (pointer release, or a single keystroke), with the final\nvalue — use it when only the settled value matters, e.g. to persist or refetch.",
+      "translation": "يُطلَق `onValueChange` عند كل تغيير معتمد أثناء التفاعل — كل إطار سحب أو ضغطة مفتاح أو ضغطة على المسار. أما `onValueChangeEnd` فيُطلَق مرة واحدة عند استقرار التفاعل (تحرير المؤشر، أو ضغطة مفتاح واحدة)، مع القيمة النهائية — استخدمه عندما تهمّك القيمة المستقرة فقط، مثلًا لحفظها أو لإعادة جلب البيانات."
+    },
+    "51e0a2c021c9": {
+      "source": "## Value tooltip {#value-tooltip}",
+      "translation": "## تلميح القيمة {#value-tooltip}"
+    },
+    "b61535dbeaca": {
+      "source": "The value bubble follows the handle on drag or keyboard focus by default\n(`tooltip=\"auto\"`). Set `tooltip=\"always\"` to pin it open, or `tooltip=\"never\"`\nto hide it entirely — useful when a `Slider.Value` already surfaces the number.\nA disabled slider hides the bubble either way.",
+      "translation": "تتبع فقاعة القيمة المقبض عند السحب أو التركيز بلوحة المفاتيح افتراضيًا (`tooltip=\"auto\"`). عيّن `tooltip=\"always\"` لإبقائها مفتوحة دائمًا، أو `tooltip=\"never\"` لإخفائها كليًا — وهو مفيد عندما يعرض `Slider.Value` الرقم أصلًا. وفي كلتا الحالتين يُخفي شريط التمرير المعطّل الفقاعة."
+    },
+    "f88d31b8a708": {
+      "source": "The bubble is a CSS node parented to the handle rather than a portaled overlay,\nso an ancestor with `overflow: hidden` or `overflow: auto` clips it — for\nexample a slider near the top of a scrollable dialog body or inside a table\ncell. In an overflow container, prefer `Slider.Value` (which stays in flow) or\nleave `tooltip=\"auto\"` so the bubble only appears transiently on drag/focus.",
+      "translation": "الفقاعة عقدة CSS تابعة للمقبض وليست طبقة علوية معروضة عبر portal، لذا يقصّها أي عنصر سلف يحمل `overflow: hidden` أو `overflow: auto` — مثل شريط تمرير قرب أعلى متن مربع حوار قابل للتمرير أو داخل خلية جدول. في الحاويات ذات التجاوز، فضّل `Slider.Value` (الذي يبقى ضمن التدفق) أو اترك `tooltip=\"auto\"` كي لا تظهر الفقاعة إلا مؤقتًا عند السحب/التركيز."
+    },
+    "78598101367e": {
+      "source": "## Ticks {#ticks}",
+      "translation": "## علامات التدريج {#ticks}"
+    },
+    "2f1e54da2978": {
+      "source": "The default anatomy is the track alone. To mark the step grid below it, compose\n`Slider.Ticks` after `Slider.Track` — an indicator is anatomy, so it is added by\ncomposition rather than switched on by a prop.",
+      "translation": "البنية الافتراضية هي المسار وحده. لتمييز شبكة الخطوات أسفله، ركّب `Slider.Ticks` بعد `Slider.Track` — فالمؤشر جزء من البنية، لذا يُضاف بالتركيب لا بتفعيله عبر خاصية."
+    },
+    "8fa62eb49016": {
+      "source": "## Track fill {#track-fill}",
+      "translation": "## ملء المسار {#track-fill}"
+    },
+    "f2b846657d79": {
+      "source": "`track` sets how the rail fills. `normal` (default) fills from the start to the\nthumb (or between a range's handles); `inverted` fills the complement — from the\nthumb to the end for a single slider, and outside the two handles for a range;\n`none` drops the fill entirely, leaving just the rail and the thumbs.",
+      "translation": "يحدد `track` كيفية ملء المسار. تملأ `normal` (الافتراضية) من البداية حتى المقبض (أو بين مقبضي النطاق)؛ وتملأ `inverted` الجزء المكمّل — من المقبض حتى النهاية لشريط التمرير المفرد، وخارج المقبضين للنطاق؛ أما `none` فتُلغي الملء كليًا، فلا يبقى سوى المسار والمقابض."
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## الاتجاه {#orientation}"
+    },
+    "dd28c8b7e591": {
+      "source": "Set `orientation=\"vertical\"` to run the rail bottom-to-top: the bottom edge is\n`min`, dragging upward increases the value, and the keyboard behaves the same\n(Up/Right increase, Down/Left decrease). Every thumb reports the axis through\n`aria-orientation`.",
+      "translation": "عيّن `orientation=\"vertical\"` لجعل المسار يمتد من الأسفل إلى الأعلى: الحافة السفلية هي `min`، والسحب إلى الأعلى يزيد القيمة، وتتصرف لوحة المفاتيح بالطريقة نفسها (الأعلى/اليمين للزيادة، والأسفل/اليسار للإنقاص). ويُبلغ كل مقبض عن المحور عبر `aria-orientation`."
+    },
+    "4ab51c399ec0": {
+      "source": "A vertical rail has **no intrinsic length** — a horizontal one takes its width\nfrom the parent, but nothing gives a vertical one a height. It fills its\ncontainer, so give the slider (or a wrapping element) a height:",
+      "translation": "المسار العمودي **ليس له طول ذاتي** — فالمسار الأفقي يأخذ عرضه من العنصر الأب، لكن لا شيء يمنح المسار العمودي ارتفاعًا. فهو يملأ حاويته، لذا امنح شريط التمرير (أو عنصرًا مغلّفًا) ارتفاعًا:"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## المتغيرات {#variants}"
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## الحالات {#states}"
+    },
+    "4a5c7353f939": {
+      "source": "## Custom styling {#custom-styling}",
+      "translation": "## تنسيق مخصص {#custom-styling}"
+    },
+    "a46208332a25": {
+      "source": "Every part accepts `className`, `classNames`, `style`, and `slotProps`, so the\nwhole slider is yours to re-skin without leaving the composition — the rail\n(`Slider.Track`), the fill (`Slider.Range`), and the handle (`Slider.Thumb`,\nwhose slots are the `root` handle, the `tooltip` bubble, and the `arrow`\npointer), plus the bubble's content through a `Slider.Thumb` child. The bubble\nand its arrow share the `--tk-slider-tooltip-bg` custom property, so one\noverride recolours both, while the arrow keeps its own `--tk-slider-arrow-width`\n/ `-height`. The fill gradient is pinned to the full track width with\n`background-size` so it maps to the absolute scale rather than stretching across\nthe current fill — a low value stays blue instead of squeezing the whole\nspectrum into a sliver. The tooltip is revealed on drag or keyboard focus, so\ngrab the handle to see it.",
+      "translation": "يقبل كل جزء `className` و`classNames` و`style` و`slotProps`، لذا يمكنك إعادة تصميم شريط التمرير بالكامل دون مغادرة التركيب — المسار (`Slider.Track`)، والملء (`Slider.Range`)، والمقبض (`Slider.Thumb`، وفتحاته هي المقبض `root`، والفقاعة `tooltip`، والمؤشر `arrow`)، إضافةً إلى محتوى الفقاعة عبر عنصر ابن لـ `Slider.Thumb`. تشترك الفقاعة وسهمها في الخاصية المخصصة `--tk-slider-tooltip-bg`، لذا يعيد تجاوز واحد تلوينهما معًا، بينما يحتفظ السهم بـ `--tk-slider-arrow-width` / `-height` الخاصة به. يُثبَّت تدرّج الملء على عرض المسار الكامل عبر `background-size` بحيث يُطابق المقياس المطلق بدلًا من التمدد على الملء الحالي — فتبقى القيمة المنخفضة زرقاء بدلًا من ضغط الطيف كاملًا في شريحة رفيعة. يظهر التلميح عند السحب أو التركيز بلوحة المفاتيح، لذا أمسك المقبض لرؤيته."
+    },
+    "187a076356f9": {
+      "source": "## Keyboard {#keyboard}",
+      "translation": "## لوحة المفاتيح {#keyboard}"
+    },
+    "ba63da7158db": {
+      "source": "| Key                       | Action                                       |\n| ------------------------- | -------------------------------------------- |\n| <kbd>←</kbd> <kbd>↓</kbd> | Decrease the focused thumb by one `step`     |\n| <kbd>→</kbd> <kbd>↑</kbd> | Increase the focused thumb by one `step`     |\n| <kbd>Page Down</kbd>      | Decrease by ten steps                        |\n| <kbd>Page Up</kbd>        | Increase by ten steps                        |\n| <kbd>Home</kbd>           | Jump to the lowest value the thumb may take  |\n| <kbd>End</kbd>            | Jump to the highest value the thumb may take |",
+      "translation": "| المفتاح                       | الإجراء                                       |\n| ------------------------- | -------------------------------------------- |\n| <kbd>←</kbd> <kbd>↓</kbd> | إنقاص المقبض الذي عليه التركيز بمقدار `step` واحدة     |\n| <kbd>→</kbd> <kbd>↑</kbd> | زيادة المقبض الذي عليه التركيز بمقدار `step` واحدة     |\n| <kbd>Page Down</kbd>      | الإنقاص بمقدار عشر خطوات                        |\n| <kbd>Page Up</kbd>        | الزيادة بمقدار عشر خطوات                        |\n| <kbd>Home</kbd>           | الانتقال إلى أدنى قيمة يمكن أن يأخذها المقبض  |\n| <kbd>End</kbd>            | الانتقال إلى أعلى قيمة يمكن أن يأخذها المقبض |"
+    },
+    "2698066a5b56": {
+      "source": "In a range slider each thumb is bounded by its neighbour, so the keyboard can\nnever push one handle past the other.",
+      "translation": "في شريط تمرير النطاق يكون كل مقبض مقيّدًا بجاره، لذا لا يمكن للوحة المفاتيح أبدًا دفع أحد المقبضين متجاوزًا الآخر."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "source": "headless/Components/Stepper.mdx",
+  "segments": {
+    "b6694adff489": {
+      "source": "Stepper",
+      "translation": "Stepper"
+    },
+    "088a64bd20f0": {
+      "source": "Headless stepper primitives - active step state, linear progression gating, step presses and arrow-key focus movement between steps.",
+      "translation": "عناصر أولية عديمة الواجهة لمؤشر الخطوات: حالة الخطوة النشطة، وتقييد التقدّم الخطي، والضغط على الخطوات، ونقل التركيز بمفاتيح الأسهم بين الخطوات."
+    },
+    "ccd5b1588377": {
+      "source": "# Stepper {#stepper}",
+      "translation": "# Stepper {#stepper}"
+    },
+    "40a37b1d8481": {
+      "source": "A headless, accessible list of steps. Spar owns the active step (controlled or\nuncontrolled), linear progression gating, the step press, `aria-current=\"step\"`\nand arrow-key focus movement between step triggers; you render the visuals. Spar\nadds no `data-*` attributes: style off `aria-current`, or read the step state\nfrom `useStepperItemContext()`.",
+      "translation": "قائمة خطوات عديمة الواجهة وقابلة للوصول. يملك Spar الخطوة النشطة (متحكَّم بها أو\nغير متحكَّم بها)، وتقييد التقدّم الخطي، والضغط على الخطوة، و`aria-current=\"step\"`،\nونقل التركيز بمفاتيح الأسهم بين مشغّلات الخطوات؛ وأنت تعرض العناصر المرئية. ولا يضيف Spar\nأي سمات `data-*`: نسّق بناءً على `aria-current`، أو اقرأ حالة الخطوة\nمن `useStepperItemContext()`."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض حي {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "a739129c8b91": {
+      "source": "- Active step, controlled (`active`) or uncontrolled (`defaultActive`). The mode\n  is fixed on the first render.\n- Each element child is a step; its index is its position. Text nodes do not\n  count.\n- `linear`: only previous steps, or the next step while the active one is\n  neither errored nor disabled, can be selected.\n- `disabled` steps are disabled buttons; `isClickable={false}` steps leave the\n  tab and arrow-key order and never report presses.\n- Pressing the active step calls `onStepClick` again but never `onActiveChange`.\n- `Stepper.Description` is linked with `aria-describedby` and kept out of the\n  trigger's accessible name.",
+      "translation": "- الخطوة النشطة، متحكَّم بها (`active`) أو غير متحكَّم بها (`defaultActive`). ويُثبَّت الوضع عند العرض الأول.\n- كل عنصر فرعي هو خطوة؛ وفهرسها هو موضعها. ولا تُحتسب العقد النصية.\n- `linear`: لا يمكن اختيار سوى الخطوات السابقة، أو الخطوة التالية ما دامت الخطوة النشطة ليست في حالة خطأ ولا معطّلة.\n- الخطوات `disabled` أزرار معطّلة؛ والخطوات `isClickable={false}` تخرج من ترتيب Tab ومفاتيح الأسهم ولا تُبلغ عن أي ضغط أبدًا.\n- الضغط على الخطوة النشطة يستدعي `onStepClick` مجددًا لكنه لا يستدعي `onActiveChange` أبدًا.\n- يُربط `Stepper.Description` عبر `aria-describedby` ويُستبعد من الاسم القابل للوصول للمشغّل."
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    },
+    "e1fcd48893e6": {
+      "source": "### Stepper / Stepper.Root {#stepper--stepperroot}",
+      "translation": "### Stepper / Stepper.Root {#stepper--stepperroot}"
+    },
+    "be8710d93f52": {
+      "source": "| Name              | Type                                                  | Default        | Description                                 |\n| ----------------- | ----------------------------------------------------- | -------------- | ------------------------------------------- |\n| `active?`         | `number`                                              | —              | Controlled active step index                |\n| `defaultActive?`  | `number`                                              | `0`            | Initial active step for uncontrolled usage  |\n| `onActiveChange?` | `(index: number) => void`                             | —              | Called when a press changes the active step |\n| `onStepClick?`    | `(detail: { index: number; status: string }) => void` | —              | Called on every press of a clickable step   |\n| `orientation?`    | `'horizontal' \\| 'vertical'`                          | `'horizontal'` | Selects the arrow keys that move focus      |\n| `linear?`         | `boolean`                                             | `false`        | Linear progression gating                   |\n| `as?`             | `ElementType`                                         | `'ol'`         | Element to render                           |",
+      "translation": "| الاسم              | النوع                                                  | الافتراضي        | الوصف                                 |\n| ----------------- | ----------------------------------------------------- | -------------- | ------------------------------------------- |\n| `active?`         | `number`                                              | —              | فهرس الخطوة النشطة المتحكَّم به                |\n| `defaultActive?`  | `number`                                              | `0`            | الخطوة النشطة الأولية للاستخدام غير المتحكَّم به  |\n| `onActiveChange?` | `(index: number) => void`                             | —              | تُستدعى عندما يغيّر الضغط الخطوة النشطة |\n| `onStepClick?`    | `(detail: { index: number; status: string }) => void` | —              | تُستدعى عند كل ضغطة على خطوة قابلة للنقر   |\n| `orientation?`    | `'horizontal' \\| 'vertical'`                          | `'horizontal'` | تحدد مفاتيح الأسهم التي تنقل التركيز      |\n| `linear?`         | `boolean`                                             | `false`        | تقييد التقدّم الخطي                   |\n| `as?`             | `ElementType`                                         | `'ol'`         | العنصر المراد عرضه                           |"
+    },
+    "53b66da8fe96": {
+      "source": "`onKeyDown` runs first; calling `event.preventDefault()` there skips the focus\nmovement.",
+      "translation": "تعمل `onKeyDown` أولًا؛ واستدعاء `event.preventDefault()` هناك يتخطى نقل\nالتركيز."
+    },
+    "82cd4f775118": {
+      "source": "### Stepper.Item {#stepperitem}",
+      "translation": "### Stepper.Item {#stepperitem}"
+    },
+    "660148bbae2e": {
+      "source": "| Name           | Type          | Default | Description                                       |\n| -------------- | ------------- | ------- | ------------------------------------------------- |\n| `error?`       | `boolean`     | `false` | Errored step; blocks the next step under `linear` |\n| `disabled?`    | `boolean`     | `false` | Disables the step's trigger                       |\n| `isClickable?` | `boolean`     | `true`  | Whether pressing the step can select it           |\n| `as?`          | `ElementType` | `'li'`  | Element to render                                 |",
+      "translation": "| الاسم           | النوع          | الافتراضي | الوصف                                       |\n| -------------- | ------------- | ------- | ------------------------------------------------- |\n| `error?`       | `boolean`     | `false` | خطوة في حالة خطأ؛ تحجب الخطوة التالية مع `linear` |\n| `disabled?`    | `boolean`     | `false` | تعطّل مشغّل الخطوة                       |\n| `isClickable?` | `boolean`     | `true`  | ما إذا كان الضغط على الخطوة يمكن أن يختارها           |\n| `as?`          | `ElementType` | `'li'`  | العنصر المراد عرضه                                 |"
+    },
+    "0d0f63a75f14": {
+      "source": "### Stepper.Trigger {#steppertrigger}",
+      "translation": "### Stepper.Trigger {#steppertrigger}"
+    },
+    "12333f4fa562": {
+      "source": "`<button type=\"button\">` with `aria-current=\"step\"` on the active step,\n`aria-disabled` on steps whose press cannot change the selection, and\n`aria-describedby` when the step has a description. `type`, `disabled`,\n`tabIndex` and these attributes cannot be overridden. An `onClick` that calls\n`event.preventDefault()` cancels the selection.",
+      "translation": "`<button type=\"button\">` مع `aria-current=\"step\"` على الخطوة النشطة،\nو`aria-disabled` على الخطوات التي لا يمكن للضغط عليها تغيير التحديد،\nو`aria-describedby` عندما يكون للخطوة وصف. ولا يمكن تجاوز `type` و`disabled`\nو`tabIndex` وهذه السمات. والمعالج `onClick` الذي يستدعي\n`event.preventDefault()` يلغي التحديد."
+    },
+    "3319eb29279a": {
+      "source": "### Stepper.Description {#stepperdescription}",
+      "translation": "### Stepper.Description {#stepperdescription}"
+    },
+    "f9827af1682c": {
+      "source": "Renders a `span` (or `as`) with a generated `id` and `aria-hidden=\"true\"`.",
+      "translation": "يعرض `span` (أو `as`) مع `id` مُولَّد و`aria-hidden=\"true\"`."
+    },
+    "37c176c6dcda": {
+      "source": "### useStepperContext() {#usesteppercontext}",
+      "translation": "### useStepperContext() {#usesteppercontext}"
+    },
+    "4c3bda2013b8": {
+      "source": "Returns `active`, `orientation`, `linear`, `getStepState(index)`,\n`selectStep(index)` and `emitStepClick(detail)`.",
+      "translation": "تُرجع `active` و`orientation` و`linear` و`getStepState(index)`\nو`selectStep(index)` و`emitStepClick(detail)`."
+    },
+    "71eed375bc98": {
+      "source": "### useStepperItemContext() {#usestepperitemcontext}",
+      "translation": "### useStepperItemContext() {#usestepperitemcontext}"
+    },
+    "4aa8a3104f4c": {
+      "source": "Inside a `Stepper.Item`: `index`, `status`\n(`'completed' | 'active' | 'inactive'`), `isActive`, `isSelectable`, `error`,\n`disabled`, `isClickable` and `descriptionId`.",
+      "translation": "داخل `Stepper.Item`: `index` و`status`\n(`'completed' | 'active' | 'inactive'`) و`isActive` و`isSelectable` و`error`\nو`disabled` و`isClickable` و`descriptionId`."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## تفاعلات لوحة المفاتيح {#keyboard-interactions}"
+    },
+    "fe83ec8177d5": {
+      "source": "| Key          | Action              | Context    |\n| ------------ | ------------------- | ---------- |\n| `ArrowRight` | Focus next step     | Horizontal |\n| `ArrowLeft`  | Focus previous step | Horizontal |\n| `ArrowDown`  | Focus next step     | Vertical   |\n| `ArrowUp`    | Focus previous step | Vertical   |\n| `Home`       | Focus first step    |            |\n| `End`        | Focus last step     |            |\n| `Enter`      | Select focused step | Native     |\n| `Space`      | Select focused step | Native     |",
+      "translation": "| المفتاح          | الإجراء              | السياق    |\n| ------------ | ------------------- | ---------- |\n| `ArrowRight` | التركيز على الخطوة التالية     | أفقي |\n| `ArrowLeft`  | التركيز على الخطوة السابقة | أفقي |\n| `ArrowDown`  | التركيز على الخطوة التالية     | عمودي   |\n| `ArrowUp`    | التركيز على الخطوة السابقة | عمودي   |\n| `Home`       | التركيز على الخطوة الأولى    |            |\n| `End`        | التركيز على الخطوة الأخيرة     |            |\n| `Enter`      | اختيار الخطوة التي عليها التركيز | أصلي     |\n| `Space`      | اختيار الخطوة التي عليها التركيز | أصلي     |"
+    },
+    "260158cc6452": {
+      "source": "Focus skips disabled and non-clickable steps. Arrow keys never change the active\nstep.",
+      "translation": "يتخطى التركيز الخطوات المعطّلة وغير القابلة للنقر. ولا تغيّر مفاتيح الأسهم الخطوة\nالنشطة أبدًا."
+    }
+  }
+}

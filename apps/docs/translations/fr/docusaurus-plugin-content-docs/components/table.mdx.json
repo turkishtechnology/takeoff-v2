@@ -1,0 +1,197 @@
+{
+  "source": "docs/components/table.mdx",
+  "segments": {
+    "0424f6e7026f": {
+      "source": "Table",
+      "translation": "Table"
+    },
+    "cc268806e6ad": {
+      "source": "Props-first, TanStack-backed data table — sorting, filtering, selection, expansion, pagination, sticky columns, and a column-def escape hatch.",
+      "translation": "Tableau de données piloté par les props et propulsé par TanStack : tri, filtrage, sélection, dépliage, pagination, colonnes fixes et échappatoire via les définitions de colonnes."
+    },
+    "1f98f577aa1c": {
+      "source": "Table is the catalog's first **TanStack-backed** component: its state engine is\n[`@tanstack/react-table`](https://tanstack.com/table), not a Spar primitive\n(Spar intentionally has no table). The public API is **props-first** — a common\ntable is a single `<Table data columns getRowId />` call — with a **column-def +\nslot escape hatch** for customization. `getRowId` is mandatory: it is the single\nidentity source row selection keys on.",
+      "translation": "Table est le premier composant du catalogue **propulsé par TanStack** : son moteur d'état est\n[`@tanstack/react-table`](https://tanstack.com/table), et non une primitive Spar\n(Spar n'a volontairement pas de tableau). L'API publique est **pilotée par les props** : un\ntableau courant se résume à un seul appel `<Table data columns getRowId />`, avec une **échappatoire\npar définition de colonne + emplacements** pour la personnalisation. `getRowId` est obligatoire : c'est l'unique\nsource d'identité sur laquelle repose la sélection de lignes."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "264a819dda65": {
+      "source": "A single `<Table>` call with sortable headers, a `Badge` cell, a checkbox column\nfilter, multi-row selection, striping, and client pagination.",
+      "translation": "Un seul appel `<Table>` avec des en-têtes triables, une cellule `Badge`, un filtre de colonne\nà cases à cocher, la sélection de plusieurs lignes, des lignes alternées et une pagination côté client."
+    },
+    "f8fed22fa6f4": {
+      "source": "## Basic {#basic}",
+      "translation": "## Base {#basic}"
+    },
+    "e08a6a56ff7a": {
+      "source": "The minimum is `data`, `columns`, and `getRowId`. `accessor` is a property key,\na dot-path (`'user.city'`), or a `(row) => value` function.",
+      "translation": "Le minimum est `data`, `columns` et `getRowId`. `accessor` est une clé de propriété,\nun chemin pointé (`'user.city'`) ou une fonction `(row) => value`."
+    },
+    "441819fee1ae": {
+      "source": "## Custom cells & actions {#custom-cells--actions}",
+      "translation": "## Cellules et actions personnalisées {#custom-cells--actions}"
+    },
+    "b05b59756044": {
+      "source": "A column's `cell` is a **React render-prop** (never an HTML string) — put a\n`Badge`, `Button`, icon, or anything else inside. Table still owns the `<td>`\ncontainer (padding, alignment, sticky, a11y); `cell` only supplies the content.",
+      "translation": "Le `cell` d'une colonne est une **render prop React** (jamais une chaîne HTML) : placez-y un\n`Badge`, un `Button`, une icône ou tout autre élément. Table reste responsable du conteneur `<td>`\n(padding, alignement, position fixe, accessibilité) ; `cell` ne fournit que le contenu."
+    },
+    "14aea735e32a": {
+      "source": "## Column filtering {#column-filtering}",
+      "translation": "## Filtrage des colonnes {#column-filtering}"
+    },
+    "2c2f518dec7f": {
+      "source": "A column's `filter` is **two-tier**: declarative presets for the common cases,\nand a render escape hatch for everything else. Either way Table owns the\nplumbing — the header trigger, the `Popover` (a real portal), the active-state\ndot, and the value wiring to TanStack.",
+      "translation": "Le `filter` d'une colonne fonctionne **à deux niveaux** : des préréglages déclaratifs pour les cas courants,\net une échappatoire de rendu pour tout le reste. Dans les deux cas, Table gère la\nmécanique : le déclencheur dans l'en-tête, le `Popover` (un vrai portail), le point\nd'état actif et la liaison de la valeur avec TanStack."
+    },
+    "d1f56b585fc8": {
+      "source": "### Presets {#presets}",
+      "translation": "### Préréglages {#presets}"
+    },
+    "51347b3e7c40": {
+      "source": "For the common controls, pass a preset — a bare string for `text`, or an object\nwith `type` (+ `options` for the choice controls):",
+      "translation": "Pour les contrôles courants, passez un préréglage : une simple chaîne pour `text`, ou un objet\navec `type` (+ `options` pour les contrôles de choix) :"
+    },
+    "b425ac1e67a7": {
+      "source": "| `type`         | Control           | Filter value | Match      |\n| -------------- | ----------------- | ------------ | ---------- |\n| `text`         | `Input`           | `string`     | substring  |\n| `select`       | `Select` (single) | `string`     | equality   |\n| `radio`        | `Radio` list      | `string`     | equality   |\n| `checkbox`     | `Checkbox` list   | `string[]`   | membership |\n| `multi-select` | `Checkbox` list¹  | `string[]`   | membership |",
+      "translation": "| `type` | Contrôle | Valeur du filtre | Correspondance |\n| -------------- | ----------------- | ------------ | ---------- |\n| `text` | `Input` | `string` | sous-chaîne |\n| `select` | `Select` (simple) | `string` | égalité |\n| `radio` | Liste de `Radio` | `string` | égalité |\n| `checkbox` | Liste de `Checkbox` | `string[]` | appartenance |\n| `multi-select` | Liste de `Checkbox`¹ | `string[]` | appartenance |"
+    },
+    "909bcc12905f": {
+      "source": "While a filter is active its panel shows a **Clear** button. Its text comes from\n`labels.filterClear` (see [Labels](#labels)), for presets and custom `render`\npanels alike.",
+      "translation": "Lorsqu'un filtre est actif, son panneau affiche un bouton **Effacer**. Son texte provient de\n`labels.filterClear` (voir [Libellés](#labels)), aussi bien pour les préréglages que pour les panneaux\n`render` personnalisés."
+    },
+    "04e5bffca718": {
+      "source": "### Custom filters (escape hatch) {#custom-filters-escape-hatch}",
+      "translation": "### Filtres personnalisés (échappatoire) {#custom-filters-escape-hatch}"
+    },
+    "3646ca7bd34f": {
+      "source": "When no preset fits — a number range, a date range, a combobox, async-loaded\noptions — pass `render` instead. It receives\n`{ value, setValue, clear, column, close, fieldLabel }` and returns any control;\nTable still owns the surrounding popover. `value` is whatever shape your control\nwrites, so pair it with a `filterFn` (client mode) and, if the default non-empty\nheuristic is wrong, an `isActive` predicate for the active dot.",
+      "translation": "Lorsqu'aucun préréglage ne convient (plage de nombres, plage de dates, combobox, options\nchargées de manière asynchrone), passez plutôt `render`. Il reçoit\n`{ value, setValue, clear, column, close, fieldLabel }` et renvoie n'importe quel contrôle ;\nTable reste responsable du popover qui l'entoure. `value` a la forme que votre contrôle\nécrit : associez-le donc à un `filterFn` (mode client) et, si l'heuristique par défaut\n« non vide » ne convient pas, à un prédicat `isActive` pour le point d'état actif."
+    },
+    "9ce4987b6101": {
+      "source": "## Expandable rows {#expandable-rows}",
+      "translation": "## Lignes dépliables {#expandable-rows}"
+    },
+    "1987d8506bf1": {
+      "source": "Expansion has **two mutually exclusive shapes**. The first is a **detail\npanel**: pass `expansion.render` to render a disclosure row beneath each row.\nThe second is **tree data** (`getSubRows`), covered below — supplying both keeps\ntree mode and suppresses the detail panel.",
+      "translation": "Le dépliage prend **deux formes mutuellement exclusives**. La première est un **panneau de\ndétail** : passez `expansion.render` pour afficher une ligne de détail sous chaque ligne.\nLa seconde est constituée des **données arborescentes** (`getSubRows`), présentées ci-dessous ; fournir les deux conserve\nle mode arborescent et supprime le panneau de détail."
+    },
+    "ea4d0efd2e0d": {
+      "source": "## Tree data (sub-rows) {#tree-data-sub-rows}",
+      "translation": "## Données arborescentes (sous-lignes) {#tree-data-sub-rows}"
+    },
+    "49112eb170c3": {
+      "source": "For hierarchical data, pass `getSubRows` to read each row's children and an\n`expansion` config (without `render`) to make the expand toggle reveal those\nflattened sub-rows instead of a detail panel. The toggle appears only on rows\nthat actually have children; `row.depth` is available inside a `cell` to indent\nnested rows. Here `expansion={{ defaultValue: true }}` expands everything on\nmount.",
+      "translation": "Pour des données hiérarchiques, passez `getSubRows` pour lire les enfants de chaque ligne, ainsi qu'une\nconfiguration `expansion` (sans `render`) pour que la bascule de dépliage révèle ces\nsous-lignes aplaties au lieu d'un panneau de détail. La bascule n'apparaît que sur les lignes\nqui ont réellement des enfants ; `row.depth` est disponible dans un `cell` pour indenter\nles lignes imbriquées. Ici, `expansion={{ defaultValue: true }}` déplie tout au\nmontage."
+    },
+    "2558f5b09e62": {
+      "source": "## Sticky columns & header {#sticky-columns--header}",
+      "translation": "## Colonnes et en-tête fixes {#sticky-columns--header}"
+    },
+    "636276d8a00c": {
+      "source": "Pin columns to the left or right edge with `sticky: 'left' | 'right'` on a\ncolumn def. In a table that also renders\n[right-to-left](../foundations/right-to-left.md), use `sticky: 'start' | 'end'`\ninstead: `start` is the edge the first column sits at, in either direction. Add\n`stickyHeader` to also pin the header row during vertical scroll. Pass\n`maxHeight` to the viewport via `slotProps.tableViewport` to enable vertical\nscroll — sticky header only activates when the viewport itself scrolls, not a\nparent container. The example below constrains the wrapper to `720px` wide and\nthe viewport to `280px` tall so both axes scroll.",
+      "translation": "Fixez des colonnes au bord gauche ou droit avec `sticky: 'left' | 'right'` dans une\ndéfinition de colonne. Dans un tableau qui s'affiche aussi\n[de droite à gauche (RTL)](../foundations/right-to-left.md), utilisez plutôt `sticky: 'start' | 'end'` :\n`start` est le bord où se trouve la première colonne, quel que soit le sens. Ajoutez\n`stickyHeader` pour fixer également la ligne d'en-tête lors du défilement vertical. Passez\n`maxHeight` au viewport via `slotProps.tableViewport` pour activer le défilement\nvertical : l'en-tête fixe ne s'active que lorsque le viewport lui-même défile, et non un\nconteneur parent. L'exemple ci-dessous limite le wrapper à `720px` de large et\nle viewport à `280px` de haut, de sorte que les deux axes défilent."
+    },
+    "3d408a498717": {
+      "source": "## Column resizing {#column-resizing}",
+      "translation": "## Redimensionnement des colonnes {#column-resizing}"
+    },
+    "8f862e09bd6e": {
+      "source": "Pass `columnResizing` to let users resize columns by dragging a header edge, or\nwith <kbd>←</kbd> / <kbd>→</kbd> on a focused handle. `true` keeps the widths\nuncontrolled; an object takes `value` / `defaultValue` / `onChange` over a\n`{ [columnId]: px }` map. `onChange` fires once per resize, not on every pointer\nmove, so you can persist it directly: the demo saves to `localStorage`, so the\nwidths survive a reload.",
+      "translation": "Passez `columnResizing` pour permettre aux utilisateurs de redimensionner les colonnes en faisant glisser un bord d'en-tête, ou\navec <kbd>←</kbd> / <kbd>→</kbd> sur une poignée focalisée. `true` laisse les largeurs\nnon contrôlées ; un objet accepte `value` / `defaultValue` / `onChange` sur une table de correspondance\n`{ [columnId]: px }`. `onChange` se déclenche une fois par redimensionnement, et non à chaque déplacement\ndu pointeur : vous pouvez donc l'enregistrer directement. La démo sauvegarde dans `localStorage`, si bien que les\nlargeurs survivent à un rechargement."
+    },
+    "9e07081e856b": {
+      "source": "Per column, `resizable: false` removes the handle and `minWidth` (default 50px)\n/ `maxWidth` bound it. A double-click returns a column to its declared `width`,\nor fits it to its content. Once a table is resized, cells stay on one line and\nlong text ends in an ellipsis.",
+      "translation": "Pour chaque colonne, `resizable: false` supprime la poignée, et `minWidth` (50px par défaut)\n/ `maxWidth` la bornent. Un double-clic ramène une colonne à sa `width` déclarée,\nou l'ajuste à son contenu. Une fois un tableau redimensionné, les cellules restent sur une seule ligne et\nles textes longs se terminent par des points de suspension."
+    },
+    "ee9feebc7e44": {
+      "source": "`mode` decides where a growing column gets its room:",
+      "translation": "`mode` détermine où une colonne qui s'élargit prend sa place :"
+    },
+    "fd891dd7580a": {
+      "source": "- `'fit'` (default): the table stays as wide as its container. The last unpinned\n  column without a declared `width` has no handle and takes up the slack; a\n  growing column takes room from it and the columns in between, keeping their\n  text readable for as long as it can.\n- `'expand'`: every column keeps its width, and the table grows past its\n  container and scrolls.",
+      "translation": "- `'fit'` (par défaut) : le tableau garde la largeur de son conteneur. La dernière colonne non\n  fixée sans `width` déclarée n'a pas de poignée et absorbe l'espace restant ; une\n  colonne qui s'élargit prend de la place sur celle-ci et sur les colonnes intermédiaires, en gardant leur\n  texte lisible le plus longtemps possible.\n- `'expand'` : chaque colonne garde sa largeur, et le tableau dépasse son\n  conteneur et défile."
+    },
+    "1eec252d9374": {
+      "source": "If you switch `mode` at runtime, reset the stored widths too.",
+      "translation": "Si vous changez de `mode` à l'exécution, réinitialisez aussi les largeurs enregistrées."
+    },
+    "0cf739e0bd76": {
+      "source": "## Density {#density}",
+      "translation": "## Densité {#density}"
+    },
+    "4c77d371a4e4": {
+      "source": "`size` scales the cell padding — `'xsmall'`, `'small'`, or `'base'` (the\ndefault) — and surfaces as `data-size` for recipes to scope against.",
+      "translation": "`size` ajuste le padding des cellules (`'xsmall'`, `'small'` ou `'base'`, la\nvaleur par défaut) et est exposé sous la forme de `data-size` pour que les recettes puissent s'y référer."
+    },
+    "8341ea287973": {
+      "source": "## Empty state {#empty-state}",
+      "translation": "## État vide {#empty-state}"
+    },
+    "30af5df8cdbc": {
+      "source": "When `data` is empty, Table renders a single full-width cell. The default copy\nis `No data` (`labels.noData`); pass `emptyState` to supply your own node, or\n`emptyState={null}` to leave the cell blank. While `loading` is true the empty\ncopy is suppressed so it does not flash mid-fetch.",
+      "translation": "Lorsque `data` est vide, Table affiche une seule cellule pleine largeur. Le texte par défaut\nest `No data` (`labels.noData`) ; passez `emptyState` pour fournir votre propre nœud, ou\n`emptyState={null}` pour laisser la cellule vide. Tant que `loading` vaut true, le texte\nd'état vide est masqué afin qu'il n'apparaisse pas furtivement pendant un chargement."
+    },
+    "df654efded49": {
+      "source": "## Loading {#loading}",
+      "translation": "## Chargement {#loading}"
+    },
+    "e82d53accf7b": {
+      "source": "`loading` overlays a Spar `Spinner` (`role=\"status\"`), marks the table\n`aria-busy`, and sets `data-loading` for theming. Existing rows stay visible\nbeneath the overlay so the table does not collapse during a refetch.",
+      "translation": "`loading` superpose un `Spinner` Spar (`role=\"status\"`), marque le tableau\n`aria-busy` et définit `data-loading` pour la thématisation. Les lignes existantes restent visibles\nsous la surcouche afin que le tableau ne s'effondre pas pendant un nouveau chargement."
+    },
+    "01082e5168d2": {
+      "source": "## Server (manual) data {#server-manual-data}",
+      "translation": "## Données serveur (manuelles) {#server-manual-data}"
+    },
+    "312b3189d7fe": {
+      "source": "In `manual` mode Table processes nothing in-memory. It maps to TanStack's\n`manualSorting` / `manualFiltering` / `manualPagination` and emits **one bundled\n`onDataRequest`** derived from the current sorting, filters, and pagination —\nfetch the page yourself and feed the result back through `data`. `pagination`\nmust carry `rowCount` so the page count and Next/Last controls can be computed.",
+      "translation": "En mode `manual`, Table ne traite rien en mémoire. Il correspond aux options\n`manualSorting` / `manualFiltering` / `manualPagination` de TanStack et émet **un seul\n`onDataRequest` groupé** dérivé du tri, des filtres et de la pagination courants :\nrécupérez vous-même la page et renvoyez le résultat via `data`. `pagination`\ndoit comporter `rowCount` afin que le nombre de pages et les contrôles Suivant/Dernière puissent être calculés."
+    },
+    "6b354155d1b9": {
+      "source": "## Exporting data {#exporting-data}",
+      "translation": "## Exporter les données {#exporting-data}"
+    },
+    "31e769140ccf": {
+      "source": "Table ships **no export engine** — it exposes the current filtered + sorted rows\nas a plain value projection via `getExportRows(tableRef.current)`. Formatting\nand file download (CSV / Excel / PDF) stay on your side, keeping those heavy\ndependencies out of the bundle.",
+      "translation": "Table n'inclut **aucun moteur d'export** : il expose les lignes courantes filtrées + triées\nsous forme de simple projection de valeurs via `getExportRows(tableRef.current)`. Le formatage\net le téléchargement de fichier (CSV / Excel / PDF) restent de votre côté, ce qui garde ces lourdes\ndépendances hors du bundle."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## Libellés {#labels}"
+    },
+    "6e3be53788d9": {
+      "source": "Every string Table renders — visible text and accessible names — comes from the\n`labels` prop, whether you are translating it or just rewording it. Pass only\nthe keys you need; the rest keep their English defaults, and an empty or\nwhitespace-only string also falls back to the default. Dynamic entries are\ntemplates whose `{placeholders}` Table fills in, so word order stays with the\ntranslation and the object can live in a JSON translation file.",
+      "translation": "Chaque chaîne affichée par Table (textes visibles et noms accessibles) provient de la\nprop `labels`, que vous la traduisiez ou que vous la reformuliez simplement. Ne passez que\nles clés dont vous avez besoin ; les autres conservent leurs valeurs anglaises par défaut, et une chaîne vide ou\ncomposée uniquement d'espaces se rabat aussi sur la valeur par défaut. Les entrées dynamiques sont des\nmodèles dont Table remplit les `{placeholders}` : l'ordre des mots reste ainsi propre à la\ntraduction, et l'objet peut résider dans un fichier de traduction JSON."
+    },
+    "8ed9c58d1e9d": {
+      "source": "To localize every Table in the app at once, set it as provider `defaultProps`.\nAn instance `labels` is merged over it key by key, so a single table can\noverride one string and keep the rest.",
+      "translation": "Pour localiser toutes les Table de l'application d'un coup, définissez-la dans les `defaultProps` du provider.\nLes `labels` d'une instance y sont fusionnés clé par clé : un tableau peut ainsi\nremplacer une seule chaîne et conserver les autres."
+    },
+    "4c53dd3cf6e4": {
+      "source": "The filter-trigger, pagination and expand-button names come from `labels`: an\n`aria-label` in `slotProps.filterButton` / `slotProps.pagination` /\n`slotProps.expandButton` is ignored. On the filter trigger and the checkbox\nfilter group (`filterOptions`) an `aria-labelledby` is dropped too, so `labels`\nalways names them. `filterValue` names the text filter input (a\n`filter.placeholder` stays a visible hint), the radio and checkbox groups, and\nthe select trigger together with its visible value. `{column}` in `filterButton`\n/ `filterValue` is the column's `filter.label`, else its header text, else its\n`id` (for an empty, node or function `header`, so set `filter.label` there). Do\nnot confuse the two: `filter.label` names one column, while the root `labels`\nprop holds the strings Table itself renders. Template numbers are inserted as-is\n(`1234`, not `1.234`), and templates have no plural rules.",
+      "translation": "Les noms du déclencheur de filtre, de la pagination et du bouton de dépliage proviennent de `labels` : un\n`aria-label` dans `slotProps.filterButton` / `slotProps.pagination` /\n`slotProps.expandButton` est ignoré. Sur le déclencheur de filtre et le groupe de filtres\nà cases à cocher (`filterOptions`), un `aria-labelledby` est également retiré, afin que `labels`\nles nomme toujours. `filterValue` nomme le champ de filtre texte (un\n`filter.placeholder` reste une indication visible), les groupes de boutons radio et de cases à cocher, ainsi que\nle déclencheur du select avec sa valeur visible. `{column}` dans `filterButton`\n/ `filterValue` est le `filter.label` de la colonne, à défaut le texte de son en-tête, à défaut son\n`id` (pour un `header` vide, nœud ou fonction : définissez donc `filter.label` dans ce cas). Ne\nconfondez pas les deux : `filter.label` nomme une colonne, tandis que la prop racine `labels`\ncontient les chaînes que Table affiche lui-même. Les nombres des modèles sont insérés tels quels\n(`1234`, et non `1.234`), et les modèles ne gèrent pas les règles de pluriel."
+    },
+    "6ae9e2ccdbc2": {
+      "source": "| Key                                                    | Default                              | Used for                                            |\n| ------------------------------------------------------ | ------------------------------------ | --------------------------------------------------- |\n| `noData`                                               | `'No data'`                          | Empty table (any `emptyState` wins, provider too)   |\n| `loading`                                              | Spinner's own (`'Loading'`)          | Loading spinner's accessible name                   |\n| `filterButton`                                         | `'Filter {column}'`                  | Filter trigger's name (`{column}`)                  |\n| `filterValue`                                          | `'Filter {column} value'`            | Filter field / group name (`{column}`)              |\n| `filterClear`                                          | `'Clear'`                            | Filter panel Clear button                           |\n| `filterSelectPlaceholder`                              | `'Select'`                           | `select` filter trigger (`filter.placeholder` wins) |\n| `paginationLandmark`                                   | `'Pagination'`                       | Pagination `nav` landmark's name                    |\n| `pageStatus`                                           | `'Page {page} of {pageCount}'`       | Page indicator                                      |\n| `pageStatusUnknown`                                    | `'Page {page}'`                      | Page indicator while the page count is 0            |\n| `itemsRange`                                           | `'Items {start}-{end} of {total}'`   | Item range                                          |\n| `noItems`                                              | `'0 items'`                          | Item range with no rows (`{total}`, always `0`)     |\n| `firstPage` / `previousPage` / `nextPage` / `lastPage` | `'First page'` …                     | Pagination buttons                                  |\n| `pageButton`                                           | `'Go to page {page}'`                | Page-number buttons                                 |\n| `currentPageButton`                                    | `'Page {page}, current page'`        | Current page's button                               |\n| `rowsPerPage`                                          | `'Rows per page'`                    | Page-size select                                    |\n| `pageJumpInput`                                        | `'Go to page'`                       | Page-jump input                                     |\n| `pageJumpSubmit`                                       | `'Go'`                               | Page-jump submit (translate with `pageJumpInput`)   |\n| `selectAllRows` / `selectRow`                          | `'Select all rows'` / `'Select row'` | Selection controls                                  |\n| `rowSelection`                                         | `'Row selection'`                    | Hidden header of the single-selection column        |\n| `expandRow` / `collapseRow`                            | `'Expand row'` / `'Collapse row'`    | Expand button                                       |\n| `rowDetails`                                           | `'Row details'`                      | Hidden header of the expansion column               |\n| `resizeHandle`                                         | `'Resize {column} column'`           | Column resize handle's name (`{column}`)            |",
+      "translation": "| Clé | Valeur par défaut | Utilisation |\n| ------------------------------------------------------ | ------------------------------------ | --------------------------------------------------- |\n| `noData` | `'No data'` | Tableau vide (tout `emptyState` l'emporte, y compris celui du provider) |\n| `loading` | Celle du Spinner (`'Loading'`) | Nom accessible du spinner de chargement |\n| `filterButton` | `'Filter {column}'` | Nom du déclencheur de filtre (`{column}`) |\n| `filterValue` | `'Filter {column} value'` | Nom du champ / groupe de filtre (`{column}`) |\n| `filterClear` | `'Clear'` | Bouton Effacer du panneau de filtre |\n| `filterSelectPlaceholder` | `'Select'` | Déclencheur du filtre `select` (`filter.placeholder` l'emporte) |\n| `paginationLandmark` | `'Pagination'` | Nom du repère `nav` de la pagination |\n| `pageStatus` | `'Page {page} of {pageCount}'` | Indicateur de page |\n| `pageStatusUnknown` | `'Page {page}'` | Indicateur de page lorsque le nombre de pages vaut 0 |\n| `itemsRange` | `'Items {start}-{end} of {total}'` | Plage d'éléments |\n| `noItems` | `'0 items'` | Plage d'éléments sans ligne (`{total}`, toujours `0`) |\n| `firstPage` / `previousPage` / `nextPage` / `lastPage` | `'First page'` … | Boutons de pagination |\n| `pageButton` | `'Go to page {page}'` | Boutons de numéro de page |\n| `currentPageButton` | `'Page {page}, current page'` | Bouton de la page courante |\n| `rowsPerPage` | `'Rows per page'` | Sélecteur de taille de page |\n| `pageJumpInput` | `'Go to page'` | Champ de saut de page |\n| `pageJumpSubmit` | `'Go'` | Validation du saut de page (à traduire avec `pageJumpInput`) |\n| `selectAllRows` / `selectRow` | `'Select all rows'` / `'Select row'` | Contrôles de sélection |\n| `rowSelection` | `'Row selection'` | En-tête masqué de la colonne de sélection simple |\n| `expandRow` / `collapseRow` | `'Expand row'` / `'Collapse row'` | Bouton de dépliage |\n| `rowDetails` | `'Row details'` | En-tête masqué de la colonne de dépliage |\n| `resizeHandle` | `'Resize {column} column'` | Nom de la poignée de redimensionnement de colonne (`{column}`) |"
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "5dc888af8b6f": {
+      "source": "- Renders a native `<table>` / `<thead>` / `<tbody>` / `<th scope=\"col\">` /\n  `<td>`, so screen-reader table navigation, header association, and row/column\n  counts come for free.\n- Sortable headers are real `<button>`s (Enter / Space toggle sorting) and the\n  `<th>` carries `aria-sort` (`ascending` | `descending` | `none`).\n- Row selection composes Spar `Checkbox` (multiple) or `Radio` (single) with\n  accessible names; the select-all header checkbox is multiple-mode only.\n- Pagination is a labelled `navigation` region; the page-size control is a Spar\n  `Select` with an accessible name, and the nav buttons carry `aria-label`s.\n- The loading overlay surfaces the Spar `Spinner` (`role=\"status\"`) and the\n  table is marked `aria-busy` while `loading`.\n- Column resize handles follow the window-splitter pattern: a focusable\n  `role=\"separator\"` with `aria-orientation=\"vertical\"`, a `labels.resizeHandle`\n  name (`Resize <header> column`), and `aria-valuenow` / `aria-valuemin` /\n  `aria-valuemax` in px.",
+      "translation": "- Affiche des éléments natifs `<table>` / `<thead>` / `<tbody>` / `<th scope=\"col\">` /\n  `<td>` : la navigation dans les tableaux des lecteurs d'écran, l'association des en-têtes et le nombre de\n  lignes/colonnes sont donc disponibles d'office.\n- Les en-têtes triables sont de vrais `<button>` (Enter / Space basculent le tri) et le\n  `<th>` porte `aria-sort` (`ascending` | `descending` | `none`).\n- La sélection de lignes compose un `Checkbox` Spar (multiple) ou un `Radio` (simple) avec des\n  noms accessibles ; la case « tout sélectionner » de l'en-tête n'existe qu'en mode multiple.\n- La pagination est une région `navigation` étiquetée ; le contrôle de taille de page est un\n  `Select` Spar avec un nom accessible, et les boutons de navigation portent des `aria-label`.\n- La surcouche de chargement expose le `Spinner` Spar (`role=\"status\"`) et le\n  tableau est marqué `aria-busy` pendant `loading`.\n- Les poignées de redimensionnement des colonnes suivent le modèle du séparateur de fenêtre : un\n  `role=\"separator\"` focalisable avec `aria-orientation=\"vertical\"`, un nom `labels.resizeHandle`\n  (`Resize <header> column`), et `aria-valuenow` / `aria-valuemin` /\n  `aria-valuemax` en px."
+    },
+    "29204ed4f9b1": {
+      "source": "| Key                                 | Behavior                                                                                   |\n| ----------------------------------- | ------------------------------------------------------------------------------------------ |\n| <kbd>Tab</kbd>                      | Move between interactive controls in the table.                                            |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Toggle sorting on a focused sortable header.                                               |\n| <kbd>←</kbd> / <kbd>→</kbd>         | Narrow / widen the column of a focused resize handle by 10px (50px with <kbd>Shift</kbd>). |",
+      "translation": "| Touche | Comportement |\n| ----------------------------------- | ------------------------------------------------------------------------------------------ |\n| <kbd>Tab</kbd> | Se déplacer entre les contrôles interactifs du tableau. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Basculer le tri sur un en-tête triable focalisé. |\n| <kbd>←</kbd> / <kbd>→</kbd> | Rétrécir / élargir de 10px la colonne d'une poignée de redimensionnement focalisée (50px avec <kbd>Shift</kbd>). |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

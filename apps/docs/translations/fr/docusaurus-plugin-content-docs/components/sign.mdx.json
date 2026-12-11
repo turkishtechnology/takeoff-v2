@@ -1,0 +1,81 @@
+{
+  "source": "docs/components/sign.mdx",
+  "segments": {
+    "8b3d8d665a76": {
+      "source": "Sign",
+      "translation": "Sign"
+    },
+    "fa370dbb7421": {
+      "source": "A compact status icon in a coloured box — four statuses with default icons, twelve palette colours for your own icon, five appearances, seven sizes.",
+      "translation": "Une icône d'état compacte dans une boîte colorée : quatre états avec icônes par défaut, douze couleurs de palette pour votre propre icône, cinq apparences, sept tailles."
+    },
+    "4801680964e3": {
+      "source": "# Sign {#sign}",
+      "translation": "# Sign {#sign}"
+    },
+    "7ee046c1326d": {
+      "source": "`Sign` is a compact icon in a coloured box. It marks a status or a category next\nto text — in a list row, a card header, an alert or a result screen. It is pure\nmarkup with no state or keyboard handling.",
+      "translation": "`Sign` est une icône compacte dans une boîte colorée. Elle signale un état ou une catégorie à côté\nd'un texte : dans une ligne de liste, un en-tête de carte, une alerte ou un écran de résultat. Il s'agit de simple\nbalisage, sans état ni gestion du clavier."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "1b9c564d3a33": {
+      "source": "A status variant draws its own icon; for any other colour, pass the icon as\nchildren.",
+      "translation": "Une variante d'état affiche sa propre icône ; pour toute autre couleur, passez l'icône comme\nenfant."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "db55c2e16d60": {
+      "source": "## Statuses {#statuses}",
+      "translation": "## États {#statuses}"
+    },
+    "7a52a9d5e8dd": {
+      "source": "`info` (the default), `success`, `warning` and `danger` draw a default icon:\ninfo, check circle, warning triangle and alert circle. Children replace it.",
+      "translation": "`info` (par défaut), `success`, `warning` et `danger` affichent une icône par défaut :\ninfo, cercle avec coche, triangle d'avertissement et cercle d'alerte. Les enfants la remplacent."
+    },
+    "d5ef4f2aaf54": {
+      "source": "`appearance` picks the box: `filled` (the default) is a solid box with a light\nicon; `filledLight` a tinted box with a matching border; `outlinedLight` a light\nbox with a coloured border; `light` a light box with no border; `outlined` a\ntransparent box with a neutral border.",
+      "translation": "`appearance` choisit la boîte : `filled` (par défaut) est une boîte pleine avec une icône\nclaire ; `filledLight` une boîte teintée avec une bordure assortie ; `outlinedLight` une boîte\nclaire avec une bordure colorée ; `light` une boîte claire sans bordure ; `outlined` une\nboîte transparente avec une bordure neutre."
+    },
+    "511b8c8eacef": {
+      "source": "## Colours with your own icon {#colours-with-your-own-icon}",
+      "translation": "## Couleurs avec votre propre icône {#colours-with-your-own-icon}"
+    },
+    "e2fa994e1add": {
+      "source": "`primary`, `secondary`, `neutral`, `verified`, `purple`, `cyan`, `business`,\n`teal` and `black` have no default icon — pass one as children. Any `svg`, icon\ncomponent or `img` works; the box sizes it.",
+      "translation": "`primary`, `secondary`, `neutral`, `verified`, `purple`, `cyan`, `business`,\n`teal` et `black` n'ont pas d'icône par défaut : passez-en une comme enfant. N'importe quel `svg`, composant\nd'icône ou `img` convient ; la boîte le dimensionne."
+    },
+    "f4dae753f1f1": {
+      "source": "## On dark surfaces {#on-dark-surfaces}",
+      "translation": "## Sur des surfaces sombres {#on-dark-surfaces}"
+    },
+    "a225a94c790a": {
+      "source": "`white` is made for dark backgrounds and supports every appearance.\n`whiteOverlay` and `darkOverlay` are translucent boxes for photos and coloured\nsurfaces; they have a single look and ignore `appearance`.",
+      "translation": "`white` est conçu pour les arrière-plans sombres et prend en charge toutes les apparences.\n`whiteOverlay` et `darkOverlay` sont des boîtes translucides pour les photos et les surfaces\ncolorées ; elles n'ont qu'un seul aspect et ignorent `appearance`."
+    },
+    "354c362c396f": {
+      "source": "## Sizes and shape {#sizes-and-shape}",
+      "translation": "## Tailles et forme {#sizes-and-shape}"
+    },
+    "25a5e7c333c9": {
+      "source": "`size` runs from `xxsmall` (16px) through `xsmall` (20px), `small` (24px),\n`base` (32px, the default), `large` (40px) and `xlarge` (48px) to `xxlarge`\n(64px); the icon and the corner radius scale with it. `rounded` makes the box a\ncircle.",
+      "translation": "`size` va de `xxsmall` (16px) à `xxlarge` (64px), en passant par `xsmall` (20px), `small` (24px),\n`base` (32px, par défaut), `large` (40px) et `xlarge` (48px) ; l'icône et le rayon des coins\ns'adaptent en conséquence. `rounded` transforme la boîte en\ncercle."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "d242724f2bea": {
+      "source": "- A sign is decorative by default: it renders `aria-hidden=\"true\"`, because the\n  text beside it carries the meaning (the first row below).\n- When the sign itself carries information, give it an `aria-label` (or\n  `aria-labelledby`). It then renders `role=\"img\"` and is announced once with\n  that name (the second row).\n- The icon inside is always `aria-hidden`, so an icon's own title is never read\n  twice.\n- Colour alone should not carry the meaning: pair a status sign with text or a\n  label.",
+      "translation": "- Un sign est décoratif par défaut : il est rendu avec `aria-hidden=\"true\"`, car le texte situé à côté porte le sens (la première ligne ci-dessous).\n- Lorsque le sign lui-même porte une information, donnez-lui un `aria-label` (ou `aria-labelledby`). Il est alors rendu avec `role=\"img\"` et annoncé une fois sous ce nom (la deuxième ligne).\n- L'icône qu'il contient est toujours `aria-hidden`, de sorte que le titre propre d'une icône n'est jamais lu deux fois.\n- La couleur seule ne doit pas porter le sens : associez un sign d'état à un texte ou à un libellé."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

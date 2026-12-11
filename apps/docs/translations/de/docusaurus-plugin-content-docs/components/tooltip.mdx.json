@@ -1,0 +1,85 @@
+{
+  "source": "docs/components/tooltip.mdx",
+  "segments": {
+    "b8407e25a319": {
+      "source": "Tooltip",
+      "translation": "Tooltip"
+    },
+    "7e95baa4fdd8": {
+      "source": "A floating label that appears on hover or focus to provide contextual information. Built on Spar's headless Tooltip primitive.",
+      "translation": "Eine schwebende Beschriftung, die bei Hover oder Fokus erscheint und kontextbezogene Informationen liefert. Basiert auf dem Headless-Primitive Tooltip von Spar."
+    },
+    "b896bb1eac4a": {
+      "source": "# Tooltip {#tooltip}",
+      "translation": "# Tooltip {#tooltip}"
+    },
+    "3097d7d1f22b": {
+      "source": "`Tooltip` displays a floating label on hover or focus to provide brief\ncontextual information. It wraps the Spar headless Tooltip primitive and adds\nTakeoff visual vocabulary — variant, header, description, and arrow slots.",
+      "translation": "`Tooltip` zeigt bei Hover oder Fokus eine schwebende Beschriftung mit kurzen\nkontextbezogenen Informationen an. Es umschließt das Headless-Primitive Tooltip von Spar und ergänzt\ndas visuelle Vokabular von Takeoff – Variante, Kopfzeile, Beschreibung und Pfeil-Slots."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "59750068c7f2": {
+      "source": "To share delay configuration across a group of tooltips, wrap them in\n`Tooltip.Provider`:",
+      "translation": "Um die Verzögerungskonfiguration für eine Gruppe von Tooltips zu teilen, umschließen Sie sie mit\n`Tooltip.Provider`:"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varianten {#variants}"
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Platzierung {#placement}"
+    },
+    "d21226557c5a": {
+      "source": "## Header & Description {#header--description}",
+      "translation": "## Kopfzeile & Beschreibung {#header--description}"
+    },
+    "be4ba985929d": {
+      "source": "## Arrow {#arrow}",
+      "translation": "## Pfeil {#arrow}"
+    },
+    "8baedeb3a87e": {
+      "source": "Add `Tooltip.Arrow` as the last child of `Tooltip.Content` to point at the\ntrigger. The arrow is bordered by default — its two outer edges continue the\ncontent's outline in the variant's border color, and the neck stays open where\nit joins the bubble. This is matched automatically for every variant and\nplacement.",
+      "translation": "Fügen Sie `Tooltip.Arrow` als letztes Kind von `Tooltip.Content` hinzu, um auf den\nTrigger zu zeigen. Der Pfeil ist standardmäßig umrandet – seine beiden Außenkanten setzen die\nKontur des Inhalts in der Rahmenfarbe der Variante fort, und der Ansatz bleibt dort offen, wo\ner an die Blase anschließt. Dies wird für jede Variante und\nPlatzierung automatisch abgestimmt."
+    },
+    "a3dd68c84a77": {
+      "source": "Pass your own `children` to `Tooltip.Arrow` to replace the default shape (and\nits border). The default draws its border with the `.tk-arrow-border` layer and\nits fill with `.tk-arrow-fill` — target those classes to restyle it.",
+      "translation": "Übergeben Sie eigene `children` an `Tooltip.Arrow`, um die Standardform (und\nihren Rahmen) zu ersetzen. Die Standardform zeichnet ihren Rahmen mit der Ebene `.tk-arrow-border` und\nihre Füllung mit `.tk-arrow-fill` – sprechen Sie diese Klassen an, um sie umzugestalten."
+    },
+    "378851cf25c4": {
+      "source": "## Provider {#provider}",
+      "translation": "## Provider {#provider}"
+    },
+    "04926c0bf984": {
+      "source": "Wrap a group of tooltips in `Tooltip.Provider` to share `delayDuration` and a\n`skipDelayDuration` window — once one tooltip in the group has opened, moving to\na sibling within the skip window opens it instantly. Recommended for\ntoolbar-style clusters (WCAG 1.4.13).",
+      "translation": "Umschließen Sie eine Gruppe von Tooltips mit `Tooltip.Provider`, um `delayDuration` und ein\n`skipDelayDuration`-Zeitfenster zu teilen – sobald ein Tooltip der Gruppe geöffnet wurde, öffnet sich\nein benachbarter innerhalb des Zeitfensters sofort. Empfohlen für\nGruppen im Stil einer Werkzeugleiste (WCAG 1.4.13)."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Gesteuert {#controlled}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "84ee3d3310fb": {
+      "source": "- Trigger uses `aria-describedby` pointing to the content element.\n- Content has `role=\"tooltip\"`.\n- Tooltip respects `WCAG 1.4.13` — hoverable content remains visible while the\n  pointer is over it.\n- Escape key dismisses the tooltip and returns focus to the trigger.",
+      "translation": "- Der Trigger verwendet `aria-describedby`, das auf das Inhaltselement verweist.\n- Der Inhalt hat `role=\"tooltip\"`.\n- Tooltip berücksichtigt `WCAG 1.4.13` – Inhalte, über die der Zeiger fahren kann, bleiben sichtbar, solange sich\n  der Zeiger darüber befindet.\n- Die Escape-Taste schließt den Tooltip und gibt den Fokus an den Trigger zurück."
+    },
+    "4f26b6451ba2": {
+      "source": "| Key               | Behavior                                    |\n| ----------------- | ------------------------------------------- |\n| <kbd>Escape</kbd> | Dismiss the tooltip.                        |\n| <kbd>Tab</kbd>    | Focus trigger shows tooltip; blur hides it. |",
+      "translation": "| Taste               | Verhalten                                    |\n| ----------------- | ------------------------------------------- |\n| <kbd>Escape</kbd> | Schließt den Tooltip.                        |\n| <kbd>Tab</kbd>    | Fokus auf dem Trigger zeigt den Tooltip; Verlassen des Fokus blendet ihn aus. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

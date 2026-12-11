@@ -1,0 +1,85 @@
+{
+  "source": "docs/components/switch.mdx",
+  "segments": {
+    "3e44c920427e": {
+      "source": "Switch",
+      "translation": "Switch"
+    },
+    "64f2b626db73": {
+      "source": "Lets users turn a single setting on or off, especially for preferences, permissions, and form options.",
+      "translation": "يتيح للمستخدمين تشغيل إعداد واحد أو إيقافه، خاصةً للتفضيلات والأذونات وخيارات النماذج."
+    },
+    "f8ff296d63ce": {
+      "source": "# Switch {#switch}",
+      "translation": "# Switch {#switch}"
+    },
+    "684e29b5515a": {
+      "source": "`Switch` lets users turn a single setting on or off, especially for preferences,\npermissions, and form options. The root owns visual state (`size`, `variant`,\nplus inherited `invalid` / `disabled` / `required` / `optional` / `readOnly`),\n`Switch.Indicator` is the track + sliding thumb. Wrap `Switch` in a `Field` to\nattach a label, description, or error message — the field-level state cascades\ninto the switch automatically.",
+      "translation": "يتيح `Switch` للمستخدمين تشغيل إعداد واحد أو إيقافه، خاصةً للتفضيلات\nوالأذونات وخيارات النماذج. يمتلك الجذر الحالة المرئية (`size` و`variant`،\nإضافةً إلى `invalid` / `disabled` / `required` / `optional` / `readOnly` الموروثة)،\nو`Switch.Indicator` هو المسار مع المقبض المنزلق. غلّف `Switch` داخل `Field`\nلإرفاق تسمية أو وصف أو رسالة خطأ — إذ تنتقل الحالة على مستوى الحقل\nإلى المفتاح تلقائيًا."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "db7ae5694df9": {
+      "source": "## Using with `Field` {#using-with-field}",
+      "translation": "## الاستخدام مع `Field` {#using-with-field}"
+    },
+    "fa3396735cbf": {
+      "source": "`Field` is the generic ARIA wrapper. Setting `invalid`, `disabled`, `required`,\n`optional`, or `readOnly` on `Field` cascades into the nested `Switch`, and\n`Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\nswitch through shared IDs.",
+      "translation": "`Field` هو الغلاف العام لـ ARIA. ضبط `invalid` أو `disabled` أو `required`\nأو `optional` أو `readOnly` على `Field` ينتقل إلى `Switch` المتداخل، كما أن\n`Field.Label` و`Field.Description` و`Field.ErrorMessage` مرتبطة\nبالمفتاح عبر معرّفات مشتركة."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## الوضع المتحكَّم به {#controlled}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## المتغيرات {#variants}"
+    },
+    "61e29b6a588c": {
+      "source": "## Custom Indicator {#custom-indicator}",
+      "translation": "## مؤشر مخصص {#custom-indicator}"
+    },
+    "125856e71136": {
+      "source": "`Switch.Indicator` accepts function children that receive the current `checked`\n/ `disabled` / `readOnly` state, so you can render different content per state.\nPassing a `ReactNode` instead replaces the default `thumb` slot entirely — the\nconsumer becomes responsible for any `data-slot=\"thumb\"` wrapper they need for\ntheming.",
+      "translation": "يقبل `Switch.Indicator` عناصر أبناء على شكل دالة تتلقى الحالة الحالية `checked`\n/ `disabled` / `readOnly`، بحيث يمكنك عرض محتوى مختلف لكل حالة.\nأما تمرير `ReactNode` بدلًا من ذلك فيستبدل الموضع الافتراضي `thumb` بالكامل — ويصبح\nالمستهلك مسؤولًا عن أي غلاف `data-slot=\"thumb\"` يحتاجه\nلتطبيق السمات."
+    },
+    "8e8d5afe6978": {
+      "source": "## Render Prop {#render-prop}",
+      "translation": "## خاصية العرض (Render Prop) {#render-prop}"
+    },
+    "08c50ea5c5c5": {
+      "source": "## Form Submission {#form-submission}",
+      "translation": "## إرسال النموذج {#form-submission}"
+    },
+    "13cd385b04cb": {
+      "source": "When `name` is set, Spar renders a synchronized hidden checkbox input for native\nform submission.",
+      "translation": "عند ضبط `name`، يعرض Spar حقل إدخال checkbox مخفيًا ومتزامنًا لإرسال\nالنموذج الأصلي."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "af4b238f5d1c": {
+      "source": "- `Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\n  control via stable IDs derived from the `Field` root (`aria-labelledby`,\n  `aria-describedby`, `aria-invalid`).\n- `Switch` renders a focusable control with `role=\"switch\"` and reflects its\n  value through `aria-checked`.\n- When the switch has no visible label (for example a size sampler), pass\n  `aria-label` directly on `<Switch>`.\n- Disabled switches are removed from the tab order. Read-only switches remain\n  focusable and do not change value.\n- When `name` is provided, Spar renders a synchronized hidden checkbox input for\n  native form submission. `name` is the form field name, not the accessible\n  label.",
+      "translation": "- ترتبط `Field.Label` و`Field.Description` و`Field.ErrorMessage` بعنصر\n  التحكم عبر معرّفات ثابتة مشتقة من جذر `Field` (`aria-labelledby`،\n  `aria-describedby`، `aria-invalid`).\n- يعرض `Switch` عنصر تحكم قابلًا للتركيز مع `role=\"switch\"` ويعكس\n  قيمته عبر `aria-checked`.\n- عندما لا تكون للمفتاح تسمية مرئية (مثل عيّنة الأحجام)، مرّر\n  `aria-label` مباشرةً على `<Switch>`.\n- تُزال المفاتيح المعطّلة من ترتيب التنقل بالمفتاح Tab. أما المفاتيح للقراءة فقط فتبقى\n  قابلة للتركيز ولا تتغير قيمتها.\n- عند توفير `name`، يعرض Spar حقل إدخال checkbox مخفيًا ومتزامنًا\n  لإرسال النموذج الأصلي. `name` هو اسم حقل النموذج، وليس التسمية\n  القابلة للوصول."
+    },
+    "80b2d94f656d": {
+      "source": "| Key                                 | Behavior                            |\n| ----------------------------------- | ----------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Toggle the focused switch.          |\n| <kbd>Tab</kbd>                      | Move focus to the next tabbable UI. |",
+      "translation": "| المفتاح | السلوك |\n| ----------------------------------- | ----------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | تبديل حالة المفتاح الذي عليه التركيز. |\n| <kbd>Tab</kbd> | نقل التركيز إلى عنصر الواجهة التالي القابل للتنقل. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

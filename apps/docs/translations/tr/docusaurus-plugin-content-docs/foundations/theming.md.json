@@ -1,0 +1,101 @@
+{
+  "source": "docs/foundations/theming.md",
+  "segments": {
+    "d5017be14e0a": {
+      "source": "Theming & Tokens",
+      "translation": "Tema ve Token'lar"
+    },
+    "644a51ed203f": {
+      "source": "Configure Takeoff design tokens, color mode, locale, and shared component defaults.",
+      "translation": "Takeoff tasarım token'larını, renk modunu, yerel ayarı ve ortak komponent varsayılanlarını yapılandırın."
+    },
+    "5190047c935c": {
+      "source": "Theming & tokens",
+      "translation": "Tema ve token'lar"
+    },
+    "65efe756cf18": {
+      "source": "# Theming & Tokens {#theming--tokens}",
+      "translation": "# Tema ve Token'lar {#theming--tokens}"
+    },
+    "d02d411ec0f5": {
+      "source": "Takeoff Spar separates component behavior from visual tokens. React components\ncome from `@takeoff-ui/react-spar`; colors, typography, spacing, radii, and\ncomponent recipes come from `@takeoff-design/tokens`.",
+      "translation": "Takeoff Spar, komponent davranışını görsel token'lardan ayırır. React komponentleri\n`@takeoff-ui/react-spar` paketinden gelir; renkler, tipografi, boşluklar, köşe yarıçapları ve\nkomponent tarifleri ise `@takeoff-design/tokens` paketinden gelir."
+    },
+    "de3eb7446697": {
+      "source": "## Choose a token theme {#choose-a-token-theme}",
+      "translation": "## Bir token teması seçin {#choose-a-token-theme}"
+    },
+    "823a575ddc28": {
+      "source": "Import one theme stylesheet once, near your application entry. The default theme\nis the safest starting point:",
+      "translation": "Uygulamanızın giriş noktasının yakınında bir tema stil dosyasını bir kez içe aktarın.\nVarsayılan tema en güvenli başlangıç noktasıdır:"
+    },
+    "6f612a933e2a": {
+      "source": "The token package also publishes branded themes:",
+      "translation": "Token paketi markalı temalar da yayımlar:"
+    },
+    "9df82740a357": {
+      "source": "Use one complete theme bundle at a time. Each bundle defines the CSS custom\nproperties and component recipes consumed by the React wrappers.",
+      "translation": "Aynı anda tek bir eksiksiz tema paketi kullanın. Her paket, React sarmalayıcılarının\nkullandığı CSS özel özelliklerini ve komponent tariflerini tanımlar."
+    },
+    "c8cc1cafecde": {
+      "source": "## Set color mode {#set-color-mode}",
+      "translation": "## Renk modunu ayarlayın {#set-color-mode}"
+    },
+    "fd13e62dcdc7": {
+      "source": "`TakeoffSparProvider` accepts `colorMode=\"light\"` or `colorMode=\"dark\"`. It\nrenders no DOM element. Instead, it writes `data-theme` to\n`document.documentElement` so normal components and portal content share the\nsame theme.",
+      "translation": "`TakeoffSparProvider`, `colorMode=\"light\"` veya `colorMode=\"dark\"` kabul eder. Hiçbir\nDOM öğesi render etmez. Bunun yerine `data-theme` değerini `document.documentElement`\nüzerine yazar; böylece normal komponentler ve portal içeriği aynı temayı paylaşır."
+    },
+    "4ab7b9ca94d5": {
+      "source": "The provider also writes `lang` to the document element when `locale` is set:",
+      "translation": "Provider, `locale` ayarlandığında `lang` değerini de document öğesine yazar:"
+    },
+    "1e6cdad92672": {
+      "source": "Set `dir` to write the text direction to the document element. Portalled content\n(Dialog, Popover, Select) lives under `<html>`, so it inherits the direction\nfrom there. Leave `dir` out and the document's own direction is left alone. See\n[Right-to-left](./right-to-left.md) for what follows the direction.",
+      "translation": "Metin yönünü document öğesine yazmak için `dir` ayarlayın. Portal ile render edilen içerik\n(Dialog, Popover, Select) `<html>` altında yer aldığından yönü oradan devralır. `dir`\nbelirtilmezse document'ın kendi yönüne dokunulmaz. Yöne neyin uyduğu için\n[Sağdan sola (RTL)](./right-to-left.md) sayfasına bakın."
+    },
+    "a3f62b28b2db": {
+      "source": "For server-rendered applications, set the initial `data-theme`, `lang` and `dir`\non `<html>` before hydration. This avoids a light-theme flash while the provider\neffect starts.",
+      "translation": "Sunucu tarafında render edilen uygulamalarda, hydration öncesinde `<html>` üzerinde başlangıç\n`data-theme`, `lang` ve `dir` değerlerini ayarlayın. Bu, provider effect'i başlarken açık\ntemanın bir anlığına görünmesini önler."
+    },
+    "dff4b8b08b37": {
+      "source": "Only a provider with no provider ancestor writes to `<html>`. A nested\n`TakeoffSparProvider` scopes `colorMode`, `locale` and `components` for its own\nsubtree through context (what `useTheme` and `useComponentTheme` report), but\nthe document keeps the outer provider's attributes — so content portalled out of\na nested provider paints with the outer theme. The original attributes are\nrestored once every top-level provider has unmounted.",
+      "translation": "Yalnızca üstünde başka bir provider bulunmayan bir provider `<html>` öğesine yazar. İç içe bir\n`TakeoffSparProvider`, kendi alt ağacı için `colorMode`, `locale` ve `components` değerlerini\ncontext aracılığıyla kapsamlar (`useTheme` ve `useComponentTheme` bunu bildirir), ancak\ndocument dıştaki provider'ın özniteliklerini korur; bu nedenle iç içe bir provider'dan portal\nile dışarı render edilen içerik dıştaki temayla boyanır. Özgün öznitelikler, üst düzeydeki\ntüm provider'lar unmount edildiğinde geri yüklenir."
+    },
+    "2f5e2dac5454": {
+      "source": "## Override design tokens {#override-design-tokens}",
+      "translation": "## Tasarım token'larını geçersiz kılın {#override-design-tokens}"
+    },
+    "8df2187f1be9": {
+      "source": "Token values are CSS custom properties, so product-level overrides belong in\nglobal CSS. Keep overrides narrow and prefer semantic tokens over component\ninternals.",
+      "translation": "Token değerleri CSS özel özellikleridir; bu nedenle ürün düzeyindeki geçersiz kılmalar global\nCSS'e aittir. Geçersiz kılmaları dar kapsamlı tutun ve komponent iç yapıları yerine anlamsal\ntoken'ları tercih edin."
+    },
+    "4c5af845d03a": {
+      "source": "Inspect the selected theme's `variables.css` file when you need the complete\ntoken inventory. Component pages document the state and slot hooks that are\nstable for targeted styling.",
+      "translation": "Token envanterinin tamamına ihtiyaç duyduğunuzda seçili temanın `variables.css` dosyasını\ninceleyin. Komponent sayfaları, hedefli stil verme için kararlı olan durum ve yuva\nkancalarını belgeler."
+    },
+    "56be543ed982": {
+      "source": "## Set shared component defaults {#set-shared-component-defaults}",
+      "translation": "## Ortak komponent varsayılanlarını ayarlayın {#set-shared-component-defaults}"
+    },
+    "9937354ef81d": {
+      "source": "Use the provider's `components` map for application-wide defaults. Keys and\nprops are typed from the public component registry.",
+      "translation": "Uygulama genelindeki varsayılanlar için provider'ın `components` haritasını kullanın.\nAnahtarlar ve prop'lar, genel komponent kaydından türlendirilir."
+    },
+    "0d9c7f8603b9": {
+      "source": "Instance props override provider defaults. Canonical `tk-*` classes,\n`data-slot`, and component-owned state attributes remain in place.",
+      "translation": "Örnek (instance) prop'ları provider varsayılanlarını geçersiz kılar. Standart `tk-*` sınıfları,\n`data-slot` ve komponente ait durum öznitelikleri yerinde kalır."
+    },
+    "1acef6f76e30": {
+      "source": "## When the provider is optional {#when-the-provider-is-optional}",
+      "translation": "## Provider ne zaman isteğe bağlıdır {#when-the-provider-is-optional}"
+    },
+    "3d1177e66bf7": {
+      "source": "Components can render without `TakeoffSparProvider` and use their authored\ndefaults. Add the provider when the app needs coordinated color mode, locale, or\nshared component configuration.",
+      "translation": "Komponentler `TakeoffSparProvider` olmadan da render edilebilir ve kendi tanımlı\nvarsayılanlarını kullanır. Uygulamanın koordineli renk modu, yerel ayar veya ortak komponent\nyapılandırmasına ihtiyacı olduğunda provider'ı ekleyin."
+    },
+    "10f7bd42ea1d": {
+      "source": "Next: learn how compound parts and styling layers work in\n[Composition & styling](./composition-styling).",
+      "translation": "Sonraki adım: bileşik parçaların ve stil katmanlarının nasıl çalıştığını\n[Kompozisyon ve stil](./composition-styling) sayfasında öğrenin."
+    }
+  }
+}

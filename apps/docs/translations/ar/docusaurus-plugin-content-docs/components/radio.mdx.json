@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/radio.mdx",
+  "segments": {
+    "b11bf19e3f65": {
+      "source": "Radio",
+      "translation": "Radio"
+    },
+    "9564f868a565": {
+      "source": "Lets users choose a single option from a small, mutually exclusive set — ideal for fare classes, seat preferences, and other one-of-many decisions.",
+      "translation": "يتيح للمستخدمين اختيار خيار واحد من مجموعة صغيرة من الخيارات المتنافية؛ وهو مثالي لفئات الأجرة وتفضيلات المقاعد وغيرها من قرارات اختيار واحد من متعدد."
+    },
+    "11c6bacf6bbd": {
+      "source": "# Radio {#radio}",
+      "translation": "# Radio {#radio}"
+    },
+    "6addb352fc21": {
+      "source": "`Radio` lets users pick a single option from a small, mutually exclusive set.\nThe root owns the group state (`value`, `defaultValue`, `onChange`) and cascades\nvisual props (`size`, `position`, `invalid`) to every item.",
+      "translation": "يتيح `Radio` للمستخدمين اختيار خيار واحد من مجموعة صغيرة من الخيارات المتنافية.\nويملك العنصر الجذر حالة المجموعة (`value` و`defaultValue` و`onChange`) ويمرّر\nالخصائص (props) البصرية (`size` و`position` و`invalid`) إلى كل عنصر."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "155843eada05": {
+      "source": "## Layout {#layout}",
+      "translation": "## التخطيط {#layout}"
+    },
+    "b18cd12af89a": {
+      "source": "Switch the group to `orientation=\"horizontal\"` for inline choices, opt into\n`spread` to stretch items along the axis, or flip the indicator to the trailing\nedge with `position=\"right\"`. Per-item `position` overrides the group default.",
+      "translation": "بدّل المجموعة إلى `orientation=\"horizontal\"` للخيارات المضمّنة، أو فعّل\n`spread` لتمديد العناصر على امتداد المحور، أو انقل المؤشر إلى الحافة\nاللاحقة باستخدام `position=\"right\"`. وتتجاوز `position` الخاصة بكل عنصر القيمة الافتراضية للمجموعة."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## الوضع المتحكَّم به {#controlled}"
+    },
+    "76115549b469": {
+      "source": "## Disabled Item {#disabled-item}",
+      "translation": "## عنصر معطّل {#disabled-item}"
+    },
+    "290938a69d2f": {
+      "source": "## Invalid {#invalid}",
+      "translation": "## الحالة غير الصالحة {#invalid}"
+    },
+    "dc3b99544a64": {
+      "source": "## Item Render-Prop {#item-render-prop}",
+      "translation": "## خاصية العرض للعنصر {#item-render-prop}"
+    },
+    "610c4b4afbdb": {
+      "source": "`Radio.Item` accepts a function child that receives the per-item state from Spar\n(`isChecked`, `disabled`, `isFocused`, `select`), so each item can react to its\nown selection without reading context manually.",
+      "translation": "يقبل `Radio.Item` عنصرًا فرعيًا دالّيًا يتلقى حالة العنصر من Spar\n(`isChecked` و`disabled` و`isFocused` و`select`)، بحيث يمكن لكل عنصر التفاعل مع\nتحديده دون قراءة السياق يدويًا."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "8c1cafda4ed5": {
+      "source": "- The root renders `role=\"radiogroup\"`; each `Radio.Item` is a\n  `<span role=\"radio\">` wrapping a visually hidden `<input type=\"radio\">` so the\n  group participates in native form submission. (`<label>` allows no ARIA role,\n  so it is not the default — pass `as` for another element if you need one.)\n- Provide a group label via `aria-label` or `aria-labelledby`. `Radio.Label`\n  labels the individual item — compose helper text or richer markup directly\n  inside it.\n- `Radio.Indicator` is decorative (`aria-hidden`); the checked state is surfaced\n  to assistive tech via `aria-checked` on the item.",
+      "translation": "- يعرض العنصر الجذر `role=\"radiogroup\"`؛ وكل `Radio.Item` هو `<span role=\"radio\">` يغلّف `<input type=\"radio\">` مخفيًا بصريًا بحيث تشارك المجموعة في إرسال النماذج الأصلي. (لا يسمح `<label>` بأي دور ARIA، لذا فهو ليس الافتراضي؛ مرّر `as` لعنصر آخر إن احتجت إلى ذلك.)\n- وفّر تسمية للمجموعة عبر `aria-label` أو `aria-labelledby`. ويسمّي `Radio.Label` العنصر المفرد؛ ضع النص المساعد أو الترميز الأغنى داخله مباشرةً.\n- `Radio.Indicator` زخرفي (`aria-hidden`)؛ وتُعرض حالة التحديد للتقنيات المساعدة عبر `aria-checked` على العنصر."
+    },
+    "d5dd36145477": {
+      "source": "| Key                                 | Behavior                                                             |\n| ----------------------------------- | -------------------------------------------------------------------- |\n| <kbd>Tab</kbd>                      | Move focus into the group (lands on the checked item, or the first). |\n| <kbd>↓</kbd> / <kbd>→</kbd>         | Move focus to the next item and select it.                           |\n| <kbd>↑</kbd> / <kbd>←</kbd>         | Move focus to the previous item and select it.                       |\n| <kbd>Space</kbd> / <kbd>Enter</kbd> | Select the focused item.                                             |",
+      "translation": "| المفتاح                                 | السلوك                                                             |\n| ----------------------------------- | -------------------------------------------------------------------- |\n| <kbd>Tab</kbd>                      | نقل التركيز إلى المجموعة (يستقر على العنصر المحدد، أو الأول). |\n| <kbd>↓</kbd> / <kbd>→</kbd>         | نقل التركيز إلى العنصر التالي وتحديده.                           |\n| <kbd>↑</kbd> / <kbd>←</kbd>         | نقل التركيز إلى العنصر السابق وتحديده.                       |\n| <kbd>Space</kbd> / <kbd>Enter</kbd> | تحديد العنصر الذي عليه التركيز.                                             |"
+    },
+    "125a204d6322": {
+      "source": "Disabled items skip both pointer and keyboard activation, and the first enabled\nitem becomes the tab stop when the checked one is disabled. Set `selectOnFocus`\nto `false` if you want focus and selection to decouple, and `autoFocus` to move\nfocus into the group on mount. A `readOnly` group still moves focus with the\nkeyboard but never changes its value.",
+      "translation": "تتجاوز العناصر المعطّلة التفعيل بالمؤشر وبلوحة المفاتيح معًا، ويصبح أول عنصر\nمفعّل محطة Tab عندما يكون العنصر المحدد معطّلًا. اضبط `selectOnFocus`\nعلى `false` إذا أردت فصل التركيز عن التحديد، و`autoFocus` لنقل\nالتركيز إلى المجموعة عند التركيب. والمجموعة `readOnly` تظل تنقل التركيز بلوحة\nالمفاتيح لكنها لا تغيّر قيمتها أبدًا."
+    },
+    "16ca1ff1637b": {
+      "source": ":::info Consumer event handlers are composed with Spar's",
+      "translation": ":::info تُركَّب معالجات أحداث المستهلك مع معالجات Spar"
+    },
+    "d63c5d9297d7": {
+      "source": "A consumer `onKeyDown` / `onFocus` / `onBlur` on `Radio`, and `onClick` /\n`onKeyDown` / `onFocus` on `Radio.Item`, run _before_ the built-in handler and\ndo not replace it. Call `event.preventDefault()` inside your handler to veto the\nbuilt-in navigation or selection for that event.",
+      "translation": "تعمل معالجات المستهلك `onKeyDown` / `onFocus` / `onBlur` على `Radio`، و`onClick` /\n`onKeyDown` / `onFocus` على `Radio.Item`، _قبل_ المعالج المدمج\nولا تحل محله. استدعِ `event.preventDefault()` داخل معالجك لإلغاء\nالتنقل أو التحديد المدمج لذلك الحدث."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

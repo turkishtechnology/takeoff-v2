@@ -1,0 +1,165 @@
+{
+  "source": "headless/Components/Switch.mdx",
+  "segments": {
+    "3e44c920427e": {
+      "source": "Switch",
+      "translation": "Switch"
+    },
+    "cd86bf2fef60": {
+      "source": "Headless switch primitive for on/off settings with accessible ARIA semantics, form integration, Field context awareness, and controlled or uncontrolled state.",
+      "translation": "عنصر أساسي لمفتاح التبديل غير مرتبط بالواجهة (headless) لإعدادات التشغيل/الإيقاف، مع دلالات ARIA متاحة لتقنيات الوصول، والتكامل مع النماذج، والوعي بسياق Field، وحالة متحكَّم بها أو غير متحكَّم بها."
+    },
+    "f8ff296d63ce": {
+      "source": "# Switch {#switch}",
+      "translation": "# Switch {#switch}"
+    },
+    "4a1aeebec336": {
+      "source": "Headless switch primitive for creating accessible on/off settings. Renders a\nsingle focusable element with `role=\"switch\"`; you compose the visual\ntrack/thumb in your own DOM and combine it with `<Field>` for labels,\ndescriptions, and validation wiring.",
+      "translation": "عنصر أساسي لمفتاح التبديل غير مرتبط بالواجهة (headless) لإنشاء إعدادات تشغيل/إيقاف تدعم إمكانية الوصول. يعرض عنصرًا واحدًا قابلًا للتركيز بالدور `role=\"switch\"`؛ وتركّب أنت المسار/المقبض المرئي في DOM الخاص بك وتدمجه مع `<Field>` لربط التسميات والأوصاف والتحقق."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض حي {#live-demo}"
+    },
+    "28a2bd4dfa0c": {
+      "source": "`Switch` is a single polymorphic element (default `<button>`) that emits\n`data-state=\"checked|unchecked\"`. The visual track/thumb live in your DOM as\nordinary children, and `<Field>` provides the label/description wiring.",
+      "translation": "`Switch` عنصر واحد متعدد الأشكال (افتراضيًا `<button>`) يُصدر `data-state=\"checked|unchecked\"`. يوجد المسار/المقبض المرئي في DOM الخاص بك كعناصر أبناء عادية، ويوفر `<Field>` ربط التسمية/الوصف."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "b59c130bd3c4": {
+      "source": "- ✅ Single accessible control with `role=\"switch\"` and full ARIA wiring\n- ✅ Controlled (`checked`) and uncontrolled (`defaultChecked`) modes\n- ✅ Native form submission via hidden `input[type=\"checkbox\"]` (`name`,\n  `value`, `form`, `required`)\n- ✅ Inherits `disabled`, `readOnly`, `required`, and `invalid` from an ancestor\n  `<Field>`; direct props win\n- ✅ Render-prop children expose state for derived UI\n- ✅ Polymorphic via the `as` prop",
+      "translation": "- ✅ عنصر تحكم واحد يدعم إمكانية الوصول بالدور `role=\"switch\"` وربط ARIA كامل\n- ✅ وضعا التحكم (`checked`) وعدم التحكم (`defaultChecked`)\n- ✅ إرسال النموذج الأصلي عبر `input[type=\"checkbox\"]` مخفي (`name` و`value` و`form` و`required`)\n- ✅ يرث `disabled` و`readOnly` و`required` و`invalid` من `<Field>` سلف؛ والأولوية للخصائص المباشرة\n- ✅ تكشف العناصر الأبناء بنمط خصائص العرض الحالةَ لبناء واجهة مشتقة\n- ✅ متعدد الأشكال عبر الخاصية `as`"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "5a27ce42fd19": {
+      "source": "The Switch is a single interactive element. Compose surrounding layout, label,\nand description with `<Field>`; place the visual track and thumb inside the\nswitch as plain children so they can be styled freely.",
+      "translation": "Switch عنصر تفاعلي واحد. ركّب التخطيط المحيط والتسمية والوصف باستخدام `<Field>`؛ وضع المسار والمقبض المرئيين داخل المفتاح كعناصر أبناء عادية كي يمكن تنسيقهما بحرية."
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### الهيكل {#structure}"
+    },
+    "4b58b921320c": {
+      "source": "**Data flow:**",
+      "translation": "**تدفق البيانات:**"
+    },
+    "f54a079213b6": {
+      "source": "- `Switch` owns the controlled/uncontrolled checked state and toggles on click,\n  `Space`, and `Enter`.\n- When nested inside `<Field>`, `disabled`, `readOnly`, `required`, and\n  `invalid` are inherited automatically; props on `<Switch>` always take\n  precedence.\n- `aria-labelledby` and `aria-describedby` are wired to `Field.Label` and\n  `Field.Description` / `Field.ErrorMessage` when a Field ancestor is present.\n- When `name` is set, `Switch` renders a synchronized hidden\n  `input[type=\"checkbox\"]` for native form submission.",
+      "translation": "- يمتلك `Switch` حالة التحديد المتحكَّم بها/غير المتحكَّم بها ويبدّلها عند النقر و`Space` و`Enter`.\n- عند التداخل داخل `<Field>`، تُورَث `disabled` و`readOnly` و`required` و`invalid` تلقائيًا؛ وتكون الأولوية دائمًا للخصائص المعيّنة على `<Switch>`.\n- تُربط `aria-labelledby` و`aria-describedby` بـ `Field.Label` و`Field.Description` / `Field.ErrorMessage` عند وجود Field سلف.\n- عند تعيين `name`، يعرض `Switch` عنصر `input[type=\"checkbox\"]` مخفيًا متزامنًا لإرسال النموذج الأصلي."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## أمثلة برمجية {#code-examples}"
+    },
+    "36ce4cb5c57a": {
+      "source": "### Basic Usage {#basic-usage}",
+      "translation": "### الاستخدام الأساسي {#basic-usage}"
+    },
+    "a63a340e037a": {
+      "source": "### Controlled Switch {#controlled-switch}",
+      "translation": "### مفتاح تبديل متحكَّم به {#controlled-switch}"
+    },
+    "d925f9042f0e": {
+      "source": "### Uncontrolled Switch {#uncontrolled-switch}",
+      "translation": "### مفتاح تبديل غير متحكَّم به {#uncontrolled-switch}"
+    },
+    "9bc653aa241a": {
+      "source": "### Form Integration {#form-integration}",
+      "translation": "### التكامل مع النماذج {#form-integration}"
+    },
+    "e3bf4df38a62": {
+      "source": "Provide `name` and optional `value`. The hidden `input[type=\"checkbox\"]` is\nrendered automatically and submits alongside the rest of the form.",
+      "translation": "قدّم `name` و`value` الاختيارية. يُعرض `input[type=\"checkbox\"]` المخفي تلقائيًا ويُرسَل مع بقية النموذج."
+    },
+    "b4d18628781c": {
+      "source": "### Inheriting Field State {#inheriting-field-state}",
+      "translation": "### وراثة حالة Field {#inheriting-field-state}"
+    },
+    "579dd400ea15": {
+      "source": "When wrapped in `<Field>`, the Switch picks up `disabled`, `readOnly`,\n`required`, and `invalid` automatically.",
+      "translation": "عند تغليفه داخل `<Field>`، يلتقط Switch كلًّا من `disabled` و`readOnly` و`required` و`invalid` تلقائيًا."
+    },
+    "82f0e145f1a7": {
+      "source": "### Render-prop Children {#render-prop-children}",
+      "translation": "### عناصر أبناء بنمط خصائص العرض {#render-prop-children}"
+    },
+    "c55eb11547ba": {
+      "source": "Pass a function as children to derive UI from current state without subscribing\nexternally.",
+      "translation": "مرّر دالة كعناصر أبناء لاشتقاق الواجهة من الحالة الحالية دون اشتراك خارجي."
+    },
+    "b77dc8df27a8": {
+      "source": "### Custom Element {#custom-element}",
+      "translation": "### عنصر مخصص {#custom-element}"
+    },
+    "859903365918": {
+      "source": "When `as` is not a native button, `aria-disabled` is emitted instead of the\n`disabled` HTML attribute.",
+      "translation": "عندما لا يكون `as` زرًا أصليًا، تُصدَر `aria-disabled` بدلًا من سمة HTML `disabled`."
+    },
+    "8a6976a38782": {
+      "source": "### Fully Custom Anatomy with `useSwitch` {#fully-custom-anatomy-with-useswitch}",
+      "translation": "### بنية مخصصة بالكامل باستخدام `useSwitch` {#fully-custom-anatomy-with-useswitch}"
+    },
+    "56328c1a6a16": {
+      "source": "When you need a totally different DOM shape, use the low-level hook instead of\n`<Switch>`.",
+      "translation": "عندما تحتاج إلى شكل DOM مختلف تمامًا، استخدم الخطاف منخفض المستوى بدلًا من `<Switch>`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    },
+    "957402c4217a": {
+      "source": "### Switch {#switch-1}",
+      "translation": "### Switch {#switch-1}"
+    },
+    "b32e44eb857f": {
+      "source": "| Name              | Type                                                                 | Default     | Description                                                                      |\n| ----------------- | -------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------- |\n| `as?`             | `React.ElementType`                                                  | `\"button\"`  | Element or component to render as                                                |\n| `checked?`        | `boolean`                                                            | `undefined` | Controlled checked state                                                         |\n| `defaultChecked?` | `boolean`                                                            | `false`     | Initial checked state in uncontrolled mode                                       |\n| `onChange?`       | `(checked: boolean) => void`                                         | `undefined` | Called when checked state changes                                                |\n| `disabled?`       | `boolean`                                                            | inherited   | Prevents interaction; inherited from `<Field>` when omitted                      |\n| `readOnly?`       | `boolean`                                                            | inherited   | Keeps focus, blocks state changes; inherited from `<Field>`                      |\n| `required?`       | `boolean`                                                            | inherited   | Sets `aria-required` and hidden-input `required`; inherited from `<Field>`       |\n| `invalid?`        | `boolean`                                                            | inherited   | Sets `aria-invalid` and `data-invalid`; inherited from `<Field>`                 |\n| `name?`           | `string`                                                             | `undefined` | Hidden input name. When set, the hidden form input is rendered                   |\n| `value?`          | `string`                                                             | `\"on\"`      | Hidden input value when checked                                                  |\n| `form?`           | `string`                                                             | `undefined` | Associates the hidden input with an external form id                             |\n| `autoFocus?`      | `boolean`                                                            | `false`     | Focuses the control on mount                                                     |\n| `id?`             | `string`                                                             | generated   | Overrides the control id; ignored when inside `<Field>` (the field's id is used) |\n| `children?`       | `React.ReactNode \\| ((state: SwitchRenderProps) => React.ReactNode)` | `undefined` | Visual content (track/thumb) or render-prop function                             |\n| `...props`        | `ComponentPropsWithRef<\"button\">`                                    | `-`         | Other native props for the polymorphic element                                   |",
+      "translation": "| الاسم              | النوع                                                                 | القيمة الافتراضية     | الوصف                                                                      |\n| ----------------- | -------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------- |\n| `as?`             | `React.ElementType`                                                  | `\"button\"`  | العنصر أو المكوّن المراد العرض بصفته                                                |\n| `checked?`        | `boolean`                                                            | `undefined` | حالة التحديد المتحكَّم بها                                                         |\n| `defaultChecked?` | `boolean`                                                            | `false`     | حالة التحديد الأولية في الوضع غير المتحكَّم به                                       |\n| `onChange?`       | `(checked: boolean) => void`                                         | `undefined` | تُستدعى عند تغيّر حالة التحديد                                                |\n| `disabled?`       | `boolean`                                                            | موروثة   | يمنع التفاعل؛ ويُورَث من `<Field>` عند حذفه                      |\n| `readOnly?`       | `boolean`                                                            | موروثة   | يُبقي التركيز ويمنع تغييرات الحالة؛ ويُورَث من `<Field>`                      |\n| `required?`       | `boolean`                                                            | موروثة   | يعيّن `aria-required` و`required` لحقل الإدخال المخفي؛ ويُورَث من `<Field>`       |\n| `invalid?`        | `boolean`                                                            | موروثة   | يعيّن `aria-invalid` و`data-invalid`؛ ويُورَث من `<Field>`                 |\n| `name?`           | `string`                                                             | `undefined` | اسم حقل الإدخال المخفي. عند تعيينه، يُعرض حقل الإدخال المخفي للنموذج                   |\n| `value?`          | `string`                                                             | `\"on\"`      | قيمة حقل الإدخال المخفي عند التحديد                                                  |\n| `form?`           | `string`                                                             | `undefined` | يربط حقل الإدخال المخفي بمعرّف نموذج خارجي                             |\n| `autoFocus?`      | `boolean`                                                            | `false`     | يركّز على عنصر التحكم عند التركيب                                                     |\n| `id?`             | `string`                                                             | مُولَّد   | يتجاوز معرّف عنصر التحكم؛ ويُتجاهل داخل `<Field>` (إذ يُستخدم معرّف الحقل) |\n| `children?`       | `React.ReactNode \\| ((state: SwitchRenderProps) => React.ReactNode)` | `undefined` | المحتوى المرئي (المسار/المقبض) أو دالة خصائص العرض                             |\n| `...props`        | `ComponentPropsWithRef<\"button\">`                                    | `-`         | الخصائص الأصلية الأخرى للعنصر متعدد الأشكال                                   |"
+    },
+    "2786dd99e64a": {
+      "source": "### SwitchRenderProps {#switchrenderprops}",
+      "translation": "### SwitchRenderProps {#switchrenderprops}"
+    },
+    "917a617390c0": {
+      "source": "| Property     | Type                         | Description                                        |\n| ------------ | ---------------------------- | -------------------------------------------------- |\n| `checked`    | `boolean`                    | Whether the switch is currently checked            |\n| `setChecked` | `(checked: boolean) => void` | Function to programmatically set the checked state |\n| `disabled`   | `boolean`                    | Resolved disabled state                            |\n| `readOnly`   | `boolean`                    | Resolved read-only state                           |\n| `required`   | `boolean`                    | Resolved required state                            |\n| `invalid`    | `boolean`                    | Resolved invalid state                             |\n| `isFocused`  | `boolean`                    | Whether the switch currently has focus             |\n| `isHovered`  | `boolean`                    | Whether the switch is being hovered                |\n| `isPressed`  | `boolean`                    | Whether the switch is being pressed                |",
+      "translation": "| الخاصية     | النوع                         | الوصف                                        |\n| ------------ | ---------------------------- | -------------------------------------------------- |\n| `checked`    | `boolean`                    | ما إذا كان المفتاح محددًا حاليًا            |\n| `setChecked` | `(checked: boolean) => void` | دالة لتعيين حالة التحديد برمجيًا |\n| `disabled`   | `boolean`                    | حالة التعطيل المحسومة                            |\n| `readOnly`   | `boolean`                    | حالة القراءة فقط المحسومة                           |\n| `required`   | `boolean`                    | حالة الإلزام المحسومة                            |\n| `invalid`    | `boolean`                    | حالة عدم الصلاحية المحسومة                             |\n| `isFocused`  | `boolean`                    | ما إذا كان المفتاح عليه التركيز حاليًا             |\n| `isHovered`  | `boolean`                    | ما إذا كان المؤشر فوق المفتاح                |\n| `isPressed`  | `boolean`                    | ما إذا كان المفتاح مضغوطًا                |"
+    },
+    "e0e90be92ca9": {
+      "source": "## HTML Attributes {#html-attributes}",
+      "translation": "## سمات HTML {#html-attributes}"
+    },
+    "d9dd14c396cc": {
+      "source": "| Attribute          | Value                      | Purpose                                       |\n| ------------------ | -------------------------- | --------------------------------------------- |\n| `role`             | `\"switch\"`                 | Applies switch semantics                      |\n| `aria-checked`     | `boolean`                  | Reflects checked state                        |\n| `aria-labelledby`  | `string`                   | Wired to `Field.Label` when inside `<Field>`  |\n| `aria-describedby` | `string`                   | Wired to `Field.Description` / `ErrorMessage` |\n| `aria-readonly`    | `true`                     | Present when read-only                        |\n| `aria-required`    | `true`                     | Present when required                         |\n| `aria-invalid`     | `true`                     | Present when invalid                          |\n| `data-switch`      | `\"\"`                       | Marker attribute                              |\n| `data-state`       | `\"checked\" \\| \"unchecked\"` | Checked state token                           |\n| `data-checked`     | `\"\"`                       | Present when checked                          |\n| `data-disabled`    | `\"\"`                       | Present when disabled                         |\n| `data-readonly`    | `\"\"`                       | Present when read-only                        |\n| `data-required`    | `\"\"`                       | Present when required                         |\n| `data-invalid`     | `\"\"`                       | Present when invalid                          |\n| `data-focus`       | `\"\"`                       | Present while focused                         |\n| `data-hover`       | `\"\"`                       | Present while hovered                         |\n| `data-active`      | `\"\"`                       | Present while pressed                         |",
+      "translation": "| السمة          | القيمة                      | الغرض                                       |\n| ------------------ | -------------------------- | --------------------------------------------- |\n| `role`             | `\"switch\"`                 | يطبّق دلالات مفتاح التبديل                      |\n| `aria-checked`     | `boolean`                  | يعكس حالة التحديد                        |\n| `aria-labelledby`  | `string`                   | مربوطة بـ `Field.Label` داخل `<Field>`  |\n| `aria-describedby` | `string`                   | مربوطة بـ `Field.Description` / `ErrorMessage` |\n| `aria-readonly`    | `true`                     | موجودة عند القراءة فقط                        |\n| `aria-required`    | `true`                     | موجودة عند الإلزام                         |\n| `aria-invalid`     | `true`                     | موجودة عند عدم الصلاحية                          |\n| `data-switch`      | `\"\"`                       | سمة تمييز                              |\n| `data-state`       | `\"checked\" \\| \"unchecked\"` | رمز حالة التحديد                           |\n| `data-checked`     | `\"\"`                       | موجودة عند التحديد                          |\n| `data-disabled`    | `\"\"`                       | موجودة عند التعطيل                         |\n| `data-readonly`    | `\"\"`                       | موجودة عند القراءة فقط                        |\n| `data-required`    | `\"\"`                       | موجودة عند الإلزام                         |\n| `data-invalid`     | `\"\"`                       | موجودة عند عدم الصلاحية                          |\n| `data-focus`       | `\"\"`                       | موجودة أثناء التركيز                         |\n| `data-hover`       | `\"\"`                       | موجودة أثناء التمرير فوقه                         |\n| `data-active`      | `\"\"`                       | موجودة أثناء الضغط                         |"
+    },
+    "ce14e44b1ba3": {
+      "source": "## Hidden Input {#hidden-input}",
+      "translation": "## حقل الإدخال المخفي {#hidden-input}"
+    },
+    "424eebdac59a": {
+      "source": "`Switch` renders a hidden `input[type=\"checkbox\"]` only when `name` is provided.",
+      "translation": "لا يعرض `Switch` عنصر `input[type=\"checkbox\"]` مخفيًا إلا عند تقديم `name`."
+    },
+    "e04c0df4bae9": {
+      "source": "| Attribute     | Value        | Purpose                                  |\n| ------------- | ------------ | ---------------------------------------- |\n| `type`        | `\"checkbox\"` | Enables native form submission semantics |\n| `name`        | `string`     | Form field name                          |\n| `value`       | `string`     | Submitted value when checked             |\n| `form`        | `string`     | Associates input to external form id     |\n| `required`    | `boolean`    | Participates in native form validation   |\n| `checked`     | `boolean`    | Mirrors switch checked state             |\n| `disabled`    | `boolean`    | Mirrors disabled state                   |\n| `tabIndex`    | `-1`         | Keeps hidden input out of tab sequence   |\n| `aria-hidden` | `true`       | Hides input from assistive tech tree     |",
+      "translation": "| السمة     | القيمة        | الغرض                                  |\n| ------------- | ------------ | ---------------------------------------- |\n| `type`        | `\"checkbox\"` | يفعّل دلالات إرسال النموذج الأصلية |\n| `name`        | `string`     | اسم حقل النموذج                          |\n| `value`       | `string`     | القيمة المرسلة عند التحديد             |\n| `form`        | `string`     | يربط حقل الإدخال بمعرّف نموذج خارجي     |\n| `required`    | `boolean`    | يشارك في التحقق الأصلي من النموذج   |\n| `checked`     | `boolean`    | يعكس حالة تحديد المفتاح             |\n| `disabled`    | `boolean`    | يعكس حالة التعطيل                   |\n| `tabIndex`    | `-1`         | يُبقي حقل الإدخال المخفي خارج تسلسل التنقل   |\n| `aria-hidden` | `true`       | يُخفي حقل الإدخال عن شجرة التقنيات المساعدة     |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## تفاعلات لوحة المفاتيح {#keyboard-interactions}"
+    },
+    "2e7b08cbddb5": {
+      "source": "| Key           | Action                | Notes                                                   |\n| ------------- | --------------------- | ------------------------------------------------------- |\n| `Tab`         | Moves focus to switch | Skipped when `disabled` is `true`                       |\n| `Shift + Tab` | Moves focus backward  | Standard reverse tab navigation                         |\n| `Space`       | Toggles checked state | No state change when `disabled` or `readOnly` is `true` |\n| `Enter`       | Toggles checked state | No state change when `disabled` or `readOnly` is `true` |",
+      "translation": "| المفتاح           | الإجراء                | ملاحظات                                                   |\n| ------------- | --------------------- | ------------------------------------------------------- |\n| `Tab`         | ينقل التركيز إلى المفتاح | يُتخطى عندما تكون `disabled` مساوية لـ `true`                       |\n| `Shift + Tab` | ينقل التركيز إلى الخلف  | التنقل العكسي القياسي بمفتاح Tab                         |\n| `Space`       | يبدّل حالة التحديد | لا تتغير الحالة عندما تكون `disabled` أو `readOnly` مساوية لـ `true` |\n| `Enter`       | يبدّل حالة التحديد | لا تتغير الحالة عندما تكون `disabled` أو `readOnly` مساوية لـ `true` |"
+    }
+  }
+}

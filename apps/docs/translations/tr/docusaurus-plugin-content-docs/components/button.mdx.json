@@ -1,0 +1,73 @@
+{
+  "source": "docs/components/button.mdx",
+  "segments": {
+    "794145f030ff": {
+      "source": "Button",
+      "translation": "Button"
+    },
+    "c60390d79e42": {
+      "source": "A clickable element that triggers an action. Supports loading, toggle, and icon slots.",
+      "translation": "Bir eylemi tetikleyen tıklanabilir öğe. Yükleme, toggle ve ikon slotlarını destekler."
+    },
+    "bed6d8af5fb7": {
+      "source": "# Button {#button}",
+      "translation": "# Button {#button}"
+    },
+    "a5d99b8ebe1e": {
+      "source": "`Button` triggers an action when clicked. It wraps the Spar headless button\nprimitive and adds Takeoff visual vocabulary — variant, size, loading state, and\nicon slots.",
+      "translation": "`Button`, tıklandığında bir eylemi tetikler. Spar headless button\nprimitive'ini sarmalar ve Takeoff görsel dilini ekler: varyant, boyut, yükleme durumu ve\nikon slotları."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varyantlar {#variants}"
+    },
+    "3400fccc5f66": {
+      "source": "## Appearance {#appearance}",
+      "translation": "## Görünüm {#appearance}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "df654efded49": {
+      "source": "## Loading {#loading}",
+      "translation": "## Yükleme {#loading}"
+    },
+    "b473f3999658": {
+      "source": "## Disabled {#disabled}",
+      "translation": "## Devre Dışı {#disabled}"
+    },
+    "5a0229875384": {
+      "source": "## Toggle {#toggle}",
+      "translation": "## Toggle {#toggle}"
+    },
+    "dc62be0f487a": {
+      "source": "## Icons {#icons}",
+      "translation": "## İkonlar {#icons}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "6a0df9d376f1": {
+      "source": "- Renders a native `<button>` element by default with correct `type=\"button\"`.\n- `loading` surfaces `aria-busy=\"true\"` and `aria-live=\"polite\"` for screen\n  readers.\n- Toggle mode exposes `aria-pressed` reflecting the current state.\n- Disabled buttons set `tabIndex={-1}` and the native `disabled` attribute.",
+      "translation": "- Varsayılan olarak doğru `type=\"button\"` değerine sahip yerel bir `<button>` öğesi render eder.\n- `loading`, ekran okuyucular için `aria-busy=\"true\"` ve `aria-live=\"polite\"`\n  sunar.\n- Toggle modu, geçerli durumu yansıtan `aria-pressed` özniteliğini sunar.\n- Devre dışı button'lar `tabIndex={-1}` ve yerel `disabled` özniteliğini ayarlar."
+    },
+    "f6168f170e9d": {
+      "source": "| Key                                 | Behavior                   |\n| ----------------------------------- | -------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the button.       |\n| <kbd>Tab</kbd>                      | Move focus to/from button. |",
+      "translation": "| Tuş | Davranış |\n| ----------------------------------- | -------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Button'u etkinleştirir. |\n| <kbd>Tab</kbd> | Odağı button'a taşır / button'dan uzaklaştırır. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

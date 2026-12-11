@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/progress.mdx",
+  "segments": {
+    "1b90271d66cf": {
+      "source": "Progress",
+      "translation": "Progress"
+    },
+    "15465b05473c": {
+      "source": "Shows how far a task has advanced as a linear bar or a circular ring, with color variants and a disabled state.",
+      "translation": "يُظهر مدى تقدّم مهمة ما على هيئة شريط خطي أو حلقة دائرية، مع متغيرات لونية وحالة معطّلة."
+    },
+    "521f86d20266": {
+      "source": "# Progress {#progress}",
+      "translation": "# Progress {#progress}"
+    },
+    "bdaca0501bd8": {
+      "source": "`Progress` shows how far a task has advanced as a horizontal bar (`'linear'`) or\na ring (`'circular'`). The anatomy is the same for both appearances: the root is\nthe wrapper and accessibility owner, `Progress.Track` is the rail (the linear\nrail bar, or the ring svg drawing the rail circle), `Progress.Indicator` is the\nfilled portion, and `Progress.Value` composes decorative value or status text —\nin flow next to the linear track, centered inside the circular ring.",
+      "translation": "يُظهر `Progress` مدى تقدّم مهمة ما على هيئة شريط أفقي (`'linear'`) أو حلقة (`'circular'`). البنية واحدة في كلا المظهرين: العنصر الجذري هو الغلاف والمسؤول عن إمكانية الوصول، و`Progress.Track` هو المسار (شريط المسار الخطي، أو عنصر svg الحلقي الذي يرسم دائرة المسار)، و`Progress.Indicator` هو الجزء المملوء، و`Progress.Value` يركّب نص القيمة أو الحالة الزخرفي — ضمن التدفق بجوار المسار الخطي، وفي المنتصف داخل الحلقة الدائرية."
+    },
+    "15d2367f05b9": {
+      "source": "Set `indeterminate` while the work's extent is unknown — the indicator loops a\nsweep animation instead of a fill. For standalone loading states with no\nprogress semantics, a [`Spinner`](/docs/components/spinner) is still the right\ncomponent.",
+      "translation": "عيّن `indeterminate` ما دام حجم العمل غير معروف — إذ يكرر المؤشر حركة مسح بدلًا من الملء. أما لحالات التحميل المستقلة التي لا تحمل دلالات التقدّم، فيبقى [`Spinner`](/docs/components/spinner) هو المكوّن المناسب."
+    },
+    "ba3e303a0dc3": {
+      "source": "The root carries `role=\"progressbar\"` with the full `aria-valuemin` /\n`aria-valuemax` / `aria-valuenow` surface, so assistive technology announces the\nvalue without extra wiring. Compose it inside a\n[`Field`](/docs/components/input#using-with-field) with `Field.Label` for a\nvisible label — the accessible name and the field's disabled state wire up\nautomatically.",
+      "translation": "يحمل العنصر الجذري `role=\"progressbar\"` مع مجموعة السمات الكاملة `aria-valuemin` / `aria-valuemax` / `aria-valuenow`، لذا تُعلن التقنيات المساعدة القيمة دون ربط إضافي. ركّبه داخل [`Field`](/docs/components/input#using-with-field) مع `Field.Label` للحصول على تسمية مرئية — إذ يُربط الاسم المتاح لتقنيات الوصول وحالة التعطيل الخاصة بالحقل تلقائيًا."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## المتغيرات {#variants}"
+    },
+    "e30d4684ca7a": {
+      "source": "`variant` recolors the filled portion of the track.",
+      "translation": "يعيد `variant` تلوين الجزء المملوء من المسار."
+    },
+    "285462841ed5": {
+      "source": "## Circular {#circular}",
+      "translation": "## الشكل الدائري {#circular}"
+    },
+    "89034e180779": {
+      "source": "`appearance=\"circular\"` renders `Progress.Track` as the ring svg — it draws the\nrail circle and hosts the arc indicator. `Progress.Value` composes value or\nstatus text centered inside the ring — it is decorative (`aria-hidden`), so keep\nthe accessible name on the root via `aria-label` or a `Field.Label`.",
+      "translation": "يعرض `appearance=\"circular\"` المكوّن `Progress.Track` على هيئة عنصر svg حلقي — يرسم دائرة المسار ويحتضن مؤشر القوس. ويركّب `Progress.Value` نص القيمة أو الحالة في منتصف الحلقة — وهو زخرفي (`aria-hidden`)، لذا أبقِ الاسم المتاح لتقنيات الوصول على العنصر الجذري عبر `aria-label` أو `Field.Label`."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "b553c149ee2b": {
+      "source": "`size` scales the linear track height and the composed linear `Progress.Value`\ntypography, plus the circular ring diameter. Circular sizes are `64px`, `96px`,\nand `128px` for `small`, `base`, and `large` — the centered `Progress.Value`\ntypography scales with the ring automatically.",
+      "translation": "يغيّر `size` ارتفاع المسار الخطي وخطوط `Progress.Value` الخطي المركّب، إضافةً إلى قطر الحلقة الدائرية. أحجام الشكل الدائري هي `64px` و`96px` و`128px` للقيم `small` و`base` و`large` — وتتغير خطوط `Progress.Value` المتوسط مع الحلقة تلقائيًا."
+    },
+    "7907c4a47246": {
+      "source": "## Indeterminate {#indeterminate}",
+      "translation": "## الحالة غير المحددة {#indeterminate}"
+    },
+    "34613043019d": {
+      "source": "Set `indeterminate` when the work's extent is unknown — the indicator loops a\nsweep animation, the root drops `aria-valuenow`, and `data-indeterminate` is\nemitted for styling hooks. It takes precedence over `value`.",
+      "translation": "عيّن `indeterminate` عندما يكون حجم العمل غير معروف — إذ يكرر المؤشر حركة مسح، ويُسقط العنصر الجذري `aria-valuenow`، ويُصدَر `data-indeterminate` كخطافات للتنسيق. وتكون له الأولوية على `value`."
+    },
+    "b473f3999658": {
+      "source": "## Disabled {#disabled}",
+      "translation": "## الحالة المعطّلة {#disabled}"
+    },
+    "601a5c92efb8": {
+      "source": "`disabled` mutes the fill and sets `aria-disabled`. Inside a disabled `Field`\nthe state is inherited, so the label and the filled portion gray out together.",
+      "translation": "يُخفّت `disabled` الجزء المملوء ويعيّن `aria-disabled`. وداخل `Field` معطّل تُورَث الحالة، فيتحول كل من التسمية والجزء المملوء إلى اللون الرمادي معًا."
+    },
+    "b904ad3905b8": {
+      "source": "## Block / Inline {#block--inline}",
+      "translation": "## الكتلي / المضمّن {#block--inline}"
+    },
+    "0bebf5338cdd": {
+      "source": "Linear progress can be composed as a block pattern with the percentage below the\nbar, or as an inline pattern with the percentage beside the bar. The linear root\nstacks `Progress.Track` and `Progress.Value` with the design's sign gap; for the\ninline pattern flip the root to a row layout with an inline `style` (the\nrecipe's layout styles take precedence over utility classes).",
+      "translation": "يمكن تركيب شريط التقدّم الخطي كنمط كتلي مع النسبة المئوية أسفل الشريط، أو كنمط مضمّن مع النسبة المئوية بجوار الشريط. يكدّس العنصر الجذري الخطي `Progress.Track` و`Progress.Value` مع الفجوة المحددة في التصميم؛ وللنمط المضمّن حوّل العنصر الجذري إلى تخطيط صفّي عبر `style` مضمّن (إذ تكون الأولوية لأنماط التخطيط في الوصفة على أصناف الأدوات المساعدة)."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "af1677b23993": {
+      "source": "- The root exposes `role=\"progressbar\"` with `aria-valuemin`, `aria-valuemax`,\n  and the clamped `aria-valuenow`. When indeterminate, `aria-valuenow` is\n  omitted so assistive technology announces a busy progressbar instead of a\n  bogus percentage.\n- Composing inside a `Field` with `Field.Label` wires `aria-labelledby` to the\n  label automatically. Outside a `Field`, pass `aria-label` or\n  `aria-labelledby`; without either, the root falls back to a default\n  `aria-label`.\n- Pass `aria-valuetext` when the raw number reads poorly — e.g.\n  `aria-valuetext=\"3 of 10 steps\"` — and assistive technology announces the\n  formatted text instead of the percentage.\n- The rendered track, indicator, and `Progress.Value` are decorative and hidden\n  from assistive technology — the value is announced through `aria-valuenow`.\n- Motion respects `prefers-reduced-motion`: the determinate fill transition is\n  dropped entirely, and the indeterminate sweep slows down (it still conveys\n  \"working\", the same policy as `Spinner`).",
+      "translation": "- يكشف العنصر الجذري `role=\"progressbar\"` مع `aria-valuemin` و`aria-valuemax` و`aria-valuenow` المقيّدة ضمن النطاق. وفي الحالة غير المحددة تُحذف `aria-valuenow` كي تُعلن التقنيات المساعدة شريط تقدّم مشغولًا بدلًا من نسبة مئوية زائفة.\n- يؤدي التركيب داخل `Field` مع `Field.Label` إلى ربط `aria-labelledby` بالتسمية تلقائيًا. وخارج `Field`، مرّر `aria-label` أو `aria-labelledby`؛ ومن دون أيٍّ منهما يستخدم العنصر الجذري `aria-label` افتراضية.\n- مرّر `aria-valuetext` عندما يكون الرقم الخام غير مفهوم عند قراءته — مثل `aria-valuetext=\"3 of 10 steps\"` — فتُعلن التقنيات المساعدة النص المنسّق بدلًا من النسبة المئوية.\n- المسار والمؤشر و`Progress.Value` المعروضة زخرفية ومخفية عن التقنيات المساعدة — إذ تُعلَن القيمة عبر `aria-valuenow`.\n- تحترم الحركة `prefers-reduced-motion`: يُلغى انتقال الملء في الحالة المحددة كليًا، ويتباطأ المسح في الحالة غير المحددة (إذ يظل ينقل معنى \"جارٍ العمل\"، وهي السياسة نفسها المتبعة في `Spinner`)."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

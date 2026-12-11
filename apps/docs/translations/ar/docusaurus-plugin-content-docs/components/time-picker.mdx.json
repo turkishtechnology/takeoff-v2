@@ -1,0 +1,133 @@
+{
+  "source": "docs/components/time-picker.mdx",
+  "segments": {
+    "3d30051e7343": {
+      "source": "TimePicker",
+      "translation": "TimePicker"
+    },
+    "98fe30059671": {
+      "source": "An inline panel for picking a time of day, as spinning unit columns or as a dial with two number fields. Full keyboard control, step and bound support, and a composable header and footer.",
+      "translation": "لوحة مضمّنة لاختيار وقت من اليوم، على هيئة أعمدة وحدات دوّارة أو قرص مع حقلين رقميين. تحكم كامل بلوحة المفاتيح، ودعم للخطوات والحدود، ورأس وتذييل قابلان للتركيب."
+    },
+    "67c77a60c962": {
+      "source": "`TimePicker` picks a time of day inline, as a `Date`. Two bodies pick the same\nvalue: `columns` stacks each unit as a spinning column, `dial` pairs two number\nfields with a clock face.",
+      "translation": "يختار `TimePicker` وقتًا من اليوم بشكل مضمّن، على هيئة `Date`. هناك متنان يختاران القيمة نفسها: `columns` يكدّس كل وحدة كعمود دوّار، و`dial` يقرن حقلين رقميين بوجه ساعة."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "e571a39b9283": {
+      "source": "`TimePicker.Body` is the picking surface; the root is chrome-free, so a bare\nbody drops into a `Popover.Content`. Add the opt-in `tk-timepicker-panel` class\nfor a standalone panel. Inside a `Field` it inherits the label and the\n`disabled` / `readOnly` / `invalid` / `required` state.",
+      "translation": "`TimePicker.Body` هو سطح الاختيار؛ أما العنصر الجذري فخالٍ من الإطار المرئي، لذا يمكن وضع المتن وحده داخل `Popover.Content`. أضف الصنف الاختياري `tk-timepicker-panel` للحصول على لوحة مستقلة. وداخل `Field` يرث التسمية والحالة `disabled` / `readOnly` / `invalid` / `required`."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "132f72dfbcf6": {
+      "source": "## Clock {#clock}",
+      "translation": "## الساعة {#clock}"
+    },
+    "3c18c16a3625": {
+      "source": "`mode=\"dial\"` swaps the columns for two number fields and a dial. The dial edits\nthe active field, and picking an hour moves the turn to the minutes. It is\nhidden from assistive technology — every value it offers is reachable from the\ntwo fields it drives.",
+      "translation": "يستبدل `mode=\"dial\"` الأعمدة بحقلين رقميين وقرص. يحرّر القرص الحقل النشط، ويؤدي اختيار ساعة إلى نقل الدور إلى الدقائق. وهو مخفي عن التقنيات المساعدة — إذ يمكن الوصول إلى كل قيمة يقدمها من خلال الحقلين اللذين يتحكم بهما."
+    },
+    "b0b310592398": {
+      "source": "A 24-hour face carries the whole day: 00–11 on the outer ring, 12–23 on the\ninner one. A 12-hour face uses the one ring.",
+      "translation": "يحمل وجه الـ 24 ساعة اليوم بأكمله: 00–11 على الحلقة الخارجية، و12–23 على الحلقة الداخلية. أما وجه الـ 12 ساعة فيستخدم حلقة واحدة."
+    },
+    "477ba4e74cf5": {
+      "source": "## Twelve-hour clock and seconds {#twelve-hour-clock-and-seconds}",
+      "translation": "## نظام الاثنتي عشرة ساعة والثواني {#twelve-hour-clock-and-seconds}"
+    },
+    "a7a3b832b2c2": {
+      "source": "`timeFormat=\"12\"` renumbers the hours 1–12 and adds an AM/PM unit; switching it\nkeeps the hour and swaps the half-day. `showSeconds` adds a seconds column —\n`columns` only, since the dial has two fields by design.",
+      "translation": "يعيد `timeFormat=\"12\"` ترقيم الساعات من 1 إلى 12 ويضيف وحدة AM/PM؛ ويحافظ التبديل إليه على الساعة ويبدّل نصف اليوم. ويضيف `showSeconds` عمودًا للثواني — مع `columns` فقط، لأن القرص مصمم بحقلين."
+    },
+    "c9228fed3d80": {
+      "source": "## Where AM/PM lives {#where-ampm-lives}",
+      "translation": "## موضع AM/PM {#where-ampm-lives}"
+    },
+    "1ddc937128a3": {
+      "source": "Under `timeFormat=\"12\"` the meridiem gets a column of its own.\n`meridiem=\"toggle\"` takes it out of that row and hands it to a composed\n`TimePicker.Meridiem`, a segmented control you place yourself — typically the\nheader, for a panel too narrow for a fourth column.",
+      "translation": "مع `timeFormat=\"12\"` يحصل مؤشر الفترة (AM/PM) على عمود خاص به. يُخرجه `meridiem=\"toggle\"` من ذلك الصف ويسلّمه إلى `TimePicker.Meridiem` مركّب، وهو عنصر تحكم مقسّم تضعه بنفسك — عادةً في الرأس، للوحة أضيق من أن تتسع لعمود رابع."
+    },
+    "93a3e8d780dd": {
+      "source": "The part renders nothing under `meridiem=\"column\"` or a 24-hour clock, so it is\nsafe to leave composed. It is a `role=\"radiogroup\"`: one tab stop, with the\narrows moving between the two halves.",
+      "translation": "لا يعرض هذا الجزء شيئًا مع `meridiem=\"column\"` أو مع نظام الـ 24 ساعة، لذا من الآمن إبقاؤه مركّبًا. وهو يحمل `role=\"radiogroup\"`: محطة تنقل واحدة، وتتنقل الأسهم بين النصفين."
+    },
+    "2e01e1430c44": {
+      "source": "## Compact {#compact}",
+      "translation": "## الوضع المدمج {#compact}"
+    },
+    "23bd5d3c2577": {
+      "source": "`compact` is the shorter form of whichever body is rendering: the dial stacks\nunder its number fields instead of sitting beside them, and the column body\ndrops the spinning columns for those same fields. AM/PM comes along as a\ntwo-cell box beside them rather than a third number field.",
+      "translation": "`compact` هو الشكل الأقصر لأي متن معروض: يتكدس القرص أسفل حقليه الرقميين بدلًا من أن يجاورهما، ويستبدل متن الأعمدة الأعمدةَ الدوّارة بالحقلين نفسيهما. ويأتي AM/PM معها كمربع من خليتين بجوارهما بدلًا من حقل رقمي ثالث."
+    },
+    "ccfcfde2c0d8": {
+      "source": "## Steps and bounds {#steps-and-bounds}",
+      "translation": "## الخطوات والحدود {#steps-and-bounds}"
+    },
+    "cc5f8043e919": {
+      "source": "`hourStep` / `minuteStep` / `secondStep` thin out what a column offers.\n`minTime` / `maxTime` are inclusive and read only the time of day.",
+      "translation": "تقلّل `hourStep` / `minuteStep` / `secondStep` ما يعرضه العمود. أما `minTime` / `maxTime` فشاملتان ولا تقرآن إلا وقت اليوم."
+    },
+    "7977f8556d62": {
+      "source": "A coarse unit stays selectable while **any** finer value it allows is in bounds:\nunder a 17:30 ceiling the hour 17 works, and picking it pulls the minutes down\nto 30.",
+      "translation": "تبقى الوحدة الأكبر قابلة للتحديد ما دامت **أي** قيمة أدق تسمح بها ضمن الحدود: مع حد أعلى 17:30 تكون الساعة 17 صالحة، ويؤدي اختيارها إلى إنزال الدقائق إلى 30."
+    },
+    "9dec21f47c5f": {
+      "source": "## In a popover {#in-a-popover}",
+      "translation": "## داخل نافذة منبثقة {#in-a-popover}"
+    },
+    "7135f30b723a": {
+      "source": "The panel ships no trigger. Compose one with `Popover`, and decide there whether\nthe picker commits live or behind an Apply button.",
+      "translation": "لا تأتي اللوحة بمشغّل. ركّب واحدًا باستخدام `Popover`، وقرّر هناك ما إذا كان المنتقي يعتمد القيمة مباشرةً أم بعد الضغط على زر تطبيق."
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## النوع {#type}"
+    },
+    "37b1e16d42a4": {
+      "source": "`divided` rules the header and footer off the picking surface; `light` tints the\nsurface and flips the selection band to white against it; `dark` and `primary`\nrepaint it outright.",
+      "translation": "يفصل `divided` الرأس والتذييل عن سطح الاختيار بخطوط؛ ويلوّن `light` السطح بلون خفيف ويحوّل شريط التحديد إلى الأبيض في مقابله؛ أما `dark` و`primary` فيعيدان تلوينه بالكامل."
+    },
+    "cd0f4a730830": {
+      "source": "It does not reach content composed into the panel — a `Button` carries its own\ncolours, so `dark` and `primary` need `variant=\"white\"`. For a treatment the\npackage does not ship, override the `--tk-timepicker-*` palette on the root.",
+      "translation": "لا يمتد ذلك إلى المحتوى المركّب داخل اللوحة — فـ `Button` يحمل ألوانه الخاصة، لذا يحتاج `dark` و`primary` إلى `variant=\"white\"`. ولمعالجة لا توفرها الحزمة، تجاوز لوحة الألوان `--tk-timepicker-*` على العنصر الجذري."
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## الحالات {#states}"
+    },
+    "723728f950c4": {
+      "source": "`disabled` blocks every interaction and drops the panel out of the tab order;\n`readOnly` keeps the value readable and focusable but commits nothing.",
+      "translation": "يمنع `disabled` كل تفاعل ويُخرج اللوحة من ترتيب التنقل؛ أما `readOnly` فيُبقي القيمة مقروءة وقابلة للتركيز لكنه لا يعتمد أي تغيير."
+    },
+    "187a076356f9": {
+      "source": "## Keyboard {#keyboard}",
+      "translation": "## لوحة المفاتيح {#keyboard}"
+    },
+    "57e85629d886": {
+      "source": "Each unit — a `columns` column or a `dial` field — is one tab stop.",
+      "translation": "كل وحدة — عمود في `columns` أو حقل في `dial` — هي محطة تنقل واحدة."
+    },
+    "80ca6e6b147e": {
+      "source": "| Key                         | Action                                       |\n| --------------------------- | -------------------------------------------- |\n| <kbd>↑</kbd>                | Select the value drawn above the current one |\n| <kbd>↓</kbd>                | Select the value drawn below the current one |\n| <kbd>Page Up</kbd>          | Move five values up                          |\n| <kbd>Page Down</kbd>        | Move five values down                        |\n| <kbd>Home</kbd>             | Jump to the first value the bounds allow     |\n| <kbd>End</kbd>              | Jump to the last value the bounds allow      |\n| <kbd>0</kbd>–<kbd>9</kbd>   | Type the value                               |\n| <kbd>A</kbd> / <kbd>P</kbd> | Set the half-day                             |",
+      "translation": "| المفتاح                         | الإجراء                                       |\n| --------------------------- | -------------------------------------------- |\n| <kbd>↑</kbd>                | تحديد القيمة المرسومة فوق القيمة الحالية |\n| <kbd>↓</kbd>                | تحديد القيمة المرسومة أسفل القيمة الحالية |\n| <kbd>Page Up</kbd>          | الانتقال خمس قيم إلى الأعلى                          |\n| <kbd>Page Down</kbd>        | الانتقال خمس قيم إلى الأسفل                        |\n| <kbd>Home</kbd>             | الانتقال إلى أول قيمة تسمح بها الحدود     |\n| <kbd>End</kbd>              | الانتقال إلى آخر قيمة تسمح بها الحدود      |\n| <kbd>0</kbd>–<kbd>9</kbd>   | كتابة القيمة                               |\n| <kbd>A</kbd> / <kbd>P</kbd> | تعيين نصف اليوم                             |"
+    },
+    "1a694718258a": {
+      "source": "Columns read top-to-bottom in clock order, so <kbd>↑</kbd> selects what is drawn\nabove — the earlier value. On a twelve-hour clock that column opens on `12`,\nwhich is where the half-day starts. Values the bounds forbid are stepped over\nrather than landed on.",
+      "translation": "تُقرأ الأعمدة من الأعلى إلى الأسفل بترتيب الساعة، لذا يحدد <kbd>↑</kbd> ما هو مرسوم في الأعلى — أي القيمة الأسبق. وفي نظام الاثنتي عشرة ساعة يبدأ ذلك العمود عند `12`، وهو بداية نصف اليوم. ويجري تخطي القيم التي تمنعها الحدود بدلًا من التوقف عندها."
+    },
+    "faee973a6b3c": {
+      "source": "A typed digit lands straight away and waits a second for a second one, so `4`\nselects 4 and `45` selects 45. A pair that names no value starts over from its\nlast digit.",
+      "translation": "يُطبَّق الرقم المكتوب فورًا وينتظر ثانية لرقم ثانٍ، لذا يحدد `4` القيمة 4 ويحدد `45` القيمة 45. أما الزوج الذي لا يطابق أي قيمة فيبدأ من جديد من آخر رقم فيه."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

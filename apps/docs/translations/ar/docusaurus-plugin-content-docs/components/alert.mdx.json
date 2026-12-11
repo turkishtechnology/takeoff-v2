@@ -1,0 +1,49 @@
+{
+  "source": "docs/components/alert.mdx",
+  "segments": {
+    "b969680a4943": {
+      "source": "Alert",
+      "translation": "Alert"
+    },
+    "f97e8ece0563": {
+      "source": "A contextual feedback surface for success, warning, informational, danger, and neutral messages.",
+      "translation": "سطح ملاحظات سياقية لرسائل النجاح والتحذير والمعلومات والخطر والرسائل المحايدة."
+    },
+    "5ee61a9d8797": {
+      "source": "# Alert {#alert}",
+      "translation": "# Alert {#alert}"
+    },
+    "cccb8ea799b8": {
+      "source": "`Alert` displays contextual feedback inside the page layout. Leading status\nicons are intentionally omitted in this version; only `Alert.Close` ships a\nbuilt-in icon. Status-icon anatomy can be added later without changing the root\ncontract.",
+      "translation": "يعرض `Alert` ملاحظات سياقية داخل تخطيط الصفحة. حُذفت أيقونات الحالة البادئة عمدًا\nفي هذا الإصدار؛ ولا يأتي بأيقونة مدمجة سوى `Alert.Close`. ويمكن إضافة بنية أيقونات الحالة\nلاحقًا دون تغيير عقد المكوّن الجذر."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## المتغيرات {#variants}"
+    },
+    "ff01baf861b3": {
+      "source": "## Appearances {#appearances}",
+      "translation": "## المظاهر {#appearances}"
+    },
+    "b6c2ef529929": {
+      "source": "## Actions {#actions}",
+      "translation": "## الإجراءات {#actions}"
+    },
+    "d6987033a738": {
+      "source": "## Close {#close}",
+      "translation": "## الإغلاق {#close}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

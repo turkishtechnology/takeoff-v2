@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/meter-group.mdx",
+  "segments": {
+    "a0a610780306": {
+      "source": "MeterGroup",
+      "translation": "MeterGroup"
+    },
+    "4c3ae5332f29": {
+      "source": "Several values as coloured segments of one rail, with a legend or value cards beside it, horizontal or vertical.",
+      "translation": "Plusieurs valeurs sous forme de segments colorés d'un même rail, avec une légende ou des cartes de valeurs à côté, à l'horizontale ou à la verticale."
+    },
+    "fe5a6a2c69eb": {
+      "source": "# MeterGroup {#metergroup}",
+      "translation": "# MeterGroup {#metergroup}"
+    },
+    "4d99c88aa952": {
+      "source": "`MeterGroup` shows several values as coloured segments of one rail, with a\nlegend or value cards beside it. Use [Progress](/docs/components/progress) for a\nsingle value. It is display only: no state, no keyboard handling.",
+      "translation": "`MeterGroup` affiche plusieurs valeurs sous forme de segments colorés d'un même rail, avec une\nlégende ou des cartes de valeurs à côté. Utilisez [Progress](/docs/components/progress) pour une\nvaleur unique. Il sert uniquement à l'affichage : pas d'état, pas de gestion du clavier."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "1a9e665862fc": {
+      "source": "`value` is an array of `{ label, value, color?, icon? }`. Each segment takes\n`value / max` of the rail (`max` defaults to `100`), and segments past `max` are\ncut so the rail never overflows. Without children, the root renders the legend\nabove the rail.",
+      "translation": "`value` est un tableau de `{ label, value, color?, icon? }`. Chaque segment occupe\n`value / max` du rail (`max` vaut `100` par défaut), et les segments au-delà de `max` sont\ntronqués afin que le rail ne déborde jamais. Sans enfants, la racine affiche la légende\nau-dessus du rail."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "b601be5fd22c": {
+      "source": "## Legend placement {#legend-placement}",
+      "translation": "## Position de la légende {#legend-placement}"
+    },
+    "db417aa1567d": {
+      "source": "Parts render in the order you write them: put `MeterGroup.Legend` before the\nrail to show it above, after the rail to show it below.",
+      "translation": "Les parties s'affichent dans l'ordre où vous les écrivez : placez `MeterGroup.Legend` avant le\nrail pour l'afficher au-dessus, après le rail pour l'afficher en dessous."
+    },
+    "795b6aa0e01c": {
+      "source": "## Value cards {#value-cards}",
+      "translation": "## Cartes de valeurs {#value-cards}"
+    },
+    "fa0a844a286b": {
+      "source": "`MeterGroup.Cards` shows one card per item: the label, the percentage and the\nitem's `icon`. The icon slot has no box of its own. It takes any node and gives\nit the item colour, so a plain icon or a status box fits.",
+      "translation": "`MeterGroup.Cards` affiche une carte par élément : le libellé, le pourcentage et\nl'`icon` de l'élément. Le slot d'icône n'a pas de boîte propre. Il accepte n'importe quel nœud et lui donne\nla couleur de l'élément : une simple icône comme une boîte de statut y trouvent leur place."
+    },
+    "cc197ae77601": {
+      "source": "## Vertical {#vertical}",
+      "translation": "## Vertical {#vertical}"
+    },
+    "dd927d6e1527": {
+      "source": "`orientation=\"vertical\"` turns the rail upright and lays the parts out in a row;\nwithout children the legend sits to the right of the rail. Give the root a\nheight: the rail stretches to it.",
+      "translation": "`orientation=\"vertical\"` redresse le rail et dispose les parties en ligne ;\nsans enfants, la légende se place à droite du rail. Donnez une hauteur à la racine :\nle rail s'étire jusqu'à elle."
+    },
+    "bfa8c36985cd": {
+      "source": "## Sizes and colours {#sizes-and-colours}",
+      "translation": "## Tailles et couleurs {#sizes-and-colours}"
+    },
+    "32b083a05599": {
+      "source": "`size` sets the rail thickness: `small` 4px, `base` 6px, `large` 8px. Items\nwithout a `color` take the next one of `info`, `success`, `danger`, `warning`,\n`purple` and `dark`.",
+      "translation": "`size` définit l'épaisseur du rail : `small` 4px, `base` 6px, `large` 8px. Les éléments\nsans `color` prennent la suivante parmi `info`, `success`, `danger`, `warning`,\n`purple` et `dark`."
+    },
+    "5894751004ec": {
+      "source": "## Legend {#legend}",
+      "translation": "## Légende {#legend}"
+    },
+    "7e9b85948f0f": {
+      "source": "`MeterGroup.LegendItem` draws a `circle` (the default), `square` or `line`\nmarker, or an `icon` in its place. The legend also works outside a `MeterGroup`,\nfor example next to a chart: give it `LegendItem` children. On its own it is a\nreadable list.",
+      "translation": "`MeterGroup.LegendItem` dessine un marqueur `circle` (par défaut), `square` ou `line`,\nou une `icon` à sa place. La légende fonctionne aussi en dehors d'un `MeterGroup`,\npar exemple à côté d'un graphique : donnez-lui des enfants `LegendItem`. Seule, c'est une\nliste lisible."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## Libellés {#labels}"
+    },
+    "8b74db4c0d85": {
+      "source": "`labels` sets the legend text, the segment value text and the card unit. The\ntemplates take `{label}`, `{value}` and `{percent}`, so a translation can put\nthe percent sign first.",
+      "translation": "`labels` définit le texte de la légende, le texte de valeur des segments et l'unité des cartes. Les\nmodèles acceptent `{label}`, `{value}` et `{percent}`, de sorte qu'une traduction peut placer\nle signe pourcentage en premier."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "f61411a8f272": {
+      "source": "- The root is a `role=\"group\"` named by `aria-label` (default `Meter group`) or\n  `aria-labelledby`. Name it after what it measures.\n- Each segment is a `role=\"meter\"` named by its `label`, with `aria-valuenow`,\n  `aria-valuemin`, `aria-valuemax` and an `aria-valuetext` such as `16%`.\n- Inside a `MeterGroup`, the legend and the cards repeat what the meters already\n  say, so they are hidden from assistive technology. A legend on its own is a\n  normal list.",
+      "translation": "- La racine est un `role=\"group\"` nommé par `aria-label` (par défaut `Meter group`) ou\n  `aria-labelledby`. Nommez-la d'après ce qu'elle mesure.\n- Chaque segment est un `role=\"meter\"` nommé par son `label`, avec `aria-valuenow`,\n  `aria-valuemin`, `aria-valuemax` et un `aria-valuetext` tel que `16%`.\n- Dans un `MeterGroup`, la légende et les cartes répètent ce que les jauges indiquent\n  déjà ; elles sont donc masquées aux technologies d'assistance. Une légende seule est une\n  liste normale."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

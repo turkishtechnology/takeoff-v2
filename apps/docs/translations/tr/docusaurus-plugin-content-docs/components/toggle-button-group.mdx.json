@@ -1,0 +1,105 @@
+{
+  "source": "docs/components/toggle-button-group.mdx",
+  "segments": {
+    "5aabaeccadce": {
+      "source": "ToggleButtonGroup",
+      "translation": "ToggleButtonGroup"
+    },
+    "e2e6a2864974": {
+      "source": "A set of toggle buttons with single or multiple selection and one keyboard tab stop — for view switchers, alignment and formatting toolbars, and filters.",
+      "translation": "Tekli veya çoklu seçim ve tek bir klavye sekme durağı sunan bir açma/kapama butonu kümesi — görünüm değiştiriciler, hizalama ve biçimlendirme araç çubukları ve filtreler için."
+    },
+    "239cc3088e3e": {
+      "source": "# ToggleButtonGroup {#togglebuttongroup}",
+      "translation": "# ToggleButtonGroup {#togglebuttongroup}"
+    },
+    "fa3933f7d03c": {
+      "source": "`ToggleButtonGroup` is a row (or column) of toggle buttons. In single mode one\nitem is pressed at a time; with `multiple` any number can be. The group is a\nsingle tab stop and the arrow keys move between its items. Behavior comes from\nthe headless Spar `ToggleGroup` primitive; this wrapper adds the Takeoff group\nsurface and the pressed-item appearances.",
+      "translation": "`ToggleButtonGroup`, açma/kapama butonlarından oluşan bir satırdır (veya sütundur). Tekli\nmodda aynı anda bir öğe basılıdır; `multiple` ile istenilen sayıda öğe basılı olabilir.\nGrup tek bir sekme durağıdır ve ok tuşları öğeleri arasında geçiş yapar. Davranış headless\nSpar `ToggleGroup` primitive'inden gelir; bu sarmalayıcı Takeoff grup yüzeyini ve basılı\nöğe görünümlerini ekler."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "4bff4870c9b4": {
+      "source": "## Multiple selection {#multiple-selection}",
+      "translation": "## Çoklu seçim {#multiple-selection}"
+    },
+    "4e067637c894": {
+      "source": "With `multiple`, every item toggles on its own and `value` / `onValueChange` use\na `string[]`.",
+      "translation": "`multiple` ile her öğe kendi başına açılıp kapanır ve `value` / `onValueChange` bir\n`string[]` kullanır."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrollü {#controlled}"
+    },
+    "b60c04700690": {
+      "source": "`onValueChange` reports a `string` in single mode and a `string[]` with\n`multiple`. In single mode, pressing the pressed item releases it and reports\n`''`; set `deselectable={false}` when one option must stay selected.",
+      "translation": "`onValueChange`, tekli modda bir `string`, `multiple` ile bir `string[]` bildirir. Tekli\nmodda basılı öğeye basmak onu serbest bırakır ve `''` bildirir; bir seçeneğin seçili\nkalması gerektiğinde `deselectable={false}` ayarlayın."
+    },
+    "ac20b865f8cf": {
+      "source": "## Group types {#group-types}",
+      "translation": "## Grup türleri {#group-types}"
+    },
+    "eee8e5b56298": {
+      "source": "`type` draws the group surface: `basic` (transparent), `divided` (bordered\ntrack) or `light` (bordered, lightest background).",
+      "translation": "`type` grup yüzeyini çizer: `basic` (saydam), `divided` (kenarlıklı iz) veya `light`\n(kenarlıklı, en açık arka plan)."
+    },
+    "17bd3e24193e": {
+      "source": "## Appearances and variants {#appearances-and-variants}",
+      "translation": "## Görünümler ve varyantlar {#appearances-and-variants}"
+    },
+    "a4d6a8111d8e": {
+      "source": "An item that is not pressed is transparent. `appearance` and `variant` decide\nhow the pressed item is drawn. Both cascade from the group and can be set per\nitem.",
+      "translation": "Basılı olmayan bir öğe saydamdır. Basılı öğenin nasıl çizileceğine `appearance` ve\n`variant` karar verir. İkisi de gruptan aktarılır ve öğe bazında ayarlanabilir."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "3439b81c5b69": {
+      "source": "## Icons, rounded and vertical {#icons-rounded-and-vertical}",
+      "translation": "## İkonlar, yuvarlatılmış ve dikey {#icons-rounded-and-vertical}"
+    },
+    "dd4094672cc7": {
+      "source": "`startContent` / `endContent` place an icon around the label. An item without\nchildren is icon-only and needs an `aria-label`. `rounded` makes the group and\nits items pill-shaped; `orientation=\"vertical\"` stacks them and switches the\narrow keys to <kbd>↑</kbd> / <kbd>↓</kbd>. Disabled items are skipped.",
+      "translation": "`startContent` / `endContent`, etiketin etrafına bir ikon yerleştirir. Çocuğu olmayan bir\nöğe yalnızca ikondan oluşur ve bir `aria-label` gerektirir. `rounded` grubu ve öğelerini\nhap biçimli yapar; `orientation=\"vertical\"` onları alt alta dizer ve ok tuşlarını\n<kbd>↑</kbd> / <kbd>↓</kbd> olarak değiştirir. Devre dışı öğeler atlanır."
+    },
+    "fb197b51380e": {
+      "source": "## A single toggle button {#a-single-toggle-button}",
+      "translation": "## Tek bir açma/kapama butonu {#a-single-toggle-button}"
+    },
+    "65ec3b19556c": {
+      "source": "A lone toggle is a [`Button`](/docs/components/button) with `pressed` /\n`onPressedChange` (controlled) or `defaultPressed` (uncontrolled); it renders\nthe same `aria-pressed` state.",
+      "translation": "Tek başına bir açma/kapama butonu, `pressed` / `onPressedChange` (kontrollü) veya\n`defaultPressed` (kontrolsüz) içeren bir [`Button`](/docs/components/button)'dur; aynı\n`aria-pressed` durumunu oluşturur."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "cf95af20db14": {
+      "source": "- The root renders `role=\"group\"`. Name it with `aria-label` or\n  `aria-labelledby`.\n- Each `ToggleButtonGroup.Item` is a native `<button>` with `aria-pressed`, in\n  both single and multiple mode.\n- Exactly one item is in the tab order: the last focused item, else the first\n  pressed one, else the first enabled one.",
+      "translation": "- Kök öğe `role=\"group\"` oluşturur. Onu `aria-label` veya `aria-labelledby` ile\n  adlandırın.\n- Her `ToggleButtonGroup.Item`, hem tekli hem çoklu modda `aria-pressed` içeren yerel bir\n  `<button>`'dur.\n- Sekme sırasında tam olarak bir öğe bulunur: son odaklanılan öğe; yoksa ilk basılı öğe;\n  o da yoksa ilk etkin öğe."
+    },
+    "3cfadd85d264": {
+      "source": "| Key                                 | Behavior                                                        |\n| ----------------------------------- | --------------------------------------------------------------- |\n| <kbd>Tab</kbd>                      | Move focus into the group, then out of it.                      |\n| <kbd>→</kbd> / <kbd>←</kbd>         | Next / previous item (horizontal); wraps, skips disabled items. |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Next / previous item (vertical); wraps, skips disabled items.   |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | First / last enabled item.                                      |\n| <kbd>Space</kbd> / <kbd>Enter</kbd> | Press or release the focused item. Moving focus never selects.  |",
+      "translation": "| Tuş                                 | Davranış                                                        |\n| ----------------------------------- | --------------------------------------------------------------- |\n| <kbd>Tab</kbd>                      | Odağı gruba taşır, ardından gruptan çıkarır.                    |\n| <kbd>→</kbd> / <kbd>←</kbd>         | Sonraki / önceki öğe (yatay); başa sarar, devre dışı öğeleri atlar. |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Sonraki / önceki öğe (dikey); başa sarar, devre dışı öğeleri atlar. |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | İlk / son etkin öğe.                                            |\n| <kbd>Space</kbd> / <kbd>Enter</kbd> | Odaktaki öğeye basar veya onu serbest bırakır. Odağı taşımak asla seçim yapmaz. |"
+    },
+    "16ca1ff1637b": {
+      "source": ":::info Consumer event handlers are composed with Spar's",
+      "translation": ":::info Kullanıcı olay işleyicileri Spar'ınkilerle birleştirilir"
+    },
+    "c054b33382b3": {
+      "source": "A consumer `onKeyDown` / `onBlur` on `ToggleButtonGroup` and `onFocus` on\n`ToggleButtonGroup.Item` run _before_ the built-in handler. Call\n`event.preventDefault()` inside the group's `onKeyDown` to veto the built-in\nnavigation for that key.",
+      "translation": "`ToggleButtonGroup` üzerindeki bir kullanıcı `onKeyDown` / `onBlur` işleyicisi ve\n`ToggleButtonGroup.Item` üzerindeki `onFocus`, yerleşik işleyiciden _önce_ çalışır. O tuş\niçin yerleşik gezinmeyi engellemek amacıyla grubun `onKeyDown` işleyicisi içinde\n`event.preventDefault()` çağırın."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "source": "docs/components/avatar.mdx",
+  "segments": {
+    "7631b26ea80b": {
+      "source": "Avatar",
+      "translation": "Avatar"
+    },
+    "6572d359f824": {
+      "source": "A person's or entity's picture with an initials or icon fallback, a status badge, sizes, shapes, and a group with an overflow count.",
+      "translation": "Das Bild einer Person oder Entität mit Initialen- oder Icon-Fallback, Status-Badge, Größen, Formen und einer Gruppe mit Überlaufzähler."
+    },
+    "4c6cdbfa7023": {
+      "source": "# Avatar {#avatar}",
+      "translation": "# Avatar {#avatar}"
+    },
+    "0a8c71083015": {
+      "source": "`Avatar` shows a person's or entity's picture. While the picture is missing,\nloading or broken it shows a fallback instead — initials, or a person glyph — so\na broken image never flashes. The loading status comes from the Spar `Avatar`\nprimitive.",
+      "translation": "`Avatar` zeigt das Bild einer Person oder Entität. Solange das Bild fehlt,\nlädt oder fehlerhaft ist, zeigt es stattdessen einen Fallback — Initialen oder ein Personen-Symbol —, sodass\nnie ein defektes Bild aufblitzt. Der Ladestatus stammt vom Spar-Primitive `Avatar`."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "343ef7f3a241": {
+      "source": "## Image and fallback {#image-and-fallback}",
+      "translation": "## Bild und Fallback {#image-and-fallback}"
+    },
+    "951ed0539370": {
+      "source": "`Avatar.Image` mounts its `<img>` only once the picture has loaded.\n`Avatar.Fallback` renders until then and whenever the picture fails; give it\ninitials, or no children for the default person glyph. Pass `delayMs` to the\nfallback to keep a fast-loading picture from flashing it first, and\n`onLoadingStatusChange` to the image to follow the status.",
+      "translation": "`Avatar.Image` bindet sein `<img>` erst ein, wenn das Bild geladen ist.\n`Avatar.Fallback` wird bis dahin gerendert sowie immer dann, wenn das Bild nicht geladen werden kann; übergeben Sie\nInitialen oder keine Children für das Standard-Personen-Symbol. Übergeben Sie `delayMs` an den\nFallback, damit er bei einem schnell ladenden Bild nicht zuerst aufblitzt, und\n`onLoadingStatusChange` an das Bild, um den Status zu verfolgen."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "dc1bb3f2fa26": {
+      "source": "Seven sizes, from `xxsmall` (20px) to `xxlarge` (160px). `base` is 48px. Each\nsize has its own corner radius; `rounded` makes a circle.",
+      "translation": "Sieben Größen, von `xxsmall` (20px) bis `xxlarge` (160px). `base` ist 48px. Jede\nGröße hat ihren eigenen Eckenradius; `rounded` erzeugt einen Kreis."
+    },
+    "61635aebcc45": {
+      "source": "## Variants and appearance {#variants-and-appearance}",
+      "translation": "## Varianten und Erscheinungsbild {#variants-and-appearance}"
+    },
+    "68130adcac71": {
+      "source": "`variant` colors the fallback. `appearance=\"filled\"` (default) sets light text\non the brand color; `filledLight` sets dark text on a tint of the variant.",
+      "translation": "`variant` färbt den Fallback. `appearance=\"filled\"` (Standard) setzt hellen Text\nauf die Markenfarbe; `filledLight` setzt dunklen Text auf eine Tönung der Variante."
+    },
+    "5526162f5e27": {
+      "source": "## Badge {#badge}",
+      "translation": "## Badge {#badge}"
+    },
+    "f3809ccdf3cb": {
+      "source": "`Avatar.Badge` pins a [Badge](/docs/components/badge) to the avatar's\nbottom-start corner, scaled to the avatar's size — a dot by default, or content\nsuch as a count. It is decorative unless you give it an `aria-label`.",
+      "translation": "`Avatar.Badge` heftet ein [Badge](/docs/components/badge) an die untere Start-Ecke\ndes Avatars, skaliert auf die Größe des Avatars — standardmäßig ein Punkt oder Inhalt\nwie etwa eine Anzahl. Es ist dekorativ, sofern Sie ihm kein `aria-label` geben."
+    },
+    "8dccb8a61b2b": {
+      "source": "## Group {#group}",
+      "translation": "## Gruppe {#group}"
+    },
+    "85d0ecb394d9": {
+      "source": "`Avatar.Group` overlaps its avatars and passes its `size` and `rounded` to them\n(an avatar's own prop wins). With `max`, the avatars past it collapse into one\n`+N` avatar; `compact` sets the group on a bordered pill and hides badges.",
+      "translation": "`Avatar.Group` lässt seine Avatare überlappen und gibt `size` und `rounded` an sie weiter\n(das eigene Prop eines Avatars hat Vorrang). Mit `max` werden die Avatare darüber hinaus zu einem\n`+N`-Avatar zusammengefasst; `compact` setzt die Gruppe auf eine umrandete Pille und blendet Badges aus."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "6aebc645bb2e": {
+      "source": "- Give `Avatar` a `name`: the avatar becomes one `role=\"img\"` named by it, and\n  the picture and fallback are hidden from assistive technology, so the person\n  is announced once whichever of them shows.\n- Without `name`, give `Avatar.Image` an `alt`; fallback text is read as is.\n- `Avatar.Badge` is decorative by default. Give it an `aria-label` when it\n  carries information that is not said elsewhere.\n- `Avatar.Group` is a `role=\"group\"`; name it with `aria-label`. The overflow\n  avatar reads `overflowAriaLabel` (`'{count} more'` by default).",
+      "translation": "- Geben Sie `Avatar` einen `name`: Der Avatar wird zu einem einzigen `role=\"img\"` mit diesem Namen, und\n  Bild und Fallback werden vor assistiven Technologien verborgen, sodass die Person\n  nur einmal angesagt wird, unabhängig davon, welches von beiden angezeigt wird.\n- Ohne `name` geben Sie `Avatar.Image` ein `alt`; Fallback-Text wird unverändert vorgelesen.\n- `Avatar.Badge` ist standardmäßig dekorativ. Geben Sie ihm ein `aria-label`, wenn es\n  Informationen trägt, die nicht an anderer Stelle genannt werden.\n- `Avatar.Group` ist eine `role=\"group\"`; benennen Sie sie mit `aria-label`. Der Überlauf-Avatar\n  liest `overflowAriaLabel` vor (standardmäßig `'{count} more'`)."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

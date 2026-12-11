@@ -1,0 +1,173 @@
+{
+  "source": "headless/introduction.md",
+  "segments": {
+    "2473e96bc614": {
+      "source": "Introduction",
+      "translation": "مقدمة"
+    },
+    "6e0ac8727850": {
+      "source": "Spar is a headless React component library built with TypeScript. Unstyled, accessible, and composable primitives for building your own design system.",
+      "translation": "Spar مكتبة مكوّنات React عديمة الواجهة (headless) مبنية بـ TypeScript. عناصر أولية غير منسّقة وسهلة الوصول وقابلة للتركيب لبناء نظام التصميم الخاص بك."
+    },
+    "1121e3c71121": {
+      "source": "**Spar is a headless UI component library. Zero styling opinions, maximum\nflexibility.**",
+      "translation": "**Spar مكتبة مكوّنات واجهة مستخدم عديمة الواجهة (headless). بلا أي افتراضات في التنسيق، ومرونة\nقصوى.**"
+    },
+    "90fbe2d2add9": {
+      "source": "Traditional component libraries come with predefined styles and visual designs.\nWhile this works for quick prototyping, it becomes limiting when you need\ncomponents that match your unique design system.",
+      "translation": "تأتي مكتبات المكوّنات التقليدية بأنماط وتصاميم مرئية محددة مسبقًا.\nورغم أن ذلك يصلح للنماذج الأولية السريعة، فإنه يصبح مقيّدًا عندما تحتاج إلى\nمكوّنات تتوافق مع نظام التصميم الفريد الخاص بك."
+    },
+    "6e90e0aa46bb": {
+      "source": "Spar takes a different approach: **behavior is built in, styling stays fully\ncustomizable.** Each component is a fully accessible, keyboard-navigable\nprimitive with zero predefined styling.",
+      "translation": "تتبع Spar نهجًا مختلفًا: **السلوك مدمج، والتنسيق يبقى قابلًا للتخصيص\nبالكامل.** كل مكوّن عنصر أولي سهل الوصول بالكامل وقابل للتنقل بلوحة المفاتيح\nدون أي تنسيق محدد مسبقًا."
+    },
+    "7751c9331dd1": {
+      "source": "## Quick Start {#quick-start}",
+      "translation": "## البدء السريع {#quick-start}"
+    },
+    "b51fb0222029": {
+      "source": "Install Spar with npm, yarn, pnpm, or bun:",
+      "translation": "ثبّت Spar باستخدام npm أو yarn أو pnpm أو bun:"
+    },
+    "8f2bae6b8fcd": {
+      "source": "See the [Installation Guide](/headless/docs/installation) for requirements,\nframework setup, and more detailed instructions.",
+      "translation": "راجع [دليل التثبيت](/headless/docs/installation) لمعرفة المتطلبات،\nوإعداد أطر العمل، وتعليمات أكثر تفصيلًا."
+    },
+    "fb3a93b9bd91": {
+      "source": "After installation, import a component and start building:",
+      "translation": "بعد التثبيت، استورد مكوّنًا وابدأ البناء:"
+    },
+    "74d7c1ff088f": {
+      "source": "## Core Principles {#core-principles}",
+      "translation": "## المبادئ الأساسية {#core-principles}"
+    },
+    "03683ab4e335": {
+      "source": "Spar is built around the following principles:",
+      "translation": "بُنيت Spar على المبادئ التالية:"
+    },
+    "5783d0666fe7": {
+      "source": "- **Headless Architecture:** Components handle logic and accessibility, not\n  visuals.\n- **Composition First:** Granular component parts that work together seamlessly.\n- **Accessibility by Default:** WCAG 2.2 AA compliant with full keyboard\n  support.\n- **TypeScript Strict:** Fully typed with explicit interfaces.\n- **Tree-Shakeable:** Import only what you need with named exports.",
+      "translation": "- **بنية عديمة الواجهة:** تتولى المكوّنات المنطق وإمكانية الوصول، لا\n  المظهر المرئي.\n- **التركيب أولًا:** أجزاء مكوّنات دقيقة تعمل معًا بسلاسة.\n- **إمكانية الوصول افتراضيًا:** متوافقة مع WCAG 2.2 AA مع دعم كامل\n  للوحة المفاتيح.\n- **TypeScript الصارمة:** أنواع كاملة مع واجهات صريحة.\n- **قابلة لإزالة الشيفرة غير المستخدمة (Tree-Shakeable):** استورد ما تحتاجه فقط عبر التصديرات المسمّاة."
+    },
+    "8be01b0f4591": {
+      "source": "## Headless Architecture {#headless-architecture}",
+      "translation": "## البنية عديمة الواجهة {#headless-architecture}"
+    },
+    "114550360225": {
+      "source": "Spar components are completely unstyled. They provide:",
+      "translation": "مكوّنات Spar غير منسّقة تمامًا. وهي توفّر:"
+    },
+    "bbd6fa3f7b46": {
+      "source": "- **Behavior Logic:** State management, event handling, and user interactions.\n- **Accessibility Features:** ARIA attributes, keyboard navigation, and screen\n  reader support.\n- **Component API:** A clean, predictable interface for each component.",
+      "translation": "- **منطق السلوك:** إدارة الحالة، ومعالجة الأحداث، وتفاعلات المستخدم.\n- **ميزات إمكانية الوصول:** سمات ARIA، والتنقل بلوحة المفاتيح، ودعم قارئات\n  الشاشة.\n- **واجهة برمجة المكوّن:** واجهة نظيفة ويمكن التنبؤ بها لكل مكوّن."
+    },
+    "11c281760391": {
+      "source": "## Composition {#composition}",
+      "translation": "## التركيب {#composition}"
+    },
+    "c43a2106d5e2": {
+      "source": "Every component in Spar uses a compound component pattern with granular parts:",
+      "translation": "يستخدم كل مكوّن في Spar نمط المكوّن المركّب بأجزاء دقيقة:"
+    },
+    "c246b6894549": {
+      "source": "This pattern provides:",
+      "translation": "يوفّر هذا النمط:"
+    },
+    "3a5f98bc11ee": {
+      "source": "- **Flexibility:** Use only the parts you need.\n- **Consistency:** All components follow the same pattern.\n- **Predictability:** Easy to learn and use across different components.",
+      "translation": "- **المرونة:** استخدم الأجزاء التي تحتاجها فقط.\n- **الاتساق:** تتبع جميع المكوّنات النمط نفسه.\n- **القابلية للتنبؤ:** سهل التعلم والاستخدام عبر المكوّنات المختلفة."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "debed7bbb721": {
+      "source": "All Spar components are built with accessibility as a core requirement:",
+      "translation": "بُنيت جميع مكوّنات Spar مع جعل إمكانية الوصول متطلبًا أساسيًا:"
+    },
+    "65741e0df4f5": {
+      "source": "- **WCAG 2.2 AA Compliant:** Meets modern accessibility standards.\n- **Keyboard Navigation:** Full keyboard support for all interactive elements.\n- **Screen Reader Support:** Proper ARIA labels, roles, and live regions.\n- **Focus Management:** Intelligent focus trapping and restoration.\n- **Automated Testing:** Every component tested with jest-axe for zero\n  accessibility violations.",
+      "translation": "- **متوافقة مع WCAG 2.2 AA:** تستوفي معايير إمكانية الوصول الحديثة.\n- **التنقل بلوحة المفاتيح:** دعم كامل للوحة المفاتيح لجميع العناصر التفاعلية.\n- **دعم قارئات الشاشة:** تسميات وأدوار ARIA ومناطق حية مناسبة.\n- **إدارة التركيز:** حبس التركيز واستعادته بذكاء.\n- **الاختبار الآلي:** كل مكوّن مُختبَر باستخدام jest-axe لضمان عدم وجود أي\n  انتهاكات لإمكانية الوصول."
+    },
+    "a6fe63f2dc76": {
+      "source": "Accessible components work out of the box with no extra setup.",
+      "translation": "تعمل المكوّنات سهلة الوصول مباشرةً دون أي إعداد إضافي."
+    },
+    "96362b184560": {
+      "source": "## TypeScript First {#typescript-first}",
+      "translation": "## TypeScript أولًا {#typescript-first}"
+    },
+    "6f7978759186": {
+      "source": "Spar is written in TypeScript with strict mode enabled:",
+      "translation": "كُتبت Spar بلغة TypeScript مع تفعيل الوضع الصارم:"
+    },
+    "fd2c94fbc3fd": {
+      "source": "- **Full Type Safety:** Every prop, state, and callback is explicitly typed.\n- **No `any` Types:** Strict typing throughout the codebase.\n- **Generic Components:** Type-safe components that work with application data\n  models.",
+      "translation": "- **أمان كامل للأنواع:** كل خاصية وحالة ودالة استدعاء ذات نوع صريح.\n- **لا أنواع `any`:** أنواع صارمة في كامل قاعدة الشيفرة.\n- **مكوّنات عامة (Generic):** مكوّنات آمنة الأنواع تعمل مع نماذج بيانات\n  التطبيق."
+    },
+    "55b5a8c991da": {
+      "source": "## Tree-Shakeable {#tree-shakeable}",
+      "translation": "## قابلة لإزالة الشيفرة غير المستخدمة {#tree-shakeable}"
+    },
+    "aaf221b9c3f3": {
+      "source": "Spar is designed for optimal bundle size:",
+      "translation": "صُممت Spar لتحقيق الحجم الأمثل للحزمة:"
+    },
+    "b83fc82bce90": {
+      "source": "- **Named Exports:** Import only what you use.\n- **Zero Side Effects:** No global styles or automatic registration.\n- **Modular Architecture:** Each component is independent.",
+      "translation": "- **التصديرات المسمّاة:** استورد ما تستخدمه فقط.\n- **بلا آثار جانبية:** لا أنماط عامة ولا تسجيل تلقائي.\n- **بنية معيارية:** كل مكوّن مستقل."
+    },
+    "5364e74773d2": {
+      "source": "## What's Included {#whats-included}",
+      "translation": "## ما الذي يتضمنه {#whats-included}"
+    },
+    "47bf8496e101": {
+      "source": "Spar provides **15 production-ready headless components**:",
+      "translation": "توفّر Spar **15 مكوّنًا عديم الواجهة جاهزًا للإنتاج**:"
+    },
+    "9bfb1bb5c071": {
+      "source": "- **Layout & Navigation:** Accordion, Breadcrumb, Tabs\n- **Form Controls:** Button, Checkbox, Input, Label, Radio, Select, Switch\n- **Overlays:** Dialog, DropdownMenu, Popover, Tooltip\n- **Utilities:** Collapsible",
+      "translation": "- **التخطيط والتنقل:** Accordion، Breadcrumb، Tabs\n- **عناصر التحكم في النماذج:** Button، Checkbox، Input، Label، Radio، Select، Switch\n- **الطبقات المتراكبة:** Dialog، DropdownMenu، Popover، Tooltip\n- **الأدوات المساعدة:** Collapsible"
+    },
+    "92deee003fa9": {
+      "source": "Plus utility hooks and TypeScript types. See all components in the\n[Components](/headless/docs/overview) section.",
+      "translation": "إضافةً إلى خطافات مساعدة وأنواع TypeScript. اطّلع على جميع المكوّنات في\nقسم [المكوّنات](/headless/docs/overview)."
+    },
+    "bac610b43d6c": {
+      "source": "## Why Headless? {#why-headless}",
+      "translation": "## لماذا عديمة الواجهة؟ {#why-headless}"
+    },
+    "08cb0730e4cc": {
+      "source": "Headless components separate behavior from presentation. This provides:",
+      "translation": "تفصل المكوّنات عديمة الواجهة السلوك عن العرض. وهذا يوفّر:"
+    },
+    "c81baf48b2ae": {
+      "source": "1. **Design Freedom:** Style components to match any design system.\n2. **Consistency:** Use the same components across different projects with\n   different designs.\n3. **Maintainability:** Update behavior without touching styles, and vice versa.\n4. **Flexibility:** Works with any CSS framework or styling solution.\n5. **Performance:** Include only the JavaScript needed; styling stays\n   application-defined.",
+      "translation": "1. **حرية التصميم:** نسّق المكوّنات لتتوافق مع أي نظام تصميم.\n2. **الاتساق:** استخدم المكوّنات نفسها عبر مشاريع مختلفة ذات\n   تصاميم مختلفة.\n3. **سهولة الصيانة:** حدّث السلوك دون المساس بالأنماط، والعكس صحيح.\n4. **المرونة:** تعمل مع أي إطار عمل CSS أو حل للتنسيق.\n5. **الأداء:** تضمين JavaScript اللازمة فقط؛ ويبقى التنسيق\n   محددًا من قِبل التطبيق."
+    },
+    "142829edcb69": {
+      "source": "_Spar handles the hard parts-state management, accessibility, keyboard\nnavigation-so implementation effort stays focused on presentation and\nproduct-specific UI._",
+      "translation": "_تتولى Spar الأجزاء الصعبة - إدارة الحالة، وإمكانية الوصول، والتنقل بلوحة\nالمفاتيح - ليبقى جهد التنفيذ مركّزًا على العرض وواجهة المستخدم\nالخاصة بالمنتج._"
+    },
+    "a77b205a0503": {
+      "source": "## Next Steps {#next-steps}",
+      "translation": "## الخطوات التالية {#next-steps}"
+    },
+    "ef37e179d72a": {
+      "source": "Ready to get started?",
+      "translation": "هل أنت مستعد للبدء؟"
+    },
+    "7506e4db699e": {
+      "source": "1. **[Install Spar](/headless/docs/installation)** - Set up the library in a\n   React app\n2. **[Browse Components](/headless/docs/overview)** - Explore all 15 available\n   components",
+      "translation": "1. **[ثبّت Spar](/headless/docs/installation)** - أعدّ المكتبة في\n   تطبيق React\n2. **[تصفّح المكوّنات](/headless/docs/overview)** - استكشف جميع المكوّنات الـ 15\n   المتاحة"
+    },
+    "4efd83c3fcc3": {
+      "source": "## Community & Support {#community--support}",
+      "translation": "## المجتمع والدعم {#community--support}"
+    },
+    "b2daebb7e2bc": {
+      "source": "- **GitHub:**\n  [turkishtechnology/takeoff-v2 · packages/spar](https://github.com/turkishtechnology/takeoff-v2/tree/develop/packages/spar)\n- **Issues:**\n  [Report bugs or request features](https://github.com/turkishtechnology/takeoff-v2/issues)",
+      "translation": "- **GitHub:**\n  [turkishtechnology/takeoff-v2 · packages/spar](https://github.com/turkishtechnology/takeoff-v2/tree/develop/packages/spar)\n- **المشكلات:**\n  [أبلغ عن الأخطاء أو اطلب ميزات](https://github.com/turkishtechnology/takeoff-v2/issues)"
+    }
+  }
+}

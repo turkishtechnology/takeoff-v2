@@ -1,0 +1,433 @@
+{
+  "source": "headless/Components/Select.mdx",
+  "segments": {
+    "8598222918d3": {
+      "source": "Select",
+      "translation": "Select"
+    },
+    "e336dcf379cb": {
+      "source": "Fully accessible, headless select component for single-value selection with complete keyboard navigation and ARIA listbox support.",
+      "translation": "Composant de sélection headless entièrement accessible, pour la sélection d'une seule valeur, avec une navigation clavier complète et la prise en charge de la listbox ARIA."
+    },
+    "0ce38e94efb7": {
+      "source": "# Select {#select}",
+      "translation": "# Select {#select}"
+    },
+    "8e34856b9845": {
+      "source": "A headless, fully accessible dropdown component that allows users to choose a\nsingle value from a list of options with complete WAI-ARIA Listbox pattern\nimplementation.",
+      "translation": "Un composant de liste déroulante headless et entièrement accessible qui permet aux utilisateurs de choisir une\nseule valeur dans une liste d'options, avec une implémentation complète du motif WAI-ARIA\nListbox."
+    },
+    "c46e1365d03c": {
+      "source": "`Select` does not include dedicated trigger-icon or selected-indicator\nprimitives. Add any chevron, caret, or selected marker directly inside\n`Select.Trigger` and `Select.Item` so the visual layer stays fully\napplication-owned.",
+      "translation": "`Select` ne comprend pas de primitives dédiées pour l'icône du déclencheur ou l'indicateur\nde sélection. Ajoutez un chevron, un caret ou un marqueur de sélection directement dans\n`Select.Trigger` et `Select.Item` afin que la couche visuelle reste entièrement\nà la charge de l'application."
+    },
+    "485ae3077cc5": {
+      "source": "Pair it with the [Field](./Field.mdx) primitive to get label, description, and\nerror-message wiring with coordinated ARIA IDs — `Select` reads the enclosing\n`Field`'s `invalid`, `disabled`, `required`, and `readOnly` state automatically.",
+      "translation": "Associez-le à la primitive [Field](./Field.mdx) pour câbler le libellé, la description et\nle message d'erreur avec des ID ARIA coordonnés : `Select` lit automatiquement l'état\n`invalid`, `disabled`, `required` et `readOnly` du `Field` englobant."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "2756d2987a3d": {
+      "source": "The live demo shows the recommended pattern: a `Field` wrapper supplying label,\nhelper text, and error message wiring around the `Select` primitive — with a\ncustom chevron in the trigger and a checkmark inside each item to illustrate how\nvisual indicators are composed manually.",
+      "translation": "La démo en direct présente le modèle recommandé : un `Field` enveloppant la primitive `Select`\nqui fournit le câblage du libellé, du texte d'aide et du message d'erreur, avec un\nchevron personnalisé dans le déclencheur et une coche dans chaque élément pour illustrer comment\nles indicateurs visuels sont composés manuellement."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "e60c33faff34": {
+      "source": "- ✅ Single-value selection (`value: string`)\n- ✅ Controlled and uncontrolled usage (`value/defaultValue`,\n  `open/defaultOpen`)\n- ✅ Reads validation, disabled, required, and read-only state from a parent\n  `Field` automatically (direct props still override)\n- ✅ Built-in typeahead search (default 700ms buffer)\n- ✅ Positioning with `useFloating` (offset, flip, shift, hide)\n- ✅ Form integration (generates a hidden input when `name` is provided)\n- ✅ Portal-based content rendering (`container` or `document.body`)\n- ✅ Grouping lists with groups, labels, and separators\n- ✅ Optional scrollable `Select.Viewport` that keeps the highlighted option in\n  view\n- ✅ Optional `Select.Search` filter field (APG combobox with an\n  `aria-activedescendant` listbox); you filter the items\n- ✅ Disabling at the Root or Item level\n- ✅ Compound structure built around Root/Trigger/Content/Item",
+      "translation": "- ✅ Sélection d'une seule valeur (`value: string`)\n- ✅ Utilisation contrôlée et non contrôlée (`value/defaultValue`,\n  `open/defaultOpen`)\n- ✅ Lit automatiquement les états de validation, désactivé, requis et lecture seule d'un\n  `Field` parent (les props directes restent prioritaires)\n- ✅ Recherche par saisie intégrée (tampon de 700 ms par défaut)\n- ✅ Positionnement avec `useFloating` (offset, flip, shift, hide)\n- ✅ Intégration aux formulaires (génère un input masqué lorsque `name` est fourni)\n- ✅ Rendu du contenu dans un portail (`container` ou `document.body`)\n- ✅ Listes regroupées avec groupes, libellés et séparateurs\n- ✅ `Select.Viewport` défilant facultatif qui garde l'option mise en surbrillance\n  visible\n- ✅ Champ de filtre `Select.Search` facultatif (combobox APG avec une listbox\n  `aria-activedescendant`) ; c'est vous qui filtrez les éléments\n- ✅ Désactivation au niveau de Root ou d'Item\n- ✅ Structure composée bâtie autour de Root/Trigger/Content/Item"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Importation {#import}"
+    },
+    "8be525183351": {
+      "source": "`Select` and `Select.Root` refer to the same component — the difference is only\nnotation style. Label, description, and error message are owned by the\n[`Field`](./Field.mdx) primitive when you need them:",
+      "translation": "`Select` et `Select.Root` désignent le même composant ; la différence ne tient qu'au\nstyle de notation. Le libellé, la description et le message d'erreur relèvent de la\nprimitive [`Field`](./Field.mdx) lorsque vous en avez besoin :"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "4869ca6e784b": {
+      "source": "`Select` is built as a compound component:",
+      "translation": "`Select` est conçu comme un composant composé :"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Structure {#structure}"
+    },
+    "a4744b8b3244": {
+      "source": "> `Select.Viewport` is optional — omit it for short lists. Wrap the items in a\n> viewport when the list can grow long enough to need a bounded, scrollable\n> area. Keep the `Select.Arrow` outside the viewport so it stays pinned while\n> the options scroll.",
+      "translation": "> `Select.Viewport` est facultatif : omettez-le pour les listes courtes. Enveloppez les éléments dans un\n> viewport lorsque la liste peut devenir assez longue pour nécessiter une zone délimitée et\n> défilante. Gardez `Select.Arrow` en dehors du viewport pour qu'il reste fixe pendant\n> le défilement des options."
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Flux de données :**"
+    },
+    "33a7cc0be381": {
+      "source": "- `Select.Root` manages open/closed state and the selected value, and provides\n  context.\n- `Select.Trigger` toggles the Root state, displays the selected item's `label`\n  or the `placeholder`, and sets the focus strategy for Content on arrow-key\n  input.\n- `Select.Content` renders into a portal when open and manages highlight state\n  and keyboard navigation.\n- `Select.Viewport` is an optional scrollable wrapper around the options; it\n  only bounds the height and provides the scroll region. Keeping the highlighted\n  item in view during keyboard navigation and typeahead is handled by\n  `Select.Item`, which scrolls itself into the nearest scrollable region (the\n  viewport when present), so it works with or without a viewport.\n- `Select.Item` updates the selection and changes the Root value through click\n  or keyboard interaction. The `label` prop registers the text used for\n  typeahead and for display in the Trigger.\n- `Select.Group` + `Select.Label` establish the semantic group structure.\n- `Select.Separator` is a purely visual divider. It renders\n  `role=\"presentation\"` + `aria-hidden=\"true\"` by default, because a `listbox`\n  may only own `option`/`group` children (`aria-required-children`); pass\n  `role='separator'` to expose it when the divider carries meaning.\n- `Select.Arrow` is an optional arrow positioned relative to the Content\n  placement.",
+      "translation": "- `Select.Root` gère l'état ouvert/fermé et la valeur sélectionnée, et fournit le\n  contexte.\n- `Select.Trigger` bascule l'état de Root, affiche le `label` de l'élément sélectionné\n  ou le `placeholder`, et définit la stratégie de focus de Content lors d'une saisie\n  avec les touches fléchées.\n- `Select.Content` s'affiche dans un portail lorsqu'il est ouvert et gère l'état de surbrillance\n  et la navigation au clavier.\n- `Select.Viewport` est un conteneur défilant facultatif autour des options ; il\n  se contente de limiter la hauteur et de fournir la zone de défilement. Le maintien de l'élément\n  en surbrillance à l'écran pendant la navigation au clavier et la recherche par saisie est assuré par\n  `Select.Item`, qui se fait défiler lui-même dans la zone défilante la plus proche (le\n  viewport s'il est présent) ; cela fonctionne donc avec ou sans viewport.\n- `Select.Item` met à jour la sélection et modifie la valeur de Root par clic\n  ou interaction clavier. La prop `label` enregistre le texte utilisé pour la\n  recherche par saisie et pour l'affichage dans le Trigger.\n- `Select.Group` + `Select.Label` établissent la structure sémantique des groupes.\n- `Select.Separator` est un séparateur purement visuel. Il applique\n  `role=\"presentation\"` + `aria-hidden=\"true\"` par défaut, car une `listbox`\n  ne peut posséder que des enfants `option`/`group` (`aria-required-children`) ; passez\n  `role='separator'` pour l'exposer lorsque le séparateur a une signification.\n- `Select.Arrow` est une flèche facultative positionnée par rapport au placement de\n  Content."
+    },
+    "b638b3ac82a5": {
+      "source": "**Alternative: Tree-shakeable named imports**",
+      "translation": "**Alternative : imports nommés compatibles avec le tree-shaking**"
+    },
+    "85a9c55f9367": {
+      "source": "### Custom Visual Composition {#custom-visual-composition}",
+      "translation": "### Composition visuelle personnalisée {#custom-visual-composition}"
+    },
+    "51399e841016": {
+      "source": "`Select` does not include a separate icon/indicator primitive. The trigger arrow\nor selected marker is added as a normal React element inside the existing parts.",
+      "translation": "`Select` ne comprend pas de primitive d'icône ou d'indicateur distincte. La flèche du déclencheur\nou le marqueur de sélection s'ajoute comme un élément React ordinaire dans les parties existantes."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Exemples de code {#code-examples}"
+    },
+    "91ecde0b5508": {
+      "source": "### Basic Controlled Select {#basic-controlled-select}",
+      "translation": "### Select contrôlé de base {#basic-controlled-select}"
+    },
+    "2cd96b5d179f": {
+      "source": "Basic example where the open state and selected value are controlled by the\nparent component:",
+      "translation": "Exemple de base dans lequel l'état d'ouverture et la valeur sélectionnée sont contrôlés par le\ncomposant parent :"
+    },
+    "f80b0950b2f3": {
+      "source": "### Grouped Items with Labels {#grouped-items-with-labels}",
+      "translation": "### Éléments regroupés avec des libellés {#grouped-items-with-labels}"
+    },
+    "f1e04aed46fa": {
+      "source": "You can section options with `Group` + `Label` + `Separator`:",
+      "translation": "Vous pouvez répartir les options en sections avec `Group` + `Label` + `Separator` :"
+    },
+    "9e5def0d8aa7": {
+      "source": "### Scrollable Select {#scrollable-select}",
+      "translation": "### Select défilant {#scrollable-select}"
+    },
+    "5382fa16c447": {
+      "source": "Wrap the options in `Select.Viewport` to keep a long list within a bounded,\nscrollable area. The Viewport is headless — set a `max-height` and `overflow`\nvia CSS to enable scrolling. Keyboard navigation and typeahead automatically\nkeep the highlighted option in view. Keep `Select.Arrow` outside the viewport so\nit stays pinned while the options scroll.",
+      "translation": "Enveloppez les options dans `Select.Viewport` pour contenir une longue liste dans une zone délimitée\net défilante. Le Viewport est headless : définissez `max-height` et `overflow`\nen CSS pour activer le défilement. La navigation au clavier et la recherche par saisie gardent automatiquement\nl'option en surbrillance visible. Gardez `Select.Arrow` en dehors du viewport pour\nqu'il reste fixe pendant le défilement des options."
+    },
+    "af3f62c70fe9": {
+      "source": "### Searchable Select {#searchable-select}",
+      "translation": "### Select avec recherche {#searchable-select}"
+    },
+    "ab1ec20fd1e9": {
+      "source": "`Select.Search` adds a filter field above the options. It takes focus when the\nlist opens; characters, <kbd>Space</kbd>, <kbd>Home</kbd> and <kbd>End</kbd>\nedit the query, while arrows, <kbd>PageUp</kbd> / <kbd>PageDown</kbd>,\n<kbd>Enter</kbd> and <kbd>Esc</kbd> still drive the list. The search does not\nfilter — render only the `Select.Item`s that match its `value`. When the\nhighlighted option is filtered out, the highlight moves to the first one left;\nthe query resets to `''` while the list is closed.",
+      "translation": "`Select.Search` ajoute un champ de filtre au-dessus des options. Il prend le focus à l'ouverture de la liste ; les caractères, <kbd>Space</kbd>, <kbd>Home</kbd> et <kbd>End</kbd> modifient la requête, tandis que les flèches, <kbd>PageUp</kbd> / <kbd>PageDown</kbd>, <kbd>Enter</kbd> et <kbd>Esc</kbd> pilotent toujours la liste. La recherche ne filtre pas d'elle-même : affichez uniquement les `Select.Item` qui correspondent à sa `value`. Si l'option mise en évidence est filtrée, la mise en évidence passe à la première option restante ; la requête est réinitialisée à `''` tant que la liste est fermée."
+    },
+    "570304c01361": {
+      "source": "With a search present, `Select.Viewport` becomes the `listbox` (a listbox may\nown only options and groups, never a text field) and the search becomes the\n`combobox`, so the items must sit inside a `Select.Viewport`.",
+      "translation": "En présence d'une recherche, `Select.Viewport` devient la `listbox` (une listbox ne peut\nposséder que des options et des groupes, jamais un champ de texte) et la recherche devient le\n`combobox` ; les éléments doivent donc se trouver dans un `Select.Viewport`."
+    },
+    "013d4fbf2483": {
+      "source": "### With Field (label, description, error) {#with-field-label-description-error}",
+      "translation": "### Avec Field (libellé, description, erreur) {#with-field-label-description-error}"
+    },
+    "13e8397ae8ee": {
+      "source": "Wrap `Select` with `Field` to attach a label, helper text, and an error message.\nThe trigger's `aria-labelledby` and `aria-describedby` are wired automatically\nthrough Field context, and `invalid` / `disabled` / `required` / `readOnly`\npropagate down to the trigger and the hidden form input.",
+      "translation": "Enveloppez `Select` dans `Field` pour associer un libellé, un texte d'aide et un message d'erreur.\nLes attributs `aria-labelledby` et `aria-describedby` du déclencheur sont câblés automatiquement\nvia le contexte de Field, et `invalid` / `disabled` / `required` / `readOnly`\nse propagent jusqu'au déclencheur et à l'input de formulaire masqué."
+    },
+    "4487237958c0": {
+      "source": "When the enclosing `Field` is `invalid`, the trigger receives\n`aria-invalid=\"true\"` and its `aria-describedby` points to the rendered\n`Field.ErrorMessage` instead of `Field.Description`.",
+      "translation": "Lorsque le `Field` englobant est `invalid`, le déclencheur reçoit\n`aria-invalid=\"true\"` et son `aria-describedby` pointe vers le\n`Field.ErrorMessage` affiché au lieu de `Field.Description`."
+    },
+    "500c99c2baae": {
+      "source": "### Disabled and Read-only via Field {#disabled-and-read-only-via-field}",
+      "translation": "### Désactivé et lecture seule via Field {#disabled-and-read-only-via-field}"
+    },
+    "b68f41f62a53": {
+      "source": "`disabled` and `readOnly` propagate from Field. A read-only Select can still be\nopened and inspected, but its value cannot change.",
+      "translation": "`disabled` et `readOnly` se propagent depuis Field. Un Select en lecture seule peut toujours être\nouvert et consulté, mais sa valeur ne peut pas changer."
+    },
+    "9bc653aa241a": {
+      "source": "### Form Integration {#form-integration}",
+      "translation": "### Intégration aux formulaires {#form-integration}"
+    },
+    "0bbadc1f6d77": {
+      "source": "When `name` is provided, Root generates a hidden input for the selected value.",
+      "translation": "Lorsque `name` est fourni, Root génère un input masqué pour la valeur sélectionnée."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "7615ebb74227": {
+      "source": "### Select / Select.Root {#select--selectroot}",
+      "translation": "### Select / Select.Root {#select--selectroot}"
+    },
+    "2f438baf33a7": {
+      "source": "Provides the root state and context. `Select` and `Select.Root` are the same\ncomponent - the difference is only import/notation style.",
+      "translation": "Fournit l'état racine et le contexte. `Select` et `Select.Root` sont le même\ncomposant ; la différence ne tient qu'au style d'importation et de notation."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Props**"
+    },
+    "d30a510fdbd5": {
+      "source": "| Name            | Type                      | Default     | Description                                                       |\n| --------------- | ------------------------- | ----------- | ----------------------------------------------------------------- |\n| `id?`           | `string`                  | `undefined` | Base id for ARIA relationship ids                                 |\n| `value?`        | `string`                  | `undefined` | Controlled selected value                                         |\n| `defaultValue?` | `string`                  | `undefined` | Initial uncontrolled value                                        |\n| `onChange?`     | `(value: string) => void` | `undefined` | Value change callback                                             |\n| `open?`         | `boolean`                 | `undefined` | Controlled open/closed state                                      |\n| `defaultOpen?`  | `boolean`                 | `false`     | Initial uncontrolled open state                                   |\n| `onOpenChange?` | `(open: boolean) => void` | `undefined` | Open/closed change callback                                       |\n| `invalid?`      | `boolean`                 | `false`     | Validation state; inherited from a parent `Field` when present    |\n| `disabled?`     | `boolean`                 | `false`     | Disables the entire Select; inherited from `Field` when present   |\n| `required?`     | `boolean`                 | `false`     | Marks the field as required; inherited from `Field` when present  |\n| `readOnly?`     | `boolean`                 | `false`     | Read-only state; inherited from `Field` when present              |\n| `name?`         | `string`                  | `undefined` | Form field name; generates a hidden input when `value` is defined |\n| `dir?`          | `'ltr' \\| 'rtl'`          | `'ltr'`     | Writing direction                                                 |\n| `autoFocus?`    | `boolean`                 | `false`     | Focuses the trigger on mount                                      |\n| `as?`           | `React.ElementType`       | `'div'`     | Polymorphic element for Root                                      |\n| `children?`     | `React.ReactNode`         | `undefined` | Root content                                                      |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| --------------- | ------------------------- | ----------- | ----------------------------------------------------------------- |\n| `id?` | `string` | `undefined` | Id de base pour les id des relations ARIA |\n| `value?` | `string` | `undefined` | Valeur sélectionnée contrôlée |\n| `defaultValue?` | `string` | `undefined` | Valeur initiale non contrôlée |\n| `onChange?` | `(value: string) => void` | `undefined` | Callback de changement de valeur |\n| `open?` | `boolean` | `undefined` | État ouvert/fermé contrôlé |\n| `defaultOpen?` | `boolean` | `false` | État d'ouverture initial non contrôlé |\n| `onOpenChange?` | `(open: boolean) => void` | `undefined` | Callback de changement d'état ouvert/fermé |\n| `invalid?` | `boolean` | `false` | État de validation ; hérité d'un `Field` parent s'il est présent |\n| `disabled?` | `boolean` | `false` | Désactive l'ensemble du Select ; hérité de `Field` s'il est présent |\n| `required?` | `boolean` | `false` | Marque le champ comme requis ; hérité de `Field` s'il est présent |\n| `readOnly?` | `boolean` | `false` | État lecture seule ; hérité de `Field` s'il est présent |\n| `name?` | `string` | `undefined` | Nom du champ de formulaire ; génère un input masqué lorsque `value` est défini |\n| `dir?` | `'ltr' \\| 'rtl'` | `'ltr'` | Sens d'écriture |\n| `autoFocus?` | `boolean` | `false` | Place le focus sur le déclencheur au montage |\n| `as?` | `React.ElementType` | `'div'` | Élément polymorphe pour Root |\n| `children?` | `React.ReactNode` | `undefined` | Contenu de Root |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Événements**"
+    },
+    "5c3837efe704": {
+      "source": "| Name           | Parameters        | Description               | When Triggered                                          |\n| -------------- | ----------------- | ------------------------- | ------------------------------------------------------- |\n| `onChange`     | `(value: string)` | Selected value changes    | When an item is selected or controlled state is updated |\n| `onOpenChange` | `(open: boolean)` | Open/closed state changes | On trigger interaction or programmatic open/close calls |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| -------------- | ----------------- | ------------------------- | ------------------------------------------------------- |\n| `onChange` | `(value: string)` | La valeur sélectionnée change | Lorsqu'un élément est sélectionné ou que l'état contrôlé est mis à jour |\n| `onOpenChange` | `(open: boolean)` | L'état ouvert/fermé change | Lors d'une interaction avec le déclencheur ou d'appels d'ouverture/fermeture par programmation |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**Attributs HTML**"
+    },
+    "40be35c133ee": {
+      "source": "| Attribute        | Value | Purpose                                                         |\n| ---------------- | ----- | --------------------------------------------------------------- |\n| `data-invalid`   | `\"\"`  | Added when Root (or the enclosing Field) is in an invalid state |\n| `data-disabled`  | `\"\"`  | Added when Root (or the enclosing Field) is disabled            |\n| `data-required`  | `\"\"`  | Added when Root (or the enclosing Field) is required            |\n| `data-readonly`  | `\"\"`  | Added when Root (or the enclosing Field) is read-only           |\n| `data-autofocus` | `\"\"`  | Added when `autoFocus` is true                                  |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ---------------- | ----- | --------------------------------------------------------------- |\n| `data-invalid` | `\"\"` | Ajouté lorsque Root (ou le Field englobant) est dans un état invalide |\n| `data-disabled` | `\"\"` | Ajouté lorsque Root (ou le Field englobant) est désactivé |\n| `data-required` | `\"\"` | Ajouté lorsque Root (ou le Field englobant) est requis |\n| `data-readonly` | `\"\"` | Ajouté lorsque Root (ou le Field englobant) est en lecture seule |\n| `data-autofocus` | `\"\"` | Ajouté lorsque `autoFocus` vaut true |"
+    },
+    "03892ff31371": {
+      "source": "### Select.Trigger {#selecttrigger}",
+      "translation": "### Select.Trigger {#selecttrigger}"
+    },
+    "bbb941b27c3f": {
+      "source": "Trigger part that opens and closes the root state.",
+      "translation": "Partie déclencheur qui ouvre et ferme l'état racine."
+    },
+    "9878f404d16f": {
+      "source": "| Name               | Type                                                                        | Default                | Description                                           |\n| ------------------ | --------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------- |\n| `placeholder?`     | `string`                                                                    | `undefined`            | Text shown when no value is selected                  |\n| `children?`        | `React.ReactNode \\| ((state: SelectTriggerRenderProps) => React.ReactNode)` | `undefined`            | Normal content or a render-props function             |\n| `as?`              | `React.ElementType`                                                         | `'button'`             | Polymorphic element for Trigger                       |\n| `disabled?`        | `boolean`                                                                   | Root `disabled` value  | Trigger disabled value; falls back to Root if omitted |\n| `autoFocus?`       | `boolean`                                                                   | Root `autoFocus` value | Autofocus at the button level                         |\n| `isLoading?`       | `boolean`                                                                   | `false`                | Button loading state (`ButtonOwnProps`)               |\n| `isPressed?`       | `boolean`                                                                   | `undefined`            | Button toggle state (`ButtonOwnProps`)                |\n| `onPressedChange?` | `(pressed: boolean) => void`                                                | `undefined`            | Button toggle change callback                         |\n| `ref?`             | `React.Ref<HTMLElement>`                                                    | `undefined`            | Forwarded ref                                         |\n| `...props`         | `ButtonProps`                                                               | -                      | Other HTML/ARIA props inherited from Button           |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ------------------ | --------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------- |\n| `placeholder?` | `string` | `undefined` | Texte affiché lorsqu'aucune valeur n'est sélectionnée |\n| `children?` | `React.ReactNode \\| ((state: SelectTriggerRenderProps) => React.ReactNode)` | `undefined` | Contenu normal ou fonction de render props |\n| `as?` | `React.ElementType` | `'button'` | Élément polymorphe pour Trigger |\n| `disabled?` | `boolean` | Valeur `disabled` de Root | Valeur désactivée du Trigger ; utilise celle de Root si omise |\n| `autoFocus?` | `boolean` | Valeur `autoFocus` de Root | Focus automatique au niveau du bouton |\n| `isLoading?` | `boolean` | `false` | État de chargement du bouton (`ButtonOwnProps`) |\n| `isPressed?` | `boolean` | `undefined` | État de bascule du bouton (`ButtonOwnProps`) |\n| `onPressedChange?` | `(pressed: boolean) => void` | `undefined` | Callback de changement de l'état de bascule du bouton |\n| `ref?` | `React.Ref<HTMLElement>` | `undefined` | Ref transmise |\n| `...props` | `ButtonProps` | - | Autres props HTML/ARIA héritées de Button |"
+    },
+    "ce4d946840f0": {
+      "source": "**Render Props (SelectTriggerRenderProps)**",
+      "translation": "**Render props (SelectTriggerRenderProps)**"
+    },
+    "e051eaa84b2f": {
+      "source": "| Property   | Type                  | Description                                      |\n| ---------- | --------------------- | ------------------------------------------------ |\n| `isOpen`   | `boolean`             | Whether the dropdown is currently visible        |\n| `value`    | `string \\| undefined` | The currently selected value                     |\n| `label`    | `string \\| undefined` | The label of the currently selected item         |\n| `disabled` | `boolean`             | Whether the trigger is disabled                  |\n| `open`     | `() => void`          | Function to programmatically open the dropdown   |\n| `close`    | `() => void`          | Function to programmatically close the dropdown  |\n| `toggle`   | `() => void`          | Function to programmatically toggle the dropdown |",
+      "translation": "| Propriété | Type | Description |\n| ---------- | --------------------- | ------------------------------------------------ |\n| `isOpen` | `boolean` | Indique si la liste déroulante est actuellement visible |\n| `value` | `string \\| undefined` | La valeur actuellement sélectionnée |\n| `label` | `string \\| undefined` | Le libellé de l'élément actuellement sélectionné |\n| `disabled` | `boolean` | Indique si le déclencheur est désactivé |\n| `open` | `() => void` | Fonction pour ouvrir la liste déroulante par programmation |\n| `close` | `() => void` | Fonction pour fermer la liste déroulante par programmation |\n| `toggle` | `() => void` | Fonction pour basculer la liste déroulante par programmation |"
+    },
+    "2239c78f8181": {
+      "source": "| Name        | Parameters                                  | Description                       | When Triggered                                   |\n| ----------- | ------------------------------------------- | --------------------------------- | ------------------------------------------------ |\n| `onClick`   | `(event: React.MouseEvent<HTMLElement>)`    | Trigger click/activation callback | After mouse click or Button activation           |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLElement>)` | Trigger keydown callback          | On every keydown event, before internal handling |\n| `onFocus`   | `(event: React.FocusEvent<HTMLElement>)`    | Button focus callback             | When the trigger receives focus                  |\n| `onBlur`    | `(event: React.FocusEvent<HTMLElement>)`    | Button blur callback              | When the trigger loses focus                     |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ----------- | ------------------------------------------- | --------------------------------- | ------------------------------------------------ |\n| `onClick` | `(event: React.MouseEvent<HTMLElement>)` | Callback de clic/activation du déclencheur | Après un clic de souris ou l'activation du Button |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLElement>)` | Callback keydown du déclencheur | À chaque événement keydown, avant le traitement interne |\n| `onFocus` | `(event: React.FocusEvent<HTMLElement>)` | Callback de focus du bouton | Lorsque le déclencheur reçoit le focus |\n| `onBlur` | `(event: React.FocusEvent<HTMLElement>)` | Callback de perte de focus du bouton | Lorsque le déclencheur perd le focus |"
+    },
+    "01f4bb3d3385": {
+      "source": "| Attribute          | Value                | Purpose                                                                                                 |\n| ------------------ | -------------------- | ------------------------------------------------------------------------------------------------------- |\n| `role`             | `\"combobox\"`         | Trigger semantic role                                                                                   |\n| `aria-haspopup`    | `\"listbox\"`          | Type of panel that opens                                                                                |\n| `aria-expanded`    | `boolean`            | Open/closed state                                                                                       |\n| `aria-controls`    | `string`             | Id of the content element                                                                               |\n| `aria-labelledby`  | `string`             | References the Field label id when inside Field; omitted standalone (use `aria-label`)                  |\n| `aria-describedby` | `string`             | Points to `Field.Description`, or `Field.ErrorMessage` while `invalid` is true                          |\n| `aria-required`    | `true`               | Added when Root `required` is true                                                                      |\n| `aria-invalid`     | `true`               | Added when Root (or the enclosing Field) is in an invalid state                                         |\n| `aria-readonly`    | `true`               | Added when Root (or the enclosing Field) is read-only                                                   |\n| `id`               | `string`             | Equals the Field's `fieldId` when wrapped in a `Field`, so `Field.Label` `htmlFor` lands on the trigger |\n| `data-state`       | `\"open\" \\| \"closed\"` | Open/closed state                                                                                       |\n| `data-invalid`     | `\"\"`                 | Added when invalid (own prop or inherited from Field)                                                   |\n| `data-required`    | `\"\"`                 | Added when required (own prop or inherited from Field)                                                  |\n| `data-readonly`    | `\"\"`                 | Added when read-only (own prop or inherited from Field)                                                 |\n| `data-placeholder` | `\"\"`                 | Added when there is no selected value                                                                   |\n| `data-disabled`    | `\"\"`                 | Button disabled state                                                                                   |\n| `data-loading`     | `\"\"`                 | Button loading state                                                                                    |\n| `data-pressed`     | `\"\"`                 | Button toggle pressed state                                                                             |\n| `data-autofocus`   | `\"\"`                 | Button autofocus state                                                                                  |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ------------------ | -------------------- | ------------------------------------------------------------------------------------------------------- |\n| `role` | `\"combobox\"` | Rôle sémantique du déclencheur |\n| `aria-haspopup` | `\"listbox\"` | Type de panneau qui s'ouvre |\n| `aria-expanded` | `boolean` | État ouvert/fermé |\n| `aria-controls` | `string` | Id de l'élément de contenu |\n| `aria-labelledby` | `string` | Référence l'id du libellé du Field dans un Field ; omis en mode autonome (utilisez `aria-label`) |\n| `aria-describedby` | `string` | Pointe vers `Field.Description`, ou vers `Field.ErrorMessage` tant que `invalid` vaut true |\n| `aria-required` | `true` | Ajouté lorsque `required` de Root vaut true |\n| `aria-invalid` | `true` | Ajouté lorsque Root (ou le Field englobant) est dans un état invalide |\n| `aria-readonly` | `true` | Ajouté lorsque Root (ou le Field englobant) est en lecture seule |\n| `id` | `string` | Égal au `fieldId` du Field lorsqu'il est enveloppé dans un `Field`, afin que le `htmlFor` de `Field.Label` cible le déclencheur |\n| `data-state` | `\"open\" \\| \"closed\"` | État ouvert/fermé |\n| `data-invalid` | `\"\"` | Ajouté lorsqu'il est invalide (prop propre ou héritée de Field) |\n| `data-required` | `\"\"` | Ajouté lorsqu'il est requis (prop propre ou héritée de Field) |\n| `data-readonly` | `\"\"` | Ajouté lorsqu'il est en lecture seule (prop propre ou héritée de Field) |\n| `data-placeholder` | `\"\"` | Ajouté lorsqu'aucune valeur n'est sélectionnée |\n| `data-disabled` | `\"\"` | État désactivé du bouton |\n| `data-loading` | `\"\"` | État de chargement du bouton |\n| `data-pressed` | `\"\"` | État enfoncé de la bascule du bouton |\n| `data-autofocus` | `\"\"` | État de focus automatique du bouton |"
+    },
+    "a513b0ff6e91": {
+      "source": "### Select.Content {#selectcontent}",
+      "translation": "### Select.Content {#selectcontent}"
+    },
+    "3ef8546341fa": {
+      "source": "Popup content layer. It does not render when closed.",
+      "translation": "Couche de contenu contextuel. Elle n'est pas affichée lorsque le Select est fermé."
+    },
+    "f3250567f19c": {
+      "source": "| Name                    | Type                                     | Default         | Description                                                                   |\n| ----------------------- | ---------------------------------------- | --------------- | ----------------------------------------------------------------------------- |\n| `side?`                 | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'bottom'`      | Preferred placement side                                                      |\n| `align?`                | `'start' \\| 'center' \\| 'end'`           | `'center'`      | Alignment relative to the Trigger                                             |\n| `container?`            | `HTMLElement \\| null`                    | `document.body` | Portal target                                                                 |\n| `onEscapeKeyDown?`      | `(event: KeyboardEvent) => void`         | `undefined`     | Escape key callback (`preventDefault` can stop closing)                       |\n| `onPointerDownOutside?` | `(event: PointerEvent) => void`          | `undefined`     | Outside click callback (`preventDefault` can stop closing)                    |\n| `onCloseAutoFocus?`     | `(event: FocusEvent) => void`            | `undefined`     | Called before focus returns to the Trigger (`preventDefault` keeps focus put) |\n| `as?`                   | `React.ElementType`                      | `'div'`         | Polymorphic element for Content                                               |\n| `ref?`                  | `React.Ref<HTMLElement>`                 | `undefined`     | Forwarded ref                                                                 |\n| `children?`             | `React.ReactNode`                        | `undefined`     | Content children                                                              |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ----------------------- | ---------------------------------------- | --------------- | ----------------------------------------------------------------------------- |\n| `side?` | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'bottom'` | Côté de placement préféré |\n| `align?` | `'start' \\| 'center' \\| 'end'` | `'center'` | Alignement par rapport au Trigger |\n| `container?` | `HTMLElement \\| null` | `document.body` | Cible du portail |\n| `onEscapeKeyDown?` | `(event: KeyboardEvent) => void` | `undefined` | Callback de la touche Escape (`preventDefault` peut empêcher la fermeture) |\n| `onPointerDownOutside?` | `(event: PointerEvent) => void` | `undefined` | Callback de clic à l'extérieur (`preventDefault` peut empêcher la fermeture) |\n| `onCloseAutoFocus?` | `(event: FocusEvent) => void` | `undefined` | Appelé avant que le focus ne revienne au Trigger (`preventDefault` laisse le focus en place) |\n| `as?` | `React.ElementType` | `'div'` | Élément polymorphe pour Content |\n| `ref?` | `React.Ref<HTMLElement>` | `undefined` | Ref transmise |\n| `children?` | `React.ReactNode` | `undefined` | Enfants de Content |"
+    },
+    "5c7b4560263a": {
+      "source": "| Name                   | Parameters                                     | Description              | When Triggered                                                                                                                                                                    |\n| ---------------------- | ---------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `onKeyDown`            | `(event: React.KeyboardEvent<HTMLDivElement>)` | Content keydown callback | When keydown occurs while Content is focused                                                                                                                                      |\n| `onEscapeKeyDown`      | `(event: KeyboardEvent)`                       | Escape callback          | When `Escape` is pressed while Content is focused                                                                                                                                 |\n| `onPointerDownOutside` | `(event: PointerEvent)`                        | Outside click callback   | When pointer down happens outside Trigger/Content                                                                                                                                 |\n| `onCloseAutoFocus`     | `(event: FocusEvent)`                          | Focus-return callback    | When Content closes from inside (Escape, Enter/Space, Tab, item click), right before focus returns to the Trigger. Not called for outside-pointer dismissal, which moves no focus |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ---------------------- | ---------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLDivElement>)` | Callback keydown de Content | Lorsqu'un keydown se produit alors que Content a le focus |\n| `onEscapeKeyDown` | `(event: KeyboardEvent)` | Callback d'Escape | Lorsque `Escape` est pressée alors que Content a le focus |\n| `onPointerDownOutside` | `(event: PointerEvent)` | Callback de clic à l'extérieur | Lorsqu'un pointer down se produit en dehors de Trigger/Content |\n| `onCloseAutoFocus` | `(event: FocusEvent)` | Callback de retour du focus | Lorsque Content se ferme depuis l'intérieur (Escape, Enter/Space, Tab, clic sur un élément), juste avant que le focus ne revienne au Trigger. Non appelé lors d'une fermeture par pointeur à l'extérieur, qui ne déplace pas le focus |"
+    },
+    "fb99de18e377": {
+      "source": "| Attribute         | Value                                    | Purpose                                |\n| ----------------- | ---------------------------------------- | -------------------------------------- |\n| `id`              | `string`                                 | ARIA connection to the Trigger         |\n| `role`            | `\"listbox\"`                              | Listbox semantics                      |\n| `aria-labelledby` | `string`                                 | Reference to the Trigger id            |\n| `tabIndex`        | `-1`                                     | Programmatic focus for the popup panel |\n| `data-state`      | `\"open\"`                                 | Content renders only while open        |\n| `data-side`       | `\"top\" \\| \"right\" \\| \"bottom\" \\| \"left\"` | Computed floating side                 |\n| `data-align`      | `\"start\" \\| \"center\" \\| \"end\"`           | Computed floating alignment            |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ----------------- | ---------------------------------------- | -------------------------------------- |\n| `id` | `string` | Liaison ARIA avec le Trigger |\n| `role` | `\"listbox\"` | Sémantique de listbox |\n| `aria-labelledby` | `string` | Référence à l'id du Trigger |\n| `tabIndex` | `-1` | Focus par programmation pour le panneau contextuel |\n| `data-state` | `\"open\"` | Content n'est affiché que lorsqu'il est ouvert |\n| `data-side` | `\"top\" \\| \"right\" \\| \"bottom\" \\| \"left\"` | Côté flottant calculé |\n| `data-align` | `\"start\" \\| \"center\" \\| \"end\"` | Alignement flottant calculé |"
+    },
+    "76a1f4ae2cd2": {
+      "source": "**Positioning Notes**",
+      "translation": "**Remarques sur le positionnement**"
+    },
+    "7f2dc19263ba": {
+      "source": "- `useFloating` middleware: `offset(8)`, `flip()`, `shift({ padding: 8 })`,\n  `hide()`\n- `minWidth` is matched to the trigger width\n- `Select.Arrow` is positioned automatically through context when rendered\n  inside Content",
+      "translation": "- Middleware `useFloating` : `offset(8)`, `flip()`, `shift({ padding: 8 })`,\n  `hide()`\n- `minWidth` est aligné sur la largeur du déclencheur\n- `Select.Arrow` est positionné automatiquement via le contexte lorsqu'il est affiché\n  dans Content"
+    },
+    "677b24075376": {
+      "source": "### Select.Search {#selectsearch}",
+      "translation": "### Select.Search {#selectsearch}"
+    },
+    "6173e3316511": {
+      "source": "A filter field inside `Select.Content`. With one mounted it is the APG combobox:\n`role=\"combobox\"`, `aria-expanded`, `aria-autocomplete=\"list\"`, `aria-controls`\npointing at `Select.Viewport` (now the listbox), and `aria-activedescendant`\npointing at the highlighted option. Give it an accessible name with\n`aria-label`.",
+      "translation": "Un champ de filtre dans `Select.Content`. Lorsqu'il est monté, c'est le combobox APG :\n`role=\"combobox\"`, `aria-expanded`, `aria-autocomplete=\"list\"`, `aria-controls`\npointant vers `Select.Viewport` (devenu la listbox), et `aria-activedescendant`\npointant vers l'option en surbrillance. Donnez-lui un nom accessible avec\n`aria-label`."
+    },
+    "753fc9ba5534": {
+      "source": "| Name             | Type                                  | Default     | Description                                                       |\n| ---------------- | ------------------------------------- | ----------- | ----------------------------------------------------------------- |\n| `as?`            | `React.ElementType`                   | `'input'`   | Polymorphic element type to render                                |\n| `value?`         | `string`                              | `undefined` | Controlled query                                                  |\n| `defaultValue?`  | `string`                              | `''`        | Initial query for uncontrolled usage                              |\n| `onValueChange?` | `(value: string) => void`             | `undefined` | Called on every edit, and with `''` once the list is closed       |\n| `ref?`           | `React.Ref<HTMLInputElement \\| null>` | `undefined` | Forwarded ref to the input                                        |\n| `...props`       | `InputHTMLAttributes`                 | -           | All standard input attributes (`aria-label`, `placeholder`, etc.) |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ---------------- | ------------------------------------- | ----------- | ----------------------------------------------------------------- |\n| `as?` | `React.ElementType` | `'input'` | Type d'élément polymorphe à afficher |\n| `value?` | `string` | `undefined` | Requête contrôlée |\n| `defaultValue?` | `string` | `''` | Requête initiale en mode non contrôlé |\n| `onValueChange?` | `(value: string) => void` | `undefined` | Appelé à chaque modification, et avec `''` une fois la liste fermée |\n| `ref?` | `React.Ref<HTMLInputElement \\| null>` | `undefined` | Ref transmise à l'input |\n| `...props` | `InputHTMLAttributes` | - | Tous les attributs d'input standard (`aria-label`, `placeholder`, etc.) |"
+    },
+    "e1afdcf4b9f0": {
+      "source": "| Name            | Parameters      | Description          | When Triggered                                           |\n| --------------- | --------------- | -------------------- | -------------------------------------------------------- |\n| `onValueChange` | `value: string` | The query changed    | On every edit; with `''` while closed                    |\n| `onChange`      | `ChangeEvent`   | Native change, first | Before `onValueChange`; `preventDefault` vetoes the edit |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| --------------- | --------------- | -------------------- | -------------------------------------------------------- |\n| `onValueChange` | `value: string` | La requête a changé | À chaque modification ; avec `''` lorsque la liste est fermée |\n| `onChange` | `ChangeEvent` | Changement natif, en premier | Avant `onValueChange` ; `preventDefault` annule la modification |"
+    },
+    "e85a38afd749": {
+      "source": "### Select.Viewport {#selectviewport}",
+      "translation": "### Select.Viewport {#selectviewport}"
+    },
+    "39f284688040": {
+      "source": "An optional scrollable region that wraps the options. Use it when the list can\ngrow long enough to need a bounded, scrollable area. Headless: renders a plain\nelement with no visual opinions — apply a `max-height` and `overflow` (e.g.\n`overflow-y: auto`) via `className`/`style` to enable scrolling.",
+      "translation": "Une zone défilante facultative qui enveloppe les options. Utilisez-la lorsque la liste peut\ndevenir assez longue pour nécessiter une zone délimitée et défilante. Headless : affiche un simple\nélément sans aucun parti pris visuel ; appliquez `max-height` et `overflow` (p. ex.\n`overflow-y: auto`) via `className`/`style` pour activer le défilement."
+    },
+    "5f7f6838a812": {
+      "source": "The Viewport is purely presentational — it just provides the bounded, scrollable\nbox. Keeping the highlighted option visible during keyboard navigation and\ntypeahead is handled by `Select.Item`, which scrolls itself into its nearest\nscrollable ancestor (this Viewport when present). It works the same whether or\nnot a Viewport is used. Keep `Select.Arrow` as a sibling _outside_ the Viewport\nso it stays pinned while the options scroll.",
+      "translation": "Le Viewport est purement présentationnel : il fournit seulement la boîte délimitée et défilante.\nLe maintien de l'option en surbrillance à l'écran pendant la navigation au clavier et la\nrecherche par saisie est assuré par `Select.Item`, qui se fait défiler lui-même dans son\nancêtre défilant le plus proche (ce Viewport s'il est présent). Le fonctionnement est identique avec ou\nsans Viewport. Gardez `Select.Arrow` comme élément frère _en dehors_ du Viewport\npour qu'il reste fixe pendant le défilement des options."
+    },
+    "320c5a85c102": {
+      "source": "Defaults to `role=\"presentation\"` so it stays transparent in the accessibility\ntree, preserving the `listbox` → `option` structure. Override `role` if you need\ndifferent semantics. With a `Select.Search` in the content it becomes the\n`listbox` itself (and takes an `id` and `aria-labelledby`), overriding `role`.",
+      "translation": "Il utilise `role=\"presentation\"` par défaut afin de rester transparent dans l'arbre\nd'accessibilité, en préservant la structure `listbox` → `option`. Remplacez `role` si vous avez besoin\nd'une sémantique différente. Avec un `Select.Search` dans le contenu, il devient lui-même la\n`listbox` (et reçoit un `id` et un `aria-labelledby`), ce qui remplace `role`."
+    },
+    "ad8d16ff691e": {
+      "source": "| Name        | Type                             | Default          | Description                                                  |\n| ----------- | -------------------------------- | ---------------- | ------------------------------------------------------------ |\n| `as?`       | `React.ElementType`              | `'div'`          | Polymorphic element type to render                           |\n| `role?`     | `string`                         | `'presentation'` | ARIA role for the viewport element                           |\n| `ref?`      | `React.Ref<HTMLElement \\| null>` | `undefined`      | Forwarded ref to the viewport element                        |\n| `children?` | `React.ReactNode`                | `undefined`      | Options, groups, labels, and separators                      |\n| `...props`  | `HTMLAttributes`                 | -                | All standard element attributes (`className`, `style`, etc.) |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ----------- | -------------------------------- | ---------------- | ------------------------------------------------------------ |\n| `as?` | `React.ElementType` | `'div'` | Type d'élément polymorphe à afficher |\n| `role?` | `string` | `'presentation'` | Rôle ARIA de l'élément viewport |\n| `ref?` | `React.Ref<HTMLElement \\| null>` | `undefined` | Ref transmise à l'élément viewport |\n| `children?` | `React.ReactNode` | `undefined` | Options, groupes, libellés et séparateurs |\n| `...props` | `HTMLAttributes` | - | Tous les attributs d'élément standard (`className`, `style`, etc.) |"
+    },
+    "ce9e4988d1ab": {
+      "source": "| Name | Parameters | Description           | When Triggered                        |\n| ---- | ---------- | --------------------- | ------------------------------------- |\n| -    | -          | No interactive events | Viewport is a non-interactive wrapper |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ---- | ---------- | --------------------- | ------------------------------------- |\n| - | - | Aucun événement interactif | Le Viewport est un conteneur non interactif |"
+    },
+    "1bcee7979f69": {
+      "source": "| Attribute | Value            | Purpose                                         |\n| --------- | ---------------- | ----------------------------------------------- |\n| `role`    | `'presentation'` | Keeps the viewport transparent in the a11y tree |",
+      "translation": "| Attribut | Valeur | Rôle |\n| --------- | ---------------- | ----------------------------------------------- |\n| `role` | `'presentation'` | Garde le viewport transparent dans l'arbre d'accessibilité |"
+    },
+    "37a6b3685cab": {
+      "source": "### Select.Item {#selectitem}",
+      "translation": "### Select.Item {#selectitem}"
+    },
+    "8e91a81fe83c": {
+      "source": "Selectable option part.",
+      "translation": "Partie option sélectionnable."
+    },
+    "81f0687d93ed": {
+      "source": "| Name        | Type                                                                     | Default     | Description                                                             |\n| ----------- | ------------------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------- |\n| `value`     | `string`                                                                 | -           | Item value (required)                                                   |\n| `disabled?` | `boolean`                                                                | `false`     | Disables the item                                                       |\n| `label?`    | `string`                                                                 | `undefined` | Text label — shown in the Trigger when selected, and used for typeahead |\n| `children?` | `React.ReactNode \\| ((state: SelectItemRenderProps) => React.ReactNode)` | `undefined` | Normal content or render-props                                          |\n| `as?`       | `React.ElementType`                                                      | `'div'`     | Polymorphic element for Item                                            |\n| `ref?`      | `React.Ref<HTMLElement>`                                                 | `undefined` | Forwarded ref                                                           |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ----------- | ------------------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------- |\n| `value` | `string` | - | Valeur de l'élément (obligatoire) |\n| `disabled?` | `boolean` | `false` | Désactive l'élément |\n| `label?` | `string` | `undefined` | Libellé texte : affiché dans le Trigger lorsqu'il est sélectionné, et utilisé pour la recherche par saisie |\n| `children?` | `React.ReactNode \\| ((state: SelectItemRenderProps) => React.ReactNode)` | `undefined` | Contenu normal ou render props |\n| `as?` | `React.ElementType` | `'div'` | Élément polymorphe pour Item |\n| `ref?` | `React.Ref<HTMLElement>` | `undefined` | Ref transmise |"
+    },
+    "405fb7532896": {
+      "source": "**Render Props (SelectItemRenderProps)**",
+      "translation": "**Render props (SelectItemRenderProps)**"
+    },
+    "64e18268f8a4": {
+      "source": "| Property        | Type         | Description                                   |\n| --------------- | ------------ | --------------------------------------------- |\n| `isSelected`    | `boolean`    | Whether this item is currently selected       |\n| `isHighlighted` | `boolean`    | Whether this item is currently highlighted    |\n| `disabled`      | `boolean`    | Whether this item is disabled                 |\n| `select`        | `() => void` | Function to programmatically select this item |",
+      "translation": "| Propriété | Type | Description |\n| --------------- | ------------ | --------------------------------------------- |\n| `isSelected` | `boolean` | Indique si cet élément est actuellement sélectionné |\n| `isHighlighted` | `boolean` | Indique si cet élément est actuellement en surbrillance |\n| `disabled` | `boolean` | Indique si cet élément est désactivé |\n| `select` | `() => void` | Fonction pour sélectionner cet élément par programmation |"
+    },
+    "11b1e668b23c": {
+      "source": "| Name            | Parameters                                    | Description           | When Triggered                                                              |\n| --------------- | --------------------------------------------- | --------------------- | --------------------------------------------------------------------------- |\n| `onClick`       | `(event: React.MouseEvent<HTMLDivElement>)`   | Item click callback   | When the item is clicked (selection occurs unless `preventDefault` is used) |\n| `onPointerMove` | `(event: React.PointerEvent<HTMLDivElement>)` | Pointer move callback | When the pointer moves over the item (updates highlight state)              |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| --------------- | --------------------------------------------- | --------------------- | --------------------------------------------------------------------------- |\n| `onClick` | `(event: React.MouseEvent<HTMLDivElement>)` | Callback de clic sur l'élément | Lorsque l'élément est cliqué (la sélection a lieu sauf si `preventDefault` est utilisé) |\n| `onPointerMove` | `(event: React.PointerEvent<HTMLDivElement>)` | Callback de déplacement du pointeur | Lorsque le pointeur se déplace sur l'élément (met à jour l'état de surbrillance) |"
+    },
+    "e0b2077795f5": {
+      "source": "| Attribute          | Value                      | Purpose                            |\n| ------------------ | -------------------------- | ---------------------------------- |\n| `role`             | `\"option\"`                 | Option semantics                   |\n| `aria-selected`    | `boolean`                  | Selected item state                |\n| `aria-disabled`    | `true`                     | Added when the item is disabled    |\n| `data-state`       | `\"checked\" \\| \"unchecked\"` | Selected/unselected state          |\n| `data-disabled`    | `\"\"`                       | Added when the item is disabled    |\n| `data-highlighted` | `\"\"`                       | Added when the item is highlighted |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ------------------ | -------------------------- | ---------------------------------- |\n| `role` | `\"option\"` | Sémantique d'option |\n| `aria-selected` | `boolean` | État sélectionné de l'élément |\n| `aria-disabled` | `true` | Ajouté lorsque l'élément est désactivé |\n| `data-state` | `\"checked\" \\| \"unchecked\"` | État sélectionné/non sélectionné |\n| `data-disabled` | `\"\"` | Ajouté lorsque l'élément est désactivé |\n| `data-highlighted` | `\"\"` | Ajouté lorsque l'élément est en surbrillance |"
+    },
+    "ec89b1b994a7": {
+      "source": "### Select.Group {#selectgroup}",
+      "translation": "### Select.Group {#selectgroup}"
+    },
+    "372c1a61f3fe": {
+      "source": "Item grouping part.",
+      "translation": "Partie de regroupement des éléments."
+    },
+    "f14f18ba2a6b": {
+      "source": "| Name        | Type                | Default     | Description                   |\n| ----------- | ------------------- | ----------- | ----------------------------- |\n| `as?`       | `React.ElementType` | `'div'`     | Polymorphic element for Group |\n| `children?` | `React.ReactNode`   | `undefined` | Group content                 |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ----------- | ------------------- | ----------- | ----------------------------- |\n| `as?` | `React.ElementType` | `'div'` | Élément polymorphe pour Group |\n| `children?` | `React.ReactNode` | `undefined` | Contenu du groupe |"
+    },
+    "b8d05b6e6aed": {
+      "source": "| Name | Parameters | Description                                    | When Triggered |\n| ---- | ---------- | ---------------------------------------------- | -------------- |\n| -    | -          | No component-specific events on the Group part | -              |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ---- | ---------- | ---------------------------------------------- | -------------- |\n| - | - | Aucun événement propre au composant sur la partie Group | - |"
+    },
+    "7ab9704c1006": {
+      "source": "| Attribute         | Value     | Purpose                         |\n| ----------------- | --------- | ------------------------------- |\n| `role`            | `\"group\"` | Group semantics                 |\n| `aria-labelledby` | `string`  | Reference to the group label id |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ----------------- | --------- | ------------------------------- |\n| `role` | `\"group\"` | Sémantique de groupe |\n| `aria-labelledby` | `string` | Référence à l'id du libellé du groupe |"
+    },
+    "427ba4670a4a": {
+      "source": "### Select.Label {#selectlabel}",
+      "translation": "### Select.Label {#selectlabel}"
+    },
+    "9333cd8e5d61": {
+      "source": "Group label part.",
+      "translation": "Partie libellé de groupe."
+    },
+    "a974973babe5": {
+      "source": "| Name        | Type                | Default     | Description                   |\n| ----------- | ------------------- | ----------- | ----------------------------- |\n| `as?`       | `React.ElementType` | `'label'`   | Polymorphic element for Label |\n| `children?` | `React.ReactNode`   | `undefined` | Label content                 |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ----------- | ------------------- | ----------- | ----------------------------- |\n| `as?` | `React.ElementType` | `'label'` | Élément polymorphe pour Label |\n| `children?` | `React.ReactNode` | `undefined` | Contenu du libellé |"
+    },
+    "70b68d4053d7": {
+      "source": "| Name | Parameters | Description                                    | When Triggered |\n| ---- | ---------- | ---------------------------------------------- | -------------- |\n| -    | -          | No component-specific events on the Label part | -              |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ---- | ---------- | ---------------------------------------------- | -------------- |\n| - | - | Aucun événement propre au composant sur la partie Label | - |"
+    },
+    "a9f88d20f562": {
+      "source": "| Attribute | Value    | Purpose                                   |\n| --------- | -------- | ----------------------------------------- |\n| `id`      | `string` | Receives the `labelId` generated by Group |",
+      "translation": "| Attribut | Valeur | Rôle |\n| --------- | -------- | ----------------------------------------- |\n| `id` | `string` | Reçoit le `labelId` généré par Group |"
+    },
+    "275ceeb16475": {
+      "source": "### Select.Separator {#selectseparator}",
+      "translation": "### Select.Separator {#selectseparator}"
+    },
+    "b5adc6f2fb4c": {
+      "source": "Visual divider between groups or items. It is presentational by default: a\n`listbox` may only own `option`/`group` children, so exposing `role=\"separator\"`\ninside Content would fail `aria-required-children`.",
+      "translation": "Séparateur visuel entre des groupes ou des éléments. Il est présentationnel par défaut : une\n`listbox` ne peut posséder que des enfants `option`/`group` ; exposer `role=\"separator\"`\ndans Content ferait donc échouer `aria-required-children`."
+    },
+    "bbec6455a1c0": {
+      "source": "| Name           | Type                | Default          | Description                                                                          |\n| -------------- | ------------------- | ---------------- | ------------------------------------------------------------------------------------ |\n| `as?`          | `React.ElementType` | `'div'`          | Polymorphic element for Separator                                                    |\n| `role?`        | `string`            | `'presentation'` | Pass `'separator'` (plus `aria-orientation` if needed) to expose the divider to AT   |\n| `aria-hidden?` | `boolean`           | `true`           | Defaults to `true` only while `role` is `'presentation'`; omitted for any other role |\n| `children?`    | `React.ReactNode`   | `undefined`      | Optional content                                                                     |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| -------------- | ------------------- | ---------------- | ------------------------------------------------------------------------------------ |\n| `as?` | `React.ElementType` | `'div'` | Élément polymorphe pour Separator |\n| `role?` | `string` | `'presentation'` | Passez `'separator'` (plus `aria-orientation` si nécessaire) pour exposer le séparateur aux technologies d'assistance |\n| `aria-hidden?` | `boolean` | `true` | Vaut `true` par défaut uniquement lorsque `role` est `'presentation'` ; omis pour tout autre rôle |\n| `children?` | `React.ReactNode` | `undefined` | Contenu facultatif |"
+    },
+    "e39283994e3b": {
+      "source": "| Name | Parameters | Description                                        | When Triggered |\n| ---- | ---------- | -------------------------------------------------- | -------------- |\n| -    | -          | No component-specific events on the Separator part | -              |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ---- | ---------- | -------------------------------------------------- | -------------- |\n| - | - | Aucun événement propre au composant sur la partie Separator | - |"
+    },
+    "1ea86183e7d2": {
+      "source": "| Attribute     | Value            | Purpose                                                  |\n| ------------- | ---------------- | -------------------------------------------------------- |\n| `role`        | `\"presentation\"` | Keeps the divider out of the listbox's owned children    |\n| `aria-hidden` | `\"true\"`         | Hides the divider from assistive technology (by default) |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ------------- | ---------------- | -------------------------------------------------------- |\n| `role` | `\"presentation\"` | Exclut le séparateur des enfants possédés par la listbox |\n| `aria-hidden` | `\"true\"` | Masque le séparateur aux technologies d'assistance (par défaut) |"
+    },
+    "a75ae08d32ec": {
+      "source": "### Select.Arrow {#selectarrow}",
+      "translation": "### Select.Arrow {#selectarrow}"
+    },
+    "9253ae32630d": {
+      "source": "Optional arrow part positioned according to the Content/Trigger placement.",
+      "translation": "Partie flèche facultative positionnée selon le placement de Content/Trigger."
+    },
+    "4245926c4888": {
+      "source": "| Name         | Type                  | Default     | Description                                                    |\n| ------------ | --------------------- | ----------- | -------------------------------------------------------------- |\n| `as?`        | `React.ElementType`   | `'svg'`     | Polymorphic element for Arrow                                  |\n| `ref?`       | `React.Ref<Element>`  | `undefined` | Forwarded ref                                                  |\n| `children?`  | `React.ReactNode`     | `undefined` | Custom content instead of the default polygon when using `svg` |\n| `className?` | `string`              | `undefined` | Class name                                                     |\n| `style?`     | `React.CSSProperties` | `undefined` | Style override                                                 |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ------------ | --------------------- | ----------- | -------------------------------------------------------------- |\n| `as?` | `React.ElementType` | `'svg'` | Élément polymorphe pour Arrow |\n| `ref?` | `React.Ref<Element>` | `undefined` | Ref transmise |\n| `children?` | `React.ReactNode` | `undefined` | Contenu personnalisé à la place du polygone par défaut lors de l'utilisation de `svg` |\n| `className?` | `string` | `undefined` | Nom de classe |\n| `style?` | `React.CSSProperties` | `undefined` | Remplacement de style |"
+    },
+    "c5b70a89db9e": {
+      "source": "| Name | Parameters | Description                                    | When Triggered |\n| ---- | ---------- | ---------------------------------------------- | -------------- |\n| -    | -          | No component-specific events on the Arrow part | -              |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ---- | ---------- | ---------------------------------------------- | -------------- |\n| - | - | Aucun événement propre au composant sur la partie Arrow | - |"
+    },
+    "8706f0d4711e": {
+      "source": "| Attribute        | Value                                       | Purpose                                 |\n| ---------------- | ------------------------------------------- | --------------------------------------- |\n| `aria-hidden`    | `\"true\"`                                    | Hides it from assistive technologies    |\n| `data-placement` | `\"top\" \\| \"top-start\" \\| ... \\| \"left-end\"` | Provides computed placement information |\n| `width`          | `10`                                        | Only for the default `svg`              |\n| `height`         | `5`                                         | Only for the default `svg`              |\n| `viewBox`        | `\"0 0 10 5\"`                                | Only for the default `svg`              |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ---------------- | ------------------------------------------- | --------------------------------------- |\n| `aria-hidden` | `\"true\"` | La masque aux technologies d'assistance |\n| `data-placement` | `\"top\" \\| \"top-start\" \\| ... \\| \"left-end\"` | Fournit les informations de placement calculées |\n| `width` | `10` | Uniquement pour le `svg` par défaut |\n| `height` | `5` | Uniquement pour le `svg` par défaut |\n| `viewBox` | `\"0 0 10 5\"` | Uniquement pour le `svg` par défaut |"
+    },
+    "354c7ad14313": {
+      "source": "**Note:** For arrow positioning, `Select.Arrow` should be used inside\n`Select.Content`.",
+      "translation": "**Remarque :** pour le positionnement de la flèche, `Select.Arrow` doit être utilisé dans\n`Select.Content`."
+    },
+    "0d946d4decca": {
+      "source": "### SelectTriggerRenderProps {#selecttriggerrenderprops}",
+      "translation": "### SelectTriggerRenderProps {#selecttriggerrenderprops}"
+    },
+    "4a7725118191": {
+      "source": "| Name       | Type                  | Description             |\n| ---------- | --------------------- | ----------------------- |\n| `isOpen`   | `boolean`             | Root open/closed state  |\n| `value`    | `string \\| undefined` | Selected value          |\n| `label`    | `string \\| undefined` | Selected item label     |\n| `disabled` | `boolean`             | Trigger disabled state  |\n| `open`     | `() => void`          | Open programmatically   |\n| `close`    | `() => void`          | Close programmatically  |\n| `toggle`   | `() => void`          | Toggle programmatically |",
+      "translation": "| Nom | Type | Description |\n| ---------- | --------------------- | ----------------------- |\n| `isOpen` | `boolean` | État ouvert/fermé de Root |\n| `value` | `string \\| undefined` | Valeur sélectionnée |\n| `label` | `string \\| undefined` | Libellé de l'élément sélectionné |\n| `disabled` | `boolean` | État désactivé du déclencheur |\n| `open` | `() => void` | Ouvrir par programmation |\n| `close` | `() => void` | Fermer par programmation |\n| `toggle` | `() => void` | Basculer par programmation |"
+    },
+    "2ed3fb11acf0": {
+      "source": "### SelectItemRenderProps {#selectitemrenderprops}",
+      "translation": "### SelectItemRenderProps {#selectitemrenderprops}"
+    },
+    "01b6ef87c451": {
+      "source": "| Name            | Type         | Description                         |\n| --------------- | ------------ | ----------------------------------- |\n| `isSelected`    | `boolean`    | Whether the item is selected        |\n| `isHighlighted` | `boolean`    | Whether the item is highlighted     |\n| `disabled`      | `boolean`    | Whether the item is disabled        |\n| `select`        | `() => void` | Function to select programmatically |",
+      "translation": "| Nom | Type | Description |\n| --------------- | ------------ | ----------------------------------- |\n| `isSelected` | `boolean` | Indique si l'élément est sélectionné |\n| `isHighlighted` | `boolean` | Indique si l'élément est en surbrillance |\n| `disabled` | `boolean` | Indique si l'élément est désactivé |\n| `select` | `() => void` | Fonction pour sélectionner par programmation |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "bb4fdbc6b0a3": {
+      "source": "Keyboard behavior in the current implementation:",
+      "translation": "Comportement du clavier dans l'implémentation actuelle :"
+    },
+    "d50b142c3fc0": {
+      "source": "| Key                | Action                                                 | Context         | Notes                                                                                              |\n| ------------------ | ------------------------------------------------------ | --------------- | -------------------------------------------------------------------------------------------------- |\n| `Enter` / `Space`  | Toggle open/close                                      | Trigger focused | Works through the `Button` activation flow                                                         |\n| `ArrowDown`        | Open and set focus strategy to the selected/first item | Trigger focused | Only opens when currently closed                                                                   |\n| `ArrowUp`          | Open and set focus strategy to the selected/first item | Trigger focused | Only opens when currently closed                                                                   |\n| `Escape`           | Close and return focus to Trigger                      | Content focused | Unless `preventDefault` is used in `onEscapeKeyDown`; `onCloseAutoFocus` can veto the focus return |\n| `Enter` / `Space`  | Select the highlighted item, close, and focus Trigger  | Content focused | No selection happens if nothing is highlighted                                                     |\n| `ArrowDown`        | Highlight the next enabled item                        | Content focused | Wraps from the end of the list to the start                                                        |\n| `ArrowUp`          | Highlight the previous enabled item                    | Content focused | Wraps from the start of the list to the end                                                        |\n| `Home` / `PageUp`  | Highlight the first enabled item                       | Content focused | -                                                                                                  |\n| `End` / `PageDown` | Highlight the last enabled item                        | Content focused | -                                                                                                  |\n| `Tab`              | Close the Content                                      | Content focused | Calls `event.preventDefault()`                                                                     |\n| `A-Z` / `a-z`      | Highlight the matching enabled item via typeahead      | Content focused | Default timeout is `700ms`                                                                         |",
+      "translation": "| Touche | Action | Contexte | Remarques |\n| ------------------ | ------------------------------------------------------ | --------------- | -------------------------------------------------------------------------------------------------- |\n| `Enter` / `Space` | Ouvrir/fermer | Trigger focalisé | Passe par le flux d'activation de `Button` |\n| `ArrowDown` | Ouvrir et définir la stratégie de focus sur l'élément sélectionné ou le premier élément | Trigger focalisé | N'ouvre que si la liste est actuellement fermée |\n| `ArrowUp` | Ouvrir et définir la stratégie de focus sur l'élément sélectionné ou le premier élément | Trigger focalisé | N'ouvre que si la liste est actuellement fermée |\n| `Escape` | Fermer et rendre le focus au Trigger | Content focalisé | Sauf si `preventDefault` est utilisé dans `onEscapeKeyDown` ; `onCloseAutoFocus` peut empêcher le retour du focus |\n| `Enter` / `Space` | Sélectionner l'élément en surbrillance, fermer et placer le focus sur le Trigger | Content focalisé | Aucune sélection n'a lieu si aucun élément n'est en surbrillance |\n| `ArrowDown` | Mettre en surbrillance l'élément activé suivant | Content focalisé | Revient au début de la liste après la fin |\n| `ArrowUp` | Mettre en surbrillance l'élément activé précédent | Content focalisé | Revient à la fin de la liste après le début |\n| `Home` / `PageUp` | Mettre en surbrillance le premier élément activé | Content focalisé | - |\n| `End` / `PageDown` | Mettre en surbrillance le dernier élément activé | Content focalisé | - |\n| `Tab` | Fermer Content | Content focalisé | Appelle `event.preventDefault()` |\n| `A-Z` / `a-z` | Mettre en surbrillance l'élément activé correspondant via la recherche par saisie | Content focalisé | Le délai par défaut est de `700ms` |"
+    }
+  }
+}

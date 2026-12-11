@@ -1,0 +1,113 @@
+{
+  "source": "headless/Components/Carousel.mdx",
+  "segments": {
+    "f1f842e19501": {
+      "source": "Carousel",
+      "translation": "Carousel"
+    },
+    "413bc5c1dfa2": {
+      "source": "Headless carousel primitives following the WAI-ARIA carousel pattern - slide index state, several slides per view, looping, arrow-key navigation and auto-rotation that pauses on hover and focus.",
+      "translation": "Headless-Carousel-Primitives nach dem WAI-ARIA-Carousel-Pattern - Zustand des Slide-Index, mehrere Slides pro Ansicht, Endlosschleife, Navigation per Pfeiltasten und automatische Rotation, die bei Hover und Fokus pausiert."
+    },
+    "4d398e92cb25": {
+      "source": "# Carousel {#carousel}",
+      "translation": "# Carousel {#carousel}"
+    },
+    "ae0500f2848f": {
+      "source": "A headless, accessible carousel. Spar owns the slide index, the page model,\nkeyboard navigation, auto-rotation and the ARIA wiring; you render the track and\nmove it with the index from `useCarouselContext()` (or style off `data-active`).",
+      "translation": "Ein headless, barrierefreies Carousel. Spar verwaltet den Slide-Index, das Seitenmodell,\ndie Tastaturnavigation, die automatische Rotation und die ARIA-Verknüpfungen; Sie rendern den Track und\nbewegen ihn mit dem Index aus `useCarouselContext()` (oder stylen anhand von `data-active`)."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Live-Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Funktionen {#features}"
+    },
+    "78094951b262": {
+      "source": "- Index of the first visible slide, controlled or uncontrolled.\n- `slidesPerView`: one step per move, `slideCount - slidesPerView + 1` pages.\n- `loop` (default) wraps; without it the end triggers are `disabled`.\n- ArrowLeft / ArrowRight (ArrowUp / ArrowDown when vertical), flipped in RTL,\n  ignored inside text fields.\n- Auto-rotation pauses on hover and focus, stops from\n  `Carousel.AutoplayTrigger`, starts stopped under `prefers-reduced-motion`, and\n  stops on the last page without `loop`.\n- Slides outside the visible window are `inert`.",
+      "translation": "- Index des ersten sichtbaren Slides, kontrolliert oder unkontrolliert.\n- `slidesPerView`: ein Schritt pro Bewegung, `slideCount - slidesPerView + 1` Seiten.\n- `loop` (Standard) springt am Ende um; ohne es sind die Trigger am Ende `disabled`.\n- ArrowLeft / ArrowRight (ArrowUp / ArrowDown bei vertikaler Ausrichtung), gespiegelt bei RTL,\n  ignoriert innerhalb von Textfeldern.\n- Die automatische Rotation pausiert bei Hover und Fokus, stoppt über\n  `Carousel.AutoplayTrigger`, startet unter `prefers-reduced-motion` angehalten und\n  stoppt ohne `loop` auf der letzten Seite.\n- Slides außerhalb des sichtbaren Fensters sind `inert`."
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    },
+    "50814b9988ae": {
+      "source": "### Carousel / Carousel.Root {#carousel--carouselroot}",
+      "translation": "### Carousel / Carousel.Root {#carousel--carouselroot}"
+    },
+    "02933e8ac0ae": {
+      "source": "| Name                | Type                                       | Default                          | Description                                                 |\n| ------------------- | ------------------------------------------ | -------------------------------- | ----------------------------------------------------------- |\n| `id?`               | `string`                                   | generated                        | Base id; the viewport is `${id}-viewport`                   |\n| `value?`            | `number`                                   | —                                | Controlled index of the first visible slide                 |\n| `defaultValue?`     | `number`                                   | `0`                              | Initial index for uncontrolled usage                        |\n| `onValueChange?`    | `(value: number) => void`                  | —                                | Called on navigation; not called when the target is current |\n| `loop?`             | `boolean`                                  | `true`                           | Wrap from the last page to the first and back               |\n| `slidesPerView?`    | `number`                                   | `1`                              | Slides visible at once                                      |\n| `orientation?`      | `'horizontal' \\| 'vertical'`               | `'horizontal'`                   | Axis; selects the arrow keys                                |\n| `autoplay?`         | `boolean`                                  | `false`                          | Advance on its own                                          |\n| `autoplayInterval?` | `number`                                   | `3000`                           | Milliseconds between steps                                  |\n| `isPlaying?`        | `boolean`                                  | —                                | Controlled autoplay state                                   |\n| `defaultPlaying?`   | `boolean`                                  | `!prefersReducedMotion`          | Initial autoplay state                                      |\n| `onPlayingChange?`  | `(isPlaying: boolean) => void`             | —                                | Called when the autoplay control toggles or rotation ends   |\n| `getSlideLabel?`    | `(index: number, count: number) => string` | `` `${index + 1} of ${count}` `` | Accessible name of each slide                               |",
+      "translation": "| Name                | Typ                                        | Standard                         | Beschreibung                                                |\n| ------------------- | ------------------------------------------ | -------------------------------- | ----------------------------------------------------------- |\n| `id?`               | `string`                                   | generiert                        | Basis-ID; der Viewport ist `${id}-viewport`                 |\n| `value?`            | `number`                                   | —                                | Kontrollierter Index des ersten sichtbaren Slides           |\n| `defaultValue?`     | `number`                                   | `0`                              | Anfangsindex bei unkontrollierter Verwendung                |\n| `onValueChange?`    | `(value: number) => void`                  | —                                | Wird bei Navigation aufgerufen; nicht, wenn das Ziel bereits aktuell ist |\n| `loop?`             | `boolean`                                  | `true`                           | Von der letzten Seite zur ersten und zurück springen        |\n| `slidesPerView?`    | `number`                                   | `1`                              | Gleichzeitig sichtbare Slides                               |\n| `orientation?`      | `'horizontal' \\| 'vertical'`               | `'horizontal'`                   | Achse; bestimmt die Pfeiltasten                             |\n| `autoplay?`         | `boolean`                                  | `false`                          | Selbstständig weiterschalten                                |\n| `autoplayInterval?` | `number`                                   | `3000`                           | Millisekunden zwischen den Schritten                        |\n| `isPlaying?`        | `boolean`                                  | —                                | Kontrollierter Autoplay-Zustand                             |\n| `defaultPlaying?`   | `boolean`                                  | `!prefersReducedMotion`          | Anfänglicher Autoplay-Zustand                               |\n| `onPlayingChange?`  | `(isPlaying: boolean) => void`             | —                                | Wird aufgerufen, wenn die Autoplay-Steuerung umschaltet oder die Rotation endet |\n| `getSlideLabel?`    | `(index: number, count: number) => string` | `` `${index + 1} of ${count}` `` | Zugänglicher Name jedes Slides                              |"
+    },
+    "9aa03fd4fc85": {
+      "source": "Renders `role=\"region\"`, `aria-roledescription=\"carousel\"` (overridable) and\n`data-orientation`.",
+      "translation": "Rendert `role=\"region\"`, `aria-roledescription=\"carousel\"` (überschreibbar) und\n`data-orientation`."
+    },
+    "297be40613f2": {
+      "source": "### Carousel.Viewport {#carouselviewport}",
+      "translation": "### Carousel.Viewport {#carouselviewport}"
+    },
+    "469a7984bde3": {
+      "source": "Renders the slide container with `id=\"${id}-viewport\"` and `aria-live` (`off`\nwhile rotating, `polite` otherwise).",
+      "translation": "Rendert den Slide-Container mit `id=\"${id}-viewport\"` und `aria-live` (`off`\nwährend der Rotation, sonst `polite`)."
+    },
+    "5cc0a09aad20": {
+      "source": "### Carousel.Slide {#carouselslide}",
+      "translation": "### Carousel.Slide {#carouselslide}"
+    },
+    "3c617d85faf0": {
+      "source": "`role=\"group\"`, `aria-roledescription=\"slide\"`, `aria-label` from\n`getSlideLabel`, `data-active` and `inert` outside the window. Children may be\n`({ index, isActive }) => ReactNode`.",
+      "translation": "`role=\"group\"`, `aria-roledescription=\"slide\"`, `aria-label` aus\n`getSlideLabel`, `data-active` sowie `inert` außerhalb des Fensters. Children können\n`({ index, isActive }) => ReactNode` sein."
+    },
+    "1d5e3d45725b": {
+      "source": "### Carousel.PrevTrigger / Carousel.NextTrigger {#carouselprevtrigger--carouselnexttrigger}",
+      "translation": "### Carousel.PrevTrigger / Carousel.NextTrigger {#carouselprevtrigger--carouselnexttrigger}"
+    },
+    "31b91a6be131": {
+      "source": "`<button type=\"button\">` with `aria-controls` → viewport; `disabled` when no\nstep exists. Give it an `aria-label`.",
+      "translation": "`<button type=\"button\">` mit `aria-controls` → Viewport; `disabled`, wenn kein\nSchritt möglich ist. Geben Sie ihm ein `aria-label`."
+    },
+    "9b68e1bd432e": {
+      "source": "### Carousel.Indicator {#carouselindicator}",
+      "translation": "### Carousel.Indicator {#carouselindicator}"
+    },
+    "db8279088e1c": {
+      "source": "Props: `index` (page start). `aria-current=\"true\"` and `data-active` on the\ncurrent page.",
+      "translation": "Props: `index` (Seitenanfang). `aria-current=\"true\"` und `data-active` auf der\naktuellen Seite."
+    },
+    "204a2446bda6": {
+      "source": "### Carousel.AutoplayTrigger {#carouselautoplaytrigger}",
+      "translation": "### Carousel.AutoplayTrigger {#carouselautoplaytrigger}"
+    },
+    "078e0ed891d9": {
+      "source": "Toggles autoplay; renders nothing without `autoplay`. Children may be\n`({ isPlaying }) => ReactNode`; change the `aria-label` with the state.",
+      "translation": "Schaltet Autoplay um; rendert ohne `autoplay` nichts. Children können\n`({ isPlaying }) => ReactNode` sein; passen Sie das `aria-label` an den Zustand an."
+    },
+    "7a38b9c95fe5": {
+      "source": "### useCarouselContext() {#usecarouselcontext}",
+      "translation": "### useCarouselContext() {#usecarouselcontext}"
+    },
+    "c8616c8b79a0": {
+      "source": "Returns `value`, `slideCount`, `pageCount`, `slidesPerView`, `orientation`,\n`loop`, `canGoPrev`, `canGoNext`, `autoplay`, `isPlaying`, `isRotating`,\n`viewportId`, and `goTo` / `goPrev` / `goNext` / `setPlaying`.",
+      "translation": "Gibt `value`, `slideCount`, `pageCount`, `slidesPerView`, `orientation`,\n`loop`, `canGoPrev`, `canGoNext`, `autoplay`, `isPlaying`, `isRotating`,\n`viewportId` sowie `goTo` / `goPrev` / `goNext` / `setPlaying` zurück."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Tastaturinteraktionen {#keyboard-interactions}"
+    },
+    "ad72f9f5f2c5": {
+      "source": "| Key          | Action         | Context                      |\n| ------------ | -------------- | ---------------------------- |\n| `ArrowRight` | Next slide     | Horizontal (previous in RTL) |\n| `ArrowLeft`  | Previous slide | Horizontal (next in RTL)     |\n| `ArrowDown`  | Next slide     | Vertical                     |\n| `ArrowUp`    | Previous slide | Vertical                     |",
+      "translation": "| Taste        | Aktion           | Kontext                         |\n| ------------ | ---------------- | ------------------------------- |\n| `ArrowRight` | Nächster Slide   | Horizontal (vorheriger bei RTL) |\n| `ArrowLeft`  | Vorheriger Slide | Horizontal (nächster bei RTL)   |\n| `ArrowDown`  | Nächster Slide   | Vertikal                        |\n| `ArrowUp`    | Vorheriger Slide | Vertikal                        |"
+    }
+  }
+}

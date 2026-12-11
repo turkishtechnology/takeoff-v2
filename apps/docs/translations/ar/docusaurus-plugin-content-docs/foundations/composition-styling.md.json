@@ -1,0 +1,105 @@
+{
+  "source": "docs/foundations/composition-styling.md",
+  "segments": {
+    "8c34f4a29e35": {
+      "source": "Composition & Styling",
+      "translation": "التركيب والتنسيق"
+    },
+    "e2bc5e5805cb": {
+      "source": "Understand compound component anatomy, slots, classes, and stable data attributes.",
+      "translation": "افهم بنية المكوّنات المركّبة، والفتحات، والأصناف، وسمات البيانات الثابتة."
+    },
+    "c31d0b52f2fe": {
+      "source": "Composition & styling",
+      "translation": "التركيب والتنسيق"
+    },
+    "b81f8f515f29": {
+      "source": "# Composition & Styling {#composition--styling}",
+      "translation": "# التركيب والتنسيق {#composition--styling}"
+    },
+    "de5b8ee479ef": {
+      "source": "Takeoff Spar uses compound components when a UI surface has meaningful parts.\nThe parent owns shared state and behavior; child parts preserve semantic DOM,\naccessibility relationships, and stable styling hooks.",
+      "translation": "يستخدم Takeoff Spar المكوّنات المركّبة عندما تحتوي واجهة المستخدم على أجزاء ذات معنى.\nيملك المكوّن الأب الحالة والسلوك المشتركين؛ وتحافظ الأجزاء الأبناء على DOM الدلالي،\nوعلاقات إمكانية الوصول، ونقاط ربط التنسيق الثابتة."
+    },
+    "82f2cf770188": {
+      "source": "## Compose the documented anatomy {#compose-the-documented-anatomy}",
+      "translation": "## ركّب البنية الموثّقة {#compose-the-documented-anatomy}"
+    },
+    "adde6749632f": {
+      "source": "This is intentionally more explicit than a single component with many shortcut\nprops. You control composition and placement without rebuilding keyboard or\naccessibility behavior.",
+      "translation": "هذا أكثر صراحةً عن قصد من مكوّن واحد بخصائص اختصار\nكثيرة. فأنت تتحكم في التركيب والتموضع دون إعادة بناء سلوك لوحة المفاتيح أو\nإمكانية الوصول."
+    },
+    "36d6250c639c": {
+      "source": "## Customization layers {#customization-layers}",
+      "translation": "## طبقات التخصيص {#customization-layers}"
+    },
+    "4678aba1e18e": {
+      "source": "Every DOM-rendering public part can expose these layers:",
+      "translation": "يمكن لكل جزء عام يعرض عناصر DOM أن يوفّر هذه الطبقات:"
+    },
+    "0900df45341a": {
+      "source": "- `className` appends a class to the part's root slot.\n- `classNames` appends classes by named slot.\n- `slotProps` supplies HTML attributes by named slot.\n- Provider `components` entries set shared defaults and slot customization.",
+      "translation": "- تُلحق `className` صنفًا بالفتحة الجذرية للجزء.\n- تُلحق `classNames` أصنافًا حسب اسم الفتحة.\n- توفّر `slotProps` سمات HTML حسب اسم الفتحة.\n- تضبط إدخالات `components` في المزوّد القيم الافتراضية المشتركة وتخصيص الفتحات."
+    },
+    "29787f00d759": {
+      "source": "Available slot names differ by component part. Use the API table on each\ncomponent page rather than guessing a slot name.",
+      "translation": "تختلف أسماء الفتحات المتاحة باختلاف جزء المكوّن. استخدم جدول واجهة البرمجة في صفحة كل\nمكوّن بدلًا من تخمين اسم الفتحة."
+    },
+    "8859a27eac3b": {
+      "source": "## Stable selectors {#stable-selectors}",
+      "translation": "## المحددات الثابتة {#stable-selectors}"
+    },
+    "b69a66648848": {
+      "source": "The wrappers preserve two selector families:",
+      "translation": "تحافظ الأغلفة على عائلتين من المحددات:"
+    },
+    "5a98cf8d7758": {
+      "source": "- Canonical `tk-*` classes connect components to Takeoff token recipes.\n- `data-slot` identifies the rendered part, such as `root`, `indicator`, or\n  `icon`.",
+      "translation": "- تربط أصناف `tk-*` القياسية المكوّنات بوصفات الرموز (tokens) في Takeoff.\n- تحدد `data-slot` الجزء المعروض، مثل `root` أو `indicator` أو\n  `icon`."
+    },
+    "3c650138e873": {
+      "source": "Components also expose documented state attributes such as `data-size`,\n`data-variant`, `data-disabled`, or `data-invalid` where applicable.",
+      "translation": "توفّر المكوّنات أيضًا سمات حالة موثّقة مثل `data-size`\nو`data-variant` و`data-disabled` و`data-invalid` حيثما ينطبق ذلك."
+    },
+    "0c5706eae7a6": {
+      "source": "Only rely on attributes listed in the component's **Data attributes** table.\nInternal DOM structure is not a public styling contract.",
+      "translation": "لا تعتمد إلا على السمات المدرجة في جدول **سمات البيانات** الخاص بالمكوّن.\nفبنية DOM الداخلية ليست عقد تنسيق عامًا."
+    },
+    "0d25bba755d8": {
+      "source": "## Precedence rules {#precedence-rules}",
+      "translation": "## قواعد الأولوية {#precedence-rules}"
+    },
+    "17fb4942b312": {
+      "source": "Component props resolve from lowest to highest priority:",
+      "translation": "تُحل خصائص المكوّن من الأولوية الأدنى إلى الأعلى:"
+    },
+    "8304bc815a63": {
+      "source": "1. Library-authored defaults\n2. Provider `components` defaults\n3. Instance props",
+      "translation": "1. القيم الافتراضية التي تحددها المكتبة\n2. القيم الافتراضية في `components` الخاصة بالمزوّد\n3. خصائص النسخة"
+    },
+    "d9cabf0bffb5": {
+      "source": "Classes are concatenated rather than replaced: canonical class, provider class,\nthen instance class. `slotProps` are shallow-merged, while canonical wrapper\nattributes such as `data-slot` and component-owned state hooks remain\nauthoritative.",
+      "translation": "تُضمّ الأصناف بعضها إلى بعض بدلًا من استبدالها: الصنف القياسي، ثم صنف المزوّد،\nثم صنف النسخة. وتُدمج `slotProps` دمجًا سطحيًا، بينما تبقى سمات الغلاف\nالقياسية مثل `data-slot` ونقاط ربط الحالة التي يملكها المكوّن هي\nالمرجع."
+    },
+    "b1179c98758a": {
+      "source": "Provider `slotProps` sit below the instance too: an attribute the instance sets\ndirectly wins, and a provider `style` merges key by key under the instance\n`style`.",
+      "translation": "تقع `slotProps` الخاصة بالمزوّد أيضًا تحت النسخة: فالسمة التي تضبطها النسخة\nمباشرةً هي التي تسود، ويُدمج `style` الخاص بالمزوّد مفتاحًا بمفتاح تحت `style`\nالخاص بالنسخة."
+    },
+    "d3b62ce4d396": {
+      "source": "## Preserve accessibility behavior {#preserve-accessibility-behavior}",
+      "translation": "## حافظ على سلوك إمكانية الوصول {#preserve-accessibility-behavior}"
+    },
+    "4cc1e9637ce3": {
+      "source": "Compound parts are not decorative wrappers. Triggers, labels, content panels,\nand portal surfaces establish keyboard and ARIA relationships. Keep the\ndocumented parts in place, provide visible labels, and use consumer-supplied\nicons as decorative content unless they carry meaning not present in text.",
+      "translation": "الأجزاء المركّبة ليست أغلفة زخرفية. فالمُشغِّلات والتسميات ولوحات المحتوى\nوأسطح البوابات (portal) تُنشئ علاقات لوحة المفاتيح وARIA. أبقِ\nالأجزاء الموثّقة في مكانها، ووفّر تسميات مرئية، واستخدم الأيقونات التي يوفّرها المستخدم\nكمحتوى زخرفي ما لم تحمل معنى غير موجود في النص."
+    },
+    "26559942744e": {
+      "source": "Component pages describe their specific keyboard model and labeling requirements\nunder **Accessibility & Keyboard**.",
+      "translation": "تصف صفحات المكوّنات نموذج لوحة المفاتيح ومتطلبات التسمية الخاصة بكل منها\nتحت **إمكانية الوصول ولوحة المفاتيح**."
+    },
+    "a595078f038f": {
+      "source": "See [Theming & tokens](./theming) for color mode, token bundles, and shared\nprovider defaults.",
+      "translation": "راجع [السمات والرموز](./theming) لمعرفة وضع الألوان، وحزم الرموز، والقيم الافتراضية\nالمشتركة للمزوّد."
+    }
+  }
+}

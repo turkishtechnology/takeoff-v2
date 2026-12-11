@@ -1,0 +1,41 @@
+{
+  "source": "icons/installation.mdx",
+  "segments": {
+    "c81b79df3c64": {
+      "source": "Installation",
+      "translation": "Installation"
+    },
+    "8e7ffd34f883": {
+      "source": "# Installation {#installation}",
+      "translation": "# Installation {#installation}"
+    },
+    "f2597725a345": {
+      "source": "Install the package that matches your stack. All packages are published under\nthe `@takeoff-icons/*` scope.",
+      "translation": "Installez le package qui correspond à votre stack. Tous les packages sont publiés sous\nle scope `@takeoff-icons/*`."
+    },
+    "0eef729f15d0": {
+      "source": "## React {#react}",
+      "translation": "## React {#react}"
+    },
+    "51ce0fa09f61": {
+      "source": "Each icon variant is a named export under a per-icon subpath:",
+      "translation": "Chaque variante d'icône est un export nommé sous un sous-chemin propre à chaque icône :"
+    },
+    "618078862ed2": {
+      "source": "React `>=18` is the only peer dependency.",
+      "translation": "React `>=18` est la seule dépendance pair (peer dependency)."
+    },
+    "17655540c92d": {
+      "source": "## Icon font {#icon-font}",
+      "translation": "## Police d'icônes {#icon-font}"
+    },
+    "848719cd6474": {
+      "source": "## Raw SVG / core data {#raw-svg--core-data}",
+      "translation": "## SVG brut / données de base {#raw-svg--core-data}"
+    },
+    "7f4ab5909fba": {
+      "source": "Once installed, browse everything available in the [Gallery](./gallery).",
+      "translation": "Une fois l'installation terminée, parcourez tout ce qui est disponible dans la [Galerie](./gallery)."
+    }
+  }
+}

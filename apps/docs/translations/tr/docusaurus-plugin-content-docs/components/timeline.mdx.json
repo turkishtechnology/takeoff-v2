@@ -1,0 +1,69 @@
+{
+  "source": "docs/components/timeline.mdx",
+  "segments": {
+    "018514a3d58a": {
+      "source": "Timeline",
+      "translation": "Timeline"
+    },
+    "acda791227a9": {
+      "source": "A read-only sequence of events along a line. Supports horizontal and vertical orientation, alternating or one-sided content, and custom indicators.",
+      "translation": "Bir çizgi boyunca salt okunur bir olaylar dizisi. Yatay ve dikey yönelimi, dönüşümlü veya tek taraflı içeriği ve özel göstergeleri destekler."
+    },
+    "48211cffaa56": {
+      "source": "# Timeline {#timeline}",
+      "translation": "# Timeline {#timeline}"
+    },
+    "809a0a49d4e1": {
+      "source": "`Timeline` shows a sequence of events along a line. It is a standalone component\n(no upstream Spar primitive) that renders a semantic ordered list — `<ol>` with\none `<li>` per event — and lays everything out in CSS: there is no state,\nkeyboard handling, or item registration. The line, the dots and the connectors\nare decorative and hidden from assistive technology.",
+      "translation": "`Timeline`, bir çizgi boyunca bir olaylar dizisi gösterir. Anlamsal bir sıralı liste\n(her olay için bir `<li>` içeren `<ol>`) render eden ve her şeyi CSS ile yerleştiren\nbağımsız bir komponenttir (temelinde bir Spar primitifi yoktur): durum, klavye işleme veya öğe\nkaydı yoktur. Çizgi, noktalar ve bağlayıcılar dekoratiftir ve yardımcı teknolojilerden\ngizlenir."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "0f88440e45a1": {
+      "source": "Give the list an accessible name with `aria-label` or `aria-labelledby`. To\nrender from data, map an array to `Timeline.Item`s.",
+      "translation": "Listeye `aria-label` veya `aria-labelledby` ile erişilebilir bir ad verin. Veriden render\netmek için bir diziyi `Timeline.Item` öğelerine eşleyin."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Yönelim {#orientation}"
+    },
+    "cba4b3e88d5f": {
+      "source": "Timelines are horizontal by default. Set `orientation=\"vertical\"` to stack the\nevents; the line then runs down the middle.",
+      "translation": "Zaman çizelgeleri varsayılan olarak yataydır. Olayları alt alta dizmek için\n`orientation=\"vertical\"` ayarlayın; bu durumda çizgi ortadan aşağı iner."
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Yerleşim {#placement}"
+    },
+    "6128751e3032": {
+      "source": "`placement` decides which side of the line the content sits on. `alternate` (the\ndefault) puts the first event after the line and switches sides from there;\n`start` and `end` keep every event on one side. In a vertical timeline `start`\nis the inline start (left in LTR); in a horizontal one it is above the line.",
+      "translation": "`placement`, içeriğin çizginin hangi tarafında duracağını belirler. `alternate`\n(varsayılan) ilk olayı çizginin sonrasına koyar ve oradan itibaren taraf değiştirir;\n`start` ve `end` her olayı tek bir tarafta tutar. Dikey bir zaman çizelgesinde `start`\nsatır içi başlangıçtır (LTR'de sol); yatay bir zaman çizelgesinde ise çizginin üstüdür."
+    },
+    "f3152bb9c287": {
+      "source": "## Indicator {#indicator}",
+      "translation": "## Gösterge {#indicator}"
+    },
+    "7daff6fc8498": {
+      "source": "Pass `indicator` to an item to replace the dot, typically with an icon. It is\ndrawn in the primary color and stays decorative.",
+      "translation": "Noktayı değiştirmek için bir öğeye `indicator` verin; genellikle bir ikonla. Birincil\nrenkte çizilir ve dekoratif kalır."
+    },
+    "8ceb58a40ff2": {
+      "source": "## Custom content {#custom-content}",
+      "translation": "## Özel içerik {#custom-content}"
+    },
+    "93b9b0a893b6": {
+      "source": "An item renders any children. `Timeline.Title`, `Timeline.Description` and\n`Timeline.Time` carry the Takeoff typography; use `as` to make a title a\nheading, and place other nodes such as buttons beside them.",
+      "translation": "Bir öğe herhangi bir children render eder. `Timeline.Title`, `Timeline.Description` ve\n`Timeline.Time` Takeoff tipografisini taşır; bir başlığı heading yapmak için `as` kullanın\nve düğmeler gibi diğer düğümleri onların yanına yerleştirin."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

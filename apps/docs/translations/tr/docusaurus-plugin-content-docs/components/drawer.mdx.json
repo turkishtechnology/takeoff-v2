@@ -1,0 +1,113 @@
+{
+  "source": "docs/components/drawer.mdx",
+  "segments": {
+    "3bc984e58bb2": {
+      "source": "Drawer",
+      "translation": "Drawer"
+    },
+    "42f17f550229": {
+      "source": "A slide-in side panel built on top of Spar's Dialog primitive. Use it for navigation menus, detail views, filters, or any content that should overlay the current page without a full-page transition.",
+      "translation": "Spar'ın Dialog primitive'i üzerine kurulmuş, kayarak açılan bir yan panel. Navigasyon menüleri, ayrıntı görünümleri, filtreler veya tam sayfa geçişi olmadan geçerli sayfanın üzerinde açılması gereken her türlü içerik için kullanın."
+    },
+    "34129ce80aba": {
+      "source": "# Drawer {#drawer}",
+      "translation": "# Drawer {#drawer}"
+    },
+    "ca431b32ff95": {
+      "source": "`Drawer` is a slide-in side panel that wraps Spar's Dialog primitive in modal\nmode. It provides a compound component API for building navigation menus, detail\nviews, filters, or contextual forms that overlay the current page.",
+      "translation": "`Drawer`, Spar'ın Dialog primitive'ini modal modda sarmalayan, kayarak açılan bir yan paneldir.\nGeçerli sayfanın üzerinde açılan navigasyon menüleri, ayrıntı görünümleri, filtreler\nveya bağlamsal formlar oluşturmak için bileşik bir komponent API'si sunar."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Yerleşim {#placement}"
+    },
+    "78ab2ef473af": {
+      "source": "The `placement` prop controls from which side the drawer slides in. `left` and\n`right` name a side of the screen and stay there in every text direction. Use\n`start` or `end` for a drawer that should follow the direction: `start` opens on\nthe left in a left-to-right page and on the right in a\n[right-to-left](../foundations/right-to-left.md) one.",
+      "translation": "`placement` prop'u drawer'ın hangi kenardan kayarak açılacağını kontrol eder. `left` ve\n`right` ekranın bir kenarını belirtir ve her metin yönünde orada kalır. Yönü izlemesi\ngereken bir drawer için `start` veya `end` kullanın: `start`, soldan sağa bir sayfada\nsolda, [sağdan sola (RTL)](../foundations/right-to-left.md) bir sayfada ise sağda açılır."
+    },
+    "13cf9e6d3a4d": {
+      "source": "## Full Screen {#full-screen}",
+      "translation": "## Tam Ekran {#full-screen}"
+    },
+    "d78c67597b06": {
+      "source": "Stretch `Drawer.Panel` to the viewport with a style override to fill the whole\nscreen. `placement` still decides which edge the panel slides in from.",
+      "translation": "Ekranın tamamını doldurmak için `Drawer.Panel` öğesini bir stil geçersiz kılmasıyla görünüm alanına\nyayın. Panelin hangi kenardan kayarak açılacağına yine `placement` karar verir."
+    },
+    "e9cc0dba6772": {
+      "source": "## Footer Types {#footer-types}",
+      "translation": "## Footer Türleri {#footer-types}"
+    },
+    "c3032cf69182": {
+      "source": "`Drawer.Footer` supports a few visual variants through the `footerType` prop.\nUse `divided` to add a separation line or `light` to soften the footer\nbackground.",
+      "translation": "`Drawer.Footer`, `footerType` prop'u aracılığıyla birkaç görsel varyantı destekler.\nAyırıcı bir çizgi eklemek için `divided`, footer arka planını yumuşatmak için\n`light` kullanın."
+    },
+    "c445d8ea3f08": {
+      "source": "## Header Types {#header-types}",
+      "translation": "## Header Türleri {#header-types}"
+    },
+    "dbf1b353747a": {
+      "source": "`Drawer.Header` supports multiple visual variants via the `headerType` prop. Use\nthis option to add a divider, light or dark background, or a primary-style\nheader when the drawer content requires extra emphasis.",
+      "translation": "`Drawer.Header`, `headerType` prop'u aracılığıyla birden çok görsel varyantı destekler.\nDrawer içeriği ek vurgu gerektirdiğinde ayırıcı, açık veya koyu arka plan ya da\nprimary stilinde bir header eklemek için bu seçeneği kullanın."
+    },
+    "745ba8714995": {
+      "source": "## Dismissible {#dismissible}",
+      "translation": "## Kapatılabilirlik {#dismissible}"
+    },
+    "b19e0d5134f8": {
+      "source": "Set `dismissible={false}` to prevent the drawer from closing when the user\nclicks outside or presses Escape.",
+      "translation": "Kullanıcı dışarıya tıkladığında veya Escape tuşuna bastığında drawer'ın kapanmasını\nengellemek için `dismissible={false}` ayarlayın."
+    },
+    "1865232e45cc": {
+      "source": "## Overlay Behavior {#overlay-behavior}",
+      "translation": "## Overlay Davranışı {#overlay-behavior}"
+    },
+    "539eb72976cf": {
+      "source": "Use `blur` for a softened backdrop and `invisible` when the overlay should stay\ninteractive but visually disappear.",
+      "translation": "Yumuşatılmış bir arka plan için `blur`, overlay etkileşimli kalıp görsel olarak\nkaybolması gerektiğinde ise `invisible` kullanın."
+    },
+    "6c16be444596": {
+      "source": "## Intensity {#intensity}",
+      "translation": "## Yoğunluk {#intensity}"
+    },
+    "fd7616b27f10": {
+      "source": "The `intensity` prop controls how dark the overlay appears.",
+      "translation": "`intensity` prop'u overlay'in ne kadar koyu görüneceğini kontrol eder."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "d81f71cf78a1": {
+      "source": "- The drawer renders as a modal `role=\"dialog\"` with proper `aria-labelledby`\n  and `aria-describedby` relationships.\n- Focus is trapped inside the panel while open and restored on close.\n- `Drawer.Title` provides the accessible label; `Drawer.Description` provides\n  the accessible description.\n- When `dismissible={false}`, pressing Escape and clicking outside will not\n  close the drawer.",
+      "translation": "- Drawer, uygun `aria-labelledby` ve `aria-describedby` ilişkilerine sahip\n  modal bir `role=\"dialog\"` olarak render edilir.\n- Açıkken odak panelin içinde hapsedilir ve kapanınca geri yüklenir.\n- `Drawer.Title` erişilebilir etiketi, `Drawer.Description` ise\n  erişilebilir açıklamayı sağlar.\n- `dismissible={false}` olduğunda Escape tuşuna basmak ve dışarıya tıklamak\n  drawer'ı kapatmaz."
+    },
+    "8505cce0ea77": {
+      "source": "| Key                                   | Behavior                                          |\n| ------------------------------------- | ------------------------------------------------- |\n| <kbd>Escape</kbd>                     | Closes the drawer (unless `dismissible={false}`). |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Cycles focus within the panel.                    |",
+      "translation": "| Tuş | Davranış |\n| ------------------------------------- | ------------------------------------------------- |\n| <kbd>Escape</kbd> | Drawer'ı kapatır (`dismissible={false}` değilse). |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Odağı panel içinde döngüsel olarak gezdirir. |"
+    },
+    "69a1fe35b719": {
+      "source": "## Animation {#animation}",
+      "translation": "## Animasyon {#animation}"
+    },
+    "f32d4b22c46c": {
+      "source": "The drawer animates automatically via CSS transitions. The panel slides in from\nthe configured `placement` direction and the overlay fades in. No JavaScript\nanimation library is required.",
+      "translation": "Drawer, CSS geçişleriyle otomatik olarak canlandırılır. Panel yapılandırılan `placement`\nyönünden kayarak girer ve overlay yavaşça belirir. Herhangi bir JavaScript\nanimasyon kütüphanesi gerekmez."
+    },
+    "aa9b86628b6a": {
+      "source": "- **Panel:** `transform` 0.3s with `cubic-bezier(0.4, 0, 0.2, 1)`\n- **Overlay:** `opacity` 0.3s with `ease-in-out`",
+      "translation": "- **Panel:** `cubic-bezier(0.4, 0, 0.2, 1)` ile 0.3s `transform`\n- **Overlay:** `ease-in-out` ile 0.3s `opacity`"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

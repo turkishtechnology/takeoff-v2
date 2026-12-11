@@ -1,0 +1,161 @@
+{
+  "source": "headless/Components/Button.mdx",
+  "segments": {
+    "794145f030ff": {
+      "source": "Button",
+      "translation": "Button"
+    },
+    "617c08b8ee88": {
+      "source": "A headless, accessible button component with complete keyboard support and toggle functionality",
+      "translation": "مكوّن زر عديم الواجهة (headless) وقابل للوصول مع دعم كامل للوحة المفاتيح ووظيفة التبديل"
+    },
+    "bed6d8af5fb7": {
+      "source": "# Button {#button}",
+      "translation": "# Button {#button}"
+    },
+    "5750b6a8c488": {
+      "source": "A headless, accessible button component that provides complete keyboard support\nand toggle functionality.",
+      "translation": "مكوّن زر عديم الواجهة وقابل للوصول يوفّر دعمًا كاملًا للوحة المفاتيح\nووظيفة التبديل."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض حي {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "fa52cd025e6b": {
+      "source": "- ✅ Polymorphic rendering via `as` prop — renders as any HTML element or\n  component\n- ✅ Toggle button functionality with controlled and uncontrolled modes\n- ✅ Loading state management with `isLoading` prop\n- ✅ Auto-focus support on mount\n- ✅ Disabled state management",
+      "translation": "- ✅ عرض متعدد الأشكال عبر الخاصية `as` — يُعرض كأي عنصر HTML أو\n  مكوّن\n- ✅ وظيفة زر التبديل مع الوضعين المتحكَّم به وغير المتحكَّم به\n- ✅ إدارة حالة التحميل عبر الخاصية `isLoading`\n- ✅ دعم التركيز التلقائي عند التثبيت\n- ✅ إدارة حالة التعطيل"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية التشريحية {#anatomy}"
+    },
+    "2baa865409f6": {
+      "source": "The Button is a single component that can be configured for different use cases:",
+      "translation": "Button مكوّن واحد يمكن تهيئته لحالات استخدام مختلفة:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### البنية {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**تدفق البيانات:**"
+    },
+    "0dff9e64a665": {
+      "source": "- Single component with complete keyboard support and toggle functionality\n- Manages its own state or accepts controlled props\n- Provides comprehensive accessibility features",
+      "translation": "- مكوّن واحد مع دعم كامل للوحة المفاتيح ووظيفة التبديل\n- يدير حالته بنفسه أو يقبل خصائص متحكَّمًا بها\n- يوفّر ميزات شاملة لإمكانية الوصول"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## أمثلة الكود {#code-examples}"
+    },
+    "36ce4cb5c57a": {
+      "source": "### Basic Usage {#basic-usage}",
+      "translation": "### الاستخدام الأساسي {#basic-usage}"
+    },
+    "fe9d416f1aa3": {
+      "source": "Simple button with click handler:",
+      "translation": "زر بسيط مع معالج للنقر:"
+    },
+    "921d1889edc7": {
+      "source": "### Toggle Button {#toggle-button}",
+      "translation": "### زر التبديل {#toggle-button}"
+    },
+    "2ba5f8a5ae35": {
+      "source": "Create a toggle button with controlled state:",
+      "translation": "أنشئ زر تبديل بحالة متحكَّم بها:"
+    },
+    "67e1e8474746": {
+      "source": "### Loading State {#loading-state}",
+      "translation": "### حالة التحميل {#loading-state}"
+    },
+    "eba21ac472f2": {
+      "source": "Button with loading state:",
+      "translation": "زر بحالة تحميل:"
+    },
+    "fb9dd4d61a2b": {
+      "source": "### Polymorphic Rendering {#polymorphic-rendering}",
+      "translation": "### العرض متعدد الأشكال {#polymorphic-rendering}"
+    },
+    "645fea7e39ef": {
+      "source": "Render as different HTML elements:",
+      "translation": "اعرضه كعناصر HTML مختلفة:"
+    },
+    "b7b8f4a1d8d0": {
+      "source": "While `disabled` or `isLoading`, a non-native element cancels the click's\ndefault action, and a plain `as='a'` additionally drops its `href`, so an inert\nlink cannot navigate (`aria-disabled`, `tabIndex` and `aria-busy` are\nunchanged).",
+      "translation": "أثناء `disabled` أو `isLoading`، يلغي العنصر غير الأصلي الإجراء الافتراضي\nللنقرة، كما يحذف `as='a'` العادي أيضًا `href` الخاصة به، بحيث لا يمكن للرابط\nالخامل التنقل (تبقى `aria-disabled` و`tabIndex` و`aria-busy` دون\nتغيير)."
+    },
+    "241d862c0ece": {
+      "source": "### Auto-focus and Disabled States {#auto-focus-and-disabled-states}",
+      "translation": "### التركيز التلقائي وحالات التعطيل {#auto-focus-and-disabled-states}"
+    },
+    "fe8d66c5b61a": {
+      "source": "Button with auto-focus and disabled state management:",
+      "translation": "زر مع إدارة التركيز التلقائي وحالة التعطيل:"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    },
+    "416f2da62b50": {
+      "source": "### Button {#button-1}",
+      "translation": "### Button {#button-1}"
+    },
+    "7d0ed7ed36a6": {
+      "source": "A headless, accessible button component with complete keyboard support and\ntoggle functionality.",
+      "translation": "مكوّن زر عديم الواجهة وقابل للوصول مع دعم كامل للوحة المفاتيح\nووظيفة التبديل."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**الخصائص (Props)**"
+    },
+    "ce1c27259ad4": {
+      "source": "| Name               | Type                                            | Default     | Description                                                 |\n| ------------------ | ----------------------------------------------- | ----------- | ----------------------------------------------------------- |\n| `as?`              | `React.ElementType`                             | `\"button\"`  | The element type to render as                               |\n| `type?`            | `\"button\" \\| \"submit\" \\| \"reset\"`               | `\"button\"`  | Button type (only applies when as=\"button\")                 |\n| `disabled?`        | `boolean`                                       | `false`     | Disabled state - properly announced to screen readers       |\n| `autoFocus?`       | `boolean`                                       | `false`     | Whether the button should receive focus when first rendered |\n| `isLoading?`       | `boolean`                                       | `false`     | Loading state with screen reader support                    |\n| `isPressed?`       | `boolean`                                       | `undefined` | Controlled toggle state - when defined, creates a toggle    |\n| `defaultPressed?`  | `boolean`                                       | `undefined` | Uncontrolled initial toggle state; creates a toggle button  |\n| `onPressedChange?` | `(pressed: boolean) => void`                    | `undefined` | Callback fired when toggle state changes                    |\n| `children?`        | `React.ReactNode`                               | `undefined` | Component content                                           |\n| `onClick?`         | `React.MouseEventHandler<HTMLButtonElement>`    | `undefined` | Click event handler                                         |\n| `onKeyDown?`       | `React.KeyboardEventHandler<HTMLButtonElement>` | `undefined` | Keyboard event handler                                      |\n| `className?`       | `string`                                        | `undefined` | CSS class names                                             |\n| `style?`           | `React.CSSProperties`                           | `undefined` | Inline styles                                               |\n| `ref?`             | `React.Ref<HTMLElement>`                        | `undefined` | Ref to the underlying element                               |",
+      "translation": "| الاسم | النوع | القيمة الافتراضية | الوصف |\n| ------------------ | ----------------------------------------------- | ----------- | ----------------------------------------------------------- |\n| `as?` | `React.ElementType` | `\"button\"` | نوع العنصر الذي يُعرض به |\n| `type?` | `\"button\" \\| \"submit\" \\| \"reset\"` | `\"button\"` | نوع الزر (ينطبق فقط عندما يكون as=\"button\") |\n| `disabled?` | `boolean` | `false` | حالة التعطيل - يُعلَن عنها بشكل صحيح لقارئات الشاشة |\n| `autoFocus?` | `boolean` | `false` | ما إذا كان الزر يتلقى التركيز عند عرضه أول مرة |\n| `isLoading?` | `boolean` | `false` | حالة التحميل مع دعم قارئات الشاشة |\n| `isPressed?` | `boolean` | `undefined` | حالة التبديل المتحكَّم بها - عند تعريفها، يُنشأ زر تبديل |\n| `defaultPressed?` | `boolean` | `undefined` | حالة التبديل الأولية غير المتحكَّم بها؛ تُنشئ زر تبديل |\n| `onPressedChange?` | `(pressed: boolean) => void` | `undefined` | دالة رد نداء تُطلَق عند تغيّر حالة التبديل |\n| `children?` | `React.ReactNode` | `undefined` | محتوى المكوّن |\n| `onClick?` | `React.MouseEventHandler<HTMLButtonElement>` | `undefined` | معالج حدث النقر |\n| `onKeyDown?` | `React.KeyboardEventHandler<HTMLButtonElement>` | `undefined` | معالج حدث لوحة المفاتيح |\n| `className?` | `string` | `undefined` | أسماء أصناف CSS |\n| `style?` | `React.CSSProperties` | `undefined` | الأنماط المضمّنة |\n| `ref?` | `React.Ref<HTMLElement>` | `undefined` | مرجع (ref) إلى العنصر الأساسي |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**الأحداث**"
+    },
+    "8801714b2ba7": {
+      "source": "| Name              | Parameters                                        | Description         | When Triggered                                           |\n| ----------------- | ------------------------------------------------- | ------------------- | -------------------------------------------------------- |\n| `onClick`         | `(event: React.MouseEvent<HTMLButtonElement>)`    | Mouse click event   | User clicks the button                                   |\n| `onKeyDown`       | `(event: React.KeyboardEvent<HTMLButtonElement>)` | Keyboard event      | User presses a key while button is focused               |\n| `onPressedChange` | `(pressed: boolean)`                              | Toggle state change | Toggle button state changes (controlled or uncontrolled) |",
+      "translation": "| الاسم | المعاملات | الوصف | وقت الإطلاق |\n| ----------------- | ------------------------------------------------- | ------------------- | -------------------------------------------------------- |\n| `onClick` | `(event: React.MouseEvent<HTMLButtonElement>)` | حدث نقر الفأرة | عندما ينقر المستخدم على الزر |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLButtonElement>)` | حدث لوحة المفاتيح | عندما يضغط المستخدم مفتاحًا أثناء تركيزه على الزر |\n| `onPressedChange` | `(pressed: boolean)` | تغيّر حالة التبديل | عند تغيّر حالة زر التبديل (متحكَّم به أو غير متحكَّم به) |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**سمات HTML**"
+    },
+    "ee4bea3e2952": {
+      "source": "| Attribute        | Value | Purpose                                                        |\n| ---------------- | ----- | -------------------------------------------------------------- |\n| `data-disabled`  | `\"\"`  | Styling hook for disabled state                                |\n| `data-loading`   | `\"\"`  | Styling hook for loading state                                 |\n| `data-pressed`   | `\"\"`  | Present when component is in toggle mode and currently pressed |\n| `data-autofocus` | `\"\"`  | Styling hook for auto-focused buttons                          |",
+      "translation": "| السمة | القيمة | الغرض |\n| ---------------- | ----- | -------------------------------------------------------------- |\n| `data-disabled` | `\"\"` | خطاف تنسيق لحالة التعطيل |\n| `data-loading` | `\"\"` | خطاف تنسيق لحالة التحميل |\n| `data-pressed` | `\"\"` | تكون موجودة عندما يكون المكوّن في وضع التبديل ومضغوطًا حاليًا |\n| `data-autofocus` | `\"\"` | خطاف تنسيق للأزرار ذات التركيز التلقائي |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## تفاعلات لوحة المفاتيح {#keyboard-interactions}"
+    },
+    "9cdc5b4acdbf": {
+      "source": "Complete keyboard behavior for the Button component:",
+      "translation": "السلوك الكامل للوحة المفاتيح في مكوّن Button:"
+    },
+    "90d6a4b8b33a": {
+      "source": "| Key           | Action                    | Context        | Notes                                          |\n| ------------- | ------------------------- | -------------- | ---------------------------------------------- |\n| `Tab`         | Navigate to button        | Always         | Moves focus to the button (unless disabled)    |\n| `Shift + Tab` | Navigate away from button | Always         | Moves focus away from the button               |\n| `Enter`       | Activate button           | Button focused | Triggers click handler and toggle state change |\n| `Space`       | Activate button           | Button focused | Alternative activation method, same as Enter   |",
+      "translation": "| المفتاح | الإجراء | السياق | ملاحظات |\n| ------------- | ------------------------- | -------------- | ---------------------------------------------- |\n| `Tab` | الانتقال إلى الزر | دائمًا | ينقل التركيز إلى الزر (ما لم يكن معطّلًا) |\n| `Shift + Tab` | الانتقال بعيدًا عن الزر | دائمًا | ينقل التركيز بعيدًا عن الزر |\n| `Enter` | تفعيل الزر | عند التركيز على الزر | يُطلق معالج النقر وتغيير حالة التبديل |\n| `Space` | تفعيل الزر | عند التركيز على الزر | طريقة تفعيل بديلة، مثل Enter |"
+    },
+    "c5ad3b37a6f6": {
+      "source": "**Accessibility Notes:**",
+      "translation": "**ملاحظات إمكانية الوصول:**"
+    },
+    "cfc158553df2": {
+      "source": "- Disabled buttons have `tabIndex={-1}` and cannot receive focus\n- Loading buttons remain focusable and announce loading state to screen readers\n- Toggle buttons properly announce their pressed state via `aria-pressed`\n- Screen reader users receive loading announcements via `aria-live=\"polite\"`\n- Polymorphic rendering maintains button semantics with proper `role` attribute",
+      "translation": "- تحمل الأزرار المعطّلة `tabIndex={-1}` ولا يمكنها تلقي التركيز\n- تبقى أزرار التحميل قابلة للتركيز وتُعلن عن حالة التحميل لقارئات الشاشة\n- تُعلن أزرار التبديل عن حالة الضغط بشكل صحيح عبر `aria-pressed`\n- يتلقى مستخدمو قارئات الشاشة إعلانات التحميل عبر `aria-live=\"polite\"`\n- يحافظ العرض متعدد الأشكال على دلالات الزر مع السمة `role` الصحيحة"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/dropdown.mdx",
+  "segments": {
+    "fc2d12b944ac": {
+      "source": "Dropdown",
+      "translation": "Dropdown"
+    },
+    "3360dd531423": {
+      "source": "A keyboard-accessible action menu built on Spar's headless DropdownMenu primitive.",
+      "translation": "Un menu d'actions accessible au clavier, construit sur la primitive headless DropdownMenu de Spar."
+    },
+    "3448cdb66616": {
+      "source": "# Dropdown {#dropdown}",
+      "translation": "# Dropdown {#dropdown}"
+    },
+    "ad33364b60da": {
+      "source": "`Dropdown` is an action menu for commands, secondary navigation, and compact\ngrouped choices that should not write a selected value back into the trigger. It\nwraps Spar's headless `DropdownMenu` primitive and adds Takeoff slot classes,\nsize styling, and compound anatomy.",
+      "translation": "`Dropdown` est un menu d'actions pour les commandes, la navigation secondaire et des choix\ngroupés compacts qui ne doivent pas réécrire une valeur sélectionnée dans le déclencheur. Il\nenveloppe la primitive headless `DropdownMenu` de Spar et ajoute les classes d'emplacement de Takeoff,\nle style des tailles et une anatomie composée."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "66bf6e31972c": {
+      "source": "`Dropdown.Viewport` is the panel's scroll container — it bounds the height and\nprovides the scrollable region. Wrap the items in it whenever the list can grow\nlong enough to need scrolling. Keeping the highlighted item in view during\nkeyboard navigation is handled by `Dropdown.Content` (it scrolls the item into\nthe nearest scrollable region), so it works with or without a viewport. The\ncontent panel itself does not scroll, so a long menu without a viewport will\noverflow; omit the viewport only for short menus that always fit.",
+      "translation": "`Dropdown.Viewport` est le conteneur de défilement du panneau : il limite la hauteur et\nfournit la zone défilante. Enveloppez-y les éléments chaque fois que la liste peut devenir\nassez longue pour nécessiter un défilement. Le maintien de l'élément mis en évidence dans la zone visible pendant\nla navigation au clavier est assuré par `Dropdown.Content` (il fait défiler l'élément dans\nla zone défilante la plus proche), cela fonctionne donc avec ou sans viewport. Le\npanneau de contenu lui-même ne défile pas : un menu long sans viewport\ndébordera ; n'omettez le viewport que pour les menus courts qui tiennent toujours."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "dc1d07154936": {
+      "source": "## Groups {#groups}",
+      "translation": "## Groupes {#groups}"
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Placement {#placement}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Tailles {#sizes}"
+    },
+    "c2311c970631": {
+      "source": "## Content Width {#content-width}",
+      "translation": "## Largeur du contenu {#content-width}"
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Contrôlé {#controlled}"
+    },
+    "1334ad6cc5d6": {
+      "source": "## Custom Content {#custom-content}",
+      "translation": "## Contenu personnalisé {#custom-content}"
+    },
+    "f6bb55c2b886": {
+      "source": "The same slot layout also carries a single-select menu. Keep it open with\n`closeOnSelect={false}`, then mark the active row with an info border, a tinted\nsurface, and a trailing check so the current choice reads at a glance.",
+      "translation": "La même disposition d'emplacements accueille aussi un menu à sélection unique. Gardez-le ouvert avec\n`closeOnSelect={false}`, puis signalez la ligne active par une bordure info, une\nsurface teintée et une coche à la fin, afin que le choix actuel se repère d'un coup d'œil."
+    },
+    "b473f3999658": {
+      "source": "## Disabled {#disabled}",
+      "translation": "## Désactivé {#disabled}"
+    },
+    "be4ba985929d": {
+      "source": "## Arrow {#arrow}",
+      "translation": "## Flèche {#arrow}"
+    },
+    "82ef33a11de0": {
+      "source": "Add `Dropdown.Arrow` as the last child of `Dropdown.Content` to render a pointer\ntoward the trigger. It is automatically positioned by the underlying primitive\nand inherits the panel's surface color, so no extra styling is required.",
+      "translation": "Ajoutez `Dropdown.Arrow` comme dernier enfant de `Dropdown.Content` pour afficher une pointe\ndirigée vers le déclencheur. Elle est positionnée automatiquement par la primitive sous-jacente\net hérite de la couleur de surface du panneau ; aucun style supplémentaire n'est donc nécessaire."
+    },
+    "652f448d11b6": {
+      "source": "## Scrolling {#scrolling}",
+      "translation": "## Défilement {#scrolling}"
+    },
+    "c98e2ecf4475": {
+      "source": "Wrap the items in `Dropdown.Viewport` to keep a long list within a bounded,\nscrollable area. The viewport owns the scroll bounds, and keyboard navigation\nand typeahead keep the highlighted item in view. It renders a slim branded\nscrollbar; you can also scroll with the wheel, trackpad, or keyboard.",
+      "translation": "Enveloppez les éléments dans `Dropdown.Viewport` pour contenir une longue liste dans une zone\ndélimitée et défilante. Le viewport gère les limites de défilement, et la navigation au clavier\nainsi que la saisie anticipée maintiennent l'élément mis en évidence visible. Il affiche une barre de défilement\nfine aux couleurs de la marque ; vous pouvez aussi faire défiler avec la molette, le pavé tactile ou le clavier."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Accessibilité et clavier {#accessibility--keyboard}"
+    },
+    "ee5b302beb22": {
+      "source": "- Trigger uses `aria-expanded`, `aria-haspopup=\"menu\"`, and `aria-controls`.\n- Content renders as a menu and items render as menu items.\n- Disabled items remain visible but cannot be highlighted or selected.\n- Escape closes the menu and returns focus to the trigger.",
+      "translation": "- Le déclencheur utilise `aria-expanded`, `aria-haspopup=\"menu\"` et `aria-controls`.\n- Le contenu est rendu comme un menu et les éléments comme des éléments de menu.\n- Les éléments désactivés restent visibles mais ne peuvent être ni mis en évidence ni sélectionnés.\n- Escape ferme le menu et redonne le focus au déclencheur."
+    },
+    "4384b5d48966": {
+      "source": "| Key                                 | Behavior                                        |\n| ----------------------------------- | ----------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Open the menu or activate the highlighted item. |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Move highlight to the next or previous item.    |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | Move highlight to the first or last item.       |\n| <kbd>Esc</kbd>                      | Close the menu without selecting an item.       |",
+      "translation": "| Touche | Comportement |\n| ----------------------------------- | ----------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Ouvre le menu ou active l'élément mis en évidence. |\n| <kbd>↓</kbd> / <kbd>↑</kbd> | Déplace la mise en évidence vers l'élément suivant ou précédent. |\n| <kbd>Home</kbd> / <kbd>End</kbd> | Déplace la mise en évidence vers le premier ou le dernier élément. |\n| <kbd>Esc</kbd> | Ferme le menu sans sélectionner d'élément. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

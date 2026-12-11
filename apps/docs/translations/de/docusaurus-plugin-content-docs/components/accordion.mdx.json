@@ -1,0 +1,81 @@
+{
+  "source": "docs/components/accordion.mdx",
+  "segments": {
+    "21191a043a61": {
+      "source": "Accordion",
+      "translation": "Accordion"
+    },
+    "44bad98a555d": {
+      "source": "Organizes related content into collapsible sections so users can scan a page and reveal details as needed.",
+      "translation": "Gliedert zusammengehörige Inhalte in einklappbare Abschnitte, sodass Benutzer eine Seite überfliegen und Details bei Bedarf einblenden können."
+    },
+    "a5c03b24c027": {
+      "source": "# Accordion {#accordion}",
+      "translation": "# Accordion {#accordion}"
+    },
+    "00db751610b9": {
+      "source": "`Accordion` organizes related content into collapsible sections so users can\nscan dense pages and open the details they need. Keep behavior props on the root\nso Spar owns the open/closed state model.",
+      "translation": "`Accordion` gliedert zusammengehörige Inhalte in einklappbare Abschnitte, sodass Benutzer\numfangreiche Seiten überfliegen und die benötigten Details öffnen können. Setzen Sie Verhaltens-Props am Root,\ndamit Spar das Zustandsmodell für geöffnet/geschlossen verwaltet."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## Typ {#type}"
+    },
+    "6d3869d14436": {
+      "source": "`type` sets the visual grouping. `grouped` (default) renders each item as its\nown bordered card; `divided` joins the items into a single list separated by\nrules. The prop is set on the root and cascades to every item via `data-type`.",
+      "translation": "`type` legt die visuelle Gruppierung fest. `grouped` (Standard) rendert jedes Item als\neigene umrandete Karte; `divided` fasst die Items zu einer einzigen Liste zusammen, getrennt durch\nLinien. Die Prop wird am Root gesetzt und über `data-type` an jedes Item weitergegeben."
+    },
+    "99660f08cfcd": {
+      "source": "## Multiple Panels {#multiple-panels}",
+      "translation": "## Mehrere Panels {#multiple-panels}"
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrolliert {#controlled}"
+    },
+    "61e29b6a588c": {
+      "source": "## Custom Indicator {#custom-indicator}",
+      "translation": "## Eigener Indikator {#custom-indicator}"
+    },
+    "76115549b469": {
+      "source": "## Disabled Item {#disabled-item}",
+      "translation": "## Deaktiviertes Item {#disabled-item}"
+    },
+    "a42b869de82f": {
+      "source": "## Without Indicator {#without-indicator}",
+      "translation": "## Ohne Indikator {#without-indicator}"
+    },
+    "3687b1c26602": {
+      "source": "## Force-Mounted Content {#force-mounted-content}",
+      "translation": "## Dauerhaft gemounteter Inhalt {#force-mounted-content}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "13a9757345bb": {
+      "source": "- Each `Accordion.Trigger` renders a native `<button>` and exposes\n  `aria-expanded` plus `aria-controls` pointing at its panel.\n- Each `Accordion.Content` is a `role=\"region\"` labelled by the matching trigger\n  via `aria-labelledby`.\n- `Accordion.Header` renders an `h1`–`h6` heading; pick the level that fits the\n  surrounding document outline.\n- Stable trigger / panel ids (`${id}-trigger` / `${id}-content`) derive from the\n  `id` set on `Accordion.Item`; override there if you need deterministic markup.\n  The item element itself does not receive that `id`.",
+      "translation": "- Jeder `Accordion.Trigger` rendert ein natives `<button>` und stellt\n  `aria-expanded` sowie `aria-controls` mit Verweis auf sein Panel bereit.\n- Jeder `Accordion.Content` ist eine `role=\"region\"`, die über `aria-labelledby`\n  vom zugehörigen Trigger beschriftet wird.\n- `Accordion.Header` rendert eine Überschrift `h1`–`h6`; wählen Sie die Ebene, die zur\n  Gliederung des umgebenden Dokuments passt.\n- Stabile Trigger-/Panel-IDs (`${id}-trigger` / `${id}-content`) werden aus der\n  am `Accordion.Item` gesetzten `id` abgeleitet; überschreiben Sie sie dort, wenn Sie deterministisches Markup brauchen.\n  Das Item-Element selbst erhält diese `id` nicht."
+    },
+    "819c1b483c6f": {
+      "source": "| Key                                 | Behavior                                                                |\n| ----------------------------------- | ----------------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Toggle the focused trigger.                                             |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Move focus to the next / previous trigger (vertical orientation).       |\n| <kbd>→</kbd> / <kbd>←</kbd>         | Move focus to the next / previous trigger (`orientation=\"horizontal\"`). |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | Move focus to the first / last trigger.                                 |",
+      "translation": "| Taste                               | Verhalten                                                               |\n| ----------------------------------- | ----------------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Schaltet den fokussierten Trigger um.                                   |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Verschiebt den Fokus zum nächsten / vorherigen Trigger (vertikale Ausrichtung). |\n| <kbd>→</kbd> / <kbd>←</kbd>         | Verschiebt den Fokus zum nächsten / vorherigen Trigger (`orientation=\"horizontal\"`). |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | Verschiebt den Fokus zum ersten / letzten Trigger.                      |"
+    },
+    "80a3dc8cbbb3": {
+      "source": "Disabled items skip both pointer and keyboard activation and surface\n`data-disabled` on the item root for theme recipes.",
+      "translation": "Deaktivierte Items ignorieren sowohl Zeiger- als auch Tastaturaktivierung und setzen\n`data-disabled` am Item-Root für Theme-Rezepte."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "source": "docs/components/currency-input.mdx",
+  "segments": {
+    "10081810f8a7": {
+      "source": "Currency Input",
+      "translation": "Currency Input"
+    },
+    "73fb9ae326ff": {
+      "source": "Amount field with a currency. Spar's number mask groups the amount as you type; the committed value is a plain number.",
+      "translation": "Betragsfeld mit Währung. Die Zahlenmaske von Spar gruppiert den Betrag während der Eingabe; der bestätigte Wert ist eine einfache Zahl."
+    },
+    "810c03f8e022": {
+      "source": "`CurrencyInput` is an amount field with a currency: the amount on the left, the\ncurrency picker in the suffix, as in Takeoff Core. The amount is grouped as the\nuser types by Spar's `number` mask (`1.234.567,89` in `tr-TR`, `1,234,567.89` in\n`en-US`), and what your code receives is a plain `number`.",
+      "translation": "`CurrencyInput` ist ein Betragsfeld mit Währung: links der Betrag, im Suffix die\nWährungsauswahl, wie in Takeoff Core. Der Betrag wird während der Eingabe durch die\n`number`-Maske von Spar gruppiert (`1.234.567,89` in `tr-TR`, `1,234,567.89` in\n`en-US`), und Ihr Code erhält eine einfache `number`."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "c2b802243e93": {
+      "source": "The root renders `Input`'s row, so sizes, the focus ring, `Field` inheritance\nand the `Prefix` / `Suffix` / `ClearButton` parts are `Input`'s own, re-exposed\nso the tree uses one namespace.",
+      "translation": "Der Root rendert die Zeile von `Input`, sodass Größen, Fokusring, `Field`-Vererbung\nund die Teile `Prefix` / `Suffix` / `ClearButton` die von `Input` sind – erneut bereitgestellt,\ndamit der Baum einen einzigen Namespace verwendet."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "fd6ba46fd9b7": {
+      "source": "## The value is a number {#the-value-is-a-number}",
+      "translation": "## Der Wert ist eine Zahl {#the-value-is-a-number}"
+    },
+    "b3bcc635e32c": {
+      "source": "`onValueChange` receives a `number` on every edit that changes the amount, and\n`undefined` once nothing names one — an empty field or a lone `-`. So \"no amount\nyet\" stays distinct from a real `0`. While the user types `1.234,` the field\nkeeps the trailing comma and reports `1234`.",
+      "translation": "`onValueChange` erhält bei jeder Eingabe, die den Betrag ändert, eine `number`, und\n`undefined`, sobald nichts mehr einen Betrag angibt – ein leeres Feld oder ein einzelnes `-`. So bleibt „noch kein\nBetrag“ von einer echten `0` unterscheidbar. Während der Benutzer `1.234,` tippt, behält das Feld\ndas abschließende Komma und meldet `1234`."
+    },
+    "d1a7d6f94b30": {
+      "source": "Formatting is the mask's job, not this component's: grouping, the decimal mark\nand the caret come from Spar, driven by `locale`. Nothing is padded on blur — a\ntyped `1.234,5` stays `1.234,5`.",
+      "translation": "Die Formatierung ist Aufgabe der Maske, nicht dieser Komponente: Gruppierung, Dezimalzeichen\nund Cursor stammen von Spar, gesteuert durch `locale`. Beim Blur wird nichts aufgefüllt – ein\neingegebenes `1.234,5` bleibt `1.234,5`."
+    },
+    "8eb2a84e05cb": {
+      "source": "## Locale and digits {#locale-and-digits}",
+      "translation": "## Locale und Ziffern {#locale-and-digits}"
+    },
+    "2d593cc74974": {
+      "source": "`locale` decides the separators and the symbol. It defaults to the runtime's;\npass it explicitly on server-rendered pages, where the server's locale can\ndiffer from the browser's.",
+      "translation": "`locale` bestimmt die Trennzeichen und das Symbol. Standardmäßig wird das der Laufzeitumgebung verwendet;\nübergeben Sie es auf serverseitig gerenderten Seiten explizit, da sich das Locale des Servers\nvon dem des Browsers unterscheiden kann."
+    },
+    "80fafe0b31fc": {
+      "source": "The field accepts as many fraction digits as the currency has (TRY 2, JPY 0, KWD\n3). Picking a currency with fewer digits cuts the amount to match.\n`decimalScale` overrides the count, `integerScale` caps the integer digits, and\n`allowNegative` lets a minus sign in.",
+      "translation": "Das Feld akzeptiert so viele Nachkommastellen, wie die Währung hat (TRY 2, JPY 0, KWD\n3). Die Auswahl einer Währung mit weniger Stellen kürzt den Betrag entsprechend.\n`decimalScale` überschreibt die Anzahl, `integerScale` begrenzt die Vorkommastellen, und\n`allowNegative` lässt ein Minuszeichen zu."
+    },
+    "fcd80e45fe51": {
+      "source": "## A fixed currency {#a-fixed-currency}",
+      "translation": "## Eine feste Währung {#a-fixed-currency}"
+    },
+    "533b8d1a9600": {
+      "source": "Without a picker, `CurrencyInput.Symbol` shows the locale's symbol. Place it in\n`Prefix` or `Suffix` — where the symbol goes is expressed by placing it.",
+      "translation": "Ohne Auswahl zeigt `CurrencyInput.Symbol` das Symbol des Locales an. Platzieren Sie es in\n`Prefix` oder `Suffix` – wohin das Symbol gehört, ergibt sich aus der Platzierung."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "7bf24263bc6c": {
+      "source": "## Forms and `Field` {#forms-and-field}",
+      "translation": "## Formulare und `Field` {#forms-and-field}"
+    },
+    "2732d1eb2bb4": {
+      "source": "`name` submits the amount in canonical form (`1234.5`) through a hidden input;\n`CurrencySelect` takes its own `name` for the code. `disabled`, `invalid`,\n`readOnly` and `required` are inherited from a surrounding `Field`.",
+      "translation": "`name` übermittelt den Betrag in kanonischer Form (`1234.5`) über ein verstecktes Input;\n`CurrencySelect` nimmt für den Code ein eigenes `name` entgegen. `disabled`, `invalid`,\n`readOnly` und `required` werden von einem umgebenden `Field` geerbt."
+    },
+    "d176b04c9350": {
+      "source": "## Customizing the picker {#customizing-the-picker}",
+      "translation": "## Die Auswahl anpassen {#customizing-the-picker}"
+    },
+    "fa517c5191ec": {
+      "source": "Each `CurrencyOption` is `{ code, label?, symbol?, icon? }`. The default trigger\nshows the icon and the code; a search field tops the list; each row shows icon,\nsymbol and name.",
+      "translation": "Jede `CurrencyOption` ist `{ code, label?, symbol?, icon? }`. Der Standard-Trigger\nzeigt Icon und Code; ein Suchfeld steht über der Liste; jede Zeile zeigt Icon,\nSymbol und Namen."
+    },
+    "453824daf1b6": {
+      "source": "The search matches the code, the name and the symbol, ignoring case and accents\n— `try`, `turk` and `₺` all find the lira, and the four Turkish i's (`I İ ı i`)\ncount as one letter. Rename it with `searchLabel` / `searchPlaceholder`, change\nthe no-match text with `emptyLabel`, or drop the field with `searchable={false}`\nfor a short list. `icon` is any node — the package ships no flag set. `trigger`\nand `children` replace the content when the default does not fit.",
+      "translation": "Die Suche durchsucht Code, Namen und Symbol, ohne Berücksichtigung von Groß-/Kleinschreibung und Akzenten\n– `try`, `turk` und `₺` finden alle die Lira, und die vier türkischen i (`I İ ı i`)\nzählen als ein Buchstabe. Benennen Sie sie mit `searchLabel` / `searchPlaceholder` um, ändern Sie\nden Text bei fehlenden Treffern mit `emptyLabel`, oder entfernen Sie das Feld mit `searchable={false}`\nbei einer kurzen Liste. `icon` ist ein beliebiger Knoten – das Paket enthält keinen Flaggensatz. `trigger`\nund `children` ersetzen den Inhalt, wenn der Standard nicht passt."
+    },
+    "d3523ed48d82": {
+      "source": "For a picker that is not a `Select`, `useCurrencyInputContext()` gives the\nactive `currency` and `setCurrency`.",
+      "translation": "Für eine Auswahl, die kein `Select` ist, liefert `useCurrencyInputContext()` die\naktive `currency` und `setCurrency`."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "2488430bbdd3": {
+      "source": "- The trigger shows only an icon and a code, so it is named `\"Currency\"` by\n  default. Pass `aria-label` to translate it.\n- The list opens on its search field, which is the combobox: arrows move through\n  the matches and <kbd>Enter</kbd> picks one. Without the search\n  (`searchable={false}`), each row's `label` is the typeahead key.\n- A search that matches nothing is announced through a polite status.\n- `CurrencyInput.Symbol` is hidden from assistive tech; name the field with a\n  `Field.Label`.\n- The amount field opens a numeric keyboard (`inputMode=\"decimal\"`, or\n  `\"numeric\"` when the currency has no fraction) and turns autocomplete off.",
+      "translation": "- Der Trigger zeigt nur ein Icon und einen Code, daher heißt er standardmäßig\n  `\"Currency\"`. Übergeben Sie `aria-label`, um ihn zu übersetzen.\n- Die Liste öffnet sich mit ihrem Suchfeld, das die Combobox ist: Pfeiltasten bewegen sich durch\n  die Treffer, und <kbd>Enter</kbd> wählt einen aus. Ohne Suche\n  (`searchable={false}`) dient das `label` jeder Zeile als Typeahead-Schlüssel.\n- Eine Suche ohne Treffer wird über einen höflichen Status angesagt.\n- `CurrencyInput.Symbol` ist vor assistiven Technologien verborgen; benennen Sie das Feld mit einem\n  `Field.Label`.\n- Das Betragsfeld öffnet eine numerische Tastatur (`inputMode=\"decimal\"`, bzw.\n  `\"numeric\"`, wenn die Währung keine Nachkommastellen hat) und schaltet die Autovervollständigung aus."
+    },
+    "d35d00a55fec": {
+      "source": "## Related {#related}",
+      "translation": "## Verwandte Komponenten {#related}"
+    },
+    "3381ffc6de35": {
+      "source": "- [`Input`](./input) — the row, the parts it shares and the mask\n- [`Select`](./select) — the picker used for the currency list",
+      "translation": "- [`Input`](./input) – die Zeile, die gemeinsam genutzten Teile und die Maske\n- [`Select`](./select) – die Auswahl, die für die Währungsliste verwendet wird"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

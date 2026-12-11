@@ -1,0 +1,109 @@
+{
+  "source": "docs/components/currency-input.mdx",
+  "segments": {
+    "10081810f8a7": {
+      "source": "Currency Input",
+      "translation": "Currency Input"
+    },
+    "73fb9ae326ff": {
+      "source": "Amount field with a currency. Spar's number mask groups the amount as you type; the committed value is a plain number.",
+      "translation": "Para birimi içeren tutar alanı. Spar'ın sayı maskesi tutarı siz yazarken gruplar; onaylanan değer düz bir sayıdır."
+    },
+    "810c03f8e022": {
+      "source": "`CurrencyInput` is an amount field with a currency: the amount on the left, the\ncurrency picker in the suffix, as in Takeoff Core. The amount is grouped as the\nuser types by Spar's `number` mask (`1.234.567,89` in `tr-TR`, `1,234,567.89` in\n`en-US`), and what your code receives is a plain `number`.",
+      "translation": "`CurrencyInput`, para birimi içeren bir tutar alanıdır: Takeoff Core'da olduğu gibi tutar solda,\npara birimi seçici ise sonekte yer alır. Tutar, kullanıcı yazarken Spar'ın `number`\nmaskesiyle gruplanır (`tr-TR` için `1.234.567,89`, `en-US` için `1,234,567.89`)\nve kodunuzun aldığı değer düz bir `number` olur."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "c2b802243e93": {
+      "source": "The root renders `Input`'s row, so sizes, the focus ring, `Field` inheritance\nand the `Prefix` / `Suffix` / `ClearButton` parts are `Input`'s own, re-exposed\nso the tree uses one namespace.",
+      "translation": "Kök öğe `Input` satırını render eder; bu nedenle boyutlar, odak halkası, `Field` kalıtımı\nve `Prefix` / `Suffix` / `ClearButton` parçaları `Input` komponentinin kendisine aittir ve\nağaç tek bir namespace kullansın diye yeniden sunulur."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "fd6ba46fd9b7": {
+      "source": "## The value is a number {#the-value-is-a-number}",
+      "translation": "## Değer bir sayıdır {#the-value-is-a-number}"
+    },
+    "b3bcc635e32c": {
+      "source": "`onValueChange` receives a `number` on every edit that changes the amount, and\n`undefined` once nothing names one — an empty field or a lone `-`. So \"no amount\nyet\" stays distinct from a real `0`. While the user types `1.234,` the field\nkeeps the trailing comma and reports `1234`.",
+      "translation": "`onValueChange`, tutarı değiştiren her düzenlemede bir `number`, hiçbir tutar\nbelirtilmediğinde (boş bir alan veya tek başına bir `-`) ise `undefined` alır. Böylece \"henüz tutar\nyok\" durumu gerçek bir `0` değerinden ayrı kalır. Kullanıcı `1.234,` yazarken alan\nsondaki virgülü korur ve `1234` bildirir."
+    },
+    "d1a7d6f94b30": {
+      "source": "Formatting is the mask's job, not this component's: grouping, the decimal mark\nand the caret come from Spar, driven by `locale`. Nothing is padded on blur — a\ntyped `1.234,5` stays `1.234,5`.",
+      "translation": "Biçimlendirme bu komponentin değil, maskenin işidir: gruplama, ondalık işareti\nve imleç, `locale` ile yönlendirilen Spar'dan gelir. Odak kaybında hiçbir şey doldurulmaz;\nyazılan `1.234,5` değeri `1.234,5` olarak kalır."
+    },
+    "8eb2a84e05cb": {
+      "source": "## Locale and digits {#locale-and-digits}",
+      "translation": "## Yerel ayar ve basamaklar {#locale-and-digits}"
+    },
+    "2d593cc74974": {
+      "source": "`locale` decides the separators and the symbol. It defaults to the runtime's;\npass it explicitly on server-rendered pages, where the server's locale can\ndiffer from the browser's.",
+      "translation": "`locale`, ayırıcıları ve sembolü belirler. Varsayılan olarak çalışma ortamının yerel ayarını kullanır;\nsunucunun yerel ayarının tarayıcınınkinden farklı olabileceği sunucu tarafında render edilen\nsayfalarda bunu açıkça verin."
+    },
+    "80fafe0b31fc": {
+      "source": "The field accepts as many fraction digits as the currency has (TRY 2, JPY 0, KWD\n3). Picking a currency with fewer digits cuts the amount to match.\n`decimalScale` overrides the count, `integerScale` caps the integer digits, and\n`allowNegative` lets a minus sign in.",
+      "translation": "Alan, para biriminin sahip olduğu kadar kesir basamağı kabul eder (TRY 2, JPY 0, KWD\n3). Daha az basamaklı bir para birimi seçmek tutarı buna uyacak şekilde kırpar.\n`decimalScale` bu sayıyı geçersiz kılar, `integerScale` tam sayı basamaklarını sınırlar ve\n`allowNegative` eksi işaretine izin verir."
+    },
+    "fcd80e45fe51": {
+      "source": "## A fixed currency {#a-fixed-currency}",
+      "translation": "## Sabit bir para birimi {#a-fixed-currency}"
+    },
+    "533b8d1a9600": {
+      "source": "Without a picker, `CurrencyInput.Symbol` shows the locale's symbol. Place it in\n`Prefix` or `Suffix` — where the symbol goes is expressed by placing it.",
+      "translation": "Seçici olmadan `CurrencyInput.Symbol`, yerel ayarın sembolünü gösterir. Onu\n`Prefix` veya `Suffix` içine yerleştirin; sembolün nereye gideceği, yerleştirildiği yerle ifade edilir."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "7bf24263bc6c": {
+      "source": "## Forms and `Field` {#forms-and-field}",
+      "translation": "## Formlar ve `Field` {#forms-and-field}"
+    },
+    "2732d1eb2bb4": {
+      "source": "`name` submits the amount in canonical form (`1234.5`) through a hidden input;\n`CurrencySelect` takes its own `name` for the code. `disabled`, `invalid`,\n`readOnly` and `required` are inherited from a surrounding `Field`.",
+      "translation": "`name`, tutarı gizli bir input aracılığıyla standart biçimde (`1234.5`) gönderir;\n`CurrencySelect` kod için kendi `name` değerini alır. `disabled`, `invalid`,\n`readOnly` ve `required` çevreleyen bir `Field` öğesinden devralınır."
+    },
+    "d176b04c9350": {
+      "source": "## Customizing the picker {#customizing-the-picker}",
+      "translation": "## Seçiciyi özelleştirme {#customizing-the-picker}"
+    },
+    "fa517c5191ec": {
+      "source": "Each `CurrencyOption` is `{ code, label?, symbol?, icon? }`. The default trigger\nshows the icon and the code; a search field tops the list; each row shows icon,\nsymbol and name.",
+      "translation": "Her `CurrencyOption`, `{ code, label?, symbol?, icon? }` biçimindedir. Varsayılan tetikleyici\nikonu ve kodu gösterir; listenin en üstünde bir arama alanı bulunur; her satır ikon,\nsembol ve adı gösterir."
+    },
+    "453824daf1b6": {
+      "source": "The search matches the code, the name and the symbol, ignoring case and accents\n— `try`, `turk` and `₺` all find the lira, and the four Turkish i's (`I İ ı i`)\ncount as one letter. Rename it with `searchLabel` / `searchPlaceholder`, change\nthe no-match text with `emptyLabel`, or drop the field with `searchable={false}`\nfor a short list. `icon` is any node — the package ships no flag set. `trigger`\nand `children` replace the content when the default does not fit.",
+      "translation": "Arama; büyük/küçük harf ve aksanları yok sayarak kodu, adı ve sembolü eşleştirir:\n`try`, `turk` ve `₺` aramalarının hepsi lirayı bulur ve Türkçedeki dört i harfi (`I İ ı i`)\ntek bir harf sayılır. `searchLabel` / `searchPlaceholder` ile yeniden adlandırın, eşleşme yok\nmetnini `emptyLabel` ile değiştirin veya kısa bir liste için alanı `searchable={false}` ile\nkaldırın. `icon` herhangi bir düğüm olabilir; paket bir bayrak seti içermez. Varsayılan içerik\nuymadığında `trigger` ve `children` içeriğin yerini alır."
+    },
+    "d3523ed48d82": {
+      "source": "For a picker that is not a `Select`, `useCurrencyInputContext()` gives the\nactive `currency` and `setCurrency`.",
+      "translation": "`Select` olmayan bir seçici için `useCurrencyInputContext()`, etkin\n`currency` değerini ve `setCurrency` fonksiyonunu verir."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "2488430bbdd3": {
+      "source": "- The trigger shows only an icon and a code, so it is named `\"Currency\"` by\n  default. Pass `aria-label` to translate it.\n- The list opens on its search field, which is the combobox: arrows move through\n  the matches and <kbd>Enter</kbd> picks one. Without the search\n  (`searchable={false}`), each row's `label` is the typeahead key.\n- A search that matches nothing is announced through a polite status.\n- `CurrencyInput.Symbol` is hidden from assistive tech; name the field with a\n  `Field.Label`.\n- The amount field opens a numeric keyboard (`inputMode=\"decimal\"`, or\n  `\"numeric\"` when the currency has no fraction) and turns autocomplete off.",
+      "translation": "- Tetikleyici yalnızca bir ikon ve bir kod gösterir, bu yüzden varsayılan olarak `\"Currency\"`\n  şeklinde adlandırılır. Çevirmek için `aria-label` verin.\n- Liste, combobox görevi gören arama alanında açılır: oklar eşleşmeler\n  arasında gezinir ve <kbd>Enter</kbd> birini seçer. Arama olmadan\n  (`searchable={false}`), her satırın `label` değeri hızlı arama anahtarıdır.\n- Hiçbir şeyle eşleşmeyen bir arama nazik bir durum bölgesiyle duyurulur.\n- `CurrencyInput.Symbol` yardımcı teknolojilerden gizlenir; alanı bir\n  `Field.Label` ile adlandırın.\n- Tutar alanı sayısal bir klavye açar (`inputMode=\"decimal\"` veya para biriminin\n  kesir kısmı yoksa `\"numeric\"`) ve otomatik tamamlamayı kapatır."
+    },
+    "d35d00a55fec": {
+      "source": "## Related {#related}",
+      "translation": "## İlgili {#related}"
+    },
+    "3381ffc6de35": {
+      "source": "- [`Input`](./input) — the row, the parts it shares and the mask\n- [`Select`](./select) — the picker used for the currency list",
+      "translation": "- [`Input`](./input): satır, paylaştığı parçalar ve maske\n- [`Select`](./select): para birimi listesi için kullanılan seçici"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "source": "docs/forms/react-hook-form.mdx",
+  "segments": {
+    "6944fefd2f4b": {
+      "source": "React Hook Form",
+      "translation": "React Hook Form"
+    },
+    "24d0e0e87758": {
+      "source": "Build Takeoff React Spar forms with React Hook Form, schema validation, and consistent error display.",
+      "translation": "Erstellen Sie Takeoff React Spar-Formulare mit React Hook Form, Schema-Validierung und einheitlicher Fehleranzeige."
+    },
+    "dbc0851c3b1a": {
+      "source": "# React Hook Form {#react-hook-form}",
+      "translation": "# React Hook Form {#react-hook-form}"
+    },
+    "ecb141510648": {
+      "source": "Build forms by letting React Hook Form manage values, validation, submission,\nand field state. Use Takeoff `Field` components for the visible field anatomy:\nlabel, description, invalid state, and error message.",
+      "translation": "Erstellen Sie Formulare, indem Sie React Hook Form Werte, Validierung, Absenden\nund Feldzustand verwalten lassen. Verwenden Sie die Takeoff-`Field`-Komponenten für den sichtbaren Feldaufbau:\nBeschriftung, Beschreibung, ungültiger Zustand und Fehlermeldung."
+    },
+    "969e4e658a28": {
+      "source": "## Demo {#demo}",
+      "translation": "## Demo {#demo}"
+    },
+    "ee9272d5f180": {
+      "source": "The form below shows the field structure and error display behavior.",
+      "translation": "Das folgende Formular zeigt die Feldstruktur und das Verhalten der Fehleranzeige."
+    },
+    "919c48ea2727": {
+      "source": "## Approach {#approach}",
+      "translation": "## Vorgehen {#approach}"
+    },
+    "6b7a2d194e41": {
+      "source": "Use React Hook Form's `useForm` hook to create the form instance. Use\n`Controller` when a component is composed or controlled, because the render\nfunction gives you a clear place to map form state into Takeoff props.",
+      "translation": "Verwenden Sie den Hook `useForm` von React Hook Form, um die Formularinstanz zu erstellen. Verwenden Sie\n`Controller`, wenn eine Komponente zusammengesetzt oder gesteuert ist, denn die Render-Funktion\nbietet Ihnen eine klare Stelle, um den Formularzustand auf Takeoff-Props abzubilden."
+    },
+    "6b2938a5ad57": {
+      "source": "- `field` contains bindings such as `name`, `value`, `onChange`, `onBlur`, and\n  `ref`.\n- `fieldState` contains the field's validation state, including `invalid` and\n  `error`.\n- `Field invalid={fieldState.invalid}` drives the field-level visual state.\n- `aria-invalid={fieldState.invalid}` belongs on the interactive control.",
+      "translation": "- `field` enthält Bindungen wie `name`, `value`, `onChange`, `onBlur` und\n  `ref`.\n- `fieldState` enthält den Validierungszustand des Felds, einschließlich `invalid` und\n  `error`.\n- `Field invalid={fieldState.invalid}` steuert den visuellen Zustand auf Feldebene.\n- `aria-invalid={fieldState.invalid}` gehört an das interaktive Steuerelement."
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Aufbau {#anatomy}"
+    },
+    "aade8f58b864": {
+      "source": "## Form {#form}",
+      "translation": "## Formular {#form}"
+    },
+    "1128042926b1": {
+      "source": "### Create a Form Schema {#create-a-form-schema}",
+      "translation": "### Ein Formularschema erstellen {#create-a-form-schema}"
+    },
+    "3bf3a2e04dc8": {
+      "source": "Define the shape and validation messages for the form. The example below uses\nZod, but the field anatomy stays the same with any resolver supported by React\nHook Form.",
+      "translation": "Definieren Sie die Struktur und die Validierungsmeldungen des Formulars. Das folgende Beispiel verwendet\nZod, der Feldaufbau bleibt jedoch mit jedem von React Hook Form unterstützten Resolver\nderselbe."
+    },
+    "6ca4be2ae5be": {
+      "source": "### Set Up the Form {#set-up-the-form}",
+      "translation": "### Das Formular einrichten {#set-up-the-form}"
+    },
+    "10b682592c83": {
+      "source": "Create the form instance with `useForm`, pass the schema resolver, and define\ndefault values for every field.",
+      "translation": "Erstellen Sie die Formularinstanz mit `useForm`, übergeben Sie den Schema-Resolver und definieren Sie\nStandardwerte für jedes Feld."
+    },
+    "5f9c1961a1a1": {
+      "source": "### Build the Form {#build-the-form}",
+      "translation": "### Das Formular aufbauen {#build-the-form}"
+    },
+    "b6ca29800eca": {
+      "source": "Use `Controller` for each field and map `fieldState` into `Field`.",
+      "translation": "Verwenden Sie `Controller` für jedes Feld und bilden Sie `fieldState` auf `Field` ab."
+    },
+    "639956e84900": {
+      "source": "### Done {#done}",
+      "translation": "### Fertig {#done}"
+    },
+    "ab19c5c46cd5": {
+      "source": "When the user submits, React Hook Form validates the data and calls your submit\nhandler with the validated values. Invalid fields receive `fieldState.invalid`,\nand each field can render its own `Field.ErrorMessage`.",
+      "translation": "Wenn der Benutzer absendet, validiert React Hook Form die Daten und ruft Ihren Submit-Handler\nmit den validierten Werten auf. Ungültige Felder erhalten `fieldState.invalid`,\nund jedes Feld kann seine eigene `Field.ErrorMessage` rendern."
+    },
+    "5a61511ebef7": {
+      "source": "## Validation {#validation}",
+      "translation": "## Validierung {#validation}"
+    },
+    "c630b39502ab": {
+      "source": "### Client-Side Validation {#client-side-validation}",
+      "translation": "### Clientseitige Validierung {#client-side-validation}"
+    },
+    "5fa5d30f1cee": {
+      "source": "Schema validation lives in the `resolver` option. Field rendering does not need\nto know where the error came from; it only reads `fieldState`.",
+      "translation": "Die Schema-Validierung befindet sich in der Option `resolver`. Das Rendern der Felder muss nicht\nwissen, woher der Fehler stammt; es liest nur `fieldState`."
+    },
+    "dd7e5e82b7e1": {
+      "source": "### Validation Modes {#validation-modes}",
+      "translation": "### Validierungsmodi {#validation-modes}"
+    },
+    "8b17b0dab0f1": {
+      "source": "React Hook Form supports different validation modes:",
+      "translation": "React Hook Form unterstützt verschiedene Validierungsmodi:"
+    },
+    "2cfca0a8a0d2": {
+      "source": "| Mode        | Description                                          |\n| ----------- | ---------------------------------------------------- |\n| `onSubmit`  | Validate on submit. This is the default.             |\n| `onBlur`    | Validate when a field loses focus.                   |\n| `onChange`  | Validate on every change.                            |\n| `onTouched` | Validate after the first blur, then on every change. |\n| `all`       | Validate on both blur and change.                    |",
+      "translation": "| Modus        | Beschreibung                                          |\n| ----------- | ---------------------------------------------------- |\n| `onSubmit`  | Validierung beim Absenden. Dies ist der Standard.             |\n| `onBlur`    | Validierung, wenn ein Feld den Fokus verliert.                   |\n| `onChange`  | Validierung bei jeder Änderung.                            |\n| `onTouched` | Validierung nach dem ersten Verlassen des Felds, danach bei jeder Änderung. |\n| `all`       | Validierung sowohl beim Verlassen des Felds als auch bei Änderungen.                    |"
+    },
+    "337c75fa3c09": {
+      "source": "## Displaying Errors {#displaying-errors}",
+      "translation": "## Fehler anzeigen {#displaying-errors}"
+    },
+    "38e34018fce5": {
+      "source": "Display errors next to the field they belong to. For styling and accessibility:",
+      "translation": "Zeigen Sie Fehler neben dem Feld an, zu dem sie gehören. Für Styling und Barrierefreiheit:"
+    },
+    "1634c4303254": {
+      "source": "- Pass `fieldState.invalid` to `Field invalid`.\n- Pass `fieldState.invalid` to the interactive control with `aria-invalid`.\n- Render `Field.ErrorMessage` only when the field is invalid.",
+      "translation": "- Übergeben Sie `fieldState.invalid` an `Field invalid`.\n- Übergeben Sie `fieldState.invalid` mit `aria-invalid` an das interaktive Steuerelement.\n- Rendern Sie `Field.ErrorMessage` nur, wenn das Feld ungültig ist."
+    },
+    "b8e64614dea1": {
+      "source": "## Working with Different Field Types {#working-with-different-field-types}",
+      "translation": "## Mit verschiedenen Feldtypen arbeiten {#working-with-different-field-types}"
+    },
+    "0bf32928cf10": {
+      "source": "The field anatomy stays the same. Only the value mapping changes:",
+      "translation": "Der Feldaufbau bleibt gleich. Nur die Wertzuordnung ändert sich:"
+    },
+    "2b321048a9c2": {
+      "source": "| Component     | Mapping                                                                                                        |\n| ------------- | -------------------------------------------------------------------------------------------------------------- |\n| `Input.Field` | Spread `field`, then add `aria-invalid={fieldState.invalid}`.                                                  |\n| `Select`      | Use `value={field.value}` and `onChange={field.onChange}` on `Select`; put `aria-invalid` on `Select.Trigger`. |\n| `Checkbox`    | Use `checked={field.value}` and `onChange={field.onChange}`.                                                   |\n| `Switch`      | Use `checked={field.value}` and `onChange={field.onChange}`.                                                   |\n| `Radio`       | Use `value={field.value}` and `onChange={field.onChange}` on the `Radio` root.                                 |\n| Date picker   | Hold `useDatePicker` in the render function and give it `onValueChange={field.onChange}`.                      |",
+      "translation": "| Komponente     | Zuordnung                                                                                                        |\n| ------------- | -------------------------------------------------------------------------------------------------------------- |\n| `Input.Field` | Spreaden Sie `field` und fügen Sie dann `aria-invalid={fieldState.invalid}` hinzu.                                                  |\n| `Select`      | Verwenden Sie `value={field.value}` und `onChange={field.onChange}` an `Select`; setzen Sie `aria-invalid` an `Select.Trigger`. |\n| `Checkbox`    | Verwenden Sie `checked={field.value}` und `onChange={field.onChange}`.                                                   |\n| `Switch`      | Verwenden Sie `checked={field.value}` und `onChange={field.onChange}`.                                                   |\n| `Radio`       | Verwenden Sie `value={field.value}` und `onChange={field.onChange}` am `Radio`-Root.                                 |\n| Date Picker   | Halten Sie `useDatePicker` in der Render-Funktion und übergeben Sie ihm `onValueChange={field.onChange}`.                      |"
+    },
+    "80c28bfd24a3": {
+      "source": "A date picker is composed and controlled, so it takes the same `Controller`\nroute — never `register()`, which would bind the DOM input and collect the\n_masked text_, while a day picked in the grid dispatches no DOM change event at\nall. Give `field.onChange` to the **hook** rather than to `Input.Field`: that is\nthe one channel both halves report through, and it carries a `Date`.",
+      "translation": "Ein Date Picker ist zusammengesetzt und gesteuert, daher nimmt er denselben Weg über `Controller` –\nniemals `register()`, das das DOM-Input binden und den _maskierten Text_ erfassen würde,\nwährend ein im Raster gewählter Tag überhaupt kein DOM-Change-Event auslöst. Übergeben Sie `field.onChange`\ndem **Hook** statt `Input.Field`: Das ist der einzige Kanal, über den beide Hälften berichten,\nund er liefert ein `Date`."
+    },
+    "c447b23547bf": {
+      "source": "Three things `inputProps` does not carry, because they belong to the form:\n`onBlur` (without `field.onBlur` the `onTouched` / `onBlur` validation modes\nnever fire), `name`, and a settled value — the hook keeps the text but holds the\nvalue at `undefined` until the date is whole, so `mode: 'onTouched'` suits it\nbetter than `'onChange'`. Keep the field in its own component rather than an\ninline `render` function: a hook inside `render={...}` works, but lint rules\nread it as a conditional hook.",
+      "translation": "Drei Dinge transportiert `inputProps` nicht, weil sie zum Formular gehören:\n`onBlur` (ohne `field.onBlur` werden die Validierungsmodi `onTouched` / `onBlur`\nnie ausgelöst), `name` und ein feststehender Wert – der Hook behält den Text, hält den\nWert aber auf `undefined`, bis das Datum vollständig ist, daher passt `mode: 'onTouched'`\nbesser als `'onChange'`. Legen Sie das Feld in eine eigene Komponente statt in eine\nInline-`render`-Funktion: Ein Hook innerhalb von `render={...}` funktioniert, aber Lint-Regeln\nwerten ihn als bedingten Hook."
+    },
+    "7a5d12dfae85": {
+      "source": "## Array Fields {#array-fields}",
+      "translation": "## Array-Felder {#array-fields}"
+    },
+    "8d2e106e6da1": {
+      "source": "Use `useFieldArray` when the form needs a repeatable set of fields such as\npassengers, baggage items, or contact methods. Keep the array state in React\nHook Form, then render one `Field` per item.",
+      "translation": "Verwenden Sie `useFieldArray`, wenn das Formular eine wiederholbare Gruppe von Feldern benötigt, etwa\nPassagiere, Gepäckstücke oder Kontaktmöglichkeiten. Behalten Sie den Array-Zustand in React\nHook Form und rendern Sie dann ein `Field` pro Eintrag."
+    },
+    "a893bbddf2dc": {
+      "source": "The live demo below mirrors the same add, remove, reset, and submit flow as the\ncode sample.",
+      "translation": "Die folgende Live-Demo bildet denselben Ablauf aus Hinzufügen, Entfernen, Zurücksetzen und Absenden ab wie das\nCodebeispiel."
+    }
+  }
+}

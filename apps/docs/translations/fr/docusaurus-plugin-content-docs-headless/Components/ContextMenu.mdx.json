@@ -1,0 +1,137 @@
+{
+  "source": "headless/Components/ContextMenu.mdx",
+  "segments": {
+    "dc67d5be6d23": {
+      "source": "ContextMenu",
+      "translation": "ContextMenu"
+    },
+    "616001baae14": {
+      "source": "Headless context menu opened by right-click, touch long-press or Shift+F10 on an area, placed at the pointer, with DropdownMenu's keyboard and items.",
+      "translation": "Menu contextuel headless ouvert par un clic droit, un appui long tactile ou Shift+F10 sur une zone, positionné au niveau du pointeur, avec le clavier et les éléments de DropdownMenu."
+    },
+    "7861770193a4": {
+      "source": "# ContextMenu {#contextmenu}",
+      "translation": "# ContextMenu {#contextmenu}"
+    },
+    "eb8f8a9c9975": {
+      "source": "A menu that opens where the user right-clicks, holds a touch, or presses\nShift+F10 / the ContextMenu key inside an area. Everything after opening — the\nroving highlight, typeahead, Escape, Tab, outside dismissal and modal focus — is\n[`DropdownMenu`](./DropdownMenu.mdx)'s: `ContextMenu` provides the same menu\ncontext, and its item parts are DropdownMenu's own.",
+      "translation": "Un menu qui s'ouvre là où l'utilisateur fait un clic droit, maintient un appui tactile ou appuie sur\nShift+F10 / la touche ContextMenu à l'intérieur d'une zone. Tout ce qui suit l'ouverture — la\nmise en évidence itinérante, la saisie anticipée, Escape, Tab, la fermeture par clic extérieur et le focus modal — provient de\n[`DropdownMenu`](./DropdownMenu.mdx) : `ContextMenu` fournit le même contexte de menu,\net ses parties d'élément sont celles de DropdownMenu."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "d1eb30f34e44": {
+      "source": "- ✅ Opens on right-click (`contextmenu`), a touch or pen press held still for\n  500 ms (iOS fires no `contextmenu`), and Shift+F10 / the ContextMenu key while\n  focus is inside the area\n- ✅ Placed at the pointer through a zero-size virtual anchor, flipped and\n  shifted to stay on screen; keyboard opening places it by the focused element\n- ✅ A right-click elsewhere in the area while open moves the menu there\n- ✅ Pointer opening focuses the panel with nothing highlighted; keyboard\n  opening highlights the first item\n- ✅ Focus returns to the element that had it before opening\n- ✅ The browser's own menu never covers the open panel; `disabled` leaves the\n  browser's menu in place\n- ✅ DropdownMenu's keyboard, typeahead, dismissal, modal focus and item parts",
+      "translation": "- ✅ S'ouvre sur un clic droit (`contextmenu`), un appui tactile ou au stylet maintenu immobile\n  pendant 500 ms (iOS ne déclenche pas `contextmenu`), et Shift+F10 / la touche ContextMenu lorsque\n  le focus est dans la zone\n- ✅ Positionné au niveau du pointeur grâce à une ancre virtuelle de taille nulle, retourné et\n  décalé pour rester à l'écran ; une ouverture au clavier le place près de l'élément ciblé\n- ✅ Un clic droit ailleurs dans la zone pendant que le menu est ouvert déplace le menu à cet endroit\n- ✅ Une ouverture au pointeur donne le focus au panneau sans rien mettre en évidence ; une ouverture\n  au clavier met en évidence le premier élément\n- ✅ Le focus revient à l'élément qui l'avait avant l'ouverture\n- ✅ Le menu natif du navigateur ne recouvre jamais le panneau ouvert ; `disabled` laisse le\n  menu du navigateur en place\n- ✅ Clavier, saisie anticipée, fermeture, focus modal et parties d'élément de DropdownMenu"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Importation {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "7779be758958": {
+      "source": "Render `ContextMenu.Content` beside the trigger, not inside it.\n`ContextMenu.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport` are\n`DropdownMenuItem`, `DropdownMenuGroup`, `DropdownMenuLabel`,\n`DropdownMenuSeparator` and `DropdownMenuViewport`.",
+      "translation": "Rendez `ContextMenu.Content` à côté du déclencheur, et non à l'intérieur.\n`ContextMenu.Item`, `.Group`, `.Label`, `.Separator` et `.Viewport` sont\n`DropdownMenuItem`, `DropdownMenuGroup`, `DropdownMenuLabel`,\n`DropdownMenuSeparator` et `DropdownMenuViewport`."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Exemples de code {#code-examples}"
+    },
+    "e4c519b00305": {
+      "source": "### Controlled {#controlled}",
+      "translation": "### Contrôlé {#controlled}"
+    },
+    "204ff7658009": {
+      "source": "### A focusable area {#a-focusable-area}",
+      "translation": "### Une zone focalisable {#a-focusable-area}"
+    },
+    "b4af950b9fb3": {
+      "source": "Keyboard users reach the menu from any focused element inside the trigger. Make\nthe area itself focusable when it holds no control of its own:",
+      "translation": "Les utilisateurs du clavier atteignent le menu depuis n'importe quel élément ciblé à l'intérieur du déclencheur. Rendez\nla zone elle-même focalisable lorsqu'elle ne contient aucun contrôle propre :"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "3af8202d67bd": {
+      "source": "### ContextMenu / ContextMenu.Root {#contextmenu--contextmenuroot}",
+      "translation": "### ContextMenu / ContextMenu.Root {#contextmenu--contextmenuroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Props {#props}"
+    },
+    "992c3e6e2033": {
+      "source": "| Name             | Type        | Default     | Description                                                        |\n| ---------------- | ----------- | ----------- | ------------------------------------------------------------------ |\n| `id?`            | `string`    | generated   | Base id; the panel gets `${id}-content`                            |\n| `open?`          | `boolean`   | `undefined` | Controlled open state                                              |\n| `defaultOpen?`   | `boolean`   | `false`     | Initial open state for uncontrolled usage                          |\n| `modal?`         | `boolean`   | `true`      | Keeps focus inside the open menu                                   |\n| `disabled?`      | `boolean`   | `false`     | Stops the area from opening the menu; the browser's own menu stays |\n| `closeOnSelect?` | `boolean`   | `true`      | Closes the menu after an item is selected                          |\n| `children?`      | `ReactNode` | —           | The trigger and the content                                        |",
+      "translation": "| Nom | Type | Défaut | Description |\n| ---------------- | ----------- | ----------- | ------------------------------------------------------------------ |\n| `id?` | `string` | généré | Id de base ; le panneau reçoit `${id}-content` |\n| `open?` | `boolean` | `undefined` | État d'ouverture contrôlé |\n| `defaultOpen?` | `boolean` | `false` | État d'ouverture initial en mode non contrôlé |\n| `modal?` | `boolean` | `true` | Maintient le focus dans le menu ouvert |\n| `disabled?` | `boolean` | `false` | Empêche la zone d'ouvrir le menu ; le menu natif du navigateur reste disponible |\n| `closeOnSelect?` | `boolean` | `true` | Ferme le menu après la sélection d'un élément |\n| `children?` | `ReactNode` | — | Le déclencheur et le contenu |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Événements {#events}"
+    },
+    "407bda6417e3": {
+      "source": "| Name            | Parameters      | Description                 | When Triggered                  |\n| --------------- | --------------- | --------------------------- | ------------------------------- |\n| `onOpenChange?` | `open: boolean` | Reports the next open state | The menu opens, moves or closes |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| --------------- | --------------- | --------------------------- | ------------------------------- |\n| `onOpenChange?` | `open: boolean` | Indique le prochain état d'ouverture | Le menu s'ouvre, se déplace ou se ferme |"
+    },
+    "86ce1362d6a3": {
+      "source": "### ContextMenu.Trigger {#contextmenutrigger}",
+      "translation": "### ContextMenu.Trigger {#contextmenutrigger}"
+    },
+    "20ac1e07f1ae": {
+      "source": "The area that opens the menu. It gets no role: it is your content.",
+      "translation": "La zone qui ouvre le menu. Elle ne reçoit aucun rôle : c'est votre contenu."
+    },
+    "e3a0acf442bd": {
+      "source": "#### Props {#props-1}",
+      "translation": "#### Props {#props-1}"
+    },
+    "98f99dca4d68": {
+      "source": "| Name       | Type                                                | Default | Description                                    |\n| ---------- | --------------------------------------------------- | ------- | ---------------------------------------------- |\n| `as?`      | `React.ElementType`                                 | `'div'` | Element type to render                         |\n| `...props` | `ComponentPropsWithRef<'div'>` + `as` element props | —       | Forwarded; your handlers run first (see below) |",
+      "translation": "| Nom | Type | Défaut | Description |\n| ---------- | --------------------------------------------------- | ------- | ---------------------------------------------- |\n| `as?` | `React.ElementType` | `'div'` | Type d'élément à rendre |\n| `...props` | `ComponentPropsWithRef<'div'>` + props de l'élément `as` | — | Transmises ; vos gestionnaires s'exécutent en premier (voir ci-dessous) |"
+    },
+    "dd775da3fc3e": {
+      "source": "A consumer `onContextMenu`, `onPointerDown` or `onKeyDown` runs before the\nbuilt-in handler; `event.preventDefault()` in it cancels opening for that event.",
+      "translation": "Un `onContextMenu`, `onPointerDown` ou `onKeyDown` fourni par le consommateur s'exécute avant le\ngestionnaire intégré ; y appeler `event.preventDefault()` annule l'ouverture pour cet événement."
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### Attributs HTML {#html-attributes}"
+    },
+    "fda4cf1121f1": {
+      "source": "| Attribute       | Value                   | Purpose                                               |\n| --------------- | ----------------------- | ----------------------------------------------------- |\n| `data-state`    | `open \\| closed`        | Whether the menu is open                              |\n| `data-disabled` | present when `disabled` | Marks a disabled area                                 |\n| `style`         | `-webkit-touch-callout` | `none`, so iOS shows no callout during the long-press |",
+      "translation": "| Attribut | Valeur | Rôle |\n| --------------- | ----------------------- | ----------------------------------------------------- |\n| `data-state` | `open \\| closed` | Indique si le menu est ouvert |\n| `data-disabled` | présent avec `disabled` | Marque une zone désactivée |\n| `style` | `-webkit-touch-callout` | `none`, pour qu'iOS n'affiche aucune bulle pendant l'appui long |"
+    },
+    "aec1b87d8b20": {
+      "source": "### ContextMenu.Content {#contextmenucontent}",
+      "translation": "### ContextMenu.Content {#contextmenucontent}"
+    },
+    "644efe9650e4": {
+      "source": "`DropdownMenu.Content` with context-menu defaults. Name it with `aria-label`:\nthere is no trigger to label it, so it has no `aria-labelledby`.",
+      "translation": "`DropdownMenu.Content` avec les valeurs par défaut d'un menu contextuel. Nommez-le avec `aria-label` :\naucun déclencheur ne l'étiquette, il n'a donc pas d'`aria-labelledby`."
+    },
+    "8442e1317c08": {
+      "source": "| Name          | Type                                     | Default   | Description                                 |\n| ------------- | ---------------------------------------- | --------- | ------------------------------------------- |\n| `side?`       | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'right'` | Side of the anchor point the panel opens on |\n| `align?`      | `'start' \\| 'center' \\| 'end'`           | `'start'` | Alignment against the anchor point          |\n| `sideOffset?` | `number`                                 | `2`       | Distance in pixels from the anchor point    |",
+      "translation": "| Nom | Type | Défaut | Description |\n| ------------- | ---------------------------------------- | --------- | ------------------------------------------- |\n| `side?` | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'right'` | Côté du point d'ancrage où s'ouvre le panneau |\n| `align?` | `'start' \\| 'center' \\| 'end'` | `'start'` | Alignement par rapport au point d'ancrage |\n| `sideOffset?` | `number` | `2` | Distance en pixels par rapport au point d'ancrage |"
+    },
+    "9c2a29aeda0b": {
+      "source": "Every other prop, callback and attribute is\n[`DropdownMenu.Content`](./DropdownMenu.mdx)'s.",
+      "translation": "Toutes les autres props, callbacks et attributs sont ceux de\n[`DropdownMenu.Content`](./DropdownMenu.mdx)."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "a0affbcf4d8b": {
+      "source": "| Key                         | Action                                                         |\n| --------------------------- | -------------------------------------------------------------- |\n| `Shift+F10` / `ContextMenu` | Opens the menu from focus inside the area; highlights item one |\n| `ArrowDown` / `ArrowUp`     | Next / previous enabled item; wraps                            |\n| `Home` / `End`              | First / last enabled item                                      |\n| `Enter` / `Space`           | Selects the highlighted item                                   |\n| `Escape`                    | Closes and returns focus                                       |\n| `Tab`                       | Kept inside a modal menu; closes a non-modal one               |\n| Characters                  | Typeahead to the matching item                                 |",
+      "translation": "| Touche | Action |\n| --------------------------- | -------------------------------------------------------------- |\n| `Shift+F10` / `ContextMenu` | Ouvre le menu depuis le focus dans la zone ; met en évidence le premier élément |\n| `ArrowDown` / `ArrowUp` | Élément activé suivant / précédent ; boucle |\n| `Home` / `End` | Premier / dernier élément activé |\n| `Enter` / `Space` | Sélectionne l'élément mis en évidence |\n| `Escape` | Ferme et restitue le focus |\n| `Tab` | Reste dans un menu modal ; ferme un menu non modal |\n| Caractères | Saisie anticipée vers l'élément correspondant |"
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "source": "headless/Components/Checkbox.mdx",
+  "segments": {
+    "1d66c3d0758e": {
+      "source": "Checkbox",
+      "translation": "Checkbox"
+    },
+    "81d98579ff00": {
+      "source": "Headless checkbox component providing accessibility and behavior without styling. Supports dual-state and tri-state functionality with complete ARIA compliance and Field integration.",
+      "translation": "مكوّن مربع اختيار عديم الواجهة يوفّر إمكانية الوصول والسلوك دون تنسيق. يدعم وظيفة الحالتين والحالات الثلاث مع امتثال كامل لـ ARIA وتكامل مع Field."
+    },
+    "7478040b1cb3": {
+      "source": "# Checkbox {#checkbox}",
+      "translation": "# Checkbox {#checkbox}"
+    },
+    "bc35e1c00f96": {
+      "source": "Headless checkbox component providing accessible form input primitives with zero\nstyling opinions. Pair it with the [Field](./Field.mdx) primitive to get label,\ndescription, and error-message wiring with coordinated ARIA IDs.",
+      "translation": "مكوّن مربع اختيار عديم الواجهة يوفّر عناصر أولية قابلة للوصول لحقول إدخال النماذج دون أي\nفرض للتنسيق. اقرنه بالعنصر الأولي [Field](./Field.mdx) للحصول على ربط التسمية\nوالوصف ورسالة الخطأ مع معرّفات ARIA منسّقة."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض حي {#live-demo}"
+    },
+    "8ea8c1346d1f": {
+      "source": "The live demo shows the recommended pattern: a `Field` wrapper supplying label,\nhelper text, and error message wiring around the `Checkbox` primitive.",
+      "translation": "يعرض العرض الحي النمط الموصى به: غلاف `Field` يوفّر ربط التسمية\nوالنص المساعد ورسالة الخطأ حول العنصر الأولي `Checkbox`."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "61be922d41dc": {
+      "source": "- ✅ **Field integration** - Inherits `invalid`, `disabled`, `required`,\n  `readOnly` from parent `<Field>`\n- ✅ **Dual-state and tri-state support** - Boolean checked/unchecked and\n  indeterminate states\n- ✅ **Form integration** - Hidden input for native form submission with\n  name/value attributes\n- ✅ **Controlled and uncontrolled modes** - Works with or without external\n  state management\n- ✅ **Render props pattern** - Access to internal state via children function\n- ✅ **Polymorphic rendering** - Customizable root element via `as` prop\n- ✅ **Interaction states** - Focus, hover, pressed, and disabled state tracking\n- ✅ **Auto-focus support** - Focus on mount capability\n- ✅ **Coordinated ARIA IDs** - Automatic `aria-labelledby`, `aria-describedby`\n  wiring with Field",
+      "translation": "- ✅ **التكامل مع Field**: يرث `invalid` و`disabled` و`required` و`readOnly` من `<Field>` الأب\n- ✅ **دعم الحالتين والحالات الثلاث**: حالتا التحديد/عدم التحديد المنطقيتان والحالة غير المحددة\n- ✅ **التكامل مع النماذج**: حقل مخفي لإرسال النماذج الأصلي مع سمتي name/value\n- ✅ **الوضعان المتحكَّم به وغير المتحكَّم به**: يعمل مع إدارة حالة خارجية أو دونها\n- ✅ **نمط خصائص العرض (render props)**: الوصول إلى الحالة الداخلية عبر دالة العناصر الفرعية\n- ✅ **العرض متعدد الأشكال**: عنصر جذر قابل للتخصيص عبر الخاصية `as`\n- ✅ **حالات التفاعل**: تتبّع حالات التركيز والتمرير والضغط والتعطيل\n- ✅ **دعم التركيز التلقائي**: إمكانية التركيز عند التركيب\n- ✅ **معرّفات ARIA منسّقة**: ربط تلقائي لـ `aria-labelledby` و`aria-describedby` مع Field"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "41facb7a3e8a": {
+      "source": "`Checkbox` is a self-contained interactive element. Label, description, and\nerror message are owned by the [`Field`](./Field.mdx) primitive:",
+      "translation": "`Checkbox` عنصر تفاعلي قائم بذاته. أما التسمية والوصف\nورسالة الخطأ فيملكها العنصر الأولي [`Field`](./Field.mdx):"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "ca9e6dd291fa": {
+      "source": "The Checkbox component focuses on the interactive element itself. Label,\ndescription, and error message are provided by the `Field` primitive, which\nshares ARIA IDs and state with `Checkbox` via context.",
+      "translation": "يركّز المكوّن Checkbox على العنصر التفاعلي نفسه. أما التسمية\nوالوصف ورسالة الخطأ فيوفّرها العنصر الأولي `Field`، الذي\nيتشارك معرّفات ARIA والحالة مع `Checkbox` عبر السياق."
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### البنية {#structure}"
+    },
+    "d1776151274e": {
+      "source": "**With Field:**",
+      "translation": "**مع Field:**"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**تدفق البيانات:**"
+    },
+    "3fa81be59e0f": {
+      "source": "- User interaction (click/keyboard) → State change → ARIA updates → Form\n  submission (if form context)\n- Checkbox manages internal checked state (controlled or uncontrolled)\n- When inside a Field, Checkbox inherits `invalid`, `disabled`, `required`,\n  `readOnly` automatically\n- Hidden input synchronizes with checkbox state for native form integration\n- ARIA attributes (`aria-labelledby`, `aria-describedby`) are automatically\n  wired from Field's coordinated IDs",
+      "translation": "- تفاعل المستخدم (نقر/لوحة مفاتيح) ← تغيّر الحالة ← تحديثات ARIA ← إرسال النموذج (إن وُجد سياق نموذج)\n- يدير Checkbox حالة التحديد الداخلية (متحكَّم بها أو غير متحكَّم بها)\n- عند وجوده داخل Field، يرث Checkbox القيم `invalid` و`disabled` و`required` و`readOnly` تلقائيًا\n- يتزامن الحقل المخفي مع حالة مربع الاختيار للتكامل الأصلي مع النماذج\n- تُربط سمات ARIA (`aria-labelledby` و`aria-describedby`) تلقائيًا من معرّفات Field المنسّقة"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## أمثلة برمجية {#code-examples}"
+    },
+    "36ce4cb5c57a": {
+      "source": "### Basic Usage {#basic-usage}",
+      "translation": "### الاستخدام الأساسي {#basic-usage}"
+    },
+    "ff850a1db7b5": {
+      "source": "Use a render function when you want the visual checkmark to appear only in the\nchecked state.",
+      "translation": "استخدم دالة عرض عندما تريد أن تظهر علامة الاختيار المرئية فقط في\nحالة التحديد."
+    },
+    "c312c80aec0b": {
+      "source": "### Controlled State {#controlled-state}",
+      "translation": "### الحالة المتحكَّم بها {#controlled-state}"
+    },
+    "efa213ab1407": {
+      "source": "Manage the checked value in parent state when the checkbox needs to stay in sync\nwith other UI.",
+      "translation": "أدِر قيمة التحديد في حالة المكوّن الأب عندما يحتاج مربع الاختيار إلى البقاء متزامنًا\nمع بقية واجهة المستخدم."
+    },
+    "67d1d0882761": {
+      "source": "### Indeterminate State {#indeterminate-state}",
+      "translation": "### الحالة غير المحددة {#indeterminate-state}"
+    },
+    "a2bbe10b1a22": {
+      "source": "Use the indeterminate state for mixed selections, such as a parent checkbox that\nrepresents partially selected children.",
+      "translation": "استخدم الحالة غير المحددة للتحديدات المختلطة، مثل مربع اختيار أب\nيمثّل عناصر فرعية محددة جزئيًا."
+    },
+    "3d37700cd785": {
+      "source": "The `indeterminate` prop layers the mixed state (`aria-checked=\"mixed\"`,\n`data-state=\"indeterminate\"`) on top of `checked`/`defaultChecked` without\ntaking ownership of the value, so it works in both modes. A user toggle still\nfires `onChange(true)` and, in uncontrolled mode, advances the internal boolean\nstate underneath, so clearing `indeterminate` from `onChange` lands on the new\nstate instead of a stale mixed value:",
+      "translation": "تضيف الخاصية `indeterminate` الحالة المختلطة (`aria-checked=\"mixed\"`\nو`data-state=\"indeterminate\"`) فوق `checked`/`defaultChecked` دون\nالاستحواذ على القيمة، لذا تعمل في الوضعين كليهما. ويظل تبديل المستخدم\nيُطلق `onChange(true)`، وفي الوضع غير المتحكَّم به يقدّم الحالة المنطقية الداخلية\nالكامنة، لذا فإن مسح `indeterminate` من `onChange` يستقر على الحالة الجديدة\nبدلًا من قيمة مختلطة قديمة:"
+    },
+    "16fc7f6ccc94": {
+      "source": "Alternatively, keep the whole tri-state value under your control with\n`checked='indeterminate'`:",
+      "translation": "بدلًا من ذلك، أبقِ قيمة الحالات الثلاث كاملةً تحت سيطرتك باستخدام\n`checked='indeterminate'`:"
+    },
+    "9bc653aa241a": {
+      "source": "### Form Integration {#form-integration}",
+      "translation": "### التكامل مع النماذج {#form-integration}"
+    },
+    "3304ffda6f94": {
+      "source": "Provide `name` and `value` when the checkbox should participate in native form\nsubmission.",
+      "translation": "وفّر `name` و`value` عندما ينبغي أن يشارك مربع الاختيار في إرسال\nالنماذج الأصلي."
+    },
+    "aca0fc6be373": {
+      "source": "### Field Integration {#field-integration}",
+      "translation": "### التكامل مع Field {#field-integration}"
+    },
+    "990d0c1812e8": {
+      "source": "Wrap a Checkbox in a `<Field.Root>` to automatically inherit validation state\nand wire ARIA relationships.",
+      "translation": "غلّف Checkbox داخل `<Field.Root>` ليرث حالة التحقق تلقائيًا\nويربط علاقات ARIA."
+    },
+    "6944a9ce28c9": {
+      "source": "### Render Props Pattern {#render-props-pattern}",
+      "translation": "### نمط خصائص العرض {#render-props-pattern}"
+    },
+    "26c3a8f309e0": {
+      "source": "The render-props API exposes interaction state so you can build custom visuals\nwithout reimplementing behavior.",
+      "translation": "تكشف واجهة خصائص العرض حالة التفاعل كي تتمكن من بناء عناصر مرئية مخصصة\nدون إعادة تنفيذ السلوك."
+    },
+    "2240db73f0ab": {
+      "source": "### Disabled State {#disabled-state}",
+      "translation": "### الحالة المعطّلة {#disabled-state}"
+    },
+    "f5932a75adfd": {
+      "source": "Disabled checkboxes remain readable but do not respond to pointer or keyboard\ninput.",
+      "translation": "تبقى مربعات الاختيار المعطّلة قابلة للقراءة لكنها لا تستجيب لإدخال المؤشر أو\nلوحة المفاتيح."
+    },
+    "ee03fc2280d8": {
+      "source": "### Custom Element with Polymorphic Rendering {#custom-element-with-polymorphic-rendering}",
+      "translation": "### عنصر مخصص مع العرض متعدد الأشكال {#custom-element-with-polymorphic-rendering}"
+    },
+    "cfc42bcfa0f8": {
+      "source": "Render the checkbox as another element when your layout needs a custom wrapper.",
+      "translation": "اعرض مربع الاختيار بوصفه عنصرًا آخر عندما يحتاج تخطيطك إلى غلاف مخصص."
+    },
+    "f2ff94f4ea27": {
+      "source": "### Accessibility Enhanced with Field {#accessibility-enhanced-with-field}",
+      "translation": "### إمكانية وصول معزّزة مع Field {#accessibility-enhanced-with-field}"
+    },
+    "41816d02f52b": {
+      "source": "Combine Field integration for automatic ARIA wiring with validation feedback.",
+      "translation": "اجمع بين التكامل مع Field لربط ARIA التلقائي وملاحظات التحقق."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    },
+    "b1272a81c339": {
+      "source": "### Checkbox {#checkbox-1}",
+      "translation": "### Checkbox {#checkbox-1}"
+    },
+    "a0993590f9e9": {
+      "source": "A self-contained headless checkbox component with full accessibility and Field\nintegration. When nested inside a `<Field>`, it reads the Field's state\nautomatically.",
+      "translation": "مكوّن مربع اختيار عديم الواجهة قائم بذاته مع إمكانية وصول كاملة وتكامل\nمع Field. وعند تداخله داخل `<Field>`، يقرأ حالة Field\nتلقائيًا."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**الخصائص (Props)**"
+    },
+    "aa43327b2984": {
+      "source": "| Name              | Type                                                                   | Default          | Description                                                                         |\n| ----------------- | ---------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------- |\n| `as?`             | `React.ElementType`                                                    | `'span'`         | The element or component to render as                                               |\n| `ref?`            | `React.Ref<HTMLElement>`                                               | `undefined`      | Ref to the underlying DOM element                                                   |\n| `checked?`        | `CheckedState`                                                         | `undefined`      | Controlled checked state. When provided, component operates in controlled mode      |\n| `defaultChecked?` | `CheckedState`                                                         | `false`          | Default checked state for uncontrolled usage                                        |\n| `indeterminate?`  | `boolean`                                                              | `false`          | Shows the mixed state on top of `checked`/`defaultChecked` without owning the value |\n| `onChange?`       | `(checked: CheckedState) => void`                                      | `undefined`      | Callback fired when the checked state changes                                       |\n| `disabled?`       | `boolean`                                                              | `false`          | Disabled state - prevents interaction and is properly announced to screen readers   |\n| `name?`           | `string`                                                               | `undefined`      | Name attribute for form submission                                                  |\n| `value?`          | `string`                                                               | `'on'`           | Value sent in form data when checked                                                |\n| `form?`           | `string`                                                               | `undefined`      | ID of the form this checkbox belongs to                                             |\n| `required?`       | `boolean`                                                              | `false`          | Required state for form validation                                                  |\n| `readOnly?`       | `boolean`                                                              | `false`          | Read-only state - prevents interaction                                              |\n| `invalid?`        | `boolean`                                                              | `false`          | Invalid/error state. Inherited from Field unless explicitly overridden              |\n| `autoFocus?`      | `boolean`                                                              | `false`          | Auto-focus on mount                                                                 |\n| `children?`       | `React.ReactNode \\| ((state: CheckboxRenderProps) => React.ReactNode)` | `undefined`      | Content to display, or render props function                                        |\n| `id?`             | `string`                                                               | `auto-generated` | Unique identifier for the checkbox                                                  |\n| `className?`      | `string`                                                               | `undefined`      | CSS class name                                                                      |\n| `style?`          | `React.CSSProperties`                                                  | `undefined`      | Inline styles                                                                       |\n| `tabIndex?`       | `number`                                                               | `0`              | Tab index for keyboard navigation                                                   |",
+      "translation": "| الاسم              | النوع                                                                   | الافتراضي          | الوصف                                                                         |\n| ----------------- | ---------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------- |\n| `as?`             | `React.ElementType`                                                    | `'span'`         | العنصر أو المكوّن المراد العرض به                                               |\n| `ref?`            | `React.Ref<HTMLElement>`                                               | `undefined`      | ref لعنصر DOM الأساسي                                                   |\n| `checked?`        | `CheckedState`                                                         | `undefined`      | حالة التحديد المتحكَّم بها. عند توفيرها، يعمل المكوّن في الوضع المتحكَّم به      |\n| `defaultChecked?` | `CheckedState`                                                         | `false`          | حالة التحديد الافتراضية للاستخدام غير المتحكَّم به                                        |\n| `indeterminate?`  | `boolean`                                                              | `false`          | تُظهر الحالة المختلطة فوق `checked`/`defaultChecked` دون امتلاك القيمة |\n| `onChange?`       | `(checked: CheckedState) => void`                                      | `undefined`      | دالة استدعاء تُطلق عند تغيّر حالة التحديد                                       |\n| `disabled?`       | `boolean`                                                              | `false`          | حالة التعطيل: تمنع التفاعل ويُعلَن عنها بشكل صحيح لقارئات الشاشة   |\n| `name?`           | `string`                                                               | `undefined`      | سمة الاسم لإرسال النموذج                                                  |\n| `value?`          | `string`                                                               | `'on'`           | القيمة المرسلة في بيانات النموذج عند التحديد                                                |\n| `form?`           | `string`                                                               | `undefined`      | معرّف النموذج الذي ينتمي إليه مربع الاختيار هذا                                             |\n| `required?`       | `boolean`                                                              | `false`          | حالة الإلزام للتحقق من النموذج                                                  |\n| `readOnly?`       | `boolean`                                                              | `false`          | حالة القراءة فقط: تمنع التفاعل                                              |\n| `invalid?`        | `boolean`                                                              | `false`          | حالة عدم الصلاحية/الخطأ. تُورث من Field ما لم تُتجاوز صراحةً              |\n| `autoFocus?`      | `boolean`                                                              | `false`          | التركيز التلقائي عند التركيب                                                                 |\n| `children?`       | `React.ReactNode \\| ((state: CheckboxRenderProps) => React.ReactNode)` | `undefined`      | المحتوى المراد عرضه، أو دالة خصائص العرض                                        |\n| `id?`             | `string`                                                               | `auto-generated` | معرّف فريد لمربع الاختيار                                                  |\n| `className?`      | `string`                                                               | `undefined`      | اسم صنف CSS                                                                      |\n| `style?`          | `React.CSSProperties`                                                  | `undefined`      | أنماط مضمّنة                                                                       |\n| `tabIndex?`       | `number`                                                               | `0`              | فهرس Tab للتنقل بلوحة المفاتيح                                                   |"
+    },
+    "ed09b47079b7": {
+      "source": "#### CheckboxRenderProps {#checkboxrenderprops}",
+      "translation": "#### CheckboxRenderProps {#checkboxrenderprops}"
+    },
+    "0c0ac5469077": {
+      "source": "When using the render props pattern, the following state properties are passed\nto the children function:",
+      "translation": "عند استخدام نمط خصائص العرض، تُمرَّر خصائص الحالة التالية\nإلى دالة العناصر الفرعية:"
+    },
+    "fc9423b9eddf": {
+      "source": "| Property     | Type                              | Description                                                   |\n| ------------ | --------------------------------- | ------------------------------------------------------------- |\n| `checked`    | `CheckedState`                    | Current checked state (`true`, `false`, or `'indeterminate'`) |\n| `setChecked` | `(checked: CheckedState) => void` | Function to programmatically set the checked state            |\n| `disabled`   | `boolean`                         | Whether the checkbox is disabled                              |\n| `readOnly`   | `boolean`                         | Whether the checkbox is read-only                             |\n| `required`   | `boolean`                         | Whether the checkbox is required                              |\n| `invalid`    | `boolean`                         | Whether the checkbox is in an invalid/error state             |\n| `isFocused`  | `boolean`                         | Whether the checkbox currently has focus                      |\n| `isHovered`  | `boolean`                         | Whether the checkbox is being hovered                         |\n| `isPressed`  | `boolean`                         | Whether the checkbox is being pressed                         |",
+      "translation": "| الخاصية     | النوع                              | الوصف                                                   |\n| ------------ | --------------------------------- | ------------------------------------------------------------- |\n| `checked`    | `CheckedState`                    | حالة التحديد الحالية (`true` أو `false` أو `'indeterminate'`) |\n| `setChecked` | `(checked: CheckedState) => void` | دالة لضبط حالة التحديد برمجيًا            |\n| `disabled`   | `boolean`                         | ما إذا كان مربع الاختيار معطّلًا                              |\n| `readOnly`   | `boolean`                         | ما إذا كان مربع الاختيار للقراءة فقط                             |\n| `required`   | `boolean`                         | ما إذا كان مربع الاختيار إلزاميًا                              |\n| `invalid`    | `boolean`                         | ما إذا كان مربع الاختيار في حالة عدم صلاحية/خطأ             |\n| `isFocused`  | `boolean`                         | ما إذا كان التركيز حاليًا على مربع الاختيار                      |\n| `isHovered`  | `boolean`                         | ما إذا كان المؤشر فوق مربع الاختيار                         |\n| `isPressed`  | `boolean`                         | ما إذا كان مربع الاختيار مضغوطًا                         |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**الأحداث**"
+    },
+    "c59c6651dc70": {
+      "source": "| Name        | Parameters                     | Description           | When Triggered                                     |\n| ----------- | ------------------------------ | --------------------- | -------------------------------------------------- |\n| `onChange`  | `(checked: CheckedState)`      | Checked state changes | User clicks, presses Space, or programmatic change |\n| `onClick`   | `(event: React.MouseEvent)`    | Element clicked       | Mouse click on checkbox                            |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Key pressed           | Keyboard interaction (Space toggles)               |\n| `onFocus`   | `(event: React.FocusEvent)`    | Element gains focus   | Focus enters checkbox                              |\n| `onBlur`    | `(event: React.FocusEvent)`    | Element loses focus   | Focus leaves checkbox                              |",
+      "translation": "| الاسم        | المعاملات                     | الوصف           | متى تُطلق                                     |\n| ----------- | ------------------------------ | --------------------- | -------------------------------------------------- |\n| `onChange`  | `(checked: CheckedState)`      | تتغير حالة التحديد | ينقر المستخدم أو يضغط Space أو يحدث تغيير برمجي |\n| `onClick`   | `(event: React.MouseEvent)`    | النقر على العنصر       | النقر بالفأرة على مربع الاختيار                            |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | الضغط على مفتاح           | تفاعل لوحة المفاتيح (يبدّل Space الحالة)               |\n| `onFocus`   | `(event: React.FocusEvent)`    | يكتسب العنصر التركيز   | يدخل التركيز إلى مربع الاختيار                              |\n| `onBlur`    | `(event: React.FocusEvent)`    | يفقد العنصر التركيز   | يغادر التركيز مربع الاختيار                                |"
+    },
+    "f357f24a7f56": {
+      "source": "**Data Attributes**",
+      "translation": "**سمات البيانات**"
+    },
+    "66a024d5d505": {
+      "source": "| Attribute            | Value | Purpose                                                               |\n| -------------------- | ----- | --------------------------------------------------------------------- |\n| `data-checked`       | `\"\"`  | Present when `checked` is `true`                                      |\n| `data-indeterminate` | `\"\"`  | Present when `checked` is `'indeterminate'` or `indeterminate` is set |\n| `data-disabled`      | `\"\"`  | Present when `disabled` is `true`                                     |\n| `data-readonly`      | `\"\"`  | Present when `readOnly` is `true`                                     |\n| `data-required`      | `\"\"`  | Present when `required` is `true`                                     |\n| `data-invalid`       | `\"\"`  | Present when `invalid` is `true`                                      |\n| `data-focus`         | `\"\"`  | Present when the checkbox has focus                                   |\n| `data-hover`         | `\"\"`  | Present when the checkbox is hovered                                  |\n| `data-active`        | `\"\"`  | Present when the checkbox is being pressed                            |",
+      "translation": "| السمة            | القيمة | الغرض                                                               |\n| -------------------- | ----- | --------------------------------------------------------------------- |\n| `data-checked`       | `\"\"`  | موجودة عندما تكون `checked` بقيمة `true`                                      |\n| `data-indeterminate` | `\"\"`  | موجودة عندما تكون `checked` بقيمة `'indeterminate'` أو عند ضبط `indeterminate` |\n| `data-disabled`      | `\"\"`  | موجودة عندما تكون `disabled` بقيمة `true`                                     |\n| `data-readonly`      | `\"\"`  | موجودة عندما تكون `readOnly` بقيمة `true`                                     |\n| `data-required`      | `\"\"`  | موجودة عندما تكون `required` بقيمة `true`                                     |\n| `data-invalid`       | `\"\"`  | موجودة عندما تكون `invalid` بقيمة `true`                                      |\n| `data-focus`         | `\"\"`  | موجودة عندما يكون التركيز على مربع الاختيار                                   |\n| `data-hover`         | `\"\"`  | موجودة عندما يكون المؤشر فوق مربع الاختيار                                  |\n| `data-active`        | `\"\"`  | موجودة عندما يكون مربع الاختيار مضغوطًا                            |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## تفاعلات لوحة المفاتيح {#keyboard-interactions}"
+    },
+    "3768867748cd": {
+      "source": "| Key           | Action               | Context         | Notes                                      |\n| ------------- | -------------------- | --------------- | ------------------------------------------ |\n| `Tab`         | Navigate to checkbox | Always          | Moves focus to the checkbox                |\n| `Shift + Tab` | Navigate backward    | Always          | Moves focus away from checkbox             |\n| `Space`       | Toggle checked state | Focused         | Primary activation method for checkboxes   |\n| `Enter`       | Submit form          | In form context | Does not toggle state, submits parent form |",
+      "translation": "| المفتاح           | الإجراء               | السياق         | ملاحظات                                      |\n| ------------- | -------------------- | --------------- | ------------------------------------------ |\n| `Tab`         | الانتقال إلى مربع الاختيار | دائمًا          | ينقل التركيز إلى مربع الاختيار                |\n| `Shift + Tab` | التنقل للخلف    | دائمًا          | ينقل التركيز بعيدًا عن مربع الاختيار             |\n| `Space`       | تبديل حالة التحديد | عند التركيز         | الطريقة الأساسية لتفعيل مربعات الاختيار   |\n| `Enter`       | إرسال النموذج          | في سياق نموذج | لا يبدّل الحالة، بل يرسل النموذج الأب |"
+    },
+    "a0f6b7d62c6e": {
+      "source": "**Note**: The checkbox follows WCAG guidelines where Space is the primary toggle\nkey, while Enter submits forms without changing checkbox state.",
+      "translation": "**ملاحظة**: يتبع مربع الاختيار إرشادات WCAG التي يكون فيها Space مفتاح التبديل\nالأساسي، بينما يرسل Enter النماذج دون تغيير حالة مربع الاختيار."
+    }
+  }
+}

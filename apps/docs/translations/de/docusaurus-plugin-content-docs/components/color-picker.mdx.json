@@ -1,0 +1,109 @@
+{
+  "source": "docs/components/color-picker.mdx",
+  "segments": {
+    "f337123a75bd": {
+      "source": "ColorPicker",
+      "translation": "ColorPicker"
+    },
+    "b236bdbe9558": {
+      "source": "A color field with a popover panel — saturation/brightness area, hue and alpha sliders, typed HEX / RGB / HSL channels, an eyedropper and preset swatches. Also renders inline.",
+      "translation": "Ein Farbfeld mit Popover-Panel – Sättigungs-/Helligkeitsfläche, Farbton- und Alpha-Schieberegler, eingebbare HEX-/RGB-/HSL-Kanäle, eine Pipette und vordefinierte Farbfelder. Lässt sich auch inline rendern."
+    },
+    "3da0e94c23c4": {
+      "source": "# ColorPicker {#colorpicker}",
+      "translation": "# ColorPicker {#colorpicker}"
+    },
+    "84163fc6e968": {
+      "source": "`ColorPicker` is Core `tk-color-picker` for React: a typable field that opens a\npanel with a saturation/brightness area, hue and alpha sliders, typed channel\nfields, an eyedropper and preset swatches. Spar has no slider or 2D area\nprimitive, so the wrapper owns the value model and the area; the disclosure is\n`Popover`, the sliders are `Slider`, and the fields are `Input` and `Select`, so\ntheir keyboard, sizing and accessibility apply unchanged.",
+      "translation": "`ColorPicker` ist `tk-color-picker` aus Core für React: ein Eingabefeld, das ein\nPanel mit Sättigungs-/Helligkeitsfläche, Farbton- und Alpha-Schiebereglern, eingebbaren Kanalfeldern, einer Pipette und vordefinierten Farbfeldern öffnet. Spar hat keine Slider- oder 2D-Flächen-Primitive, daher besitzt der Wrapper das Wertemodell und die Fläche; das Aufklappen übernimmt\n`Popover`, die Schieberegler sind `Slider`, und die Felder sind `Input` und `Select`, sodass\nderen Tastaturbedienung, Größen und Barrierefreiheit unverändert gelten."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "4c268037b997": {
+      "source": "Compose it inside a `Field` to wire the label, the description and the shared\n`disabled` / `readOnly` / `invalid` / `required` state. The Field names the\ntrigger field and the panel; the controls inside the panel keep their own names\n(Hue, Opacity, Hex…).",
+      "translation": "Setzen Sie sie in ein `Field`, um Beschriftung, Beschreibung und den gemeinsamen\nZustand `disabled` / `readOnly` / `invalid` / `required` zu verbinden. Das Field benennt das\nTrigger-Feld und das Panel; die Steuerelemente im Panel behalten ihre eigenen Namen\n(Hue, Opacity, Hex…)."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "13f580346634": {
+      "source": "## Value and formats {#value-and-formats}",
+      "translation": "## Wert und Formate {#value-and-formats}"
+    },
+    "be296e568777": {
+      "source": "`value` is a CSS color string in the active `format` — `#rrggbb` (`#rrggbbaa`\nbelow full opacity), `rgb(r, g, b)` / `rgba(r, g, b, a)` or `hsl(h, s%, l%)` /\n`hsla(h, s%, l%, a)` — and `''` means no color. The field parses any of the\nthree notations whatever the format (`#rgb`, `#rgba`, the `#` optional, and the\ncomma or space `rgb()` / `hsl()` forms); text that is not a color is rejected\nand the value stays. The format select, or a controlled `format`, re-serializes\nthe same color.",
+      "translation": "`value` ist ein CSS-Farbstring im aktiven `format` – `#rrggbb` (`#rrggbbaa`\nunterhalb voller Deckkraft), `rgb(r, g, b)` / `rgba(r, g, b, a)` oder `hsl(h, s%, l%)` /\n`hsla(h, s%, l%, a)` –, und `''` bedeutet keine Farbe. Das Feld versteht unabhängig vom Format jede der\ndrei Schreibweisen (`#rgb`, `#rgba`, das `#` optional, sowie die\n`rgb()`- / `hsl()`-Formen mit Komma oder Leerzeichen); Text, der keine Farbe ist, wird abgelehnt,\nund der Wert bleibt erhalten. Die Formatauswahl bzw. ein kontrolliertes `format` serialisiert\ndieselbe Farbe neu."
+    },
+    "9725e2d35a6b": {
+      "source": "`onValueChange` streams every change, including each drag frame;\n`onValueChangeEnd` fires once per settled change — pointer release, a key press,\na committed field, a swatch, the eyedropper, or Escape restoring the opened\nvalue.",
+      "translation": "`onValueChange` liefert jede Änderung, einschließlich jedes Frames beim Ziehen;\n`onValueChangeEnd` wird einmal pro abgeschlossener Änderung ausgelöst – Loslassen des Zeigers, ein Tastendruck,\nein bestätigtes Feld, ein Farbfeld, die Pipette oder Escape, das den Wert beim Öffnen\nwiederherstellt."
+    },
+    "d7b394037146": {
+      "source": "## Inline {#inline}",
+      "translation": "## Inline {#inline}"
+    },
+    "8ffe1b7d61ca": {
+      "source": "Render a `ColorPicker.Panel` without the field and popover for an always-visible\npicker.",
+      "translation": "Rendern Sie ein `ColorPicker.Panel` ohne Feld und Popover für einen stets sichtbaren\nPicker."
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Ausrichtung {#orientation}"
+    },
+    "c28ea2363393": {
+      "source": "`orientation=\"horizontal\"` is Core’s second layout: preview, upright sliders and\neyedropper beside the area.",
+      "translation": "`orientation=\"horizontal\"` ist das zweite Layout von Core: Vorschau, aufrechte Schieberegler und\nPipette neben der Fläche."
+    },
+    "906c8ca25434": {
+      "source": "## Alpha and swatches {#alpha-and-swatches}",
+      "translation": "## Alpha und Farbfelder {#alpha-and-swatches}"
+    },
+    "0444cc3968aa": {
+      "source": "`alpha={false}` hides the alpha slider and field and keeps every value opaque.\n`swatches` replaces Core’s preset row; `[]` removes it.",
+      "translation": "`alpha={false}` blendet Alpha-Schieberegler und -Feld aus und hält jeden Wert deckend.\n`swatches` ersetzt die vordefinierte Farbfeldzeile von Core; `[]` entfernt sie."
+    },
+    "11c281760391": {
+      "source": "## Composition {#composition}",
+      "translation": "## Komposition {#composition}"
+    },
+    "edb9cd978d9d": {
+      "source": "Every part of the default panel is public, so a panel can drop or reorder\ncontrols. `ColorPicker.Swatches` with children shows your own swatches instead\nof the root list.",
+      "translation": "Jeder Teil des Standard-Panels ist öffentlich, sodass ein Panel Steuerelemente weglassen oder neu anordnen\nkann. `ColorPicker.Swatches` mit Children zeigt Ihre eigenen Farbfelder statt\nder Liste des Roots."
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## Zustände {#states}"
+    },
+    "8ba5483e761d": {
+      "source": "A disabled or read-only picker never opens its panel.",
+      "translation": "Ein deaktivierter oder schreibgeschützter Picker öffnet sein Panel nie."
+    },
+    "f4f3556d08fa": {
+      "source": "## Forms {#forms}",
+      "translation": "## Formulare {#forms}"
+    },
+    "85a37437602a": {
+      "source": "With `name`, a hidden input submits the committed value. Typed text that was\nnever committed is not submitted, and a disabled picker submits nothing.",
+      "translation": "Mit `name` übermittelt ein verstecktes Input den bestätigten Wert. Eingegebener Text, der\nnie bestätigt wurde, wird nicht übermittelt, und ein deaktivierter Picker übermittelt nichts."
+    },
+    "187a076356f9": {
+      "source": "## Keyboard {#keyboard}",
+      "translation": "## Tastatur {#keyboard}"
+    },
+    "8f71a4f07593": {
+      "source": "| Element        | Key                                        | Action                                            |\n| -------------- | ------------------------------------------ | ------------------------------------------------- |\n| Field          | <kbd>Enter</kbd>, blur                     | Parse and commit the typed text                   |\n| Field          | <kbd>Escape</kbd>                          | Restore the typed text to the value               |\n| Field          | <kbd>↓</kbd>                               | Open the panel                                    |\n| Area           | <kbd>←</kbd> <kbd>→</kbd>                  | Saturation −1 / +1 (<kbd>Shift</kbd>: ±10)        |\n| Area           | <kbd>↑</kbd> <kbd>↓</kbd>                  | Brightness +1 / −1 (<kbd>Shift</kbd>: ±10)        |\n| Area           | <kbd>Page Up</kbd> <kbd>Page Down</kbd>    | Brightness ±10                                    |\n| Area           | <kbd>Home</kbd> <kbd>End</kbd>             | Saturation 0 / 100                                |\n| Hue, alpha     | Slider keys                                | See [Slider](/docs/components/slider#keyboard)    |\n| Channel fields | <kbd>↑</kbd> <kbd>↓</kbd>                  | Step the channel (<kbd>Shift</kbd>: ±10)          |\n| Channel fields | <kbd>Enter</kbd>, blur / <kbd>Escape</kbd> | Commit / revert the typed channel                 |\n| Open panel     | <kbd>Escape</kbd>                          | Close and restore the value the panel opened with |",
+      "translation": "| Element        | Taste                                      | Aktion                                            |\n| -------------- | ------------------------------------------ | ------------------------------------------------- |\n| Feld           | <kbd>Enter</kbd>, Blur                     | Eingegebenen Text parsen und bestätigen           |\n| Feld           | <kbd>Escape</kbd>                          | Eingegebenen Text auf den Wert zurücksetzen       |\n| Feld           | <kbd>↓</kbd>                               | Panel öffnen                                      |\n| Fläche         | <kbd>←</kbd> <kbd>→</kbd>                  | Sättigung −1 / +1 (<kbd>Shift</kbd>: ±10)         |\n| Fläche         | <kbd>↑</kbd> <kbd>↓</kbd>                  | Helligkeit +1 / −1 (<kbd>Shift</kbd>: ±10)        |\n| Fläche         | <kbd>Page Up</kbd> <kbd>Page Down</kbd>    | Helligkeit ±10                                    |\n| Fläche         | <kbd>Home</kbd> <kbd>End</kbd>             | Sättigung 0 / 100                                 |\n| Farbton, Alpha | Slider-Tasten                              | Siehe [Slider](/docs/components/slider#keyboard)  |\n| Kanalfelder    | <kbd>↑</kbd> <kbd>↓</kbd>                  | Kanal schrittweise ändern (<kbd>Shift</kbd>: ±10) |\n| Kanalfelder    | <kbd>Enter</kbd>, Blur / <kbd>Escape</kbd> | Eingegebenen Kanal bestätigen / verwerfen         |\n| Geöffnetes Panel | <kbd>Escape</kbd>                        | Schließen und den Wert beim Öffnen des Panels wiederherstellen |"
+    },
+    "52578fe7c691": {
+      "source": "An outside click closes the panel and keeps the current value.",
+      "translation": "Ein Klick außerhalb schließt das Panel und behält den aktuellen Wert bei."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

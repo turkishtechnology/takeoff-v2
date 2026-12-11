@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/carousel.mdx",
+  "segments": {
+    "f1f842e19501": {
+      "source": "Carousel",
+      "translation": "Carousel"
+    },
+    "eabd2585aabc": {
+      "source": "A slide viewer with previous/next arrows, page indicators, several slides per view, and optional autoplay with a play/pause control. Follows the WAI-ARIA carousel pattern.",
+      "translation": "Önceki/sonraki okları, sayfa göstergeleri, görünüm başına birden çok slayt ve oynat/duraklat kontrolüyle isteğe bağlı otomatik oynatma sunan bir slayt görüntüleyici. WAI-ARIA carousel desenini izler."
+    },
+    "4d398e92cb25": {
+      "source": "# Carousel {#carousel}",
+      "translation": "# Carousel {#carousel}"
+    },
+    "e306ef6590ad": {
+      "source": "`Carousel` shows a set of slides one step at a time, with arrows, page\nindicators and optional autoplay. Behavior (the index, the page model, keyboard,\nautoplay and ARIA) comes from Spar's headless `Carousel`; this wrapper adds the\nTakeoff track, controls and layout.",
+      "translation": "`Carousel`, bir slayt kümesini oklar, sayfa göstergeleri ve isteğe bağlı otomatik oynatmayla\nadım adım gösterir. Davranış (indeks, sayfa modeli, klavye, otomatik oynatma ve ARIA)\nSpar'ın headless `Carousel` primitifinden gelir; bu sarmalayıcı Takeoff izini (track),\nkontrollerini ve düzenini ekler."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "d310bc7f611e": {
+      "source": "`Carousel.Controls` without children renders exactly the set above. Name every\ncarousel with `aria-label` or `aria-labelledby`: the root is a `region`\nlandmark.",
+      "translation": "Children olmadan `Carousel.Controls` tam olarak yukarıdaki kümeyi render eder. Her\ncarousel'i `aria-label` veya `aria-labelledby` ile adlandırın: kök bir `region`\nlandmark'ıdır."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "e63c4e99f3e0": {
+      "source": "## Slides per view {#slides-per-view}",
+      "translation": "## Görünüm başına slayt {#slides-per-view}"
+    },
+    "42c3907e7c5c": {
+      "source": "`slidesPerView` shows several slides at once. Navigation still moves one slide\nper step, so there is one indicator per start position\n(`slides - slidesPerView + 1`). Without `loop`, the arrow at an end is hidden.",
+      "translation": "`slidesPerView` aynı anda birden çok slayt gösterir. Gezinme yine her adımda bir slayt\nilerler; bu nedenle her başlangıç konumu için bir gösterge vardır\n(`slides - slidesPerView + 1`). `loop` olmadan uçtaki ok gizlenir."
+    },
+    "de3afa8bb863": {
+      "source": "## Autoplay {#autoplay}",
+      "translation": "## Otomatik oynatma {#autoplay}"
+    },
+    "67b0e699fa8c": {
+      "source": "`autoplay` advances every `autoplayInterval` milliseconds (3000 by default). The\nplay/pause control appears in front of the indicators. Rotation pauses while the\npointer is over the carousel or focus is inside it, stops for good when the user\npresses pause, and does not start when the user prefers reduced motion. Without\n`loop`, it stops on the last page.",
+      "translation": "`autoplay` her `autoplayInterval` milisaniyede bir ilerler (varsayılan 3000).\nOynat/duraklat kontrolü göstergelerin önünde görünür. Döndürme, işaretçi carousel'in\nüzerindeyken veya odak içindeyken duraklar, kullanıcı duraklat'a bastığında kalıcı olarak\ndurur ve kullanıcı azaltılmış hareket tercih ediyorsa başlamaz. `loop` olmadan son\nsayfada durur."
+    },
+    "4912ff0efc41": {
+      "source": "## Controls placement and position {#controls-placement-and-position}",
+      "translation": "## Kontrollerin yerleşimi ve konumu {#controls-placement-and-position}"
+    },
+    "0d8a329030a2": {
+      "source": "`controlsPlacement` puts the controls over the slides (`inside`) or in reserved\nroom around them (`outside`). `controlsPosition` lays them out: `distributed`\n(arrows on the sides, indicators along the bottom), or one bar at the `start` or\n`end` edge.",
+      "translation": "`controlsPlacement` kontrolleri slaytların üzerine (`inside`) ya da çevrelerinde ayrılmış\nalana (`outside`) yerleştirir. `controlsPosition` onları düzenler: `distributed`\n(oklar yanlarda, göstergeler altta) ya da `start` veya `end` kenarında tek bir\nçubuk."
+    },
+    "cc197ae77601": {
+      "source": "## Vertical {#vertical}",
+      "translation": "## Dikey {#vertical}"
+    },
+    "22ec3307efb2": {
+      "source": "With `orientation=\"vertical\"` slides move up and down and ArrowUp / ArrowDown\nnavigate. Give the root a height (it defaults to 300px). `start` / `end` are the\ninline-start / inline-end edges here, and `distributed` puts the arrows at the\ntop and bottom with the indicators on the inline-end side.",
+      "translation": "`orientation=\"vertical\"` ile slaytlar yukarı ve aşağı hareket eder, ArrowUp / ArrowDown\nile gezinilir. Köke bir yükseklik verin (varsayılan 300px). Burada `start` / `end`\nsatır içi başlangıç / satır içi bitiş kenarlarıdır ve `distributed` okları üste ve alta,\ngöstergeleri ise satır içi bitiş tarafına yerleştirir."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrollü {#controlled}"
+    },
+    "41c418de3e49": {
+      "source": "`value` is the index of the first visible slide; pair it with `onValueChange`.\n`isPlaying` / `onPlayingChange` control autoplay the same way.",
+      "translation": "`value` ilk görünür slaydın indeksidir; `onValueChange` ile birlikte kullanın.\n`isPlaying` / `onPlayingChange` otomatik oynatmayı aynı şekilde kontrol eder."
+    },
+    "403803909454": {
+      "source": "## Custom controls and labels {#custom-controls-and-labels}",
+      "translation": "## Özel kontroller ve etiketler {#custom-controls-and-labels}"
+    },
+    "98df504d286f": {
+      "source": "Place the parts yourself to change the order or leave some out. Every\nuser-facing string is in `labels`; `{index}` and `{count}` are filled in.",
+      "translation": "Sırayı değiştirmek veya bazılarını çıkarmak için parçaları kendiniz yerleştirin. Kullanıcıya\ngösterilen her metin `labels` içindedir; `{index}` ve `{count}` otomatik doldurulur."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "c0d692db4c08": {
+      "source": "The root is a `region` with `aria-roledescription=\"carousel\"`; each slide is a\n`group` with `aria-roledescription=\"slide\"` and a \"2 of 5\" name. Slides outside\nthe visible window are `inert`, so their links and buttons are not tab stops.\nThe viewport is a polite live region except while rotating. The arrows,\nindicators and play/pause control are buttons that point at the viewport with\n`aria-controls`; the current indicator has `aria-current=\"true\"`.",
+      "translation": "Kök, `aria-roledescription=\"carousel\"` taşıyan bir `region` öğesidir; her slayt\n`aria-roledescription=\"slide\"` ve \"2 of 5\" biçiminde bir ada sahip bir `group` öğesidir. Görünür\npencerenin dışındaki slaytlar `inert` olur; bu nedenle içlerindeki bağlantılar ve düğmeler tab\ndurağı değildir. Viewport, döndürme sırası dışında kibar (polite) bir canlı bölgedir. Oklar,\ngöstergeler ve oynat/duraklat kontrolü, `aria-controls` ile viewport'a işaret eden\ndüğmelerdir; geçerli göstergede `aria-current=\"true\"` bulunur."
+    },
+    "d461b474ddec": {
+      "source": "| Key                        | Action                                             |\n| -------------------------- | -------------------------------------------------- |\n| `ArrowRight` / `ArrowDown` | Next slide (horizontal / vertical).                |\n| `ArrowLeft` / `ArrowUp`    | Previous slide (horizontal / vertical).            |\n| `Tab`                      | Moves through the controls and the visible slides. |",
+      "translation": "| Tuş | Eylem |\n| -------------------------- | -------------------------------------------------- |\n| `ArrowRight` / `ArrowDown` | Sonraki slayt (yatay / dikey). |\n| `ArrowLeft` / `ArrowUp` | Önceki slayt (yatay / dikey). |\n| `Tab` | Kontroller ve görünür slaytlar arasında ilerler. |"
+    },
+    "1e831ecb77b3": {
+      "source": "The horizontal arrows flip in right-to-left layouts. Arrow keys typed in a text\nfield inside a slide stay with the field.",
+      "translation": "Yatay oklar sağdan sola (RTL) düzenlerde yön değiştirir. Bir slayt içindeki metin\nalanında basılan ok tuşları o alanda kalır."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "source": "docs/components/empty-state.mdx",
+  "segments": {
+    "e0a3825de3b7": {
+      "source": "EmptyState",
+      "translation": "EmptyState"
+    },
+    "98f51ab3ecda": {
+      "source": "The block shown where content is missing — an illustration, a title, a description and actions — in five surfaces and two sizes.",
+      "translation": "Le bloc affiché là où le contenu manque — une illustration, un titre, une description et des actions — en cinq surfaces et deux tailles."
+    },
+    "28ff297378c9": {
+      "source": "# EmptyState {#emptystate}",
+      "translation": "# EmptyState {#emptystate}"
+    },
+    "bd0033b08942": {
+      "source": "`EmptyState` is the block shown where content is missing — a search with no\nresults, a list with nothing in it yet. It is pure markup with no state or\nkeyboard handling: a centred column with an illustration, a title, a description\nand actions.",
+      "translation": "`EmptyState` est le bloc affiché là où le contenu manque — une recherche sans\nrésultat, une liste encore vide. Il s'agit de pur balisage, sans état ni\ngestion du clavier : une colonne centrée avec une illustration, un titre, une description\net des actions."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "0990ff3440a5": {
+      "source": "Every part is optional, and the parts are laid out in that order whatever order\nyou write them in.",
+      "translation": "Chaque partie est facultative, et les parties sont disposées dans cet ordre, quel que soit l'ordre\ndans lequel vous les écrivez."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "158c390de567": {
+      "source": "## Types {#types}",
+      "translation": "## Types {#types}"
+    },
+    "49d810c66127": {
+      "source": "`type` picks the surface. `basic` (the default) has none and blends into the\npage; `light` and `divided` sit on a bordered card; `dark` and `primary` invert\nthe text. The recipe does not recolour the actions: on `dark` and `primary`, use\n`variant=\"white\"` Buttons.",
+      "translation": "`type` choisit la surface. `basic` (par défaut) n'en a pas et se fond dans la\npage ; `light` et `divided` reposent sur une carte bordée ; `dark` et `primary` inversent\nle texte. La recette ne recolore pas les actions : sur `dark` et `primary`, utilisez\ndes Buttons `variant=\"white\"`."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Tailles {#sizes}"
+    },
+    "c409776c17da": {
+      "source": "`size` scales the illustration (128px or 96px), the typography and the spacing.\nUse `small` inside compact containers such as a table or a card; match the\nButtons' `size` to it.",
+      "translation": "`size` met à l'échelle l'illustration (128px ou 96px), la typographie et les espacements.\nUtilisez `small` dans des conteneurs compacts comme un tableau ou une carte ; accordez-y la\n`size` des Buttons."
+    },
+    "c3917dd904dc": {
+      "source": "## Illustration and icon {#illustration-and-icon}",
+      "translation": "## Illustration et icône {#illustration-and-icon}"
+    },
+    "565c88cef6d7": {
+      "source": "`EmptyState.Icon` is a box sized for the Takeoff empty-state illustrations: an\n`svg` or `img` child fills it. The illustrations are not bundled — export them\nfrom the Takeoff Figma library and pass them in, picking the `gray`, `info` or\n`primary` style that suits the surface. A plain icon works too; give it its own\nsize.",
+      "translation": "`EmptyState.Icon` est une boîte dimensionnée pour les illustrations d'état vide de Takeoff : un\nenfant `svg` ou `img` la remplit. Les illustrations ne sont pas incluses — exportez-les\ndepuis la bibliothèque Figma de Takeoff et passez-les en paramètre, en choisissant le style `gray`, `info` ou\n`primary` adapté à la surface. Une simple icône convient aussi ; donnez-lui sa propre\ntaille."
+    },
+    "b6c2ef529929": {
+      "source": "## Actions {#actions}",
+      "translation": "## Actions {#actions}"
+    },
+    "bce706c6a60e": {
+      "source": "`EmptyState.Actions` centres its Buttons in a wrapping row. A Button with\n`appearance=\"text\"` takes its own line under the others, as the link in the\nplayground does.",
+      "translation": "`EmptyState.Actions` centre ses Buttons dans une rangée qui passe à la ligne. Un Button avec\n`appearance=\"text\"` occupe sa propre ligne sous les autres, comme le lien du\nbac à sable."
+    },
+    "ec41f3b4fe7d": {
+      "source": "## Inside a table {#inside-a-table}",
+      "translation": "## Dans un tableau {#inside-a-table}"
+    },
+    "0be0b7c8c146": {
+      "source": "`Table` renders its `emptyState` node in a full-width cell, so a small\n`EmptyState` fits there.",
+      "translation": "`Table` affiche son nœud `emptyState` dans une cellule pleine largeur ; un petit\n`EmptyState` y trouve donc sa place."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "76296f485abd": {
+      "source": "- The root renders no role. When the block replaces results in place (after a\n  search, for example), add `role=\"status\"` so the change is announced.\n- `EmptyState.Title` renders a `div`. Pass `as=\"h2\"` (or the level that fits the\n  page) to put it in the heading outline.\n- `EmptyState.Icon` is `aria-hidden` because the title carries the message. For\n  an image that adds information, set `aria-hidden={false}` and give the image\n  its `alt` text.",
+      "translation": "- La racine n'a aucun rôle. Lorsque le bloc remplace des résultats sur place (après une\n  recherche, par exemple), ajoutez `role=\"status\"` pour que le changement soit annoncé.\n- `EmptyState.Title` affiche une `div`. Passez `as=\"h2\"` (ou le niveau adapté à la\n  page) pour l'intégrer à la hiérarchie des titres.\n- `EmptyState.Icon` est `aria-hidden`, car le titre porte le message. Pour\n  une image qui apporte une information, définissez `aria-hidden={false}` et donnez à l'image\n  son texte `alt`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "source": "headless/Components/Popconfirm.mdx",
+  "segments": {
+    "bab962f99d8a": {
+      "source": "Popconfirm",
+      "translation": "Popconfirm"
+    },
+    "b64928c6519d": {
+      "source": "Headless confirmation bubble anchored to a trigger, with confirm / cancel actions and the pending state of an async confirm. Built on Popover.",
+      "translation": "Headless-Bestätigungsblase, die an einem Trigger verankert ist, mit Bestätigen-/Abbrechen-Aktionen und dem ausstehenden Zustand einer asynchronen Bestätigung. Basiert auf Popover."
+    },
+    "3236f18bb2ae": {
+      "source": "# Popconfirm {#popconfirm}",
+      "translation": "# Popconfirm {#popconfirm}"
+    },
+    "5d854087324b": {
+      "source": "A non-modal [`Popover`](./Popover.mdx) that asks the user to confirm an action.\nOpening, positioning, focus, Escape and outside dismissal are Popover's;\n`Popconfirm` adds the `alertdialog` semantics, the confirm / cancel actions and\nthe pending state of an `onConfirm` that returns a promise.",
+      "translation": "Ein nicht modales [`Popover`](./Popover.mdx), das den Benutzer bittet, eine Aktion zu bestätigen.\nÖffnen, Positionierung, Fokus, Escape und Schließen bei Klick außerhalb stammen von Popover;\n`Popconfirm` ergänzt die `alertdialog`-Semantik, die Bestätigen-/Abbrechen-Aktionen und\nden ausstehenden Zustand eines `onConfirm`, das ein Promise zurückgibt."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Live-Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Funktionen {#features}"
+    },
+    "e55cc066edfe": {
+      "source": "- Non-modal `role=\"alertdialog\"`, labelled by `Popconfirm.Title` and described\n  by `Popconfirm.Description` while they are mounted\n- `onConfirm` may return a promise: the panel stays open and `isPending` is\n  `true` until it settles; it closes on resolve and stays open on reject\n- A confirm that settles after the panel was closed is ignored (it neither\n  closes a reopened panel nor reports a stale pending state)\n- Confirm and Cancel are Spar `Button`s; a consumer `onClick` runs first and\n  `preventDefault()` vetoes the action\n- `usePopconfirmContext()` exposes `{ isOpen, isPending, confirm, cancel }` for\n  custom controls",
+      "translation": "- Nicht modales `role=\"alertdialog\"`, beschriftet durch `Popconfirm.Title` und beschrieben\n  durch `Popconfirm.Description`, solange diese gemountet sind\n- `onConfirm` kann ein Promise zurückgeben: Das Panel bleibt geöffnet und `isPending` ist\n  `true`, bis es abgeschlossen ist; bei Erfüllung schließt es sich, bei Ablehnung bleibt es geöffnet\n- Eine Bestätigung, die erst nach dem Schließen des Panels abgeschlossen wird, wird ignoriert (sie\n  schließt weder ein erneut geöffnetes Panel noch meldet sie einen veralteten ausstehenden Zustand)\n- Confirm und Cancel sind Spar-`Button`s; ein eigenes `onClick` läuft zuerst und\n  `preventDefault()` verhindert die Aktion\n- `usePopconfirmContext()` stellt `{ isOpen, isPending, confirm, cancel }` für\n  eigene Steuerelemente bereit"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Aufbau {#anatomy}"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Codebeispiele {#code-examples}"
+    },
+    "e4c519b00305": {
+      "source": "### Controlled {#controlled}",
+      "translation": "### Gesteuert {#controlled}"
+    },
+    "2b14b4db0043": {
+      "source": "### Your own buttons {#your-own-buttons}",
+      "translation": "### Eigene Buttons {#your-own-buttons}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    },
+    "f4fca5a4bb5e": {
+      "source": "### Popconfirm / Popconfirm.Root {#popconfirm--popconfirmroot}",
+      "translation": "### Popconfirm / Popconfirm.Root {#popconfirm--popconfirmroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Props {#props}"
+    },
+    "07750c671741": {
+      "source": "| Name           | Type        | Default   | Description                                                  |\n| -------------- | ----------- | --------- | ------------------------------------------------------------ |\n| `id?`          | `string`    | generated | Base id: `${id}-content`, `${id}-title`, `${id}-description` |\n| `open?`        | `boolean`   | —         | Controlled open state                                        |\n| `defaultOpen?` | `boolean`   | `false`   | Initial open state for uncontrolled usage                    |\n| `disabled?`    | `boolean`   | `false`   | Disables the trigger                                         |\n| `children?`    | `ReactNode` | —         | The trigger and the content                                  |",
+      "translation": "| Name           | Typ        | Standard   | Beschreibung                                                  |\n| -------------- | ----------- | --------- | ------------------------------------------------------------ |\n| `id?`          | `string`    | generiert | Basis-ID: `${id}-content`, `${id}-title`, `${id}-description` |\n| `open?`        | `boolean`   | —         | Gesteuerter Öffnungszustand                                        |\n| `defaultOpen?` | `boolean`   | `false`   | Anfänglicher Öffnungszustand bei ungesteuerter Verwendung                    |\n| `disabled?`    | `boolean`   | `false`   | Deaktiviert den Trigger                                         |\n| `children?`    | `ReactNode` | —         | Der Trigger und der Inhalt                                  |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Events {#events}"
+    },
+    "624fc7888d1d": {
+      "source": "| Name            | Parameters      | Description                                              | When Triggered                         |\n| --------------- | --------------- | -------------------------------------------------------- | -------------------------------------- |\n| `onOpenChange?` | `open: boolean` | Reports the next open state                              | Open, confirm, cancel, Escape, outside |\n| `onConfirm?`    | —               | Return a promise to keep the panel open while it settles | `Popconfirm.Confirm` is activated      |\n| `onCancel?`     | —               | Runs before the panel closes                             | `Popconfirm.Cancel` is activated       |",
+      "translation": "| Name            | Parameter      | Beschreibung                                              | Auslöser                         |\n| --------------- | --------------- | -------------------------------------------------------- | -------------------------------------- |\n| `onOpenChange?` | `open: boolean` | Meldet den nächsten Öffnungszustand                              | Öffnen, Bestätigen, Abbrechen, Escape, Klick außerhalb |\n| `onConfirm?`    | —               | Geben Sie ein Promise zurück, um das Panel bis zu dessen Abschluss offen zu halten | `Popconfirm.Confirm` wird aktiviert      |\n| `onCancel?`     | —               | Läuft, bevor sich das Panel schließt                             | `Popconfirm.Cancel` wird aktiviert       |"
+    },
+    "4333e4c76156": {
+      "source": "### Popconfirm.Trigger / Popconfirm.Arrow {#popconfirmtrigger--popconfirmarrow}",
+      "translation": "### Popconfirm.Trigger / Popconfirm.Arrow {#popconfirmtrigger--popconfirmarrow}"
+    },
+    "021e93aee435": {
+      "source": "[`Popover.Trigger`](./Popover.mdx) and [`Popover.Arrow`](./Popover.mdx) under\nthe popconfirm's names.",
+      "translation": "[`Popover.Trigger`](./Popover.mdx) und [`Popover.Arrow`](./Popover.mdx) unter\nden Namen von Popconfirm."
+    },
+    "931cad2e2373": {
+      "source": "### Popconfirm.Content {#popconfirmcontent}",
+      "translation": "### Popconfirm.Content {#popconfirmcontent}"
+    },
+    "b5145e666a65": {
+      "source": "`Popover.Content` with `role=\"alertdialog\"`, `aria-labelledby` (title) and\n`aria-describedby` (description). Consumer `aria-*` / `role` props win. Takes\nPopover.Content's placement, portal and dismiss props, without `trapFocus`.",
+      "translation": "`Popover.Content` mit `role=\"alertdialog\"`, `aria-labelledby` (Titel) und\n`aria-describedby` (Beschreibung). Eigene `aria-*`- / `role`-Props haben Vorrang. Akzeptiert\ndie Props von Popover.Content für Platzierung, Portal und Schließen, ohne `trapFocus`."
+    },
+    "967a3c32a3d1": {
+      "source": "### Popconfirm.Title / Popconfirm.Description {#popconfirmtitle--popconfirmdescription}",
+      "translation": "### Popconfirm.Title / Popconfirm.Description {#popconfirmtitle--popconfirmdescription}"
+    },
+    "7695101546f4": {
+      "source": "Polymorphic (`div` / `p`). Render with the derived ids and register themselves\nso the content only references what is mounted.",
+      "translation": "Polymorph (`div` / `p`). Werden mit den abgeleiteten IDs gerendert und registrieren sich selbst,\nsodass der Inhalt nur auf das verweist, was gemountet ist."
+    },
+    "6c78866347cf": {
+      "source": "### Popconfirm.Confirm / Popconfirm.Cancel {#popconfirmconfirm--popconfirmcancel}",
+      "translation": "### Popconfirm.Confirm / Popconfirm.Cancel {#popconfirmconfirm--popconfirmcancel}"
+    },
+    "91cb8a850c3f": {
+      "source": "Spar `Button`s (polymorphic). Children may be a function of `{ isPending }`.",
+      "translation": "Spar-`Button`s (polymorph). Kinder können eine Funktion von `{ isPending }` sein."
+    },
+    "5d0e9605e8ad": {
+      "source": "| Attribute                 | Value                 | Purpose                  |\n| ------------------------- | --------------------- | ------------------------ |\n| `data-popconfirm-confirm` | present               | Marks the confirm button |\n| `data-popconfirm-cancel`  | present               | Marks the cancel button  |\n| `data-loading`            | present while pending | Confirm's pending state  |\n| `aria-busy`               | `true` while pending  | Confirm's pending state  |",
+      "translation": "| Attribut                 | Wert                 | Zweck                  |\n| ------------------------- | --------------------- | ------------------------ |\n| `data-popconfirm-confirm` | vorhanden               | Kennzeichnet den Bestätigen-Button |\n| `data-popconfirm-cancel`  | vorhanden               | Kennzeichnet den Abbrechen-Button  |\n| `data-loading`            | vorhanden, solange ausstehend | Ausstehender Zustand von Confirm  |\n| `aria-busy`               | `true`, solange ausstehend  | Ausstehender Zustand von Confirm  |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Tastaturinteraktionen {#keyboard-interactions}"
+    },
+    "66e18a0d809e": {
+      "source": "| Key               | Action                                                              |\n| ----------------- | ------------------------------------------------------------------- |\n| `Enter` / `Space` | Opens from the trigger (focus moves to the first button); activates |\n| `Tab`             | Moves between the buttons; leaving the panel closes it              |\n| `Escape`          | Closes and returns focus to the trigger (not a cancel)              |",
+      "translation": "| Taste               | Aktion                                                              |\n| ----------------- | ------------------------------------------------------------------- |\n| `Enter` / `Space` | Öffnet vom Trigger aus (der Fokus wandert zum ersten Button); aktiviert |\n| `Tab`             | Wechselt zwischen den Buttons; das Verlassen des Panels schließt es              |\n| `Escape`          | Schließt und gibt den Fokus an den Trigger zurück (kein Abbrechen)              |"
+    }
+  }
+}

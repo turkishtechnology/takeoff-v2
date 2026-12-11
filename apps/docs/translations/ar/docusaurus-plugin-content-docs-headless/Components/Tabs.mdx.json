@@ -1,0 +1,245 @@
+{
+  "source": "headless/Components/Tabs.mdx",
+  "segments": {
+    "2a4d562b1d9a": {
+      "source": "Tabs",
+      "translation": "Tabs"
+    },
+    "3a913a9e85ab": {
+      "source": "Headless tabs primitives for organizing related content into labeled panels with accessible keyboard navigation and controlled or uncontrolled selection.",
+      "translation": "عناصر أساسية عديمة الواجهة (headless) لعلامات التبويب لتنظيم المحتوى المترابط في لوحات ذات تسميات، مع تنقّل قابل للوصول بلوحة المفاتيح واختيار متحكَّم به أو غير متحكَّم به."
+    },
+    "4f2d2f85d12c": {
+      "source": "# Tabs {#tabs}",
+      "translation": "# Tabs {#tabs}"
+    },
+    "386a8bf5f792": {
+      "source": "A headless, accessible tabs component that provides complete keyboard\nnavigation, orientation support, and ARIA compliance for tabbed interfaces.",
+      "translation": "مكوّن علامات تبويب عديم الواجهة وقابل للوصول يوفّر تنقلًا كاملًا بلوحة\nالمفاتيح، ودعمًا للاتجاه، وتوافقًا مع ARIA للواجهات المبوّبة."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض حي {#live-demo}"
+    },
+    "fb8dfbc758e4": {
+      "source": "This demo starts with the `Trend` tab selected and highlights the active trigger\nwith an underline treatment.",
+      "translation": "يبدأ هذا العرض التوضيحي بعلامة التبويب `Trend` مختارةً ويُبرز أداة التشغيل النشطة\nبخط سفلي."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "eba41098abc2": {
+      "source": "- ✅ Controlled and uncontrolled state management\n- ✅ Automatic first-tab selection in uncontrolled mode when no `value` /\n  `defaultValue` is provided (without calling `onValueChange`)\n- ✅ Horizontal and vertical orientation configuration\n- ✅ Automatic and manual activation behavior\n- ✅ Lazy content rendering for performance\n- ✅ Force mount option for always-rendered content\n- ✅ Polymorphic rendering with `as` prop\n- ✅ Render props pattern for Tabs.Trigger customization\n- ✅ Disabled tab support",
+      "translation": "- ✅ إدارة الحالة المتحكَّم بها وغير المتحكَّم بها\n- ✅ اختيار تلقائي لعلامة التبويب الأولى في الوضع غير المتحكَّم به عند عدم توفير `value` /\n  `defaultValue` (دون استدعاء `onValueChange`)\n- ✅ تهيئة الاتجاه الأفقي والعمودي\n- ✅ سلوك التفعيل التلقائي واليدوي\n- ✅ عرض كسول للمحتوى من أجل الأداء\n- ✅ خيار التثبيت القسري للمحتوى المعروض دائمًا\n- ✅ عرض متعدد الأشكال عبر الخاصية `as`\n- ✅ نمط خصائص العرض (render props) لتخصيص Tabs.Trigger\n- ✅ دعم علامات التبويب المعطّلة"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية التشريحية {#anatomy}"
+    },
+    "74bdc3f84bae": {
+      "source": "The Tabs component consists of compound parts that work together:",
+      "translation": "يتكون مكوّن Tabs من أجزاء مركّبة تعمل معًا:"
+    },
+    "63c8d38df920": {
+      "source": "### Data Flow {#data-flow}",
+      "translation": "### تدفق البيانات {#data-flow}"
+    },
+    "41c49ad62975": {
+      "source": "1. **Tabs.Root** manages selected value state and provides context to\n   descendants\n2. **Tabs.List** handles roving focus and keyboard-driven tab traversal\n3. **Tabs.Trigger** registers itself in the tab registry and updates selection\n4. **Tabs.Content** renders the matching panel and reflects active/inactive\n   state",
+      "translation": "1. يدير **Tabs.Root** حالة القيمة المختارة ويوفّر السياق\n   للعناصر المنحدرة منه\n2. يتولى **Tabs.List** التركيز المتنقل (roving focus) والتنقل بين علامات التبويب بلوحة المفاتيح\n3. يسجّل **Tabs.Trigger** نفسه في سجل علامات التبويب ويحدّث الاختيار\n4. يعرض **Tabs.Content** اللوحة المطابقة ويعكس حالة النشاط/عدم\n   النشاط"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## أمثلة الكود {#code-examples}"
+    },
+    "51c14c4366b8": {
+      "source": "### Controlled Tabs {#controlled-tabs}",
+      "translation": "### علامات تبويب متحكَّم بها {#controlled-tabs}"
+    },
+    "8e4ea39b5060": {
+      "source": "Use controlled tabs when the active panel needs to stay synced with routing,\nsaved preferences, or external UI state.",
+      "translation": "استخدم علامات التبويب المتحكَّم بها عندما يجب أن تبقى اللوحة النشطة متزامنة مع التوجيه،\nأو التفضيلات المحفوظة، أو حالة واجهة مستخدم خارجية."
+    },
+    "83018e48d3a1": {
+      "source": "### Vertical Orientation {#vertical-orientation}",
+      "translation": "### الاتجاه العمودي {#vertical-orientation}"
+    },
+    "ee50ce3c4e0f": {
+      "source": "Vertical tabs work well for settings pages and other layouts where labels need\nmore room.",
+      "translation": "تناسب علامات التبويب العمودية صفحات الإعدادات والتخطيطات الأخرى التي تحتاج فيها التسميات\nإلى مساحة أكبر."
+    },
+    "a58689bc3c0f": {
+      "source": "### Manual Activation Mode {#manual-activation-mode}",
+      "translation": "### وضع التفعيل اليدوي {#manual-activation-mode}"
+    },
+    "4bb242d4247b": {
+      "source": "Manual activation separates focus from selection so users can explore tab labels\nwith the keyboard before committing.",
+      "translation": "يفصل التفعيل اليدوي التركيز عن الاختيار، بحيث يمكن للمستخدمين استكشاف تسميات علامات التبويب\nبلوحة المفاتيح قبل الاعتماد."
+    },
+    "6944a9ce28c9": {
+      "source": "### Render Props Pattern {#render-props-pattern}",
+      "translation": "### نمط خصائص العرض (Render Props) {#render-props-pattern}"
+    },
+    "5146caa7c0fa": {
+      "source": "Render props let you build richer trigger content while still reading tab\nselection and focus state from the component.",
+      "translation": "تتيح لك خصائص العرض بناء محتوى أغنى لأداة التشغيل مع الاستمرار في قراءة حالة\nاختيار علامة التبويب والتركيز من المكوّن."
+    },
+    "d37ebc86ffad": {
+      "source": "### Force Mount Content {#force-mount-content}",
+      "translation": "### محتوى مُثبَّت قسرًا {#force-mount-content}"
+    },
+    "bb281e0a98ed": {
+      "source": "Use `forceMount` for panels that should stay in the DOM, such as forms, media\nplayers, or stateful widgets.",
+      "translation": "استخدم `forceMount` للوحات التي يجب أن تبقى في DOM، مثل النماذج، ومشغلات\nالوسائط، أو الأدوات ذات الحالة."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    },
+    "b37cc9a1a9c7": {
+      "source": "### Tabs / Tabs.Root {#tabs--tabsroot}",
+      "translation": "### Tabs / Tabs.Root {#tabs--tabsroot}"
+    },
+    "b07143778a8f": {
+      "source": "The root state container for the tabs system. `Tabs` and `Tabs.Root` are the\nsame component - the difference is only import/notation style.",
+      "translation": "حاوية الحالة الجذرية لنظام علامات التبويب. `Tabs` و`Tabs.Root` هما\nالمكوّن نفسه - والفرق يقتصر على أسلوب الاستيراد/الكتابة."
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### الخصائص (Props) {#props}"
+    },
+    "9339aaf48691": {
+      "source": "| Name              | Type                                                | Default        | Description                                                            |\n| ----------------- | --------------------------------------------------- | -------------- | ---------------------------------------------------------------------- |\n| `id?`             | `string`                                            | `undefined`    | Base id used to derive trigger/panel ids (`{id}-trigger-{value}` etc.) |\n| `value?`          | `string`                                            | `undefined`    | Controlled selected tab value                                          |\n| `defaultValue?`   | `string`                                            | `undefined`    | Initial selected tab value for uncontrolled usage                      |\n| `onValueChange?`  | `(value: string) => void`                           | `undefined`    | Called when the user changes the selected tab; never on mount          |\n| `orientation?`    | `'horizontal' \\| 'vertical'`                        | `'horizontal'` | Orientation used by list/panels and keyboard rules                     |\n| `dir?`            | `'ltr' \\| 'rtl'`                                    | `'ltr'`        | Direction used by horizontal arrow navigation                          |\n| `activationMode?` | `'automatic' \\| 'manual'`                           | `'automatic'`  | `automatic`: focus activates, `manual`: Enter/Space activates          |\n| `as?`             | `React.ElementType`                                 | `'div'`        | Element type to render                                                 |\n| `...props`        | `ComponentPropsWithRef<'div'>` + `as` element props | —              | Forwards supported HTML attributes/events to the rendered root element |",
+      "translation": "| الاسم | النوع | القيمة الافتراضية | الوصف |\n| ----------------- | --------------------------------------------------- | -------------- | ---------------------------------------------------------------------- |\n| `id?` | `string` | `undefined` | المعرّف الأساسي المستخدم لاشتقاق معرّفات أدوات التشغيل/اللوحات (`{id}-trigger-{value}` وغيرها) |\n| `value?` | `string` | `undefined` | قيمة علامة التبويب المختارة المتحكَّم بها |\n| `defaultValue?` | `string` | `undefined` | قيمة علامة التبويب المختارة الأولية للاستخدام غير المتحكَّم به |\n| `onValueChange?` | `(value: string) => void` | `undefined` | تُستدعى عندما يغيّر المستخدم علامة التبويب المختارة؛ ولا تُستدعى أبدًا عند التثبيت |\n| `orientation?` | `'horizontal' \\| 'vertical'` | `'horizontal'` | الاتجاه الذي تستخدمه القائمة/اللوحات وقواعد لوحة المفاتيح |\n| `dir?` | `'ltr' \\| 'rtl'` | `'ltr'` | الاتجاه الذي يستخدمه التنقل الأفقي بالأسهم |\n| `activationMode?` | `'automatic' \\| 'manual'` | `'automatic'` | `automatic`: التركيز يُفعّل، `manual`: يُفعّل Enter/Space |\n| `as?` | `React.ElementType` | `'div'` | نوع العنصر المراد عرضه |\n| `...props` | `ComponentPropsWithRef<'div'>` + خصائص عنصر `as` | — | تمرّر سمات/أحداث HTML المدعومة إلى العنصر الجذر المعروض |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### الأحداث {#events}"
+    },
+    "76aedefaed69": {
+      "source": "| Name             | Parameters      | Description                 | When Triggered                                                                                                             |\n| ---------------- | --------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------- |\n| `onValueChange?` | `value: string` | Reports next selected value | The value changes via click, keyboard activation, or `select()`; not fired on mount or when re-activating the selected tab |",
+      "translation": "| الاسم | المعاملات | الوصف | وقت الإطلاق |\n| ---------------- | --------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------- |\n| `onValueChange?` | `value: string` | يُبلغ عن القيمة المختارة التالية | تتغير القيمة عبر النقر، أو التفعيل بلوحة المفاتيح، أو `select()`؛ ولا تُطلَق عند التثبيت أو عند إعادة تفعيل علامة التبويب المختارة |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### سمات HTML {#html-attributes}"
+    },
+    "c3ab709b95e6": {
+      "source": "| Attribute          | Value                    | Purpose                           |\n| ------------------ | ------------------------ | --------------------------------- |\n| `data-orientation` | `horizontal \\| vertical` | Exposes configured orientation    |\n| `data-dir`         | `ltr \\| rtl`             | Exposes configured text direction |",
+      "translation": "| السمة | القيمة | الغرض |\n| ------------------ | ------------------------ | --------------------------------- |\n| `data-orientation` | `horizontal \\| vertical` | تكشف الاتجاه المُهيّأ |\n| `data-dir` | `ltr \\| rtl` | تكشف اتجاه النص المُهيّأ |"
+    },
+    "d3f549fbad6e": {
+      "source": "### Tabs.List {#tabslist}",
+      "translation": "### Tabs.List {#tabslist}"
+    },
+    "e3a0acf442bd": {
+      "source": "#### Props {#props-1}",
+      "translation": "#### الخصائص (Props) {#props-1}"
+    },
+    "d3cc0cd4cc74": {
+      "source": "| Name       | Type                                                | Default | Description                                           |\n| ---------- | --------------------------------------------------- | ------- | ----------------------------------------------------- |\n| `as?`      | `React.ElementType`                                 | `'div'` | Element type to render                                |\n| `...props` | `ComponentPropsWithRef<'div'>` + `as` element props | —       | Forwards supported HTML attributes/events to the list |",
+      "translation": "| الاسم | النوع | القيمة الافتراضية | الوصف |\n| ---------- | --------------------------------------------------- | ------- | ----------------------------------------------------- |\n| `as?` | `React.ElementType` | `'div'` | نوع العنصر المراد عرضه |\n| `...props` | `ComponentPropsWithRef<'div'>` + خصائص عنصر `as` | — | تمرّر سمات/أحداث HTML المدعومة إلى القائمة |"
+    },
+    "67bd1da75dde": {
+      "source": "#### Events {#events-1}",
+      "translation": "#### الأحداث {#events-1}"
+    },
+    "8fa478c60220": {
+      "source": "| Name         | Parameters                                   | Description                   | When Triggered                                  |\n| ------------ | -------------------------------------------- | ----------------------------- | ----------------------------------------------- |\n| `onKeyDown?` | `event: React.KeyboardEvent<HTMLDivElement>` | Custom key handler (composed) | Called after built-in keyboard navigation logic |",
+      "translation": "| الاسم | المعاملات | الوصف | وقت الإطلاق |\n| ------------ | -------------------------------------------- | ----------------------------- | ----------------------------------------------- |\n| `onKeyDown?` | `event: React.KeyboardEvent<HTMLDivElement>` | معالج مفاتيح مخصص (مركّب) | يُستدعى بعد منطق التنقل المدمج بلوحة المفاتيح |"
+    },
+    "bf1ebe3e4545": {
+      "source": "#### HTML Attributes {#html-attributes-1}",
+      "translation": "#### سمات HTML {#html-attributes-1}"
+    },
+    "fa184450eca8": {
+      "source": "| Attribute          | Value                    | Purpose                              |\n| ------------------ | ------------------------ | ------------------------------------ |\n| `role`             | `tablist`                | Identifies the element as a tab list |\n| `aria-orientation` | `horizontal \\| vertical` | Indicates tab list orientation       |\n| `data-orientation` | `horizontal \\| vertical` | Indicates tab list orientation       |",
+      "translation": "| السمة | القيمة | الغرض |\n| ------------------ | ------------------------ | ------------------------------------ |\n| `role` | `tablist` | تحدد العنصر كقائمة علامات تبويب |\n| `aria-orientation` | `horizontal \\| vertical` | تشير إلى اتجاه قائمة علامات التبويب |\n| `data-orientation` | `horizontal \\| vertical` | تشير إلى اتجاه قائمة علامات التبويب |"
+    },
+    "7994e4700a81": {
+      "source": "### Tabs.Trigger {#tabstrigger}",
+      "translation": "### Tabs.Trigger {#tabstrigger}"
+    },
+    "4602497125e6": {
+      "source": "Extends all `Button` component props including polymorphic rendering via the\n`as` prop.",
+      "translation": "يرث جميع خصائص مكوّن `Button` بما في ذلك العرض متعدد الأشكال عبر\nالخاصية `as`."
+    },
+    "a40e32885069": {
+      "source": "#### Props {#props-2}",
+      "translation": "#### الخصائص (Props) {#props-2}"
+    },
+    "c35e2ac4687c": {
+      "source": "| Name               | Type                                                                      | Default     | Description                                             |\n| ------------------ | ------------------------------------------------------------------------- | ----------- | ------------------------------------------------------- |\n| `value`            | `string`                                                                  | —           | Unique identifier for this tab                          |\n| `children?`        | `React.ReactNode \\| ((state: TabsTriggerRenderProps) => React.ReactNode)` | `undefined` | Trigger content or render-prop function                 |\n| `as?`              | `React.ElementType`                                                       | `'button'`  | Element type to render                                  |\n| `disabled?`        | `boolean`                                                                 | `false`     | Disables trigger selection and interaction              |\n| `autoFocus?`       | `boolean`                                                                 | `false`     | Focuses trigger on mount                                |\n| `isLoading?`       | `boolean`                                                                 | `false`     | Inherited from `Button`; exposes loading semantics      |\n| `isPressed?`       | `boolean`                                                                 | `undefined` | Inherited from `Button`; enables toggle-button behavior |\n| `onPressedChange?` | `(pressed: boolean) => void`                                              | `undefined` | Inherited callback for toggle state changes             |\n| `...props`         | `Button` HTML/button props + `as` element props                           | —           | Forwards supported attributes/events to the trigger     |",
+      "translation": "| الاسم | النوع | القيمة الافتراضية | الوصف |\n| ------------------ | ------------------------------------------------------------------------- | ----------- | ------------------------------------------------------- |\n| `value` | `string` | — | معرّف فريد لعلامة التبويب هذه |\n| `children?` | `React.ReactNode \\| ((state: TabsTriggerRenderProps) => React.ReactNode)` | `undefined` | محتوى أداة التشغيل أو دالة render-prop |\n| `as?` | `React.ElementType` | `'button'` | نوع العنصر المراد عرضه |\n| `disabled?` | `boolean` | `false` | يعطّل اختيار أداة التشغيل والتفاعل معها |\n| `autoFocus?` | `boolean` | `false` | يركّز على أداة التشغيل عند التثبيت |\n| `isLoading?` | `boolean` | `false` | موروثة من `Button`؛ تكشف دلالات التحميل |\n| `isPressed?` | `boolean` | `undefined` | موروثة من `Button`؛ تُفعّل سلوك زر التبديل |\n| `onPressedChange?` | `(pressed: boolean) => void` | `undefined` | دالة رد نداء موروثة لتغييرات حالة التبديل |\n| `...props` | خصائص HTML/button لـ `Button` + خصائص عنصر `as` | — | تمرّر السمات/الأحداث المدعومة إلى أداة التشغيل |"
+    },
+    "7fdb3284c2f9": {
+      "source": "#### TabsTriggerRenderProps {#tabstriggerrenderprops}",
+      "translation": "#### TabsTriggerRenderProps {#tabstriggerrenderprops}"
+    },
+    "1b888f8691cc": {
+      "source": "| Property      | Type          | Description                                  |\n| ------------- | ------------- | -------------------------------------------- |\n| `isSelected`  | `boolean`     | Whether this tab is currently selected       |\n| `select`      | `() => void`  | Function to select this tab programmatically |\n| `disabled`    | `boolean`     | Whether this tab is disabled                 |\n| `isFocused`   | `boolean`     | Whether this tab is currently focused        |\n| `orientation` | `Orientation` | The tab's orientation                        |",
+      "translation": "| الخاصية | النوع | الوصف |\n| ------------- | ------------- | -------------------------------------------- |\n| `isSelected` | `boolean` | ما إذا كانت علامة التبويب هذه مختارة حاليًا |\n| `select` | `() => void` | دالة لاختيار علامة التبويب هذه برمجيًا |\n| `disabled` | `boolean` | ما إذا كانت علامة التبويب هذه معطّلة |\n| `isFocused` | `boolean` | ما إذا كانت علامة التبويب هذه عليها التركيز حاليًا |\n| `orientation` | `Orientation` | اتجاه علامة التبويب |"
+    },
+    "b19551478c1e": {
+      "source": "#### Events {#events-2}",
+      "translation": "#### الأحداث {#events-2}"
+    },
+    "233c1e69afb5": {
+      "source": "| Name       | Parameters                                   | Description | When Triggered                           |\n| ---------- | -------------------------------------------- | ----------- | ---------------------------------------- |\n| `onClick?` | `event: React.MouseEvent<HTMLButtonElement>` | Tab clicked | User clicks the tab trigger              |\n| `onFocus?` | `event: React.FocusEvent<HTMLButtonElement>` | Tab focused | Tab receives focus via keyboard or mouse |\n| `onBlur?`  | `event: React.FocusEvent<HTMLButtonElement>` | Tab blurred | Tab loses focus                          |",
+      "translation": "| الاسم | المعاملات | الوصف | وقت الإطلاق |\n| ---------- | -------------------------------------------- | ----------- | ---------------------------------------- |\n| `onClick?` | `event: React.MouseEvent<HTMLButtonElement>` | النقر على علامة التبويب | عندما ينقر المستخدم على أداة تشغيل علامة التبويب |\n| `onFocus?` | `event: React.FocusEvent<HTMLButtonElement>` | التركيز على علامة التبويب | عندما تتلقى علامة التبويب التركيز عبر لوحة المفاتيح أو الفأرة |\n| `onBlur?` | `event: React.FocusEvent<HTMLButtonElement>` | فقدان علامة التبويب للتركيز | عندما تفقد علامة التبويب التركيز |"
+    },
+    "315ce313198f": {
+      "source": "#### HTML Attributes {#html-attributes-2}",
+      "translation": "#### سمات HTML {#html-attributes-2}"
+    },
+    "2314bf78cd1d": {
+      "source": "| Attribute          | Value                          | Purpose                                                        |\n| ------------------ | ------------------------------ | -------------------------------------------------------------- |\n| `id`               | `\\${baseId}-trigger-\\${value}` | Stable trigger id used by panel relationship                   |\n| `role`             | `tab`                          | Identifies the element as a tab                                |\n| `aria-selected`    | `true \\| false`                | Indicates whether this tab is selected                         |\n| `aria-controls`    | `\\${baseId}-panel-\\${value}`   | References controlled tab panel                                |\n| `tabIndex`         | `0 \\| -1`                      | Implements roving tabindex behavior                            |\n| `disabled`         | `boolean`                      | Native disabled attribute when rendered as `button`            |\n| `aria-disabled`    | `true` (conditional)           | Added by `Button` when disabled and rendered as non-`button`   |\n| `data-state`       | `active \\| inactive`           | Exposes selected state                                         |\n| `data-orientation` | `horizontal \\| vertical`       | Exposes current orientation                                    |\n| `data-value`       | `string`                       | Stores trigger value for keyboard navigation                   |\n| `data-disabled`    | `'' \\| undefined`              | Inherited from `Button` when disabled                          |\n| `data-loading`     | `'' \\| undefined`              | Inherited from `Button` when `isLoading` is true               |\n| `data-pressed`     | `'' \\| undefined`              | Inherited from `Button` when toggle mode is active and pressed |\n| `data-autofocus`   | `'' \\| undefined`              | Inherited from `Button` when `autoFocus` is true               |",
+      "translation": "| السمة | القيمة | الغرض |\n| ------------------ | ------------------------------ | -------------------------------------------------------------- |\n| `id` | `\\${baseId}-trigger-\\${value}` | معرّف ثابت لأداة التشغيل تستخدمه علاقة اللوحة |\n| `role` | `tab` | تحدد العنصر كعلامة تبويب |\n| `aria-selected` | `true \\| false` | تشير إلى ما إذا كانت علامة التبويب هذه مختارة |\n| `aria-controls` | `\\${baseId}-panel-\\${value}` | تشير إلى لوحة علامة التبويب المتحكَّم بها |\n| `tabIndex` | `0 \\| -1` | تُطبّق سلوك tabindex المتنقل (roving) |\n| `disabled` | `boolean` | سمة التعطيل الأصلية عند العرض كـ `button` |\n| `aria-disabled` | `true` (شرطية) | يضيفها `Button` عند التعطيل والعرض كعنصر غير `button` |\n| `data-state` | `active \\| inactive` | تكشف حالة الاختيار |\n| `data-orientation` | `horizontal \\| vertical` | تكشف الاتجاه الحالي |\n| `data-value` | `string` | تخزّن قيمة أداة التشغيل للتنقل بلوحة المفاتيح |\n| `data-disabled` | `'' \\| undefined` | موروثة من `Button` عند التعطيل |\n| `data-loading` | `'' \\| undefined` | موروثة من `Button` عندما تكون `isLoading` بقيمة true |\n| `data-pressed` | `'' \\| undefined` | موروثة من `Button` عندما يكون وضع التبديل نشطًا ومضغوطًا |\n| `data-autofocus` | `'' \\| undefined` | موروثة من `Button` عندما تكون `autoFocus` بقيمة true |"
+    },
+    "f77e5cb74b5c": {
+      "source": "### Tabs.Content {#tabscontent}",
+      "translation": "### Tabs.Content {#tabscontent}"
+    },
+    "9a92ba336c8e": {
+      "source": "#### Props {#props-3}",
+      "translation": "#### الخصائص (Props) {#props-3}"
+    },
+    "03ab29e61ec6": {
+      "source": "| Name          | Type                                                | Default | Description                                 |\n| ------------- | --------------------------------------------------- | ------- | ------------------------------------------- |\n| `value`       | `string`                                            | —       | Unique identifier matching a `Tabs.Trigger` |\n| `forceMount?` | `boolean`                                           | `false` | Keeps panel mounted even when inactive      |\n| `as?`         | `React.ElementType`                                 | `'div'` | Element type to render                      |\n| `...props`    | `ComponentPropsWithRef<'div'>` + `as` element props | —       | Forwards supported HTML attributes/events   |",
+      "translation": "| الاسم | النوع | القيمة الافتراضية | الوصف |\n| ------------- | --------------------------------------------------- | ------- | ------------------------------------------- |\n| `value` | `string` | — | معرّف فريد يطابق `Tabs.Trigger` |\n| `forceMount?` | `boolean` | `false` | يُبقي اللوحة مثبّتة حتى عندما تكون غير نشطة |\n| `as?` | `React.ElementType` | `'div'` | نوع العنصر المراد عرضه |\n| `...props` | `ComponentPropsWithRef<'div'>` + خصائص عنصر `as` | — | تمرّر سمات/أحداث HTML المدعومة |"
+    },
+    "baf96a851998": {
+      "source": "#### Events {#events-3}",
+      "translation": "#### الأحداث {#events-3}"
+    },
+    "84a8efff627a": {
+      "source": "No component-specific events are defined. Standard forwarded DOM events can be\npassed via `...props`.",
+      "translation": "لا توجد أحداث خاصة بالمكوّن. ويمكن تمرير أحداث DOM القياسية\nعبر `...props`."
+    },
+    "73dfd3b2100c": {
+      "source": "#### HTML Attributes {#html-attributes-3}",
+      "translation": "#### سمات HTML {#html-attributes-3}"
+    },
+    "d578a4aa689f": {
+      "source": "| Attribute          | Value                          | Purpose                                         |\n| ------------------ | ------------------------------ | ----------------------------------------------- |\n| `id`               | `\\${baseId}-panel-\\${value}`   | Stable panel id for trigger relationship        |\n| `role`             | `tabpanel`                     | Identifies the element as a tab panel           |\n| `aria-labelledby`  | `\\${baseId}-trigger-\\${value}` | References controlling trigger                  |\n| `tabIndex`         | `0`                            | Makes rendered panel programmatically focusable |\n| `hidden`           | `true \\| false`                | Marks mounted but inactive panel as hidden      |\n| `data-state`       | `active \\| inactive`           | Exposes panel active state                      |\n| `data-orientation` | `horizontal \\| vertical`       | Exposes current orientation                     |",
+      "translation": "| السمة | القيمة | الغرض |\n| ------------------ | ------------------------------ | ----------------------------------------------- |\n| `id` | `\\${baseId}-panel-\\${value}` | معرّف ثابت للوحة لعلاقة أداة التشغيل |\n| `role` | `tabpanel` | تحدد العنصر كلوحة علامة تبويب |\n| `aria-labelledby` | `\\${baseId}-trigger-\\${value}` | تشير إلى أداة التشغيل المتحكّمة |\n| `tabIndex` | `0` | تجعل اللوحة المعروضة قابلة للتركيز برمجيًا |\n| `hidden` | `true \\| false` | تميّز اللوحة المثبّتة غير النشطة كمخفية |\n| `data-state` | `active \\| inactive` | تكشف حالة نشاط اللوحة |\n| `data-orientation` | `horizontal \\| vertical` | تكشف الاتجاه الحالي |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## تفاعلات لوحة المفاتيح {#keyboard-interactions}"
+    },
+    "d685b84c1a77": {
+      "source": "| Key                | Action                            | Context         | Notes                                                                |\n| ------------------ | --------------------------------- | --------------- | -------------------------------------------------------------------- |\n| `Tab`              | Moves focus in document tab order | Global          | Browser-native behavior; not intercepted by `Tabs`                   |\n| `ArrowRight`       | Focuses next enabled tab          | Horizontal list | Uses `dir`; wraps when end is reached; skips disabled tabs           |\n| `ArrowLeft`        | Focuses previous enabled tab      | Horizontal list | Uses `dir`; wraps when start is reached; skips disabled tabs         |\n| `ArrowDown`        | Focuses next enabled tab          | Vertical list   | Wraps when end is reached; skips disabled tabs                       |\n| `ArrowUp`          | Focuses previous enabled tab      | Vertical list   | Wraps when start is reached; skips disabled tabs                     |\n| `Home`             | Focuses first enabled tab         | List focused    | Selects it in `automatic` mode                                       |\n| `End`              | Focuses last enabled tab          | List focused    | Selects it in `automatic` mode                                       |\n| `Enter` or `Space` | Activates focused trigger         | Trigger focused | Commits the focused tab in manual mode; ignored on disabled triggers |",
+      "translation": "| المفتاح | الإجراء | السياق | ملاحظات |\n| ------------------ | --------------------------------- | --------------- | -------------------------------------------------------------------- |\n| `Tab` | ينقل التركيز وفق ترتيب Tab في المستند | عام | سلوك أصلي للمتصفح؛ ولا يعترضه `Tabs` |\n| `ArrowRight` | يركّز على علامة التبويب المفعّلة التالية | قائمة أفقية | يستخدم `dir`؛ ويلتف عند الوصول إلى النهاية؛ ويتخطى علامات التبويب المعطّلة |\n| `ArrowLeft` | يركّز على علامة التبويب المفعّلة السابقة | قائمة أفقية | يستخدم `dir`؛ ويلتف عند الوصول إلى البداية؛ ويتخطى علامات التبويب المعطّلة |\n| `ArrowDown` | يركّز على علامة التبويب المفعّلة التالية | قائمة عمودية | يلتف عند الوصول إلى النهاية؛ ويتخطى علامات التبويب المعطّلة |\n| `ArrowUp` | يركّز على علامة التبويب المفعّلة السابقة | قائمة عمودية | يلتف عند الوصول إلى البداية؛ ويتخطى علامات التبويب المعطّلة |\n| `Home` | يركّز على أول علامة تبويب مفعّلة | القائمة عليها التركيز | يختارها في الوضع `automatic` |\n| `End` | يركّز على آخر علامة تبويب مفعّلة | القائمة عليها التركيز | يختارها في الوضع `automatic` |\n| `Enter` أو `Space` | يفعّل أداة التشغيل التي عليها التركيز | أداة التشغيل عليها التركيز | يعتمد علامة التبويب التي عليها التركيز في الوضع اليدوي؛ ويُتجاهل على أدوات التشغيل المعطّلة |"
+    },
+    "1dc9c9d739d6": {
+      "source": "**Note:** In `automatic` mode, arrow/home/end navigation both focuses and\nselects. In `manual` mode, those keys only move focus; use `Enter` or `Space` to\ncommit selection after moving focus.",
+      "translation": "**ملاحظة:** في الوضع `automatic`، يؤدي التنقل بالأسهم/Home/End إلى التركيز\nوالاختيار معًا. أما في الوضع `manual`، فتنقل هذه المفاتيح التركيز فقط؛ استخدم `Enter` أو `Space`\nلاعتماد الاختيار بعد نقل التركيز."
+    }
+  }
+}

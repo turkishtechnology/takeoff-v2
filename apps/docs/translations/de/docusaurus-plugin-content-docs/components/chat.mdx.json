@@ -1,0 +1,133 @@
+{
+  "source": "docs/components/chat.mdx",
+  "segments": {
+    "2ced57f12591": {
+      "source": "Chat",
+      "translation": "Chat"
+    },
+    "9aa8721a2d41": {
+      "source": "Messaging between people — a conversation log with delivery and read receipts, editing and deleting within a time window, replies, file attachments, and an optional conversation list. Fits a Drawer, a Card or any region of a page.",
+      "translation": "Nachrichtenaustausch zwischen Personen – ein Gesprächsverlauf mit Zustell- und Lesebestätigungen, Bearbeiten und Löschen innerhalb eines Zeitfensters, Antworten, Dateianhängen und einer optionalen Konversationsliste. Passt in einen Drawer, eine Card oder einen beliebigen Bereich einer Seite."
+    },
+    "9d4e5fbae4da": {
+      "source": "# Chat {#chat}",
+      "translation": "# Chat {#chat}"
+    },
+    "755fd002e2ac": {
+      "source": "`Chat` is a messaging surface between people: a conversation log, delivery and\nread receipts, editing and deleting a message within a time window, replies,\nfile attachments, and an optional conversation list. It is controlled — your app\nowns the messages and talks to the server; the component shows them and reports\nwhat the user does. It fills its container, so the same anatomy works inside a\n`Drawer`, a `Card`, or any sized region of a page.",
+      "translation": "`Chat` ist eine Oberfläche für den Nachrichtenaustausch zwischen Personen: ein Gesprächsverlauf, Zustell- und\nLesebestätigungen, Bearbeiten und Löschen einer Nachricht innerhalb eines Zeitfensters, Antworten,\nDateianhänge und eine optionale Konversationsliste. Er ist kontrolliert – Ihre App\nbesitzt die Nachrichten und kommuniziert mit dem Server; die Komponente zeigt sie an und meldet,\nwas der Benutzer tut. Er füllt seinen Container aus, sodass derselbe Aufbau in einem\n`Drawer`, einer `Card` oder einem beliebigen Bereich einer Seite mit fester Größe funktioniert."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "dd28aa1b63a1": {
+      "source": "`Chat.ConversationList` and `Chat.Thread` are only needed for the split layout;\na single conversation uses the thread parts directly under `Chat`.",
+      "translation": "`Chat.ConversationList` und `Chat.Thread` werden nur für das geteilte Layout benötigt;\nbei einer einzelnen Konversation werden die Thread-Teile direkt unter `Chat` verwendet."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "45f6b2fd08ec": {
+      "source": "Send a message to watch it go from _sending_ (clock) to _sent_ (one tick),\n_delivered_ (two ticks) and _read_ (two coloured ticks). Hover one of your\nmessages for **Edit** and **Delete**, or press <kbd>↑</kbd> in the empty field\nto edit your last message. Edits stay open for 15 minutes and deletes for an\nhour. Any message can be answered with **Reply**.",
+      "translation": "Senden Sie eine Nachricht und beobachten Sie, wie sie von _wird gesendet_ (Uhr) zu _gesendet_ (ein Haken),\n_zugestellt_ (zwei Haken) und _gelesen_ (zwei farbige Haken) wechselt. Fahren Sie mit der Maus über eine Ihrer\nNachrichten für **Bearbeiten** und **Löschen**, oder drücken Sie <kbd>↑</kbd> im leeren Feld,\num Ihre letzte Nachricht zu bearbeiten. Bearbeiten ist 15 Minuten lang möglich, Löschen eine\nStunde lang. Auf jede Nachricht kann mit **Antworten** geantwortet werden."
+    },
+    "be98ad6466f2": {
+      "source": "## Data model {#data-model}",
+      "translation": "## Datenmodell {#data-model}"
+    },
+    "608771688643": {
+      "source": "A message is a plain object; update it immutably when the server answers.",
+      "translation": "Eine Nachricht ist ein einfaches Objekt; aktualisieren Sie es immutabel, wenn der Server antwortet."
+    },
+    "a4dfd04f531d": {
+      "source": "| You want to…                         | Do this                                                                                                                                                                                                                                           |\n| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Send a message                       | Handle `onSend(text)`: append it with `status: 'sending'`, then move it to `sent` / `delivered` / `read` as the server reports.                                                                                                                   |\n| Show whether the other side read it  | Set the `status` of the user's own messages. `read` draws the coloured double tick.                                                                                                                                                               |\n| Mark incoming messages read          | Handle `onRead(messages)`. It fires once per message when an unread incoming message is on screen while the page is visible. Tell the server, then set their `status` to `read`. It needs `IntersectionObserver`; without it nothing is reported. |\n| Let users edit or delete for a while | Pass `onEdit` / `onDelete` and `editWindow` / `deleteWindow` in milliseconds. The actions disappear when the window closes, and an edit in progress ends with it. Enforce the same limit on the server.                                           |\n| Let users take back a delete         | Deleted messages offer Undo for `undoWindow` (5 seconds by default) and `onDelete` runs only after it, or when the chat unmounts. Pass `undoWindow={0}` to delete at once.                                                                        |\n| Let users send files                 | Set `allowAttachments` on `Chat.Composer`. `onSend(text, attachments)` gets the files; put them on the message and update each one's `status` / `progress`, then its `url`, as it uploads.                                                        |\n| Let users answer a message           | Reply is on by default. `onSend` gets the answered message as `details.replyTo`; store `{ id, senderId, text }` of it on the new message's `replyTo`.                                                                                             |\n| Pin messages                         | Pass `pinnedIds` and `onPinChange`, and place `Chat.Pinned` under the header.                                                                                                                                                                     |\n| Show who is typing                   | Pass `typing` with the participant ids.                                                                                                                                                                                                           |\n| Load history                         | Set `hasOlder` and handle `onLoadOlder`; prepend the older messages. The reader stays on the same message.                                                                                                                                        |",
+      "translation": "| Sie möchten …                        | So geht's                                                                                                                                                                                                                                         |\n| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Eine Nachricht senden                | Behandeln Sie `onSend(text)`: Hängen Sie sie mit `status: 'sending'` an und setzen Sie sie dann auf `sent` / `delivered` / `read`, sobald der Server dies meldet. |\n| Anzeigen, ob die Gegenseite sie gelesen hat | Setzen Sie den `status` der eigenen Nachrichten des Benutzers. `read` zeichnet den farbigen Doppelhaken. |\n| Eingehende Nachrichten als gelesen markieren | Behandeln Sie `onRead(messages)`. Es wird einmal pro Nachricht ausgelöst, wenn eine ungelesene eingehende Nachricht auf dem Bildschirm ist, während die Seite sichtbar ist. Informieren Sie den Server und setzen Sie dann ihren `status` auf `read`. Es benötigt `IntersectionObserver`; ohne diesen wird nichts gemeldet. |\n| Bearbeiten oder Löschen für eine gewisse Zeit erlauben | Übergeben Sie `onEdit` / `onDelete` und `editWindow` / `deleteWindow` in Millisekunden. Die Aktionen verschwinden, wenn das Zeitfenster endet, und eine laufende Bearbeitung endet mit ihm. Setzen Sie dasselbe Limit auf dem Server durch. |\n| Löschen rückgängig machen lassen     | Gelöschte Nachrichten bieten für `undoWindow` (standardmäßig 5 Sekunden) Rückgängig an, und `onDelete` läuft erst danach oder wenn der Chat ausgehängt wird. Übergeben Sie `undoWindow={0}`, um sofort zu löschen. |\n| Dateien senden lassen                | Setzen Sie `allowAttachments` an `Chat.Composer`. `onSend(text, attachments)` erhält die Dateien; hängen Sie sie an die Nachricht an und aktualisieren Sie während des Uploads `status` / `progress` jeder Datei und anschließend ihre `url`. |\n| Auf eine Nachricht antworten lassen  | Antworten ist standardmäßig aktiviert. `onSend` erhält die beantwortete Nachricht als `details.replyTo`; speichern Sie deren `{ id, senderId, text }` im `replyTo` der neuen Nachricht. |\n| Nachrichten anheften                 | Übergeben Sie `pinnedIds` und `onPinChange` und platzieren Sie `Chat.Pinned` unter dem Header. |\n| Anzeigen, wer gerade tippt           | Übergeben Sie `typing` mit den IDs der Teilnehmenden. |\n| Verlauf laden                        | Setzen Sie `hasOlder` und behandeln Sie `onLoadOlder`; stellen Sie die älteren Nachrichten voran. Die lesende Person bleibt bei derselben Nachricht. |"
+    },
+    "11627059f8d8": {
+      "source": "## Conversation list {#conversation-list}",
+      "translation": "## Konversationsliste {#conversation-list}"
+    },
+    "3c5b53636965": {
+      "source": "With a `Chat.ConversationList` the chat shows the list beside the thread. When\nthe chat is narrower than 640px — a drawer, a phone — it shows one pane at a\ntime: the list until a conversation is opened, then the thread with a back\nbutton in its header. Drive the open conversation with `conversationId` and\n`onConversationChange`, and swap `messages` with it.",
+      "translation": "Mit einer `Chat.ConversationList` zeigt der Chat die Liste neben dem Thread an. Wenn\nder Chat schmaler als 640px ist – ein Drawer, ein Smartphone –, zeigt er jeweils einen Bereich\nan: die Liste, bis eine Konversation geöffnet wird, dann den Thread mit einem Zurück-Button\nim Header. Steuern Sie die geöffnete Konversation mit `conversationId` und\n`onConversationChange`, und tauschen Sie `messages` entsprechend aus."
+    },
+    "a582467bc6e0": {
+      "source": "## In a Drawer {#in-a-drawer}",
+      "translation": "## In einem Drawer {#in-a-drawer}"
+    },
+    "5ea2c9b91340": {
+      "source": "`Chat` takes the height of its container, so a `Drawer.Body` without padding is\nenough. Escape leaves message editing without closing the drawer.",
+      "translation": "`Chat` übernimmt die Höhe seines Containers, daher genügt ein `Drawer.Body` ohne Innenabstand.\nEscape beendet die Bearbeitung einer Nachricht, ohne den Drawer zu schließen."
+    },
+    "654a608d843c": {
+      "source": "## Group chat {#group-chat}",
+      "translation": "## Gruppenchat {#group-chat}"
+    },
+    "6b6df64c3e9b": {
+      "source": "With more than one other participant, incoming messages show their author's name\nand avatar. Consecutive messages from one person within five minutes are\ngrouped.",
+      "translation": "Bei mehr als einer anderen teilnehmenden Person zeigen eingehende Nachrichten den Namen\nund Avatar ihres Autors. Aufeinanderfolgende Nachrichten einer Person innerhalb von fünf Minuten werden\ngruppiert."
+    },
+    "8446d2e9e1b6": {
+      "source": "## Replies {#replies}",
+      "translation": "## Antworten {#replies}"
+    },
+    "f11458e4bcfd": {
+      "source": "**Reply** is in every message's menu while `onSend` is set\n(`allowReplies={false}` turns it off). The composer then shows the message being\nanswered above the field, with a button (or <kbd>Esc</kbd>) to stop.\n`onSend(text, attachments, { replyTo })` hands it over; put a reference to it on\nthe new message's `replyTo`.",
+      "translation": "**Antworten** steht im Menü jeder Nachricht, solange `onSend` gesetzt ist\n(`allowReplies={false}` deaktiviert es). Der Composer zeigt dann die beantwortete Nachricht\nüber dem Feld an, mit einem Button (oder <kbd>Esc</kbd>) zum Abbrechen.\n`onSend(text, attachments, { replyTo })` übergibt sie; legen Sie einen Verweis darauf im\n`replyTo` der neuen Nachricht ab."
+    },
+    "f22ccc3afbfe": {
+      "source": "A reply quotes the original at the top of its bubble. While the original is in\n`messages`, the quote shows it as it is now — edited or deleted — and pressing\nthe quote scrolls to it and highlights it for a moment. When it is not loaded,\nthe quote falls back to the `senderId` and `text` stored on `replyTo`.",
+      "translation": "Eine Antwort zitiert das Original oben in ihrer Sprechblase. Solange das Original in\n`messages` ist, zeigt das Zitat es im aktuellen Zustand – bearbeitet oder gelöscht –, und ein Klick auf\ndas Zitat scrollt dorthin und hebt es kurz hervor. Ist es nicht geladen,\nverwendet das Zitat ersatzweise die in `replyTo` gespeicherten Werte `senderId` und `text`."
+    },
+    "11965c8e09ea": {
+      "source": "## Attachments {#attachments}",
+      "translation": "## Anhänge {#attachments}"
+    },
+    "c33f8871bdff": {
+      "source": "`allowAttachments` on `Chat.Composer` adds an attach button and takes files\ndropped on the composer or pasted into it. They wait above the field, each with\na remove button, and go to `onSend` with the text — or on their own. `accept`,\n`maxFileSize` and `maxFileCount` limit what the composer takes; `onFilesReject`\nreports what it turned down, so you can tell the user.",
+      "translation": "`allowAttachments` an `Chat.Composer` fügt einen Anhängen-Button hinzu und nimmt Dateien an,\ndie auf den Composer gezogen oder in ihn eingefügt werden. Sie warten über dem Feld, jede mit\neinem Entfernen-Button, und gehen zusammen mit dem Text an `onSend` – oder allein. `accept`,\n`maxFileSize` und `maxFileCount` begrenzen, was der Composer annimmt; `onFilesReject`\nmeldet, was er abgelehnt hat, damit Sie den Benutzer informieren können."
+    },
+    "b68a4e596abe": {
+      "source": "A file is a `ChatAttachment`, the same entry\n[Upload](/docs/components/upload#the-value) uses. On a message, uploaded images\nshow as previews and other files as rows with a download button. A file that is\nstill uploading shows its progress, and a failed one says so. Here the upload is\nsimulated.",
+      "translation": "Eine Datei ist ein `ChatAttachment`, derselbe Eintrag, den\n[Upload](/docs/components/upload#the-value) verwendet. In einer Nachricht werden hochgeladene Bilder\nals Vorschau und andere Dateien als Zeilen mit Download-Button angezeigt. Eine Datei, die\nnoch hochgeladen wird, zeigt ihren Fortschritt, und eine fehlgeschlagene weist darauf hin. Hier wird der Upload\nsimuliert."
+    },
+    "2aa078b4d60c": {
+      "source": "## Message actions {#message-actions}",
+      "translation": "## Nachrichtenaktionen {#message-actions}"
+    },
+    "08eb6d4bb579": {
+      "source": "A message's menu lists what applies to it, in this order:",
+      "translation": "Das Menü einer Nachricht listet in dieser Reihenfolge auf, was für sie gilt:"
+    },
+    "6b92f5426ce7": {
+      "source": "- **Reply** — on by default while `onSend` is set; `allowReplies={false}` turns\n  it off.\n- **Copy** — on by default for messages with text; `allowCopy={false}` turns it\n  off.\n- **Pin** / **Unpin** — set `pinnedIds` and `onPinChange`. `Chat.Pinned` shows\n  the pinned messages in a bar: pressing it scrolls to the one shown and moves\n  on to the one pinned before it.\n- **Edit** and **Delete** — on the user's own messages, with `onEdit` /\n  `onDelete`, while their windows are open.",
+      "translation": "- **Antworten** – standardmäßig aktiviert, solange `onSend` gesetzt ist; `allowReplies={false}` deaktiviert\n  es.\n- **Kopieren** – standardmäßig aktiviert für Nachrichten mit Text; `allowCopy={false}` deaktiviert\n  es.\n- **Anheften** / **Lösen** – setzen Sie `pinnedIds` und `onPinChange`. `Chat.Pinned` zeigt\n  die angehefteten Nachrichten in einer Leiste: Ein Klick darauf scrollt zur angezeigten Nachricht und wechselt\n  zu der davor angehefteten.\n- **Bearbeiten** und **Löschen** – bei den eigenen Nachrichten des Benutzers, mit `onEdit` /\n  `onDelete`, solange ihre Zeitfenster offen sind."
+    },
+    "3cc1d51f661b": {
+      "source": "Compose `Chat.MessageActions` inside `Chat.Message` to add your own items after\nthem — here **Create task**. The edit and delete windows are 30 seconds, so\nthose two disappear shortly after a message is sent.",
+      "translation": "Setzen Sie `Chat.MessageActions` in `Chat.Message` ein, um danach eigene Einträge hinzuzufügen\n– hier **Aufgabe erstellen**. Die Zeitfenster für Bearbeiten und Löschen betragen 30 Sekunden, daher\nverschwinden diese beiden kurz nach dem Senden einer Nachricht."
+    },
+    "11e42884ccf8": {
+      "source": "## Localization {#localization}",
+      "translation": "## Lokalisierung {#localization}"
+    },
+    "037ec1a12977": {
+      "source": "Every visible string and accessible name comes from `labels`; `locale` formats\ntimes and dates. `{names}`, `{name}` and `{count}` are placeholders. Set them\nonce for the whole app through `TakeoffSparProvider`'s\n`components.Chat.defaultProps.labels`.",
+      "translation": "Jeder sichtbare Text und jeder barrierefreie Name stammt aus `labels`; `locale` formatiert\nUhrzeiten und Daten. `{names}`, `{name}` und `{count}` sind Platzhalter. Legen Sie sie\neinmal für die gesamte App über\n`components.Chat.defaultProps.labels` von `TakeoffSparProvider` fest."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "e7bac376afb2": {
+      "source": "- The log is a `role=\"log\"` region, so screen readers announce new messages. It\n  is focusable for keyboard scrolling.\n- Delivery status icons carry a text alternative (\"Sent\", \"Read\", …).\n- <kbd>Enter</kbd> sends, <kbd>Shift</kbd>+<kbd>Enter</kbd> adds a line, and\n  <kbd>Enter</kbd> during an IME composition does not send.\n- <kbd>↑</kbd> in an empty field edits your last editable message;\n  <kbd>Esc</kbd> leaves editing. While editing, the field is named \"Editing\n  message\".\n- The message menu button sits next to the top of the bubble and appears on\n  hover and keyboard focus. A right click on the bubble opens the same menu\n  (unless text in it is selected, so it can still be copied), and on touch\n  screens a long press opens it.\n- **Copy** confirms with a \"Copied\" note under the message, which a polite\n  status region also reads out.\n- The pinned bar is a button named after the pinned message (\"Pinned message · 2\n  of 3 …\"); a pinned message's meta line carries a pin with the text \"Pinned\n  message\".\n- A quote is read as \"In reply to\" its author and text; when the original is\n  loaded it is a button that scrolls to it. While answering, the field is named\n  \"Replying to\" the author, and <kbd>Esc</kbd> stops answering.\n- The attach button is named \"Attach files\", and the files waiting to be sent\n  are a group named \"Files to send\", each with a remove button named after the\n  file (\"Remove report.pdf\"). Files can also be dropped on the composer or\n  pasted into the field.\n- After Delete, focus moves to the message's Undo button; once the undo window\n  ends, it moves on to the composer.",
+      "translation": "- Der Verlauf ist eine `role=\"log\"`-Region, sodass Screenreader neue Nachrichten ansagen. Er\n  ist fokussierbar, um per Tastatur zu scrollen.\n- Zustellstatus-Icons tragen eine Textalternative (\"Sent\", \"Read\", …).\n- <kbd>Enter</kbd> sendet, <kbd>Shift</kbd>+<kbd>Enter</kbd> fügt eine Zeile hinzu, und\n  <kbd>Enter</kbd> während einer IME-Eingabe sendet nicht.\n- <kbd>↑</kbd> in einem leeren Feld bearbeitet Ihre letzte bearbeitbare Nachricht;\n  <kbd>Esc</kbd> beendet die Bearbeitung. Während der Bearbeitung heißt das Feld \"Editing\n  message\".\n- Der Menü-Button einer Nachricht sitzt neben der Oberkante der Sprechblase und erscheint bei\n  Hover und Tastaturfokus. Ein Rechtsklick auf die Sprechblase öffnet dasselbe Menü\n  (außer wenn darin Text markiert ist, damit er weiterhin kopiert werden kann), und auf Touchscreens\n  öffnet es ein langes Drücken.\n- **Kopieren** bestätigt mit einem Hinweis \"Copied\" unter der Nachricht, den auch eine höfliche\n  Status-Region vorliest.\n- Die Leiste für angeheftete Nachrichten ist ein Button, der nach der angehefteten Nachricht benannt ist (\"Pinned message · 2\n  of 3 …\"); die Metazeile einer angehefteten Nachricht trägt eine Pinnadel mit dem Text \"Pinned\n  message\".\n- Ein Zitat wird als \"In reply to\" mit Autor und Text vorgelesen; wenn das Original\n  geladen ist, ist es ein Button, der dorthin scrollt. Beim Antworten heißt das Feld\n  \"Replying to\" plus Autor, und <kbd>Esc</kbd> bricht das Antworten ab.\n- Der Anhängen-Button heißt \"Attach files\", und die zum Senden bereitliegenden Dateien\n  bilden eine Gruppe namens \"Files to send\", jede mit einem Entfernen-Button, der nach der\n  Datei benannt ist (\"Remove report.pdf\"). Dateien können auch auf den Composer gezogen oder\n  in das Feld eingefügt werden.\n- Nach dem Löschen wechselt der Fokus auf den Rückgängig-Button der Nachricht; sobald das Zeitfenster\n  für Rückgängig endet, wechselt er weiter zum Composer."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

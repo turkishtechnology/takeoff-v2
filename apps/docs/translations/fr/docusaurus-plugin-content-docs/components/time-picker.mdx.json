@@ -1,0 +1,133 @@
+{
+  "source": "docs/components/time-picker.mdx",
+  "segments": {
+    "3d30051e7343": {
+      "source": "TimePicker",
+      "translation": "TimePicker"
+    },
+    "98fe30059671": {
+      "source": "An inline panel for picking a time of day, as spinning unit columns or as a dial with two number fields. Full keyboard control, step and bound support, and a composable header and footer.",
+      "translation": "Un panneau en ligne pour choisir une heure de la journée, sous forme de colonnes d'unités défilantes ou d'un cadran avec deux champs numériques. Contrôle complet au clavier, prise en charge des pas et des bornes, et en-tête et pied de page composables."
+    },
+    "67c77a60c962": {
+      "source": "`TimePicker` picks a time of day inline, as a `Date`. Two bodies pick the same\nvalue: `columns` stacks each unit as a spinning column, `dial` pairs two number\nfields with a clock face.",
+      "translation": "`TimePicker` permet de choisir en ligne une heure de la journée, sous forme de `Date`. Deux corps permettent de choisir la même\nvaleur : `columns` empile chaque unité sous forme de colonne défilante, `dial` associe deux champs\nnumériques à un cadran d'horloge."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "e571a39b9283": {
+      "source": "`TimePicker.Body` is the picking surface; the root is chrome-free, so a bare\nbody drops into a `Popover.Content`. Add the opt-in `tk-timepicker-panel` class\nfor a standalone panel. Inside a `Field` it inherits the label and the\n`disabled` / `readOnly` / `invalid` / `required` state.",
+      "translation": "`TimePicker.Body` est la surface de sélection ; la racine est dépourvue d'habillage, de sorte qu'un simple\ncorps s'insère dans un `Popover.Content`. Ajoutez la classe facultative `tk-timepicker-panel`\npour un panneau autonome. Dans un `Field`, il hérite du libellé et de l'état\n`disabled` / `readOnly` / `invalid` / `required`."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "132f72dfbcf6": {
+      "source": "## Clock {#clock}",
+      "translation": "## Horloge {#clock}"
+    },
+    "3c18c16a3625": {
+      "source": "`mode=\"dial\"` swaps the columns for two number fields and a dial. The dial edits\nthe active field, and picking an hour moves the turn to the minutes. It is\nhidden from assistive technology — every value it offers is reachable from the\ntwo fields it drives.",
+      "translation": "`mode=\"dial\"` remplace les colonnes par deux champs numériques et un cadran. Le cadran modifie\nle champ actif, et le choix d'une heure passe la main aux minutes. Il est\nmasqué aux technologies d'assistance : chaque valeur qu'il propose est accessible depuis les\ndeux champs qu'il pilote."
+    },
+    "b0b310592398": {
+      "source": "A 24-hour face carries the whole day: 00–11 on the outer ring, 12–23 on the\ninner one. A 12-hour face uses the one ring.",
+      "translation": "Un cadran de 24 heures couvre toute la journée : 00–11 sur l'anneau extérieur, 12–23 sur\nl'anneau intérieur. Un cadran de 12 heures utilise un seul anneau."
+    },
+    "477ba4e74cf5": {
+      "source": "## Twelve-hour clock and seconds {#twelve-hour-clock-and-seconds}",
+      "translation": "## Format 12 heures et secondes {#twelve-hour-clock-and-seconds}"
+    },
+    "a7a3b832b2c2": {
+      "source": "`timeFormat=\"12\"` renumbers the hours 1–12 and adds an AM/PM unit; switching it\nkeeps the hour and swaps the half-day. `showSeconds` adds a seconds column —\n`columns` only, since the dial has two fields by design.",
+      "translation": "`timeFormat=\"12\"` renumérote les heures de 1 à 12 et ajoute une unité AM/PM ; changer de format\nconserve l'heure et change la demi-journée. `showSeconds` ajoute une colonne des secondes,\nuniquement avec `columns`, puisque le cadran comporte par conception deux champs."
+    },
+    "c9228fed3d80": {
+      "source": "## Where AM/PM lives {#where-ampm-lives}",
+      "translation": "## Emplacement de AM/PM {#where-ampm-lives}"
+    },
+    "1ddc937128a3": {
+      "source": "Under `timeFormat=\"12\"` the meridiem gets a column of its own.\n`meridiem=\"toggle\"` takes it out of that row and hands it to a composed\n`TimePicker.Meridiem`, a segmented control you place yourself — typically the\nheader, for a panel too narrow for a fourth column.",
+      "translation": "Avec `timeFormat=\"12\"`, le méridien dispose de sa propre colonne.\n`meridiem=\"toggle\"` le retire de cette ligne et le confie à un\n`TimePicker.Meridiem` composé, un contrôle segmenté que vous placez vous-même, généralement dans\nl'en-tête, pour un panneau trop étroit pour une quatrième colonne."
+    },
+    "93a3e8d780dd": {
+      "source": "The part renders nothing under `meridiem=\"column\"` or a 24-hour clock, so it is\nsafe to leave composed. It is a `role=\"radiogroup\"`: one tab stop, with the\narrows moving between the two halves.",
+      "translation": "Cette partie n'affiche rien avec `meridiem=\"column\"` ou une horloge de 24 heures : vous pouvez donc\nla laisser composée sans risque. C'est un `role=\"radiogroup\"` : un seul arrêt de tabulation, les\nflèches permettant de passer d'une demi-journée à l'autre."
+    },
+    "2e01e1430c44": {
+      "source": "## Compact {#compact}",
+      "translation": "## Compact {#compact}"
+    },
+    "23bd5d3c2577": {
+      "source": "`compact` is the shorter form of whichever body is rendering: the dial stacks\nunder its number fields instead of sitting beside them, and the column body\ndrops the spinning columns for those same fields. AM/PM comes along as a\ntwo-cell box beside them rather than a third number field.",
+      "translation": "`compact` est la forme raccourcie du corps affiché, quel qu'il soit : le cadran s'empile\nsous ses champs numériques au lieu de se placer à côté, et le corps en colonnes\nremplace les colonnes défilantes par ces mêmes champs. AM/PM s'affiche alors sous forme de\nboîte à deux cellules à côté d'eux plutôt que comme troisième champ numérique."
+    },
+    "ccfcfde2c0d8": {
+      "source": "## Steps and bounds {#steps-and-bounds}",
+      "translation": "## Pas et bornes {#steps-and-bounds}"
+    },
+    "cc5f8043e919": {
+      "source": "`hourStep` / `minuteStep` / `secondStep` thin out what a column offers.\n`minTime` / `maxTime` are inclusive and read only the time of day.",
+      "translation": "`hourStep` / `minuteStep` / `secondStep` réduisent les valeurs proposées par une colonne.\n`minTime` / `maxTime` sont inclusifs et ne tiennent compte que de l'heure de la journée."
+    },
+    "7977f8556d62": {
+      "source": "A coarse unit stays selectable while **any** finer value it allows is in bounds:\nunder a 17:30 ceiling the hour 17 works, and picking it pulls the minutes down\nto 30.",
+      "translation": "Une unité grossière reste sélectionnable tant qu'**au moins une** valeur plus fine qu'elle autorise est dans les bornes :\navec un plafond à 17:30, l'heure 17 reste disponible, et la choisir ramène les minutes\nà 30."
+    },
+    "9dec21f47c5f": {
+      "source": "## In a popover {#in-a-popover}",
+      "translation": "## Dans un popover {#in-a-popover}"
+    },
+    "7135f30b723a": {
+      "source": "The panel ships no trigger. Compose one with `Popover`, and decide there whether\nthe picker commits live or behind an Apply button.",
+      "translation": "Le panneau n'inclut pas de déclencheur. Composez-en un avec `Popover`, et décidez à ce niveau si\nle sélecteur valide la valeur en direct ou derrière un bouton Appliquer."
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## Type {#type}"
+    },
+    "37b1e16d42a4": {
+      "source": "`divided` rules the header and footer off the picking surface; `light` tints the\nsurface and flips the selection band to white against it; `dark` and `primary`\nrepaint it outright.",
+      "translation": "`divided` sépare l'en-tête et le pied de page de la surface de sélection par un trait ; `light` teinte la\nsurface et fait passer la bande de sélection en blanc par contraste ; `dark` et `primary`\nla repeignent entièrement."
+    },
+    "cd0f4a730830": {
+      "source": "It does not reach content composed into the panel — a `Button` carries its own\ncolours, so `dark` and `primary` need `variant=\"white\"`. For a treatment the\npackage does not ship, override the `--tk-timepicker-*` palette on the root.",
+      "translation": "Cela n'affecte pas le contenu composé dans le panneau : un `Button` a ses propres\ncouleurs, donc `dark` et `primary` nécessitent `variant=\"white\"`. Pour un traitement que le\npackage ne fournit pas, remplacez la palette `--tk-timepicker-*` sur la racine."
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## États {#states}"
+    },
+    "723728f950c4": {
+      "source": "`disabled` blocks every interaction and drops the panel out of the tab order;\n`readOnly` keeps the value readable and focusable but commits nothing.",
+      "translation": "`disabled` bloque toute interaction et retire le panneau de l'ordre de tabulation ;\n`readOnly` garde la valeur lisible et focalisable, mais ne valide rien."
+    },
+    "187a076356f9": {
+      "source": "## Keyboard {#keyboard}",
+      "translation": "## Clavier {#keyboard}"
+    },
+    "57e85629d886": {
+      "source": "Each unit — a `columns` column or a `dial` field — is one tab stop.",
+      "translation": "Chaque unité (une colonne de `columns` ou un champ de `dial`) constitue un arrêt de tabulation."
+    },
+    "80ca6e6b147e": {
+      "source": "| Key                         | Action                                       |\n| --------------------------- | -------------------------------------------- |\n| <kbd>↑</kbd>                | Select the value drawn above the current one |\n| <kbd>↓</kbd>                | Select the value drawn below the current one |\n| <kbd>Page Up</kbd>          | Move five values up                          |\n| <kbd>Page Down</kbd>        | Move five values down                        |\n| <kbd>Home</kbd>             | Jump to the first value the bounds allow     |\n| <kbd>End</kbd>              | Jump to the last value the bounds allow      |\n| <kbd>0</kbd>–<kbd>9</kbd>   | Type the value                               |\n| <kbd>A</kbd> / <kbd>P</kbd> | Set the half-day                             |",
+      "translation": "| Touche | Action |\n| --------------------------- | -------------------------------------------- |\n| <kbd>↑</kbd> | Sélectionne la valeur affichée au-dessus de la valeur courante |\n| <kbd>↓</kbd> | Sélectionne la valeur affichée en dessous de la valeur courante |\n| <kbd>Page Up</kbd> | Remonte de cinq valeurs |\n| <kbd>Page Down</kbd> | Descend de cinq valeurs |\n| <kbd>Home</kbd> | Va à la première valeur autorisée par les bornes |\n| <kbd>End</kbd> | Va à la dernière valeur autorisée par les bornes |\n| <kbd>0</kbd>–<kbd>9</kbd> | Saisit la valeur |\n| <kbd>A</kbd> / <kbd>P</kbd> | Définit la demi-journée |"
+    },
+    "1a694718258a": {
+      "source": "Columns read top-to-bottom in clock order, so <kbd>↑</kbd> selects what is drawn\nabove — the earlier value. On a twelve-hour clock that column opens on `12`,\nwhich is where the half-day starts. Values the bounds forbid are stepped over\nrather than landed on.",
+      "translation": "Les colonnes se lisent de haut en bas dans l'ordre de l'horloge : <kbd>↑</kbd> sélectionne donc ce qui est affiché\nau-dessus, c'est-à-dire la valeur antérieure. Avec une horloge de 12 heures, cette colonne commence à `12`,\nlà où débute la demi-journée. Les valeurs interdites par les bornes sont sautées\nplutôt que sélectionnées."
+    },
+    "faee973a6b3c": {
+      "source": "A typed digit lands straight away and waits a second for a second one, so `4`\nselects 4 and `45` selects 45. A pair that names no value starts over from its\nlast digit.",
+      "translation": "Un chiffre saisi est appliqué immédiatement et attend une seconde un second chiffre : `4`\nsélectionne 4 et `45` sélectionne 45. Une paire qui ne correspond à aucune valeur repart de son\ndernier chiffre."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

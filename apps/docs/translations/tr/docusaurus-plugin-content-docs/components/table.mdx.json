@@ -1,0 +1,197 @@
+{
+  "source": "docs/components/table.mdx",
+  "segments": {
+    "0424f6e7026f": {
+      "source": "Table",
+      "translation": "Table"
+    },
+    "cc268806e6ad": {
+      "source": "Props-first, TanStack-backed data table — sorting, filtering, selection, expansion, pagination, sticky columns, and a column-def escape hatch.",
+      "translation": "Önce prop'lar yaklaşımıyla tasarlanmış, TanStack destekli veri tablosu — sıralama, filtreleme, seçim, genişletme, sayfalama, yapışkan sütunlar ve bir column-def kaçış yolu."
+    },
+    "1f98f577aa1c": {
+      "source": "Table is the catalog's first **TanStack-backed** component: its state engine is\n[`@tanstack/react-table`](https://tanstack.com/table), not a Spar primitive\n(Spar intentionally has no table). The public API is **props-first** — a common\ntable is a single `<Table data columns getRowId />` call — with a **column-def +\nslot escape hatch** for customization. `getRowId` is mandatory: it is the single\nidentity source row selection keys on.",
+      "translation": "Table, kataloğun ilk **TanStack destekli** komponentidir: state motoru bir Spar primitive'i\ndeğil, [`@tanstack/react-table`](https://tanstack.com/table)'dır (Spar bilinçli olarak bir\ntablo içermez). Genel API **önce prop'lar** yaklaşımıyla tasarlanmıştır — yaygın bir tablo tek\nbir `<Table data columns getRowId />` çağrısıdır — ve özelleştirme için bir **column-def +\nslot kaçış yolu** sunar. `getRowId` zorunludur: satır seçiminin dayandığı tek kimlik\nkaynağıdır."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "264a819dda65": {
+      "source": "A single `<Table>` call with sortable headers, a `Badge` cell, a checkbox column\nfilter, multi-row selection, striping, and client pagination.",
+      "translation": "Sıralanabilir başlıklar, bir `Badge` hücresi, bir checkbox sütun filtresi, çoklu satır\nseçimi, şeritleme ve istemci tarafı sayfalama içeren tek bir `<Table>` çağrısı."
+    },
+    "f8fed22fa6f4": {
+      "source": "## Basic {#basic}",
+      "translation": "## Temel {#basic}"
+    },
+    "e08a6a56ff7a": {
+      "source": "The minimum is `data`, `columns`, and `getRowId`. `accessor` is a property key,\na dot-path (`'user.city'`), or a `(row) => value` function.",
+      "translation": "Asgari gereksinim `data`, `columns` ve `getRowId`'dir. `accessor` bir özellik anahtarı,\nbir nokta yolu (`'user.city'`) veya bir `(row) => value` fonksiyonudur."
+    },
+    "441819fee1ae": {
+      "source": "## Custom cells & actions {#custom-cells--actions}",
+      "translation": "## Özel hücreler ve eylemler {#custom-cells--actions}"
+    },
+    "b05b59756044": {
+      "source": "A column's `cell` is a **React render-prop** (never an HTML string) — put a\n`Badge`, `Button`, icon, or anything else inside. Table still owns the `<td>`\ncontainer (padding, alignment, sticky, a11y); `cell` only supplies the content.",
+      "translation": "Bir sütunun `cell` değeri bir **React render-prop**'udur (asla bir HTML dizesi değildir) —\niçine bir `Badge`, `Button`, ikon veya başka herhangi bir şey koyun. `<td>` kapsayıcısı\n(dolgu, hizalama, yapışkanlık, a11y) yine Table'a aittir; `cell` yalnızca içeriği sağlar."
+    },
+    "14aea735e32a": {
+      "source": "## Column filtering {#column-filtering}",
+      "translation": "## Sütun filtreleme {#column-filtering}"
+    },
+    "2c2f518dec7f": {
+      "source": "A column's `filter` is **two-tier**: declarative presets for the common cases,\nand a render escape hatch for everything else. Either way Table owns the\nplumbing — the header trigger, the `Popover` (a real portal), the active-state\ndot, and the value wiring to TanStack.",
+      "translation": "Bir sütunun `filter` değeri **iki katmanlıdır**: yaygın durumlar için bildirimsel hazır\nayarlar ve diğer her şey için bir render kaçış yolu. Her iki durumda da altyapı Table'a\naittir — header tetikleyicisi, `Popover` (gerçek bir portal), etkin durum noktası ve\nTanStack'e değer bağlantısı."
+    },
+    "d1f56b585fc8": {
+      "source": "### Presets {#presets}",
+      "translation": "### Hazır Ayarlar {#presets}"
+    },
+    "51347b3e7c40": {
+      "source": "For the common controls, pass a preset — a bare string for `text`, or an object\nwith `type` (+ `options` for the choice controls):",
+      "translation": "Yaygın kontroller için bir hazır ayar geçirin — `text` için yalın bir dize ya da `type`\niçeren bir nesne (seçim kontrolleri için + `options`):"
+    },
+    "b425ac1e67a7": {
+      "source": "| `type`         | Control           | Filter value | Match      |\n| -------------- | ----------------- | ------------ | ---------- |\n| `text`         | `Input`           | `string`     | substring  |\n| `select`       | `Select` (single) | `string`     | equality   |\n| `radio`        | `Radio` list      | `string`     | equality   |\n| `checkbox`     | `Checkbox` list   | `string[]`   | membership |\n| `multi-select` | `Checkbox` list¹  | `string[]`   | membership |",
+      "translation": "| `type`         | Kontrol           | Filtre değeri | Eşleşme      |\n| -------------- | ----------------- | ------------ | ---------- |\n| `text`         | `Input`           | `string`     | alt dize     |\n| `select`       | `Select` (tekli)  | `string`     | eşitlik      |\n| `radio`        | `Radio` listesi   | `string`     | eşitlik      |\n| `checkbox`     | `Checkbox` listesi | `string[]`  | üyelik       |\n| `multi-select` | `Checkbox` listesi¹ | `string[]` | üyelik       |"
+    },
+    "909bcc12905f": {
+      "source": "While a filter is active its panel shows a **Clear** button. Its text comes from\n`labels.filterClear` (see [Labels](#labels)), for presets and custom `render`\npanels alike.",
+      "translation": "Bir filtre etkinken paneli bir **Temizle** butonu gösterir. Metni hem hazır ayarlar hem de\nözel `render` panelleri için `labels.filterClear` değerinden gelir (bkz.\n[Etiketler](#labels))."
+    },
+    "04e5bffca718": {
+      "source": "### Custom filters (escape hatch) {#custom-filters-escape-hatch}",
+      "translation": "### Özel filtreler (kaçış yolu) {#custom-filters-escape-hatch}"
+    },
+    "3646ca7bd34f": {
+      "source": "When no preset fits — a number range, a date range, a combobox, async-loaded\noptions — pass `render` instead. It receives\n`{ value, setValue, clear, column, close, fieldLabel }` and returns any control;\nTable still owns the surrounding popover. `value` is whatever shape your control\nwrites, so pair it with a `filterFn` (client mode) and, if the default non-empty\nheuristic is wrong, an `isActive` predicate for the active dot.",
+      "translation": "Hiçbir hazır ayar uymadığında — bir sayı aralığı, bir tarih aralığı, bir combobox,\neşzamansız yüklenen seçenekler — bunun yerine `render` geçirin. Bu fonksiyon\n`{ value, setValue, clear, column, close, fieldLabel }` alır ve herhangi bir kontrol döndürür;\nçevreleyen popover yine Table'a aittir. `value`, kontrolünüzün yazdığı biçimdedir; bu\nyüzden onu bir `filterFn` (istemci modu) ile ve varsayılan boş olmama sezgisi yanlışsa\netkin nokta için bir `isActive` koşuluyla eşleştirin."
+    },
+    "9ce4987b6101": {
+      "source": "## Expandable rows {#expandable-rows}",
+      "translation": "## Genişletilebilir satırlar {#expandable-rows}"
+    },
+    "1987d8506bf1": {
+      "source": "Expansion has **two mutually exclusive shapes**. The first is a **detail\npanel**: pass `expansion.render` to render a disclosure row beneath each row.\nThe second is **tree data** (`getSubRows`), covered below — supplying both keeps\ntree mode and suppresses the detail panel.",
+      "translation": "Genişletmenin **birbirini dışlayan iki biçimi** vardır. Birincisi bir **detay panelidir**:\nher satırın altında bir açılır satır oluşturmak için `expansion.render` geçirin. İkincisi\naşağıda ele alınan **ağaç verisidir** (`getSubRows`) — ikisini birden vermek ağaç modunu\nkorur ve detay panelini bastırır."
+    },
+    "ea4d0efd2e0d": {
+      "source": "## Tree data (sub-rows) {#tree-data-sub-rows}",
+      "translation": "## Ağaç verisi (alt satırlar) {#tree-data-sub-rows}"
+    },
+    "49112eb170c3": {
+      "source": "For hierarchical data, pass `getSubRows` to read each row's children and an\n`expansion` config (without `render`) to make the expand toggle reveal those\nflattened sub-rows instead of a detail panel. The toggle appears only on rows\nthat actually have children; `row.depth` is available inside a `cell` to indent\nnested rows. Here `expansion={{ defaultValue: true }}` expands everything on\nmount.",
+      "translation": "Hiyerarşik veriler için, her satırın çocuklarını okumak üzere `getSubRows` ve genişletme\ndüğmesinin bir detay paneli yerine bu düzleştirilmiş alt satırları göstermesi için bir\n`expansion` yapılandırması (`render` olmadan) geçirin. Düğme yalnızca gerçekten çocuğu\nolan satırlarda görünür; iç içe satırlara girinti vermek için `row.depth` bir `cell`\niçinde kullanılabilir. Burada `expansion={{ defaultValue: true }}` bağlandığında her şeyi\ngenişletir."
+    },
+    "2558f5b09e62": {
+      "source": "## Sticky columns & header {#sticky-columns--header}",
+      "translation": "## Yapışkan sütunlar ve header {#sticky-columns--header}"
+    },
+    "636276d8a00c": {
+      "source": "Pin columns to the left or right edge with `sticky: 'left' | 'right'` on a\ncolumn def. In a table that also renders\n[right-to-left](../foundations/right-to-left.md), use `sticky: 'start' | 'end'`\ninstead: `start` is the edge the first column sits at, in either direction. Add\n`stickyHeader` to also pin the header row during vertical scroll. Pass\n`maxHeight` to the viewport via `slotProps.tableViewport` to enable vertical\nscroll — sticky header only activates when the viewport itself scrolls, not a\nparent container. The example below constrains the wrapper to `720px` wide and\nthe viewport to `280px` tall so both axes scroll.",
+      "translation": "Bir column def üzerinde `sticky: 'left' | 'right'` ile sütunları sol veya sağ kenara\nsabitleyin. Aynı zamanda [sağdan sola (RTL)](../foundations/right-to-left.md) oluşturulan bir\ntabloda bunun yerine `sticky: 'start' | 'end'` kullanın: `start`, her iki yönde de ilk\nsütunun bulunduğu kenardır. Dikey kaydırma sırasında header satırını da sabitlemek için\n`stickyHeader` ekleyin. Dikey kaydırmayı etkinleştirmek için `slotProps.tableViewport`\naracılığıyla viewport'a `maxHeight` geçirin — yapışkan header yalnızca bir üst kapsayıcı\ndeğil, viewport'un kendisi kaydırıldığında etkinleşir. Aşağıdaki örnek, her iki eksenin de\nkaydırılması için sarmalayıcıyı `720px` genişlikle, viewport'u ise `280px` yükseklikle\nsınırlar."
+    },
+    "3d408a498717": {
+      "source": "## Column resizing {#column-resizing}",
+      "translation": "## Sütun yeniden boyutlandırma {#column-resizing}"
+    },
+    "8f862e09bd6e": {
+      "source": "Pass `columnResizing` to let users resize columns by dragging a header edge, or\nwith <kbd>←</kbd> / <kbd>→</kbd> on a focused handle. `true` keeps the widths\nuncontrolled; an object takes `value` / `defaultValue` / `onChange` over a\n`{ [columnId]: px }` map. `onChange` fires once per resize, not on every pointer\nmove, so you can persist it directly: the demo saves to `localStorage`, so the\nwidths survive a reload.",
+      "translation": "Kullanıcıların sütunları bir header kenarını sürükleyerek veya odaktaki bir tutamaçta\n<kbd>←</kbd> / <kbd>→</kbd> ile yeniden boyutlandırmasına izin vermek için `columnResizing`\ngeçirin. `true` genişlikleri kontrolsüz tutar; bir nesne ise bir `{ [columnId]: px }`\neşlemesi üzerinde `value` / `defaultValue` / `onChange` alır. `onChange` her işaretçi\nhareketinde değil, her yeniden boyutlandırmada bir kez tetiklenir; böylece onu doğrudan\nkalıcı olarak kaydedebilirsiniz: demo `localStorage`'a kaydeder, bu nedenle genişlikler\nsayfa yeniden yüklendiğinde korunur."
+    },
+    "9e07081e856b": {
+      "source": "Per column, `resizable: false` removes the handle and `minWidth` (default 50px)\n/ `maxWidth` bound it. A double-click returns a column to its declared `width`,\nor fits it to its content. Once a table is resized, cells stay on one line and\nlong text ends in an ellipsis.",
+      "translation": "Sütun bazında `resizable: false` tutamacı kaldırır, `minWidth` (varsayılan 50px)\n/ `maxWidth` ise onu sınırlar. Çift tıklama bir sütunu bildirilen `width` değerine\ndöndürür veya içeriğine sığdırır. Bir tablo yeniden boyutlandırıldığında hücreler tek\nsatırda kalır ve uzun metinler üç noktayla biter."
+    },
+    "ee9feebc7e44": {
+      "source": "`mode` decides where a growing column gets its room:",
+      "translation": "Büyüyen bir sütunun alanı nereden alacağına `mode` karar verir:"
+    },
+    "fd891dd7580a": {
+      "source": "- `'fit'` (default): the table stays as wide as its container. The last unpinned\n  column without a declared `width` has no handle and takes up the slack; a\n  growing column takes room from it and the columns in between, keeping their\n  text readable for as long as it can.\n- `'expand'`: every column keeps its width, and the table grows past its\n  container and scrolls.",
+      "translation": "- `'fit'` (varsayılan): tablo kapsayıcısı kadar geniş kalır. Bildirilmiş bir `width`\n  değeri olmayan son sabitlenmemiş sütunun tutamacı yoktur ve boşluğu o doldurur; büyüyen\n  bir sütun alanı ondan ve aradaki sütunlardan alır ve metinlerini mümkün olduğunca uzun\n  süre okunabilir tutar.\n- `'expand'`: her sütun genişliğini korur; tablo kapsayıcısının ötesine büyür ve kaydırılır."
+    },
+    "1eec252d9374": {
+      "source": "If you switch `mode` at runtime, reset the stored widths too.",
+      "translation": "`mode` değerini çalışma zamanında değiştirirseniz kayıtlı genişlikleri de sıfırlayın."
+    },
+    "0cf739e0bd76": {
+      "source": "## Density {#density}",
+      "translation": "## Yoğunluk {#density}"
+    },
+    "4c77d371a4e4": {
+      "source": "`size` scales the cell padding — `'xsmall'`, `'small'`, or `'base'` (the\ndefault) — and surfaces as `data-size` for recipes to scope against.",
+      "translation": "`size` hücre dolgusunu ölçekler — `'xsmall'`, `'small'` veya `'base'` (varsayılan) — ve\ntariflerin hedefleyebilmesi için `data-size` olarak sunulur."
+    },
+    "8341ea287973": {
+      "source": "## Empty state {#empty-state}",
+      "translation": "## Boş durum {#empty-state}"
+    },
+    "30af5df8cdbc": {
+      "source": "When `data` is empty, Table renders a single full-width cell. The default copy\nis `No data` (`labels.noData`); pass `emptyState` to supply your own node, or\n`emptyState={null}` to leave the cell blank. While `loading` is true the empty\ncopy is suppressed so it does not flash mid-fetch.",
+      "translation": "`data` boş olduğunda Table tam genişlikte tek bir hücre oluşturur. Varsayılan metin\n`No data`'dır (`labels.noData`); kendi düğümünüzü sağlamak için `emptyState`, hücreyi boş\nbırakmak için `emptyState={null}` geçirin. `loading` true iken boş durum metni bastırılır;\nböylece veri çekme sırasında yanıp sönmez."
+    },
+    "df654efded49": {
+      "source": "## Loading {#loading}",
+      "translation": "## Yükleniyor {#loading}"
+    },
+    "e82d53accf7b": {
+      "source": "`loading` overlays a Spar `Spinner` (`role=\"status\"`), marks the table\n`aria-busy`, and sets `data-loading` for theming. Existing rows stay visible\nbeneath the overlay so the table does not collapse during a refetch.",
+      "translation": "`loading`, bir Spar `Spinner`'ı (`role=\"status\"`) üste bindirir, tabloyu `aria-busy`\nolarak işaretler ve tema için `data-loading` ayarlar. Mevcut satırlar katmanın altında\ngörünür kalır; böylece tablo yeniden veri çekme sırasında çökmez."
+    },
+    "01082e5168d2": {
+      "source": "## Server (manual) data {#server-manual-data}",
+      "translation": "## Sunucu (manuel) verisi {#server-manual-data}"
+    },
+    "312b3189d7fe": {
+      "source": "In `manual` mode Table processes nothing in-memory. It maps to TanStack's\n`manualSorting` / `manualFiltering` / `manualPagination` and emits **one bundled\n`onDataRequest`** derived from the current sorting, filters, and pagination —\nfetch the page yourself and feed the result back through `data`. `pagination`\nmust carry `rowCount` so the page count and Next/Last controls can be computed.",
+      "translation": "`manual` modunda Table bellekte hiçbir işlem yapmaz. TanStack'in\n`manualSorting` / `manualFiltering` / `manualPagination` ayarlarına eşlenir ve geçerli\nsıralama, filtreler ve sayfalamadan türetilen **tek bir paket hâlinde `onDataRequest`**\nyayar — sayfayı kendiniz çekin ve sonucu `data` aracılığıyla geri verin. Sayfa sayısının\nve Next/Last kontrollerinin hesaplanabilmesi için `pagination`, `rowCount` taşımalıdır."
+    },
+    "6b354155d1b9": {
+      "source": "## Exporting data {#exporting-data}",
+      "translation": "## Verileri dışa aktarma {#exporting-data}"
+    },
+    "31e769140ccf": {
+      "source": "Table ships **no export engine** — it exposes the current filtered + sorted rows\nas a plain value projection via `getExportRows(tableRef.current)`. Formatting\nand file download (CSV / Excel / PDF) stay on your side, keeping those heavy\ndependencies out of the bundle.",
+      "translation": "Table **hiçbir dışa aktarma motoruyla gelmez** — geçerli filtrelenmiş + sıralanmış satırları\n`getExportRows(tableRef.current)` aracılığıyla düz bir değer izdüşümü olarak sunar.\nBiçimlendirme ve dosya indirme (CSV / Excel / PDF) sizin tarafınızda kalır; böylece bu\nağır bağımlılıklar paketin dışında tutulur."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## Etiketler {#labels}"
+    },
+    "6e3be53788d9": {
+      "source": "Every string Table renders — visible text and accessible names — comes from the\n`labels` prop, whether you are translating it or just rewording it. Pass only\nthe keys you need; the rest keep their English defaults, and an empty or\nwhitespace-only string also falls back to the default. Dynamic entries are\ntemplates whose `{placeholders}` Table fills in, so word order stays with the\ntranslation and the object can live in a JSON translation file.",
+      "translation": "Table'ın oluşturduğu her metin — görünür metinler ve erişilebilir adlar — ister çeviriyor\nister yalnızca yeniden ifade ediyor olun, `labels` prop'undan gelir. Yalnızca ihtiyaç\nduyduğunuz anahtarları geçirin; geri kalanlar İngilizce varsayılanlarını korur ve boş ya da\nyalnızca boşluktan oluşan bir dize de varsayılana geri döner. Dinamik girişler,\n`{placeholders}` değerlerini Table'ın doldurduğu şablonlardır; böylece sözcük sırası\nçeviride kalır ve nesne bir JSON çeviri dosyasında tutulabilir."
+    },
+    "8ed9c58d1e9d": {
+      "source": "To localize every Table in the app at once, set it as provider `defaultProps`.\nAn instance `labels` is merged over it key by key, so a single table can\noverride one string and keep the rest.",
+      "translation": "Uygulamadaki tüm Table'ları tek seferde yerelleştirmek için bunu provider `defaultProps`\nolarak ayarlayın. Bir örneğin `labels` değeri bunun üzerine anahtar anahtar birleştirilir;\nböylece tek bir tablo bir metni geçersiz kılıp geri kalanını koruyabilir."
+    },
+    "4c53dd3cf6e4": {
+      "source": "The filter-trigger, pagination and expand-button names come from `labels`: an\n`aria-label` in `slotProps.filterButton` / `slotProps.pagination` /\n`slotProps.expandButton` is ignored. On the filter trigger and the checkbox\nfilter group (`filterOptions`) an `aria-labelledby` is dropped too, so `labels`\nalways names them. `filterValue` names the text filter input (a\n`filter.placeholder` stays a visible hint), the radio and checkbox groups, and\nthe select trigger together with its visible value. `{column}` in `filterButton`\n/ `filterValue` is the column's `filter.label`, else its header text, else its\n`id` (for an empty, node or function `header`, so set `filter.label` there). Do\nnot confuse the two: `filter.label` names one column, while the root `labels`\nprop holds the strings Table itself renders. Template numbers are inserted as-is\n(`1234`, not `1.234`), and templates have no plural rules.",
+      "translation": "Filtre tetikleyicisi, sayfalama ve genişletme butonu adları `labels` değerinden gelir:\n`slotProps.filterButton` / `slotProps.pagination` / `slotProps.expandButton` içindeki bir\n`aria-label` yok sayılır. Filtre tetikleyicisinde ve checkbox filtre grubunda\n(`filterOptions`) bir `aria-labelledby` de kaldırılır; böylece onları her zaman `labels`\nadlandırır. `filterValue`, metin filtresi input'unu (bir `filter.placeholder` görünür bir\nipucu olarak kalır), radio ve checkbox gruplarını ve select tetikleyicisini görünür\ndeğeriyle birlikte adlandırır. `filterButton` / `filterValue` içindeki `{column}`, sütunun\n`filter.label` değeri; o yoksa header metni; o da yoksa `id` değeridir (boş, düğüm veya\nfonksiyon `header` için; bu yüzden orada `filter.label` ayarlayın). İkisini\nkarıştırmayın: `filter.label` tek bir sütunu adlandırırken kök `labels` prop'u Table'ın\nkendisinin oluşturduğu metinleri tutar. Şablon sayıları olduğu gibi eklenir (`1234`,\n`1.234` değil) ve şablonların çoğul kuralları yoktur."
+    },
+    "6ae9e2ccdbc2": {
+      "source": "| Key                                                    | Default                              | Used for                                            |\n| ------------------------------------------------------ | ------------------------------------ | --------------------------------------------------- |\n| `noData`                                               | `'No data'`                          | Empty table (any `emptyState` wins, provider too)   |\n| `loading`                                              | Spinner's own (`'Loading'`)          | Loading spinner's accessible name                   |\n| `filterButton`                                         | `'Filter {column}'`                  | Filter trigger's name (`{column}`)                  |\n| `filterValue`                                          | `'Filter {column} value'`            | Filter field / group name (`{column}`)              |\n| `filterClear`                                          | `'Clear'`                            | Filter panel Clear button                           |\n| `filterSelectPlaceholder`                              | `'Select'`                           | `select` filter trigger (`filter.placeholder` wins) |\n| `paginationLandmark`                                   | `'Pagination'`                       | Pagination `nav` landmark's name                    |\n| `pageStatus`                                           | `'Page {page} of {pageCount}'`       | Page indicator                                      |\n| `pageStatusUnknown`                                    | `'Page {page}'`                      | Page indicator while the page count is 0            |\n| `itemsRange`                                           | `'Items {start}-{end} of {total}'`   | Item range                                          |\n| `noItems`                                              | `'0 items'`                          | Item range with no rows (`{total}`, always `0`)     |\n| `firstPage` / `previousPage` / `nextPage` / `lastPage` | `'First page'` …                     | Pagination buttons                                  |\n| `pageButton`                                           | `'Go to page {page}'`                | Page-number buttons                                 |\n| `currentPageButton`                                    | `'Page {page}, current page'`        | Current page's button                               |\n| `rowsPerPage`                                          | `'Rows per page'`                    | Page-size select                                    |\n| `pageJumpInput`                                        | `'Go to page'`                       | Page-jump input                                     |\n| `pageJumpSubmit`                                       | `'Go'`                               | Page-jump submit (translate with `pageJumpInput`)   |\n| `selectAllRows` / `selectRow`                          | `'Select all rows'` / `'Select row'` | Selection controls                                  |\n| `rowSelection`                                         | `'Row selection'`                    | Hidden header of the single-selection column        |\n| `expandRow` / `collapseRow`                            | `'Expand row'` / `'Collapse row'`    | Expand button                                       |\n| `rowDetails`                                           | `'Row details'`                      | Hidden header of the expansion column               |\n| `resizeHandle`                                         | `'Resize {column} column'`           | Column resize handle's name (`{column}`)            |",
+      "translation": "| Anahtar                                                | Varsayılan                           | Kullanım alanı                                      |\n| ------------------------------------------------------ | ------------------------------------ | --------------------------------------------------- |\n| `noData`                                               | `'No data'`                          | Boş tablo (her `emptyState` önceliklidir, provider dahil) |\n| `loading`                                              | Spinner'ın kendi değeri (`'Loading'`) | Yükleme spinner'ının erişilebilir adı               |\n| `filterButton`                                         | `'Filter {column}'`                  | Filtre tetikleyicisinin adı (`{column}`)            |\n| `filterValue`                                          | `'Filter {column} value'`            | Filtre alanı / grubu adı (`{column}`)               |\n| `filterClear`                                          | `'Clear'`                            | Filtre panelindeki Temizle butonu                   |\n| `filterSelectPlaceholder`                              | `'Select'`                           | `select` filtre tetikleyicisi (`filter.placeholder` önceliklidir) |\n| `paginationLandmark`                                   | `'Pagination'`                       | Sayfalama `nav` landmark'ının adı                   |\n| `pageStatus`                                           | `'Page {page} of {pageCount}'`       | Sayfa göstergesi                                    |\n| `pageStatusUnknown`                                    | `'Page {page}'`                      | Sayfa sayısı 0 iken sayfa göstergesi                |\n| `itemsRange`                                           | `'Items {start}-{end} of {total}'`   | Öğe aralığı                                         |\n| `noItems`                                              | `'0 items'`                          | Satır olmadığında öğe aralığı (`{total}`, her zaman `0`) |\n| `firstPage` / `previousPage` / `nextPage` / `lastPage` | `'First page'` …                     | Sayfalama butonları                                 |\n| `pageButton`                                           | `'Go to page {page}'`                | Sayfa numarası butonları                            |\n| `currentPageButton`                                    | `'Page {page}, current page'`        | Geçerli sayfanın butonu                             |\n| `rowsPerPage`                                          | `'Rows per page'`                    | Sayfa boyutu seçimi                                 |\n| `pageJumpInput`                                        | `'Go to page'`                       | Sayfaya atlama input'u                              |\n| `pageJumpSubmit`                                       | `'Go'`                               | Sayfaya atlama gönderimi (`pageJumpInput` ile birlikte çevirin) |\n| `selectAllRows` / `selectRow`                          | `'Select all rows'` / `'Select row'` | Seçim kontrolleri                                   |\n| `rowSelection`                                         | `'Row selection'`                    | Tekli seçim sütununun gizli header'ı                |\n| `expandRow` / `collapseRow`                            | `'Expand row'` / `'Collapse row'`    | Genişletme butonu                                   |\n| `rowDetails`                                           | `'Row details'`                      | Genişletme sütununun gizli header'ı                 |\n| `resizeHandle`                                         | `'Resize {column} column'`           | Sütun yeniden boyutlandırma tutamacının adı (`{column}`) |"
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "5dc888af8b6f": {
+      "source": "- Renders a native `<table>` / `<thead>` / `<tbody>` / `<th scope=\"col\">` /\n  `<td>`, so screen-reader table navigation, header association, and row/column\n  counts come for free.\n- Sortable headers are real `<button>`s (Enter / Space toggle sorting) and the\n  `<th>` carries `aria-sort` (`ascending` | `descending` | `none`).\n- Row selection composes Spar `Checkbox` (multiple) or `Radio` (single) with\n  accessible names; the select-all header checkbox is multiple-mode only.\n- Pagination is a labelled `navigation` region; the page-size control is a Spar\n  `Select` with an accessible name, and the nav buttons carry `aria-label`s.\n- The loading overlay surfaces the Spar `Spinner` (`role=\"status\"`) and the\n  table is marked `aria-busy` while `loading`.\n- Column resize handles follow the window-splitter pattern: a focusable\n  `role=\"separator\"` with `aria-orientation=\"vertical\"`, a `labels.resizeHandle`\n  name (`Resize <header> column`), and `aria-valuenow` / `aria-valuemin` /\n  `aria-valuemax` in px.",
+      "translation": "- Yerel bir `<table>` / `<thead>` / `<tbody>` / `<th scope=\"col\">` /\n  `<td>` oluşturur; böylece ekran okuyucu tablo gezintisi, header ilişkilendirmesi ve\n  satır/sütun sayıları ek çaba gerektirmeden gelir.\n- Sıralanabilir başlıklar gerçek `<button>`'lardır (Enter / Space sıralamayı değiştirir) ve\n  `<th>`, `aria-sort` taşır (`ascending` | `descending` | `none`).\n- Satır seçimi, erişilebilir adlarla Spar `Checkbox` (çoklu) veya `Radio` (tekli)\n  birleştirir; tümünü seç header checkbox'ı yalnızca çoklu modda bulunur.\n- Sayfalama etiketli bir `navigation` bölgesidir; sayfa boyutu kontrolü erişilebilir adı\n  olan bir Spar `Select`'tir ve gezinme butonları `aria-label` taşır.\n- Yükleme katmanı Spar `Spinner`'ı (`role=\"status\"`) sunar ve `loading` sırasında tablo\n  `aria-busy` olarak işaretlenir.\n- Sütun yeniden boyutlandırma tutamaçları window-splitter desenini izler: `aria-orientation=\"vertical\"`\n  içeren odaklanabilir bir `role=\"separator\"`, bir `labels.resizeHandle` adı\n  (`Resize <header> column`) ve px cinsinden `aria-valuenow` / `aria-valuemin` /\n  `aria-valuemax`."
+    },
+    "29204ed4f9b1": {
+      "source": "| Key                                 | Behavior                                                                                   |\n| ----------------------------------- | ------------------------------------------------------------------------------------------ |\n| <kbd>Tab</kbd>                      | Move between interactive controls in the table.                                            |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Toggle sorting on a focused sortable header.                                               |\n| <kbd>←</kbd> / <kbd>→</kbd>         | Narrow / widen the column of a focused resize handle by 10px (50px with <kbd>Shift</kbd>). |",
+      "translation": "| Tuş                                 | Davranış                                                                                   |\n| ----------------------------------- | ------------------------------------------------------------------------------------------ |\n| <kbd>Tab</kbd>                      | Tablodaki etkileşimli kontroller arasında geçiş yapar.                                     |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Odaktaki sıralanabilir header'da sıralamayı değiştirir.                                    |\n| <kbd>←</kbd> / <kbd>→</kbd>         | Odaktaki yeniden boyutlandırma tutamacının sütununu 10px daraltır / genişletir (<kbd>Shift</kbd> ile 50px). |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

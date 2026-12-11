@@ -1,0 +1,49 @@
+{
+  "source": "docs/components/alert.mdx",
+  "segments": {
+    "b969680a4943": {
+      "source": "Alert",
+      "translation": "Alert"
+    },
+    "f97e8ece0563": {
+      "source": "A contextual feedback surface for success, warning, informational, danger, and neutral messages.",
+      "translation": "Eine kontextbezogene Feedback-Fläche für Erfolgs-, Warn-, Info-, Gefahren- und neutrale Meldungen."
+    },
+    "5ee61a9d8797": {
+      "source": "# Alert {#alert}",
+      "translation": "# Alert {#alert}"
+    },
+    "cccb8ea799b8": {
+      "source": "`Alert` displays contextual feedback inside the page layout. Leading status\nicons are intentionally omitted in this version; only `Alert.Close` ships a\nbuilt-in icon. Status-icon anatomy can be added later without changing the root\ncontract.",
+      "translation": "`Alert` zeigt kontextbezogenes Feedback innerhalb des Seitenlayouts an. Vorangestellte\nStatus-Icons werden in dieser Version bewusst weggelassen; nur `Alert.Close` bringt\nein eingebautes Icon mit. Eine Anatomie für Status-Icons kann später ergänzt werden,\nohne den Vertrag der Root-Komponente zu ändern."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varianten {#variants}"
+    },
+    "ff01baf861b3": {
+      "source": "## Appearances {#appearances}",
+      "translation": "## Erscheinungsbilder {#appearances}"
+    },
+    "b6c2ef529929": {
+      "source": "## Actions {#actions}",
+      "translation": "## Aktionen {#actions}"
+    },
+    "d6987033a738": {
+      "source": "## Close {#close}",
+      "translation": "## Schließen {#close}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "source": "docs/intro.md",
+  "segments": {
+    "010b85ad56b3": {
+      "source": "Getting Started",
+      "translation": "Başlarken"
+    },
+    "95796cf2a11a": {
+      "source": "# Takeoff Spar Docs {#takeoff-spar-docs}",
+      "translation": "# Takeoff Spar Belgeleri {#takeoff-spar-docs}"
+    },
+    "3ad3a663ae10": {
+      "source": "This site documents public usage of `@takeoff-ui/react-spar`.",
+      "translation": "Bu site `@takeoff-ui/react-spar` paketinin herkese açık kullanımını belgeler."
+    },
+    "0a4ae76d4026": {
+      "source": "Current React policy: `@takeoff-ui/react-spar` targets React 19.x only in the\ncurrent phase because the locked `@turkish-technology/spar` dependency requires\nReact 19 peers.",
+      "translation": "Geçerli React politikası: Kilitli `@turkish-technology/spar` bağımlılığı React 19\npeer'larını gerektirdiğinden, `@takeoff-ui/react-spar` mevcut aşamada yalnızca\nReact 19.x sürümünü hedefler."
+    },
+    "3df1d7850c0d": {
+      "source": "## Install {#install}",
+      "translation": "## Kurulum {#install}"
+    },
+    "8a11d612889e": {
+      "source": "`@takeoff-ui/react-spar` ships JS and types only. The component CSS lives in\n`@takeoff-design/tokens`, which is a **peer dependency** — install both packages\nside by side.",
+      "translation": "`@takeoff-ui/react-spar` yalnızca JS ve tipleri içerir. Komponent CSS'i\n`@takeoff-design/tokens` paketinde bulunur ve bu bir **peer bağımlılıktır**; iki\npaketi birlikte kurun."
+    },
+    "25a7cd29047a": {
+      "source": "## Which package is for you {#which-package-is-for-you}",
+      "translation": "## Hangi paket size uygun {#which-package-is-for-you}"
+    },
+    "8fe676c6d527": {
+      "source": "This site covers the styled Takeoff components. The headless primitives have\ntheir own docs under [/headless](https://v2.takeoffui.com/headless).",
+      "translation": "Bu site stillendirilmiş Takeoff komponentlerini kapsar. Headless primitiflerin\n[/headless](https://v2.takeoffui.com/headless) altında kendi belgeleri vardır."
+    },
+    "f1fdfd8456cc": {
+      "source": "| You want…                                              | Use                        | Docs                                               |\n| ------------------------------------------------------ | -------------------------- | -------------------------------------------------- |\n| Ready-made, themed Takeoff components in React         | `@takeoff-ui/react-spar`   | this site                                          |\n| The Takeoff design tokens and component CSS            | `@takeoff-design/tokens`   | [Theming](/docs/foundations/theming)               |\n| Unstyled, accessible primitives to build your own look | `@turkish-technology/spar` | [Headless docs](https://v2.takeoffui.com/headless) |",
+      "translation": "| İhtiyacınız…                                              | Kullanın                        | Belgeler                                               |\n| ------------------------------------------------------ | -------------------------- | -------------------------------------------------- |\n| React'te kullanıma hazır, temalı Takeoff komponentleri         | `@takeoff-ui/react-spar`   | bu site                                          |\n| Takeoff tasarım token'ları ve komponent CSS'i            | `@takeoff-design/tokens`   | [Tema](/docs/foundations/theming)               |\n| Kendi görünümünüzü oluşturmak için stilsiz, erişilebilir primitifler | `@turkish-technology/spar` | [Headless belgeleri](https://v2.takeoffui.com/headless) |"
+    },
+    "029b76ab5155": {
+      "source": "`@takeoff-ui/react-spar` is built on `@turkish-technology/spar`; you do not need\nto install Spar separately to use the Takeoff components.",
+      "translation": "`@takeoff-ui/react-spar`, `@turkish-technology/spar` üzerine kurulmuştur; Takeoff\nkomponentlerini kullanmak için Spar'ı ayrıca kurmanız gerekmez."
+    },
+    "a2f95bfcc966": {
+      "source": "## Start Here {#start-here}",
+      "translation": "## Buradan Başlayın {#start-here}"
+    },
+    "fcb9f3956641": {
+      "source": "- [Installation](/docs/installation) — add `@takeoff-ui/react-spar` to your\n  project and import the token stylesheet\n- [Theming & tokens](/docs/foundations/theming) — configure color mode, branded\n  themes, and shared component defaults\n- [Composition & styling](/docs/foundations/composition-styling) — understand\n  compound anatomy, slots, classes, and stable `data-*` hooks",
+      "translation": "- [Kurulum](/docs/installation): projenize `@takeoff-ui/react-spar` ekleyin ve\n  token stil dosyasını içe aktarın\n- [Tema ve token'lar](/docs/foundations/theming): renk modunu, markalı temaları\n  ve ortak komponent varsayılanlarını yapılandırın\n- [Kompozisyon ve stil](/docs/foundations/composition-styling): bileşik\n  anatomiyi, slot'ları, sınıfları ve kararlı `data-*` kancalarını anlayın"
+    }
+  }
+}

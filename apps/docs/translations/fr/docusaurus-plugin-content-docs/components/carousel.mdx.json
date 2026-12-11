@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/carousel.mdx",
+  "segments": {
+    "f1f842e19501": {
+      "source": "Carousel",
+      "translation": "Carousel"
+    },
+    "eabd2585aabc": {
+      "source": "A slide viewer with previous/next arrows, page indicators, several slides per view, and optional autoplay with a play/pause control. Follows the WAI-ARIA carousel pattern.",
+      "translation": "Une visionneuse de diapositives avec flèches précédent/suivant, indicateurs de page, plusieurs diapositives par vue et lecture automatique facultative avec un contrôle lecture/pause. Suit le modèle de carrousel WAI-ARIA."
+    },
+    "4d398e92cb25": {
+      "source": "# Carousel {#carousel}",
+      "translation": "# Carousel {#carousel}"
+    },
+    "e306ef6590ad": {
+      "source": "`Carousel` shows a set of slides one step at a time, with arrows, page\nindicators and optional autoplay. Behavior (the index, the page model, keyboard,\nautoplay and ARIA) comes from Spar's headless `Carousel`; this wrapper adds the\nTakeoff track, controls and layout.",
+      "translation": "`Carousel` affiche un ensemble de diapositives une étape à la fois, avec des flèches, des\nindicateurs de page et une lecture automatique facultative. Le comportement (l'index, le modèle de pages,\nle clavier, la lecture automatique et ARIA) provient du `Carousel` headless de Spar ; ce wrapper ajoute\nla piste, les contrôles et la mise en page Takeoff."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "d310bc7f611e": {
+      "source": "`Carousel.Controls` without children renders exactly the set above. Name every\ncarousel with `aria-label` or `aria-labelledby`: the root is a `region`\nlandmark.",
+      "translation": "`Carousel.Controls` sans enfants affiche exactement l'ensemble ci-dessus. Nommez chaque\ncarrousel avec `aria-label` ou `aria-labelledby` : la racine est un repère (landmark)\n`region`."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "e63c4e99f3e0": {
+      "source": "## Slides per view {#slides-per-view}",
+      "translation": "## Diapositives par vue {#slides-per-view}"
+    },
+    "42c3907e7c5c": {
+      "source": "`slidesPerView` shows several slides at once. Navigation still moves one slide\nper step, so there is one indicator per start position\n(`slides - slidesPerView + 1`). Without `loop`, the arrow at an end is hidden.",
+      "translation": "`slidesPerView` affiche plusieurs diapositives à la fois. La navigation avance toujours d'une diapositive\npar étape ; il y a donc un indicateur par position de départ\n(`slides - slidesPerView + 1`). Sans `loop`, la flèche située à une extrémité est masquée."
+    },
+    "de3afa8bb863": {
+      "source": "## Autoplay {#autoplay}",
+      "translation": "## Lecture automatique {#autoplay}"
+    },
+    "67b0e699fa8c": {
+      "source": "`autoplay` advances every `autoplayInterval` milliseconds (3000 by default). The\nplay/pause control appears in front of the indicators. Rotation pauses while the\npointer is over the carousel or focus is inside it, stops for good when the user\npresses pause, and does not start when the user prefers reduced motion. Without\n`loop`, it stops on the last page.",
+      "translation": "`autoplay` fait avancer le carrousel toutes les `autoplayInterval` millisecondes (3000 par défaut). Le\ncontrôle lecture/pause apparaît devant les indicateurs. La rotation se met en pause tant que le\npointeur survole le carrousel ou que le focus s'y trouve, s'arrête définitivement lorsque l'utilisateur\nappuie sur pause, et ne démarre pas si l'utilisateur préfère réduire les animations. Sans\n`loop`, elle s'arrête à la dernière page."
+    },
+    "4912ff0efc41": {
+      "source": "## Controls placement and position {#controls-placement-and-position}",
+      "translation": "## Placement et position des contrôles {#controls-placement-and-position}"
+    },
+    "0d8a329030a2": {
+      "source": "`controlsPlacement` puts the controls over the slides (`inside`) or in reserved\nroom around them (`outside`). `controlsPosition` lays them out: `distributed`\n(arrows on the sides, indicators along the bottom), or one bar at the `start` or\n`end` edge.",
+      "translation": "`controlsPlacement` place les contrôles par-dessus les diapositives (`inside`) ou dans un espace\nréservé autour d'elles (`outside`). `controlsPosition` les dispose : `distributed`\n(flèches sur les côtés, indicateurs en bas), ou une seule barre sur le bord `start` ou\n`end`."
+    },
+    "cc197ae77601": {
+      "source": "## Vertical {#vertical}",
+      "translation": "## Vertical {#vertical}"
+    },
+    "22ec3307efb2": {
+      "source": "With `orientation=\"vertical\"` slides move up and down and ArrowUp / ArrowDown\nnavigate. Give the root a height (it defaults to 300px). `start` / `end` are the\ninline-start / inline-end edges here, and `distributed` puts the arrows at the\ntop and bottom with the indicators on the inline-end side.",
+      "translation": "Avec `orientation=\"vertical\"`, les diapositives se déplacent de haut en bas et ArrowUp / ArrowDown\npermettent de naviguer. Donnez une hauteur à la racine (300px par défaut). Ici, `start` / `end` sont les\nbords inline-start / inline-end, et `distributed` place les flèches en\nhaut et en bas, avec les indicateurs du côté inline-end."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Mode contrôlé {#controlled}"
+    },
+    "41c418de3e49": {
+      "source": "`value` is the index of the first visible slide; pair it with `onValueChange`.\n`isPlaying` / `onPlayingChange` control autoplay the same way.",
+      "translation": "`value` est l'index de la première diapositive visible ; associez-le à `onValueChange`.\n`isPlaying` / `onPlayingChange` contrôlent la lecture automatique de la même manière."
+    },
+    "403803909454": {
+      "source": "## Custom controls and labels {#custom-controls-and-labels}",
+      "translation": "## Contrôles et libellés personnalisés {#custom-controls-and-labels}"
+    },
+    "98df504d286f": {
+      "source": "Place the parts yourself to change the order or leave some out. Every\nuser-facing string is in `labels`; `{index}` and `{count}` are filled in.",
+      "translation": "Placez vous-même les parties pour changer leur ordre ou en omettre certaines. Toutes les\nchaînes visibles par l'utilisateur se trouvent dans `labels` ; `{index}` et `{count}` y sont renseignés."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "c0d692db4c08": {
+      "source": "The root is a `region` with `aria-roledescription=\"carousel\"`; each slide is a\n`group` with `aria-roledescription=\"slide\"` and a \"2 of 5\" name. Slides outside\nthe visible window are `inert`, so their links and buttons are not tab stops.\nThe viewport is a polite live region except while rotating. The arrows,\nindicators and play/pause control are buttons that point at the viewport with\n`aria-controls`; the current indicator has `aria-current=\"true\"`.",
+      "translation": "La racine est une `region` avec `aria-roledescription=\"carousel\"` ; chaque diapositive est un\n`group` avec `aria-roledescription=\"slide\"` et un nom du type « 2 of 5 ». Les diapositives situées hors\nde la fenêtre visible sont `inert`, si bien que leurs liens et boutons ne sont pas des arrêts de tabulation.\nLa zone d'affichage est une région live polie, sauf pendant la rotation. Les flèches,\nles indicateurs et le contrôle lecture/pause sont des boutons qui pointent vers la zone d'affichage avec\n`aria-controls` ; l'indicateur courant a `aria-current=\"true\"`."
+    },
+    "d461b474ddec": {
+      "source": "| Key                        | Action                                             |\n| -------------------------- | -------------------------------------------------- |\n| `ArrowRight` / `ArrowDown` | Next slide (horizontal / vertical).                |\n| `ArrowLeft` / `ArrowUp`    | Previous slide (horizontal / vertical).            |\n| `Tab`                      | Moves through the controls and the visible slides. |",
+      "translation": "| Touche                     | Action                                                     |\n| -------------------------- | ---------------------------------------------------------- |\n| `ArrowRight` / `ArrowDown` | Diapositive suivante (horizontal / vertical).              |\n| `ArrowLeft` / `ArrowUp`    | Diapositive précédente (horizontal / vertical).            |\n| `Tab`                      | Parcourt les contrôles et les diapositives visibles.       |"
+    },
+    "1e831ecb77b3": {
+      "source": "The horizontal arrows flip in right-to-left layouts. Arrow keys typed in a text\nfield inside a slide stay with the field.",
+      "translation": "Les flèches horizontales s'inversent dans les mises en page de droite à gauche (RTL). Les touches fléchées\nsaisies dans un champ de texte situé dans une diapositive restent gérées par ce champ."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

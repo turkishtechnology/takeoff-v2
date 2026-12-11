@@ -1,0 +1,205 @@
+{
+  "source": "headless/Components/Collapsible.mdx",
+  "segments": {
+    "c932facc4270": {
+      "source": "Collapsible",
+      "translation": "Collapsible"
+    },
+    "90ea4f9e2a23": {
+      "source": "A headless collapsible component that manages the visibility of content sections with full accessibility support.",
+      "translation": "مكوّن قابل للطي غير مرتبط بالواجهة (headless) يدير ظهور أقسام المحتوى مع دعم كامل لإمكانية الوصول."
+    },
+    "07026732f418": {
+      "source": "# Collapsible {#collapsible}",
+      "translation": "# Collapsible {#collapsible}"
+    },
+    "1ed7cf47ff35": {
+      "source": "A headless collapsible component that manages the visibility of content sections\nwith full accessibility support.",
+      "translation": "مكوّن قابل للطي غير مرتبط بالواجهة (headless) يدير ظهور أقسام المحتوى مع دعم كامل لإمكانية الوصول."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض حي {#live-demo}"
+    },
+    "21527e577ef8": {
+      "source": "This demo uses an icon trigger to reveal a simple stack of content rows.",
+      "translation": "يستخدم هذا العرض مشغّلًا على هيئة أيقونة لإظهار مجموعة بسيطة من صفوف المحتوى."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "5cf32e6f8c76": {
+      "source": "- **Controlled and uncontrolled modes** - Full control over open state or\n  automatic management\n- **Flexible trigger elements** - Support for button and custom elements with\n  proper semantics\n- **Force mount option** - Keep content mounted when closed for performance or\n  search optimization\n- **Browser search integration** - Content findability with `beforematch` event\n  support\n- **Polymorphic components** - Render as any element using the `as` prop",
+      "translation": "- **وضعا التحكم وعدم التحكم** - تحكم كامل في حالة الفتح أو إدارة تلقائية\n- **عناصر مشغّل مرنة** - دعم للأزرار والعناصر المخصصة مع الدلالات الصحيحة\n- **خيار فرض التركيب** - إبقاء المحتوى مركّبًا عند الإغلاق لأغراض الأداء أو تحسين البحث\n- **التكامل مع البحث في المتصفح** - إمكانية العثور على المحتوى مع دعم الحدث `beforematch`\n- **مكوّنات متعددة الأشكال** - العرض كأي عنصر باستخدام الخاصية `as`"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "ddf01f944aa8": {
+      "source": "The Collapsible component consists of three main parts:",
+      "translation": "يتكون مكوّن Collapsible من ثلاثة أجزاء رئيسية:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### الهيكل {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**تدفق البيانات:**"
+    },
+    "2054d6ecdc48": {
+      "source": "- `Collapsible`: Provides context and state management for the collapsible\n- `Collapsible.Trigger`: Interactive element that toggles the content visibility\n- `Collapsible.Content`: Container that shows/hides based on the collapsible\n  state",
+      "translation": "- `Collapsible`: يوفر السياق وإدارة الحالة للعنصر القابل للطي\n- `Collapsible.Trigger`: عنصر تفاعلي يبدّل ظهور المحتوى\n- `Collapsible.Content`: حاوية تظهر/تختفي بناءً على حالة العنصر القابل للطي"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## أمثلة برمجية {#code-examples}"
+    },
+    "36ce4cb5c57a": {
+      "source": "### Basic Usage {#basic-usage}",
+      "translation": "### الاستخدام الأساسي {#basic-usage}"
+    },
+    "ac2550df5750": {
+      "source": "Start with a trigger and one content region when you only need to show or hide a\nsmall section.",
+      "translation": "ابدأ بمشغّل ومنطقة محتوى واحدة عندما تحتاج فقط إلى إظهار قسم صغير أو إخفائه."
+    },
+    "c312c80aec0b": {
+      "source": "### Controlled State {#controlled-state}",
+      "translation": "### الحالة المتحكَّم بها {#controlled-state}"
+    },
+    "6f9b7bd2db05": {
+      "source": "Use controlled state when another part of the interface needs to open or close\nthe collapsible programmatically.",
+      "translation": "استخدم الحالة المتحكَّم بها عندما يحتاج جزء آخر من الواجهة إلى فتح العنصر القابل للطي أو إغلاقه برمجيًا."
+    },
+    "99a0632eb0a3": {
+      "source": "### Default Open State {#default-open-state}",
+      "translation": "### حالة الفتح الافتراضية {#default-open-state}"
+    },
+    "9e606ad8fdf7": {
+      "source": "`defaultOpen` is useful for sections that should begin expanded without managing\nstate yourself.",
+      "translation": "تفيد `defaultOpen` في الأقسام التي يجب أن تبدأ موسّعة دون أن تدير الحالة بنفسك."
+    },
+    "dddcbcab7b55": {
+      "source": "### Custom Trigger Element {#custom-trigger-element}",
+      "translation": "### عنصر مشغّل مخصص {#custom-trigger-element}"
+    },
+    "0f9f9057a9ed": {
+      "source": "Render the trigger as another element when the toggle needs to match an existing\nheading or layout pattern.",
+      "translation": "اعرض المشغّل كعنصر آخر عندما يحتاج مفتاح التبديل إلى مطابقة عنوان أو نمط تخطيط موجود."
+    },
+    "d37ebc86ffad": {
+      "source": "### Force Mount Content {#force-mount-content}",
+      "translation": "### فرض تركيب المحتوى {#force-mount-content}"
+    },
+    "23bba3b0310f": {
+      "source": "Keep content mounted when collapsed if you need to preserve nested state or make\nhidden text discoverable.",
+      "translation": "أبقِ المحتوى مركّبًا عند الطي إذا كنت بحاجة إلى الحفاظ على الحالة المتداخلة أو جعل النص المخفي قابلًا للاكتشاف."
+    },
+    "2240db73f0ab": {
+      "source": "### Disabled State {#disabled-state}",
+      "translation": "### الحالة المعطّلة {#disabled-state}"
+    },
+    "36d5ef6d7526": {
+      "source": "Disable the root when the section should stay visible or hidden without allowing\nuser interaction.",
+      "translation": "عطّل العنصر الجذري عندما يجب أن يبقى القسم ظاهرًا أو مخفيًا دون السماح بتفاعل المستخدم."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    },
+    "ecc3a5f2cf02": {
+      "source": "### Collapsible / Collapsible.Root {#collapsible--collapsibleroot}",
+      "translation": "### Collapsible / Collapsible.Root {#collapsible--collapsibleroot}"
+    },
+    "af6d79e9929b": {
+      "source": "The root component that provides context and state management for the\ncollapsible. `Collapsible` and `Collapsible.Root` are the same component - the\ndifference is only import/notation style.",
+      "translation": "المكوّن الجذري الذي يوفر السياق وإدارة الحالة للعنصر القابل للطي. `Collapsible` و`Collapsible.Root` هما المكوّن نفسه - والفرق يقتصر على أسلوب الاستيراد/الكتابة."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**الخصائص (Props)**"
+    },
+    "8631eac97356": {
+      "source": "| Name            | Type                      | Default | Description                                                            |\n| --------------- | ------------------------- | ------- | ---------------------------------------------------------------------- |\n| `as?`           | `React.ElementType`       | `\"div\"` | Polymorphic component type                                             |\n| `id?`           | `string`                  | -       | Custom base ID for ARIA relationships. Auto-generated if not provided. |\n| `open?`         | `boolean`                 | -       | Controlled open state                                                  |\n| `defaultOpen?`  | `boolean`                 | `false` | Default open state for uncontrolled usage                              |\n| `onOpenChange?` | `(open: boolean) => void` | -       | Callback fired when open state changes                                 |\n| `disabled?`     | `boolean`                 | `false` | Whether the collapsible is disabled                                    |\n| `triggerId?`    | `string`                  | -       | Unique identifier for the trigger element                              |\n| `contentId?`    | `string`                  | -       | Unique identifier for the content element                              |\n| `children?`     | `React.ReactNode`         | -       | Child components                                                       |",
+      "translation": "| الاسم            | النوع                      | القيمة الافتراضية | الوصف                                                            |\n| --------------- | ------------------------- | ------- | ---------------------------------------------------------------------- |\n| `as?`           | `React.ElementType`       | `\"div\"` | نوع المكوّن متعدد الأشكال                                             |\n| `id?`           | `string`                  | -       | معرّف أساسي مخصص لعلاقات ARIA. يُولَّد تلقائيًا إذا لم يُقدَّم. |\n| `open?`         | `boolean`                 | -       | حالة الفتح المتحكَّم بها                                                  |\n| `defaultOpen?`  | `boolean`                 | `false` | حالة الفتح الافتراضية للاستخدام غير المتحكَّم به                              |\n| `onOpenChange?` | `(open: boolean) => void` | -       | دالة رد نداء تُستدعى عند تغيّر حالة الفتح                                 |\n| `disabled?`     | `boolean`                 | `false` | ما إذا كان العنصر القابل للطي معطّلًا                                    |\n| `triggerId?`    | `string`                  | -       | معرّف فريد لعنصر المشغّل                              |\n| `contentId?`    | `string`                  | -       | معرّف فريد لعنصر المحتوى                              |\n| `children?`     | `React.ReactNode`         | -       | المكوّنات الأبناء                                                       |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**الأحداث**"
+    },
+    "9c159473d1d0": {
+      "source": "| Name           | Parameters        | Description        | When Triggered                          |\n| -------------- | ----------------- | ------------------ | --------------------------------------- |\n| `onOpenChange` | `(open: boolean)` | Open state changes | User interaction or programmatic change |",
+      "translation": "| الاسم           | المعاملات        | الوصف        | وقت الإطلاق                          |\n| -------------- | ----------------- | ------------------ | --------------------------------------- |\n| `onOpenChange` | `(open: boolean)` | تغيّر حالة الفتح | تفاعل المستخدم أو تغيير برمجي |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**سمات HTML**"
+    },
+    "0cd3c99d9ea0": {
+      "source": "| Attribute       | Value                | Purpose                  |\n| --------------- | -------------------- | ------------------------ |\n| `data-state`    | `\"open\" \\| \"closed\"` | Indicates current state  |\n| `data-disabled` | `\"\"` (when disabled) | Indicates disabled state |",
+      "translation": "| السمة       | القيمة                | الغرض                  |\n| --------------- | -------------------- | ------------------------ |\n| `data-state`    | `\"open\" \\| \"closed\"` | يشير إلى الحالة الحالية  |\n| `data-disabled` | `\"\"` (عند التعطيل) | يشير إلى الحالة المعطّلة |"
+    },
+    "80ba2a00e349": {
+      "source": "### Collapsible.Trigger {#collapsibletrigger}",
+      "translation": "### Collapsible.Trigger {#collapsibletrigger}"
+    },
+    "b8d3a1295fb7": {
+      "source": "Interactive element that toggles the content visibility with full accessibility\nsupport. Extends all `Button` component props including polymorphic rendering\nvia the `as` prop.",
+      "translation": "عنصر تفاعلي يبدّل ظهور المحتوى مع دعم كامل لإمكانية الوصول. يمتد ليشمل جميع خصائص مكوّن `Button` بما في ذلك العرض متعدد الأشكال عبر الخاصية `as`."
+    },
+    "480b5cee6683": {
+      "source": "| Name               | Type                                                                             | Default     | Description                                         |\n| ------------------ | -------------------------------------------------------------------------------- | ----------- | --------------------------------------------------- |\n| `as?`              | `React.ElementType`                                                              | `\"button\"`  | Element type for polymorphic rendering              |\n| `children?`        | `React.ReactNode \\| ((state: CollapsibleTriggerRenderProps) => React.ReactNode)` | -           | Trigger content or render props function            |\n| `disabled?`        | `boolean`                                                                        | `false`     | Whether trigger is disabled                         |\n| `isLoading?`       | `boolean`                                                                        | `false`     | Loading state with screen reader support            |\n| `isPressed?`       | `boolean`                                                                        | `undefined` | Toggle state - creates a toggle button when defined |\n| `onPressedChange?` | `(pressed: boolean) => void`                                                     | `undefined` | Callback fired when toggle state changes            |\n| `...props`         | `ButtonProps`                                                                    | -           | All standard Button component attributes            |",
+      "translation": "| الاسم               | النوع                                                                             | القيمة الافتراضية     | الوصف                                         |\n| ------------------ | -------------------------------------------------------------------------------- | ----------- | --------------------------------------------------- |\n| `as?`              | `React.ElementType`                                                              | `\"button\"`  | نوع العنصر للعرض متعدد الأشكال              |\n| `children?`        | `React.ReactNode \\| ((state: CollapsibleTriggerRenderProps) => React.ReactNode)` | -           | محتوى المشغّل أو دالة خصائص العرض            |\n| `disabled?`        | `boolean`                                                                        | `false`     | ما إذا كان المشغّل معطّلًا                         |\n| `isLoading?`       | `boolean`                                                                        | `false`     | حالة التحميل مع دعم قارئات الشاشة            |\n| `isPressed?`       | `boolean`                                                                        | `undefined` | حالة التبديل - تُنشئ زر تبديل عند تعريفها |\n| `onPressedChange?` | `(pressed: boolean) => void`                                                     | `undefined` | دالة رد نداء تُستدعى عند تغيّر حالة التبديل            |\n| `...props`         | `ButtonProps`                                                                    | -           | جميع السمات القياسية لمكوّن Button            |"
+    },
+    "6fc926ea0901": {
+      "source": "**Render Props (CollapsibleTriggerRenderProps)**",
+      "translation": "**خصائص العرض (CollapsibleTriggerRenderProps)**"
+    },
+    "0bd66e481bb4": {
+      "source": "| Property   | Type         | Description                                          |\n| ---------- | ------------ | ---------------------------------------------------- |\n| `isOpen`   | `boolean`    | Whether the collapsible content is currently visible |\n| `disabled` | `boolean`    | Whether the trigger is disabled                      |\n| `open`     | `() => void` | Function to programmatically open the collapsible    |\n| `close`    | `() => void` | Function to programmatically close the collapsible   |\n| `toggle`   | `() => void` | Function to programmatically toggle the collapsible  |",
+      "translation": "| الخاصية   | النوع         | الوصف                                          |\n| ---------- | ------------ | ---------------------------------------------------- |\n| `isOpen`   | `boolean`    | ما إذا كان المحتوى القابل للطي ظاهرًا حاليًا |\n| `disabled` | `boolean`    | ما إذا كان المشغّل معطّلًا                      |\n| `open`     | `() => void` | دالة لفتح العنصر القابل للطي برمجيًا    |\n| `close`    | `() => void` | دالة لإغلاق العنصر القابل للطي برمجيًا   |\n| `toggle`   | `() => void` | دالة لتبديل العنصر القابل للطي برمجيًا  |"
+    },
+    "8153393b06ac": {
+      "source": "| Name      | Parameters                  | Description     | When Triggered          |\n| --------- | --------------------------- | --------------- | ----------------------- |\n| `onClick` | `(event: React.MouseEvent)` | Trigger clicked | Mouse click interaction |",
+      "translation": "| الاسم      | المعاملات                  | الوصف     | وقت الإطلاق          |\n| --------- | --------------------------- | --------------- | ----------------------- |\n| `onClick` | `(event: React.MouseEvent)` | تم النقر على المشغّل | تفاعل النقر بالفأرة |"
+    },
+    "1c8d5896e2f7": {
+      "source": "| Attribute       | Value                | Purpose                                     |\n| --------------- | -------------------- | ------------------------------------------- |\n| `disabled`      | `boolean`            | Native disabled attribute (button elements) |\n| `aria-expanded` | `boolean`            | Indicates whether the content is expanded   |\n| `aria-controls` | `string`             | References the ID of the content element    |\n| `data-state`    | `\"open\" \\| \"closed\"` | Indicates current state                     |",
+      "translation": "| السمة       | القيمة                | الغرض                                     |\n| --------------- | -------------------- | ------------------------------------------- |\n| `disabled`      | `boolean`            | سمة disabled الأصلية (عناصر الأزرار) |\n| `aria-expanded` | `boolean`            | يشير إلى ما إذا كان المحتوى موسّعًا   |\n| `aria-controls` | `string`             | يشير إلى معرّف عنصر المحتوى    |\n| `data-state`    | `\"open\" \\| \"closed\"` | يشير إلى الحالة الحالية                     |"
+    },
+    "9eeec12a93cb": {
+      "source": "### Collapsible.Content {#collapsiblecontent}",
+      "translation": "### Collapsible.Content {#collapsiblecontent}"
+    },
+    "cf9e56f5427c": {
+      "source": "Container that shows/hides based on the collapsible state with advanced\nfeatures.",
+      "translation": "حاوية تظهر/تختفي بناءً على حالة العنصر القابل للطي مع ميزات متقدمة."
+    },
+    "1f95da31ffe8": {
+      "source": "| Name             | Type                     | Default | Description                                             |\n| ---------------- | ------------------------ | ------- | ------------------------------------------------------- |\n| `as?`            | `React.ElementType`      | `\"div\"` | Element type for polymorphic rendering                  |\n| `forceMount?`    | `boolean`                | `false` | Force content to remain mounted when closed             |\n| `children?`      | `React.ReactNode`        | -       | Content to be shown/hidden                              |\n| `onBeforeMatch?` | `(event: Event) => void` | -       | Callback fired when content is found via browser search |",
+      "translation": "| الاسم             | النوع                     | القيمة الافتراضية | الوصف                                             |\n| ---------------- | ------------------------ | ------- | ------------------------------------------------------- |\n| `as?`            | `React.ElementType`      | `\"div\"` | نوع العنصر للعرض متعدد الأشكال                  |\n| `forceMount?`    | `boolean`                | `false` | فرض بقاء المحتوى مركّبًا عند الإغلاق             |\n| `children?`      | `React.ReactNode`        | -       | المحتوى المراد إظهاره/إخفاؤه                              |\n| `onBeforeMatch?` | `(event: Event) => void` | -       | دالة رد نداء تُستدعى عند العثور على المحتوى عبر البحث في المتصفح |"
+    },
+    "d9571c05aeaa": {
+      "source": "| Name            | Parameters       | Description                      | When Triggered                                   |\n| --------------- | ---------------- | -------------------------------- | ------------------------------------------------ |\n| `onBeforeMatch` | `(event: Event)` | Content found via browser search | Browser's \"find on page\" feature locates content |",
+      "translation": "| الاسم            | المعاملات       | الوصف                      | وقت الإطلاق                                   |\n| --------------- | ---------------- | -------------------------------- | ------------------------------------------------ |\n| `onBeforeMatch` | `(event: Event)` | تم العثور على المحتوى عبر البحث في المتصفح | تعثر ميزة \"البحث في الصفحة\" في المتصفح على المحتوى |"
+    },
+    "4f77dce460f7": {
+      "source": "| Attribute       | Value                   | Purpose                             |\n| --------------- | ----------------------- | ----------------------------------- |\n| `hidden`        | `true \\| \"until-found\"` | Controls visibility and findability |\n| `data-state`    | `\"open\" \\| \"closed\"`    | Indicates current state             |\n| `data-disabled` | `\"\"` (when disabled)    | Indicates disabled state            |",
+      "translation": "| السمة       | القيمة                   | الغرض                             |\n| --------------- | ----------------------- | ----------------------------------- |\n| `hidden`        | `true \\| \"until-found\"` | يتحكم في الظهور وقابلية العثور |\n| `data-state`    | `\"open\" \\| \"closed\"`    | يشير إلى الحالة الحالية             |\n| `data-disabled` | `\"\"` (عند التعطيل)    | يشير إلى الحالة المعطّلة            |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## تفاعلات لوحة المفاتيح {#keyboard-interactions}"
+    },
+    "2d30b7bf44c0": {
+      "source": "| Key           | Action                     | Context         | Notes                                      |\n| ------------- | -------------------------- | --------------- | ------------------------------------------ |\n| `Tab`         | Navigate to trigger        | Always          | Moves focus to the trigger element         |\n| `Shift + Tab` | Navigate away from trigger | Always          | Moves focus to previous focusable element  |\n| `Enter`       | Toggle content             | Trigger focused | Activates the trigger to show/hide content |\n| `Space`       | Toggle content             | Trigger focused | Alternative activation method for trigger  |",
+      "translation": "| المفتاح           | الإجراء                     | السياق         | ملاحظات                                      |\n| ------------- | -------------------------- | --------------- | ------------------------------------------ |\n| `Tab`         | الانتقال إلى المشغّل        | دائمًا          | ينقل التركيز إلى عنصر المشغّل         |\n| `Shift + Tab` | الابتعاد عن المشغّل | دائمًا          | ينقل التركيز إلى العنصر السابق القابل للتركيز  |\n| `Enter`       | تبديل المحتوى             | التركيز على المشغّل | يفعّل المشغّل لإظهار/إخفاء المحتوى |\n| `Space`       | تبديل المحتوى             | التركيز على المشغّل | طريقة تفعيل بديلة للمشغّل  |"
+    }
+  }
+}

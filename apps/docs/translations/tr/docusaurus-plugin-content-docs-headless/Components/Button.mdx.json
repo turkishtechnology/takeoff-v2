@@ -1,0 +1,161 @@
+{
+  "source": "headless/Components/Button.mdx",
+  "segments": {
+    "794145f030ff": {
+      "source": "Button",
+      "translation": "Button"
+    },
+    "617c08b8ee88": {
+      "source": "A headless, accessible button component with complete keyboard support and toggle functionality",
+      "translation": "Eksiksiz klavye desteği ve toggle işlevine sahip headless, erişilebilir bir button komponenti"
+    },
+    "bed6d8af5fb7": {
+      "source": "# Button {#button}",
+      "translation": "# Button {#button}"
+    },
+    "5750b6a8c488": {
+      "source": "A headless, accessible button component that provides complete keyboard support\nand toggle functionality.",
+      "translation": "Eksiksiz klavye desteği ve toggle işlevi sunan headless, erişilebilir\nbir button komponenti."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "fa52cd025e6b": {
+      "source": "- ✅ Polymorphic rendering via `as` prop — renders as any HTML element or\n  component\n- ✅ Toggle button functionality with controlled and uncontrolled modes\n- ✅ Loading state management with `isLoading` prop\n- ✅ Auto-focus support on mount\n- ✅ Disabled state management",
+      "translation": "- ✅ `as` prop'u ile polimorfik render: herhangi bir HTML öğesi veya\n  komponent olarak render edilir\n- ✅ Kontrollü ve kontrolsüz modlarla toggle button işlevi\n- ✅ `isLoading` prop'u ile yükleme durumu yönetimi\n- ✅ Mount sırasında otomatik odak desteği\n- ✅ Devre dışı durum yönetimi"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "2baa865409f6": {
+      "source": "The Button is a single component that can be configured for different use cases:",
+      "translation": "Button, farklı kullanım senaryoları için yapılandırılabilen tek bir komponenttir:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Yapı {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Veri Akışı:**"
+    },
+    "0dff9e64a665": {
+      "source": "- Single component with complete keyboard support and toggle functionality\n- Manages its own state or accepts controlled props\n- Provides comprehensive accessibility features",
+      "translation": "- Eksiksiz klavye desteği ve toggle işlevine sahip tek bir komponent\n- Kendi durumunu yönetir veya kontrollü prop'lar kabul eder\n- Kapsamlı erişilebilirlik özellikleri sunar"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "36ce4cb5c57a": {
+      "source": "### Basic Usage {#basic-usage}",
+      "translation": "### Temel Kullanım {#basic-usage}"
+    },
+    "fe9d416f1aa3": {
+      "source": "Simple button with click handler:",
+      "translation": "Tıklama işleyicisine sahip basit bir button:"
+    },
+    "921d1889edc7": {
+      "source": "### Toggle Button {#toggle-button}",
+      "translation": "### Toggle Button {#toggle-button}"
+    },
+    "2ba5f8a5ae35": {
+      "source": "Create a toggle button with controlled state:",
+      "translation": "Kontrollü duruma sahip bir toggle button oluşturun:"
+    },
+    "67e1e8474746": {
+      "source": "### Loading State {#loading-state}",
+      "translation": "### Yükleme Durumu {#loading-state}"
+    },
+    "eba21ac472f2": {
+      "source": "Button with loading state:",
+      "translation": "Yükleme durumuna sahip button:"
+    },
+    "fb9dd4d61a2b": {
+      "source": "### Polymorphic Rendering {#polymorphic-rendering}",
+      "translation": "### Polimorfik Render {#polymorphic-rendering}"
+    },
+    "645fea7e39ef": {
+      "source": "Render as different HTML elements:",
+      "translation": "Farklı HTML öğeleri olarak render edin:"
+    },
+    "b7b8f4a1d8d0": {
+      "source": "While `disabled` or `isLoading`, a non-native element cancels the click's\ndefault action, and a plain `as='a'` additionally drops its `href`, so an inert\nlink cannot navigate (`aria-disabled`, `tabIndex` and `aria-busy` are\nunchanged).",
+      "translation": "`disabled` veya `isLoading` durumundayken yerel olmayan bir öğe tıklamanın\nvarsayılan eylemini iptal eder; düz bir `as='a'` ise ek olarak `href` değerini kaldırır, böylece etkisiz\nbir bağlantı gezinme yapamaz (`aria-disabled`, `tabIndex` ve `aria-busy`\ndeğişmez)."
+    },
+    "241d862c0ece": {
+      "source": "### Auto-focus and Disabled States {#auto-focus-and-disabled-states}",
+      "translation": "### Otomatik Odak ve Devre Dışı Durumlar {#auto-focus-and-disabled-states}"
+    },
+    "fe8d66c5b61a": {
+      "source": "Button with auto-focus and disabled state management:",
+      "translation": "Otomatik odak ve devre dışı durum yönetimine sahip button:"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "416f2da62b50": {
+      "source": "### Button {#button-1}",
+      "translation": "### Button {#button-1}"
+    },
+    "7d0ed7ed36a6": {
+      "source": "A headless, accessible button component with complete keyboard support and\ntoggle functionality.",
+      "translation": "Eksiksiz klavye desteği ve toggle işlevine sahip headless, erişilebilir\nbir button komponenti."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Prop'lar**"
+    },
+    "ce1c27259ad4": {
+      "source": "| Name               | Type                                            | Default     | Description                                                 |\n| ------------------ | ----------------------------------------------- | ----------- | ----------------------------------------------------------- |\n| `as?`              | `React.ElementType`                             | `\"button\"`  | The element type to render as                               |\n| `type?`            | `\"button\" \\| \"submit\" \\| \"reset\"`               | `\"button\"`  | Button type (only applies when as=\"button\")                 |\n| `disabled?`        | `boolean`                                       | `false`     | Disabled state - properly announced to screen readers       |\n| `autoFocus?`       | `boolean`                                       | `false`     | Whether the button should receive focus when first rendered |\n| `isLoading?`       | `boolean`                                       | `false`     | Loading state with screen reader support                    |\n| `isPressed?`       | `boolean`                                       | `undefined` | Controlled toggle state - when defined, creates a toggle    |\n| `defaultPressed?`  | `boolean`                                       | `undefined` | Uncontrolled initial toggle state; creates a toggle button  |\n| `onPressedChange?` | `(pressed: boolean) => void`                    | `undefined` | Callback fired when toggle state changes                    |\n| `children?`        | `React.ReactNode`                               | `undefined` | Component content                                           |\n| `onClick?`         | `React.MouseEventHandler<HTMLButtonElement>`    | `undefined` | Click event handler                                         |\n| `onKeyDown?`       | `React.KeyboardEventHandler<HTMLButtonElement>` | `undefined` | Keyboard event handler                                      |\n| `className?`       | `string`                                        | `undefined` | CSS class names                                             |\n| `style?`           | `React.CSSProperties`                           | `undefined` | Inline styles                                               |\n| `ref?`             | `React.Ref<HTMLElement>`                        | `undefined` | Ref to the underlying element                               |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------------------ | ----------------------------------------------- | ----------- | ----------------------------------------------------------- |\n| `as?` | `React.ElementType` | `\"button\"` | Render edilecek öğe türü |\n| `type?` | `\"button\" \\| \"submit\" \\| \"reset\"` | `\"button\"` | Button türü (yalnızca as=\"button\" olduğunda geçerlidir) |\n| `disabled?` | `boolean` | `false` | Devre dışı durum; ekran okuyuculara doğru şekilde duyurulur |\n| `autoFocus?` | `boolean` | `false` | Button'un ilk render edildiğinde odak alıp almayacağı |\n| `isLoading?` | `boolean` | `false` | Ekran okuyucu desteğine sahip yükleme durumu |\n| `isPressed?` | `boolean` | `undefined` | Kontrollü toggle durumu; tanımlandığında bir toggle oluşturur |\n| `defaultPressed?` | `boolean` | `undefined` | Kontrolsüz başlangıç toggle durumu; bir toggle button oluşturur |\n| `onPressedChange?` | `(pressed: boolean) => void` | `undefined` | Toggle durumu değiştiğinde çağrılan callback |\n| `children?` | `React.ReactNode` | `undefined` | Komponent içeriği |\n| `onClick?` | `React.MouseEventHandler<HTMLButtonElement>` | `undefined` | Tıklama olayı işleyicisi |\n| `onKeyDown?` | `React.KeyboardEventHandler<HTMLButtonElement>` | `undefined` | Klavye olayı işleyicisi |\n| `className?` | `string` | `undefined` | CSS sınıf adları |\n| `style?` | `React.CSSProperties` | `undefined` | Satır içi stiller |\n| `ref?` | `React.Ref<HTMLElement>` | `undefined` | Alttaki öğeye ref |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Olaylar**"
+    },
+    "8801714b2ba7": {
+      "source": "| Name              | Parameters                                        | Description         | When Triggered                                           |\n| ----------------- | ------------------------------------------------- | ------------------- | -------------------------------------------------------- |\n| `onClick`         | `(event: React.MouseEvent<HTMLButtonElement>)`    | Mouse click event   | User clicks the button                                   |\n| `onKeyDown`       | `(event: React.KeyboardEvent<HTMLButtonElement>)` | Keyboard event      | User presses a key while button is focused               |\n| `onPressedChange` | `(pressed: boolean)`                              | Toggle state change | Toggle button state changes (controlled or uncontrolled) |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ----------------- | ------------------------------------------------- | ------------------- | -------------------------------------------------------- |\n| `onClick` | `(event: React.MouseEvent<HTMLButtonElement>)` | Fare tıklama olayı | Kullanıcı button'a tıkladığında |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLButtonElement>)` | Klavye olayı | Button odaktayken kullanıcı bir tuşa bastığında |\n| `onPressedChange` | `(pressed: boolean)` | Toggle durum değişikliği | Toggle button durumu değiştiğinde (kontrollü veya kontrolsüz) |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**HTML Öznitelikleri**"
+    },
+    "ee4bea3e2952": {
+      "source": "| Attribute        | Value | Purpose                                                        |\n| ---------------- | ----- | -------------------------------------------------------------- |\n| `data-disabled`  | `\"\"`  | Styling hook for disabled state                                |\n| `data-loading`   | `\"\"`  | Styling hook for loading state                                 |\n| `data-pressed`   | `\"\"`  | Present when component is in toggle mode and currently pressed |\n| `data-autofocus` | `\"\"`  | Styling hook for auto-focused buttons                          |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ---------------- | ----- | -------------------------------------------------------------- |\n| `data-disabled` | `\"\"` | Devre dışı durum için stil kancası |\n| `data-loading` | `\"\"` | Yükleme durumu için stil kancası |\n| `data-pressed` | `\"\"` | Komponent toggle modundayken ve o anda basılıyken bulunur |\n| `data-autofocus` | `\"\"` | Otomatik odaklanan button'lar için stil kancası |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "9cdc5b4acdbf": {
+      "source": "Complete keyboard behavior for the Button component:",
+      "translation": "Button komponenti için eksiksiz klavye davranışı:"
+    },
+    "90d6a4b8b33a": {
+      "source": "| Key           | Action                    | Context        | Notes                                          |\n| ------------- | ------------------------- | -------------- | ---------------------------------------------- |\n| `Tab`         | Navigate to button        | Always         | Moves focus to the button (unless disabled)    |\n| `Shift + Tab` | Navigate away from button | Always         | Moves focus away from the button               |\n| `Enter`       | Activate button           | Button focused | Triggers click handler and toggle state change |\n| `Space`       | Activate button           | Button focused | Alternative activation method, same as Enter   |",
+      "translation": "| Tuş | Eylem | Bağlam | Notlar |\n| ------------- | ------------------------- | -------------- | ---------------------------------------------- |\n| `Tab` | Button'a git | Her zaman | Odağı button'a taşır (devre dışı değilse) |\n| `Shift + Tab` | Button'dan ayrıl | Her zaman | Odağı button'dan uzaklaştırır |\n| `Enter` | Button'u etkinleştir | Button odakta | Tıklama işleyicisini ve toggle durum değişikliğini tetikler |\n| `Space` | Button'u etkinleştir | Button odakta | Alternatif etkinleştirme yöntemi, Enter ile aynı |"
+    },
+    "c5ad3b37a6f6": {
+      "source": "**Accessibility Notes:**",
+      "translation": "**Erişilebilirlik Notları:**"
+    },
+    "cfc158553df2": {
+      "source": "- Disabled buttons have `tabIndex={-1}` and cannot receive focus\n- Loading buttons remain focusable and announce loading state to screen readers\n- Toggle buttons properly announce their pressed state via `aria-pressed`\n- Screen reader users receive loading announcements via `aria-live=\"polite\"`\n- Polymorphic rendering maintains button semantics with proper `role` attribute",
+      "translation": "- Devre dışı button'lar `tabIndex={-1}` değerine sahiptir ve odak alamaz\n- Yüklenen button'lar odaklanabilir kalır ve yükleme durumunu ekran okuyuculara duyurur\n- Toggle button'lar basılı durumlarını `aria-pressed` ile doğru şekilde duyurur\n- Ekran okuyucu kullanıcıları yükleme duyurularını `aria-live=\"polite\"` aracılığıyla alır\n- Polimorfik render, uygun `role` özniteliğiyle button anlamını korur"
+    }
+  }
+}

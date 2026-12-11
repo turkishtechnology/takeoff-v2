@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/split-button.mdx",
+  "segments": {
+    "e616fdafd34a": {
+      "source": "SplitButton",
+      "translation": "SplitButton"
+    },
+    "caeccc30ee80": {
+      "source": "A main action joined to a menu toggle that opens related secondary actions, with Button's look and Dropdown's menu.",
+      "translation": "Eine Hauptaktion, verbunden mit einem Menü-Umschalter, der verwandte sekundäre Aktionen öffnet, mit dem Aussehen von Button und dem Menü von Dropdown."
+    },
+    "72c26762ddcc": {
+      "source": "# SplitButton {#splitbutton}",
+      "translation": "# SplitButton {#splitbutton}"
+    },
+    "c0a09855f8a2": {
+      "source": "`SplitButton` joins a main action to a menu toggle that opens related secondary\nactions, so the most common choice is one click away and the alternatives stay\nclose without crowding the layout. The halves are drawn by\n[Button](/docs/components/button) and the menu is\n[Dropdown](/docs/components/dropdown)'s: same items, keyboard model and look.\nBehavior comes from Spar's `Button` and `DropdownMenu` primitives.",
+      "translation": "`SplitButton` verbindet eine Hauptaktion mit einem Menü-Umschalter, der verwandte sekundäre\nAktionen öffnet, sodass die häufigste Wahl nur einen Klick entfernt ist und die Alternativen\ngriffbereit bleiben, ohne das Layout zu überladen. Die beiden Hälften werden von\n[Button](/docs/components/button) gezeichnet, und das Menü ist das von\n[Dropdown](/docs/components/dropdown): dieselben Items, dasselbe Tastaturmodell und dasselbe Aussehen.\nDas Verhalten stammt von den Spar-Primitives `Button` und `DropdownMenu`."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "ff46ffa3d763": {
+      "source": "`SplitButton.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport` **are**\n`Dropdown.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport`: their props,\nclasses (`tk-dropdown-*`) and provider theme keys (`DropdownItem`, …) are\nshared, so see the [Dropdown API](/docs/components/dropdown#api-reference) for\nthem.",
+      "translation": "`SplitButton.Item`, `.Group`, `.Label`, `.Separator` und `.Viewport` **sind**\n`Dropdown.Item`, `.Group`, `.Label`, `.Separator` und `.Viewport`: Ihre Props,\nKlassen (`tk-dropdown-*`) und Provider-Theme-Keys (`DropdownItem`, …) werden\ngeteilt; siehe dazu die [Dropdown-API](/docs/components/dropdown#api-reference)."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "9320bb7d227a": {
+      "source": "## Combination types {#combination-types}",
+      "translation": "## Kombinationstypen {#combination-types}"
+    },
+    "31fc2385c8fe": {
+      "source": "`type` sets how the halves are combined: `basic` joins them with a divider line,\n`divided` joins them with a small gap, and `relaxed` keeps two separate buttons\nfor a lighter look and clearer targets.",
+      "translation": "`type` legt fest, wie die Hälften kombiniert werden: `basic` verbindet sie mit einer Trennlinie,\n`divided` verbindet sie mit einem kleinen Abstand, und `relaxed` behält zwei separate Buttons\nfür ein leichteres Erscheinungsbild und klarere Zielflächen bei."
+    },
+    "e3b39b56511e": {
+      "source": "## Variants and appearances {#variants-and-appearances}",
+      "translation": "## Varianten und Erscheinungsbilder {#variants-and-appearances}"
+    },
+    "e2f2da6c85f8": {
+      "source": "Use `primary` for the most important action on the page, `secondary` for less\nprominent ones, and `neutral` for contextual actions. `appearance` is `filled`,\n`outlined` or `filledLight`.",
+      "translation": "Verwenden Sie `primary` für die wichtigste Aktion auf der Seite, `secondary` für weniger\nprominente und `neutral` für kontextbezogene Aktionen. `appearance` ist `filled`,\n`outlined` oder `filledLight`."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "00250fdfc090": {
+      "source": "## Disabled and loading {#disabled-and-loading}",
+      "translation": "## Deaktiviert und Laden {#disabled-and-loading}"
+    },
+    "66d140fcd33a": {
+      "source": "`disabled` on the root disables both halves. `disabled` on `SplitButton.Action`\nor `SplitButton.Trigger` disables only that half. `loading` on the action shows\nButton's spinner and blocks it while the menu stays usable.",
+      "translation": "`disabled` an der Root deaktiviert beide Hälften. `disabled` an `SplitButton.Action`\noder `SplitButton.Trigger` deaktiviert nur diese Hälfte. `loading` an der Aktion zeigt den\nSpinner von Button und blockiert sie, während das Menü bedienbar bleibt."
+    },
+    "574c4d115953": {
+      "source": "## Remember the last choice {#remember-the-last-choice}",
+      "translation": "## Die letzte Wahl merken {#remember-the-last-choice}"
+    },
+    "14b029634a18": {
+      "source": "The action is your own content, so a menu can switch what it runs: pick a merge\nmethod from the menu, then run it from the main button.",
+      "translation": "Die Aktion ist Ihr eigener Inhalt, daher kann ein Menü ändern, was sie ausführt: Wählen Sie eine Merge-Methode\nim Menü und führen Sie sie dann über den Haupt-Button aus."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrolliert {#controlled}"
+    },
+    "18b75705d1ed": {
+      "source": "`open` / `onOpenChange` control the menu.",
+      "translation": "`open` / `onOpenChange` steuern das Menü."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "2b8b57b5a420": {
+      "source": "- The root is `role=\"group\"`; name it with `aria-label` or `aria-labelledby`.\n- The action and the toggle are two tab stops. The toggle is icon-only and is\n  named by `triggerLabel` (default \"More options\"); translate it there or\n  through the provider's `SplitButton` `defaultProps`.\n- The toggle has `aria-haspopup=\"menu\"`, `aria-expanded` and `aria-controls`;\n  the panel is `role=\"menu\"`, labelled by the toggle.\n- Opening with a click focuses nothing inside the panel; opening with the\n  keyboard highlights the first (or last) item. Closing returns focus to the\n  toggle.",
+      "translation": "- Die Root ist `role=\"group\"`; benennen Sie sie mit `aria-label` oder `aria-labelledby`.\n- Aktion und Umschalter sind zwei Tab-Stopps. Der Umschalter besteht nur aus einem Icon und wird\n  über `triggerLabel` benannt (Standard \"More options\"); übersetzen Sie ihn dort oder\n  über die `SplitButton`-`defaultProps` des Providers.\n- Der Umschalter hat `aria-haspopup=\"menu\"`, `aria-expanded` und `aria-controls`;\n  das Panel ist `role=\"menu\"` und wird vom Umschalter beschriftet.\n- Beim Öffnen per Klick wird nichts im Panel fokussiert; beim Öffnen per\n  Tastatur wird das erste (oder letzte) Item hervorgehoben. Beim Schließen kehrt der Fokus zum\n  Umschalter zurück."
+    },
+    "249171b21f56": {
+      "source": "| Key                                 | Behavior                                                        |\n| ----------------------------------- | --------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | On the action: run it. On the toggle: open and highlight first. |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | On the toggle: open onto the first / last item.                 |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | In the menu: next / previous enabled item; wraps.               |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | First / last enabled item.                                      |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | In the menu: select the highlighted item.                       |\n| <kbd>Esc</kbd>                      | Close and return focus to the toggle.                           |\n| <kbd>Tab</kbd>                      | Kept inside a modal menu (the default); closes a non-modal one. |\n| Characters                          | Typeahead to the matching item.                                 |",
+      "translation": "| Taste                               | Verhalten                                                       |\n| ----------------------------------- | --------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Auf der Aktion: ausführen. Auf dem Umschalter: öffnen und erstes Item hervorheben. |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Auf dem Umschalter: öffnen mit dem ersten / letzten Item.       |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Im Menü: nächstes / vorheriges aktiviertes Item; springt am Ende um. |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | Erstes / letztes aktiviertes Item.                              |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Im Menü: das hervorgehobene Item auswählen.                     |\n| <kbd>Esc</kbd>                      | Schließen und Fokus an den Umschalter zurückgeben.              |\n| <kbd>Tab</kbd>                      | Bleibt in einem modalen Menü (Standard); schließt ein nicht-modales. |\n| Zeichen                             | Typeahead zum passenden Item.                                   |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

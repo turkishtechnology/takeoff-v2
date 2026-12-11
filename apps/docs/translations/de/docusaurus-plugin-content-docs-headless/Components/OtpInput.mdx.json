@@ -1,0 +1,121 @@
+{
+  "source": "headless/Components/OtpInput.mdx",
+  "segments": {
+    "646f8128c6b8": {
+      "source": "OtpInput",
+      "translation": "OtpInput"
+    },
+    "97ebe66a912c": {
+      "source": "Headless one-time-code field with one box per character, paste and SMS autofill, and Field integration.",
+      "translation": "Headless-Feld für Einmalcodes mit einem Kästchen pro Zeichen, Einfügen und SMS-Autofill sowie Field-Integration."
+    },
+    "002e5afa6099": {
+      "source": "# OtpInput {#otpinput}",
+      "translation": "# OtpInput {#otpinput}"
+    },
+    "2330ac52cce4": {
+      "source": "A headless one-time-code field: one native `<input>` per character inside a\n`role=\"group\"`. The value is one contiguous string. Typing fills a box and moves\non, Backspace and Delete remove characters (later ones shift left), and a paste\nor an SMS autofill spreads across the boxes.",
+      "translation": "Ein Headless-Feld für Einmalcodes: ein natives `<input>` pro Zeichen innerhalb einer\n`role=\"group\"`. Der Wert ist eine zusammenhängende Zeichenkette. Eine Eingabe füllt ein Kästchen und springt\nweiter, Backspace und Delete entfernen Zeichen (nachfolgende rücken nach links), und ein Einfügen\noder ein SMS-Autofill verteilt sich auf die Kästchen."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Live-Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Funktionen {#features}"
+    },
+    "0ca1ca9660ee": {
+      "source": "- ✅ One labelled `<input>` per character; `autocomplete=\"one-time-code\"` on the\n  first box for SMS autofill\n- ✅ `numeric`, `alphanumeric` or `alphabetic`; rejected characters are dropped\n- ✅ Contiguous value: focus never rests past the first empty box\n- ✅ Paste fills from the focused box; a full-length paste replaces the value\n- ✅ `onValueComplete` fires once when the last box fills\n- ✅ Inherits `disabled` / `readOnly` / `invalid` / `required`, the label and\n  the messages from `Field`\n- ✅ `name` submits the value through a hidden input\n- ✅ Polymorphic root and boxes via `as`",
+      "translation": "- ✅ Ein beschriftetes `<input>` pro Zeichen; `autocomplete=\"one-time-code\"` auf dem\n  ersten Kästchen für SMS-Autofill\n- ✅ `numeric`, `alphanumeric` oder `alphabetic`; abgelehnte Zeichen werden verworfen\n- ✅ Zusammenhängender Wert: Der Fokus bleibt nie hinter dem ersten leeren Kästchen stehen\n- ✅ Einfügen füllt ab dem fokussierten Kästchen; ein Einfügen in voller Länge ersetzt den Wert\n- ✅ `onValueComplete` wird einmal ausgelöst, wenn das letzte Kästchen gefüllt wird\n- ✅ Übernimmt `disabled` / `readOnly` / `invalid` / `required`, das Label und\n  die Meldungen von `Field`\n- ✅ `name` sendet den Wert über ein verstecktes Input mit\n- ✅ Polymorphe Wurzel und Kästchen über `as`"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Aufbau {#anatomy}"
+    },
+    "a32d59d44582": {
+      "source": "`OtpInput` and `OtpInput.Root` are the same component; `OtpInputSlot` is also\nexported on its own. `useOtpInputContext()` reads the value and length in a\ncustom part.",
+      "translation": "`OtpInput` und `OtpInput.Root` sind dieselbe Komponente; `OtpInputSlot` wird zusätzlich\neigenständig exportiert. `useOtpInputContext()` liest Wert und Länge in einem\neigenen Teil aus."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Codebeispiele {#code-examples}"
+    },
+    "277ed7a87860": {
+      "source": "### Inside a Field, completing a form {#inside-a-field-completing-a-form}",
+      "translation": "### In einem Field, beim Ausfüllen eines Formulars {#inside-a-field-completing-a-form}"
+    },
+    "63a5304401bb": {
+      "source": "### Hidden PIN with letters {#hidden-pin-with-letters}",
+      "translation": "### Verborgene PIN mit Buchstaben {#hidden-pin-with-letters}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    },
+    "7c649ed1569e": {
+      "source": "### OtpInput / OtpInput.Root {#otpinput--otpinputroot}",
+      "translation": "### OtpInput / OtpInput.Root {#otpinput--otpinputroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Props {#props}"
+    },
+    "5cd5d79cd218": {
+      "source": "| Name            | Type                                          | Default            | Description                                    |\n| --------------- | --------------------------------------------- | ------------------ | ---------------------------------------------- |\n| `value?`        | `string`                                      | `undefined`        | Controlled value                               |\n| `defaultValue?` | `string`                                      | `undefined`        | Initial value for uncontrolled usage           |\n| `length?`       | `number`                                      | `6`                | Number of boxes                                |\n| `type?`         | `'numeric' \\| 'alphanumeric' \\| 'alphabetic'` | `'numeric'`        | Accepted characters                            |\n| `obscure?`      | `boolean`                                     | `false`            | Hides the characters (`type=\"password\"` boxes) |\n| `placeholder?`  | `string`                                      | `undefined`        | Placeholder in every empty box                 |\n| `autoFocus?`    | `boolean`                                     | `false`            | Focuses the first box on mount                 |\n| `name?`         | `string`                                      | `undefined`        | Submits the value through a hidden input       |\n| `form?`         | `string`                                      | `undefined`        | The form the hidden input belongs to           |\n| `invalid?`      | `boolean`                                     | inherited / false  | Validation state                               |\n| `disabled?`     | `boolean`                                     | inherited / false  | Disables every box                             |\n| `required?`     | `boolean`                                     | inherited / false  | Required state                                 |\n| `readOnly?`     | `boolean`                                     | inherited / false  | Boxes stay focusable but cannot be edited      |\n| `getSlotLabel?` | `(index: number, length: number) => string`   | `Character n of m` | Accessible name of each box (0-based `index`)  |\n| `as?`           | `React.ElementType`                           | `'div'`            | Element type to render                         |",
+      "translation": "| Name | Typ | Standard | Beschreibung |\n| --------------- | --------------------------------------------- | ------------------ | ---------------------------------------------- |\n| `value?` | `string` | `undefined` | Kontrollierter Wert |\n| `defaultValue?` | `string` | `undefined` | Anfangswert bei unkontrollierter Verwendung |\n| `length?` | `number` | `6` | Anzahl der Kästchen |\n| `type?` | `'numeric' \\| 'alphanumeric' \\| 'alphabetic'` | `'numeric'` | Akzeptierte Zeichen |\n| `obscure?` | `boolean` | `false` | Verbirgt die Zeichen (Kästchen mit `type=\"password\"`) |\n| `placeholder?` | `string` | `undefined` | Platzhalter in jedem leeren Kästchen |\n| `autoFocus?` | `boolean` | `false` | Fokussiert beim Mounten das erste Kästchen |\n| `name?` | `string` | `undefined` | Sendet den Wert über ein verstecktes Input |\n| `form?` | `string` | `undefined` | Das Formular, zu dem das versteckte Input gehört |\n| `invalid?` | `boolean` | geerbt / false | Validierungszustand |\n| `disabled?` | `boolean` | geerbt / false | Deaktiviert alle Kästchen |\n| `required?` | `boolean` | geerbt / false | Pflichtzustand |\n| `readOnly?` | `boolean` | geerbt / false | Kästchen bleiben fokussierbar, können aber nicht bearbeitet werden |\n| `getSlotLabel?` | `(index: number, length: number) => string` | `Character n of m` | Barrierefreier Name jedes Kästchens (`index` ab 0) |\n| `as?` | `React.ElementType` | `'div'` | Zu rendernder Elementtyp |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Ereignisse {#events}"
+    },
+    "056666d5df26": {
+      "source": "| Name               | Parameters      | Description           | When Triggered                        |\n| ------------------ | --------------- | --------------------- | ------------------------------------- |\n| `onValueChange?`   | `value: string` | Reports the new value | Every change                          |\n| `onValueComplete?` | `value: string` | Reports a full code   | The value reaches `length` characters |",
+      "translation": "| Name | Parameter | Beschreibung | Auslöser |\n| ------------------ | --------------- | --------------------- | ------------------------------------- |\n| `onValueChange?` | `value: string` | Meldet den neuen Wert | Bei jeder Änderung |\n| `onValueComplete?` | `value: string` | Meldet einen vollständigen Code | Der Wert erreicht `length` Zeichen |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### HTML-Attribute {#html-attributes}"
+    },
+    "c09d50ad3cfa": {
+      "source": "| Attribute         | Value                         | Purpose                    |\n| ----------------- | ----------------------------- | -------------------------- |\n| `role`            | `group`                       | Groups the boxes           |\n| `aria-labelledby` | the Field label id            | Names the group in a Field |\n| `data-complete`   | present when the code is full | Styling hook               |\n| `data-invalid`    | present when invalid          | Styling hook               |\n| `data-disabled`   | present when disabled         | Styling hook               |\n| `data-readonly`   | present when read-only        | Styling hook               |",
+      "translation": "| Attribut | Wert | Zweck |\n| ----------------- | ----------------------------- | -------------------------- |\n| `role` | `group` | Gruppiert die Kästchen |\n| `aria-labelledby` | die ID des Field-Labels | Benennt die Gruppe in einem Field |\n| `data-complete` | vorhanden, wenn der Code vollständig ist | Styling-Hook |\n| `data-invalid` | vorhanden, wenn ungültig | Styling-Hook |\n| `data-disabled` | vorhanden, wenn deaktiviert | Styling-Hook |\n| `data-readonly` | vorhanden, wenn schreibgeschützt | Styling-Hook |"
+    },
+    "d66aa66f34c7": {
+      "source": "### OtpInput.Slot {#otpinputslot}",
+      "translation": "### OtpInput.Slot {#otpinputslot}"
+    },
+    "e3a0acf442bd": {
+      "source": "#### Props {#props-1}",
+      "translation": "#### Props {#props-1}"
+    },
+    "37bb16c1af00": {
+      "source": "| Name    | Type                | Default   | Description          |\n| ------- | ------------------- | --------- | -------------------- |\n| `index` | `number`            | —         | 0-based box position |\n| `as?`   | `React.ElementType` | `'input'` | Element type         |",
+      "translation": "| Name | Typ | Standard | Beschreibung |\n| ------- | ------------------- | --------- | -------------------- |\n| `index` | `number` | — | Position des Kästchens (ab 0) |\n| `as?` | `React.ElementType` | `'input'` | Elementtyp |"
+    },
+    "94538073f022": {
+      "source": "Consumer `onKeyDown`, `onChange`, `onPaste` and `onFocus` run first;\n`preventDefault()` in `onKeyDown` or `onPaste` vetoes the built-in handling.",
+      "translation": "`onKeyDown`, `onChange`, `onPaste` und `onFocus` des Verwenders laufen zuerst;\n`preventDefault()` in `onKeyDown` oder `onPaste` unterbindet die eingebaute Behandlung."
+    },
+    "bf1ebe3e4545": {
+      "source": "#### HTML Attributes {#html-attributes-1}",
+      "translation": "#### HTML-Attribute {#html-attributes-1}"
+    },
+    "9fa999b4ae6c": {
+      "source": "| Attribute          | Value                                | Purpose                          |\n| ------------------ | ------------------------------------ | -------------------------------- |\n| `aria-label`       | `getSlotLabel(index, length)`        | Names the box                    |\n| `aria-describedby` | the Field description / error id     | Reads the Field message on focus |\n| `autocomplete`     | `one-time-code` on box 1, else `off` | SMS autofill                     |\n| `inputmode`        | `numeric` or `text`                  | Mobile keyboard                  |\n| `data-filled`      | present when the box holds a value   | Styling hook                     |",
+      "translation": "| Attribut | Wert | Zweck |\n| ------------------ | ------------------------------------ | -------------------------------- |\n| `aria-label` | `getSlotLabel(index, length)` | Benennt das Kästchen |\n| `aria-describedby` | die ID der Field-Beschreibung bzw. des Fehlers | Liest die Field-Meldung beim Fokus vor |\n| `autocomplete` | `one-time-code` auf Kästchen 1, sonst `off` | SMS-Autofill |\n| `inputmode` | `numeric` oder `text` | Mobile Tastatur |\n| `data-filled` | vorhanden, wenn das Kästchen einen Wert enthält | Styling-Hook |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Tastaturinteraktionen {#keyboard-interactions}"
+    },
+    "98475b7abbf6": {
+      "source": "| Key                | Action                                                      |\n| ------------------ | ----------------------------------------------------------- |\n| Accepted character | Fills the focused box and moves to the next                 |\n| `Backspace`        | Removes the focused character, or the previous one if empty |\n| `Delete`           | Removes the focused character without moving                |\n| `ArrowLeft/Right`  | Previous / next box (not past the first empty one)          |\n| `Home` / `End`     | First / last reachable box                                  |",
+      "translation": "| Taste | Aktion |\n| ------------------ | ----------------------------------------------------------- |\n| Akzeptiertes Zeichen | Füllt das fokussierte Kästchen und springt zum nächsten |\n| `Backspace` | Entfernt das fokussierte Zeichen oder, falls leer, das vorherige |\n| `Delete` | Entfernt das fokussierte Zeichen, ohne sich zu bewegen |\n| `ArrowLeft/Right` | Vorheriges / nächstes Kästchen (nicht über das erste leere hinaus) |\n| `Home` / `End` | Erstes / letztes erreichbares Kästchen |"
+    }
+  }
+}

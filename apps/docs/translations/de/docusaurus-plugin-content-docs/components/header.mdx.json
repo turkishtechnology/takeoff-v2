@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/header.mdx",
+  "segments": {
+    "31341c6f0c7a": {
+      "source": "Header",
+      "translation": "Header"
+    },
+    "7d9a68c48f3c": {
+      "source": "The top app bar — brand, navigation links, search and actions in a banner landmark, with a navigation menu that collapses behind a toggle on narrow screens.",
+      "translation": "Die obere App-Leiste – Marke, Navigationslinks, Suche und Aktionen in einer Banner-Landmark, mit einem Navigationsmenü, das sich auf schmalen Bildschirmen hinter einem Umschalter einklappt."
+    },
+    "8a8f70df74f1": {
+      "source": "# Header {#header}",
+      "translation": "# Header {#header}"
+    },
+    "fcc002cd3824": {
+      "source": "`Header` is the top app bar: a `<header>` banner landmark holding the brand, the\nmain navigation, a search field and icon actions. Behavior — the navigation\nmenu's open state, `aria-current`, `aria-expanded` and Escape — comes from the\nheadless Spar `Header` primitive; the look follows the Takeoff design.",
+      "translation": "`Header` ist die obere App-Leiste: eine `<header>`-Banner-Landmark mit der Marke, der\nHauptnavigation, einem Suchfeld und Icon-Aktionen. Das Verhalten – der Öffnungszustand des\nNavigationsmenüs, `aria-current`, `aria-expanded` und Escape – stammt von der\nHeadless-Primitive `Header` von Spar; das Aussehen folgt dem Takeoff-Design."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "30388cf2bc76": {
+      "source": "Search, menus and the avatar are the library's own components placed in\n`Header.Actions`: an `Input`, a `Dropdown` or `Popover` whose trigger is\n`Header.Action` (`<Dropdown.Trigger as={Header.Action}>`), an `Avatar`.",
+      "translation": "Suche, Menüs und Avatar sind eigene Komponenten der Bibliothek, die in\n`Header.Actions` platziert werden: ein `Input`, ein `Dropdown` oder `Popover`, dessen Trigger\n`Header.Action` ist (`<Dropdown.Trigger as={Header.Action}>`), ein `Avatar`."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "3e217d566349": {
+      "source": "`size` sets the bar height (`small` 56px, `base` 64px, `large` 72px), the link\npadding and the action size.",
+      "translation": "`size` legt die Leistenhöhe (`small` 56px, `base` 64px, `large` 72px), den Innenabstand der Links\nund die Größe der Aktionen fest."
+    },
+    "325e60010fcb": {
+      "source": "## Distributed layout and the sub bar {#distributed-layout-and-the-sub-bar}",
+      "translation": "## Verteiltes Layout und die Unterleiste {#distributed-layout-and-the-sub-bar}"
+    },
+    "1f83caf52742": {
+      "source": "`type=\"distributed\"` centres the bar's middle child between the brand and the\nactions — the navigation, or a search field. `Header.SubBar` adds a light second\nrow; pill links (`variant=\"pill\"`) suit it.",
+      "translation": "`type=\"distributed\"` zentriert das mittlere Child der Leiste zwischen Marke und\nAktionen – die Navigation oder ein Suchfeld. `Header.SubBar` fügt eine helle zweite\nZeile hinzu; Pill-Links (`variant=\"pill\"`) passen gut dazu."
+    },
+    "27593a8422dd": {
+      "source": "## Top bar {#top-bar}",
+      "translation": "## Obere Leiste {#top-bar}"
+    },
+    "fc9ff22acd78": {
+      "source": "`Header.TopBar` is a dark utility row above the main bar; actions inside it turn\nlight. A link can carry an `endContent` chevron when it opens a menu.",
+      "translation": "`Header.TopBar` ist eine dunkle Hilfszeile über der Hauptleiste; Aktionen darin werden\nhell. Ein Link kann ein `endContent`-Chevron tragen, wenn er ein Menü öffnet."
+    },
+    "353091a2b623": {
+      "source": "## Responsive navigation {#responsive-navigation}",
+      "translation": "## Responsive Navigation {#responsive-navigation}"
+    },
+    "e3aaa27f4874": {
+      "source": "The header measures its own width. Below 1248px the main bar's `Header.Nav`\ncollapses and `Header.MenuToggle` appears; the toggle opens the links as a panel\nunder the bar. Pressing a link or <kbd>Escape</kbd> closes it. Place the toggle\nwhere the design wants it — before the brand, or after the actions.",
+      "translation": "Der Header misst seine eigene Breite. Unter 1248px klappt `Header.Nav` der Hauptleiste\nein, und `Header.MenuToggle` erscheint; der Umschalter öffnet die Links als Panel\nunter der Leiste. Ein Klick auf einen Link oder <kbd>Escape</kbd> schließt es. Platzieren Sie den Umschalter\ndort, wo das Design ihn vorsieht – vor der Marke oder nach den Aktionen."
+    },
+    "8c6f86a91542": {
+      "source": "`open` / `onOpenChange` control the menu. A layout whose toggle drives a sidebar\ninstead passes the sidebar's id as `aria-controls` on `Header.MenuToggle` and\nreads `open`.",
+      "translation": "`open` / `onOpenChange` steuern das Menü. Ein Layout, dessen Umschalter stattdessen eine Seitenleiste\nsteuert, übergibt die ID der Seitenleiste als `aria-controls` an `Header.MenuToggle` und\nliest `open`."
+    },
+    "956b1bd19236": {
+      "source": "## Layout hooks {#layout-hooks}",
+      "translation": "## Layout-Hooks {#layout-hooks}"
+    },
+    "e4e5b7fc4cb5": {
+      "source": "`sticky` keeps the header at the top of its scroll container. The bar height is\npublished on the root as the `--tk-header-bar-height` custom property for\nlayouts that offset content under a sticky header.",
+      "translation": "`sticky` hält den Header oben in seinem Scroll-Container. Die Leistenhöhe wird\nam Root als Custom Property `--tk-header-bar-height` bereitgestellt, für\nLayouts, die Inhalte unter einem Sticky-Header versetzen."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "479933581f24": {
+      "source": "- The root is a `<header>`: the page's banner landmark when it is not inside an\n  `<article>`, `<aside>`, `<main>`, `<nav>` or `<section>`.\n- `Header.Nav` is a `<nav>` named \"Main\" by default. Give every nav its own\n  `aria-label` when the header has more than one.\n- `active` on `Header.NavLink` sets `aria-current=\"page\"`.\n- `Header.MenuToggle` is named \"Menu\" by default and reports the menu state with\n  `aria-expanded`; `aria-controls` points at the nav.\n- <kbd>Escape</kbd> inside the header closes the open menu and returns focus to\n  the toggle. Escape inside a dropdown or popover opened from the header closes\n  only that popup.\n- `Header.Action` is icon-only: give it an `aria-label`, and say in it what the\n  `indicator` dot means (\"Notifications, 3 unread\").",
+      "translation": "- Der Root ist ein `<header>`: die Banner-Landmark der Seite, sofern er nicht in einem\n  `<article>`, `<aside>`, `<main>`, `<nav>` oder `<section>` liegt.\n- `Header.Nav` ist ein `<nav>`, standardmäßig mit dem Namen \"Main\". Geben Sie jedem Nav ein eigenes\n  `aria-label`, wenn der Header mehr als eines enthält.\n- `active` an `Header.NavLink` setzt `aria-current=\"page\"`.\n- `Header.MenuToggle` heißt standardmäßig \"Menu\" und meldet den Menüzustand mit\n  `aria-expanded`; `aria-controls` verweist auf das Nav.\n- <kbd>Escape</kbd> innerhalb des Headers schließt das geöffnete Menü und gibt den Fokus an\n  den Umschalter zurück. Escape in einem vom Header aus geöffneten Dropdown oder Popover schließt\n  nur dieses Popup.\n- `Header.Action` besteht nur aus einem Icon: Geben Sie ihm ein `aria-label` und beschreiben Sie darin, was der\n  `indicator`-Punkt bedeutet (\"Notifications, 3 unread\")."
+    },
+    "0c1791045019": {
+      "source": "| Key               | Action                                   |\n| ----------------- | ---------------------------------------- |\n| `Tab`             | Moves through the links and actions      |\n| `Enter` / `Space` | Activates a link, action or the toggle   |\n| `Escape`          | Closes the open menu, focuses the toggle |",
+      "translation": "| Taste             | Aktion                                   |\n| ----------------- | ---------------------------------------- |\n| `Tab`             | Bewegt sich durch die Links und Aktionen |\n| `Enter` / `Space` | Aktiviert einen Link, eine Aktion oder den Umschalter |\n| `Escape`          | Schließt das geöffnete Menü, fokussiert den Umschalter |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

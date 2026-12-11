@@ -1,0 +1,141 @@
+{
+  "source": "headless/Components/Header.mdx",
+  "segments": {
+    "31341c6f0c7a": {
+      "source": "Header",
+      "translation": "Header"
+    },
+    "68aea000e386": {
+      "source": "Headless page header — a banner landmark with a navigation landmark, current page links and a menu toggle for narrow screens.",
+      "translation": "En-tête de page headless — un repère banner avec un repère de navigation, des liens vers la page courante et un bouton de menu pour les écrans étroits."
+    },
+    "8a8f70df74f1": {
+      "source": "# Header {#header}",
+      "translation": "# Header {#header}"
+    },
+    "d9317a6c47fc": {
+      "source": "The top bar of an app. `Header` renders a `<header>` and owns the open state of\na collapsible navigation menu; `Header.Nav` is the `<nav>` that menu shows,\n`Header.NavLink` marks the current page, and `Header.MenuToggle` opens and\ncloses the menu. Layout and the breakpoint at which the menu collapses are\nyours.",
+      "translation": "La barre supérieure d'une application. `Header` rend un `<header>` et gère l'état d'ouverture\nd'un menu de navigation repliable ; `Header.Nav` est le `<nav>` affiché par ce menu,\n`Header.NavLink` signale la page courante, et `Header.MenuToggle` ouvre et\nferme le menu. La mise en page et le point de rupture auquel le menu se replie\nvous appartiennent."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "a9b06af28150": {
+      "source": "- ✅ `<header>` banner landmark and a `<nav>` navigation landmark\n- ✅ `active` links get `aria-current=\"page\"`\n- ✅ Menu toggle with `aria-expanded`, and `aria-controls` pointing at the nav\n  while one is mounted\n- ✅ Controlled or uncontrolled menu state\n- ✅ Escape inside the header closes the menu and refocuses the toggle; Escape\n  in a portalled popup is left to that popup\n- ✅ Pressing a link while the menu is open closes it\n- ✅ Polymorphic parts (`as`) for router links",
+      "translation": "- ✅ Repère banner `<header>` et repère de navigation `<nav>`\n- ✅ Les liens `active` reçoivent `aria-current=\"page\"`\n- ✅ Bouton de menu avec `aria-expanded`, et `aria-controls` pointant vers le nav\n  tant qu'il est monté\n- ✅ État du menu contrôlé ou non contrôlé\n- ✅ Escape dans l'en-tête ferme le menu et redonne le focus au bouton ; Escape\n  dans une fenêtre surgissante rendue via un portail est laissé à celle-ci\n- ✅ Appuyer sur un lien alors que le menu est ouvert le ferme\n- ✅ Parties polymorphes (`as`) pour les liens de routeur"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Exemples de code {#code-examples}"
+    },
+    "e4c519b00305": {
+      "source": "### Controlled {#controlled}",
+      "translation": "### Mode contrôlé {#controlled}"
+    },
+    "4a83b270249b": {
+      "source": "### A toggle that drives a sidebar {#a-toggle-that-drives-a-sidebar}",
+      "translation": "### Un bouton qui pilote une barre latérale {#a-toggle-that-drives-a-sidebar}"
+    },
+    "055583211b8f": {
+      "source": "Pass the sidebar's id as `aria-controls` and read the header's `open` state:",
+      "translation": "Passez l'id de la barre latérale comme `aria-controls` et lisez l'état `open` de l'en-tête :"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "41aca41863e0": {
+      "source": "### Header / Header.Root {#header--headerroot}",
+      "translation": "### Header / Header.Root {#header--headerroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Props {#props}"
+    },
+    "10ece8928734": {
+      "source": "| Name           | Type                | Default     | Description                               |\n| -------------- | ------------------- | ----------- | ----------------------------------------- |\n| `as?`          | `React.ElementType` | `'header'`  | Element type to render                    |\n| `id?`          | `string`            | generated   | Base id; the nav gets `${id}-nav`         |\n| `open?`        | `boolean`           | `undefined` | Controlled open state of the menu         |\n| `defaultOpen?` | `boolean`           | `false`     | Initial open state for uncontrolled usage |\n| `children?`    | `ReactNode`         | —           | Header content                            |",
+      "translation": "| Nom            | Type                | Défaut      | Description                                       |\n| -------------- | ------------------- | ----------- | ------------------------------------------------- |\n| `as?`          | `React.ElementType` | `'header'`  | Type d'élément à rendre                           |\n| `id?`          | `string`            | généré      | Id de base ; le nav reçoit `${id}-nav`            |\n| `open?`        | `boolean`           | `undefined` | État d'ouverture contrôlé du menu                 |\n| `defaultOpen?` | `boolean`           | `false`     | État d'ouverture initial en mode non contrôlé     |\n| `children?`    | `ReactNode`         | —           | Contenu de l'en-tête                              |"
+    },
+    "307fdae38794": {
+      "source": "A consumer `onKeyDown` runs first; `event.preventDefault()` in it keeps the menu\nopen on Escape.",
+      "translation": "Un `onKeyDown` du consommateur s'exécute en premier ; `event.preventDefault()` dans celui-ci garde le menu\nouvert sur Escape."
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Événements {#events}"
+    },
+    "c7aca7847780": {
+      "source": "| Name            | Parameters      | Description                 | When Triggered                                     |\n| --------------- | --------------- | --------------------------- | -------------------------------------------------- |\n| `onOpenChange?` | `open: boolean` | Reports the next open state | Toggle press, Escape, or a link pressed while open |",
+      "translation": "| Nom             | Paramètres      | Description                              | Déclenchement                                                          |\n| --------------- | --------------- | ---------------------------------------- | ---------------------------------------------------------------------- |\n| `onOpenChange?` | `open: boolean` | Signale le prochain état d'ouverture     | Appui sur le bouton, Escape, ou appui sur un lien alors que le menu est ouvert |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### Attributs HTML {#html-attributes}"
+    },
+    "235159f6befd": {
+      "source": "| Attribute    | Value            | Purpose                  |\n| ------------ | ---------------- | ------------------------ |\n| `data-state` | `open \\| closed` | Whether the menu is open |",
+      "translation": "| Attribut     | Valeur           | Rôle                              |\n| ------------ | ---------------- | --------------------------------- |\n| `data-state` | `open \\| closed` | Indique si le menu est ouvert     |"
+    },
+    "0fb0a4423567": {
+      "source": "### Header.Nav {#headernav}",
+      "translation": "### Header.Nav {#headernav}"
+    },
+    "f9844b5111f7": {
+      "source": "A `<nav>`; name it with `aria-label`. It carries the id the toggle controls.",
+      "translation": "Un `<nav>` ; nommez-le avec `aria-label`. Il porte l'id que contrôle le bouton."
+    },
+    "24543be60f19": {
+      "source": "| Attribute    | Value            | Purpose                   |\n| ------------ | ---------------- | ------------------------- |\n| `id`         | `${id}-nav`      | Target of `aria-controls` |\n| `data-state` | `open \\| closed` | Whether the menu is open  |",
+      "translation": "| Attribut     | Valeur           | Rôle                              |\n| ------------ | ---------------- | --------------------------------- |\n| `id`         | `${id}-nav`      | Cible de `aria-controls`          |\n| `data-state` | `open \\| closed` | Indique si le menu est ouvert     |"
+    },
+    "27900ec188a3": {
+      "source": "### Header.NavLink {#headernavlink}",
+      "translation": "### Header.NavLink {#headernavlink}"
+    },
+    "9c86bda5ced7": {
+      "source": "| Name      | Type                | Default | Description                                               |\n| --------- | ------------------- | ------- | --------------------------------------------------------- |\n| `as?`     | `React.ElementType` | `'a'`   | Element type to render (e.g. a router `Link`)             |\n| `active?` | `boolean`           | `false` | Sets `aria-current=\"page\"` (a passed `aria-current` wins) |",
+      "translation": "| Nom       | Type                | Défaut  | Description                                                           |\n| --------- | ------------------- | ------- | --------------------------------------------------------------------- |\n| `as?`     | `React.ElementType` | `'a'`   | Type d'élément à rendre (par ex. un `Link` de routeur)                |\n| `active?` | `boolean`           | `false` | Définit `aria-current=\"page\"` (un `aria-current` passé l'emporte)     |"
+    },
+    "def80b7d01a3": {
+      "source": "A consumer `onClick` runs first; `event.preventDefault()` in it keeps an open\nmenu open. Emits `data-active` when `active`.",
+      "translation": "Un `onClick` du consommateur s'exécute en premier ; `event.preventDefault()` dans celui-ci garde un\nmenu ouvert. Émet `data-active` lorsque `active` est défini."
+    },
+    "622f545ac43f": {
+      "source": "### Header.MenuToggle {#headermenutoggle}",
+      "translation": "### Header.MenuToggle {#headermenutoggle}"
+    },
+    "b66baf38d2b6": {
+      "source": "A Spar `Button`. Children may be a function of `{ isOpen }`.",
+      "translation": "Un `Button` Spar. Les enfants peuvent être une fonction de `{ isOpen }`."
+    },
+    "3eb7199dda51": {
+      "source": "| Attribute       | Value            | Purpose                                                  |\n| --------------- | ---------------- | -------------------------------------------------------- |\n| `aria-expanded` | `true \\| false`  | Whether the menu is open                                 |\n| `aria-controls` | nav id           | Set while a `Header.Nav` is mounted; a passed value wins |\n| `data-state`    | `open \\| closed` | Whether the menu is open                                 |",
+      "translation": "| Attribut        | Valeur           | Rôle                                                                   |\n| --------------- | ---------------- | ---------------------------------------------------------------------- |\n| `aria-expanded` | `true \\| false`  | Indique si le menu est ouvert                                          |\n| `aria-controls` | id du nav        | Défini tant qu'un `Header.Nav` est monté ; une valeur passée l'emporte |\n| `data-state`    | `open \\| closed` | Indique si le menu est ouvert                                          |"
+    },
+    "52c4cb33963d": {
+      "source": "A consumer `onClick` runs first; `event.preventDefault()` in it skips the\ntoggle.",
+      "translation": "Un `onClick` du consommateur s'exécute en premier ; `event.preventDefault()` dans celui-ci empêche\nla bascule."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "ef50fe5c4a44": {
+      "source": "| Key               | Action                                      |\n| ----------------- | ------------------------------------------- |\n| `Enter` / `Space` | Toggles the menu from the toggle            |\n| `Escape`          | Closes the open menu and focuses the toggle |\n| `Tab`             | Moves through the toggle and links          |",
+      "translation": "| Touche            | Action                                                      |\n| ----------------- | ----------------------------------------------------------- |\n| `Enter` / `Space` | Ouvre ou ferme le menu depuis le bouton                     |\n| `Escape`          | Ferme le menu ouvert et place le focus sur le bouton        |\n| `Tab`             | Parcourt le bouton et les liens                             |"
+    }
+  }
+}

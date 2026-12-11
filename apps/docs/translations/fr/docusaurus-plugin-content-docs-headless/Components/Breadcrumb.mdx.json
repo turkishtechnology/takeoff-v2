@@ -1,0 +1,245 @@
+{
+  "source": "headless/Components/Breadcrumb.mdx",
+  "segments": {
+    "c766e665183d": {
+      "source": "Breadcrumb",
+      "translation": "Breadcrumb"
+    },
+    "d2c4904e4b34": {
+      "source": "Accessible headless breadcrumb navigation component for hierarchical page structures",
+      "translation": "Composant de fil d'Ariane headless et accessible pour les structures de pages hiérarchiques"
+    },
+    "18ca05ec4a40": {
+      "source": "# Breadcrumb {#breadcrumb}",
+      "translation": "# Breadcrumb {#breadcrumb}"
+    },
+    "639e83eb33d9": {
+      "source": "A fully accessible headless breadcrumb component for displaying hierarchical\nnavigation paths with complete keyboard support and screen reader compatibility.",
+      "translation": "Un composant de fil d'Ariane headless entièrement accessible pour afficher des\nchemins de navigation hiérarchiques, avec une prise en charge complète du clavier et des lecteurs d'écran."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "c4e023be6368": {
+      "source": "This example shows a minimal breadcrumb trail with one navigable step and one\ncurrent-page indicator.",
+      "translation": "Cet exemple présente un fil d'Ariane minimal avec une étape navigable et un\nindicateur de page courante."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "c24fcc81d04c": {
+      "source": "- ✅ Automatic position detection for styling hooks\n- ✅ External link security (rel=\"noopener noreferrer\")\n- ✅ Polymorphic components with 'as' prop support\n- ✅ Navigation integration with custom routing\n- ✅ Individual and global disabled states\n- ✅ Render props support for conditional rendering based on item state\n- ✅ Full support for icons and custom content in links",
+      "translation": "- ✅ Détection automatique de la position pour les points d'ancrage de style\n- ✅ Sécurité des liens externes (rel=\"noopener noreferrer\")\n- ✅ Composants polymorphes avec prise en charge de la prop 'as'\n- ✅ Intégration de la navigation avec un routage personnalisé\n- ✅ États désactivés individuels et globaux\n- ✅ Prise en charge des render props pour un rendu conditionnel selon l'état de l'élément\n- ✅ Prise en charge complète des icônes et du contenu personnalisé dans les liens"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Importation {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "80a993b7508f": {
+      "source": "The Breadcrumb component is built as a compound component with multiple parts:",
+      "translation": "Le composant Breadcrumb est conçu comme un composant composé de plusieurs parties :"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Structure {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Flux de données :**"
+    },
+    "644a8543a2ac": {
+      "source": "- `Breadcrumb.Root` provides navigation context and manages shared state\n- `Breadcrumb.List` calculates position data (first, middle, last) for items\n- `Breadcrumb.Item` receives position information for styling hooks\n- `Breadcrumb.Link` handles navigation and routing integration\n- `Breadcrumb.Page` marks the current page with proper ARIA attributes\n- `Breadcrumb.Separator` provides visual separation (hidden from screen readers)",
+      "translation": "- `Breadcrumb.Root` fournit le contexte de navigation et gère l'état partagé\n- `Breadcrumb.List` calcule les données de position (first, middle, last) des éléments\n- `Breadcrumb.Item` reçoit les informations de position pour les points d'ancrage de style\n- `Breadcrumb.Link` gère la navigation et l'intégration du routage\n- `Breadcrumb.Page` marque la page courante avec les attributs ARIA appropriés\n- `Breadcrumb.Separator` assure la séparation visuelle (masqué pour les lecteurs d'écran)"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Exemples de code {#code-examples}"
+    },
+    "b1968df63b4f": {
+      "source": "### Basic Navigation {#basic-navigation}",
+      "translation": "### Navigation de base {#basic-navigation}"
+    },
+    "2220bfa6a0a3": {
+      "source": "### Router Integration {#router-integration}",
+      "translation": "### Intégration avec un routeur {#router-integration}"
+    },
+    "76f1d9eb85d8": {
+      "source": "### External Links with Security {#external-links-with-security}",
+      "translation": "### Liens externes sécurisés {#external-links-with-security}"
+    },
+    "93559baa3199": {
+      "source": "### Disabled States {#disabled-states}",
+      "translation": "### États désactivés {#disabled-states}"
+    },
+    "322c337b3909": {
+      "source": "### With Icons {#with-icons}",
+      "translation": "### Avec des icônes {#with-icons}"
+    },
+    "f531658d98c8": {
+      "source": "### Custom Event Handling {#custom-event-handling}",
+      "translation": "### Gestion d'événements personnalisée {#custom-event-handling}"
+    },
+    "ec01958ce46a": {
+      "source": "### Render Props {#render-props}",
+      "translation": "### Render props {#render-props}"
+    },
+    "81652cce5c93": {
+      "source": "`Breadcrumb.Item` accepts a render function as children, providing access to\n`position`, `isCurrent`, and `isDisabled` state. This is useful for\nconditionally rendering custom components like Next.js `Link` or React Router\n`Link` based on item state.",
+      "translation": "`Breadcrumb.Item` accepte une fonction de rendu comme enfants, ce qui donne accès\naux états `position`, `isCurrent` et `isDisabled`. C'est utile pour\nrendre conditionnellement des composants personnalisés comme le `Link` de Next.js ou le\n`Link` de React Router en fonction de l'état de l'élément."
+    },
+    "afe43a48a490": {
+      "source": "The render function receives the following properties:",
+      "translation": "La fonction de rendu reçoit les propriétés suivantes :"
+    },
+    "507f16a3b04b": {
+      "source": "| Property     | Type                            | Description                                         |\n| ------------ | ------------------------------- | --------------------------------------------------- |\n| `position`   | `'first' \\| 'middle' \\| 'last'` | Position of the item in the breadcrumb trail        |\n| `isCurrent`  | `boolean`                       | Whether this item is the current (last) page        |\n| `isDisabled` | `boolean`                       | Whether breadcrumb navigation is disabled from root |",
+      "translation": "| Propriété | Type | Description |\n| ------------ | ------------------------------- | --------------------------------------------------- |\n| `position` | `'first' \\| 'middle' \\| 'last'` | Position de l'élément dans le fil d'Ariane |\n| `isCurrent` | `boolean` | Indique si cet élément est la page courante (la dernière) |\n| `isDisabled` | `boolean` | Indique si la navigation du fil d'Ariane est désactivée depuis la racine |"
+    },
+    "e226ed5282ec": {
+      "source": "### Polymorphic Usage {#polymorphic-usage}",
+      "translation": "### Utilisation polymorphe {#polymorphic-usage}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "528ff593f82e": {
+      "source": "### Breadcrumb / Breadcrumb.Root {#breadcrumb--breadcrumbroot}",
+      "translation": "### Breadcrumb / Breadcrumb.Root {#breadcrumb--breadcrumbroot}"
+    },
+    "62c41aa630d4": {
+      "source": "Navigation landmark container that provides context and manages shared state for\nall breadcrumb components. `Breadcrumb` and `Breadcrumb.Root` are the same\ncomponent - the difference is only import/notation style.",
+      "translation": "Conteneur de point de repère de navigation qui fournit le contexte et gère l'état partagé de\ntous les composants du fil d'Ariane. `Breadcrumb` et `Breadcrumb.Root` sont le même\ncomposant : seule la façon de l'importer et de l'écrire diffère."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Props**"
+    },
+    "7a5bdd3b2853": {
+      "source": "| Name          | Type                | Default        | Description                                      |\n| ------------- | ------------------- | -------------- | ------------------------------------------------ |\n| `children`    | `React.ReactNode`   | -              | Breadcrumb content                               |\n| `as?`         | `React.ElementType` | `'nav'`        | Polymorphic element type                         |\n| `aria-label?` | `string`            | `'Breadcrumb'` | Accessible name for navigation landmark          |\n| `onNavigate?` | `NavigationHandler` | `undefined`    | Navigation event handler for routing integration |\n| `disabled?`   | `boolean`           | `false`        | Disable all breadcrumb navigation                |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ------------- | ------------------- | -------------- | ------------------------------------------------ |\n| `children` | `React.ReactNode` | - | Contenu du fil d'Ariane |\n| `as?` | `React.ElementType` | `'nav'` | Type d'élément polymorphe |\n| `aria-label?` | `string` | `'Breadcrumb'` | Nom accessible du point de repère de navigation |\n| `onNavigate?` | `NavigationHandler` | `undefined` | Gestionnaire d'événements de navigation pour l'intégration du routage |\n| `disabled?` | `boolean` | `false` | Désactive toute la navigation du fil d'Ariane |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Événements**"
+    },
+    "24f56f557a90": {
+      "source": "| Name         | Parameters                          | Description                                        | When Triggered                    |\n| ------------ | ----------------------------------- | -------------------------------------------------- | --------------------------------- |\n| `onNavigate` | `(href: string, event: PressEvent)` | Navigation handler called when links are activated | Link click or keyboard activation |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ------------ | ----------------------------------- | -------------------------------------------------- | --------------------------------- |\n| `onNavigate` | `(href: string, event: PressEvent)` | Gestionnaire de navigation appelé lorsque des liens sont activés | Clic sur un lien ou activation au clavier |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**Attributs HTML**"
+    },
+    "0389d6e8d105": {
+      "source": "| Attribute       | Value    | Purpose                           |\n| --------------- | -------- | --------------------------------- |\n| `aria-label`    | `string` | Value from `aria-label` prop      |\n| `aria-disabled` | `\"true\"` | Present when `disabled` is `true` |\n| `data-disabled` | `\"\"`     | Present when `disabled` is `true` |",
+      "translation": "| Attribut | Valeur | Rôle |\n| --------------- | -------- | --------------------------------- |\n| `aria-label` | `string` | Valeur de la prop `aria-label` |\n| `aria-disabled` | `\"true\"` | Présent lorsque `disabled` vaut `true` |\n| `data-disabled` | `\"\"` | Présent lorsque `disabled` vaut `true` |"
+    },
+    "9d76178eaaca": {
+      "source": "### Breadcrumb.List {#breadcrumblist}",
+      "translation": "### Breadcrumb.List {#breadcrumblist}"
+    },
+    "0c4406a5654b": {
+      "source": "Ordered list container that provides semantic structure and automatically\ncalculates position data for child items.",
+      "translation": "Conteneur de liste ordonnée qui fournit une structure sémantique et calcule\nautomatiquement les données de position des éléments enfants."
+    },
+    "b195880ba2b6": {
+      "source": "| Name       | Type                | Default | Description              |\n| ---------- | ------------------- | ------- | ------------------------ |\n| `children` | `React.ReactNode`   | -       | List items content       |\n| `as?`      | `React.ElementType` | `'ol'`  | Polymorphic element type |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ---------- | ------------------- | ------- | ------------------------ |\n| `children` | `React.ReactNode` | - | Contenu des éléments de liste |\n| `as?` | `React.ElementType` | `'ol'` | Type d'élément polymorphe |"
+    },
+    "18253ac1d349": {
+      "source": "| Name                   | Parameters | Description                   | When Triggered            |\n| ---------------------- | ---------- | ----------------------------- | ------------------------- |\n| _(No specific events)_ | -          | Inherits standard HTML events | Standard DOM interactions |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ---------------------- | ---------- | ----------------------------- | ------------------------- |\n| _(Aucun événement spécifique)_ | - | Hérite des événements HTML standard | Interactions DOM standard |"
+    },
+    "e88957e4b427": {
+      "source": "### Breadcrumb.Item {#breadcrumbitem}",
+      "translation": "### Breadcrumb.Item {#breadcrumbitem}"
+    },
+    "4fc1e462f2b0": {
+      "source": "List item wrapper that receives position and current state from parent\nBreadcrumb.List for styling hooks and accessibility.",
+      "translation": "Enveloppe d'élément de liste qui reçoit la position et l'état courant du\nBreadcrumb.List parent, pour les points d'ancrage de style et l'accessibilité."
+    },
+    "4696e9b917f8": {
+      "source": "| Name       | Type                                                                         | Default | Description                                          |\n| ---------- | ---------------------------------------------------------------------------- | ------- | ---------------------------------------------------- |\n| `children` | `React.ReactNode \\| ((props: BreadcrumbItemRenderProps) => React.ReactNode)` | -       | Item content or render function receiving item state |\n| `as?`      | `React.ElementType`                                                          | `'li'`  | Polymorphic element type                             |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ---------- | ---------------------------------------------------------------------------- | ------- | ---------------------------------------------------- |\n| `children` | `React.ReactNode \\| ((props: BreadcrumbItemRenderProps) => React.ReactNode)` | - | Contenu de l'élément ou fonction de rendu recevant l'état de l'élément |\n| `as?` | `React.ElementType` | `'li'` | Type d'élément polymorphe |"
+    },
+    "1ea7d7eae225": {
+      "source": "`position` and `isCurrent` are not props: each item registers with its\n`Breadcrumb.List` and derives them automatically from DOM order. Read them\nthrough the render-function children or the `data-position` / `data-current`\nattributes.",
+      "translation": "`position` et `isCurrent` ne sont pas des props : chaque élément s'enregistre auprès de son\n`Breadcrumb.List` et les déduit automatiquement de l'ordre dans le DOM. Lisez-les\nvia les enfants sous forme de fonction de rendu ou via les attributs `data-position` / `data-current`."
+    },
+    "dbca21ef0b39": {
+      "source": "| Attribute       | Value                           | Purpose                               |\n| --------------- | ------------------------------- | ------------------------------------- |\n| `data-position` | `\"first\" \\| \"middle\" \\| \"last\"` | Indicates position in breadcrumb      |\n| `data-current`  | `\"\"`                            | Present when this is the current page |",
+      "translation": "| Attribut | Valeur | Rôle |\n| --------------- | ------------------------------- | ------------------------------------- |\n| `data-position` | `\"first\" \\| \"middle\" \\| \"last\"` | Indique la position dans le fil d'Ariane |\n| `data-current` | `\"\"` | Présent lorsqu'il s'agit de la page courante |"
+    },
+    "3d2fb3b00b11": {
+      "source": "### Breadcrumb.Link {#breadcrumblink}",
+      "translation": "### Breadcrumb.Link {#breadcrumblink}"
+    },
+    "0e0fe0f99264": {
+      "source": "Interactive link component with accessibility features, routing integration, and\nsecurity for external links.",
+      "translation": "Composant de lien interactif doté de fonctionnalités d'accessibilité, d'une intégration du routage et\nd'une sécurité pour les liens externes."
+    },
+    "0f6418974c39": {
+      "source": "| Name          | Type                          | Default     | Description                                                        |\n| ------------- | ----------------------------- | ----------- | ------------------------------------------------------------------ |\n| `children`    | `React.ReactNode`             | -           | Link text content                                                  |\n| `as?`         | `React.ElementType`           | `'a'`       | Polymorphic element type                                           |\n| `href?`       | `string`                      | `undefined` | Link destination                                                   |\n| `disabled?`   | `boolean`                     | `false`     | Disable this specific link                                         |\n| `isExternal?` | `boolean`                     | `false`     | Indicates external link (adds security attributes)                 |\n| `onPress?`    | `(event: PressEvent) => void` | `undefined` | Press handler for click/Enter/Space; replaces `onNavigate`         |\n| `target?`     | `string`                      | `undefined` | Link target (auto-set to '\\_blank' for external links)             |\n| `rel?`        | `string`                      | `undefined` | Link relationship (auto-set to 'noopener noreferrer' for external) |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ------------- | ----------------------------- | ----------- | ------------------------------------------------------------------ |\n| `children` | `React.ReactNode` | - | Texte du lien |\n| `as?` | `React.ElementType` | `'a'` | Type d'élément polymorphe |\n| `href?` | `string` | `undefined` | Destination du lien |\n| `disabled?` | `boolean` | `false` | Désactive ce lien en particulier |\n| `isExternal?` | `boolean` | `false` | Indique un lien externe (ajoute les attributs de sécurité) |\n| `onPress?` | `(event: PressEvent) => void` | `undefined` | Gestionnaire d'appui pour clic/Enter/Space ; remplace `onNavigate` |\n| `target?` | `string` | `undefined` | Cible du lien (définie automatiquement sur '\\_blank' pour les liens externes) |\n| `rel?` | `string` | `undefined` | Relation du lien (définie automatiquement sur 'noopener noreferrer' pour les liens externes) |"
+    },
+    "274f0c2ccce4": {
+      "source": "| Name        | Parameters                     | Description                                     | When Triggered                                                                                                                                                          |\n| ----------- | ------------------------------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `onPress`   | `(event: PressEvent)`          | Custom press handler that replaces `onNavigate` | Click, Enter, or Space key, after `onClick`/`onKeyDown` and unless they called `preventDefault()`. Not called while disabled                                            |\n| `onClick`   | `(event: React.MouseEvent)`    | Standard click handler, runs first              | Every click on an enabled link; `preventDefault()` skips `onPress`/`onNavigate`. Not called while disabled                                                              |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Standard keyboard handler, runs first           | Every key on an enabled link; on Enter/Space `preventDefault()` skips `onPress`/`onNavigate`. While disabled, Enter/Space are blocked and every other key still arrives |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ----------- | ------------------------------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `onPress` | `(event: PressEvent)` | Gestionnaire d'appui personnalisé qui remplace `onNavigate` | Clic, touche Enter ou Space, après `onClick`/`onKeyDown` et à moins qu'ils n'aient appelé `preventDefault()`. Non appelé lorsque le lien est désactivé |\n| `onClick` | `(event: React.MouseEvent)` | Gestionnaire de clic standard, exécuté en premier | Chaque clic sur un lien activé ; `preventDefault()` ignore `onPress`/`onNavigate`. Non appelé lorsque le lien est désactivé |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Gestionnaire clavier standard, exécuté en premier | Chaque touche sur un lien activé ; sur Enter/Space, `preventDefault()` ignore `onPress`/`onNavigate`. Lorsque le lien est désactivé, Enter/Space sont bloquées et toutes les autres touches continuent d'arriver |"
+    },
+    "2fb9d218f694": {
+      "source": "| Attribute       | Value    | Purpose                       |\n| --------------- | -------- | ----------------------------- |\n| `aria-disabled` | `\"true\"` | Present when link is disabled |\n| `data-disabled` | `\"\"`     | Present when link is disabled |\n| `data-external` | `\"\"`     | Present when link is external |\n| `tabIndex`      | `-1`     | Set to `-1` when disabled     |",
+      "translation": "| Attribut | Valeur | Rôle |\n| --------------- | -------- | ----------------------------- |\n| `aria-disabled` | `\"true\"` | Présent lorsque le lien est désactivé |\n| `data-disabled` | `\"\"` | Présent lorsque le lien est désactivé |\n| `data-external` | `\"\"` | Présent lorsque le lien est externe |\n| `tabIndex` | `-1` | Défini sur `-1` lorsque le lien est désactivé |"
+    },
+    "212a4199cdf4": {
+      "source": "### Breadcrumb.Page {#breadcrumbpage}",
+      "translation": "### Breadcrumb.Page {#breadcrumbpage}"
+    },
+    "c54f01f894c7": {
+      "source": "Non-interactive current page indicator with proper semantic marking for screen\nreaders.",
+      "translation": "Indicateur non interactif de la page courante, avec un marquage sémantique approprié pour les\nlecteurs d'écran."
+    },
+    "62fc1e682f29": {
+      "source": "| Name       | Type                | Default  | Description              |\n| ---------- | ------------------- | -------- | ------------------------ |\n| `children` | `React.ReactNode`   | -        | Current page name        |\n| `as?`      | `React.ElementType` | `'span'` | Polymorphic element type |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ---------- | ------------------- | -------- | ------------------------ |\n| `children` | `React.ReactNode` | - | Nom de la page courante |\n| `as?` | `React.ElementType` | `'span'` | Type d'élément polymorphe |"
+    },
+    "f66a7f0764e2": {
+      "source": "| Attribute      | Value    | Purpose                                    |\n| -------------- | -------- | ------------------------------------------ |\n| `aria-current` | `\"page\"` | Always present; marks the current page     |\n| `data-current` | `\"\"`     | Always present on the current page element |",
+      "translation": "| Attribut | Valeur | Rôle |\n| -------------- | -------- | ------------------------------------------ |\n| `aria-current` | `\"page\"` | Toujours présent ; marque la page courante |\n| `data-current` | `\"\"` | Toujours présent sur l'élément de la page courante |"
+    },
+    "063db37377e7": {
+      "source": "### Breadcrumb.Separator {#breadcrumbseparator}",
+      "translation": "### Breadcrumb.Separator {#breadcrumbseparator}"
+    },
+    "198f856559e1": {
+      "source": "Visual separator between breadcrumb items, hidden from screen readers to prevent\nverbose announcements.",
+      "translation": "Séparateur visuel entre les éléments du fil d'Ariane, masqué pour les lecteurs d'écran afin d'éviter\ndes annonces trop verbeuses."
+    },
+    "0a38fc038e7a": {
+      "source": "| Name           | Type                | Default     | Description              |\n| -------------- | ------------------- | ----------- | ------------------------ |\n| `children?`    | `React.ReactNode`   | `undefined` | Custom separator content |\n| `as?`          | `React.ElementType` | `'li'`      | Polymorphic element type |\n| `aria-hidden?` | `boolean`           | `true`      | Hide from screen readers |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| -------------- | ------------------- | ----------- | ------------------------ |\n| `children?` | `React.ReactNode` | `undefined` | Contenu de séparateur personnalisé |\n| `as?` | `React.ElementType` | `'li'` | Type d'élément polymorphe |\n| `aria-hidden?` | `boolean` | `true` | Masque l'élément pour les lecteurs d'écran |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "47295cfb858d": {
+      "source": "Complete keyboard behavior for the entire breadcrumb component:",
+      "translation": "Comportement clavier complet de l'ensemble du composant de fil d'Ariane :"
+    },
+    "91b51f647a89": {
+      "source": "| Key           | Action            | Context      | Notes                                                    |\n| ------------- | ----------------- | ------------ | -------------------------------------------------------- |\n| `Tab`         | Navigate forward  | Always       | Moves focus to next focusable breadcrumb link            |\n| `Shift + Tab` | Navigate backward | Always       | Moves focus to previous focusable breadcrumb link        |\n| `Enter`       | Activate link     | Focused link | Triggers navigation or onPress handler                   |\n| `Space`       | Activate link     | Focused link | Alternative activation method for links                  |\n| `Escape`      | No action         | Breadcrumb   | Breadcrumbs don't trap focus or need escape behavior     |\n| `Arrow Keys`  | No action         | Breadcrumb   | Not applicable - breadcrumbs use standard tab navigation |\n| `Home`        | No action         | Breadcrumb   | Not applicable - use Tab to navigate to first link       |\n| `End`         | No action         | Breadcrumb   | Not applicable - use Tab to navigate to last link        |",
+      "translation": "| Touche | Action | Contexte | Remarques |\n| ------------- | ----------------- | ------------ | -------------------------------------------------------- |\n| `Tab` | Naviguer vers l'avant | Toujours | Déplace le focus vers le lien focalisable suivant du fil d'Ariane |\n| `Shift + Tab` | Naviguer vers l'arrière | Toujours | Déplace le focus vers le lien focalisable précédent du fil d'Ariane |\n| `Enter` | Activer le lien | Lien ayant le focus | Déclenche la navigation ou le gestionnaire onPress |\n| `Space` | Activer le lien | Lien ayant le focus | Autre méthode d'activation des liens |\n| `Escape` | Aucune action | Fil d'Ariane | Les fils d'Ariane ne piègent pas le focus et n'ont pas besoin de comportement d'échappement |\n| `Arrow Keys` | Aucune action | Fil d'Ariane | Sans objet : les fils d'Ariane utilisent la navigation standard par tabulation |\n| `Home` | Aucune action | Fil d'Ariane | Sans objet : utilisez Tab pour aller au premier lien |\n| `End` | Aucune action | Fil d'Ariane | Sans objet : utilisez Tab pour aller au dernier lien |"
+    },
+    "395bd874caba": {
+      "source": "**Note**: Disabled links are automatically skipped in the tab order and do not\nrespond to keyboard activation. The current page element (Breadcrumb.Page) is\nnot focusable as it represents static content.",
+      "translation": "**Remarque** : les liens désactivés sont automatiquement ignorés dans l'ordre de tabulation et ne\nréagissent pas à l'activation au clavier. L'élément de la page courante (Breadcrumb.Page) n'est\npas focalisable, car il représente un contenu statique."
+    }
+  }
+}

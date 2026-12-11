@@ -1,0 +1,265 @@
+{
+  "source": "headless/Components/Label.mdx",
+  "segments": {
+    "74341e3c271d": {
+      "source": "Label",
+      "translation": "Label"
+    },
+    "1d672e48e21d": {
+      "source": "Headless label primitive for associating text with form controls while exposing simple styling hooks for form states.",
+      "translation": "عنصر أولي عديم الواجهة للتسمية يربط النص بعناصر التحكم في النماذج مع توفير نقاط ربط تنسيق بسيطة لحالات النموذج."
+    },
+    "07f753c49f87": {
+      "source": "# Label {#label}",
+      "translation": "# Label {#label}"
+    },
+    "b9fecc8d297f": {
+      "source": "A headless, accessible label component for form controls that establishes\nprogrammatic relationships and improves usability.",
+      "translation": "مكوّن تسمية عديم الواجهة وسهل الوصول لعناصر التحكم في النماذج، يُنشئ\nعلاقات برمجية ويحسّن سهولة الاستخدام."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض توضيحي حي {#live-demo}"
+    },
+    "f8d493220698": {
+      "source": "This demo is intentionally simple because `Label` is most useful when paired\nwith an input, checkbox, radio, or other form control.",
+      "translation": "هذا العرض التوضيحي بسيط عن قصد لأن `Label` يكون أكثر فائدة عند اقترانه\nبحقل إدخال أو مربع اختيار أو زر راديو أو عنصر تحكم آخر في النموذج."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "4a5c3ea782bb": {
+      "source": "- ✅ **Explicit Association**: Supports form-control association via `htmlFor`\n  and matching `id`\n- ✅ **Implicit Association**: Supports wrapping a form control inside the label\n- ✅ **Polymorphic Rendering**: Can render as different elements via the `as`\n  prop\n- ✅ **Native Props Pass-Through**: Forwards native HTML props and `ref` to the\n  rendered element\n- ✅ **State Flag Props**: Supports `required`, `optional`, `disabled`,\n  `readOnly`, and `invalid`",
+      "translation": "- ✅ **الربط الصريح**: يدعم الربط بعنصر التحكم في النموذج عبر `htmlFor`\n  و`id` المطابق\n- ✅ **الربط الضمني**: يدعم تغليف عنصر التحكم في النموذج داخل التسمية\n- ✅ **العرض متعدد الأشكال**: يمكن عرضه كعناصر مختلفة عبر الخاصية `as`\n- ✅ **تمرير الخصائص الأصلية**: يمرّر خصائص HTML الأصلية و`ref` إلى\n  العنصر المعروض\n- ✅ **خصائص علامات الحالة**: يدعم `required` و`optional` و`disabled`\n  و`readOnly` و`invalid`"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "5f0080bf9e6f": {
+      "source": "The Label component is a simple, single-element component that provides\naccessible labeling for form controls:",
+      "translation": "مكوّن Label مكوّن بسيط من عنصر واحد يوفّر تسمية سهلة الوصول\nلعناصر التحكم في النماذج:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### الهيكل {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**تدفق البيانات:**"
+    },
+    "d1124f8423a9": {
+      "source": "- `Label` renders a native `<label>` by default, allowing explicit association\n  via `htmlFor`\n- Implicit association works by nesting a form control inside `Label`\n- When state props are true, matching `data-*` attributes are added\n- Native props and `ref` are forwarded directly to the rendered element",
+      "translation": "- يعرض `Label` عنصر `<label>` أصليًا افتراضيًا، مما يتيح الربط الصريح\n  عبر `htmlFor`\n- يعمل الربط الضمني بتضمين عنصر تحكم النموذج داخل `Label`\n- عندما تكون خصائص الحالة صحيحة (true)، تُضاف سمات `data-*` المطابقة\n- تُمرَّر الخصائص الأصلية و`ref` مباشرةً إلى العنصر المعروض"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## أمثلة على الشيفرة {#code-examples}"
+    },
+    "7a48ef533576": {
+      "source": "### Basic Label with Form Control {#basic-label-with-form-control}",
+      "translation": "### تسمية أساسية مع عنصر تحكم في النموذج {#basic-label-with-form-control}"
+    },
+    "1aa7ec1a8a73": {
+      "source": "The most common usage pattern with explicit association using `htmlFor`:",
+      "translation": "نمط الاستخدام الأكثر شيوعًا مع الربط الصريح باستخدام `htmlFor`:"
+    },
+    "09d9d1a08afb": {
+      "source": "### Required Field Indicator {#required-field-indicator}",
+      "translation": "### مؤشر الحقل المطلوب {#required-field-indicator}"
+    },
+    "c8b328abc716": {
+      "source": "Use `required` to mark fields as required. The label exposes a `data-required`\nattribute for styling hooks:",
+      "translation": "استخدم `required` لتمييز الحقول المطلوبة. تُظهر التسمية السمة `data-required`\nكنقطة ربط للتنسيق:"
+    },
+    "e0397887fd59": {
+      "source": "**Note**: The `required` prop only adds a data attribute for styling. You must\nset the `required` attribute on the input itself for actual validation.",
+      "translation": "**ملاحظة**: لا تضيف الخاصية `required` سوى سمة بيانات للتنسيق. يجب عليك\nضبط السمة `required` على حقل الإدخال نفسه للتحقق الفعلي."
+    },
+    "5bf7cb5e1018": {
+      "source": "### Optional Field Indicator {#optional-field-indicator}",
+      "translation": "### مؤشر الحقل الاختياري {#optional-field-indicator}"
+    },
+    "08b85ccd4ab4": {
+      "source": "Mark fields as optional with `optional`:",
+      "translation": "ميّز الحقول الاختيارية باستخدام `optional`:"
+    },
+    "2240db73f0ab": {
+      "source": "### Disabled State {#disabled-state}",
+      "translation": "### الحالة المعطّلة {#disabled-state}"
+    },
+    "472d36732c25": {
+      "source": "Use `disabled` to visually indicate disabled controls:",
+      "translation": "استخدم `disabled` للإشارة بصريًا إلى عناصر التحكم المعطّلة:"
+    },
+    "b176c738efab": {
+      "source": "**Note**: The `disabled` prop only adds a data attribute. You must set the\n`disabled` attribute on the control itself.",
+      "translation": "**ملاحظة**: لا تضيف الخاصية `disabled` سوى سمة بيانات. يجب عليك ضبط\nالسمة `disabled` على عنصر التحكم نفسه."
+    },
+    "d3654a64d39e": {
+      "source": "### Read-Only State {#read-only-state}",
+      "translation": "### حالة القراءة فقط {#read-only-state}"
+    },
+    "ba9bfa0b01b5": {
+      "source": "Use `readOnly` to visually indicate read-only controls:",
+      "translation": "استخدم `readOnly` للإشارة بصريًا إلى عناصر التحكم للقراءة فقط:"
+    },
+    "1e2a4a773d5a": {
+      "source": "**Note**: The `readOnly` prop only adds a data attribute. You must set the\n`readOnly` attribute on the control itself.",
+      "translation": "**ملاحظة**: لا تضيف الخاصية `readOnly` سوى سمة بيانات. يجب عليك ضبط\nالسمة `readOnly` على عنصر التحكم نفسه."
+    },
+    "3e69da8762b9": {
+      "source": "### Invalid State {#invalid-state}",
+      "translation": "### الحالة غير الصالحة {#invalid-state}"
+    },
+    "7876c5065c73": {
+      "source": "Use `invalid` to visually indicate validation errors:",
+      "translation": "استخدم `invalid` للإشارة بصريًا إلى أخطاء التحقق:"
+    },
+    "0cc6a0c4a5f0": {
+      "source": "**Note**: The `invalid` prop only adds a data attribute. You must set\n`aria-invalid` on the control itself for proper accessibility.",
+      "translation": "**ملاحظة**: لا تضيف الخاصية `invalid` سوى سمة بيانات. يجب عليك ضبط\n`aria-invalid` على عنصر التحكم نفسه لضمان إمكانية الوصول بشكل صحيح."
+    },
+    "b0dd2ab02d22": {
+      "source": "### Implicit Association (Wrapping) {#implicit-association-wrapping}",
+      "translation": "### الربط الضمني (التغليف) {#implicit-association-wrapping}"
+    },
+    "0384c5010137": {
+      "source": "Wrap the form control inside the label for implicit association:",
+      "translation": "غلّف عنصر التحكم في النموذج داخل التسمية للربط الضمني:"
+    },
+    "fb9dd4d61a2b": {
+      "source": "### Polymorphic Rendering {#polymorphic-rendering}",
+      "translation": "### العرض متعدد الأشكال {#polymorphic-rendering}"
+    },
+    "ce2e766dc251": {
+      "source": "Render as different elements using the `as` prop:",
+      "translation": "اعرضه كعناصر مختلفة باستخدام الخاصية `as`:"
+    },
+    "cde6d0d6217f": {
+      "source": "**Note**: When `as` is used with a non-`label` element, native label behavior is\nnot automatic. Use `aria-labelledby` on the form control.",
+      "translation": "**ملاحظة**: عند استخدام `as` مع عنصر غير `label`، لا يكون سلوك التسمية الأصلي\nتلقائيًا. استخدم `aria-labelledby` على عنصر التحكم في النموذج."
+    },
+    "244fdba4e48a": {
+      "source": "### Complex Label Content {#complex-label-content}",
+      "translation": "### محتوى تسمية معقّد {#complex-label-content}"
+    },
+    "0c34c90cf71a": {
+      "source": "Labels can contain rich content like icons, badges, or help text:",
+      "translation": "يمكن أن تحتوي التسميات على محتوى غني مثل الأيقونات أو الشارات أو نص المساعدة:"
+    },
+    "c42d4d23b5c8": {
+      "source": "### Multiple State Indicators {#multiple-state-indicators}",
+      "translation": "### مؤشرات حالة متعددة {#multiple-state-indicators}"
+    },
+    "1eba28ca6036": {
+      "source": "Combine multiple state indicators:",
+      "translation": "اجمع بين عدة مؤشرات حالة:"
+    },
+    "b7abffd8837f": {
+      "source": "### With Custom Styling Hooks {#with-custom-styling-hooks}",
+      "translation": "### مع نقاط ربط تنسيق مخصصة {#with-custom-styling-hooks}"
+    },
+    "4ca0f3bd4148": {
+      "source": "Use data attributes for custom styling:",
+      "translation": "استخدم سمات البيانات للتنسيق المخصص:"
+    },
+    "f0e05bfa7015": {
+      "source": "### Form Group Pattern {#form-group-pattern}",
+      "translation": "### نمط مجموعة حقل النموذج {#form-group-pattern}"
+    },
+    "b934db7bb9cd": {
+      "source": "Complete form field pattern with label, input, and error message:",
+      "translation": "نمط كامل لحقل النموذج مع تسمية وحقل إدخال ورسالة خطأ:"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    },
+    "7f3a0423b219": {
+      "source": "### Label {#label-1}",
+      "translation": "### Label {#label-1}"
+    },
+    "6baaee22850e": {
+      "source": "The Label component creates accessible labels for form controls with support for\nexplicit and implicit associations.",
+      "translation": "يُنشئ مكوّن Label تسميات سهلة الوصول لعناصر التحكم في النماذج مع دعم\nالربط الصريح والضمني."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**الخصائص (Props)**"
+    },
+    "305bce1e3697": {
+      "source": "| Name        | Type                | Default     | Description                                                                                                   |\n| ----------- | ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------- |\n| `required?` | `boolean`           | `false`     | Adds the `data-required` attribute. Does not make the control required; set `required` on the control itself  |\n| `optional?` | `boolean`           | `false`     | Adds the `data-optional` attribute                                                                            |\n| `disabled?` | `boolean`           | `false`     | Adds the `data-disabled` attribute. Does not disable the control; set `disabled` on the control itself        |\n| `readOnly?` | `boolean`           | `false`     | Adds the `data-readonly` attribute. Does not make the control read-only; set `readOnly` on the control itself |\n| `invalid?`  | `boolean`           | `false`     | Adds the `data-invalid` attribute. Does not set control validity; set `aria-invalid` on the control itself    |\n| `as?`       | `React.ElementType` | `'label'`   | Element type to render                                                                                        |\n| `children?` | `React.ReactNode`   | `undefined` | Label content                                                                                                 |\n| `htmlFor?`  | `string`            | `undefined` | ID of the associated form control for explicit association                                                    |",
+      "translation": "| الاسم        | النوع                | الافتراضي     | الوصف                                                                                                   |\n| ----------- | ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------- |\n| `required?` | `boolean`           | `false`     | يضيف السمة `data-required`. لا يجعل عنصر التحكم مطلوبًا؛ اضبط `required` على عنصر التحكم نفسه  |\n| `optional?` | `boolean`           | `false`     | يضيف السمة `data-optional`                                                                            |\n| `disabled?` | `boolean`           | `false`     | يضيف السمة `data-disabled`. لا يعطّل عنصر التحكم؛ اضبط `disabled` على عنصر التحكم نفسه        |\n| `readOnly?` | `boolean`           | `false`     | يضيف السمة `data-readonly`. لا يجعل عنصر التحكم للقراءة فقط؛ اضبط `readOnly` على عنصر التحكم نفسه |\n| `invalid?`  | `boolean`           | `false`     | يضيف السمة `data-invalid`. لا يضبط صلاحية عنصر التحكم؛ اضبط `aria-invalid` على عنصر التحكم نفسه    |\n| `as?`       | `React.ElementType` | `'label'`   | نوع العنصر المراد عرضه                                                                                        |\n| `children?` | `React.ReactNode`   | `undefined` | محتوى التسمية                                                                                                 |\n| `htmlFor?`  | `string`            | `undefined` | معرّف عنصر التحكم المرتبط في النموذج للربط الصريح                                                    |"
+    },
+    "1a553784b439": {
+      "source": "**Note**: `LabelProps<T>` is derived from\n`PolymorphicProps<'label', T, LabelOwnProps>`, so native props and `ref` support\ncome from the rendered element type.",
+      "translation": "**ملاحظة**: يُشتق `LabelProps<T>` من\n`PolymorphicProps<'label', T, LabelOwnProps>`، لذا يأتي دعم الخصائص الأصلية و`ref`\nمن نوع العنصر المعروض."
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**الأحداث**"
+    },
+    "cb7e4b796785": {
+      "source": "| Name                            | Parameters                  | Description                                                                   | When Triggered                                       |\n| ------------------------------- | --------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------- |\n| _(No component-specific event)_ | Depends on rendered element | The component defines no custom event API; native handlers are passed through | Triggered by native behavior of the rendered element |",
+      "translation": "| الاسم                            | المعاملات                  | الوصف                                                                   | وقت الإطلاق                                       |\n| ------------------------------- | --------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------- |\n| _(لا يوجد حدث خاص بالمكوّن)_ | يعتمد على العنصر المعروض | لا يعرّف المكوّن أي واجهة أحداث مخصصة؛ تُمرَّر المعالجات الأصلية كما هي | يُطلَق بالسلوك الأصلي للعنصر المعروض |"
+    },
+    "f357f24a7f56": {
+      "source": "**Data Attributes**",
+      "translation": "**سمات البيانات**"
+    },
+    "0e82251edd60": {
+      "source": "| Attribute       | Value                  | Purpose                      |\n| --------------- | ---------------------- | ---------------------------- |\n| `data-required` | `\"\"` (when `required`) | Required state styling hook  |\n| `data-optional` | `\"\"` (when `optional`) | Optional state styling hook  |\n| `data-disabled` | `\"\"` (when `disabled`) | Disabled state styling hook  |\n| `data-readonly` | `\"\"` (when `readOnly`) | Read-only state styling hook |\n| `data-invalid`  | `\"\"` (when `invalid`)  | Invalid state styling hook   |",
+      "translation": "| السمة       | القيمة                  | الغرض                      |\n| --------------- | ---------------------- | ---------------------------- |\n| `data-required` | `\"\"` (عند `required`) | نقطة ربط تنسيق للحالة المطلوبة  |\n| `data-optional` | `\"\"` (عند `optional`) | نقطة ربط تنسيق للحالة الاختيارية  |\n| `data-disabled` | `\"\"` (عند `disabled`) | نقطة ربط تنسيق للحالة المعطّلة  |\n| `data-readonly` | `\"\"` (عند `readOnly`) | نقطة ربط تنسيق لحالة القراءة فقط |\n| `data-invalid`  | `\"\"` (عند `invalid`)  | نقطة ربط تنسيق للحالة غير الصالحة   |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**سمات HTML**"
+    },
+    "0132a7069da8": {
+      "source": "| Attribute | Value                     | Purpose                                                         |\n| --------- | ------------------------- | --------------------------------------------------------------- |\n| `for`     | Value from `htmlFor` prop | Provides explicit association when rendering a native `<label>` |\n| `id`      | `string`                  | Enables relationships such as `aria-labelledby`                 |",
+      "translation": "| السمة | القيمة                     | الغرض                                                         |\n| --------- | ------------------------- | --------------------------------------------------------------- |\n| `for`     | القيمة من الخاصية `htmlFor` | يوفّر الربط الصريح عند عرض عنصر `<label>` أصلي |\n| `id`      | `string`                  | يُمكّن علاقات مثل `aria-labelledby`                 |"
+    },
+    "1180356fbd24": {
+      "source": "**Accessibility Attributes**",
+      "translation": "**سمات إمكانية الوصول**"
+    },
+    "b5ebf25c5df1": {
+      "source": "By default, the component renders a native `<label>`, so native label semantics\napply:",
+      "translation": "افتراضيًا، يعرض المكوّن عنصر `<label>` أصليًا، لذا تنطبق دلالات التسمية\nالأصلية:"
+    },
+    "43c3b2020ff3": {
+      "source": "- Explicit association is available via `htmlFor` and control `id`\n- Implicit association is available by nesting the control inside the label\n- Clicking the label focuses the associated control (browser native behavior)\n- The component does not add ARIA attributes automatically; ARIA requirements\n  should be handled on the form control",
+      "translation": "- الربط الصريح متاح عبر `htmlFor` و`id` الخاص بعنصر التحكم\n- الربط الضمني متاح بتضمين عنصر التحكم داخل التسمية\n- النقر على التسمية ينقل التركيز إلى عنصر التحكم المرتبط (سلوك أصلي في المتصفح)\n- لا يضيف المكوّن سمات ARIA تلقائيًا؛ ويجب التعامل مع متطلبات ARIA\n  على عنصر التحكم في النموذج"
+    },
+    "65cd65eff01b": {
+      "source": "**When using `as` with non-label elements:**",
+      "translation": "**عند استخدام `as` مع عناصر غير التسمية:**"
+    },
+    "c61658a986ed": {
+      "source": "- Native label association is not automatic\n- Use `aria-labelledby` on the form control to establish labeling",
+      "translation": "- لا يكون ربط التسمية الأصلي تلقائيًا\n- استخدم `aria-labelledby` على عنصر التحكم في النموذج لإنشاء التسمية"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## تفاعلات لوحة المفاتيح {#keyboard-interactions}"
+    },
+    "2e15f39b4226": {
+      "source": "The Label component does not implement component-specific keyboard handlers.",
+      "translation": "لا يطبّق مكوّن Label معالجات لوحة مفاتيح خاصة بالمكوّن."
+    },
+    "b9e69a1ac3a2": {
+      "source": "| Key           | Action                                    | Context         | Notes                                               |\n| ------------- | ----------------------------------------- | --------------- | --------------------------------------------------- |\n| `Tab`         | Moves focus to next focusable element     | Form navigation | The label itself is not in the tab order by default |\n| `Shift + Tab` | Moves focus to previous focusable element | Form navigation | Keyboard navigation proceeds through form controls  |\n| `Space`       | Activates the focused control             | Focused control | Behavior is controlled by the focused input/control |\n| `Enter`       | Triggers focused control behavior         | Focused control | Behavior depends on the focused control type        |",
+      "translation": "| المفتاح           | الإجراء                                    | السياق         | ملاحظات                                               |\n| ------------- | ----------------------------------------- | --------------- | --------------------------------------------------- |\n| `Tab`         | ينقل التركيز إلى العنصر التالي القابل للتركيز     | التنقل في النموذج | التسمية نفسها ليست ضمن ترتيب التنقل بالمفتاح Tab افتراضيًا |\n| `Shift + Tab` | ينقل التركيز إلى العنصر السابق القابل للتركيز | التنقل في النموذج | يتقدم التنقل بلوحة المفاتيح عبر عناصر التحكم في النموذج  |\n| `Space`       | يفعّل عنصر التحكم المُركَّز عليه             | عنصر التحكم المُركَّز عليه | يتحدد السلوك بحقل الإدخال/عنصر التحكم المُركَّز عليه |\n| `Enter`       | يُطلق سلوك عنصر التحكم المُركَّز عليه         | عنصر التحكم المُركَّز عليه | يعتمد السلوك على نوع عنصر التحكم المُركَّز عليه        |"
+    },
+    "1e235fe2b339": {
+      "source": "**Important**: Label does not define keyboard behavior itself; keyboard\ninteraction is handled by the associated form control.",
+      "translation": "**مهم**: لا يعرّف Label سلوك لوحة المفاتيح بنفسه؛ إذ يتولى عنصر التحكم المرتبط في النموذج\nالتفاعل بلوحة المفاتيح."
+    }
+  }
+}

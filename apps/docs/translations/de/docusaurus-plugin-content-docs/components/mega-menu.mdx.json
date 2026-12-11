@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/mega-menu.mdx",
+  "segments": {
+    "16ff321bd4e8": {
+      "source": "MegaMenu",
+      "translation": "MegaMenu"
+    },
+    "b9cdc62f00ce": {
+      "source": "Site navigation whose top-level items open large panels of grouped links, categories, images and promo cards — on hover or click, inside a Header or on its own.",
+      "translation": "Website-Navigation, deren Items der obersten Ebene große Panels mit gruppierten Links, Kategorien, Bildern und Promo-Karten öffnen – per Hover oder Klick, innerhalb eines Header oder eigenständig."
+    },
+    "41ad4748a3ee": {
+      "source": "`MegaMenu` is site navigation whose top-level items open large panels: grouped\nlinks with icons and descriptions, a category list on the side, images and promo\ncards. Behavior — which panel is open, hover intent, the arrow keys, Escape and\nclosing on an outside press — comes from the headless Spar `MegaMenu` primitive\n(the WAI-ARIA disclosure navigation pattern); the look follows the Takeoff\ndesign.",
+      "translation": "`MegaMenu` ist eine Website-Navigation, deren Items der obersten Ebene große Panels öffnen: gruppierte\nLinks mit Icons und Beschreibungen, eine seitliche Kategorieliste, Bilder und Promo-Karten. Das Verhalten – welches Panel geöffnet ist, Hover-Intent, die Pfeiltasten, Escape und\ndas Schließen bei einem Klick außerhalb – stammt von der Headless-Primitive `MegaMenu` von Spar\n(dem WAI-ARIA-Muster für Disclosure-Navigation); das Aussehen folgt dem Takeoff-Design."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "586f60500b86": {
+      "source": "Every panel region is optional: a simple panel is `MegaMenu.Body` with a\n`MegaMenu.Grid` of links. A top-level item with no panel is a `MegaMenu.Link`.",
+      "translation": "Jeder Panel-Bereich ist optional: Ein einfaches Panel ist `MegaMenu.Body` mit einem\n`MegaMenu.Grid` aus Links. Ein Item der obersten Ebene ohne Panel ist ein `MegaMenu.Link`."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "82c28da510d4": {
+      "source": "Placed in `Header.Nav`, the menu takes the header's link look, its panels span\nthe header bar, and the header closes its collapsed menu when a panel link is\npressed. Hover a trigger to open its panel; hover a category to switch it.",
+      "translation": "In `Header.Nav` platziert, übernimmt das Menü das Link-Aussehen des Headers, seine Panels erstrecken sich über\ndie Header-Leiste, und der Header schließt sein eingeklapptes Menü, wenn ein Link im Panel\nangeklickt wird. Fahren Sie mit der Maus über einen Trigger, um sein Panel zu öffnen; über eine Kategorie, um sie zu wechseln."
+    },
+    "6b021e079bfc": {
+      "source": "## On its own, opening on click {#on-its-own-opening-on-click}",
+      "translation": "## Eigenständig, Öffnen per Klick {#on-its-own-opening-on-click}"
+    },
+    "532165d881be": {
+      "source": "Outside a header the panel opens under the list. `openOn=\"click\"` opens panels\nonly by click or keyboard. `active` marks the current page link; `disabled`\ngreys a link out.",
+      "translation": "Außerhalb eines Headers öffnet sich das Panel unter der Liste. `openOn=\"click\"` öffnet Panels\nnur per Klick oder Tastatur. `active` markiert den Link der aktuellen Seite; `disabled`\ngraut einen Link aus."
+    },
+    "5869f84dcd7a": {
+      "source": "## Media and cards {#media-and-cards}",
+      "translation": "## Medien und Karten {#media-and-cards}"
+    },
+    "78350670a7b9": {
+      "source": "`MegaMenu.Media` holds an image or `MegaMenu.Card`s. `placement` puts it before\n(`start`) or after (`end`) the body, or as a full-width band above (`top`) or\nbelow (`bottom`) it. A card is a link with a background `image` behind a scrim;\n`MegaMenu.Title` and `MegaMenu.Description` inside it turn light.",
+      "translation": "`MegaMenu.Media` enthält ein Bild oder `MegaMenu.Card`s. `placement` setzt es vor\n(`start`) oder hinter (`end`) den Body oder als Band in voller Breite darüber (`top`) bzw.\ndarunter (`bottom`). Eine Karte ist ein Link mit einem Hintergrund-`image` hinter einem Scrim;\n`MegaMenu.Title` und `MegaMenu.Description` darin werden hell."
+    },
+    "261194e89b20": {
+      "source": "## Sidebar variants {#sidebar-variants}",
+      "translation": "## Seitenleisten-Varianten {#sidebar-variants}"
+    },
+    "b80959b43866": {
+      "source": "`MegaMenu.Sidebar` and `MegaMenu.GroupTitle` take a `variant`: `basic`,\n`divided`, `light`, `dark` or `primary`. Category tabs in the sidebar select on\nhover as well as on focus and click; the selected one shows a chevron.",
+      "translation": "`MegaMenu.Sidebar` und `MegaMenu.GroupTitle` akzeptieren eine `variant`: `basic`,\n`divided`, `light`, `dark` oder `primary`. Kategorie-Tabs in der Seitenleiste werden per\nHover sowie per Fokus und Klick ausgewählt; der ausgewählte zeigt ein Chevron."
+    },
+    "cc197ae77601": {
+      "source": "## Vertical {#vertical}",
+      "translation": "## Vertikal {#vertical}"
+    },
+    "a5c90e33976e": {
+      "source": "`orientation=\"vertical\"` stacks the triggers (for a side navigation): the arrow\nkeys move with <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd>, <kbd>ArrowRight</kbd>\nopens a panel, and the panel opens beside the list.",
+      "translation": "`orientation=\"vertical\"` stapelt die Trigger (für eine Seitennavigation): Die Pfeiltasten bewegen mit <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd>, <kbd>ArrowRight</kbd>\nöffnet ein Panel, und das Panel öffnet sich neben der Liste."
+    },
+    "8fc2d96474d0": {
+      "source": "## Responsive behavior {#responsive-behavior}",
+      "translation": "## Responsives Verhalten {#responsive-behavior}"
+    },
+    "832d52aac754": {
+      "source": "Below 768px of viewport a panel stacks its regions (sidebar, media band, body)\nand the grid drops to one column. Inside a `Header` narrower than 1248px the\nmenu moves into the header's collapsed navigation panel: the triggers stack and\neach panel opens in place under its trigger, like an accordion. Hover never\nopens a panel on touch screens.",
+      "translation": "Unter 768px Viewport-Breite stapelt ein Panel seine Bereiche (Seitenleiste, Medienband, Body),\nund das Raster wird einspaltig. Innerhalb eines `Header`, der schmaler als 1248px ist, wandert das\nMenü in das eingeklappte Navigationspanel des Headers: Die Trigger werden gestapelt, und\njedes Panel öffnet sich an Ort und Stelle unter seinem Trigger, wie ein Accordion. Auf Touchscreens öffnet\nHover nie ein Panel."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "6ddbe2feca2c": {
+      "source": "- The menu follows the WAI-ARIA disclosure navigation pattern: each\n  `MegaMenu.Trigger` is a `<button>` with `aria-expanded` and `aria-controls`\n  pointing at its panel, and the panel follows the trigger in the DOM, so\n  <kbd>Tab</kbd> goes from the trigger into the panel.\n- Outside a `Header`, render the root as a landmark with `as=\"nav\"` and an\n  `aria-label`; inside `Header.Nav` the header's `<nav>` is the landmark.\n- `active` on `MegaMenu.Link` sets `aria-current=\"page\"`.\n- Category tabs are a vertical `tablist`, named \"Categories\" by default\n  (`aria-label` on `MegaMenu.TabList`).\n- Icons in triggers, tabs and the link icon tile are hidden from assistive\n  technology; a card's `image` is decorative too, so its text carries the\n  meaning.\n- <kbd>Escape</kbd> closes the open panel and returns focus to its trigger. A\n  surrounding `Header` keeps its own menu open until a second Escape.",
+      "translation": "- Das Menü folgt dem WAI-ARIA-Muster für Disclosure-Navigation: Jeder\n  `MegaMenu.Trigger` ist ein `<button>` mit `aria-expanded` und `aria-controls`\n  mit Verweis auf sein Panel, und das Panel folgt dem Trigger im DOM, sodass\n  <kbd>Tab</kbd> vom Trigger ins Panel wechselt.\n- Rendern Sie den Root außerhalb eines `Header` als Landmark mit `as=\"nav\"` und einem\n  `aria-label`; innerhalb von `Header.Nav` ist das `<nav>` des Headers die Landmark.\n- `active` an `MegaMenu.Link` setzt `aria-current=\"page\"`.\n- Kategorie-Tabs sind eine vertikale `tablist`, standardmäßig mit dem Namen \"Categories\"\n  (`aria-label` an `MegaMenu.TabList`).\n- Icons in Triggern, Tabs und der Icon-Kachel von Links sind vor assistiven\n  Technologien verborgen; auch das `image` einer Karte ist dekorativ, daher trägt ihr Text die\n  Bedeutung.\n- <kbd>Escape</kbd> schließt das geöffnete Panel und gibt den Fokus an seinen Trigger zurück. Ein\n  umgebender `Header` lässt sein eigenes Menü bis zu einem zweiten Escape geöffnet."
+    },
+    "2ea691671841": {
+      "source": "| Key                                          | Action                                                                             |\n| -------------------------------------------- | ---------------------------------------------------------------------------------- |\n| `Tab`                                        | Moves through the triggers, then into an open panel                                |\n| `Enter` / `Space`                            | Opens or closes the focused trigger's panel; follows a link                        |\n| `ArrowLeft` / `ArrowRight`                   | Moves between top-level triggers and links (`ArrowUp` / `ArrowDown` when vertical) |\n| `ArrowDown` (`ArrowRight` when vertical)     | Opens the panel and focuses its first link or tab                                  |\n| `Home` / `End`                               | Moves to the first / last top-level trigger or link                                |\n| `ArrowUp` / `ArrowDown` in the category list | Selects the previous / next category                                               |\n| `Escape`                                     | Closes the open panel and focuses its trigger                                      |",
+      "translation": "| Taste                                        | Aktion                                                                             |\n| -------------------------------------------- | ---------------------------------------------------------------------------------- |\n| `Tab`                                        | Bewegt sich durch die Trigger, dann in ein geöffnetes Panel                        |\n| `Enter` / `Space`                            | Öffnet oder schließt das Panel des fokussierten Triggers; folgt einem Link         |\n| `ArrowLeft` / `ArrowRight`                   | Wechselt zwischen Triggern und Links der obersten Ebene (`ArrowUp` / `ArrowDown` bei vertikaler Ausrichtung) |\n| `ArrowDown` (`ArrowRight` bei vertikaler Ausrichtung) | Öffnet das Panel und fokussiert dessen ersten Link oder Tab               |\n| `Home` / `End`                               | Springt zum ersten / letzten Trigger oder Link der obersten Ebene                  |\n| `ArrowUp` / `ArrowDown` in der Kategorieliste | Wählt die vorherige / nächste Kategorie aus                                       |\n| `Escape`                                     | Schließt das geöffnete Panel und fokussiert dessen Trigger                         |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "source": "icons/intro.md",
+  "segments": {
+    "45ae88805537": {
+      "source": "Takeoff Icons",
+      "translation": "Takeoff Icons"
+    },
+    "0efc2e6be4c2": {
+      "source": "Overview",
+      "translation": "Vue d'ensemble"
+    },
+    "cd8f85f8ee81": {
+      "source": "# Takeoff Icons {#takeoff-icons}",
+      "translation": "# Takeoff Icons {#takeoff-icons}"
+    },
+    "655843e86b17": {
+      "source": "A framework-agnostic icon library shipped as the `@takeoff-icons/*` packages.\nPick the package that fits your stack — React, an icon font, raw SVG, or the\nframework-neutral core data.",
+      "translation": "Une bibliothèque d'icônes indépendante de tout framework, distribuée sous forme de paquets `@takeoff-icons/*`.\nChoisissez le paquet adapté à votre stack : React, une police d'icônes, du SVG brut ou\nles données de base neutres vis-à-vis du framework."
+    },
+    "619fca7fc2ba": {
+      "source": "## Variant model {#variant-model}",
+      "translation": "## Modèle de variantes {#variant-model}"
+    },
+    "775279c38166": {
+      "source": "Every icon is available across a matrix of **style × type**:",
+      "translation": "Chaque icône est disponible selon une matrice **style × type** :"
+    },
+    "33de7c37cd19": {
+      "source": "- **Style** — `outlined` or `filled`\n- **Type** — `rounded`, `sharp`, `bevel`, or `tk`",
+      "translation": "- **Style** — `outlined` ou `filled`\n- **Type** — `rounded`, `sharp`, `bevel` ou `tk`"
+    },
+    "a9304846ffe4": {
+      "source": "A full variant is written `style/type`, e.g. `outlined/rounded`. Browse all\nicons and switch variants live in the [Gallery](./gallery).",
+      "translation": "Une variante complète s'écrit `style/type`, par exemple `outlined/rounded`. Parcourez toutes\nles icônes et changez de variante en direct dans la [Galerie](./gallery)."
+    },
+    "bbbe094677c0": {
+      "source": "## Sizing & color {#sizing--color}",
+      "translation": "## Taille et couleur {#sizing--color}"
+    },
+    "23f82f961581": {
+      "source": "Icons render at `1em` by default and inherit text color via `currentColor`, so\nthey scale with surrounding font size and take their color from CSS `color`:",
+      "translation": "Par défaut, les icônes s'affichent à `1em` et héritent de la couleur du texte via `currentColor` ;\nelles s'adaptent donc à la taille de police environnante et prennent leur couleur de la propriété CSS `color` :"
+    },
+    "0164b259cf29": {
+      "source": "Override per-icon with standard SVG props (`width`, `height`, `color`, …) since\neach React component forwards `SVGProps<SVGSVGElement>`.",
+      "translation": "Vous pouvez les personnaliser icône par icône avec les props SVG standard (`width`, `height`, `color`, …),\ncar chaque composant React transmet `SVGProps<SVGSVGElement>`."
+    },
+    "9fe31dd8aa04": {
+      "source": "## Packages {#packages}",
+      "translation": "## Paquets {#packages}"
+    },
+    "78a63e6f92b3": {
+      "source": "| Package                | Use it for                             |\n| ---------------------- | -------------------------------------- |\n| `@takeoff-icons/react` | React components, one per icon variant |\n| `@takeoff-icons/font`  | Icon font (CSS classes / ligatures)    |\n| `@takeoff-icons/svg`   | Raw optimized SVG files                |\n| `@takeoff-icons/core`  | Metadata, search index, and SVG data   |",
+      "translation": "| Paquet                 | Utilisation                                      |\n| ---------------------- | ------------------------------------------------ |\n| `@takeoff-icons/react` | Composants React, un par variante d'icône        |\n| `@takeoff-icons/font`  | Police d'icônes (classes CSS / ligatures)        |\n| `@takeoff-icons/svg`   | Fichiers SVG bruts optimisés                     |\n| `@takeoff-icons/core`  | Métadonnées, index de recherche et données SVG   |"
+    },
+    "ae3e7b60885d": {
+      "source": "Head to [Installation](./installation) to add the package you need.",
+      "translation": "Rendez-vous sur [Installation](./installation) pour ajouter le paquet dont vous avez besoin."
+    }
+  }
+}

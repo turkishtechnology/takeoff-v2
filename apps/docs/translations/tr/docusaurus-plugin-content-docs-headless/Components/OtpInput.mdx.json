@@ -1,0 +1,121 @@
+{
+  "source": "headless/Components/OtpInput.mdx",
+  "segments": {
+    "646f8128c6b8": {
+      "source": "OtpInput",
+      "translation": "OtpInput"
+    },
+    "97ebe66a912c": {
+      "source": "Headless one-time-code field with one box per character, paste and SMS autofill, and Field integration.",
+      "translation": "Karakter başına bir kutu, yapıştırma ve SMS otomatik doldurma ile Field entegrasyonu sunan headless tek kullanımlık kod alanı."
+    },
+    "002e5afa6099": {
+      "source": "# OtpInput {#otpinput}",
+      "translation": "# OtpInput {#otpinput}"
+    },
+    "2330ac52cce4": {
+      "source": "A headless one-time-code field: one native `<input>` per character inside a\n`role=\"group\"`. The value is one contiguous string. Typing fills a box and moves\non, Backspace and Delete remove characters (later ones shift left), and a paste\nor an SMS autofill spreads across the boxes.",
+      "translation": "Headless bir tek kullanımlık kod alanı: bir `role=\"group\"` içinde karakter başına bir yerel\n`<input>`. Değer tek ve kesintisiz bir dizedir. Yazmak bir kutuyu doldurur ve sonrakine\ngeçer, Backspace ve Delete karakterleri siler (sonrakiler sola kayar), yapıştırma veya SMS\notomatik doldurma ise kutulara yayılır."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "0ca1ca9660ee": {
+      "source": "- ✅ One labelled `<input>` per character; `autocomplete=\"one-time-code\"` on the\n  first box for SMS autofill\n- ✅ `numeric`, `alphanumeric` or `alphabetic`; rejected characters are dropped\n- ✅ Contiguous value: focus never rests past the first empty box\n- ✅ Paste fills from the focused box; a full-length paste replaces the value\n- ✅ `onValueComplete` fires once when the last box fills\n- ✅ Inherits `disabled` / `readOnly` / `invalid` / `required`, the label and\n  the messages from `Field`\n- ✅ `name` submits the value through a hidden input\n- ✅ Polymorphic root and boxes via `as`",
+      "translation": "- ✅ Karakter başına bir etiketli `<input>`; SMS otomatik doldurma için ilk kutuda\n  `autocomplete=\"one-time-code\"`\n- ✅ `numeric`, `alphanumeric` veya `alphabetic`; reddedilen karakterler atılır\n- ✅ Kesintisiz değer: odak asla ilk boş kutunun ötesinde kalmaz\n- ✅ Yapıştırma odaktaki kutudan itibaren doldurur; tam uzunlukta bir yapıştırma değeri değiştirir\n- ✅ `onValueComplete`, son kutu dolduğunda bir kez tetiklenir\n- ✅ `disabled` / `readOnly` / `invalid` / `required` durumlarını, etiketi ve mesajları\n  `Field`'dan devralır\n- ✅ `name`, değeri gizli bir input aracılığıyla gönderir\n- ✅ `as` aracılığıyla polimorfik kök ve kutular"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "a32d59d44582": {
+      "source": "`OtpInput` and `OtpInput.Root` are the same component; `OtpInputSlot` is also\nexported on its own. `useOtpInputContext()` reads the value and length in a\ncustom part.",
+      "translation": "`OtpInput` ve `OtpInput.Root` aynı komponenttir; `OtpInputSlot` ayrıca tek başına da dışa\naktarılır. `useOtpInputContext()`, özel bir parçada değeri ve uzunluğu okur."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "277ed7a87860": {
+      "source": "### Inside a Field, completing a form {#inside-a-field-completing-a-form}",
+      "translation": "### Bir Field içinde, bir formu tamamlama {#inside-a-field-completing-a-form}"
+    },
+    "63a5304401bb": {
+      "source": "### Hidden PIN with letters {#hidden-pin-with-letters}",
+      "translation": "### Harfli gizli PIN {#hidden-pin-with-letters}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "7c649ed1569e": {
+      "source": "### OtpInput / OtpInput.Root {#otpinput--otpinputroot}",
+      "translation": "### OtpInput / OtpInput.Root {#otpinput--otpinputroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Prop'lar {#props}"
+    },
+    "5cd5d79cd218": {
+      "source": "| Name            | Type                                          | Default            | Description                                    |\n| --------------- | --------------------------------------------- | ------------------ | ---------------------------------------------- |\n| `value?`        | `string`                                      | `undefined`        | Controlled value                               |\n| `defaultValue?` | `string`                                      | `undefined`        | Initial value for uncontrolled usage           |\n| `length?`       | `number`                                      | `6`                | Number of boxes                                |\n| `type?`         | `'numeric' \\| 'alphanumeric' \\| 'alphabetic'` | `'numeric'`        | Accepted characters                            |\n| `obscure?`      | `boolean`                                     | `false`            | Hides the characters (`type=\"password\"` boxes) |\n| `placeholder?`  | `string`                                      | `undefined`        | Placeholder in every empty box                 |\n| `autoFocus?`    | `boolean`                                     | `false`            | Focuses the first box on mount                 |\n| `name?`         | `string`                                      | `undefined`        | Submits the value through a hidden input       |\n| `form?`         | `string`                                      | `undefined`        | The form the hidden input belongs to           |\n| `invalid?`      | `boolean`                                     | inherited / false  | Validation state                               |\n| `disabled?`     | `boolean`                                     | inherited / false  | Disables every box                             |\n| `required?`     | `boolean`                                     | inherited / false  | Required state                                 |\n| `readOnly?`     | `boolean`                                     | inherited / false  | Boxes stay focusable but cannot be edited      |\n| `getSlotLabel?` | `(index: number, length: number) => string`   | `Character n of m` | Accessible name of each box (0-based `index`)  |\n| `as?`           | `React.ElementType`                           | `'div'`            | Element type to render                         |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| --------------- | --------------------------------------------- | ------------------ | ---------------------------------------------- |\n| `value?` | `string` | `undefined` | Kontrollü değer |\n| `defaultValue?` | `string` | `undefined` | Kontrolsüz kullanım için başlangıç değeri |\n| `length?` | `number` | `6` | Kutu sayısı |\n| `type?` | `'numeric' \\| 'alphanumeric' \\| 'alphabetic'` | `'numeric'` | Kabul edilen karakterler |\n| `obscure?` | `boolean` | `false` | Karakterleri gizler (`type=\"password\"` kutular) |\n| `placeholder?` | `string` | `undefined` | Her boş kutudaki yer tutucu |\n| `autoFocus?` | `boolean` | `false` | Bağlandığında ilk kutuya odaklanır |\n| `name?` | `string` | `undefined` | Değeri gizli bir input aracılığıyla gönderir |\n| `form?` | `string` | `undefined` | Gizli input'un ait olduğu form |\n| `invalid?` | `boolean` | devralınır / false | Doğrulama durumu |\n| `disabled?` | `boolean` | devralınır / false | Tüm kutuları devre dışı bırakır |\n| `required?` | `boolean` | devralınır / false | Zorunlu durumu |\n| `readOnly?` | `boolean` | devralınır / false | Kutular odaklanabilir kalır ancak düzenlenemez |\n| `getSlotLabel?` | `(index: number, length: number) => string` | `Character n of m` | Her kutunun erişilebilir adı (0 tabanlı `index`) |\n| `as?` | `React.ElementType` | `'div'` | Oluşturulacak öğe türü |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Olaylar {#events}"
+    },
+    "056666d5df26": {
+      "source": "| Name               | Parameters      | Description           | When Triggered                        |\n| ------------------ | --------------- | --------------------- | ------------------------------------- |\n| `onValueChange?`   | `value: string` | Reports the new value | Every change                          |\n| `onValueComplete?` | `value: string` | Reports a full code   | The value reaches `length` characters |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| ------------------ | --------------- | --------------------- | ------------------------------------- |\n| `onValueChange?` | `value: string` | Yeni değeri bildirir | Her değişiklikte |\n| `onValueComplete?` | `value: string` | Tam bir kodu bildirir | Değer `length` karaktere ulaştığında |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### HTML Nitelikleri {#html-attributes}"
+    },
+    "c09d50ad3cfa": {
+      "source": "| Attribute         | Value                         | Purpose                    |\n| ----------------- | ----------------------------- | -------------------------- |\n| `role`            | `group`                       | Groups the boxes           |\n| `aria-labelledby` | the Field label id            | Names the group in a Field |\n| `data-complete`   | present when the code is full | Styling hook               |\n| `data-invalid`    | present when invalid          | Styling hook               |\n| `data-disabled`   | present when disabled         | Styling hook               |\n| `data-readonly`   | present when read-only        | Styling hook               |",
+      "translation": "| Nitelik | Değer | Amaç |\n| ----------------- | ----------------------------- | -------------------------- |\n| `role` | `group` | Kutuları gruplar |\n| `aria-labelledby` | Field etiketinin id'si | Bir Field içinde grubu adlandırır |\n| `data-complete` | kod tamamlandığında mevcut | Stil kancası |\n| `data-invalid` | geçersizken mevcut | Stil kancası |\n| `data-disabled` | devre dışıyken mevcut | Stil kancası |\n| `data-readonly` | salt okunurken mevcut | Stil kancası |"
+    },
+    "d66aa66f34c7": {
+      "source": "### OtpInput.Slot {#otpinputslot}",
+      "translation": "### OtpInput.Slot {#otpinputslot}"
+    },
+    "e3a0acf442bd": {
+      "source": "#### Props {#props-1}",
+      "translation": "#### Prop'lar {#props-1}"
+    },
+    "37bb16c1af00": {
+      "source": "| Name    | Type                | Default   | Description          |\n| ------- | ------------------- | --------- | -------------------- |\n| `index` | `number`            | —         | 0-based box position |\n| `as?`   | `React.ElementType` | `'input'` | Element type         |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------- | ------------------- | --------- | -------------------- |\n| `index` | `number` | — | 0 tabanlı kutu konumu |\n| `as?` | `React.ElementType` | `'input'` | Öğe türü |"
+    },
+    "94538073f022": {
+      "source": "Consumer `onKeyDown`, `onChange`, `onPaste` and `onFocus` run first;\n`preventDefault()` in `onKeyDown` or `onPaste` vetoes the built-in handling.",
+      "translation": "Kullanıcının `onKeyDown`, `onChange`, `onPaste` ve `onFocus` işleyicileri önce çalışır;\n`onKeyDown` veya `onPaste` içindeki `preventDefault()` yerleşik işlemeyi engeller."
+    },
+    "bf1ebe3e4545": {
+      "source": "#### HTML Attributes {#html-attributes-1}",
+      "translation": "#### HTML Nitelikleri {#html-attributes-1}"
+    },
+    "9fa999b4ae6c": {
+      "source": "| Attribute          | Value                                | Purpose                          |\n| ------------------ | ------------------------------------ | -------------------------------- |\n| `aria-label`       | `getSlotLabel(index, length)`        | Names the box                    |\n| `aria-describedby` | the Field description / error id     | Reads the Field message on focus |\n| `autocomplete`     | `one-time-code` on box 1, else `off` | SMS autofill                     |\n| `inputmode`        | `numeric` or `text`                  | Mobile keyboard                  |\n| `data-filled`      | present when the box holds a value   | Styling hook                     |",
+      "translation": "| Nitelik | Değer | Amaç |\n| ------------------ | ------------------------------------ | -------------------------------- |\n| `aria-label` | `getSlotLabel(index, length)` | Kutuyu adlandırır |\n| `aria-describedby` | Field açıklamasının / hatasının id'si | Odaklanıldığında Field mesajını okur |\n| `autocomplete` | 1. kutuda `one-time-code`, diğerlerinde `off` | SMS otomatik doldurma |\n| `inputmode` | `numeric` veya `text` | Mobil klavye |\n| `data-filled` | kutu bir değer içerdiğinde mevcut | Stil kancası |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "98475b7abbf6": {
+      "source": "| Key                | Action                                                      |\n| ------------------ | ----------------------------------------------------------- |\n| Accepted character | Fills the focused box and moves to the next                 |\n| `Backspace`        | Removes the focused character, or the previous one if empty |\n| `Delete`           | Removes the focused character without moving                |\n| `ArrowLeft/Right`  | Previous / next box (not past the first empty one)          |\n| `Home` / `End`     | First / last reachable box                                  |",
+      "translation": "| Tuş | Eylem |\n| ------------------ | ----------------------------------------------------------- |\n| Kabul edilen karakter | Odaktaki kutuyu doldurur ve sonrakine geçer |\n| `Backspace` | Odaktaki karakteri, boşsa bir öncekini siler |\n| `Delete` | Odaktaki karakteri hareket etmeden siler |\n| `ArrowLeft/Right` | Önceki / sonraki kutu (ilk boş kutunun ötesine geçmez) |\n| `Home` / `End` | İlk / son erişilebilir kutu |"
+    }
+  }
+}

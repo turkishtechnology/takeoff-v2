@@ -1,0 +1,65 @@
+{
+  "source": "docs/components/flight-loader.mdx",
+  "segments": {
+    "9f18c2e43eba": {
+      "source": "FlightLoader",
+      "translation": "FlightLoader"
+    },
+    "aa398959e132": {
+      "source": "A branded loading card. A plane takes off from a runway between a logo and a tagline, above an indeterminate bar and a status line.",
+      "translation": "بطاقة تحميل تحمل العلامة التجارية. تقلع طائرة من مدرج بين شعار وعبارة تعريفية، فوق شريط تقدّم غير محدد وسطر حالة."
+    },
+    "6187acec5f50": {
+      "source": "# FlightLoader {#flightloader}",
+      "translation": "# FlightLoader {#flightloader}"
+    },
+    "a3146481f647": {
+      "source": "A branded loading card for page and panel loads in admin and back-office\nscreens. Every text and the logo are supplied by the consumer.",
+      "translation": "بطاقة تحميل تحمل العلامة التجارية لتحميل الصفحات واللوحات في شاشات الإدارة\nوالمكاتب الخلفية. ويوفّر المستهلك جميع النصوص والشعار."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "7f4c7046b423": {
+      "source": "The plane, runway and progress bar are always rendered by the root.\n`FlightLoader.Logo`, `FlightLoader.Tagline` and `FlightLoader.Status` are\noptional and may be written in any order — the recipe places them as logo,\nscene, tagline, progress, status.",
+      "translation": "يعرض العنصر الجذر دائمًا الطائرة والمدرج وشريط التقدّم.\nأما `FlightLoader.Logo` و`FlightLoader.Tagline` و`FlightLoader.Status` فهي\nاختيارية ويمكن كتابتها بأي ترتيب؛ إذ تضعها الوصفة بترتيب: الشعار،\nالمشهد، العبارة التعريفية، التقدّم، الحالة."
+    },
+    "bc449b63d69d": {
+      "source": "## Color {#color}",
+      "translation": "## اللون {#color}"
+    },
+    "80294edee3ea": {
+      "source": "`variant` sets the accent (plane tail and progress bar). For a color outside the\npalette, set `--tk-flight-loader-accent` on the root;\n`--tk-flight-loader-plane`, `--tk-flight-loader-detail` and\n`--tk-flight-loader-runway` work the same way.",
+      "translation": "تضبط `variant` لون التمييز (ذيل الطائرة وشريط التقدّم). وللون خارج\nلوحة الألوان، اضبط `--tk-flight-loader-accent` على العنصر الجذر؛\nوتعمل `--tk-flight-loader-plane` و`--tk-flight-loader-detail`\nو`--tk-flight-loader-runway` بالطريقة نفسها."
+    },
+    "2e98f46f12a4": {
+      "source": "## Full-screen overlay {#full-screen-overlay}",
+      "translation": "## طبقة علوية بملء الشاشة {#full-screen-overlay}"
+    },
+    "4d0da2a33a21": {
+      "source": "`FlightLoader` is only the card. Center it in your own overlay, or render it\ninside a `Dialog` when the page behind must be blocked.",
+      "translation": "`FlightLoader` هو البطاقة فقط. ضعها في وسط طبقتك العلوية الخاصة، أو اعرضها\nداخل `Dialog` عندما يجب حجب الصفحة التي خلفها."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "8a875a5ee1f4": {
+      "source": "`FlightLoader` renders a polite `status` named `Loading` by default. Point\n`aria-labelledby` at `FlightLoader.Status` to name it from the visible text. The\nscene and the progress bar are hidden from assistive technology. Under\n`prefers-reduced-motion: reduce` the motion slows down rather than stopping.",
+      "translation": "يعرض `FlightLoader` عنصر `status` مهذّبًا (polite) يحمل الاسم `Loading` افتراضيًا. وجّه\n`aria-labelledby` إلى `FlightLoader.Status` لتسميته من النص المرئي. ويُخفى\nالمشهد وشريط التقدّم عن التقنيات المساعدة. ومع\n`prefers-reduced-motion: reduce` تتباطأ الحركة بدلًا من أن تتوقف."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

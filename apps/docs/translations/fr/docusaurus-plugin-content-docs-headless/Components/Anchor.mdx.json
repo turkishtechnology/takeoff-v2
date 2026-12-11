@@ -1,0 +1,113 @@
+{
+  "source": "headless/Components/Anchor.mdx",
+  "segments": {
+    "8f8c77e7404c": {
+      "source": "Anchor",
+      "translation": "Anchor"
+    },
+    "d9d8b302d212": {
+      "source": "Headless in-page navigation — a navigation landmark whose links follow the scroll position and scroll smoothly to their section.",
+      "translation": "Navigation headless au sein de la page : un repère de navigation dont les liens suivent la position de défilement et font défiler en douceur jusqu'à leur section."
+    },
+    "f65c72afa60e": {
+      "source": "# Anchor {#anchor}",
+      "translation": "# Anchor {#anchor}"
+    },
+    "278b305e6a5a": {
+      "source": "A table of contents for the current page. `Anchor` renders a `<nav>`, watches a\nscroll container and reports which section is current (scroll spy);\n`Anchor.Link` points at a section with a fragment `href`, carries\n`aria-current=\"location\"` while that section is current, and scrolls to it on\npress. List markup, indentation and the indicator are yours.",
+      "translation": "Une table des matières pour la page courante. `Anchor` affiche un `<nav>`, observe un\nconteneur de défilement et signale quelle section est la section courante (scroll spy) ;\n`Anchor.Link` pointe vers une section avec un `href` de fragment, porte\n`aria-current=\"location\"` tant que cette section est courante, et y fait défiler la page\nlorsqu'on l'active. Le balisage de liste, l'indentation et l'indicateur sont à votre charge."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "c3d1037182d8": {
+      "source": "- ✅ `<nav>` landmark; the current link gets `aria-current=\"location\"`\n- ✅ Scroll spy on the window or any scroll container, one measurement per frame\n- ✅ Activation line (`offset`) for sticky headers, with a `bounds` tolerance\n- ✅ The last section becomes current at the end of the container\n- ✅ Smooth scroll on press (instant under reduced motion), focus moves to the\n  section, and the hash is pushed, replaced or left alone\n- ✅ The pressed section stays current until the scroll settles\n- ✅ Controlled or uncontrolled current section\n- ✅ Polymorphic parts (`as`) for router links",
+      "translation": "- ✅ Repère `<nav>` ; le lien courant reçoit `aria-current=\"location\"`\n- ✅ Scroll spy sur la fenêtre ou sur n'importe quel conteneur de défilement, une mesure par frame\n- ✅ Ligne d'activation (`offset`) pour les en-têtes fixes (sticky), avec une tolérance `bounds`\n- ✅ La dernière section devient courante à la fin du conteneur\n- ✅ Défilement fluide à l'activation (instantané en mouvement réduit), le focus passe à la\n  section, et le hash est ajouté, remplacé ou laissé tel quel\n- ✅ La section activée reste courante jusqu'à ce que le défilement se stabilise\n- ✅ Section courante contrôlée ou non contrôlée\n- ✅ Parties polymorphes (`as`) pour les liens de routeur"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Importation {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "49c13b7e8926": {
+      "source": "Nest your own lists inside the root for sub-sections; the spy is flat, so every\n`Anchor.Link` takes part wherever it sits.",
+      "translation": "Imbriquez vos propres listes dans la racine pour les sous-sections ; le spy est plat, donc chaque\n`Anchor.Link` y participe, où qu'il se trouve."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Exemples de code {#code-examples}"
+    },
+    "33ca87ab050b": {
+      "source": "### Under a sticky header {#under-a-sticky-header}",
+      "translation": "### Sous un en-tête fixe {#under-a-sticky-header}"
+    },
+    "e4c519b00305": {
+      "source": "### Controlled {#controlled}",
+      "translation": "### Contrôlé {#controlled}"
+    },
+    "5ad24f9c701f": {
+      "source": "### Scrolling from elsewhere {#scrolling-from-elsewhere}",
+      "translation": "### Défiler depuis un autre endroit {#scrolling-from-elsewhere}"
+    },
+    "28768c470d96": {
+      "source": "`useAnchorContext()` exposes `scrollTo(href)` to any component inside the root,\nfor example a \"Next section\" button.",
+      "translation": "`useAnchorContext()` expose `scrollTo(href)` à tout composant situé dans la racine,\npar exemple un bouton « Section suivante »."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "b294da555a98": {
+      "source": "### Anchor / Anchor.Root {#anchor--anchorroot}",
+      "translation": "### Anchor / Anchor.Root {#anchor--anchorroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Props {#props}"
+    },
+    "d9dafc271ac7": {
+      "source": "| Name              | Type                                  | Default        | Description                                                    |\n| ----------------- | ------------------------------------- | -------------- | -------------------------------------------------------------- |\n| `as?`             | `React.ElementType`                   | `'nav'`        | Element type to render                                         |\n| `value?`          | `string`                              | `undefined`    | Controlled `href` of the current section (`''` for none)       |\n| `defaultValue?`   | `string`                              | `''`           | Initial current section for uncontrolled usage                 |\n| `offset?`         | `number`                              | `0`            | Activation line in px from the container top; press target too |\n| `bounds?`         | `number`                              | `5`            | Tolerance in px below the activation line                      |\n| `getContainer?`   | `() => HTMLElement \\| Window \\| null` | `() => window` | Scroll container; keep it stable                               |\n| `scrollBehavior?` | `'smooth' \\| 'auto'`                  | `'smooth'`     | Press scroll; `smooth` becomes `auto` under reduced motion     |\n| `hashMode?`       | `'push' \\| 'replace' \\| 'none'`       | `'push'`       | How a press writes the hash into the history                   |\n| `children?`       | `ReactNode`                           | —              | Links and your own list markup                                 |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ----------------- | ------------------------------------- | -------------- | -------------------------------------------------------------- |\n| `as?` | `React.ElementType` | `'nav'` | Type d'élément à afficher |\n| `value?` | `string` | `undefined` | `href` contrôlé de la section courante (`''` pour aucune) |\n| `defaultValue?` | `string` | `''` | Section courante initiale en mode non contrôlé |\n| `offset?` | `number` | `0` | Ligne d'activation en px depuis le haut du conteneur ; aussi la cible lors de l'activation |\n| `bounds?` | `number` | `5` | Tolérance en px sous la ligne d'activation |\n| `getContainer?` | `() => HTMLElement \\| Window \\| null` | `() => window` | Conteneur de défilement ; gardez-le stable |\n| `scrollBehavior?` | `'smooth' \\| 'auto'` | `'smooth'` | Défilement à l'activation ; `smooth` devient `auto` en mouvement réduit |\n| `hashMode?` | `'push' \\| 'replace' \\| 'none'` | `'push'` | Manière dont une activation écrit le hash dans l'historique |\n| `children?` | `ReactNode` | — | Liens et votre propre balisage de liste |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Événements {#events}"
+    },
+    "699516efd5de": {
+      "source": "| Name             | Parameters      | Description                     | When Triggered                                  |\n| ---------------- | --------------- | ------------------------------- | ----------------------------------------------- |\n| `onValueChange?` | `value: string` | Reports the new current section | The spy crosses a section, or a link is pressed |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ---------------- | --------------- | ------------------------------- | ----------------------------------------------- |\n| `onValueChange?` | `value: string` | Signale la nouvelle section courante | Le spy franchit une section, ou un lien est activé |"
+    },
+    "966cfc32c587": {
+      "source": "### Anchor.Link {#anchorlink}",
+      "translation": "### Anchor.Link {#anchorlink}"
+    },
+    "e0bd1f40905a": {
+      "source": "| Name        | Type                | Default | Description                                            |\n| ----------- | ------------------- | ------- | ------------------------------------------------------ |\n| `as?`       | `React.ElementType` | `'a'`   | Element type to render (e.g. a router `Link`)          |\n| `href`      | `string`            | —       | `#id` of the section; other hrefs navigate as usual    |\n| `disabled?` | `boolean`           | `false` | Drops `href`, sets `aria-disabled` and `data-disabled` |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ----------- | ------------------- | ------- | ------------------------------------------------------ |\n| `as?` | `React.ElementType` | `'a'` | Type d'élément à afficher (p. ex. un `Link` de routeur) |\n| `href` | `string` | — | `#id` de la section ; les autres hrefs naviguent normalement |\n| `disabled?` | `boolean` | `false` | Retire `href`, définit `aria-disabled` et `data-disabled` |"
+    },
+    "7868d75f70e1": {
+      "source": "A consumer `onClick` runs first; `event.preventDefault()` in it cancels the\nscroll. Modified clicks (new tab, new window) keep the browser's behavior.",
+      "translation": "Un `onClick` du consommateur s'exécute en premier ; un `event.preventDefault()` dans celui-ci annule le\ndéfilement. Les clics modifiés (nouvel onglet, nouvelle fenêtre) conservent le comportement du navigateur."
+    },
+    "05476e143755": {
+      "source": "| Attribute       | Value      | Purpose                                                |\n| --------------- | ---------- | ------------------------------------------------------ |\n| `aria-current`  | `location` | Set while the section is current (a passed value wins) |\n| `data-active`   | present    | Set while the section is current                       |\n| `data-disabled` | present    | Set while `disabled`                                   |",
+      "translation": "| Attribut | Valeur | Rôle |\n| --------------- | ---------- | ------------------------------------------------------ |\n| `aria-current` | `location` | Défini tant que la section est courante (une valeur transmise l'emporte) |\n| `data-active` | présent | Défini tant que la section est courante |\n| `data-disabled` | présent | Défini tant que `disabled` est actif |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "d4c719f04a1a": {
+      "source": "| Key     | Action                                               |\n| ------- | ---------------------------------------------------- |\n| `Tab`   | Moves through the links (disabled links are skipped) |\n| `Enter` | Scrolls to the section and moves focus to it         |",
+      "translation": "| Touche | Action |\n| ------- | ---------------------------------------------------- |\n| `Tab` | Parcourt les liens (les liens désactivés sont ignorés) |\n| `Enter` | Fait défiler jusqu'à la section et y déplace le focus |"
+    }
+  }
+}

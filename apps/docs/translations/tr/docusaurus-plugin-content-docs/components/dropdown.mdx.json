@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/dropdown.mdx",
+  "segments": {
+    "fc2d12b944ac": {
+      "source": "Dropdown",
+      "translation": "Dropdown"
+    },
+    "3360dd531423": {
+      "source": "A keyboard-accessible action menu built on Spar's headless DropdownMenu primitive.",
+      "translation": "Spar'ın headless DropdownMenu primitive'i üzerine kurulmuş, klavyeyle erişilebilir bir eylem menüsü."
+    },
+    "3448cdb66616": {
+      "source": "# Dropdown {#dropdown}",
+      "translation": "# Dropdown {#dropdown}"
+    },
+    "ad33364b60da": {
+      "source": "`Dropdown` is an action menu for commands, secondary navigation, and compact\ngrouped choices that should not write a selected value back into the trigger. It\nwraps Spar's headless `DropdownMenu` primitive and adds Takeoff slot classes,\nsize styling, and compound anatomy.",
+      "translation": "`Dropdown`; komutlar, ikincil navigasyon ve seçilen değeri tetikleyiciye geri yazmaması\ngereken kompakt gruplanmış seçenekler için bir eylem menüsüdür. Spar'ın headless\n`DropdownMenu` primitive'ini sarmalar ve Takeoff slot sınıflarını, boyut stillerini ve\nbileşik anatomiyi ekler."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "66bf6e31972c": {
+      "source": "`Dropdown.Viewport` is the panel's scroll container — it bounds the height and\nprovides the scrollable region. Wrap the items in it whenever the list can grow\nlong enough to need scrolling. Keeping the highlighted item in view during\nkeyboard navigation is handled by `Dropdown.Content` (it scrolls the item into\nthe nearest scrollable region), so it works with or without a viewport. The\ncontent panel itself does not scroll, so a long menu without a viewport will\noverflow; omit the viewport only for short menus that always fit.",
+      "translation": "`Dropdown.Viewport`, panelin kaydırma kapsayıcısıdır; yüksekliği sınırlar ve\nkaydırılabilir bölgeyi sağlar. Liste kaydırma gerektirecek kadar uzayabiliyorsa öğeleri\nher zaman onun içine sarın. Klavye navigasyonu sırasında vurgulanan öğeyi görünür tutmayı\n`Dropdown.Content` üstlenir (öğeyi en yakın kaydırılabilir bölgeye kaydırır), bu yüzden\nviewport olsun ya da olmasın çalışır. İçerik panelinin kendisi kaydırılmaz, bu nedenle\nviewport'u olmayan uzun bir menü taşar; viewport'u yalnızca her zaman sığan kısa menülerde atlayın."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "dc1d07154936": {
+      "source": "## Groups {#groups}",
+      "translation": "## Gruplar {#groups}"
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Yerleşim {#placement}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "c2311c970631": {
+      "source": "## Content Width {#content-width}",
+      "translation": "## İçerik Genişliği {#content-width}"
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrollü {#controlled}"
+    },
+    "1334ad6cc5d6": {
+      "source": "## Custom Content {#custom-content}",
+      "translation": "## Özel İçerik {#custom-content}"
+    },
+    "f6bb55c2b886": {
+      "source": "The same slot layout also carries a single-select menu. Keep it open with\n`closeOnSelect={false}`, then mark the active row with an info border, a tinted\nsurface, and a trailing check so the current choice reads at a glance.",
+      "translation": "Aynı slot yerleşimi tek seçimli bir menüyü de taşıyabilir. Menüyü\n`closeOnSelect={false}` ile açık tutun, ardından geçerli seçimin bir bakışta okunabilmesi için\netkin satırı bir info kenarlığı, renklendirilmiş bir yüzey ve sonda bir onay işaretiyle belirtin."
+    },
+    "b473f3999658": {
+      "source": "## Disabled {#disabled}",
+      "translation": "## Devre Dışı {#disabled}"
+    },
+    "be4ba985929d": {
+      "source": "## Arrow {#arrow}",
+      "translation": "## Ok {#arrow}"
+    },
+    "82ef33a11de0": {
+      "source": "Add `Dropdown.Arrow` as the last child of `Dropdown.Content` to render a pointer\ntoward the trigger. It is automatically positioned by the underlying primitive\nand inherits the panel's surface color, so no extra styling is required.",
+      "translation": "Tetikleyiciye doğru bir işaretçi render etmek için `Dropdown.Arrow` öğesini `Dropdown.Content`\niçindeki son alt öğe olarak ekleyin. Alttaki primitive tarafından otomatik olarak konumlandırılır\nve panelin yüzey rengini devralır, bu yüzden ek stil gerekmez."
+    },
+    "652f448d11b6": {
+      "source": "## Scrolling {#scrolling}",
+      "translation": "## Kaydırma {#scrolling}"
+    },
+    "c98e2ecf4475": {
+      "source": "Wrap the items in `Dropdown.Viewport` to keep a long list within a bounded,\nscrollable area. The viewport owns the scroll bounds, and keyboard navigation\nand typeahead keep the highlighted item in view. It renders a slim branded\nscrollbar; you can also scroll with the wheel, trackpad, or keyboard.",
+      "translation": "Uzun bir listeyi sınırlı, kaydırılabilir bir alan içinde tutmak için öğeleri\n`Dropdown.Viewport` içine sarın. Kaydırma sınırlarının sahibi viewport'tur; klavye navigasyonu\nve hızlı arama vurgulanan öğeyi görünür tutar. İnce, markaya uygun bir kaydırma çubuğu\nrender eder; tekerlek, trackpad veya klavyeyle de kaydırabilirsiniz."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "ee5b302beb22": {
+      "source": "- Trigger uses `aria-expanded`, `aria-haspopup=\"menu\"`, and `aria-controls`.\n- Content renders as a menu and items render as menu items.\n- Disabled items remain visible but cannot be highlighted or selected.\n- Escape closes the menu and returns focus to the trigger.",
+      "translation": "- Tetikleyici `aria-expanded`, `aria-haspopup=\"menu\"` ve `aria-controls` kullanır.\n- İçerik bir menü, öğeler ise menü öğeleri olarak render edilir.\n- Devre dışı öğeler görünür kalır ancak vurgulanamaz veya seçilemez.\n- Escape menüyü kapatır ve odağı tetikleyiciye geri verir."
+    },
+    "4384b5d48966": {
+      "source": "| Key                                 | Behavior                                        |\n| ----------------------------------- | ----------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Open the menu or activate the highlighted item. |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Move highlight to the next or previous item.    |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | Move highlight to the first or last item.       |\n| <kbd>Esc</kbd>                      | Close the menu without selecting an item.       |",
+      "translation": "| Tuş | Davranış |\n| ----------------------------------- | ----------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Menüyü açar veya vurgulanan öğeyi etkinleştirir. |\n| <kbd>↓</kbd> / <kbd>↑</kbd> | Vurguyu sonraki veya önceki öğeye taşır. |\n| <kbd>Home</kbd> / <kbd>End</kbd> | Vurguyu ilk veya son öğeye taşır. |\n| <kbd>Esc</kbd> | Bir öğe seçmeden menüyü kapatır. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

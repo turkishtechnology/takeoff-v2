@@ -1,0 +1,105 @@
+{
+  "source": "docs/components/toggle-button-group.mdx",
+  "segments": {
+    "5aabaeccadce": {
+      "source": "ToggleButtonGroup",
+      "translation": "ToggleButtonGroup"
+    },
+    "e2e6a2864974": {
+      "source": "A set of toggle buttons with single or multiple selection and one keyboard tab stop — for view switchers, alignment and formatting toolbars, and filters.",
+      "translation": "مجموعة من أزرار التبديل مع تحديد مفرد أو متعدد ومحطة تنقل واحدة بلوحة المفاتيح — لمبدّلات العرض، وأشرطة أدوات المحاذاة والتنسيق، والمرشحات."
+    },
+    "239cc3088e3e": {
+      "source": "# ToggleButtonGroup {#togglebuttongroup}",
+      "translation": "# ToggleButtonGroup {#togglebuttongroup}"
+    },
+    "fa3933f7d03c": {
+      "source": "`ToggleButtonGroup` is a row (or column) of toggle buttons. In single mode one\nitem is pressed at a time; with `multiple` any number can be. The group is a\nsingle tab stop and the arrow keys move between its items. Behavior comes from\nthe headless Spar `ToggleGroup` primitive; this wrapper adds the Takeoff group\nsurface and the pressed-item appearances.",
+      "translation": "`ToggleButtonGroup` صف (أو عمود) من أزرار التبديل. في الوضع المفرد يُضغط عنصر واحد في كل مرة؛ ومع `multiple` يمكن ضغط أي عدد منها. المجموعة محطة تنقل واحدة، وتنتقل مفاتيح الأسهم بين عناصرها. يأتي السلوك من العنصر الأساسي `ToggleGroup` في Spar غير المرتبط بالواجهة (headless)؛ ويضيف هذا الغلاف سطح المجموعة الخاص بـ Takeoff ومظاهر العنصر المضغوط."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "4bff4870c9b4": {
+      "source": "## Multiple selection {#multiple-selection}",
+      "translation": "## التحديد المتعدد {#multiple-selection}"
+    },
+    "4e067637c894": {
+      "source": "With `multiple`, every item toggles on its own and `value` / `onValueChange` use\na `string[]`.",
+      "translation": "مع `multiple`، يُبدَّل كل عنصر بشكل مستقل، وتستخدم `value` / `onValueChange` النوع `string[]`."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## الوضع المتحكَّم به {#controlled}"
+    },
+    "b60c04700690": {
+      "source": "`onValueChange` reports a `string` in single mode and a `string[]` with\n`multiple`. In single mode, pressing the pressed item releases it and reports\n`''`; set `deselectable={false}` when one option must stay selected.",
+      "translation": "يُبلغ `onValueChange` عن `string` في الوضع المفرد وعن `string[]` مع `multiple`. في الوضع المفرد، يؤدي الضغط على العنصر المضغوط إلى تحريره والإبلاغ عن `''`؛ عيّن `deselectable={false}` عندما يجب أن يبقى خيار واحد محددًا."
+    },
+    "ac20b865f8cf": {
+      "source": "## Group types {#group-types}",
+      "translation": "## أنواع المجموعة {#group-types}"
+    },
+    "eee8e5b56298": {
+      "source": "`type` draws the group surface: `basic` (transparent), `divided` (bordered\ntrack) or `light` (bordered, lightest background).",
+      "translation": "يرسم `type` سطح المجموعة: `basic` (شفاف)، أو `divided` (مسار بحدود)، أو `light` (بحدود وأفتح خلفية)."
+    },
+    "17bd3e24193e": {
+      "source": "## Appearances and variants {#appearances-and-variants}",
+      "translation": "## المظاهر والمتغيرات {#appearances-and-variants}"
+    },
+    "a4d6a8111d8e": {
+      "source": "An item that is not pressed is transparent. `appearance` and `variant` decide\nhow the pressed item is drawn. Both cascade from the group and can be set per\nitem.",
+      "translation": "العنصر غير المضغوط شفاف. ويحدد `appearance` و`variant` كيفية رسم العنصر المضغوط. وكلاهما ينتقل من المجموعة ويمكن تعيينه لكل عنصر على حدة."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "3439b81c5b69": {
+      "source": "## Icons, rounded and vertical {#icons-rounded-and-vertical}",
+      "translation": "## الأيقونات والحواف الدائرية والاتجاه العمودي {#icons-rounded-and-vertical}"
+    },
+    "dd4094672cc7": {
+      "source": "`startContent` / `endContent` place an icon around the label. An item without\nchildren is icon-only and needs an `aria-label`. `rounded` makes the group and\nits items pill-shaped; `orientation=\"vertical\"` stacks them and switches the\narrow keys to <kbd>↑</kbd> / <kbd>↓</kbd>. Disabled items are skipped.",
+      "translation": "تضع `startContent` / `endContent` أيقونة حول التسمية. العنصر الذي لا يحتوي على عناصر أبناء يكون أيقونة فقط ويحتاج إلى `aria-label`. يجعل `rounded` المجموعة وعناصرها على شكل حبة دواء؛ ويكدّسها `orientation=\"vertical\"` ويحوّل مفاتيح الأسهم إلى <kbd>↑</kbd> / <kbd>↓</kbd>. ويجري تخطي العناصر المعطّلة."
+    },
+    "fb197b51380e": {
+      "source": "## A single toggle button {#a-single-toggle-button}",
+      "translation": "## زر تبديل مفرد {#a-single-toggle-button}"
+    },
+    "65ec3b19556c": {
+      "source": "A lone toggle is a [`Button`](/docs/components/button) with `pressed` /\n`onPressedChange` (controlled) or `defaultPressed` (uncontrolled); it renders\nthe same `aria-pressed` state.",
+      "translation": "زر التبديل المنفرد هو [`Button`](/docs/components/button) مع `pressed` / `onPressedChange` (متحكَّم به) أو `defaultPressed` (غير متحكَّم به)؛ ويعرض حالة `aria-pressed` نفسها."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "cf95af20db14": {
+      "source": "- The root renders `role=\"group\"`. Name it with `aria-label` or\n  `aria-labelledby`.\n- Each `ToggleButtonGroup.Item` is a native `<button>` with `aria-pressed`, in\n  both single and multiple mode.\n- Exactly one item is in the tab order: the last focused item, else the first\n  pressed one, else the first enabled one.",
+      "translation": "- يعرض العنصر الجذري `role=\"group\"`. سمّه عبر `aria-label` أو `aria-labelledby`.\n- كل `ToggleButtonGroup.Item` عنصر `<button>` أصلي مع `aria-pressed`، في الوضعين المفرد والمتعدد.\n- عنصر واحد بالضبط يكون في ترتيب التنقل: آخر عنصر كان عليه التركيز، وإلا فأول عنصر مضغوط، وإلا فأول عنصر مفعّل."
+    },
+    "3cfadd85d264": {
+      "source": "| Key                                 | Behavior                                                        |\n| ----------------------------------- | --------------------------------------------------------------- |\n| <kbd>Tab</kbd>                      | Move focus into the group, then out of it.                      |\n| <kbd>→</kbd> / <kbd>←</kbd>         | Next / previous item (horizontal); wraps, skips disabled items. |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Next / previous item (vertical); wraps, skips disabled items.   |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | First / last enabled item.                                      |\n| <kbd>Space</kbd> / <kbd>Enter</kbd> | Press or release the focused item. Moving focus never selects.  |",
+      "translation": "| المفتاح                                 | السلوك                                                        |\n| ----------------------------------- | --------------------------------------------------------------- |\n| <kbd>Tab</kbd>                      | نقل التركيز إلى داخل المجموعة، ثم إلى خارجها.                      |\n| <kbd>→</kbd> / <kbd>←</kbd>         | العنصر التالي / السابق (أفقيًا)؛ مع الالتفاف وتخطي العناصر المعطّلة. |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | العنصر التالي / السابق (عموديًا)؛ مع الالتفاف وتخطي العناصر المعطّلة.   |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | أول / آخر عنصر مفعّل.                                      |\n| <kbd>Space</kbd> / <kbd>Enter</kbd> | ضغط العنصر الذي عليه التركيز أو تحريره. نقل التركيز لا يحدد أبدًا.  |"
+    },
+    "16ca1ff1637b": {
+      "source": ":::info Consumer event handlers are composed with Spar's",
+      "translation": ":::info تُركَّب معالجات أحداث المستخدم مع معالجات Spar"
+    },
+    "c054b33382b3": {
+      "source": "A consumer `onKeyDown` / `onBlur` on `ToggleButtonGroup` and `onFocus` on\n`ToggleButtonGroup.Item` run _before_ the built-in handler. Call\n`event.preventDefault()` inside the group's `onKeyDown` to veto the built-in\nnavigation for that key.",
+      "translation": "تُنفَّذ معالجات المستخدم `onKeyDown` / `onBlur` على `ToggleButtonGroup` و`onFocus` على `ToggleButtonGroup.Item` _قبل_ المعالج المدمج. استدعِ `event.preventDefault()` داخل `onKeyDown` الخاص بالمجموعة لإلغاء التنقل المدمج لذلك المفتاح."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

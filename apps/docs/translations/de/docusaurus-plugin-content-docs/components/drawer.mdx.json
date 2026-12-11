@@ -1,0 +1,113 @@
+{
+  "source": "docs/components/drawer.mdx",
+  "segments": {
+    "3bc984e58bb2": {
+      "source": "Drawer",
+      "translation": "Drawer"
+    },
+    "42f17f550229": {
+      "source": "A slide-in side panel built on top of Spar's Dialog primitive. Use it for navigation menus, detail views, filters, or any content that should overlay the current page without a full-page transition.",
+      "translation": "Ein einfahrendes Seitenpanel auf Basis der Dialog-Primitive von Spar. Verwenden Sie es für Navigationsmenüs, Detailansichten, Filter oder beliebige Inhalte, die die aktuelle Seite ohne ganzseitigen Übergang überlagern sollen."
+    },
+    "34129ce80aba": {
+      "source": "# Drawer {#drawer}",
+      "translation": "# Drawer {#drawer}"
+    },
+    "ca431b32ff95": {
+      "source": "`Drawer` is a slide-in side panel that wraps Spar's Dialog primitive in modal\nmode. It provides a compound component API for building navigation menus, detail\nviews, filters, or contextual forms that overlay the current page.",
+      "translation": "`Drawer` ist ein einfahrendes Seitenpanel, das die Dialog-Primitive von Spar im Modal-Modus\numschließt. Es bietet eine API aus zusammengesetzten Komponenten zum Erstellen von Navigationsmenüs, Detailansichten, Filtern oder kontextbezogenen Formularen, die die aktuelle Seite überlagern."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Platzierung {#placement}"
+    },
+    "78ab2ef473af": {
+      "source": "The `placement` prop controls from which side the drawer slides in. `left` and\n`right` name a side of the screen and stay there in every text direction. Use\n`start` or `end` for a drawer that should follow the direction: `start` opens on\nthe left in a left-to-right page and on the right in a\n[right-to-left](../foundations/right-to-left.md) one.",
+      "translation": "Die Prop `placement` steuert, von welcher Seite der Drawer einfährt. `left` und\n`right` bezeichnen eine Bildschirmseite und bleiben in jeder Textrichtung dort. Verwenden Sie\n`start` oder `end` für einen Drawer, der der Richtung folgen soll: `start` öffnet sich\nauf einer Seite mit Leserichtung links-nach-rechts links und auf einer Seite mit\n[rechts-nach-links (RTL)](../foundations/right-to-left.md) rechts."
+    },
+    "13cf9e6d3a4d": {
+      "source": "## Full Screen {#full-screen}",
+      "translation": "## Vollbild {#full-screen}"
+    },
+    "d78c67597b06": {
+      "source": "Stretch `Drawer.Panel` to the viewport with a style override to fill the whole\nscreen. `placement` still decides which edge the panel slides in from.",
+      "translation": "Strecken Sie `Drawer.Panel` per Style-Überschreibung auf den Viewport, um den gesamten\nBildschirm auszufüllen. `placement` bestimmt weiterhin, von welchem Rand das Panel einfährt."
+    },
+    "e9cc0dba6772": {
+      "source": "## Footer Types {#footer-types}",
+      "translation": "## Footer-Typen {#footer-types}"
+    },
+    "c3032cf69182": {
+      "source": "`Drawer.Footer` supports a few visual variants through the `footerType` prop.\nUse `divided` to add a separation line or `light` to soften the footer\nbackground.",
+      "translation": "`Drawer.Footer` unterstützt über die Prop `footerType` einige visuelle Varianten.\nVerwenden Sie `divided`, um eine Trennlinie hinzuzufügen, oder `light`, um den Footer-Hintergrund\nabzuschwächen."
+    },
+    "c445d8ea3f08": {
+      "source": "## Header Types {#header-types}",
+      "translation": "## Header-Typen {#header-types}"
+    },
+    "dbf1b353747a": {
+      "source": "`Drawer.Header` supports multiple visual variants via the `headerType` prop. Use\nthis option to add a divider, light or dark background, or a primary-style\nheader when the drawer content requires extra emphasis.",
+      "translation": "`Drawer.Header` unterstützt über die Prop `headerType` mehrere visuelle Varianten. Verwenden Sie\ndiese Option, um eine Trennlinie, einen hellen oder dunklen Hintergrund oder einen Header im Primary-Stil\nhinzuzufügen, wenn der Drawer-Inhalt zusätzliche Betonung braucht."
+    },
+    "745ba8714995": {
+      "source": "## Dismissible {#dismissible}",
+      "translation": "## Schließbar {#dismissible}"
+    },
+    "b19e0d5134f8": {
+      "source": "Set `dismissible={false}` to prevent the drawer from closing when the user\nclicks outside or presses Escape.",
+      "translation": "Setzen Sie `dismissible={false}`, um zu verhindern, dass sich der Drawer schließt, wenn der Benutzer\naußerhalb klickt oder Escape drückt."
+    },
+    "1865232e45cc": {
+      "source": "## Overlay Behavior {#overlay-behavior}",
+      "translation": "## Overlay-Verhalten {#overlay-behavior}"
+    },
+    "539eb72976cf": {
+      "source": "Use `blur` for a softened backdrop and `invisible` when the overlay should stay\ninteractive but visually disappear.",
+      "translation": "Verwenden Sie `blur` für einen weichgezeichneten Hintergrund und `invisible`, wenn das Overlay\ninteraktiv bleiben, aber visuell verschwinden soll."
+    },
+    "6c16be444596": {
+      "source": "## Intensity {#intensity}",
+      "translation": "## Intensität {#intensity}"
+    },
+    "fd7616b27f10": {
+      "source": "The `intensity` prop controls how dark the overlay appears.",
+      "translation": "Die Prop `intensity` steuert, wie dunkel das Overlay erscheint."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "d81f71cf78a1": {
+      "source": "- The drawer renders as a modal `role=\"dialog\"` with proper `aria-labelledby`\n  and `aria-describedby` relationships.\n- Focus is trapped inside the panel while open and restored on close.\n- `Drawer.Title` provides the accessible label; `Drawer.Description` provides\n  the accessible description.\n- When `dismissible={false}`, pressing Escape and clicking outside will not\n  close the drawer.",
+      "translation": "- Der Drawer wird als modaler `role=\"dialog\"` mit korrekten Beziehungen über `aria-labelledby`\n  und `aria-describedby` gerendert.\n- Der Fokus bleibt im geöffneten Zustand im Panel gefangen und wird beim Schließen wiederhergestellt.\n- `Drawer.Title` liefert die barrierefreie Beschriftung; `Drawer.Description` liefert\n  die barrierefreie Beschreibung.\n- Bei `dismissible={false}` schließen weder Escape noch ein Klick außerhalb\n  den Drawer."
+    },
+    "8505cce0ea77": {
+      "source": "| Key                                   | Behavior                                          |\n| ------------------------------------- | ------------------------------------------------- |\n| <kbd>Escape</kbd>                     | Closes the drawer (unless `dismissible={false}`). |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Cycles focus within the panel.                    |",
+      "translation": "| Taste                                 | Verhalten                                         |\n| ------------------------------------- | ------------------------------------------------- |\n| <kbd>Escape</kbd>                     | Schließt den Drawer (außer bei `dismissible={false}`). |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Bewegt den Fokus reihum innerhalb des Panels.     |"
+    },
+    "69a1fe35b719": {
+      "source": "## Animation {#animation}",
+      "translation": "## Animation {#animation}"
+    },
+    "f32d4b22c46c": {
+      "source": "The drawer animates automatically via CSS transitions. The panel slides in from\nthe configured `placement` direction and the overlay fades in. No JavaScript\nanimation library is required.",
+      "translation": "Der Drawer wird automatisch über CSS-Transitions animiert. Das Panel fährt aus der\nkonfigurierten `placement`-Richtung ein, und das Overlay wird eingeblendet. Es ist keine JavaScript-Animationsbibliothek erforderlich."
+    },
+    "aa9b86628b6a": {
+      "source": "- **Panel:** `transform` 0.3s with `cubic-bezier(0.4, 0, 0.2, 1)`\n- **Overlay:** `opacity` 0.3s with `ease-in-out`",
+      "translation": "- **Panel:** `transform` 0.3s mit `cubic-bezier(0.4, 0, 0.2, 1)`\n- **Overlay:** `opacity` 0.3s mit `ease-in-out`"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

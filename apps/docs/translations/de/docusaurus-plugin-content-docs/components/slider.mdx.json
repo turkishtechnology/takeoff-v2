@@ -1,0 +1,153 @@
+{
+  "source": "docs/components/slider.mdx",
+  "segments": {
+    "aa5db7d82232": {
+      "source": "Slider",
+      "translation": "Slider"
+    },
+    "beb3bc9a2010": {
+      "source": "A draggable control for picking a number or a range from a continuous scale. Supports single and two-thumb modes, full keyboard control, and opt-in tick marks.",
+      "translation": "Ein ziehbares Steuerelement zur Auswahl einer Zahl oder eines Bereichs auf einer stufenlosen Skala. Unterstützt Modi mit einem und zwei Schiebern, vollständige Tastatursteuerung und optionale Skalenstriche."
+    },
+    "6c36cdb4f121": {
+      "source": "# Slider {#slider}",
+      "translation": "# Slider {#slider}"
+    },
+    "ed467e8b70a3": {
+      "source": "`Slider` picks a number — or a `[min, max]` range — from a continuous scale. It\nis a standalone component (no upstream Spar primitive), so the wrapper owns the\nvalue math, the pointer dragging, and the full keyboard and ARIA surface. Each\nthumb is its own `role=\"slider\"` element, which is what assistive technology\nreads and what the arrow keys drive.",
+      "translation": "`Slider` wählt eine Zahl – oder einen `[min, max]`-Bereich – auf einer stufenlosen Skala aus. Er\nist eine eigenständige Komponente (ohne zugrunde liegendes Spar-Primitive), daher übernimmt der Wrapper die\nWertberechnung, das Ziehen per Pointer sowie die vollständige Tastatur- und ARIA-Schnittstelle. Jeder\nSchieber ist ein eigenes `role=\"slider\"`-Element, das von assistiven Technologien\ngelesen und von den Pfeiltasten gesteuert wird."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "d4056ee3388f": {
+      "source": "Compose it inside a `Field` to wire the visible label, the description, and the\nshared `disabled` / `readOnly` / `invalid` / `required` state automatically.",
+      "translation": "Setzen Sie ihn in einem `Field` ein, um das sichtbare Label, die Beschreibung und den\ngemeinsamen Zustand `disabled` / `readOnly` / `invalid` / `required` automatisch zu verknüpfen."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "af22a9e58029": {
+      "source": "## Range {#range}",
+      "translation": "## Bereich {#range}"
+    },
+    "964cf7791b55": {
+      "source": "Set `range` to render two thumbs. The value becomes a `[min, max]` tuple, and\n`onValueChange` reports it in the same shape. Dragging one handle past the other\nswaps them, so the committed tuple always stays ascending.",
+      "translation": "Setzen Sie `range`, um zwei Schieber zu rendern. Der Wert wird zu einem `[min, max]`-Tupel, und\n`onValueChange` meldet ihn in derselben Form. Wird ein Griff über den anderen hinausgezogen,\ntauschen sie die Plätze, sodass das übernommene Tupel immer aufsteigend bleibt."
+    },
+    "1b539b19285c": {
+      "source": "## Multiple handles {#multiple-handles}",
+      "translation": "## Mehrere Griffe {#multiple-handles}"
+    },
+    "eba74ff59b30": {
+      "source": "The number of thumbs is decided by the value array, not by a separate prop: pass\nthree entries and three handles render, each bounded by its neighbours.\n`onValueChange` reports the whole array, ordered ascending.",
+      "translation": "Die Anzahl der Schieber wird durch das Werte-Array bestimmt, nicht durch eine eigene Prop: Übergeben Sie\ndrei Einträge, werden drei Griffe gerendert, jeweils durch ihre Nachbarn begrenzt.\n`onValueChange` meldet das gesamte Array in aufsteigender Reihenfolge."
+    },
+    "c891994bfa68": {
+      "source": "The outer handles keep the `data-thumb=\"min\"` / `\"max\"` styling hooks; a handle\nin between is neither, so it carries no `data-thumb` at all. Accessible names\nfollow the same logic — a two-handle range reads as _Minimum_ / _Maximum_, while\nthree or more fall back to _Value 1_, _Value 2_, … which consumers can override\nper thumb with `aria-label`.",
+      "translation": "Die äußeren Griffe behalten die Styling-Hooks `data-thumb=\"min\"` / `\"max\"`; ein Griff\ndazwischen ist keines von beiden und trägt daher überhaupt kein `data-thumb`. Barrierefreie Namen\nfolgen derselben Logik – ein Bereich mit zwei Griffen wird als _Minimum_ / _Maximum_ gelesen, während\ndrei oder mehr auf _Wert 1_, _Wert 2_, … zurückfallen, was Verwender\npro Schieber mit `aria-label` überschreiben können."
+    },
+    "b713f171c445": {
+      "source": "## Minimum distance {#minimum-distance}",
+      "translation": "## Mindestabstand {#minimum-distance}"
+    },
+    "e0383644c351": {
+      "source": "Set `minDistance` to keep a gap between adjacent range handles. With a positive\ngap the handles can no longer cross — dragging one into another stops it against\nits neighbour instead of swapping. Seed the initial values at least this far\napart; they are not reshaped.",
+      "translation": "Setzen Sie `minDistance`, um einen Abstand zwischen benachbarten Bereichsgriffen einzuhalten. Mit einem positiven\nAbstand können sich die Griffe nicht mehr überkreuzen – wird einer in einen anderen gezogen, stoppt er an\nseinem Nachbarn, statt die Plätze zu tauschen. Legen Sie die Anfangswerte mindestens so weit\nauseinander; sie werden nicht angepasst."
+    },
+    "d7c1a843c5b8": {
+      "source": "## Sync with an input {#sync-with-an-input}",
+      "translation": "## Mit einem Eingabefeld synchronisieren {#sync-with-an-input}"
+    },
+    "974e3a4d37c3": {
+      "source": "The slider is controlled like any input — bind `value` / `onValueChange` to\nstate and pair it with a number field for exact entry. Typing moves the thumb;\ndragging updates the field.",
+      "translation": "Der Slider wird wie jedes Input kontrolliert – binden Sie `value` / `onValueChange` an\neinen Zustand und kombinieren Sie ihn mit einem Zahlenfeld für die exakte Eingabe. Tippen bewegt den Schieber;\nZiehen aktualisiert das Feld."
+    },
+    "bd56bce42e3f": {
+      "source": "## Change events {#change-events}",
+      "translation": "## Änderungsereignisse {#change-events}"
+    },
+    "1c15a3142d72": {
+      "source": "`onValueChange` fires on every committed change while interacting — each drag\nframe, keystroke, or track press. `onValueChangeEnd` fires once when the\ninteraction settles (pointer release, or a single keystroke), with the final\nvalue — use it when only the settled value matters, e.g. to persist or refetch.",
+      "translation": "`onValueChange` wird während der Interaktion bei jeder übernommenen Änderung ausgelöst – bei jedem Ziehschritt,\nTastendruck oder Druck auf die Spur. `onValueChangeEnd` wird einmal ausgelöst, wenn die\nInteraktion abgeschlossen ist (Loslassen des Pointers oder ein einzelner Tastendruck), mit dem endgültigen\nWert – verwenden Sie es, wenn nur der abschließende Wert zählt, z. B. zum Speichern oder erneuten Abrufen."
+    },
+    "51e0a2c021c9": {
+      "source": "## Value tooltip {#value-tooltip}",
+      "translation": "## Wert-Tooltip {#value-tooltip}"
+    },
+    "b61535dbeaca": {
+      "source": "The value bubble follows the handle on drag or keyboard focus by default\n(`tooltip=\"auto\"`). Set `tooltip=\"always\"` to pin it open, or `tooltip=\"never\"`\nto hide it entirely — useful when a `Slider.Value` already surfaces the number.\nA disabled slider hides the bubble either way.",
+      "translation": "Die Wertblase folgt standardmäßig dem Griff beim Ziehen oder bei Tastaturfokus\n(`tooltip=\"auto\"`). Setzen Sie `tooltip=\"always\"`, um sie dauerhaft anzuzeigen, oder `tooltip=\"never\"`,\num sie vollständig auszublenden – nützlich, wenn bereits ein `Slider.Value` die Zahl anzeigt.\nEin deaktivierter Slider blendet die Blase in jedem Fall aus."
+    },
+    "f88d31b8a708": {
+      "source": "The bubble is a CSS node parented to the handle rather than a portaled overlay,\nso an ancestor with `overflow: hidden` or `overflow: auto` clips it — for\nexample a slider near the top of a scrollable dialog body or inside a table\ncell. In an overflow container, prefer `Slider.Value` (which stays in flow) or\nleave `tooltip=\"auto\"` so the bubble only appears transiently on drag/focus.",
+      "translation": "Die Blase ist ein CSS-Knoten, der dem Griff untergeordnet ist, kein Overlay in einem Portal,\ndaher wird sie von einem Vorfahren mit `overflow: hidden` oder `overflow: auto` abgeschnitten – zum\nBeispiel bei einem Slider nahe dem oberen Rand eines scrollbaren Dialoginhalts oder in einer\nTabellenzelle. Bevorzugen Sie in einem Overflow-Container `Slider.Value` (das im Fluss bleibt) oder\nbelassen Sie `tooltip=\"auto\"`, damit die Blase nur kurzzeitig beim Ziehen/Fokussieren erscheint."
+    },
+    "78598101367e": {
+      "source": "## Ticks {#ticks}",
+      "translation": "## Skalenstriche {#ticks}"
+    },
+    "2f1e54da2978": {
+      "source": "The default anatomy is the track alone. To mark the step grid below it, compose\n`Slider.Ticks` after `Slider.Track` — an indicator is anatomy, so it is added by\ncomposition rather than switched on by a prop.",
+      "translation": "Der Standardaufbau besteht nur aus der Spur. Um das Schrittraster darunter zu markieren, setzen Sie\n`Slider.Ticks` nach `Slider.Track` ein – ein Indikator ist Teil des Aufbaus, daher wird er durch\nKomposition hinzugefügt und nicht über eine Prop eingeschaltet."
+    },
+    "8fa62eb49016": {
+      "source": "## Track fill {#track-fill}",
+      "translation": "## Füllung der Spur {#track-fill}"
+    },
+    "f2b846657d79": {
+      "source": "`track` sets how the rail fills. `normal` (default) fills from the start to the\nthumb (or between a range's handles); `inverted` fills the complement — from the\nthumb to the end for a single slider, and outside the two handles for a range;\n`none` drops the fill entirely, leaving just the rail and the thumbs.",
+      "translation": "`track` legt fest, wie sich die Schiene füllt. `normal` (Standard) füllt vom Anfang bis zum\nSchieber (bzw. zwischen den Griffen eines Bereichs); `inverted` füllt das Komplement – vom\nSchieber bis zum Ende bei einem einzelnen Slider und außerhalb der beiden Griffe bei einem Bereich;\n`none` lässt die Füllung ganz weg, sodass nur Schiene und Schieber bleiben."
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Ausrichtung {#orientation}"
+    },
+    "dd28c8b7e591": {
+      "source": "Set `orientation=\"vertical\"` to run the rail bottom-to-top: the bottom edge is\n`min`, dragging upward increases the value, and the keyboard behaves the same\n(Up/Right increase, Down/Left decrease). Every thumb reports the axis through\n`aria-orientation`.",
+      "translation": "Setzen Sie `orientation=\"vertical\"`, damit die Schiene von unten nach oben verläuft: Der untere Rand ist\n`min`, Ziehen nach oben erhöht den Wert, und die Tastatur verhält sich genauso\n(Up/Right erhöhen, Down/Left verringern). Jeder Schieber meldet die Achse über\n`aria-orientation`."
+    },
+    "4ab51c399ec0": {
+      "source": "A vertical rail has **no intrinsic length** — a horizontal one takes its width\nfrom the parent, but nothing gives a vertical one a height. It fills its\ncontainer, so give the slider (or a wrapping element) a height:",
+      "translation": "Eine vertikale Schiene hat **keine intrinsische Länge** – eine horizontale übernimmt ihre Breite\nvom übergeordneten Element, aber nichts gibt einer vertikalen eine Höhe. Sie füllt ihren\nContainer aus, geben Sie dem Slider (oder einem umschließenden Element) also eine Höhe:"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varianten {#variants}"
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## Zustände {#states}"
+    },
+    "4a5c7353f939": {
+      "source": "## Custom styling {#custom-styling}",
+      "translation": "## Eigenes Styling {#custom-styling}"
+    },
+    "a46208332a25": {
+      "source": "Every part accepts `className`, `classNames`, `style`, and `slotProps`, so the\nwhole slider is yours to re-skin without leaving the composition — the rail\n(`Slider.Track`), the fill (`Slider.Range`), and the handle (`Slider.Thumb`,\nwhose slots are the `root` handle, the `tooltip` bubble, and the `arrow`\npointer), plus the bubble's content through a `Slider.Thumb` child. The bubble\nand its arrow share the `--tk-slider-tooltip-bg` custom property, so one\noverride recolours both, while the arrow keeps its own `--tk-slider-arrow-width`\n/ `-height`. The fill gradient is pinned to the full track width with\n`background-size` so it maps to the absolute scale rather than stretching across\nthe current fill — a low value stays blue instead of squeezing the whole\nspectrum into a sliver. The tooltip is revealed on drag or keyboard focus, so\ngrab the handle to see it.",
+      "translation": "Jeder Teil akzeptiert `className`, `classNames`, `style` und `slotProps`, sodass Sie\nden gesamten Slider neu gestalten können, ohne die Komposition zu verlassen – die Schiene\n(`Slider.Track`), die Füllung (`Slider.Range`) und den Griff (`Slider.Thumb`,\ndessen Slots der `root`-Griff, die `tooltip`-Blase und der\n`arrow`-Zeiger sind) sowie den Inhalt der Blase über ein Kind von `Slider.Thumb`. Die Blase\nund ihr Pfeil teilen sich die Custom Property `--tk-slider-tooltip-bg`, sodass eine\nÜberschreibung beide umfärbt, während der Pfeil seine eigenen `--tk-slider-arrow-width`\n/ `-height` behält. Der Füllverlauf ist mit `background-size` an die volle Spurbreite\ngebunden, sodass er der absoluten Skala entspricht, statt sich über die\naktuelle Füllung zu strecken – ein niedriger Wert bleibt blau, statt das gesamte\nSpektrum in einen schmalen Streifen zu quetschen. Der Tooltip erscheint beim Ziehen oder bei Tastaturfokus,\ngreifen Sie also den Griff, um ihn zu sehen."
+    },
+    "187a076356f9": {
+      "source": "## Keyboard {#keyboard}",
+      "translation": "## Tastatur {#keyboard}"
+    },
+    "ba63da7158db": {
+      "source": "| Key                       | Action                                       |\n| ------------------------- | -------------------------------------------- |\n| <kbd>←</kbd> <kbd>↓</kbd> | Decrease the focused thumb by one `step`     |\n| <kbd>→</kbd> <kbd>↑</kbd> | Increase the focused thumb by one `step`     |\n| <kbd>Page Down</kbd>      | Decrease by ten steps                        |\n| <kbd>Page Up</kbd>        | Increase by ten steps                        |\n| <kbd>Home</kbd>           | Jump to the lowest value the thumb may take  |\n| <kbd>End</kbd>            | Jump to the highest value the thumb may take |",
+      "translation": "| Taste | Aktion |\n| ------------------------- | -------------------------------------------- |\n| <kbd>←</kbd> <kbd>↓</kbd> | Verringert den fokussierten Schieber um einen `step` |\n| <kbd>→</kbd> <kbd>↑</kbd> | Erhöht den fokussierten Schieber um einen `step` |\n| <kbd>Page Down</kbd> | Verringert um zehn Schritte |\n| <kbd>Page Up</kbd> | Erhöht um zehn Schritte |\n| <kbd>Home</kbd> | Springt zum kleinsten Wert, den der Schieber annehmen kann |\n| <kbd>End</kbd> | Springt zum größten Wert, den der Schieber annehmen kann |"
+    },
+    "2698066a5b56": {
+      "source": "In a range slider each thumb is bounded by its neighbour, so the keyboard can\nnever push one handle past the other.",
+      "translation": "In einem Bereichs-Slider wird jeder Schieber durch seinen Nachbarn begrenzt, sodass die Tastatur\neinen Griff nie über den anderen hinausschieben kann."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

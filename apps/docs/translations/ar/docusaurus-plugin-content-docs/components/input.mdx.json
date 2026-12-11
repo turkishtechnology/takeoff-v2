@@ -1,0 +1,201 @@
+{
+  "source": "docs/components/input.mdx",
+  "segments": {
+    "b568d47f2e24": {
+      "source": "Input",
+      "translation": "Input"
+    },
+    "46c3d549b2fb": {
+      "source": "Accessible text input with compound parts for field, text affixes, icons, and actions.",
+      "translation": "حقل إدخال نصي سهل الوصول بأجزاء مركّبة للحقل، واللواحق النصية، والأيقونات، والإجراءات."
+    },
+    "d8fd59c9e02c": {
+      "source": "# Input {#input}",
+      "translation": "# Input {#input}"
+    },
+    "85d6310236c0": {
+      "source": "`Input` is a compound, accessible text input. The root renders Spar `Input`,\nowns the bordered row, and hosts the field plus optional affixes, icons, and\nactions. Wrap `Input` in a `Field` to attach a label, helper text, or error\nmessage — the field-level state cascades into the input automatically.",
+      "translation": "`Input` حقل إدخال نصي مركّب وسهل الوصول. يعرض العنصر الجذر `Input` من Spar،\nويملك الصف ذا الحدود، ويستضيف الحقل إضافةً إلى لواحق وأيقونات وإجراءات\nاختيارية. غلّف `Input` داخل `Field` لإرفاق تسمية أو نص مساعد أو رسالة\nخطأ — إذ تنتقل الحالة على مستوى الحقل إلى حقل الإدخال تلقائيًا."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f9005311b4d4": {
+      "source": "Compose the parts à la carte — an input only needs the ones its variant calls\nfor (password → `Input.RevealButton` / `Input.Strength`, number → the stepper,\ntags → `Input.Chips`). `Input.Strength` is authored inside `Input` (it reads the\nfield value from context) but renders just below the bordered row, and\n`Input.Chips` renders each committed tag as a removable [`Chip`](./chip).",
+      "translation": "ركّب الأجزاء حسب الحاجة — لا يحتاج حقل الإدخال إلا إلى الأجزاء التي يتطلبها نوعه\n(كلمة المرور ← `Input.RevealButton` / `Input.Strength`، والرقم ← أزرار الزيادة والنقصان،\nوالوسوم ← `Input.Chips`). يُكتب `Input.Strength` داخل `Input` (إذ يقرأ\nقيمة الحقل من السياق) لكنه يُعرض أسفل الصف ذي الحدود مباشرةً، ويعرض\n`Input.Chips` كل وسم مُعتمَد على شكل [`Chip`](./chip) قابل للإزالة."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "db7ae5694df9": {
+      "source": "## Using with `Field` {#using-with-field}",
+      "translation": "## الاستخدام مع `Field` {#using-with-field}"
+    },
+    "61e1929c282c": {
+      "source": "`Field` is the generic ARIA wrapper. Setting `invalid`, `disabled`, `required`,\n`optional`, or `readOnly` on `Field` cascades into the nested `Input`, and\n`Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\nfield control through shared IDs.",
+      "translation": "`Field` هو الغلاف العام لـ ARIA. ضبط `invalid` أو `disabled` أو `required`\nأو `optional` أو `readOnly` على `Field` ينتقل إلى `Input` المتداخل، وتُربط\n`Field.Label` و`Field.Description` و`Field.ErrorMessage` بعنصر التحكم في\nالحقل عبر معرّفات مشتركة."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "90233ca0c8b5": {
+      "source": "## Prefix, Suffix & Icons {#prefix-suffix--icons}",
+      "translation": "## البادئة واللاحقة والأيقونات {#prefix-suffix--icons}"
+    },
+    "b6c2ef529929": {
+      "source": "## Actions {#actions}",
+      "translation": "## الإجراءات {#actions}"
+    },
+    "0e96477a1b34": {
+      "source": "## Password {#password}",
+      "translation": "## كلمة المرور {#password}"
+    },
+    "74a3b6b44b08": {
+      "source": "Compose a password field from the design-system parts: a leading lock icon,\n`Input.RevealButton` to toggle visibility, and `Input.Strength` for the\nfour-segment strength meter. The meter grades the live field value (length plus\nupper/lower case, digits, and symbols) and recolours from weak to strong.",
+      "translation": "ركّب حقل كلمة مرور من أجزاء نظام التصميم: أيقونة قفل في البداية،\nو`Input.RevealButton` لتبديل الإظهار، و`Input.Strength` لمقياس القوة\nالمكوّن من أربعة مقاطع. يقيّم المقياس قيمة الحقل الحية (الطول إضافةً إلى\nالأحرف الكبيرة/الصغيرة والأرقام والرموز) ويتغيّر لونه من ضعيف إلى قوي."
+    },
+    "449a5555afe3": {
+      "source": "## Number {#number}",
+      "translation": "## الرقم {#number}"
+    },
+    "c197a463bf43": {
+      "source": "`Input.Field type=\"number\"` passes the native numeric attributes — `min`, `max`,\n`step`, and `inputMode` — straight through to the control. Compose\n`Input.Stepper` when the design needs explicit increment and decrement buttons;\nthe buttons use the native input stepping API.",
+      "translation": "يمرّر `Input.Field type=\"number\"` السمات الرقمية الأصلية — `min` و`max`\nو`step` و`inputMode` — مباشرةً إلى عنصر التحكم. ركّب\n`Input.Stepper` عندما يتطلب التصميم أزرار زيادة ونقصان صريحة؛\nوتستخدم الأزرار واجهة الزيادة والنقصان الأصلية لحقل الإدخال."
+    },
+    "0e6ebefe2af5": {
+      "source": "Number stepping is delegated to the native input: `Input.Decrement` /\n`Input.Increment` call `stepDown()` / `stepUp()`. Add `min`, `max`, and `step`\nto `Input.Field` to bound the value — at a limit the browser keeps the value\ninstead of stepping past it (the platform validates typed values rather than\nclamping on blur).",
+      "translation": "تُفوَّض الزيادة والنقصان الرقمية إلى حقل الإدخال الأصلي: يستدعي `Input.Decrement` /\n`Input.Increment` الدالتين `stepDown()` / `stepUp()`. أضف `min` و`max` و`step`\nإلى `Input.Field` لتقييد القيمة — فعند بلوغ الحد يُبقي المتصفح القيمة\nبدلًا من تجاوزه (إذ تتحقق المنصة من القيم المكتوبة بدلًا من\nتقييدها عند فقدان التركيز)."
+    },
+    "a36f8334afe6": {
+      "source": "## Counter {#counter}",
+      "translation": "## العدّاد {#counter}"
+    },
+    "23e013498352": {
+      "source": "The counter layout centers the value between brand-coloured buttons. Select it\nwith `data-layout=\"counter\"` on the `Input` root and place `Input.Decrement` /\n`Input.Increment` flanking `Input.Field`. The recipe keys on the explicit\nattribute, so the look no longer depends on where the buttons sit in the DOM.",
+      "translation": "يضع تخطيط العدّاد القيمة في المنتصف بين أزرار بلون العلامة التجارية. اختره\nعبر `data-layout=\"counter\"` على العنصر الجذر `Input` وضع `Input.Decrement` /\n`Input.Increment` على جانبَي `Input.Field`. تعتمد الوصفة على السمة\nالصريحة، لذا لم يعد المظهر يعتمد على موضع الأزرار في DOM."
+    },
+    "129f77b11c5c": {
+      "source": "> **Migration:** earlier the counter look was selected purely by DOM placement —\n> `Input.Decrement` / `Input.Increment` as direct children flanking the field.\n> That detection is gone; add `data-layout=\"counter\"` to the `Input` root to opt\n> in. Without it the same markup now renders as a plain left-aligned field.",
+      "translation": "> **الترحيل:** في السابق كان مظهر العدّاد يُختار بناءً على موضع العناصر في DOM فقط —\n> `Input.Decrement` / `Input.Increment` كعناصر أبناء مباشرة على جانبَي الحقل.\n> لقد أُزيل هذا الاكتشاف؛ أضف `data-layout=\"counter\"` إلى العنصر الجذر `Input` لتفعيل\n> هذا المظهر. وبدونها، تُعرض الشيفرة نفسها الآن كحقل عادي محاذى إلى اليسار."
+    },
+    "d2e2b9da7c95": {
+      "source": "## Mask {#mask}",
+      "translation": "## القناع {#mask}"
+    },
+    "deef1d0bf976": {
+      "source": "`Input.Field` takes a `mask` prop and, while it is set, reports every edit\nthrough `onValueChange(value, meta)`. `meta` carries `raw` (the value with\nseparators stripped), `completed`, and — when the mask defines a canonical form\n— `iso`. Prefer `onValueChange` over `onChange` on a masked field: deletions and\nundo are applied directly to the control, so they never surface as a React\nchange event.",
+      "translation": "يقبل `Input.Field` الخاصية `mask`، وطالما أنها مضبوطة، يُبلغ عن كل تعديل\nعبر `onValueChange(value, meta)`. تحمل `meta` كلًّا من `raw` (القيمة بعد\nإزالة الفواصل)، و`completed`، و— عندما يُعرّف القناع صيغة قياسية\n— `iso`. فضّل `onValueChange` على `onChange` في الحقل المقنّع: فعمليات الحذف\nوالتراجع تُطبَّق مباشرةً على عنصر التحكم، لذا لا تظهر أبدًا كحدث\nتغيير في React."
+    },
+    "24e2029a43e6": {
+      "source": "Caret handling, delete/undo behaviour and paste are all handled by Spar. There\nare only two engine patterns, and both are pure mechanics:",
+      "translation": "يتولى Spar معالجة موضع المؤشر النصي، وسلوك الحذف/التراجع، واللصق. ولا يوجد\nسوى نمطَين للمحرّك، وكلاهما آلية بحتة:"
+    },
+    "356bfdc363a7": {
+      "source": "### Shape {#shape}",
+      "translation": "### الشكل {#shape}"
+    },
+    "d178a395d2a1": {
+      "source": "`blocks` lays characters into groups and puts a delimiter between them.\n`numericOnly` / `letterOnly` filter what is accepted, `uppercase` / `lowercase`\ncase the result.",
+      "translation": "تُرتّب `blocks` الأحرف في مجموعات وتضع محددًا بينها.\nوتُرشّح `numericOnly` / `letterOnly` ما يُقبل، وتحوّل `uppercase` / `lowercase`\nحالة أحرف النتيجة."
+    },
+    "e1b8807502fe": {
+      "source": "`Input.ClearButton` above is not decoration — it proves the wiring. Backspacing\nto empty is applied imperatively by the mask, and the button still disappears,\nbecause `Input.Field` mirrors `onValueChange` back into the Input context that\n`Input.ClearButton` and `Input.Strength` read.",
+      "translation": "`Input.ClearButton` أعلاه ليس للزينة — بل يُثبت صحة الربط. فالحذف بـ Backspace\nحتى الإفراغ يُطبّقه القناع برمجيًا، ومع ذلك يختفي الزر،\nلأن `Input.Field` يعكس `onValueChange` إلى سياق Input الذي\nيقرؤه `Input.ClearButton` و`Input.Strength`."
+    },
+    "fdff7357131f": {
+      "source": "### Regex {#regex}",
+      "translation": "### التعبير النمطي {#regex}"
+    },
+    "ba8be299c712": {
+      "source": "`regex` is matched one character at a time: write the pattern for the **final**\nvalue and partial states are derived from it. The pattern is the whole\nspecification, so `blocks` and delimiters do not apply — a character is either\naccepted or dropped.",
+      "translation": "تُطابَق `regex` حرفًا بحرف: اكتب النمط للقيمة **النهائية**\nوستُشتق الحالات الجزئية منه. النمط هو المواصفة\nبأكملها، لذا لا تنطبق `blocks` والمحددات — فالحرف إما أن\nيُقبل أو يُحذف."
+    },
+    "fd57644613e0": {
+      "source": "### Date & time {#date--time}",
+      "translation": "### التاريخ والوقت {#date--time}"
+    },
+    "dfef35077282": {
+      "source": "`{ date: true }` and `{ time: true }` do something the two engine patterns\ncannot: they clamp the typed value into a legal range. Typing `4` into the day\nblock yields `04`, `35` becomes `31`, `13` in the month block becomes `12`, and\n`dateMin` / `dateMax` bound the year. Once the value is complete, `meta.iso`\ncarries `YYYY-MM-DD` (or `HH:mm[:ss]`).",
+      "translation": "يفعل `{ date: true }` و`{ time: true }` شيئًا لا يستطيعه نمطا المحرّك:\nإذ يقيّدان القيمة المكتوبة ضمن نطاق صالح. فكتابة `4` في كتلة اليوم\nتُنتج `04`، و`35` تصبح `31`، و`13` في كتلة الشهر تصبح `12`، و\nتقيّد `dateMin` / `dateMax` السنة. وبمجرد اكتمال القيمة، تحمل `meta.iso`\nالصيغة `YYYY-MM-DD` (أو `HH:mm[:ss]`)."
+    },
+    "25f675f89e1d": {
+      "source": "### Number {#number-1}",
+      "translation": "### الرقم {#number-1}"
+    },
+    "4c5eb3e22d9d": {
+      "source": "`{ number: true }` groups the integer part as it grows and keeps one decimal\nmark. It is the only mask with no fixed length, so it has no `blocks` — grouping\nis variable-width and applied right to left.",
+      "translation": "يجمّع `{ number: true }` الجزء الصحيح كلما كبر ويُبقي على علامة عشرية\nواحدة. وهو القناع الوحيد الذي ليس له طول ثابت، لذا لا يملك `blocks` — فالتجميع\nمتغيّر العرض ويُطبَّق من اليمين إلى اليسار."
+    },
+    "844e7f3a3fd2": {
+      "source": "Separators and group sizes come from `Intl.NumberFormat`, so `numberLocale` is\nthe whole configuration: `'tr-TR'` gives `1.234.567,89`, `'de-DE'` the same,\n`'en-US'` gives `1,234,567.89`, and `'en-IN'` gives lakh grouping\n(`1,12,34,567`) without a separate option. Override just the character with\n`delimiter` (`delimiter: ''` turns grouping off) or just the mark with\n`numberDecimalMark`. `numberDecimalScale` caps the fraction (`0` makes the field\ninteger-only and the mark inert), `numberIntegerScale` caps the integer digits,\nand `numberPositiveOnly` rejects the minus sign.",
+      "translation": "تأتي الفواصل وأحجام المجموعات من `Intl.NumberFormat`، لذا فإن `numberLocale` هو\nالإعداد بأكمله: `'tr-TR'` تُعطي `1.234.567,89`، و`'de-DE'` تُعطي الشيء نفسه،\nو`'en-US'` تُعطي `1,234,567.89`، و`'en-IN'` تُعطي التجميع بنظام اللاخ\n(`1,12,34,567`) دون خيار منفصل. تجاوز الحرف وحده باستخدام\n`delimiter` (`delimiter: ''` يُلغي التجميع) أو العلامة العشرية وحدها باستخدام\n`numberDecimalMark`. وتحدّ `numberDecimalScale` من الجزء الكسري (`0` تجعل الحقل\nللأعداد الصحيحة فقط والعلامة العشرية بلا أثر)، وتحدّ `numberIntegerScale` من أرقام الجزء الصحيح،\nوترفض `numberPositiveOnly` علامة السالب."
+    },
+    "0c579a65f92f": {
+      "source": "`meta.raw` keeps the sign and the decimal mark — those are part of the number,\nnot punctuation between blocks — while `meta.iso` is always a\n`Number()`-parseable string with a `.` fraction, so it is what you send to the\nserver.",
+      "translation": "تحتفظ `meta.raw` بالإشارة والعلامة العشرية — فهما جزء من الرقم،\nوليستا علامات ترقيم بين الكتل — بينما `meta.iso` دائمًا سلسلة نصية\nقابلة للتحليل بـ `Number()` مع جزء كسري بعد `.`، لذا فهي ما ترسله إلى\nالخادم."
+    },
+    "ef1473ee0d15": {
+      "source": "### Resolvers {#resolvers}",
+      "translation": "### المُحلِّلات {#resolvers}"
+    },
+    "c13e05dcad55": {
+      "source": "Anything else is a function. It receives the candidate string plus a context\n(`caret`, `previousValue`, `inputType`) and returns `{ value }`. Caret placement\nstays inside Spar, so a resolver only decides what the value _is_.",
+      "translation": "أي شيء آخر هو دالة. تتلقى السلسلة النصية المرشّحة إضافةً إلى سياق\n(`caret`، `previousValue`، `inputType`) وتُعيد `{ value }`. ويبقى تحديد موضع المؤشر النصي\nداخل Spar، لذا لا يقرر المُحلِّل إلا ما _هي_ القيمة."
+    },
+    "654fddb983bd": {
+      "source": "The rest of `meta` is derived from `value` unless the resolver overrides it —\nomitting a field is a default, not an absence:",
+      "translation": "تُشتق بقية `meta` من `value` ما لم يتجاوزها المُحلِّل —\nفحذف حقل يعني القيمة الافتراضية، لا الغياب:"
+    },
+    "4a676472fc30": {
+      "source": "| Field           | Omitted means                                                                                                                                                                            |\n| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `raw`           | `value` with every separator stripped. A resolver that formats `TR330006…` as `TR33 0006 …` still reports the unspaced 26 characters, so a length check counts content, not punctuation. |\n| `completed`     | `true`. A mask with no notion of being unfinished must not be able to block submit logic.                                                                                                |\n| `iso`           | absent. Return one where the mask has a canonical machine value, the way `date` reports `YYYY-MM-DD`.                                                                                    |\n| `insignificant` | `/[^\\p{L}\\p{N}]/u` — what `raw` strips and what the caret skips over. Override it when \"separator\" means something else for this mask.                                                   |",
+      "translation": "| الحقل           | معنى حذفه                                                                                                                                                                            |\n| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `raw`           | `value` بعد إزالة كل الفواصل. فالمُحلِّل الذي ينسّق `TR330006…` على شكل `TR33 0006 …` يُبلغ مع ذلك عن الأحرف الـ 26 بلا مسافات، لذا يَعدّ التحقق من الطول المحتوى لا علامات الترقيم. |\n| `completed`     | `true`. فالقناع الذي ليس لديه مفهوم لعدم الاكتمال يجب ألا يتمكن من حظر منطق الإرسال.                                                                                                |\n| `iso`           | غائبة. أعِد قيمة لها حيث يكون للقناع قيمة آلية قياسية، كما يُبلغ `date` عن `YYYY-MM-DD`.                                                                                    |\n| `insignificant` | `/[^\\p{L}\\p{N}]/u` — ما تُزيله `raw` وما يتخطاه المؤشر النصي. تجاوزها عندما يعني \"الفاصل\" شيئًا آخر في هذا القناع.                                                   |"
+    },
+    "a8b529b9157c": {
+      "source": "This is the full contract, not a fallback. `date`, `time` and `number` are\nthemselves resolvers — `{ date: true }` is exactly\n`createDateMask({ date: true })` — so a built-in has no capability your own mask\nlacks, and can be wrapped like any other function when you need one rule it does\nnot express.",
+      "translation": "هذا هو العقد الكامل، وليس بديلًا احتياطيًا. فـ `date` و`time` و`number`\nهي نفسها مُحلِّلات — `{ date: true }` هو بالضبط\n`createDateMask({ date: true })` — لذا لا يملك القناع المدمج أي قدرة يفتقر إليها\nقناعك الخاص، ويمكن تغليفه كأي دالة أخرى عندما تحتاج إلى قاعدة لا\nيعبّر عنها."
+    },
+    "8ff7f5951efe": {
+      "source": "All three factories — `createDateMask`, `createTimeMask`, `createNumberMask` —\nand the `Mask*` types are re-exported from `@takeoff-ui/react-spar` so a typed\nresolver has the same contract Spar validates against.",
+      "translation": "يُعاد تصدير المصانع الثلاثة — `createDateMask` و`createTimeMask` و`createNumberMask` —\nوالأنواع `Mask*` من `@takeoff-ui/react-spar` ليكون للمُحلِّل ذي الأنواع العقد نفسه\nالذي يتحقق Spar منه."
+    },
+    "06a4cf54d123": {
+      "source": "## Chips {#chips}",
+      "translation": "## الشرائح {#chips}"
+    },
+    "d18456e4ee53": {
+      "source": "`Input.Chips` turns the input into a tag field. It owns the `string[]` value\n(controlled via `value` / `onValueChange`, or uncontrolled via `defaultValue`)\nand renders each tag as a removable [`Chip`](./chip) (in the neutral / outlined\nparity look). Place it next to `Input.Field`: Enter (or the optional `separator`\ncharacter) commits the trimmed field text and Backspace on an empty field\nremoves the last tag. `max` caps the tag count — commits past the cap are\nignored — and `allowDuplicates` permits repeats. An ignored commit (cap reached,\nor a duplicate while `allowDuplicates` is off) leaves the typed text in the\nfield. Removing a tag from its remove button moves focus to the neighbouring\ntag's remove button, or back to the field when it was the last one.",
+      "translation": "يحوّل `Input.Chips` حقل الإدخال إلى حقل وسوم. وهو يملك القيمة `string[]`\n(متحكَّم بها عبر `value` / `onValueChange`، أو غير متحكَّم بها عبر `defaultValue`)\nويعرض كل وسم على شكل [`Chip`](./chip) قابل للإزالة (بالمظهر المحايد / ذي الإطار\nالمطابق). ضعه بجانب `Input.Field`: يعتمد Enter (أو الحرف `separator`\nالاختياري) نص الحقل بعد قص المسافات، ويُزيل Backspace في حقل فارغ\nالوسم الأخير. يحدّ `max` من عدد الوسوم — ويُتجاهل الاعتماد بعد بلوغ الحد —\nويسمح `allowDuplicates` بالتكرار. والاعتماد المُتجاهَل (عند بلوغ الحد،\nأو التكرار أثناء تعطيل `allowDuplicates`) يُبقي النص المكتوب في\nالحقل. وإزالة وسم من زر الإزالة الخاص به ينقل التركيز إلى زر إزالة الوسم\nالمجاور، أو يعيده إلى الحقل إذا كان الوسم الأخير."
+    },
+    "c828094ff7f8": {
+      "source": "Object-valued tags and per-chip options are out of scope for now; the chips\nvalue is a `string[]`. Masking and formatting are no longer something you wire\ninto `onChange` by hand — see [Mask](#mask) for the built-in `mask` prop.",
+      "translation": "الوسوم ذات القيم الكائنية والخيارات الخاصة بكل شريحة خارج النطاق حاليًا؛ فقيمة\nالشرائح هي `string[]`. ولم يعد القناع والتنسيق شيئًا تربطه\nيدويًا في `onChange` — راجع [القناع](#mask) لمعرفة الخاصية المدمجة `mask`."
+    },
+    "fad36e393ce7": {
+      "source": "## Textarea {#textarea}",
+      "translation": "## منطقة النص {#textarea}"
+    },
+    "66e84d1bb007": {
+      "source": "## Customizing slots {#customizing-slots}",
+      "translation": "## تخصيص الفتحات {#customizing-slots}"
+    },
+    "e20ca3d56db6": {
+      "source": "Every compound part forwards `slotProps` (native attributes, `style`, `aria-*`)\nto its slot owner node, and `classNames` for CSS classes — so you can shape a\npart without re-implementing it. This search template rounds the root into a\npill, tints the leading icon with the brand colour, and turns off the field's\nautocomplete, all through `slotProps`.",
+      "translation": "يمرّر كل جزء مركّب `slotProps` (السمات الأصلية، و`style`، و`aria-*`)\nإلى العقدة المالكة لفتحته، و`classNames` لأصناف CSS — لذا يمكنك تشكيل\nجزء دون إعادة تنفيذه. يجعل قالب البحث هذا العنصر الجذر على شكل\nكبسولة، ويلوّن الأيقونة البادئة بلون العلامة التجارية، ويُعطّل\nالإكمال التلقائي للحقل، وكل ذلك عبر `slotProps`."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "73f917a068d3": {
+      "source": "- `Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\n  control via stable IDs derived from the `Field` root (`aria-labelledby`,\n  `aria-describedby`, `aria-invalid`).\n- The asterisk inside `Field.Label` is decorative — `required` is also surfaced\n  to assistive tech via the input's native `required` / `aria-required`.\n- `Input.LeadingIcon` and `Input.TrailingIcon` default to `aria-hidden=\"true\"`.\n  Use `Input.ClearButton` or `Input.RevealButton` for focusable actions.\n- `Input.Decrement` and `Input.Increment` default to icon-only button labels of\n  \"Decrement value\" and \"Increment value\". Native `type=\"number\"` keeps the\n  spinbutton semantics.",
+      "translation": "- تُربط `Field.Label` و`Field.Description` و`Field.ErrorMessage` بعنصر\n  التحكم عبر معرّفات ثابتة مشتقة من العنصر الجذر `Field` (`aria-labelledby`،\n  `aria-describedby`، `aria-invalid`).\n- العلامة النجمية داخل `Field.Label` زخرفية — إذ يُكشف `required` أيضًا\n  للتقنيات المساعدة عبر `required` / `aria-required` الأصليين في حقل الإدخال.\n- تكون `Input.LeadingIcon` و`Input.TrailingIcon` افتراضيًا `aria-hidden=\"true\"`.\n  استخدم `Input.ClearButton` أو `Input.RevealButton` للإجراءات القابلة للتركيز.\n- يحمل `Input.Decrement` و`Input.Increment` افتراضيًا تسميتَي زرّين بأيقونات فقط هما\n  \"Decrement value\" و\"Increment value\". ويحتفظ `type=\"number\"` الأصلي\n  بدلالات زر الدوران (spinbutton)."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    }
+  }
+}

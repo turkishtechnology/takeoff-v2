@@ -1,0 +1,97 @@
+{
+  "source": "headless/Components/Slider.mdx",
+  "segments": {
+    "aa5db7d82232": {
+      "source": "Slider",
+      "translation": "Slider"
+    },
+    "5462a5c8de4b": {
+      "source": "Headless slider primitives following the WAI-ARIA slider pattern - single or range values, step snapping, keyboard and pointer dragging, thumb crossing and form submission.",
+      "translation": "Headless-Slider-Primitives nach dem WAI-ARIA-Slider-Muster – Einzel- oder Bereichswerte, Einrasten in Schritten, Ziehen per Tastatur und Zeiger, Überkreuzen von Thumbs und Formularübermittlung."
+    },
+    "6c36cdb4f121": {
+      "source": "# Slider {#slider}",
+      "translation": "# Slider {#slider}"
+    },
+    "fb0fdc68d152": {
+      "source": "A headless, accessible slider. Spar owns the value (single or range, controlled\nor uncontrolled), step snapping, the keyboard model, pointer dragging, thumb\ncrossing, the `Field` wiring and the hidden form inputs; you position the thumbs\nwith the values from `useSliderContext()`. Spar adds no `data-*` attributes and\nno styles.",
+      "translation": "Ein barrierefreier Headless-Slider. Spar verwaltet den Wert (einzeln oder Bereich, gesteuert\noder ungesteuert), das Einrasten in Schritten, das Tastaturmodell, das Ziehen per Zeiger, das Überkreuzen\nvon Thumbs, die `Field`-Anbindung und die verborgenen Formular-Inputs; Sie positionieren die Thumbs\nmit den Werten aus `useSliderContext()`. Spar fügt keine `data-*`-Attribute und\nkeine Styles hinzu."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Live-Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Funktionen {#features}"
+    },
+    "f177789a6d1f": {
+      "source": "- Single value or `range` (two or more ascending thumbs).\n- `min` / `max` / `step` with fallbacks for invalid bounds; values snap to the\n  grid without float dust.\n- Arrow keys, PageUp / PageDown (10 steps), Home / End.\n- Press the track to seek the nearest movable thumb and keep dragging it; a\n  thumb grab never jumps the value. A dragged thumb crossing its neighbour swaps\n  with it, unless `minDistance` or a disabled neighbour blocks it.\n- `onValueChange` on every change, `onValueChangeEnd` once per settled\n  interaction.\n- Inside a `Field`: label, description / error, `disabled`, `readOnly`,\n  `invalid`, `required`.\n- `name` submits hidden inputs: `name`, or `name-min` / `name-max` (`name-1`,\n  `name-2`, … past two thumbs). A disabled slider submits nothing.",
+      "translation": "- Einzelwert oder `range` (zwei oder mehr aufsteigende Thumbs).\n- `min` / `max` / `step` mit Fallbacks für ungültige Grenzen; Werte rasten ohne\n  Gleitkomma-Ungenauigkeiten im Raster ein.\n- Pfeiltasten, PageUp / PageDown (10 Schritte), Home / End.\n- Ein Druck auf die Spur springt zum nächstgelegenen beweglichen Thumb, der sich dann weiterziehen lässt; das Greifen\n  eines Thumbs lässt den Wert nie springen. Ein gezogener Thumb, der seinen Nachbarn überkreuzt, tauscht\n  mit ihm, sofern `minDistance` oder ein deaktivierter Nachbar dies nicht verhindert.\n- `onValueChange` bei jeder Änderung, `onValueChangeEnd` einmal pro abgeschlossener\n  Interaktion.\n- Innerhalb eines `Field`: Beschriftung, Beschreibung / Fehler, `disabled`, `readOnly`,\n  `invalid`, `required`.\n- `name` übermittelt verborgene Inputs: `name` oder `name-min` / `name-max` (`name-1`,\n  `name-2`, … bei mehr als zwei Thumbs). Ein deaktivierter Slider übermittelt nichts."
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Aufbau {#anatomy}"
+    },
+    "f61ee6ba5314": {
+      "source": "Position a thumb with `useSliderContext()`: its percentage is\n`((values[index] - bounds.min) * 100) / (bounds.max - bounds.min)`.",
+      "translation": "Positionieren Sie einen Thumb mit `useSliderContext()`: Sein Prozentwert ist\n`((values[index] - bounds.min) * 100) / (bounds.max - bounds.min)`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    },
+    "c5efe0c1682c": {
+      "source": "### Slider / Slider.Root {#slider--sliderroot}",
+      "translation": "### Slider / Slider.Root {#slider--sliderroot}"
+    },
+    "34df7c22e807": {
+      "source": "| Name                | Type                                  | Default        | Description                                         |\n| ------------------- | ------------------------------------- | -------------- | --------------------------------------------------- |\n| `min?`              | `number`                              | `0`            | Lowest value                                        |\n| `max?`              | `number`                              | `100`          | Highest value; at or below `min` falls back to +100 |\n| `step?`             | `number`                              | `1`            | Granularity                                         |\n| `range?`            | `boolean`                             | `false`        | Array value, one thumb per entry                    |\n| `value?`            | `number \\| number[]`                  | —              | Controlled value                                    |\n| `defaultValue?`     | `number \\| number[]`                  | `min`          | Initial value (`[min, max]` in range mode)          |\n| `onValueChange?`    | `(value: number \\| number[]) => void` | —              | Every change                                        |\n| `onValueChangeEnd?` | `(value: number \\| number[]) => void` | —              | Once per settled interaction                        |\n| `minDistance?`      | `number`                              | `0`            | Gap kept between range thumbs; turns crossing off   |\n| `orientation?`      | `'horizontal' \\| 'vertical'`          | `'horizontal'` | Pointer axis; a vertical rail runs bottom to top    |\n| `disabled?`         | `boolean`                             | from `Field`   | Disables every thumb                                |\n| `readOnly?`         | `boolean`                             | from `Field`   | Shows the value, commits nothing                    |\n| `invalid?`          | `boolean`                             | from `Field`   | `aria-invalid` on the thumbs                        |\n| `required?`         | `boolean`                             | from `Field`   | `aria-required` on the thumbs                       |\n| `formatValue?`      | `(value: number) => string`           | —              | Sets `aria-valuetext`                               |\n| `name?` / `form?`   | `string`                              | —              | Hidden form inputs                                  |",
+      "translation": "| Name                | Typ                                  | Standard        | Beschreibung                                         |\n| ------------------- | ------------------------------------- | -------------- | --------------------------------------------------- |\n| `min?`              | `number`                              | `0`            | Kleinster Wert                                        |\n| `max?`              | `number`                              | `100`          | Größter Wert; bei Werten kleiner oder gleich `min` wird +100 verwendet |\n| `step?`             | `number`                              | `1`            | Schrittweite                                         |\n| `range?`            | `boolean`                             | `false`        | Array-Wert, ein Thumb pro Eintrag                    |\n| `value?`            | `number \\| number[]`                  | —              | Gesteuerter Wert                                    |\n| `defaultValue?`     | `number \\| number[]`                  | `min`          | Anfangswert (`[min, max]` im Bereichsmodus)          |\n| `onValueChange?`    | `(value: number \\| number[]) => void` | —              | Jede Änderung                                        |\n| `onValueChangeEnd?` | `(value: number \\| number[]) => void` | —              | Einmal pro abgeschlossener Interaktion                        |\n| `minDistance?`      | `number`                              | `0`            | Abstand zwischen Bereichs-Thumbs; schaltet das Überkreuzen ab   |\n| `orientation?`      | `'horizontal' \\| 'vertical'`          | `'horizontal'` | Zeigerachse; eine vertikale Spur verläuft von unten nach oben    |\n| `disabled?`         | `boolean`                             | von `Field`   | Deaktiviert alle Thumbs                                |\n| `readOnly?`         | `boolean`                             | von `Field`   | Zeigt den Wert an, übernimmt nichts                    |\n| `invalid?`          | `boolean`                             | von `Field`   | `aria-invalid` auf den Thumbs                        |\n| `required?`         | `boolean`                             | von `Field`   | `aria-required` auf den Thumbs                       |\n| `formatValue?`      | `(value: number) => string`           | —              | Setzt `aria-valuetext`                               |\n| `name?` / `form?`   | `string`                              | —              | Verborgene Formular-Inputs                                  |"
+    },
+    "26ec794a6edf": {
+      "source": "A range root renders `role=\"group\"` named by its `aria-label` /\n`aria-labelledby` or the Field label. A single slider moves its `aria-label` /\n`aria-labelledby` to the thumb.",
+      "translation": "Ein Bereichs-Root rendert `role=\"group\"`, benannt über sein `aria-label` /\n`aria-labelledby` oder die Field-Beschriftung. Ein einzelner Slider überträgt sein `aria-label` /\n`aria-labelledby` auf den Thumb."
+    },
+    "e8b0804b3bbb": {
+      "source": "### Slider.Track {#slidertrack}",
+      "translation": "### Slider.Track {#slidertrack}"
+    },
+    "4c099a3ccc7a": {
+      "source": "The rail. Press-to-seek; measured to map pointer coordinates.",
+      "translation": "Die Spur. Ein Druck darauf springt zur Position; sie wird vermessen, um Zeigerkoordinaten abzubilden."
+    },
+    "66f42a51f4f8": {
+      "source": "### Slider.Thumb {#sliderthumb}",
+      "translation": "### Slider.Thumb {#sliderthumb}"
+    },
+    "bca103196868": {
+      "source": "| Name        | Type      | Default | Description                                 |\n| ----------- | --------- | ------- | ------------------------------------------- |\n| `index?`    | `number`  | `0`     | Which value this thumb shows                |\n| `disabled?` | `boolean` | `false` | Disables this handle; a wall for neighbours |",
+      "translation": "| Name        | Typ      | Standard | Beschreibung                                 |\n| ----------- | --------- | ------- | ------------------------------------------- |\n| `index?`    | `number`  | `0`     | Welchen Wert dieser Thumb anzeigt                |\n| `disabled?` | `boolean` | `false` | Deaktiviert diesen Griff; eine Grenze für Nachbarn |"
+    },
+    "29ba0f4cc56a": {
+      "source": "Renders `role=\"slider\"` with `aria-valuemin` / `aria-valuemax` bounded by its\nneighbours, `aria-valuenow`, `aria-orientation` and the state attributes. Range\nthumbs are named Minimum / Maximum (Value N past two). The first thumb takes the\nField id.",
+      "translation": "Rendert `role=\"slider\"` mit `aria-valuemin` / `aria-valuemax`, begrenzt durch seine\nNachbarn, `aria-valuenow`, `aria-orientation` und den Zustandsattributen. Bereichs-\nThumbs heißen Minimum / Maximum (bei mehr als zwei Value N). Der erste Thumb übernimmt die\nField-ID."
+    },
+    "f54e8f7d2b3a": {
+      "source": "### useSliderContext() {#useslidercontext}",
+      "translation": "### useSliderContext() {#useslidercontext}"
+    },
+    "8bebd6be77b9": {
+      "source": "Returns `values`, `bounds`, `range`, `orientation`, `disabled`, `readOnly`,\n`invalid`, `required`, `draggingIndex`, `minDistance` and the actions.",
+      "translation": "Gibt `values`, `bounds`, `range`, `orientation`, `disabled`, `readOnly`,\n`invalid`, `required`, `draggingIndex`, `minDistance` und die Aktionen zurück."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Tastaturinteraktionen {#keyboard-interactions}"
+    },
+    "a3d0106a3aeb": {
+      "source": "| Key                       | Action                 |\n| ------------------------- | ---------------------- |\n| `ArrowRight` / `ArrowUp`  | Increase by one step   |\n| `ArrowLeft` / `ArrowDown` | Decrease by one step   |\n| `PageUp`                  | Increase by ten steps  |\n| `PageDown`                | Decrease by ten steps  |\n| `Home`                    | Minimum (or neighbour) |\n| `End`                     | Maximum (or neighbour) |",
+      "translation": "| Taste                       | Aktion                 |\n| ------------------------- | ---------------------- |\n| `ArrowRight` / `ArrowUp`  | Um einen Schritt erhöhen   |\n| `ArrowLeft` / `ArrowDown` | Um einen Schritt verringern   |\n| `PageUp`                  | Um zehn Schritte erhöhen  |\n| `PageDown`                | Um zehn Schritte verringern  |\n| `Home`                    | Minimum (oder Nachbar) |\n| `End`                     | Maximum (oder Nachbar) |"
+    }
+  }
+}

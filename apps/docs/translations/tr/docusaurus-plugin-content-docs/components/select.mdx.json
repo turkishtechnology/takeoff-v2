@@ -1,0 +1,117 @@
+{
+  "source": "docs/components/select.mdx",
+  "segments": {
+    "8598222918d3": {
+      "source": "Select",
+      "translation": "Select"
+    },
+    "9fa112597004": {
+      "source": "Accessible custom select with controlled / uncontrolled state, keyboard typeahead, and grouped options.",
+      "translation": "Kontrollü / kontrolsüz durum, klavyeyle typeahead ve gruplanmış seçenekler sunan erişilebilir özel select."
+    },
+    "0ce38e94efb7": {
+      "source": "# Select {#select}",
+      "translation": "# Select {#select}"
+    },
+    "10974ae3d876": {
+      "source": "`Select` is a fully-keyboard, accessible custom select. State (value, open\nstate, disabled, required) lives on the root; the trigger renders the collapsed\nbutton, and the content portals a positioned dropdown. Wrap `Select` in a\n`Field` to attach a label, helper text, or error message — the field-level state\ncascades into the trigger automatically.",
+      "translation": "`Select`, tamamen klavyeyle kullanılabilen, erişilebilir özel bir select'tir. Durum (değer,\naçık durum, devre dışı, zorunlu) kökte bulunur; tetikleyici kapalı düğmeyi render eder,\niçerik ise konumlandırılmış bir açılır listeyi portal ile render eder. Etiket, yardımcı metin\nveya hata mesajı eklemek için `Select` öğesini bir `Field` içine sarın; alan düzeyindeki durum\ntetikleyiciye otomatik olarak aktarılır."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "5a1bebe3b6a7": {
+      "source": "> `Select.Viewport` is optional — short lists can render items directly in\n> `Select.Content`. Wrap the items in a viewport when the list can grow long\n> enough to need a bounded, scrollable area; the panel itself no longer scrolls,\n> so a long list without a viewport will overflow.",
+      "translation": "> `Select.Viewport` isteğe bağlıdır; kısa listeler öğeleri doğrudan\n> `Select.Content` içinde render edebilir. Liste, sınırlı ve kaydırılabilir bir alan\n> gerektirecek kadar uzayabiliyorsa öğeleri bir viewport içine sarın; panelin kendisi artık\n> kaydırılmadığından viewport olmayan uzun bir liste taşar."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "db7ae5694df9": {
+      "source": "## Using with `Field` {#using-with-field}",
+      "translation": "## `Field` ile kullanım {#using-with-field}"
+    },
+    "7a6e0c79dae7": {
+      "source": "`Field` is the generic ARIA wrapper. Setting `invalid`, `disabled`, `required`,\n`optional`, or `readOnly` on `Field` cascades into the nested `Select`, and\n`Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\ntrigger through shared IDs.",
+      "translation": "`Field`, genel amaçlı ARIA sarmalayıcısıdır. `Field` üzerinde `invalid`, `disabled`, `required`,\n`optional` veya `readOnly` ayarlamak, içteki `Select` öğesine aktarılır;\n`Field.Label`, `Field.Description` ve `Field.ErrorMessage` ise ortak ID'ler aracılığıyla\ntetikleyiciye bağlanır."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "b86b1cebe26f": {
+      "source": "## Groups, Disabled Item {#groups-disabled-item}",
+      "translation": "## Gruplar, Devre Dışı Öğe {#groups-disabled-item}"
+    },
+    "d620da5f657e": {
+      "source": "## Scrollable options {#scrollable-options}",
+      "translation": "## Kaydırılabilir seçenekler {#scrollable-options}"
+    },
+    "d0579a19a973": {
+      "source": "Wrap the items in `Select.Viewport` to cap a long list and scroll within it. The\nviewport is the sole scroll container — the panel itself no longer scrolls — and\nit renders a slim branded scrollbar. Scrolling also works via wheel, trackpad,\nand keyboard, and typeahead / arrow navigation keep the highlighted option in\nview.",
+      "translation": "Uzun bir listeyi sınırlamak ve içinde kaydırmak için öğeleri `Select.Viewport` içine sarın.\nViewport tek kaydırma kapsayıcısıdır (panelin kendisi artık kaydırılmaz) ve ince, markaya\nuygun bir kaydırma çubuğu render eder. Kaydırma fare tekerleği, trackpad ve klavyeyle de\nçalışır; typeahead / ok tuşlarıyla gezinme vurgulanan seçeneği görünür tutar."
+    },
+    "5edf04b6d75d": {
+      "source": "## Searching {#searching}",
+      "translation": "## Arama {#searching}"
+    },
+    "230dd7886704": {
+      "source": "Put a `Select.Search` above the viewport to filter a long list. The field takes\nfocus when the list opens; arrows, <kbd>Enter</kbd> and <kbd>Esc</kbd> still\ndrive the list, while characters, <kbd>Space</kbd>, <kbd>Home</kbd> and\n<kbd>End</kbd> edit the text. The search does not filter by itself — render only\nthe items that match its `value`, and a `Select.Empty` when none do. The query\nresets when the list closes, and the trigger keeps showing a selected value even\nwhile the query hides it.",
+      "translation": "Uzun bir listeyi filtrelemek için viewport'un üstüne bir `Select.Search` koyun. Alan, liste açıldığında odağı alır; oklar, <kbd>Enter</kbd> ve <kbd>Esc</kbd> listeyi yönetmeye devam ederken karakterler, <kbd>Space</kbd>, <kbd>Home</kbd> ve <kbd>End</kbd> metni düzenler. Arama kendi başına filtrelemez; yalnızca `value` değeriyle eşleşen öğeleri, hiçbiri eşleşmediğinde de bir `Select.Empty` render edin. Liste kapandığında sorgu sıfırlanır ve sorgu seçili değeri gizlese bile tetikleyici onu göstermeye devam eder."
+    },
+    "bf30387dad8b": {
+      "source": "With a search present, `Select.Viewport` becomes the listbox (a listbox may not\nhold a text field), so the items must sit inside one.",
+      "translation": "Bir arama alanı olduğunda `Select.Viewport` listbox olur (bir listbox metin alanı\niçeremez); bu nedenle öğelerin bir viewport içinde bulunması gerekir."
+    },
+    "be4ba985929d": {
+      "source": "## Arrow {#arrow}",
+      "translation": "## Ok {#arrow}"
+    },
+    "dfa861c8bce4": {
+      "source": "Drop `Select.Arrow` inside `Select.Content` — as a sibling of `Select.Viewport`\n— to render a small pointer from the panel toward the trigger. Spar's Floating\nUI middleware positions and rotates it automatically, and its fill matches the\npanel surface. Keep it outside the viewport so the scroll region never clips it.",
+      "translation": "Panelden tetikleyiciye doğru küçük bir işaretçi render etmek için `Select.Arrow` öğesini\n`Select.Content` içine, `Select.Viewport` öğesinin kardeşi olarak ekleyin. Spar'ın Floating\nUI ara katmanı onu otomatik olarak konumlandırır ve döndürür; dolgusu panel yüzeyiyle\neşleşir. Kaydırma bölgesinin onu asla kırpmaması için viewport'un dışında tutun."
+    },
+    "f3152bb9c287": {
+      "source": "## Indicator {#indicator}",
+      "translation": "## Gösterge {#indicator}"
+    },
+    "4d38434a27f4": {
+      "source": "`Select.Trigger` renders a disclosure chevron at its trailing edge by default —\nit flips direction (and switches to the primary color) with the open state, the\nsame visual language as [`Accordion.Indicator`](/docs/components/accordion).\nPass the `indicator` prop to customize it: a node for a custom static icon, a\nrender function `({ isOpen }) => …` to swap icons by open state, or `false` to\nhide it.",
+      "translation": "`Select.Trigger` varsayılan olarak sondaki kenarında bir açılır ok (chevron) render eder;\nbu ok açık duruma göre yön değiştirir (ve birincil renge geçer), tıpkı\n[`Accordion.Indicator`](/docs/components/accordion) ile aynı görsel dil.\nÖzelleştirmek için `indicator` prop'unu verin: özel bir sabit ikon için bir düğüm, açık\nduruma göre ikonları değiştirmek için `({ isOpen }) => …` biçiminde bir render fonksiyonu\nya da gizlemek için `false`."
+    },
+    "58c11ae02253": {
+      "source": "For full layout control, drive the trigger's render-prop `children`. A\nrender-function `children` opts the trigger out of its built-in indicator and\nvalue wrapper entirely — you own every node, so place a standalone\n`<Select.Indicator />` wherever you need it. Its `children` accept the same\nnode-or-render-function form, so you can swap the glyph by `isOpen` without\nreaching for a hook.",
+      "translation": "Düzen üzerinde tam kontrol için tetikleyicinin render-prop `children` değerini kullanın.\nRender fonksiyonu olan bir `children`, tetikleyicinin yerleşik göstergesini ve değer\nsarmalayıcısını tamamen devre dışı bırakır; her düğüm size aittir, bu yüzden bağımsız bir\n`<Select.Indicator />` öğesini ihtiyaç duyduğunuz yere yerleştirin. Onun `children` değeri de\naynı düğüm-veya-render-fonksiyonu biçimini kabul eder; böylece bir hook'a başvurmadan\nsimgeyi `isOpen` değerine göre değiştirebilirsiniz."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrollü {#controlled}"
+    },
+    "bf2c49c763dd": {
+      "source": "## Invalid State {#invalid-state}",
+      "translation": "## Geçersiz Durum {#invalid-state}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "7dace92aafdf": {
+      "source": "- `Select.Trigger` renders a button with `role=\"combobox\"`,\n  `aria-haspopup=\"listbox\"`, and `aria-expanded`.\n- `Select.Content` is a `role=\"listbox\"` portalled to `document.body` by default\n  and positioned with Floating UI.\n- The trigger displays the selected item's `label` (or the configured\n  `placeholder`) and exposes that as its accessible name; when nested in a\n  `Field` it also gets `aria-labelledby` pointing at the Field label.",
+      "translation": "- `Select.Trigger`, `role=\"combobox\"`, `aria-haspopup=\"listbox\"` ve\n  `aria-expanded` içeren bir düğme render eder.\n- `Select.Content`, varsayılan olarak `document.body` içine portal ile render edilen ve\n  Floating UI ile konumlandırılan bir `role=\"listbox\"` öğesidir.\n- Tetikleyici seçili öğenin `label` değerini (veya yapılandırılmış `placeholder`\n  değerini) gösterir ve bunu erişilebilir adı olarak sunar; bir `Field` içine\n  yerleştirildiğinde Field etiketine işaret eden `aria-labelledby` de alır."
+    },
+    "241af2a93524": {
+      "source": "| Key                                 | Behavior                                                     |\n| ----------------------------------- | ------------------------------------------------------------ |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Open the dropdown or select the highlighted item.            |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Open the dropdown / move highlight to next or previous item. |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | Move highlight to the first / last item.                     |\n| <kbd>Esc</kbd>                      | Close the dropdown without changing selection.               |\n| typing characters                   | Typeahead — jumps to the first matching item.                |",
+      "translation": "| Tuş | Davranış |\n| ----------------------------------- | ------------------------------------------------------------ |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Açılır listeyi açar veya vurgulanan öğeyi seçer. |\n| <kbd>↓</kbd> / <kbd>↑</kbd> | Açılır listeyi açar / vurguyu sonraki veya önceki öğeye taşır. |\n| <kbd>Home</kbd> / <kbd>End</kbd> | Vurguyu ilk / son öğeye taşır. |\n| <kbd>Esc</kbd> | Seçimi değiştirmeden açılır listeyi kapatır. |\n| karakter yazma | Typeahead: eşleşen ilk öğeye atlar. |"
+    },
+    "46e1b4adaef1": {
+      "source": "With a `Select.Search`, the field is the combobox (`aria-controls` the viewport,\nwhich is the listbox, and `aria-activedescendant` the highlighted option):\ntyping edits the query instead of running typeahead, and <kbd>Space</kbd>,\n<kbd>Home</kbd> and <kbd>End</kbd> stay in the field.",
+      "translation": "Bir `Select.Search` varken combobox alanın kendisidir (viewport'u `aria-controls` ile, yani listbox'ı, vurgulanan seçeneği de `aria-activedescendant` ile gösterir): yazmak typeahead çalıştırmak yerine sorguyu düzenler; <kbd>Space</kbd>, <kbd>Home</kbd> ve <kbd>End</kbd> alanda kalır."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

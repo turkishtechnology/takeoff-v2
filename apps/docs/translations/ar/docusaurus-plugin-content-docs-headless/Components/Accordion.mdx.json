@@ -1,0 +1,225 @@
+{
+  "source": "headless/Components/Accordion.mdx",
+  "segments": {
+    "21191a043a61": {
+      "source": "Accordion",
+      "translation": "Accordion"
+    },
+    "b43931ebb2a5": {
+      "source": "A headless accordion component that supports single and multiple panel expansion with full keyboard navigation and accessibility.",
+      "translation": "مكوّن أكورديون عديم الواجهة يدعم توسيع لوحة واحدة أو عدة لوحات مع تنقل كامل بلوحة المفاتيح وإمكانية وصول كاملة."
+    },
+    "a5c03b24c027": {
+      "source": "# Accordion {#accordion}",
+      "translation": "# Accordion {#accordion}"
+    },
+    "f06f53b19ead": {
+      "source": "A collapsible content component that supports single or multiple panel expansion\nwith keyboard navigation and full accessibility support.",
+      "translation": "مكوّن محتوى قابل للطي يدعم توسيع لوحة واحدة أو عدة لوحات\nمع التنقل بلوحة المفاتيح ودعم كامل لإمكانية الوصول."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض توضيحي حي {#live-demo}"
+    },
+    "68d3fb65f491": {
+      "source": "The live demo shows a single-expand accordion with custom trigger content, an\ninline icon, and rotating chevron feedback.",
+      "translation": "يعرض العرض التوضيحي الحي أكورديونًا بتوسيع مفرد مع محتوى مُشغِّل مخصص،\nوأيقونة مضمّنة، وتغذية راجعة بسهم دوّار."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "fb8250822120": {
+      "source": "- ✅ Single or multiple panel expansion modes\n- ✅ Controlled and uncontrolled state management\n- ✅ Optional collapsible behavior for single mode\n- ✅ Disabled state support for individual items or entire accordion\n- ✅ Semantic heading structure with configurable heading levels\n- ✅ Horizontal and vertical orientation support\n- ✅ Polymorphic component support with `as` prop\n- ✅ Force mount option for content preservation",
+      "translation": "- ✅ وضعا توسيع لوحة واحدة أو عدة لوحات\n- ✅ إدارة الحالة المتحكَّم بها وغير المتحكَّم بها\n- ✅ سلوك طي اختياري للوضع المفرد\n- ✅ دعم الحالة المعطّلة لعناصر فردية أو للأكورديون بأكمله\n- ✅ بنية عناوين دلالية مع مستويات عناوين قابلة للضبط\n- ✅ دعم الاتجاهين الأفقي والعمودي\n- ✅ دعم المكوّنات متعددة الأشكال عبر الخاصية `as`\n- ✅ خيار التركيب القسري للحفاظ على المحتوى"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "1b2ad7389934": {
+      "source": "The Accordion component is built as a compound component with multiple parts:",
+      "translation": "بُني مكوّن Accordion كمكوّن مركّب من عدة أجزاء:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### الهيكل {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**تدفق البيانات:**"
+    },
+    "e7baf384597e": {
+      "source": "- `Accordion`: Root context provider that manages state\n- `Accordion.Item`: Represents a single collapsible section\n- `Accordion.Header`: Semantic heading wrapper for proper document structure\n- `Accordion.Trigger`: Button to toggle the item\n- `Accordion.Content`: Panel revealed when open",
+      "translation": "- `Accordion`: مزوّد السياق الجذري الذي يدير الحالة\n- `Accordion.Item`: يمثّل قسمًا واحدًا قابلًا للطي\n- `Accordion.Header`: غلاف عنوان دلالي لبنية مستند سليمة\n- `Accordion.Trigger`: زر لتبديل حالة العنصر\n- `Accordion.Content`: اللوحة التي تظهر عند الفتح"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## أمثلة على الشيفرة {#code-examples}"
+    },
+    "724bbf94a81e": {
+      "source": "### Basic Single Panel Accordion {#basic-single-panel-accordion}",
+      "translation": "### أكورديون أساسي بلوحة واحدة {#basic-single-panel-accordion}"
+    },
+    "0ca521f3ae9c": {
+      "source": "Basic accordion that allows only one panel to be expanded at a time:",
+      "translation": "أكورديون أساسي يسمح بتوسيع لوحة واحدة فقط في كل مرة:"
+    },
+    "ff548dce1158": {
+      "source": "### Multiple Panel Expansion {#multiple-panel-expansion}",
+      "translation": "### توسيع عدة لوحات {#multiple-panel-expansion}"
+    },
+    "80a633f96c75": {
+      "source": "Accordion that allows multiple panels to be expanded simultaneously:",
+      "translation": "أكورديون يسمح بتوسيع عدة لوحات في الوقت نفسه:"
+    },
+    "f5f41aa64ea4": {
+      "source": "### Controlled State Management {#controlled-state-management}",
+      "translation": "### إدارة الحالة المتحكَّم بها {#controlled-state-management}"
+    },
+    "65c85f98ab55": {
+      "source": "Accordion with external state control and change handling:",
+      "translation": "أكورديون مع تحكم خارجي في الحالة ومعالجة التغييرات:"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    },
+    "539c6fb09e03": {
+      "source": "### Accordion / Accordion.Root {#accordion--accordionroot}",
+      "translation": "### Accordion / Accordion.Root {#accordion--accordionroot}"
+    },
+    "79f59cea0ad1": {
+      "source": "The root container that provides context and manages the state for all accordion\nitems within it. `Accordion` and `Accordion.Root` are the same component - the\ndifference is only import/notation style.",
+      "translation": "الحاوية الجذرية التي توفّر السياق وتدير الحالة لجميع عناصر الأكورديون\nبداخلها. `Accordion` و`Accordion.Root` هما المكوّن نفسه - والفرق\nيقتصر على أسلوب الاستيراد/الكتابة."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**الخصائص (Props)**"
+    },
+    "8941b657d443": {
+      "source": "| Name             | Type                                                        | Default      | Description                                              |\n| ---------------- | ----------------------------------------------------------- | ------------ | -------------------------------------------------------- |\n| `multiple?`      | `boolean`                                                   | `false`      | Whether multiple panels can be expanded simultaneously   |\n| `collapsible?`   | `boolean`                                                   | `true`       | Whether panels can be collapsed (only for `single` mode) |\n| `value?`         | `string \\| number \\| (string \\| number)[]`                  | `undefined`  | Controlled state - single value or array for multiple    |\n| `defaultValue?`  | `string \\| number \\| (string \\| number)[]`                  | `undefined`  | Uncontrolled initial state                               |\n| `onValueChange?` | `(value: string \\| number \\| (string \\| number)[]) => void` | `undefined`  | Callback when state changes                              |\n| `disabled?`      | `boolean`                                                   | `false`      | Disables all accordion items                             |\n| `orientation?`   | `\"vertical\" \\| \"horizontal\"`                                | `\"vertical\"` | Orientation for keyboard navigation                      |\n| `as?`            | `React.ElementType`                                         | `\"div\"`      | Polymorphic component type                               |\n| `children`       | `React.ReactNode`                                           | -            | Accordion.Item components                                |",
+      "translation": "| الاسم             | النوع                                                        | الافتراضي      | الوصف                                              |\n| ---------------- | ----------------------------------------------------------- | ------------ | -------------------------------------------------------- |\n| `multiple?`      | `boolean`                                                   | `false`      | ما إذا كان يمكن توسيع عدة لوحات في الوقت نفسه   |\n| `collapsible?`   | `boolean`                                                   | `true`       | ما إذا كان يمكن طي اللوحات (في الوضع `single` فقط) |\n| `value?`         | `string \\| number \\| (string \\| number)[]`                  | `undefined`  | الحالة المتحكَّم بها - قيمة مفردة أو مصفوفة في الوضع المتعدد    |\n| `defaultValue?`  | `string \\| number \\| (string \\| number)[]`                  | `undefined`  | الحالة الأولية غير المتحكَّم بها                               |\n| `onValueChange?` | `(value: string \\| number \\| (string \\| number)[]) => void` | `undefined`  | دالة استدعاء عند تغيّر الحالة                              |\n| `disabled?`      | `boolean`                                                   | `false`      | يعطّل جميع عناصر الأكورديون                             |\n| `orientation?`   | `\"vertical\" \\| \"horizontal\"`                                | `\"vertical\"` | الاتجاه الخاص بالتنقل بلوحة المفاتيح                      |\n| `as?`            | `React.ElementType`                                         | `\"div\"`      | نوع المكوّن متعدد الأشكال                               |\n| `children`       | `React.ReactNode`                                           | -            | مكوّنات Accordion.Item                                |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**الأحداث**"
+    },
+    "d51ac9304432": {
+      "source": "| Name            | Parameters                    | Description                               | When Triggered                          |\n| --------------- | ----------------------------- | ----------------------------------------- | --------------------------------------- |\n| `onValueChange` | `(value: string \\| string[])` | State changes when panels expand/collapse | User interaction or programmatic change |",
+      "translation": "| الاسم            | المعاملات                    | الوصف                               | وقت الإطلاق                          |\n| --------------- | ----------------------------- | ----------------------------------------- | --------------------------------------- |\n| `onValueChange` | `(value: string \\| string[])` | تغيّر الحالة عند توسيع/طي اللوحات | تفاعل المستخدم أو التغيير البرمجي |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**سمات HTML**"
+    },
+    "962cc1181c11": {
+      "source": "| Attribute             | Value                        | Purpose                          |\n| --------------------- | ---------------------------- | -------------------------------- |\n| `data-orientation`    | `\"vertical\" \\| \"horizontal\"` | Indicates navigation orientation |\n| `data-selection-mode` | `\"single\" \\| \"multiple\"`     | Indicates the expansion mode     |",
+      "translation": "| السمة             | القيمة                        | الغرض                          |\n| --------------------- | ---------------------------- | -------------------------------- |\n| `data-orientation`    | `\"vertical\" \\| \"horizontal\"` | تشير إلى اتجاه التنقل |\n| `data-selection-mode` | `\"single\" \\| \"multiple\"`     | تشير إلى وضع التوسيع     |"
+    },
+    "d0fecf7bdbce": {
+      "source": "### Accordion.Item {#accordionitem}",
+      "translation": "### Accordion.Item {#accordionitem}"
+    },
+    "51cbef84df3f": {
+      "source": "Individual accordion item that contains a header and content panel.",
+      "translation": "عنصر أكورديون فردي يحتوي على ترويسة ولوحة محتوى."
+    },
+    "a418d6cf9e07": {
+      "source": "| Name        | Type                | Default     | Description                                                            |\n| ----------- | ------------------- | ----------- | ---------------------------------------------------------------------- |\n| `value`     | `string`            | -           | Unique identifier for the item                                         |\n| `id?`       | `string`            | `undefined` | Custom base ID for ARIA relationships; derives trigger and content IDs |\n| `disabled?` | `boolean`           | `false`     | Disables this specific item                                            |\n| `as?`       | `React.ElementType` | `\"div\"`     | Polymorphic component type                                             |\n| `children`  | `React.ReactNode`   | -           | Accordion.Header and Accordion.Content components                      |",
+      "translation": "| الاسم        | النوع                | الافتراضي     | الوصف                                                            |\n| ----------- | ------------------- | ----------- | ---------------------------------------------------------------------- |\n| `value`     | `string`            | -           | معرّف فريد للعنصر                                         |\n| `id?`       | `string`            | `undefined` | معرّف أساسي مخصص لعلاقات ARIA؛ تُشتق منه معرّفات المُشغِّل والمحتوى |\n| `disabled?` | `boolean`           | `false`     | يعطّل هذا العنصر تحديدًا                                            |\n| `as?`       | `React.ElementType` | `\"div\"`     | نوع المكوّن متعدد الأشكال                                             |\n| `children`  | `React.ReactNode`   | -           | مكوّنات Accordion.Header وAccordion.Content                      |"
+    },
+    "edd5e8105ba8": {
+      "source": "| Name | Parameters | Description                                 | When Triggered |\n| ---- | ---------- | ------------------------------------------- | -------------- |\n| None | -          | Item manages internal state through context | -              |",
+      "translation": "| الاسم | المعاملات | الوصف                                 | وقت الإطلاق |\n| ---- | ---------- | ------------------------------------------- | -------------- |\n| لا يوجد | -          | يدير العنصر حالته الداخلية عبر السياق | -              |"
+    },
+    "6d370fe04a34": {
+      "source": "| Attribute       | Value                | Purpose                                  |\n| --------------- | -------------------- | ---------------------------------------- |\n| `data-state`    | `\"open\" \\| \"closed\"` | Reflects the expansion state of the item |\n| `data-disabled` | `\"\"`                 | Present when the item is disabled        |",
+      "translation": "| السمة       | القيمة                | الغرض                                  |\n| --------------- | -------------------- | ---------------------------------------- |\n| `data-state`    | `\"open\" \\| \"closed\"` | تعكس حالة توسيع العنصر |\n| `data-disabled` | `\"\"`                 | موجودة عندما يكون العنصر معطّلًا        |"
+    },
+    "207fd8917005": {
+      "source": "### Accordion.Header {#accordionheader}",
+      "translation": "### Accordion.Header {#accordionheader}"
+    },
+    "bfb4a33ea052": {
+      "source": "Semantic heading wrapper for the accordion trigger button.",
+      "translation": "غلاف عنوان دلالي لزر مُشغِّل الأكورديون."
+    },
+    "46bd3ef1559a": {
+      "source": "| Name       | Type                | Default | Description                                  |\n| ---------- | ------------------- | ------- | -------------------------------------------- |\n| `level?`   | `number`            | `3`     | Heading level (1-6) for document hierarchy   |\n| `as?`      | `React.ElementType` | `\"h3\"`  | Polymorphic component type (heading element) |\n| `children` | `React.ReactNode`   | -       | Accordion.Trigger component                  |",
+      "translation": "| الاسم       | النوع                | الافتراضي | الوصف                                  |\n| ---------- | ------------------- | ------- | -------------------------------------------- |\n| `level?`   | `number`            | `3`     | مستوى العنوان (1-6) للتسلسل الهرمي للمستند   |\n| `as?`      | `React.ElementType` | `\"h3\"`  | نوع المكوّن متعدد الأشكال (عنصر عنوان) |\n| `children` | `React.ReactNode`   | -       | مكوّن Accordion.Trigger                  |"
+    },
+    "7c976536e2d0": {
+      "source": "| Name | Parameters | Description               | When Triggered |\n| ---- | ---------- | ------------------------- | -------------- |\n| None | -          | Header is purely semantic | -              |",
+      "translation": "| الاسم | المعاملات | الوصف               | وقت الإطلاق |\n| ---- | ---------- | ------------------------- | -------------- |\n| لا يوجد | -          | الترويسة دلالية بحتة | -              |"
+    },
+    "e6a53d58c338": {
+      "source": "| Attribute       | Value                | Purpose                                  |\n| --------------- | -------------------- | ---------------------------------------- |\n| `data-state`    | `\"open\" \\| \"closed\"` | Reflects the expansion state of the item |\n| `data-level`    | `number`             | Reflects the rendered heading level      |\n| `data-disabled` | `\"\"`                 | Present when the item is disabled        |",
+      "translation": "| السمة       | القيمة                | الغرض                                  |\n| --------------- | -------------------- | ---------------------------------------- |\n| `data-state`    | `\"open\" \\| \"closed\"` | تعكس حالة توسيع العنصر |\n| `data-level`    | `number`             | تعكس مستوى العنوان المعروض      |\n| `data-disabled` | `\"\"`                 | موجودة عندما يكون العنصر معطّلًا        |"
+    },
+    "2a8647cb4f65": {
+      "source": "### Accordion.Trigger {#accordiontrigger}",
+      "translation": "### Accordion.Trigger {#accordiontrigger}"
+    },
+    "1f8622e36ca9": {
+      "source": "Button that toggles the visibility of the associated content panel.",
+      "translation": "زر يبدّل ظهور لوحة المحتوى المرتبطة به."
+    },
+    "9995e5df91cd": {
+      "source": "| Name         | Type                                                                           | Default     | Description                              |\n| ------------ | ------------------------------------------------------------------------------ | ----------- | ---------------------------------------- |\n| `as?`        | `React.ElementType`                                                            | `\"button\"`  | Polymorphic component type               |\n| `children`   | `React.ReactNode \\| ((state: AccordionTriggerRenderProps) => React.ReactNode)` | -           | Trigger content or render props function |\n| `onClick?`   | `(event: React.MouseEvent) => void`                                            | `undefined` | Custom click handler                     |\n| `onKeyDown?` | `(event: React.KeyboardEvent) => void`                                         | `undefined` | Custom keydown handler                   |",
+      "translation": "| الاسم         | النوع                                                                           | الافتراضي     | الوصف                              |\n| ------------ | ------------------------------------------------------------------------------ | ----------- | ---------------------------------------- |\n| `as?`        | `React.ElementType`                                                            | `\"button\"`  | نوع المكوّن متعدد الأشكال               |\n| `children`   | `React.ReactNode \\| ((state: AccordionTriggerRenderProps) => React.ReactNode)` | -           | محتوى المُشغِّل أو دالة خصائص العرض |\n| `onClick?`   | `(event: React.MouseEvent) => void`                                            | `undefined` | معالج نقر مخصص                     |\n| `onKeyDown?` | `(event: React.KeyboardEvent) => void`                                         | `undefined` | معالج ضغط مفتاح مخصص                   |"
+    },
+    "c26d2a7ca557": {
+      "source": "**Render Props (AccordionTriggerRenderProps)**",
+      "translation": "**خصائص العرض (AccordionTriggerRenderProps)**"
+    },
+    "ac913fb587a7": {
+      "source": "| Property   | Type         | Description                                            |\n| ---------- | ------------ | ------------------------------------------------------ |\n| `isOpen`   | `boolean`    | Whether the accordion item is currently expanded       |\n| `disabled` | `boolean`    | Whether the trigger is disabled                        |\n| `open`     | `() => void` | Function to programmatically open the accordion item   |\n| `close`    | `() => void` | Function to programmatically close the accordion item  |\n| `toggle`   | `() => void` | Function to programmatically toggle the accordion item |",
+      "translation": "| الخاصية   | النوع         | الوصف                                            |\n| ---------- | ------------ | ------------------------------------------------------ |\n| `isOpen`   | `boolean`    | ما إذا كان عنصر الأكورديون موسّعًا حاليًا       |\n| `disabled` | `boolean`    | ما إذا كان المُشغِّل معطّلًا                        |\n| `open`     | `() => void` | دالة لفتح عنصر الأكورديون برمجيًا   |\n| `close`    | `() => void` | دالة لإغلاق عنصر الأكورديون برمجيًا  |\n| `toggle`   | `() => void` | دالة لتبديل حالة عنصر الأكورديون برمجيًا |"
+    },
+    "d98f27a9cc85": {
+      "source": "| Name        | Parameters                     | Description            | When Triggered         |\n| ----------- | ------------------------------ | ---------------------- | ---------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | Trigger clicked        | Mouse click on trigger |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Key pressed on trigger | Keyboard interaction   |",
+      "translation": "| الاسم        | المعاملات                     | الوصف            | وقت الإطلاق         |\n| ----------- | ------------------------------ | ---------------------- | ---------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | النقر على المُشغِّل        | النقر بالفأرة على المُشغِّل |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | الضغط على مفتاح في المُشغِّل | التفاعل بلوحة المفاتيح   |"
+    },
+    "0f18aba89b39": {
+      "source": "| Attribute                | Value                | Purpose                                                        |\n| ------------------------ | -------------------- | -------------------------------------------------------------- |\n| `id`                     | `string`             | Unique identifier matching the trigger element ARIA ID         |\n| `aria-expanded`          | `boolean`            | Indicates whether the associated panel is expanded             |\n| `aria-controls`          | `string`             | References the content panel element ID                        |\n| `data-state`             | `\"open\" \\| \"closed\"` | Reflects the expansion state of the item                       |\n| `data-disabled`          | `\"\"`                 | Present when the trigger is disabled                           |\n| `data-accordion-trigger` | `\"\"`                 | Always present; identifies the element as an accordion trigger |\n| `data-value`             | `string`             | The value of the accordion item this trigger belongs to        |",
+      "translation": "| السمة                | القيمة                | الغرض                                                        |\n| ------------------------ | -------------------- | -------------------------------------------------------------- |\n| `id`                     | `string`             | معرّف فريد يطابق معرّف ARIA لعنصر المُشغِّل         |\n| `aria-expanded`          | `boolean`            | تشير إلى ما إذا كانت اللوحة المرتبطة موسّعة             |\n| `aria-controls`          | `string`             | تشير إلى معرّف عنصر لوحة المحتوى                        |\n| `data-state`             | `\"open\" \\| \"closed\"` | تعكس حالة توسيع العنصر                       |\n| `data-disabled`          | `\"\"`                 | موجودة عندما يكون المُشغِّل معطّلًا                           |\n| `data-accordion-trigger` | `\"\"`                 | موجودة دائمًا؛ تحدد العنصر بوصفه مُشغِّل أكورديون |\n| `data-value`             | `string`             | قيمة عنصر الأكورديون الذي ينتمي إليه هذا المُشغِّل        |"
+    },
+    "b9fae6cb9d5d": {
+      "source": "### Accordion.Content {#accordioncontent}",
+      "translation": "### Accordion.Content {#accordioncontent}"
+    },
+    "9e733efcb305": {
+      "source": "Collapsible panel containing the accordion item content.",
+      "translation": "لوحة قابلة للطي تحتوي على محتوى عنصر الأكورديون."
+    },
+    "cd378223f300": {
+      "source": "| Name             | Type                     | Default     | Description                                                   |\n| ---------------- | ------------------------ | ----------- | ------------------------------------------------------------- |\n| `forceMount?`    | `boolean`                | `false`     | Force content to remain mounted when collapsed                |\n| `onBeforeMatch?` | `(event: Event) => void` | `undefined` | Callback fired when content is found via browser Find command |\n| `as?`            | `React.ElementType`      | `\"div\"`     | Polymorphic component type                                    |\n| `children`       | `React.ReactNode`        | -           | Panel content                                                 |",
+      "translation": "| الاسم             | النوع                     | الافتراضي     | الوصف                                                   |\n| ---------------- | ------------------------ | ----------- | ------------------------------------------------------------- |\n| `forceMount?`    | `boolean`                | `false`     | فرض بقاء المحتوى مُركَّبًا عند الطي                |\n| `onBeforeMatch?` | `(event: Event) => void` | `undefined` | دالة استدعاء تُطلَق عند العثور على المحتوى عبر أمر البحث في المتصفح |\n| `as?`            | `React.ElementType`      | `\"div\"`     | نوع المكوّن متعدد الأشكال                                    |\n| `children`       | `React.ReactNode`        | -           | محتوى اللوحة                                                 |"
+    },
+    "06caead9c6d9": {
+      "source": "| Name            | Parameters       | Description                                                   | When Triggered                                                                        |\n| --------------- | ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------- |\n| `onBeforeMatch` | `(event: Event)` | Fired when hidden content is matched via browser Find command | Browser Find (`Ctrl+F`/`Cmd+F`) matches content inside a closed, `forceMount`ed panel |",
+      "translation": "| الاسم            | المعاملات       | الوصف                                                   | وقت الإطلاق                                                                        |\n| --------------- | ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------- |\n| `onBeforeMatch` | `(event: Event)` | يُطلَق عند مطابقة محتوى مخفي عبر أمر البحث في المتصفح | عندما يطابق البحث في المتصفح (`Ctrl+F`/`Cmd+F`) محتوى داخل لوحة مغلقة مُركَّبة بـ `forceMount` |"
+    },
+    "7e2bfa68cc74": {
+      "source": "| Attribute         | Value                   | Purpose                                                                                                |\n| ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------ |\n| `id`              | `string`                | Unique identifier matching the content element ARIA ID                                                 |\n| `role`            | `\"region\"`              | Always present; marks the panel as a landmark region                                                   |\n| `aria-labelledby` | `string`                | References the trigger element that labels this panel                                                  |\n| `data-state`      | `\"open\" \\| \"closed\"`    | Reflects the visibility state of the panel                                                             |\n| `data-disabled`   | `\"\"`                    | Present when the item is disabled                                                                      |\n| `hidden`          | `true \\| \"until-found\"` | Present when closed and `forceMount` is `true`; `\"until-found\"` in modern browsers, `true` as fallback |",
+      "translation": "| السمة         | القيمة                   | الغرض                                                                                                |\n| ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------ |\n| `id`              | `string`                | معرّف فريد يطابق معرّف ARIA لعنصر المحتوى                                                 |\n| `role`            | `\"region\"`              | موجودة دائمًا؛ تميّز اللوحة بوصفها منطقة مَعلم                                                   |\n| `aria-labelledby` | `string`                | تشير إلى عنصر المُشغِّل الذي يسمّي هذه اللوحة                                                  |\n| `data-state`      | `\"open\" \\| \"closed\"`    | تعكس حالة ظهور اللوحة                                                             |\n| `data-disabled`   | `\"\"`                    | موجودة عندما يكون العنصر معطّلًا                                                                      |\n| `hidden`          | `true \\| \"until-found\"` | موجودة عند الإغلاق وعندما تكون `forceMount` بقيمة `true`؛ القيمة `\"until-found\"` في المتصفحات الحديثة، و`true` كبديل احتياطي |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## تفاعلات لوحة المفاتيح {#keyboard-interactions}"
+    },
+    "0df0fa5b5e2d": {
+      "source": "Complete keyboard behavior for the accordion component:",
+      "translation": "السلوك الكامل للوحة المفاتيح في مكوّن الأكورديون:"
+    },
+    "b67934bc5edf": {
+      "source": "| Key           | Action            | Context                      | Notes                                                                                    |\n| ------------- | ----------------- | ---------------------------- | ---------------------------------------------------------------------------------------- |\n| `Tab`         | Navigate          | Always                       | Moves focus to next focusable element in DOM order                                       |\n| `Shift + Tab` | Navigate backward | Always                       | Moves focus to previous focusable element                                                |\n| `Enter`       | Toggle panel      | Focused trigger              | Expands/collapses the associated panel                                                   |\n| `Space`       | Toggle panel      | Focused trigger              | Alternative activation method for triggers                                               |\n| `ArrowDown`   | Next trigger      | Focused trigger (vertical)   | Moves focus to the next enabled trigger in DOM order; wraps and skips disabled items     |\n| `ArrowUp`     | Previous trigger  | Focused trigger (vertical)   | Moves focus to the previous enabled trigger in DOM order; wraps and skips disabled items |\n| `ArrowRight`  | Next trigger      | Focused trigger (horizontal) | Moves focus to the next enabled trigger in DOM order; wraps and skips disabled items     |\n| `ArrowLeft`   | Previous trigger  | Focused trigger (horizontal) | Moves focus to the previous enabled trigger in DOM order; wraps and skips disabled items |\n| `Home`        | First trigger     | Focused trigger              | Moves focus to the first enabled trigger                                                 |\n| `End`         | Last trigger      | Focused trigger              | Moves focus to the last enabled trigger                                                  |",
+      "translation": "| المفتاح           | الإجراء            | السياق                      | ملاحظات                                                                                    |\n| ------------- | ----------------- | ---------------------------- | ---------------------------------------------------------------------------------------- |\n| `Tab`         | التنقل          | دائمًا                       | ينقل التركيز إلى العنصر التالي القابل للتركيز بترتيب DOM                                       |\n| `Shift + Tab` | التنقل للخلف | دائمًا                       | ينقل التركيز إلى العنصر السابق القابل للتركيز                                                |\n| `Enter`       | تبديل اللوحة      | المُشغِّل المُركَّز عليه              | يوسّع/يطوي اللوحة المرتبطة                                                   |\n| `Space`       | تبديل اللوحة      | المُشغِّل المُركَّز عليه              | طريقة تفعيل بديلة للمُشغِّلات                                               |\n| `ArrowDown`   | المُشغِّل التالي      | المُشغِّل المُركَّز عليه (عمودي)   | ينقل التركيز إلى المُشغِّل المفعّل التالي بترتيب DOM؛ مع الالتفاف وتخطي العناصر المعطّلة     |\n| `ArrowUp`     | المُشغِّل السابق  | المُشغِّل المُركَّز عليه (عمودي)   | ينقل التركيز إلى المُشغِّل المفعّل السابق بترتيب DOM؛ مع الالتفاف وتخطي العناصر المعطّلة |\n| `ArrowRight`  | المُشغِّل التالي      | المُشغِّل المُركَّز عليه (أفقي) | ينقل التركيز إلى المُشغِّل المفعّل التالي بترتيب DOM؛ مع الالتفاف وتخطي العناصر المعطّلة     |\n| `ArrowLeft`   | المُشغِّل السابق  | المُشغِّل المُركَّز عليه (أفقي) | ينقل التركيز إلى المُشغِّل المفعّل السابق بترتيب DOM؛ مع الالتفاف وتخطي العناصر المعطّلة |\n| `Home`        | المُشغِّل الأول     | المُشغِّل المُركَّز عليه              | ينقل التركيز إلى أول مُشغِّل مفعّل                                                 |\n| `End`         | المُشغِّل الأخير      | المُشغِّل المُركَّز عليه              | ينقل التركيز إلى آخر مُشغِّل مفعّل                                                  |"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "source": "docs/components/globe-spinner.mdx",
+  "segments": {
+    "df2a963edeb7": {
+      "source": "GlobeSpinner",
+      "translation": "GlobeSpinner"
+    },
+    "f8e183a6fecb": {
+      "source": "A branded circular loader. An accent arc orbits a rotating globe, a plane leads it and a short line of text rides inside the arc.",
+      "translation": "مؤشر تحميل دائري يحمل هوية العلامة التجارية. يدور قوس مميز حول كرة أرضية دوّارة، وتتقدّمه طائرة، ويسير سطر نصي قصير داخل القوس."
+    },
+    "8ef10a8fd572": {
+      "source": "# GlobeSpinner {#globespinner}",
+      "translation": "# GlobeSpinner {#globespinner}"
+    },
+    "9c7457f04f10": {
+      "source": "A branded circular loader for full-page or panel loading states. The accent arc,\nthe plane and the label orbit a globe that turns on its own axis.",
+      "translation": "مؤشر تحميل دائري يحمل هوية العلامة التجارية لحالات تحميل الصفحة كاملةً أو اللوحة. يدور القوس المميز\nوالطائرة والتسمية حول كرة أرضية تدور حول محورها."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "d209e64af049": {
+      "source": "## Label {#label}",
+      "translation": "## التسمية {#label}"
+    },
+    "7196ac4d3ff9": {
+      "source": "`GlobeSpinner.Label` is stretched along the arc, so short and long texts both\nfill it evenly. Keep it to about 20 characters; it is rendered in upper case.\nThe label is decorative — the status is named by `aria-label` (default\n`Loading`) or `aria-labelledby`.",
+      "translation": "يُمدَّد `GlobeSpinner.Label` على طول القوس، لذا تملؤه النصوص القصيرة والطويلة\nبالتساوي. اجعله في حدود 20 حرفًا تقريبًا؛ ويُعرض بأحرف كبيرة.\nالتسمية زخرفية — إذ تُسمّى الحالة عبر `aria-label` (القيمة الافتراضية\n`Loading`) أو `aria-labelledby`."
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## الأنواع {#variants}"
+    },
+    "f0334687db85": {
+      "source": "`variant` sets the arc color from the Takeoff palette.",
+      "translation": "تضبط `variant` لون القوس من لوحة ألوان Takeoff."
+    },
+    "2abc48b363af": {
+      "source": "## Custom color {#custom-color}",
+      "translation": "## لون مخصص {#custom-color}"
+    },
+    "d21e6539c1e8": {
+      "source": "For a color outside the palette, set `--tk-globe-spinner-accent` on the root.\n`--tk-globe-spinner-track`, `--tk-globe-spinner-ocean`,\n`--tk-globe-spinner-land`, `--tk-globe-spinner-plane` and\n`--tk-globe-spinner-label-color` work the same way.",
+      "translation": "للحصول على لون من خارج لوحة الألوان، اضبط `--tk-globe-spinner-accent` على العنصر الجذر.\nوتعمل `--tk-globe-spinner-track` و`--tk-globe-spinner-ocean`\nو`--tk-globe-spinner-land` و`--tk-globe-spinner-plane`\nو`--tk-globe-spinner-label-color` بالطريقة نفسها."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "dc53fbd0306a": {
+      "source": "The label is not legible below `base` (128px). Use `Spinner` for inline loading.",
+      "translation": "لا تكون التسمية مقروءة في الأحجام الأصغر من `base` (128px). استخدم `Spinner` للتحميل المضمَّن."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "dcaa87b474ef": {
+      "source": "`GlobeSpinner` renders a polite `status` named `Loading` by default, like\n`Spinner`. The whole SVG — label included — is hidden from assistive technology.\nUnder `prefers-reduced-motion: reduce` the motion slows down rather than\nstopping, so the loader does not look frozen.",
+      "translation": "يعرض `GlobeSpinner` عنصر `status` مهذّبًا (polite) يحمل الاسم `Loading` افتراضيًا، مثل\n`Spinner`. ويُخفى عنصر SVG بالكامل — بما فيه التسمية — عن التقنيات المساعدة.\nومع `prefers-reduced-motion: reduce` تتباطأ الحركة بدلًا من أن\nتتوقف، حتى لا يبدو مؤشر التحميل متجمّدًا."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    }
+  }
+}

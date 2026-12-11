@@ -1,0 +1,105 @@
+{
+  "source": "docs/components/dialog.mdx",
+  "segments": {
+    "a31bda55fa9a": {
+      "source": "Dialog",
+      "translation": "Dialog"
+    },
+    "fabba8db0dc0": {
+      "source": "A modal surface built on top of Spar's headless Dialog primitive. Use it for confirmations, focused forms, and blocking decisions that need full user attention.",
+      "translation": "سطح مشروط مبني على العنصر الأولي Dialog عديم الواجهة في Spar. استخدمه للتأكيدات والنماذج المركّزة والقرارات الحاجبة التي تتطلب انتباه المستخدم الكامل."
+    },
+    "c5b5ad6539a8": {
+      "source": "# Dialog {#dialog}",
+      "translation": "# Dialog {#dialog}"
+    },
+    "079582a683ac": {
+      "source": "`Dialog` wraps Spar's headless dialog primitive and adds Takeoff styling hooks\nfor overlay intensity, header types, and compound anatomy.",
+      "translation": "يغلّف `Dialog` العنصر الأولي للحوار عديم الواجهة في Spar، ويضيف نقاط ربط تنسيق Takeoff\nلشدة الطبقة العلوية وأنواع الترويسة والبنية المركّبة."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "6c16be444596": {
+      "source": "## Intensity {#intensity}",
+      "translation": "## الشدة {#intensity}"
+    },
+    "89aaf7f49583": {
+      "source": "Use `intensity` to control how strong the backdrop appears behind the dialog.",
+      "translation": "استخدم `intensity` للتحكم في مدى قوة ظهور الخلفية خلف الحوار."
+    },
+    "1865232e45cc": {
+      "source": "## Overlay Behavior {#overlay-behavior}",
+      "translation": "## سلوك الطبقة العلوية {#overlay-behavior}"
+    },
+    "539eb72976cf": {
+      "source": "Use `blur` for a softened backdrop and `invisible` when the overlay should stay\ninteractive but visually disappear.",
+      "translation": "استخدم `blur` لخلفية ناعمة، و`invisible` عندما ينبغي أن تبقى الطبقة العلوية\nتفاعلية مع اختفائها بصريًا."
+    },
+    "812f79b7b2c5": {
+      "source": "## Header Type {#header-type}",
+      "translation": "## نوع الترويسة {#header-type}"
+    },
+    "9bb1484478ba": {
+      "source": "Use `headerType` to switch the visual treatment of the dialog header without\nchanging the rest of the panel structure.",
+      "translation": "استخدم `headerType` لتبديل المعالجة البصرية لترويسة الحوار دون\nتغيير بقية بنية اللوحة."
+    },
+    "745ba8714995": {
+      "source": "## Dismissible {#dismissible}",
+      "translation": "## قابلية الصرف {#dismissible}"
+    },
+    "2f428f6a28ad": {
+      "source": "Set `dismissible={false}` when the dialog should stay open until the user\nexplicitly closes it.",
+      "translation": "اضبط `dismissible={false}` عندما ينبغي أن يبقى الحوار مفتوحًا حتى يغلقه المستخدم\nصراحةً."
+    },
+    "e7bbc43f58d8": {
+      "source": "## Footer Type {#footer-type}",
+      "translation": "## نوع التذييل {#footer-type}"
+    },
+    "7315676c4a7f": {
+      "source": "Use `footerType` to switch the footer treatment without changing the action\nlayout.",
+      "translation": "استخدم `footerType` لتبديل معالجة التذييل دون تغيير تخطيط\nالإجراءات."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## الوضع المتحكَّم به {#controlled}"
+    },
+    "a64658185481": {
+      "source": "Use `open` and `onOpenChange` when the dialog state needs to be managed from\noutside the component.",
+      "translation": "استخدم `open` و`onOpenChange` عندما تحتاج حالة الحوار إلى إدارتها من\nخارج المكوّن."
+    },
+    "e91d0ca548ff": {
+      "source": "## Alert dialog {#alert-dialog}",
+      "translation": "## حوار التنبيه {#alert-dialog}"
+    },
+    "98b82e753a64": {
+      "source": "An alert dialog is a `Dialog` with `role=\"alertdialog\"` on `Dialog.Panel`. Use\nit when an action interrupts the user and needs an explicit answer, such as\nconfirming something destructive. It is not the `Alert` component: `Alert` is an\ninline, non-modal status message.",
+      "translation": "حوار التنبيه هو `Dialog` مع `role=\"alertdialog\"` على `Dialog.Panel`. استخدمه\nعندما يقاطع إجراءٌ المستخدمَ ويحتاج إلى إجابة صريحة، مثل\nتأكيد عملية تدميرية. وهو ليس المكوّن `Alert`: فـ `Alert` رسالة حالة\nمضمّنة غير مشروطة."
+    },
+    "8594ad67ca9a": {
+      "source": "- An outside press does not close an alert dialog; Escape still does (the same\n  as Cancel).\n- Pass `initialFocus` to put focus on the least destructive action, here Cancel.\n- `Dialog.Title` names the dialog and `Dialog.Description` holds the question or\n  consequence, so a screen reader announces both when it opens.\n- Leave out `Dialog.Close` in the header: the footer actions are the answers.",
+      "translation": "- لا يؤدي الضغط خارج حوار التنبيه إلى إغلاقه؛ بينما يغلقه Escape (تمامًا مثل Cancel).\n- مرّر `initialFocus` لوضع التركيز على الإجراء الأقل تدميرًا، وهو هنا Cancel.\n- يسمّي `Dialog.Title` الحوار، ويحمل `Dialog.Description` السؤال أو العاقبة، فيُعلن قارئ الشاشة عن كليهما عند فتحه.\n- لا تضع `Dialog.Close` في الترويسة: فإجراءات التذييل هي الإجابات."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "97ad80b253c0": {
+      "source": "- The dialog renders with the proper `role`, `aria-labelledby`, and\n  `aria-describedby` wiring through Spar.\n- Focus is trapped inside the content while open and restored on close.\n- `Dialog.Title` provides the accessible label and `Dialog.Description` provides\n  the accessible description.\n- `Dialog.Body` provides the default content spacing area between header and\n  footer.\n- When `dismissible={false}`, Escape and outside interaction do not close the\n  dialog.\n- With `role=\"alertdialog\"` on `Dialog.Panel`, outside interaction does not\n  close the dialog; Escape still does.",
+      "translation": "- يُعرض الحوار مع الربط الصحيح لـ `role` و`aria-labelledby` و`aria-describedby` عبر Spar.\n- يُحبس التركيز داخل المحتوى ما دام مفتوحًا ويُستعاد عند الإغلاق.\n- يوفّر `Dialog.Title` التسمية القابلة للوصول، ويوفّر `Dialog.Description` الوصف القابل للوصول.\n- يوفّر `Dialog.Body` منطقة تباعد المحتوى الافتراضية بين الترويسة والتذييل.\n- عند `dismissible={false}`، لا يغلق Escape ولا التفاعل الخارجي الحوار.\n- مع `role=\"alertdialog\"` على `Dialog.Panel`، لا يغلق التفاعل الخارجي الحوار؛ بينما يغلقه Escape."
+    },
+    "805da3e7c959": {
+      "source": "| Key                                   | Behavior                                        |\n| ------------------------------------- | ----------------------------------------------- |\n| <kbd>Escape</kbd>                     | Closes the dialog unless `dismissible={false}`. |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | Cycles focus within the dialog content.         |",
+      "translation": "| المفتاح                                   | السلوك                                        |\n| ------------------------------------- | ----------------------------------------------- |\n| <kbd>Escape</kbd>                     | يغلق الحوار ما لم تكن `dismissible={false}`. |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> | ينقل التركيز دوريًا داخل محتوى الحوار.         |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}
