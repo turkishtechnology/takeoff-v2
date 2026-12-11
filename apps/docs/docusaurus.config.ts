@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
@@ -8,6 +8,12 @@ import sparPackage from '../../packages/spar/package.json';
 import tailwindPlugin from './plugins/tailwind';
 import headlessScopePlugin from './plugins/headless-scope';
 import packageChangelogsPlugin from './plugins/package-changelogs';
+
+function countComponents(): number {
+  const dir = resolve(__dirname, '../../packages/react-spar/src/components');
+
+  return readdirSync(dir, { withFileTypes: true }).filter(entry => entry.isDirectory() && existsSync(resolve(dir, entry.name, 'component.json'))).length;
+}
 
 function loadEnvFile(fileName: string): void {
   const filePath = resolve(process.cwd(), fileName);
@@ -69,6 +75,8 @@ const config: Config = {
   stylesheets: ['https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap'],
   onBrokenLinks: 'throw',
   customFields: {
+    // Counted from the per-component registry sources so the landing page never goes stale.
+    componentCount: countComponents(),
     // Shown next to the product name in the navbar switcher.
     productVersions: {
       react: reactSparPackage.version,

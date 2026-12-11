@@ -1,5 +1,6 @@
 import { useState, type JSX } from 'react';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import TakeoffLogo3D from '@site/src/components/TakeoffLogo3D';
 import { ArrowRightIconOutlinedRounded } from '@takeoff-icons/react/arrow-right';
 import { CheckIconOutlinedRounded } from '@takeoff-icons/react/check';
@@ -20,6 +21,8 @@ function GitHubIcon(): JSX.Element {
 
 export default function HeroRunway(): JSX.Element {
   const [copied, setCopied] = useState(false);
+  const { siteConfig } = useDocusaurusContext();
+  const { componentCount, productVersions } = siteConfig.customFields as { componentCount: number; productVersions: { react: string } };
 
   const onCopy = async (): Promise<void> => {
     try {
@@ -63,7 +66,7 @@ export default function HeroRunway(): JSX.Element {
             </Link>
             <a href={GITHUB_REPO_URL} className={styles.ctaGhost} target="_blank" rel="noreferrer">
               <GitHubIcon />
-              Support on GitHub
+              View on GitHub
               <OpenIconOutlinedRounded aria-hidden="true" height={20} width={20} />
             </a>
           </div>
@@ -78,16 +81,16 @@ export default function HeroRunway(): JSX.Element {
 
           <dl className={styles.stats}>
             <div>
-              <dt className={styles.statValue}>Compound</dt>
-              <dd className={styles.statLabel}>API model</dd>
+              <dt className={styles.statValue}>{componentCount}</dt>
+              <dd className={styles.statLabel}>Components</dd>
             </div>
             <div>
-              <dt className={styles.statValue}>React 19</dt>
-              <dd className={styles.statLabel}>Baseline</dd>
+              <dt className={styles.statValue}>v{productVersions.react}</dt>
+              <dd className={styles.statLabel}>Latest release</dd>
             </div>
             <div>
-              <dt className={styles.statValue}>Tokens</dt>
-              <dd className={styles.statLabel}>Theme layer</dd>
+              <dt className={styles.statValue}>RTL</dt>
+              <dd className={styles.statLabel}>Right-to-left built in</dd>
             </div>
             <div>
               <dt className={styles.statValue}>Apache-2.0</dt>
