@@ -1,5 +1,6 @@
 import type { JSX } from 'react';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import { Badge, Button, Field, Input, Switch, Table } from '@takeoff-ui/react-spar';
 import { ReactSparDemoRoot } from '@site/src/components/ReactSparDocs';
@@ -9,9 +10,9 @@ import { TakeoffRocketIconOutlinedRounded } from '@takeoff-icons/react/takeoff-r
 import styles from './ComponentGrid.module.css';
 
 /*
- * ComponentGrid — six live-preview cards for the landing. Every card renders a
- * real `@takeoff-ui/react-spar` component: Button, Input, Badge, Switch, Alert,
- * and Table (the TanStack-backed flagship). No placeholder mocks.
+ * ComponentGrid — live-preview cards for the landing. Every card renders a
+ * real `@takeoff-ui/react-spar` component: Button, Input, Badge, Switch, and
+ * Table (the TanStack-backed flagship). No placeholder mocks.
  */
 
 /* ──────────────────────────────────────────────────────────────────────
@@ -137,19 +138,22 @@ function TableCardDemo(): JSX.Element {
  * ────────────────────────────────────────────────────────────────────── */
 
 export default function ComponentGrid(): JSX.Element {
+  const { siteConfig } = useDocusaurusContext();
+  const { componentCount } = siteConfig.customFields as { componentCount: number };
+
   return (
     <section className={styles.section} aria-labelledby="runway-components-title">
       <div className={styles.inner}>
         <div className={styles.head}>
           <p className={styles.eyebrow}>Documentation</p>
           <h2 id="runway-components-title" className={styles.title}>
-            Core components,
+            Live components,
             <br />
             <em>shipped with the full contract.</em>
           </h2>
           <p className={styles.lede}>
-            Every preview below is the real component, rendered live from <code>@takeoff-ui/react-spar</code> — Button, Input, Badge, Switch, Alert, and the TanStack-backed Table.
-            Nothing ships without docs, examples, and API coverage in place.
+            Every preview below is the real component, rendered live from <code>@takeoff-ui/react-spar</code> — Button, Input, Badge, Switch, and the TanStack-backed Table.
+            {componentCount} components are documented, each with examples and API coverage.
           </p>
         </div>
 

@@ -20,7 +20,7 @@ export default function Home(): JSX.Element {
   return (
     <Layout
       title={siteConfig.title}
-      description="Documentation for @takeoff-ui/react-spar, the React 19 component library for the Takeoff design system built on Spar primitives and Takeoff design tokens."
+      description="Documentation for the Takeoff design system on the web: @takeoff-ui/react-spar components, Takeoff Headless primitives, design tokens, icons, and AI assistant skills."
       noFooter
     >
       <main data-runway-landing="true">

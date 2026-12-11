@@ -21,6 +21,8 @@ const COLUMNS: Column[] = [
     title: 'Product',
     links: [
       { label: 'Components', href: '/docs/' },
+      { label: 'Headless', href: '/headless/' },
+      { label: 'Icons', href: '/icons/gallery' },
       { label: 'Changelog', href: '/changelog' },
     ],
   },
@@ -29,6 +31,9 @@ const COLUMNS: Column[] = [
     links: [
       { label: 'Docs', href: '/docs/' },
       { label: 'Installation', href: '/docs/installation' },
+      { label: 'Right-to-left', href: '/docs/foundations/right-to-left' },
+      { label: 'AI assistants', href: '/docs/ai-assistants' },
+      { label: 'Migrating from v1', href: '/docs/migration-v1' },
       { label: 'GitHub', href: 'https://github.com/turkishtechnology/takeoff-v2', external: true },
     ],
   },
@@ -41,10 +46,7 @@ const COLUMNS: Column[] = [
   },
   {
     title: 'Company',
-    links: [
-      { label: 'Turkish Technology', href: 'https://turkishtechnology.com', external: true },
-      { label: 'Spar', href: 'https://github.com/turkishtechnology/spar', external: true },
-    ],
+    links: [{ label: 'Turkish Technology', href: 'https://turkishtechnology.com', external: true }],
   },
 ];
 
