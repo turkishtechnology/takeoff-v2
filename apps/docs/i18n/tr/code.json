@@ -1355,5 +1355,21 @@
   "landing.value.body": {
     "message": "Vaat “herkese her şey” değil. Daha dar ama daha kalıcı bir güvence: yalnızca React 19, bileşik kompozisyon, token odaklı stil, yerleşik RTL ve zaman içinde eklemeli kalan özelleştirme.",
     "description": "Intro paragraph of the value section on the landing page"
+  },
+  "changelog.group.major": {
+    "message": "Büyük değişiklikler",
+    "description": "Heading of the breaking changes of a package release in the changelog"
+  },
+  "changelog.group.minor": {
+    "message": "Yeni özellikler",
+    "description": "Heading of the new features of a package release in the changelog"
+  },
+  "changelog.group.patch": {
+    "message": "Düzeltmeler",
+    "description": "Heading of the fixes of a package release in the changelog"
+  },
+  "changelog.githubRelease": {
+    "message": "GitHub Sürümü",
+    "description": "Link to the GitHub Release of a package version in the changelog"
   }
 }

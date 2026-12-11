@@ -85,7 +85,7 @@ export type AccordionProps<T extends ElementType = 'div'> = PolymorphicProps<
   T,
   AccordionOwnProps &
     // Spar Accordion root state & a11y surface. Visual concerns (type, mode,
-    // size, arrows, icons) are takeoff-spar's own — in AccordionOwnProps
+    // size, arrows, icons) are react-spar's own — in AccordionOwnProps
     // above, not picked.
     Pick<SparAccordionProps, 'multiple' | 'value' | 'defaultValue' | 'onValueChange' | 'collapsible' | 'disabled' | 'orientation'>
 >;

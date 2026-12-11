@@ -1355,5 +1355,21 @@
   "landing.value.body": {
     "message": "Das Versprechen lautet nicht „alles für alle“. Es ist eine engere, beständigere Garantie: nur React 19, Compound-Komposition, Token-basiertes Styling, integriertes RTL und Anpassungen, die dauerhaft additiv bleiben.",
     "description": "Intro paragraph of the value section on the landing page"
+  },
+  "changelog.group.major": {
+    "message": "Größere Änderungen",
+    "description": "Heading of the breaking changes of a package release in the changelog"
+  },
+  "changelog.group.minor": {
+    "message": "Neue Funktionen",
+    "description": "Heading of the new features of a package release in the changelog"
+  },
+  "changelog.group.patch": {
+    "message": "Fehlerbehebungen",
+    "description": "Heading of the fixes of a package release in the changelog"
+  },
+  "changelog.githubRelease": {
+    "message": "GitHub-Release",
+    "description": "Link to the GitHub Release of a package version in the changelog"
   }
 }

@@ -46,7 +46,7 @@ export interface MaskCommonOptions {
   uppercase?: boolean;
 
   /**
-   * Lowercase the result. Spelled to match `uppercase`; the takeoff-spar wrapper
+   * Lowercase the result. Spelled to match `uppercase`; the react-spar wrapper
    * renames Core's `lowerCase` on the way in.
    */
   lowercase?: boolean;

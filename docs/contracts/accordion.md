@@ -9,7 +9,7 @@ Data-attribute rules:
 
 - **`data-type` lives on `AccordionItem`, not on the root.** Spar's
   `<Accordion>` root already emits its own `data-type="multiple"|"single"` for
-  behavior mode. Adding takeoff-spar's visual `data-type="grouped"|"divided"` to
+  behavior mode. Adding react-spar's visual `data-type="grouped"|"divided"` to
   the same element would shadow Spar's attribute and confuse CSS that relies on
   either vocabulary. Style accordion visual types via
   `.tk-accordion-item[data-type="grouped"]` /

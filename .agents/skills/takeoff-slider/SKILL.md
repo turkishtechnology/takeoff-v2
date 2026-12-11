@@ -308,4 +308,4 @@ Full props, events, data attributes, per-part APIs & type definitions: see
 - Full component docs (Copy page): `references/full-docs.md`
 - Live docs: https://v2.takeoffui.com/docs/components/slider
 - Source: `packages/react-spar/src/components/slider/`
-- Spar primitive: none — Slider is a standalone takeoff-spar component.
+- Spar primitive: none — Slider is a standalone react-spar component.

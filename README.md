@@ -1,11 +1,11 @@
-# takeoff-spar
+# takeoff-v2
 
 Monorepo for `@takeoff-ui/react-spar` — a React 19 component library that wraps
 `@turkish-technology/spar` primitives with the Takeoff visual contract.
 
 ## Scope Guardrails
 
-- This codebase targets `takeoff-spar` only.
+- This codebase targets `react-spar` only.
 - `takeoff-ui` (Stencil) is a parity reference, not a build dependency.
 - `@turkish-technology/spar` is the sole runtime primitive. It lives in this
   workspace as `packages/spar` and is linked into react-spar with `workspace:*`,
