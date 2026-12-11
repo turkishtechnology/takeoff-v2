@@ -1,0 +1,277 @@
+{
+  "source": "headless/Components/Tooltip.mdx",
+  "segments": {
+    "b8407e25a319": {
+      "source": "Tooltip",
+      "translation": "Tooltip"
+    },
+    "84f2b951aa6f": {
+      "source": "A headless tooltip component that displays informative text when users hover over or focus on an element.",
+      "translation": "Kullanıcılar bir öğenin üzerine geldiğinde veya ona odaklandığında bilgilendirici metin gösteren headless bir tooltip komponenti."
+    },
+    "b896bb1eac4a": {
+      "source": "# Tooltip {#tooltip}",
+      "translation": "# Tooltip {#tooltip}"
+    },
+    "fd72ecad734b": {
+      "source": "A popup that displays information related to an element when the element\nreceives keyboard focus or the mouse hovers over it.",
+      "translation": "Bir öğe klavye odağı aldığında veya fare üzerine geldiğinde o öğeyle ilgili\nbilgi gösteren bir açılır pencere."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "7dbccf0d7733": {
+      "source": "The live demo shows a standard tooltip pattern: focus or hover the trigger to\nreveal a short supporting message above it.",
+      "translation": "Canlı demo standart bir tooltip desenini gösterir: tetikleyicinin üzerinde kısa bir\nyardımcı mesajı göstermek için tetikleyiciye odaklanın veya üzerine gelin."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "fc60f6b04adb": {
+      "source": "- ✅ Controlled and uncontrolled open state (`open`, `defaultOpen`,\n  `onOpenChange`)\n- ✅ Per-tooltip delay control (`delay`, `hideDelay`)\n- ✅ Shared timing configuration across multiple tooltips via `Tooltip.Provider`\n- ✅ Skip-delay behavior between sequential tooltips (`skipDelayDuration`)\n- ✅ Portal rendering with optional custom container (`container`)\n- ✅ Floating-based positioning with `side` and `align`\n- ✅ Optional arrow part (`Tooltip.Arrow`)",
+      "translation": "- ✅ Kontrollü ve kontrolsüz açık durum (`open`, `defaultOpen`,\n  `onOpenChange`)\n- ✅ Tooltip başına gecikme kontrolü (`delay`, `hideDelay`)\n- ✅ `Tooltip.Provider` ile birden çok tooltip arasında paylaşılan zamanlama yapılandırması\n- ✅ Art arda gelen tooltip'ler arasında gecikmeyi atlama davranışı (`skipDelayDuration`)\n- ✅ İsteğe bağlı özel kapsayıcıyla (`container`) portal render'ı\n- ✅ `side` ve `align` ile Floating tabanlı konumlandırma\n- ✅ İsteğe bağlı ok parçası (`Tooltip.Arrow`)"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "7bb1830395a2": {
+      "source": "The Tooltip component is built as a compound component with multiple parts:",
+      "translation": "Tooltip komponenti, birden çok parçadan oluşan bileşik bir komponent olarak oluşturulmuştur:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Yapı {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Veri Akışı:**"
+    },
+    "3961a0911ab8": {
+      "source": "- `Tooltip.Provider`: Optional provider for sharing configuration across\n  multiple tooltips\n- `Tooltip.Root`: Manages tooltip state and provides context to child components\n- `Tooltip.Trigger`: Element that shows/hides tooltip on hover or focus\n- `Tooltip.Content`: The actual tooltip popup with smart positioning via\n  Floating UI, automatically portaled to `document.body`\n- `Tooltip.Arrow`: Optional arrow element pointing to the trigger",
+      "translation": "- `Tooltip.Provider`: Yapılandırmayı birden çok tooltip arasında paylaşmak için\n  isteğe bağlı provider\n- `Tooltip.Root`: Tooltip durumunu yönetir ve alt komponentlere context sağlar\n- `Tooltip.Trigger`: Hover veya odakla tooltip'i gösteren/gizleyen öğe\n- `Tooltip.Content`: Floating UI ile akıllı konumlandırmaya sahip asıl tooltip açılır penceresi;\n  otomatik olarak `document.body` içine portal ile render edilir\n- `Tooltip.Arrow`: Tetikleyiciyi gösteren isteğe bağlı ok öğesi"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "cd871dc24eb2": {
+      "source": "### Basic Tooltip {#basic-tooltip}",
+      "translation": "### Temel Tooltip {#basic-tooltip}"
+    },
+    "fc9238e316b8": {
+      "source": "Simplest tooltip with default configuration:",
+      "translation": "Varsayılan yapılandırmayla en basit tooltip:"
+    },
+    "b48111f6062d": {
+      "source": "### Tooltip with Custom Positioning {#tooltip-with-custom-positioning}",
+      "translation": "### Özel Konumlandırmalı Tooltip {#tooltip-with-custom-positioning}"
+    },
+    "0fe8c7aa9691": {
+      "source": "Control tooltip placement and alignment:",
+      "translation": "Tooltip yerleşimini ve hizalamasını kontrol edin:"
+    },
+    "ddb64d099c7d": {
+      "source": "### Tooltip with Arrow {#tooltip-with-arrow}",
+      "translation": "### Oklu Tooltip {#tooltip-with-arrow}"
+    },
+    "a1832fe3c250": {
+      "source": "Add an arrow pointing to the trigger element:",
+      "translation": "Tetikleyici öğeyi gösteren bir ok ekleyin:"
+    },
+    "e7d1ba2511ef": {
+      "source": "### Controlled Tooltip State {#controlled-tooltip-state}",
+      "translation": "### Kontrollü Tooltip Durumu {#controlled-tooltip-state}"
+    },
+    "b8b8ec2426db": {
+      "source": "Manage tooltip visibility programmatically:",
+      "translation": "Tooltip görünürlüğünü programatik olarak yönetin:"
+    },
+    "f8d4c11d9686": {
+      "source": "### Multiple Tooltips with Shared Provider {#multiple-tooltips-with-shared-provider}",
+      "translation": "### Paylaşılan Provider ile Birden Çok Tooltip {#multiple-tooltips-with-shared-provider}"
+    },
+    "5077014cf024": {
+      "source": "Share configuration across multiple tooltips:",
+      "translation": "Yapılandırmayı birden çok tooltip arasında paylaşın:"
+    },
+    "8be5fdecb81a": {
+      "source": "### Tooltip with Custom Delays {#tooltip-with-custom-delays}",
+      "translation": "### Özel Gecikmeli Tooltip {#tooltip-with-custom-delays}"
+    },
+    "076413215881": {
+      "source": "Override default delay timing for specific tooltip:",
+      "translation": "Belirli bir tooltip için varsayılan gecikme süresini geçersiz kılın:"
+    },
+    "b1c9d86e6977": {
+      "source": "### Disabled Tooltip {#disabled-tooltip}",
+      "translation": "### Devre Dışı Tooltip {#disabled-tooltip}"
+    },
+    "1c449354dcdc": {
+      "source": "Conditionally disable tooltip:",
+      "translation": "Tooltip'i koşullu olarak devre dışı bırakın:"
+    },
+    "975e435d8cb4": {
+      "source": "### Tooltip with Custom Container {#tooltip-with-custom-container}",
+      "translation": "### Özel Kapsayıcılı Tooltip {#tooltip-with-custom-container}"
+    },
+    "c8c9643326a7": {
+      "source": "Render tooltip in custom portal container:",
+      "translation": "Tooltip'i özel bir portal kapsayıcısında render edin:"
+    },
+    "87a2869c5668": {
+      "source": "### Hoverable Tooltip Content {#hoverable-tooltip-content}",
+      "translation": "### Üzerine Gelinebilen Tooltip İçeriği {#hoverable-tooltip-content}"
+    },
+    "82878a7db1f5": {
+      "source": "Interactive tooltip that remains visible when hovering over the content (WCAG\n1.4.13 compliant):",
+      "translation": "İçeriğin üzerine gelindiğinde görünür kalan etkileşimli tooltip (WCAG\n1.4.13 uyumlu):"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "75f1a36d05c3": {
+      "source": "### Tooltip.Provider {#tooltipprovider}",
+      "translation": "### Tooltip.Provider {#tooltipprovider}"
+    },
+    "2cb2b1b21753": {
+      "source": "Optional provider for sharing configuration across multiple tooltip instances.",
+      "translation": "Yapılandırmayı birden çok tooltip örneği arasında paylaşmak için isteğe bağlı provider."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Prop'lar**"
+    },
+    "34f4467f4104": {
+      "source": "| Name                       | Type              | Default     | Description                                     |\n| -------------------------- | ----------------- | ----------- | ----------------------------------------------- |\n| `children?`                | `React.ReactNode` | `undefined` | Tooltip components to share provider context    |\n| `delayDuration?`           | `number`          | `700`       | Global delay duration for all tooltips (ms)     |\n| `skipDelayDuration?`       | `number`          | `300`       | Duration to skip delay when moving between (ms) |\n| `disableHoverableContent?` | `boolean`         | `false`     | Disable hoverable content globally              |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| -------------------------- | ----------------- | ----------- | ----------------------------------------------- |\n| `children?` | `React.ReactNode` | `undefined` | Provider context'ini paylaşacak tooltip komponentleri |\n| `delayDuration?` | `number` | `700` | Tüm tooltip'ler için genel gecikme süresi (ms) |\n| `skipDelayDuration?` | `number` | `300` | Tooltip'ler arasında geçerken gecikmenin atlandığı süre (ms) |\n| `disableHoverableContent?` | `boolean` | `false` | Üzerine gelinebilen içeriği genel olarak devre dışı bırakır |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Olaylar**"
+    },
+    "9939da431970": {
+      "source": "| Name | Parameters | Description                      | When Triggered |\n| ---- | ---------- | -------------------------------- | -------------- |\n| None | -          | Provider manages internal timers | -              |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ---- | ---------- | -------------------------------- | -------------- |\n| Yok | - | Provider dahili zamanlayıcıları yönetir | - |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**HTML Öznitelikleri**"
+    },
+    "762616d81eab": {
+      "source": "| Attribute | Value | Purpose                                |\n| --------- | ----- | -------------------------------------- |\n| None      | -     | Provider does not render a DOM element |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| --------- | ----- | -------------------------------------- |\n| Yok | - | Provider bir DOM öğesi render etmez |"
+    },
+    "4f56f00feed1": {
+      "source": "### Tooltip / Tooltip.Root {#tooltip--tooltiproot}",
+      "translation": "### Tooltip / Tooltip.Root {#tooltip--tooltiproot}"
+    },
+    "e50e35870774": {
+      "source": "Root component that manages tooltip state and provides context to child\ncomponents. `Tooltip` and `Tooltip.Root` are the same component - the difference\nis only import/notation style.",
+      "translation": "Tooltip durumunu yöneten ve alt komponentlere context sağlayan kök\nkomponent. `Tooltip` ve `Tooltip.Root` aynı komponenttir; fark\nyalnızca içe aktarma/yazım biçimindedir."
+    },
+    "c5159e97c585": {
+      "source": "| Name            | Type                      | Default     | Description                                                                   |\n| --------------- | ------------------------- | ----------- | ----------------------------------------------------------------------------- |\n| `id?`           | `string`                  | `useId()`   | Base id used to derive trigger/content ids (`${id}-trigger`, `${id}-content`) |\n| `children?`     | `React.ReactNode`         | `undefined` | Tooltip trigger/content tree                                                  |\n| `open?`         | `boolean`                 | `undefined` | Controlled open state                                                         |\n| `defaultOpen?`  | `boolean`                 | `false`     | Initial state in uncontrolled mode                                            |\n| `onOpenChange?` | `(open: boolean) => void` | `undefined` | Called when open state changes                                                |\n| `delay?`        | `number`                  | `700`\\*     | Show delay for this tooltip (`*` uses provider `delayDuration` when present)  |\n| `hideDelay?`    | `number`                  | `0`         | Hide delay for this tooltip                                                   |\n| `disabled?`     | `boolean`                 | `false`     | Disables open/close state updates                                             |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| --------------- | ------------------------- | ----------- | ----------------------------------------------------------------------------- |\n| `id?` | `string` | `useId()` | Tetikleyici/içerik id'lerini türetmek için kullanılan temel id (`${id}-trigger`, `${id}-content`) |\n| `children?` | `React.ReactNode` | `undefined` | Tooltip tetikleyici/içerik ağacı |\n| `open?` | `boolean` | `undefined` | Kontrollü açık durum |\n| `defaultOpen?` | `boolean` | `false` | Kontrolsüz modda başlangıç durumu |\n| `onOpenChange?` | `(open: boolean) => void` | `undefined` | Açık durum değiştiğinde çağrılır |\n| `delay?` | `number` | `700`\\* | Bu tooltip için gösterme gecikmesi (`*` varsa provider'ın `delayDuration` değerini kullanır) |\n| `hideDelay?` | `number` | `0` | Bu tooltip için gizleme gecikmesi |\n| `disabled?` | `boolean` | `false` | Açma/kapama durum güncellemelerini devre dışı bırakır |"
+    },
+    "4d98109acaa5": {
+      "source": "| Name           | Parameters        | Description                | When Triggered              |\n| -------------- | ----------------- | -------------------------- | --------------------------- |\n| `onOpenChange` | `(open: boolean)` | Tooltip visibility changes | User interaction or control |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| -------------- | ----------------- | -------------------------- | --------------------------- |\n| `onOpenChange` | `(open: boolean)` | Tooltip görünürlüğü değişir | Kullanıcı etkileşimi veya kontrol |"
+    },
+    "a086c094e771": {
+      "source": "| Attribute | Value | Purpose                            |\n| --------- | ----- | ---------------------------------- |\n| None      | -     | Root does not render a DOM element |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| --------- | ----- | ---------------------------------- |\n| Yok | - | Root bir DOM öğesi render etmez |"
+    },
+    "55d4449a848e": {
+      "source": "### Tooltip.Trigger {#tooltiptrigger}",
+      "translation": "### Tooltip.Trigger {#tooltiptrigger}"
+    },
+    "134201aeeac9": {
+      "source": "The trigger element that shows/hides the tooltip on hover or focus. Extends all\n`Button` component props including polymorphic rendering via the `as` prop.",
+      "translation": "Hover veya odakla tooltip'i gösteren/gizleyen tetikleyici öğe. `as` prop'u ile\npolimorfik render dahil tüm `Button` komponenti prop'larını genişletir."
+    },
+    "806fd456a56c": {
+      "source": "| Name        | Type                                                                         | Default     | Description                                         |\n| ----------- | ---------------------------------------------------------------------------- | ----------- | --------------------------------------------------- |\n| `as?`       | `React.ElementType`                                                          | `\"button\"`  | Polymorphic trigger element                         |\n| `children?` | `React.ReactNode \\| ((state: TooltipTriggerRenderProps) => React.ReactNode)` | `undefined` | Static children or render-props function            |\n| `...props`  | `TooltipTriggerOwnProps & React.ComponentPropsWithoutRef<T>`                 | `undefined` | Inherited `ButtonOwnProps` and native element props |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | ---------------------------------------------------------------------------- | ----------- | --------------------------------------------------- |\n| `as?` | `React.ElementType` | `\"button\"` | Polimorfik tetikleyici öğe |\n| `children?` | `React.ReactNode \\| ((state: TooltipTriggerRenderProps) => React.ReactNode)` | `undefined` | Statik children veya render prop fonksiyonu |\n| `...props` | `TooltipTriggerOwnProps & React.ComponentPropsWithoutRef<T>` | `undefined` | Devralınan `ButtonOwnProps` ve yerel öğe prop'ları |"
+    },
+    "f43e6fa7fb48": {
+      "source": "**Render Props (TooltipTriggerRenderProps)**",
+      "translation": "**Render Prop'ları (TooltipTriggerRenderProps)**"
+    },
+    "b196e8518277": {
+      "source": "| Property   | Type         | Description                              |\n| ---------- | ------------ | ---------------------------------------- |\n| `isOpen`   | `boolean`    | Whether the tooltip is currently visible |\n| `disabled` | `boolean`    | Whether the tooltip is disabled          |\n| `show`     | `() => void` | Opens immediately                        |\n| `hide`     | `() => void` | Closes immediately                       |",
+      "translation": "| Özellik | Tür | Açıklama |\n| ---------- | ------------ | ---------------------------------------- |\n| `isOpen` | `boolean` | Tooltip'in şu anda görünür olup olmadığı |\n| `disabled` | `boolean` | Tooltip'in devre dışı olup olmadığı |\n| `show` | `() => void` | Hemen açar |\n| `hide` | `() => void` | Hemen kapatır |"
+    },
+    "ac9f91c7a3ab": {
+      "source": "| Name             | Parameters                     | Description            | When Triggered             |\n| ---------------- | ------------------------------ | ---------------------- | -------------------------- |\n| `onPointerEnter` | `(event: React.PointerEvent)`  | Pointer enters trigger | Mouse hover or touch start |\n| `onPointerLeave` | `(event: React.PointerEvent)`  | Pointer leaves trigger | Mouse exit or touch end    |\n| `onFocus`        | `(event: React.FocusEvent)`    | Trigger receives focus | Keyboard focus             |\n| `onBlur`         | `(event: React.FocusEvent)`    | Trigger loses focus    | Focus removed              |\n| `onKeyDown`      | `(event: React.KeyboardEvent)` | Key pressed on trigger | Keyboard interaction       |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ---------------- | ------------------------------ | ---------------------- | -------------------------- |\n| `onPointerEnter` | `(event: React.PointerEvent)` | İşaretçi tetikleyiciye girer | Fareyle üzerine gelme veya dokunma başlangıcı |\n| `onPointerLeave` | `(event: React.PointerEvent)` | İşaretçi tetikleyiciden çıkar | Fareyle çıkma veya dokunma bitişi |\n| `onFocus` | `(event: React.FocusEvent)` | Tetikleyici odak alır | Klavye odağı |\n| `onBlur` | `(event: React.FocusEvent)` | Tetikleyici odağı kaybeder | Odak kaldırıldığında |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Tetikleyici üzerinde tuşa basıldı | Klavye etkileşimi |"
+    },
+    "4ad6ece45148": {
+      "source": "| Attribute          | Value                 | Purpose                                 |\n| ------------------ | --------------------- | --------------------------------------- |\n| `id`               | `string`              | Unique identifier                       |\n| `disabled`         | `boolean`             | Disabled state from `Tooltip.Root`      |\n| `aria-describedby` | `string \\| undefined` | Set to content id when open and enabled |\n| `data-state`       | `\"open\" \\| \"closed\"`  | Current tooltip state                   |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ------------------ | --------------------- | --------------------------------------- |\n| `id` | `string` | Benzersiz tanımlayıcı |\n| `disabled` | `boolean` | `Tooltip.Root` kaynaklı devre dışı durum |\n| `aria-describedby` | `string \\| undefined` | Açık ve etkinken içerik id'sine ayarlanır |\n| `data-state` | `\"open\" \\| \"closed\"` | Geçerli tooltip durumu |"
+    },
+    "0057c15a3347": {
+      "source": "### Tooltip.Content {#tooltipcontent}",
+      "translation": "### Tooltip.Content {#tooltipcontent}"
+    },
+    "f04707755fe8": {
+      "source": "The content that displays in the tooltip popup with smart positioning.",
+      "translation": "Akıllı konumlandırmayla tooltip açılır penceresinde gösterilen içerik."
+    },
+    "852d05301235": {
+      "source": "| Name               | Type                                     | Default         | Description                                                                                               |\n| ------------------ | ---------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------- |\n| `as?`              | `React.ElementType`                      | `\"div\"`         | Polymorphic content element                                                                               |\n| `side?`            | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"` | `\"top\"`         | Preferred side                                                                                            |\n| `align?`           | `\"start\" \\| \"center\" \\| \"end\"`           | `\"center\"`      | Preferred alignment                                                                                       |\n| `container?`       | `HTMLElement \\| null`                    | `document.body` | Portal container (`null` also falls back to `document.body`)                                              |\n| `onEscapeKeyDown?` | `(event: KeyboardEvent) => void`         | `undefined`     | Called on `Escape` (trigger, content or document) before internal close; `preventDefault()` keeps it open |\n| `...props`         | `React.ComponentPropsWithoutRef<T>`      | `undefined`     | Native props forwarded to rendered content element                                                        |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------------------ | ---------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------- |\n| `as?` | `React.ElementType` | `\"div\"` | Polimorfik içerik öğesi |\n| `side?` | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"` | `\"top\"` | Tercih edilen kenar |\n| `align?` | `\"start\" \\| \"center\" \\| \"end\"` | `\"center\"` | Tercih edilen hizalama |\n| `container?` | `HTMLElement \\| null` | `document.body` | Portal kapsayıcısı (`null` da `document.body` değerine döner) |\n| `onEscapeKeyDown?` | `(event: KeyboardEvent) => void` | `undefined` | Dahili kapatmadan önce `Escape` tuşunda (tetikleyici, içerik veya belge) çağrılır; `preventDefault()` açık tutar |\n| `...props` | `React.ComponentPropsWithoutRef<T>` | `undefined` | Render edilen içerik öğesine iletilen yerel prop'lar |"
+    },
+    "93152287aff5": {
+      "source": "| Name              | Parameters                     | Description            | When Triggered                                             |\n| ----------------- | ------------------------------ | ---------------------- | ---------------------------------------------------------- |\n| `onEscapeKeyDown` | `(event: KeyboardEvent)`       | Escape key pressed     | User presses Escape while open; veto with `preventDefault` |\n| `onKeyDown`       | `(event: React.KeyboardEvent)` | Key pressed in content | Keyboard interaction                                       |\n| `onMouseEnter`    | `(event: React.MouseEvent)`    | Pointer enters content | Keeps content open when hoverable content is enabled       |\n| `onMouseLeave`    | `(event: React.MouseEvent)`    | Pointer leaves content | Closes content when hoverable content is enabled           |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ----------------- | ------------------------------ | ---------------------- | ---------------------------------------------------------- |\n| `onEscapeKeyDown` | `(event: KeyboardEvent)` | Escape tuşuna basıldı | Kullanıcı açıkken Escape tuşuna bastığında; `preventDefault` ile engellenebilir |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | İçerikte tuşa basıldı | Klavye etkileşimi |\n| `onMouseEnter` | `(event: React.MouseEvent)` | İşaretçi içeriğe girer | Üzerine gelinebilen içerik etkinken içeriği açık tutar |\n| `onMouseLeave` | `(event: React.MouseEvent)` | İşaretçi içerikten çıkar | Üzerine gelinebilen içerik etkinken içeriği kapatır |"
+    },
+    "44eb95d9a9cd": {
+      "source": "| Attribute        | Value                                                                     | Purpose                                |\n| ---------------- | ------------------------------------------------------------------------- | -------------------------------------- |\n| `id`             | `string`                                                                  | Unique identifier                      |\n| `role`           | `\"tooltip\"`                                                               | Tooltip semantic role                  |\n| `data-state`     | `\"open\" \\| \"closed\"`                                                      | Visibility state                       |\n| `data-placement` | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"` + optional `-start/-center/-end` | Computed placement from floating logic |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ---------------- | ------------------------------------------------------------------------- | -------------------------------------- |\n| `id` | `string` | Benzersiz tanımlayıcı |\n| `role` | `\"tooltip\"` | Tooltip anlamsal rolü |\n| `data-state` | `\"open\" \\| \"closed\"` | Görünürlük durumu |\n| `data-placement` | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"` + isteğe bağlı `-start/-center/-end` | Floating mantığıyla hesaplanan yerleşim |"
+    },
+    "4f7eac87bc99": {
+      "source": "### Tooltip.Arrow {#tooltiparrow}",
+      "translation": "### Tooltip.Arrow {#tooltiparrow}"
+    },
+    "3470f3e980bb": {
+      "source": "Optional decorative arrow pointing to the trigger element. Headless: renders a\nplain element with no visual opinions — user provides all styling.",
+      "translation": "Tetikleyici öğeyi gösteren isteğe bağlı dekoratif ok. Headless: hiçbir görsel\ntercih içermeyen düz bir öğe render eder; tüm stili kullanıcı sağlar."
+    },
+    "4596b60a0a8e": {
+      "source": "Supports polymorphic rendering via the `as` prop. When rendered as the default\n`svg`, sensible SVG defaults (`width`, `height`, `viewBox`, and a triangle\n`polygon`) are applied automatically. When rendered as another element (e.g.,\n`as=\"div\"`), SVG-specific attributes and default children are omitted.",
+      "translation": "`as` prop'u ile polimorfik render'ı destekler. Varsayılan `svg` olarak render\nedildiğinde makul SVG varsayılanları (`width`, `height`, `viewBox` ve üçgen bir\n`polygon`) otomatik olarak uygulanır. Başka bir öğe olarak render edildiğinde (ör.\n`as=\"div\"`), SVG'ye özgü öznitelikler ve varsayılan children atlanır."
+    },
+    "368fb4c3b4a4": {
+      "source": "| Name        | Type                                | Default     | Description                                            |\n| ----------- | ----------------------------------- | ----------- | ------------------------------------------------------ |\n| `as?`       | `React.ElementType`                 | `\"svg\"`     | Polymorphic element type                               |\n| `children?` | `React.ReactNode`                   | `undefined` | Custom arrow content; default SVG polygon when omitted |\n| `...props`  | `React.ComponentPropsWithoutRef<T>` | `undefined` | Native props for rendered element                      |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | ----------------------------------- | ----------- | ------------------------------------------------------ |\n| `as?` | `React.ElementType` | `\"svg\"` | Polimorfik öğe türü |\n| `children?` | `React.ReactNode` | `undefined` | Özel ok içeriği; verilmezse varsayılan SVG polygon kullanılır |\n| `...props` | `React.ComponentPropsWithoutRef<T>` | `undefined` | Render edilen öğe için yerel prop'lar |"
+    },
+    "d6c68b455239": {
+      "source": "| Name | Parameters | Description            | When Triggered |\n| ---- | ---------- | ---------------------- | -------------- |\n| None | -          | Arrow is purely visual | -              |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ---- | ---------- | ---------------------- | -------------- |\n| Yok | - | Ok tamamen görseldir | - |"
+    },
+    "46ff730fb3d2": {
+      "source": "| Attribute        | Value                                                                     | Purpose                          |\n| ---------------- | ------------------------------------------------------------------------- | -------------------------------- |\n| `aria-hidden`    | `\"true\"`                                                                  | Hidden from assistive technology |\n| `data-placement` | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"` + optional `-start/-center/-end` | Placement metadata               |\n| `width`          | `10` (only when `as=\"svg\"`)                                               | Default SVG size                 |\n| `height`         | `5` (only when `as=\"svg\"`)                                                | Default SVG size                 |\n| `viewBox`        | `\"0 0 10 5\"` (only when `as=\"svg\"`)                                       | Default SVG viewport             |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ---------------- | ------------------------------------------------------------------------- | -------------------------------- |\n| `aria-hidden` | `\"true\"` | Yardımcı teknolojilerden gizlenir |\n| `data-placement` | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"` + isteğe bağlı `-start/-center/-end` | Yerleşim meta verisi |\n| `width` | `10` (yalnızca `as=\"svg\"` olduğunda) | Varsayılan SVG boyutu |\n| `height` | `5` (yalnızca `as=\"svg\"` olduğunda) | Varsayılan SVG boyutu |\n| `viewBox` | `\"0 0 10 5\"` (yalnızca `as=\"svg\"` olduğunda) | Varsayılan SVG görüntü alanı |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "68849b04cf39": {
+      "source": "Implemented keyboard behavior:",
+      "translation": "Uygulanan klavye davranışı:"
+    },
+    "ef2fff789de8": {
+      "source": "| Key      | Action        | Context         | Notes                                       |\n| -------- | ------------- | --------------- | ------------------------------------------- |\n| `Tab`    | Focus trigger | Any context     | Shows tooltip immediately on focus          |\n| `Escape` | Close tooltip | Focused trigger | Closes tooltip and keeps focus on trigger   |\n| `Escape` | Close tooltip | Focused content | Closes tooltip and returns focus to trigger |",
+      "translation": "| Tuş | Eylem | Bağlam | Notlar |\n| -------- | ------------- | --------------- | ------------------------------------------- |\n| `Tab` | Tetikleyiciye odaklan | Her bağlamda | Odaklanınca tooltip'i hemen gösterir |\n| `Escape` | Tooltip'i kapat | Odaklanmış tetikleyici | Tooltip'i kapatır ve odağı tetikleyicide tutar |\n| `Escape` | Tooltip'i kapat | Odaklanmış içerik | Tooltip'i kapatır ve odağı tetikleyiciye geri verir |"
+    }
+  }
+}

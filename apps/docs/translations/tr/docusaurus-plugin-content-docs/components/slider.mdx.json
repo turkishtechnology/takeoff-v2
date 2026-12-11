@@ -1,0 +1,153 @@
+{
+  "source": "docs/components/slider.mdx",
+  "segments": {
+    "aa5db7d82232": {
+      "source": "Slider",
+      "translation": "Slider"
+    },
+    "beb3bc9a2010": {
+      "source": "A draggable control for picking a number or a range from a continuous scale. Supports single and two-thumb modes, full keyboard control, and opt-in tick marks.",
+      "translation": "Sürekli bir ölçekten bir sayı veya aralık seçmek için sürüklenebilir bir kontrol. Tek ve çift tutamaçlı modları, tam klavye kontrolünü ve isteğe bağlı çentik işaretlerini destekler."
+    },
+    "6c36cdb4f121": {
+      "source": "# Slider {#slider}",
+      "translation": "# Slider {#slider}"
+    },
+    "ed467e8b70a3": {
+      "source": "`Slider` picks a number — or a `[min, max]` range — from a continuous scale. It\nis a standalone component (no upstream Spar primitive), so the wrapper owns the\nvalue math, the pointer dragging, and the full keyboard and ARIA surface. Each\nthumb is its own `role=\"slider\"` element, which is what assistive technology\nreads and what the arrow keys drive.",
+      "translation": "`Slider`, sürekli bir ölçekten bir sayı — veya bir `[min, max]` aralığı — seçer. Bağımsız\nbir komponenttir (üst katmanda bir Spar primitive'i yoktur); bu nedenle değer\nhesaplamaları, işaretçiyle sürükleme ve tam klavye ile ARIA yüzeyi sarmalayıcıya aittir.\nHer tutamaç kendi `role=\"slider\"` öğesidir; yardımcı teknolojilerin okuduğu ve ok\ntuşlarının yönettiği şey budur."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "d4056ee3388f": {
+      "source": "Compose it inside a `Field` to wire the visible label, the description, and the\nshared `disabled` / `readOnly` / `invalid` / `required` state automatically.",
+      "translation": "Görünür etiketi, açıklamayı ve paylaşılan `disabled` / `readOnly` / `invalid` / `required`\ndurumunu otomatik olarak bağlamak için onu bir `Field` içinde birleştirin."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "af22a9e58029": {
+      "source": "## Range {#range}",
+      "translation": "## Aralık {#range}"
+    },
+    "964cf7791b55": {
+      "source": "Set `range` to render two thumbs. The value becomes a `[min, max]` tuple, and\n`onValueChange` reports it in the same shape. Dragging one handle past the other\nswaps them, so the committed tuple always stays ascending.",
+      "translation": "İki tutamaç oluşturmak için `range` ayarlayın. Değer bir `[min, max]` demetine dönüşür ve\n`onValueChange` onu aynı biçimde bildirir. Bir tutamacı diğerinin ötesine sürüklemek\nikisinin yerini değiştirir; böylece kaydedilen demet her zaman artan sırada kalır."
+    },
+    "1b539b19285c": {
+      "source": "## Multiple handles {#multiple-handles}",
+      "translation": "## Birden fazla tutamaç {#multiple-handles}"
+    },
+    "eba74ff59b30": {
+      "source": "The number of thumbs is decided by the value array, not by a separate prop: pass\nthree entries and three handles render, each bounded by its neighbours.\n`onValueChange` reports the whole array, ordered ascending.",
+      "translation": "Tutamaç sayısı ayrı bir prop ile değil, değer dizisiyle belirlenir: üç giriş geçirin ve\nher biri komşularıyla sınırlanan üç tutamaç oluşturulsun. `onValueChange` tüm diziyi\nartan sırada bildirir."
+    },
+    "c891994bfa68": {
+      "source": "The outer handles keep the `data-thumb=\"min\"` / `\"max\"` styling hooks; a handle\nin between is neither, so it carries no `data-thumb` at all. Accessible names\nfollow the same logic — a two-handle range reads as _Minimum_ / _Maximum_, while\nthree or more fall back to _Value 1_, _Value 2_, … which consumers can override\nper thumb with `aria-label`.",
+      "translation": "Dıştaki tutamaçlar `data-thumb=\"min\"` / `\"max\"` stil kancalarını korur; aradaki bir tutamaç\nikisi de olmadığından hiç `data-thumb` taşımaz. Erişilebilir adlar da aynı mantığı izler —\niki tutamaçlı bir aralık _Minimum_ / _Maximum_ olarak okunurken, üç veya daha fazlası\n_Value 1_, _Value 2_, … biçimine geri döner; kullanıcılar bunu her tutamaç için\n`aria-label` ile geçersiz kılabilir."
+    },
+    "b713f171c445": {
+      "source": "## Minimum distance {#minimum-distance}",
+      "translation": "## Minimum mesafe {#minimum-distance}"
+    },
+    "e0383644c351": {
+      "source": "Set `minDistance` to keep a gap between adjacent range handles. With a positive\ngap the handles can no longer cross — dragging one into another stops it against\nits neighbour instead of swapping. Seed the initial values at least this far\napart; they are not reshaped.",
+      "translation": "Komşu aralık tutamaçları arasında bir boşluk bırakmak için `minDistance` ayarlayın. Pozitif\nbir boşlukla tutamaçlar artık birbirini geçemez — birini diğerine doğru sürüklemek, yer\ndeğiştirmek yerine onu komşusunun önünde durdurur. Başlangıç değerlerini en az bu kadar\naralıklı verin; yeniden düzenlenmezler."
+    },
+    "d7c1a843c5b8": {
+      "source": "## Sync with an input {#sync-with-an-input}",
+      "translation": "## Bir input ile senkronizasyon {#sync-with-an-input}"
+    },
+    "974e3a4d37c3": {
+      "source": "The slider is controlled like any input — bind `value` / `onValueChange` to\nstate and pair it with a number field for exact entry. Typing moves the thumb;\ndragging updates the field.",
+      "translation": "Slider her input gibi kontrol edilir — `value` / `onValueChange` değerlerini state'e bağlayın\nve tam değer girişi için onu bir sayı alanıyla eşleştirin. Yazmak tutamacı hareket\nettirir; sürüklemek alanı günceller."
+    },
+    "bd56bce42e3f": {
+      "source": "## Change events {#change-events}",
+      "translation": "## Değişiklik olayları {#change-events}"
+    },
+    "1c15a3142d72": {
+      "source": "`onValueChange` fires on every committed change while interacting — each drag\nframe, keystroke, or track press. `onValueChangeEnd` fires once when the\ninteraction settles (pointer release, or a single keystroke), with the final\nvalue — use it when only the settled value matters, e.g. to persist or refetch.",
+      "translation": "`onValueChange`, etkileşim sırasında kaydedilen her değişiklikte tetiklenir — her\nsürükleme karesi, tuş vuruşu veya ize basma. `onValueChangeEnd` ise etkileşim\ntamamlandığında (işaretçi bırakıldığında veya tek bir tuş vuruşunda) son değerle bir kez\ntetiklenir — yalnızca kesinleşen değer önemli olduğunda, örneğin kalıcı olarak kaydetmek\nveya yeniden veri çekmek için kullanın."
+    },
+    "51e0a2c021c9": {
+      "source": "## Value tooltip {#value-tooltip}",
+      "translation": "## Değer ipucu {#value-tooltip}"
+    },
+    "b61535dbeaca": {
+      "source": "The value bubble follows the handle on drag or keyboard focus by default\n(`tooltip=\"auto\"`). Set `tooltip=\"always\"` to pin it open, or `tooltip=\"never\"`\nto hide it entirely — useful when a `Slider.Value` already surfaces the number.\nA disabled slider hides the bubble either way.",
+      "translation": "Değer balonu varsayılan olarak sürüklemede veya klavye odağında tutamacı izler\n(`tooltip=\"auto\"`). Sürekli açık tutmak için `tooltip=\"always\"`, tamamen gizlemek için\n`tooltip=\"never\"` ayarlayın — sayıyı zaten bir `Slider.Value` gösteriyorsa kullanışlıdır.\nDevre dışı bir slider her durumda balonu gizler."
+    },
+    "f88d31b8a708": {
+      "source": "The bubble is a CSS node parented to the handle rather than a portaled overlay,\nso an ancestor with `overflow: hidden` or `overflow: auto` clips it — for\nexample a slider near the top of a scrollable dialog body or inside a table\ncell. In an overflow container, prefer `Slider.Value` (which stays in flow) or\nleave `tooltip=\"auto\"` so the bubble only appears transiently on drag/focus.",
+      "translation": "Balon, portal ile taşınan bir katman değil, tutamacın altına yerleştirilmiş bir CSS\ndüğümüdür; bu nedenle `overflow: hidden` veya `overflow: auto` içeren bir üst öğe onu\nkırpar — örneğin kaydırılabilir bir dialog gövdesinin üst kısmına yakın veya bir tablo\nhücresi içindeki bir slider. Taşma kapsayıcısında `Slider.Value`'yu (akış içinde kalır)\ntercih edin veya balonun yalnızca sürükleme/odak sırasında geçici olarak görünmesi için\n`tooltip=\"auto\"` değerini koruyun."
+    },
+    "78598101367e": {
+      "source": "## Ticks {#ticks}",
+      "translation": "## Çentikler {#ticks}"
+    },
+    "2f1e54da2978": {
+      "source": "The default anatomy is the track alone. To mark the step grid below it, compose\n`Slider.Ticks` after `Slider.Track` — an indicator is anatomy, so it is added by\ncomposition rather than switched on by a prop.",
+      "translation": "Varsayılan anatomi yalnızca izden oluşur. Altındaki adım ızgarasını işaretlemek için\n`Slider.Track`'ten sonra `Slider.Ticks` ekleyin — bir gösterge anatominin parçasıdır, bu\nyüzden bir prop ile açılmak yerine kompozisyonla eklenir."
+    },
+    "8fa62eb49016": {
+      "source": "## Track fill {#track-fill}",
+      "translation": "## İz dolgusu {#track-fill}"
+    },
+    "f2b846657d79": {
+      "source": "`track` sets how the rail fills. `normal` (default) fills from the start to the\nthumb (or between a range's handles); `inverted` fills the complement — from the\nthumb to the end for a single slider, and outside the two handles for a range;\n`none` drops the fill entirely, leaving just the rail and the thumbs.",
+      "translation": "`track`, rayın nasıl dolacağını belirler. `normal` (varsayılan) baştan tutamaca kadar (veya\nbir aralığın tutamaçları arasını) doldurur; `inverted` tümleyenini doldurur — tek bir\nslider için tutamaçtan sona kadar, bir aralık için iki tutamacın dışını; `none` ise dolguyu\ntamamen kaldırır ve yalnızca rayı ve tutamaçları bırakır."
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Yönelim {#orientation}"
+    },
+    "dd28c8b7e591": {
+      "source": "Set `orientation=\"vertical\"` to run the rail bottom-to-top: the bottom edge is\n`min`, dragging upward increases the value, and the keyboard behaves the same\n(Up/Right increase, Down/Left decrease). Every thumb reports the axis through\n`aria-orientation`.",
+      "translation": "Rayı aşağıdan yukarıya doğru uzatmak için `orientation=\"vertical\"` ayarlayın: alt kenar\n`min` değeridir, yukarı sürüklemek değeri artırır ve klavye aynı şekilde davranır\n(Up/Right artırır, Down/Left azaltır). Her tutamaç ekseni `aria-orientation`\naracılığıyla bildirir."
+    },
+    "4ab51c399ec0": {
+      "source": "A vertical rail has **no intrinsic length** — a horizontal one takes its width\nfrom the parent, but nothing gives a vertical one a height. It fills its\ncontainer, so give the slider (or a wrapping element) a height:",
+      "translation": "Dikey bir rayın **doğal bir uzunluğu yoktur** — yatay bir ray genişliğini üst öğeden alır,\nancak dikey bir raya hiçbir şey yükseklik vermez. Kapsayıcısını doldurur, bu yüzden\nslider'a (veya onu saran bir öğeye) bir yükseklik verin:"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varyantlar {#variants}"
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## Durumlar {#states}"
+    },
+    "4a5c7353f939": {
+      "source": "## Custom styling {#custom-styling}",
+      "translation": "## Özel stil {#custom-styling}"
+    },
+    "a46208332a25": {
+      "source": "Every part accepts `className`, `classNames`, `style`, and `slotProps`, so the\nwhole slider is yours to re-skin without leaving the composition — the rail\n(`Slider.Track`), the fill (`Slider.Range`), and the handle (`Slider.Thumb`,\nwhose slots are the `root` handle, the `tooltip` bubble, and the `arrow`\npointer), plus the bubble's content through a `Slider.Thumb` child. The bubble\nand its arrow share the `--tk-slider-tooltip-bg` custom property, so one\noverride recolours both, while the arrow keeps its own `--tk-slider-arrow-width`\n/ `-height`. The fill gradient is pinned to the full track width with\n`background-size` so it maps to the absolute scale rather than stretching across\nthe current fill — a low value stays blue instead of squeezing the whole\nspectrum into a sliver. The tooltip is revealed on drag or keyboard focus, so\ngrab the handle to see it.",
+      "translation": "Her parça `className`, `classNames`, `style` ve `slotProps` kabul eder; böylece\nkompozisyondan çıkmadan slider'ın tamamını yeniden tasarlayabilirsiniz — ray\n(`Slider.Track`), dolgu (`Slider.Range`) ve tutamaç (`Slider.Thumb`; yuvaları `root`\ntutamacı, `tooltip` balonu ve `arrow` işaretçisidir), ayrıca bir `Slider.Thumb` çocuğu\naracılığıyla balonun içeriği. Balon ve oku `--tk-slider-tooltip-bg` özel özelliğini\npaylaşır, böylece tek bir geçersiz kılma ikisini birden yeniden renklendirir; ok ise kendi\n`--tk-slider-arrow-width` / `-height` değerlerini korur. Dolgu gradyanı `background-size`\nile tam iz genişliğine sabitlenir; böylece mevcut dolgu boyunca esnemek yerine mutlak\nölçeğe eşlenir — düşük bir değer, tüm spektrumu ince bir şeride sıkıştırmak yerine mavi\nkalır. İpucu sürüklemede veya klavye odağında görünür, bu yüzden görmek için tutamacı\ntutun."
+    },
+    "187a076356f9": {
+      "source": "## Keyboard {#keyboard}",
+      "translation": "## Klavye {#keyboard}"
+    },
+    "ba63da7158db": {
+      "source": "| Key                       | Action                                       |\n| ------------------------- | -------------------------------------------- |\n| <kbd>←</kbd> <kbd>↓</kbd> | Decrease the focused thumb by one `step`     |\n| <kbd>→</kbd> <kbd>↑</kbd> | Increase the focused thumb by one `step`     |\n| <kbd>Page Down</kbd>      | Decrease by ten steps                        |\n| <kbd>Page Up</kbd>        | Increase by ten steps                        |\n| <kbd>Home</kbd>           | Jump to the lowest value the thumb may take  |\n| <kbd>End</kbd>            | Jump to the highest value the thumb may take |",
+      "translation": "| Tuş                       | Eylem                                        |\n| ------------------------- | -------------------------------------------- |\n| <kbd>←</kbd> <kbd>↓</kbd> | Odaktaki tutamacı bir `step` azaltır         |\n| <kbd>→</kbd> <kbd>↑</kbd> | Odaktaki tutamacı bir `step` artırır         |\n| <kbd>Page Down</kbd>      | On adım azaltır                              |\n| <kbd>Page Up</kbd>        | On adım artırır                              |\n| <kbd>Home</kbd>           | Tutamacın alabileceği en düşük değere atlar  |\n| <kbd>End</kbd>            | Tutamacın alabileceği en yüksek değere atlar |"
+    },
+    "2698066a5b56": {
+      "source": "In a range slider each thumb is bounded by its neighbour, so the keyboard can\nnever push one handle past the other.",
+      "translation": "Bir aralık slider'ında her tutamaç komşusuyla sınırlıdır; bu nedenle klavye bir tutamacı\nhiçbir zaman diğerinin ötesine itemez."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

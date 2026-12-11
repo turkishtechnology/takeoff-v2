@@ -1,0 +1,201 @@
+{
+  "source": "docs/components/input.mdx",
+  "segments": {
+    "b568d47f2e24": {
+      "source": "Input",
+      "translation": "Input"
+    },
+    "46c3d549b2fb": {
+      "source": "Accessible text input with compound parts for field, text affixes, icons, and actions.",
+      "translation": "Champ de saisie de texte accessible, avec des parties composées pour le champ, les affixes de texte, les icônes et les actions."
+    },
+    "d8fd59c9e02c": {
+      "source": "# Input {#input}",
+      "translation": "# Input {#input}"
+    },
+    "85d6310236c0": {
+      "source": "`Input` is a compound, accessible text input. The root renders Spar `Input`,\nowns the bordered row, and hosts the field plus optional affixes, icons, and\nactions. Wrap `Input` in a `Field` to attach a label, helper text, or error\nmessage — the field-level state cascades into the input automatically.",
+      "translation": "`Input` est un champ de saisie de texte composé et accessible. La racine rend le `Input` de Spar,\ngère la rangée bordée et accueille le champ ainsi que des affixes, icônes et\nactions facultatifs. Enveloppez `Input` dans un `Field` pour y associer un libellé, un texte d'aide ou un message\nd'erreur — l'état défini au niveau du champ se propage automatiquement au champ de saisie."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f9005311b4d4": {
+      "source": "Compose the parts à la carte — an input only needs the ones its variant calls\nfor (password → `Input.RevealButton` / `Input.Strength`, number → the stepper,\ntags → `Input.Chips`). `Input.Strength` is authored inside `Input` (it reads the\nfield value from context) but renders just below the bordered row, and\n`Input.Chips` renders each committed tag as a removable [`Chip`](./chip).",
+      "translation": "Composez les parties à la carte — un champ n'a besoin que de celles que sa variante requiert\n(mot de passe → `Input.RevealButton` / `Input.Strength`, nombre → le stepper,\ntags → `Input.Chips`). `Input.Strength` s'écrit à l'intérieur de `Input` (il lit la\nvaleur du champ depuis le contexte) mais s'affiche juste sous la rangée bordée, et\n`Input.Chips` affiche chaque tag validé sous forme de [`Chip`](./chip) supprimable."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "db7ae5694df9": {
+      "source": "## Using with `Field` {#using-with-field}",
+      "translation": "## Utilisation avec `Field` {#using-with-field}"
+    },
+    "61e1929c282c": {
+      "source": "`Field` is the generic ARIA wrapper. Setting `invalid`, `disabled`, `required`,\n`optional`, or `readOnly` on `Field` cascades into the nested `Input`, and\n`Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\nfield control through shared IDs.",
+      "translation": "`Field` est le conteneur ARIA générique. Définir `invalid`, `disabled`, `required`,\n`optional` ou `readOnly` sur `Field` se propage au `Input` imbriqué, et\n`Field.Label`, `Field.Description` et `Field.ErrorMessage` sont reliés au\ncontrôle du champ par des ID partagés."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Tailles {#sizes}"
+    },
+    "90233ca0c8b5": {
+      "source": "## Prefix, Suffix & Icons {#prefix-suffix--icons}",
+      "translation": "## Préfixe, suffixe et icônes {#prefix-suffix--icons}"
+    },
+    "b6c2ef529929": {
+      "source": "## Actions {#actions}",
+      "translation": "## Actions {#actions}"
+    },
+    "0e96477a1b34": {
+      "source": "## Password {#password}",
+      "translation": "## Mot de passe {#password}"
+    },
+    "74a3b6b44b08": {
+      "source": "Compose a password field from the design-system parts: a leading lock icon,\n`Input.RevealButton` to toggle visibility, and `Input.Strength` for the\nfour-segment strength meter. The meter grades the live field value (length plus\nupper/lower case, digits, and symbols) and recolours from weak to strong.",
+      "translation": "Composez un champ de mot de passe à partir des parties du design system : une icône de cadenas en tête,\n`Input.RevealButton` pour basculer la visibilité et `Input.Strength` pour\nl'indicateur de robustesse à quatre segments. L'indicateur évalue la valeur courante du champ (longueur, ainsi que\nmajuscules/minuscules, chiffres et symboles) et change de couleur de faible à fort."
+    },
+    "449a5555afe3": {
+      "source": "## Number {#number}",
+      "translation": "## Nombre {#number}"
+    },
+    "c197a463bf43": {
+      "source": "`Input.Field type=\"number\"` passes the native numeric attributes — `min`, `max`,\n`step`, and `inputMode` — straight through to the control. Compose\n`Input.Stepper` when the design needs explicit increment and decrement buttons;\nthe buttons use the native input stepping API.",
+      "translation": "`Input.Field type=\"number\"` transmet directement au contrôle les attributs numériques natifs — `min`, `max`,\n`step` et `inputMode`. Composez\n`Input.Stepper` lorsque le design nécessite des boutons explicites d'incrémentation et de décrémentation ;\nles boutons utilisent l'API native d'incrémentation du champ."
+    },
+    "0e6ebefe2af5": {
+      "source": "Number stepping is delegated to the native input: `Input.Decrement` /\n`Input.Increment` call `stepDown()` / `stepUp()`. Add `min`, `max`, and `step`\nto `Input.Field` to bound the value — at a limit the browser keeps the value\ninstead of stepping past it (the platform validates typed values rather than\nclamping on blur).",
+      "translation": "L'incrémentation numérique est déléguée au champ natif : `Input.Decrement` /\n`Input.Increment` appellent `stepDown()` / `stepUp()`. Ajoutez `min`, `max` et `step`\nà `Input.Field` pour borner la valeur — à une limite, le navigateur conserve la valeur\nau lieu de la dépasser (la plateforme valide les valeurs saisies plutôt que de\nles limiter lors du blur)."
+    },
+    "a36f8334afe6": {
+      "source": "## Counter {#counter}",
+      "translation": "## Compteur {#counter}"
+    },
+    "23e013498352": {
+      "source": "The counter layout centers the value between brand-coloured buttons. Select it\nwith `data-layout=\"counter\"` on the `Input` root and place `Input.Decrement` /\n`Input.Increment` flanking `Input.Field`. The recipe keys on the explicit\nattribute, so the look no longer depends on where the buttons sit in the DOM.",
+      "translation": "La disposition compteur centre la valeur entre des boutons aux couleurs de la marque. Sélectionnez-la\navec `data-layout=\"counter\"` sur la racine `Input` et placez `Input.Decrement` /\n`Input.Increment` de part et d'autre de `Input.Field`. La recette s'appuie sur l'attribut\nexplicite : l'apparence ne dépend donc plus de la position des boutons dans le DOM."
+    },
+    "129f77b11c5c": {
+      "source": "> **Migration:** earlier the counter look was selected purely by DOM placement —\n> `Input.Decrement` / `Input.Increment` as direct children flanking the field.\n> That detection is gone; add `data-layout=\"counter\"` to the `Input` root to opt\n> in. Without it the same markup now renders as a plain left-aligned field.",
+      "translation": "> **Migration :** auparavant, l'apparence compteur était sélectionnée uniquement par la position dans le DOM —\n> `Input.Decrement` / `Input.Increment` comme enfants directs de part et d'autre du champ.\n> Cette détection a disparu ; ajoutez `data-layout=\"counter\"` à la racine `Input` pour l'activer.\n> Sans cet attribut, le même balisage s'affiche désormais comme un simple champ aligné à gauche."
+    },
+    "d2e2b9da7c95": {
+      "source": "## Mask {#mask}",
+      "translation": "## Masque {#mask}"
+    },
+    "deef1d0bf976": {
+      "source": "`Input.Field` takes a `mask` prop and, while it is set, reports every edit\nthrough `onValueChange(value, meta)`. `meta` carries `raw` (the value with\nseparators stripped), `completed`, and — when the mask defines a canonical form\n— `iso`. Prefer `onValueChange` over `onChange` on a masked field: deletions and\nundo are applied directly to the control, so they never surface as a React\nchange event.",
+      "translation": "`Input.Field` accepte une prop `mask` et, tant qu'elle est définie, signale chaque modification\nvia `onValueChange(value, meta)`. `meta` contient `raw` (la valeur sans\nséparateurs), `completed` et — lorsque le masque définit une forme canonique\n— `iso`. Préférez `onValueChange` à `onChange` sur un champ masqué : les suppressions et\nles annulations sont appliquées directement au contrôle et n'apparaissent donc jamais comme un événement\nchange de React."
+    },
+    "24e2029a43e6": {
+      "source": "Caret handling, delete/undo behaviour and paste are all handled by Spar. There\nare only two engine patterns, and both are pure mechanics:",
+      "translation": "La gestion du curseur, le comportement de suppression/annulation et le collage sont entièrement gérés par Spar. Il\nn'existe que deux modèles de moteur, et tous deux sont purement mécaniques :"
+    },
+    "356bfdc363a7": {
+      "source": "### Shape {#shape}",
+      "translation": "### Forme {#shape}"
+    },
+    "d178a395d2a1": {
+      "source": "`blocks` lays characters into groups and puts a delimiter between them.\n`numericOnly` / `letterOnly` filter what is accepted, `uppercase` / `lowercase`\ncase the result.",
+      "translation": "`blocks` répartit les caractères en groupes et place un délimiteur entre eux.\n`numericOnly` / `letterOnly` filtrent ce qui est accepté, `uppercase` / `lowercase`\ndéfinissent la casse du résultat."
+    },
+    "e1b8807502fe": {
+      "source": "`Input.ClearButton` above is not decoration — it proves the wiring. Backspacing\nto empty is applied imperatively by the mask, and the button still disappears,\nbecause `Input.Field` mirrors `onValueChange` back into the Input context that\n`Input.ClearButton` and `Input.Strength` read.",
+      "translation": "`Input.ClearButton` ci-dessus n'est pas décoratif — il prouve le câblage. L'effacement\njusqu'au champ vide est appliqué de façon impérative par le masque, et le bouton disparaît malgré tout,\ncar `Input.Field` répercute `onValueChange` dans le contexte Input que lisent\n`Input.ClearButton` et `Input.Strength`."
+    },
+    "fdff7357131f": {
+      "source": "### Regex {#regex}",
+      "translation": "### Regex {#regex}"
+    },
+    "ba8be299c712": {
+      "source": "`regex` is matched one character at a time: write the pattern for the **final**\nvalue and partial states are derived from it. The pattern is the whole\nspecification, so `blocks` and delimiters do not apply — a character is either\naccepted or dropped.",
+      "translation": "`regex` est évaluée caractère par caractère : écrivez le motif pour la valeur **finale**\net les états partiels en sont déduits. Le motif constitue toute la\nspécification : `blocks` et les délimiteurs ne s'appliquent donc pas — un caractère est soit\naccepté, soit ignoré."
+    },
+    "fd57644613e0": {
+      "source": "### Date & time {#date--time}",
+      "translation": "### Date et heure {#date--time}"
+    },
+    "dfef35077282": {
+      "source": "`{ date: true }` and `{ time: true }` do something the two engine patterns\ncannot: they clamp the typed value into a legal range. Typing `4` into the day\nblock yields `04`, `35` becomes `31`, `13` in the month block becomes `12`, and\n`dateMin` / `dateMax` bound the year. Once the value is complete, `meta.iso`\ncarries `YYYY-MM-DD` (or `HH:mm[:ss]`).",
+      "translation": "`{ date: true }` et `{ time: true }` font ce que les deux modèles de moteur ne peuvent pas faire :\nils ramènent la valeur saisie dans une plage valide. Saisir `4` dans le bloc du jour\ndonne `04`, `35` devient `31`, `13` dans le bloc du mois devient `12`, et\n`dateMin` / `dateMax` bornent l'année. Une fois la valeur complète, `meta.iso`\ncontient `YYYY-MM-DD` (ou `HH:mm[:ss]`)."
+    },
+    "25f675f89e1d": {
+      "source": "### Number {#number-1}",
+      "translation": "### Nombre {#number-1}"
+    },
+    "4c5eb3e22d9d": {
+      "source": "`{ number: true }` groups the integer part as it grows and keeps one decimal\nmark. It is the only mask with no fixed length, so it has no `blocks` — grouping\nis variable-width and applied right to left.",
+      "translation": "`{ number: true }` regroupe la partie entière à mesure qu'elle s'allonge et conserve un seul séparateur\ndécimal. C'est le seul masque sans longueur fixe ; il n'a donc pas de `blocks` — le regroupement\nest de largeur variable et s'applique de droite à gauche."
+    },
+    "844e7f3a3fd2": {
+      "source": "Separators and group sizes come from `Intl.NumberFormat`, so `numberLocale` is\nthe whole configuration: `'tr-TR'` gives `1.234.567,89`, `'de-DE'` the same,\n`'en-US'` gives `1,234,567.89`, and `'en-IN'` gives lakh grouping\n(`1,12,34,567`) without a separate option. Override just the character with\n`delimiter` (`delimiter: ''` turns grouping off) or just the mark with\n`numberDecimalMark`. `numberDecimalScale` caps the fraction (`0` makes the field\ninteger-only and the mark inert), `numberIntegerScale` caps the integer digits,\nand `numberPositiveOnly` rejects the minus sign.",
+      "translation": "Les séparateurs et la taille des groupes proviennent de `Intl.NumberFormat` : `numberLocale` constitue donc\ntoute la configuration : `'tr-TR'` donne `1.234.567,89`, `'de-DE'` de même,\n`'en-US'` donne `1,234,567.89`, et `'en-IN'` donne le regroupement en lakhs\n(`1,12,34,567`) sans option supplémentaire. Remplacez uniquement le caractère avec\n`delimiter` (`delimiter: ''` désactive le regroupement) ou uniquement le séparateur décimal avec\n`numberDecimalMark`. `numberDecimalScale` limite la partie décimale (`0` rend le champ\nentier uniquement et le séparateur inopérant), `numberIntegerScale` limite le nombre de chiffres de la partie entière,\net `numberPositiveOnly` refuse le signe moins."
+    },
+    "0c579a65f92f": {
+      "source": "`meta.raw` keeps the sign and the decimal mark — those are part of the number,\nnot punctuation between blocks — while `meta.iso` is always a\n`Number()`-parseable string with a `.` fraction, so it is what you send to the\nserver.",
+      "translation": "`meta.raw` conserve le signe et le séparateur décimal — ils font partie du nombre,\net ne sont pas une ponctuation entre blocs — tandis que `meta.iso` est toujours une chaîne\nanalysable par `Number()` avec une partie décimale en `.` : c'est donc elle que vous envoyez au\nserveur."
+    },
+    "ef1473ee0d15": {
+      "source": "### Resolvers {#resolvers}",
+      "translation": "### Résolveurs {#resolvers}"
+    },
+    "c13e05dcad55": {
+      "source": "Anything else is a function. It receives the candidate string plus a context\n(`caret`, `previousValue`, `inputType`) and returns `{ value }`. Caret placement\nstays inside Spar, so a resolver only decides what the value _is_.",
+      "translation": "Tout le reste est une fonction. Elle reçoit la chaîne candidate ainsi qu'un contexte\n(`caret`, `previousValue`, `inputType`) et renvoie `{ value }`. Le placement du curseur\nreste géré par Spar : un résolveur décide uniquement de ce que la valeur _est_."
+    },
+    "654fddb983bd": {
+      "source": "The rest of `meta` is derived from `value` unless the resolver overrides it —\nomitting a field is a default, not an absence:",
+      "translation": "Le reste de `meta` est dérivé de `value`, sauf si le résolveur le remplace —\nomettre un champ revient à utiliser une valeur par défaut, pas à l'absence de valeur :"
+    },
+    "4a676472fc30": {
+      "source": "| Field           | Omitted means                                                                                                                                                                            |\n| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `raw`           | `value` with every separator stripped. A resolver that formats `TR330006…` as `TR33 0006 …` still reports the unspaced 26 characters, so a length check counts content, not punctuation. |\n| `completed`     | `true`. A mask with no notion of being unfinished must not be able to block submit logic.                                                                                                |\n| `iso`           | absent. Return one where the mask has a canonical machine value, the way `date` reports `YYYY-MM-DD`.                                                                                    |\n| `insignificant` | `/[^\\p{L}\\p{N}]/u` — what `raw` strips and what the caret skips over. Override it when \"separator\" means something else for this mask.                                                   |",
+      "translation": "| Champ | En cas d'omission |\n| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `raw` | `value` sans aucun séparateur. Un résolveur qui formate `TR330006…` en `TR33 0006 …` signale toujours les 26 caractères sans espaces ; une vérification de longueur compte donc le contenu, pas la ponctuation. |\n| `completed` | `true`. Un masque sans notion d'état inachevé ne doit pas pouvoir bloquer la logique de soumission. |\n| `iso` | absent. Renvoyez-en une lorsque le masque a une valeur machine canonique, comme `date` qui signale `YYYY-MM-DD`. |\n| `insignificant` | `/[^\\p{L}\\p{N}]/u` — ce que `raw` supprime et ce que le curseur saute. Remplacez-le lorsque « séparateur » signifie autre chose pour ce masque. |"
+    },
+    "a8b529b9157c": {
+      "source": "This is the full contract, not a fallback. `date`, `time` and `number` are\nthemselves resolvers — `{ date: true }` is exactly\n`createDateMask({ date: true })` — so a built-in has no capability your own mask\nlacks, and can be wrapped like any other function when you need one rule it does\nnot express.",
+      "translation": "C'est le contrat complet, pas une solution de repli. `date`, `time` et `number` sont\neux-mêmes des résolveurs — `{ date: true }` équivaut exactement à\n`createDateMask({ date: true })` — un masque intégré n'a donc aucune capacité dont votre propre masque\nserait dépourvu, et il peut être enveloppé comme n'importe quelle autre fonction lorsque vous avez besoin d'une règle qu'il\nn'exprime pas."
+    },
+    "8ff7f5951efe": {
+      "source": "All three factories — `createDateMask`, `createTimeMask`, `createNumberMask` —\nand the `Mask*` types are re-exported from `@takeoff-ui/react-spar` so a typed\nresolver has the same contract Spar validates against.",
+      "translation": "Les trois fabriques — `createDateMask`, `createTimeMask`, `createNumberMask` —\net les types `Mask*` sont réexportés depuis `@takeoff-ui/react-spar`, afin qu'un résolveur\ntypé ait le même contrat que celui que Spar valide."
+    },
+    "06a4cf54d123": {
+      "source": "## Chips {#chips}",
+      "translation": "## Puces {#chips}"
+    },
+    "d18456e4ee53": {
+      "source": "`Input.Chips` turns the input into a tag field. It owns the `string[]` value\n(controlled via `value` / `onValueChange`, or uncontrolled via `defaultValue`)\nand renders each tag as a removable [`Chip`](./chip) (in the neutral / outlined\nparity look). Place it next to `Input.Field`: Enter (or the optional `separator`\ncharacter) commits the trimmed field text and Backspace on an empty field\nremoves the last tag. `max` caps the tag count — commits past the cap are\nignored — and `allowDuplicates` permits repeats. An ignored commit (cap reached,\nor a duplicate while `allowDuplicates` is off) leaves the typed text in the\nfield. Removing a tag from its remove button moves focus to the neighbouring\ntag's remove button, or back to the field when it was the last one.",
+      "translation": "`Input.Chips` transforme le champ en champ de tags. Il gère la valeur `string[]`\n(contrôlée via `value` / `onValueChange`, ou non contrôlée via `defaultValue`)\net affiche chaque tag sous forme de [`Chip`](./chip) supprimable (avec l'apparence neutral / outlined\néquivalente). Placez-le à côté de `Input.Field` : Enter (ou le caractère facultatif `separator`)\nvalide le texte du champ sans espaces superflus, et Backspace dans un champ vide\nsupprime le dernier tag. `max` plafonne le nombre de tags — les validations au-delà du plafond sont\nignorées — et `allowDuplicates` autorise les doublons. Une validation ignorée (plafond atteint,\nou doublon alors que `allowDuplicates` est désactivé) laisse le texte saisi dans le\nchamp. Supprimer un tag via son bouton de suppression déplace le focus vers le bouton de suppression du tag\nvoisin, ou vers le champ s'il s'agissait du dernier."
+    },
+    "c828094ff7f8": {
+      "source": "Object-valued tags and per-chip options are out of scope for now; the chips\nvalue is a `string[]`. Masking and formatting are no longer something you wire\ninto `onChange` by hand — see [Mask](#mask) for the built-in `mask` prop.",
+      "translation": "Les tags à valeur objet et les options par puce ne sont pas pris en charge pour l'instant ; la valeur des puces\nest un `string[]`. Le masquage et le formatage ne se câblent plus à la main\ndans `onChange` — voir [Masque](#mask) pour la prop `mask` intégrée."
+    },
+    "fad36e393ce7": {
+      "source": "## Textarea {#textarea}",
+      "translation": "## Textarea {#textarea}"
+    },
+    "66e84d1bb007": {
+      "source": "## Customizing slots {#customizing-slots}",
+      "translation": "## Personnaliser les slots {#customizing-slots}"
+    },
+    "e20ca3d56db6": {
+      "source": "Every compound part forwards `slotProps` (native attributes, `style`, `aria-*`)\nto its slot owner node, and `classNames` for CSS classes — so you can shape a\npart without re-implementing it. This search template rounds the root into a\npill, tints the leading icon with the brand colour, and turns off the field's\nautocomplete, all through `slotProps`.",
+      "translation": "Chaque partie composée transmet `slotProps` (attributs natifs, `style`, `aria-*`)\nà son nœud propriétaire de slot, et `classNames` pour les classes CSS — vous pouvez ainsi façonner une\npartie sans la réimplémenter. Ce modèle de recherche arrondit la racine en forme de\npilule, teinte l'icône de tête avec la couleur de la marque et désactive\nl'autocomplétion du champ, le tout via `slotProps`."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "73f917a068d3": {
+      "source": "- `Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\n  control via stable IDs derived from the `Field` root (`aria-labelledby`,\n  `aria-describedby`, `aria-invalid`).\n- The asterisk inside `Field.Label` is decorative — `required` is also surfaced\n  to assistive tech via the input's native `required` / `aria-required`.\n- `Input.LeadingIcon` and `Input.TrailingIcon` default to `aria-hidden=\"true\"`.\n  Use `Input.ClearButton` or `Input.RevealButton` for focusable actions.\n- `Input.Decrement` and `Input.Increment` default to icon-only button labels of\n  \"Decrement value\" and \"Increment value\". Native `type=\"number\"` keeps the\n  spinbutton semantics.",
+      "translation": "- `Field.Label`, `Field.Description` et `Field.ErrorMessage` sont reliés au\n  contrôle via des ID stables dérivés de la racine `Field` (`aria-labelledby`,\n  `aria-describedby`, `aria-invalid`).\n- L'astérisque dans `Field.Label` est décoratif — `required` est aussi exposé\n  aux technologies d'assistance via les attributs natifs `required` / `aria-required` du champ.\n- `Input.LeadingIcon` et `Input.TrailingIcon` ont `aria-hidden=\"true\"` par défaut.\n  Utilisez `Input.ClearButton` ou `Input.RevealButton` pour des actions focalisables.\n- `Input.Decrement` et `Input.Increment` ont par défaut les libellés de bouton à icône seule\n  « Decrement value » et « Increment value ». Le `type=\"number\"` natif conserve la\n  sémantique spinbutton."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

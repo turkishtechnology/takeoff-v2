@@ -1,0 +1,73 @@
+{
+  "source": "docs/components/button.mdx",
+  "segments": {
+    "794145f030ff": {
+      "source": "Button",
+      "translation": "Button"
+    },
+    "c60390d79e42": {
+      "source": "A clickable element that triggers an action. Supports loading, toggle, and icon slots.",
+      "translation": "Ein klickbares Element, das eine Aktion auslöst. Unterstützt Ladezustand, Toggle und Icon-Slots."
+    },
+    "bed6d8af5fb7": {
+      "source": "# Button {#button}",
+      "translation": "# Button {#button}"
+    },
+    "a5d99b8ebe1e": {
+      "source": "`Button` triggers an action when clicked. It wraps the Spar headless button\nprimitive and adds Takeoff visual vocabulary — variant, size, loading state, and\nicon slots.",
+      "translation": "`Button` löst beim Anklicken eine Aktion aus. Er umschließt die Headless-Button-Primitive von Spar\nund ergänzt das visuelle Vokabular von Takeoff – Variante, Größe, Ladezustand und\nIcon-Slots."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varianten {#variants}"
+    },
+    "3400fccc5f66": {
+      "source": "## Appearance {#appearance}",
+      "translation": "## Erscheinungsbild {#appearance}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "df654efded49": {
+      "source": "## Loading {#loading}",
+      "translation": "## Ladezustand {#loading}"
+    },
+    "b473f3999658": {
+      "source": "## Disabled {#disabled}",
+      "translation": "## Deaktiviert {#disabled}"
+    },
+    "5a0229875384": {
+      "source": "## Toggle {#toggle}",
+      "translation": "## Toggle {#toggle}"
+    },
+    "dc62be0f487a": {
+      "source": "## Icons {#icons}",
+      "translation": "## Icons {#icons}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "6a0df9d376f1": {
+      "source": "- Renders a native `<button>` element by default with correct `type=\"button\"`.\n- `loading` surfaces `aria-busy=\"true\"` and `aria-live=\"polite\"` for screen\n  readers.\n- Toggle mode exposes `aria-pressed` reflecting the current state.\n- Disabled buttons set `tabIndex={-1}` and the native `disabled` attribute.",
+      "translation": "- Rendert standardmäßig ein natives `<button>`-Element mit korrektem `type=\"button\"`.\n- `loading` setzt `aria-busy=\"true\"` und `aria-live=\"polite\"` für\n  Screenreader.\n- Der Toggle-Modus stellt `aria-pressed` mit dem aktuellen Zustand bereit.\n- Deaktivierte Buttons setzen `tabIndex={-1}` und das native `disabled`-Attribut."
+    },
+    "f6168f170e9d": {
+      "source": "| Key                                 | Behavior                   |\n| ----------------------------------- | -------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the button.       |\n| <kbd>Tab</kbd>                      | Move focus to/from button. |",
+      "translation": "| Taste                               | Verhalten                  |\n| ----------------------------------- | -------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Aktiviert den Button.      |\n| <kbd>Tab</kbd>                      | Verschiebt den Fokus zum bzw. vom Button. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

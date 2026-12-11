@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/radio.mdx",
+  "segments": {
+    "b11bf19e3f65": {
+      "source": "Radio",
+      "translation": "Radio"
+    },
+    "9564f868a565": {
+      "source": "Lets users choose a single option from a small, mutually exclusive set — ideal for fare classes, seat preferences, and other one-of-many decisions.",
+      "translation": "Kullanıcıların küçük, birbirini dışlayan bir kümeden tek bir seçenek seçmesini sağlar; ücret sınıfları, koltuk tercihleri ve benzeri tek seçimli kararlar için idealdir."
+    },
+    "11c6bacf6bbd": {
+      "source": "# Radio {#radio}",
+      "translation": "# Radio {#radio}"
+    },
+    "6addb352fc21": {
+      "source": "`Radio` lets users pick a single option from a small, mutually exclusive set.\nThe root owns the group state (`value`, `defaultValue`, `onChange`) and cascades\nvisual props (`size`, `position`, `invalid`) to every item.",
+      "translation": "`Radio`, kullanıcıların küçük, birbirini dışlayan bir kümeden tek bir seçenek seçmesini sağlar.\nKök, grup durumunu (`value`, `defaultValue`, `onChange`) yönetir ve görsel prop'ları\n(`size`, `position`, `invalid`) her öğeye aktarır."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "155843eada05": {
+      "source": "## Layout {#layout}",
+      "translation": "## Düzen {#layout}"
+    },
+    "b18cd12af89a": {
+      "source": "Switch the group to `orientation=\"horizontal\"` for inline choices, opt into\n`spread` to stretch items along the axis, or flip the indicator to the trailing\nedge with `position=\"right\"`. Per-item `position` overrides the group default.",
+      "translation": "Satır içi seçenekler için grubu `orientation=\"horizontal\"` olarak değiştirin, öğeleri eksen\nboyunca yaymak için `spread` seçeneğini etkinleştirin ya da `position=\"right\"` ile göstergeyi\nsondaki kenara alın. Öğe bazındaki `position`, grubun varsayılanını geçersiz kılar."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrollü {#controlled}"
+    },
+    "76115549b469": {
+      "source": "## Disabled Item {#disabled-item}",
+      "translation": "## Devre Dışı Öğe {#disabled-item}"
+    },
+    "290938a69d2f": {
+      "source": "## Invalid {#invalid}",
+      "translation": "## Geçersiz {#invalid}"
+    },
+    "dc3b99544a64": {
+      "source": "## Item Render-Prop {#item-render-prop}",
+      "translation": "## Öğe Render-Prop'u {#item-render-prop}"
+    },
+    "610c4b4afbdb": {
+      "source": "`Radio.Item` accepts a function child that receives the per-item state from Spar\n(`isChecked`, `disabled`, `isFocused`, `select`), so each item can react to its\nown selection without reading context manually.",
+      "translation": "`Radio.Item`, Spar'dan öğe bazındaki durumu (`isChecked`, `disabled`, `isFocused`,\n`select`) alan bir fonksiyon child kabul eder; böylece her öğe context'i elle okumadan\nkendi seçimine tepki verebilir."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "8c1cafda4ed5": {
+      "source": "- The root renders `role=\"radiogroup\"`; each `Radio.Item` is a\n  `<span role=\"radio\">` wrapping a visually hidden `<input type=\"radio\">` so the\n  group participates in native form submission. (`<label>` allows no ARIA role,\n  so it is not the default — pass `as` for another element if you need one.)\n- Provide a group label via `aria-label` or `aria-labelledby`. `Radio.Label`\n  labels the individual item — compose helper text or richer markup directly\n  inside it.\n- `Radio.Indicator` is decorative (`aria-hidden`); the checked state is surfaced\n  to assistive tech via `aria-checked` on the item.",
+      "translation": "- Kök `role=\"radiogroup\"` render eder; her `Radio.Item`, grubun yerel form gönderimine\n  katılması için görsel olarak gizlenmiş bir `<input type=\"radio\">` saran bir\n  `<span role=\"radio\">` öğesidir. (`<label>` hiçbir ARIA rolüne izin vermez, bu yüzden\n  varsayılan değildir; başka bir öğe gerekiyorsa `as` verin.)\n- `aria-label` veya `aria-labelledby` ile bir grup etiketi sağlayın. `Radio.Label`\n  tek tek öğeyi etiketler; yardımcı metni veya daha zengin işaretlemeyi doğrudan\n  onun içinde oluşturun.\n- `Radio.Indicator` dekoratiftir (`aria-hidden`); işaretli durum, öğe üzerindeki\n  `aria-checked` ile yardımcı teknolojilere iletilir."
+    },
+    "d5dd36145477": {
+      "source": "| Key                                 | Behavior                                                             |\n| ----------------------------------- | -------------------------------------------------------------------- |\n| <kbd>Tab</kbd>                      | Move focus into the group (lands on the checked item, or the first). |\n| <kbd>↓</kbd> / <kbd>→</kbd>         | Move focus to the next item and select it.                           |\n| <kbd>↑</kbd> / <kbd>←</kbd>         | Move focus to the previous item and select it.                       |\n| <kbd>Space</kbd> / <kbd>Enter</kbd> | Select the focused item.                                             |",
+      "translation": "| Tuş | Davranış |\n| ----------------------------------- | -------------------------------------------------------------------- |\n| <kbd>Tab</kbd> | Odağı gruba taşır (işaretli öğeye ya da ilk öğeye gelir). |\n| <kbd>↓</kbd> / <kbd>→</kbd> | Odağı sonraki öğeye taşır ve onu seçer. |\n| <kbd>↑</kbd> / <kbd>←</kbd> | Odağı önceki öğeye taşır ve onu seçer. |\n| <kbd>Space</kbd> / <kbd>Enter</kbd> | Odaktaki öğeyi seçer. |"
+    },
+    "125a204d6322": {
+      "source": "Disabled items skip both pointer and keyboard activation, and the first enabled\nitem becomes the tab stop when the checked one is disabled. Set `selectOnFocus`\nto `false` if you want focus and selection to decouple, and `autoFocus` to move\nfocus into the group on mount. A `readOnly` group still moves focus with the\nkeyboard but never changes its value.",
+      "translation": "Devre dışı öğeler hem işaretçi hem klavye etkinleştirmesini atlar ve işaretli öğe devre dışıysa\nilk etkin öğe tab durağı olur. Odak ile seçimin birbirinden ayrılmasını istiyorsanız\n`selectOnFocus` değerini `false` yapın; mount sırasında odağı gruba taşımak için `autoFocus`\nkullanın. `readOnly` bir grup klavyeyle odağı yine taşır ancak değerini asla değiştirmez."
+    },
+    "16ca1ff1637b": {
+      "source": ":::info Consumer event handlers are composed with Spar's",
+      "translation": ":::info Kullanıcı olay işleyicileri Spar'ınkilerle birleştirilir"
+    },
+    "d63c5d9297d7": {
+      "source": "A consumer `onKeyDown` / `onFocus` / `onBlur` on `Radio`, and `onClick` /\n`onKeyDown` / `onFocus` on `Radio.Item`, run _before_ the built-in handler and\ndo not replace it. Call `event.preventDefault()` inside your handler to veto the\nbuilt-in navigation or selection for that event.",
+      "translation": "`Radio` üzerindeki bir `onKeyDown` / `onFocus` / `onBlur` ile `Radio.Item` üzerindeki\n`onClick` / `onKeyDown` / `onFocus`, yerleşik işleyiciden _önce_ çalışır ve onun yerini\nalmaz. O olay için yerleşik gezinmeyi veya seçimi engellemek üzere işleyicinizin içinde\n`event.preventDefault()` çağırın."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

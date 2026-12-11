@@ -1,0 +1,161 @@
+{
+  "source": "headless/Components/Button.mdx",
+  "segments": {
+    "794145f030ff": {
+      "source": "Button",
+      "translation": "Button"
+    },
+    "617c08b8ee88": {
+      "source": "A headless, accessible button component with complete keyboard support and toggle functionality",
+      "translation": "Un composant de bouton headless et accessible avec une prise en charge complète du clavier et une fonctionnalité de bascule"
+    },
+    "bed6d8af5fb7": {
+      "source": "# Button {#button}",
+      "translation": "# Button {#button}"
+    },
+    "5750b6a8c488": {
+      "source": "A headless, accessible button component that provides complete keyboard support\nand toggle functionality.",
+      "translation": "Un composant de bouton headless et accessible qui offre une prise en charge complète du clavier\net une fonctionnalité de bascule."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "fa52cd025e6b": {
+      "source": "- ✅ Polymorphic rendering via `as` prop — renders as any HTML element or\n  component\n- ✅ Toggle button functionality with controlled and uncontrolled modes\n- ✅ Loading state management with `isLoading` prop\n- ✅ Auto-focus support on mount\n- ✅ Disabled state management",
+      "translation": "- ✅ Rendu polymorphe via la prop `as` : s'affiche comme n'importe quel élément HTML ou composant\n- ✅ Fonctionnalité de bouton bascule avec modes contrôlé et non contrôlé\n- ✅ Gestion de l'état de chargement avec la prop `isLoading`\n- ✅ Prise en charge du focus automatique au montage\n- ✅ Gestion de l'état désactivé"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Importation {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "2baa865409f6": {
+      "source": "The Button is a single component that can be configured for different use cases:",
+      "translation": "Button est un composant unique qui peut être configuré pour différents cas d'usage :"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Structure {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Flux de données :**"
+    },
+    "0dff9e64a665": {
+      "source": "- Single component with complete keyboard support and toggle functionality\n- Manages its own state or accepts controlled props\n- Provides comprehensive accessibility features",
+      "translation": "- Composant unique avec prise en charge complète du clavier et fonctionnalité de bascule\n- Gère son propre état ou accepte des props contrôlées\n- Fournit des fonctionnalités d'accessibilité complètes"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Exemples de code {#code-examples}"
+    },
+    "36ce4cb5c57a": {
+      "source": "### Basic Usage {#basic-usage}",
+      "translation": "### Utilisation de base {#basic-usage}"
+    },
+    "fe9d416f1aa3": {
+      "source": "Simple button with click handler:",
+      "translation": "Bouton simple avec un gestionnaire de clic :"
+    },
+    "921d1889edc7": {
+      "source": "### Toggle Button {#toggle-button}",
+      "translation": "### Bouton bascule {#toggle-button}"
+    },
+    "2ba5f8a5ae35": {
+      "source": "Create a toggle button with controlled state:",
+      "translation": "Créez un bouton bascule avec un état contrôlé :"
+    },
+    "67e1e8474746": {
+      "source": "### Loading State {#loading-state}",
+      "translation": "### État de chargement {#loading-state}"
+    },
+    "eba21ac472f2": {
+      "source": "Button with loading state:",
+      "translation": "Bouton avec état de chargement :"
+    },
+    "fb9dd4d61a2b": {
+      "source": "### Polymorphic Rendering {#polymorphic-rendering}",
+      "translation": "### Rendu polymorphe {#polymorphic-rendering}"
+    },
+    "645fea7e39ef": {
+      "source": "Render as different HTML elements:",
+      "translation": "Rendu sous forme de différents éléments HTML :"
+    },
+    "b7b8f4a1d8d0": {
+      "source": "While `disabled` or `isLoading`, a non-native element cancels the click's\ndefault action, and a plain `as='a'` additionally drops its `href`, so an inert\nlink cannot navigate (`aria-disabled`, `tabIndex` and `aria-busy` are\nunchanged).",
+      "translation": "Lorsque `disabled` ou `isLoading` est actif, un élément non natif annule l'action par défaut\ndu clic, et un simple `as='a'` supprime en plus son `href`, de sorte qu'un lien inerte\nne peut pas naviguer (`aria-disabled`, `tabIndex` et `aria-busy` restent\ninchangés)."
+    },
+    "241d862c0ece": {
+      "source": "### Auto-focus and Disabled States {#auto-focus-and-disabled-states}",
+      "translation": "### Focus automatique et états désactivés {#auto-focus-and-disabled-states}"
+    },
+    "fe8d66c5b61a": {
+      "source": "Button with auto-focus and disabled state management:",
+      "translation": "Bouton avec focus automatique et gestion de l'état désactivé :"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "416f2da62b50": {
+      "source": "### Button {#button-1}",
+      "translation": "### Button {#button-1}"
+    },
+    "7d0ed7ed36a6": {
+      "source": "A headless, accessible button component with complete keyboard support and\ntoggle functionality.",
+      "translation": "Un composant de bouton headless et accessible avec une prise en charge complète du clavier et\nune fonctionnalité de bascule."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Props**"
+    },
+    "ce1c27259ad4": {
+      "source": "| Name               | Type                                            | Default     | Description                                                 |\n| ------------------ | ----------------------------------------------- | ----------- | ----------------------------------------------------------- |\n| `as?`              | `React.ElementType`                             | `\"button\"`  | The element type to render as                               |\n| `type?`            | `\"button\" \\| \"submit\" \\| \"reset\"`               | `\"button\"`  | Button type (only applies when as=\"button\")                 |\n| `disabled?`        | `boolean`                                       | `false`     | Disabled state - properly announced to screen readers       |\n| `autoFocus?`       | `boolean`                                       | `false`     | Whether the button should receive focus when first rendered |\n| `isLoading?`       | `boolean`                                       | `false`     | Loading state with screen reader support                    |\n| `isPressed?`       | `boolean`                                       | `undefined` | Controlled toggle state - when defined, creates a toggle    |\n| `defaultPressed?`  | `boolean`                                       | `undefined` | Uncontrolled initial toggle state; creates a toggle button  |\n| `onPressedChange?` | `(pressed: boolean) => void`                    | `undefined` | Callback fired when toggle state changes                    |\n| `children?`        | `React.ReactNode`                               | `undefined` | Component content                                           |\n| `onClick?`         | `React.MouseEventHandler<HTMLButtonElement>`    | `undefined` | Click event handler                                         |\n| `onKeyDown?`       | `React.KeyboardEventHandler<HTMLButtonElement>` | `undefined` | Keyboard event handler                                      |\n| `className?`       | `string`                                        | `undefined` | CSS class names                                             |\n| `style?`           | `React.CSSProperties`                           | `undefined` | Inline styles                                               |\n| `ref?`             | `React.Ref<HTMLElement>`                        | `undefined` | Ref to the underlying element                               |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ------------------ | ----------------------------------------------- | ----------- | ----------------------------------------------------------- |\n| `as?` | `React.ElementType` | `\"button\"` | Le type d'élément à rendre |\n| `type?` | `\"button\" \\| \"submit\" \\| \"reset\"` | `\"button\"` | Type de bouton (s'applique uniquement lorsque as=\"button\") |\n| `disabled?` | `boolean` | `false` | État désactivé, correctement annoncé aux lecteurs d'écran |\n| `autoFocus?` | `boolean` | `false` | Indique si le bouton doit recevoir le focus lors de son premier rendu |\n| `isLoading?` | `boolean` | `false` | État de chargement pris en charge par les lecteurs d'écran |\n| `isPressed?` | `boolean` | `undefined` | État de bascule contrôlé : lorsqu'il est défini, crée un bouton bascule |\n| `defaultPressed?` | `boolean` | `undefined` | État de bascule initial non contrôlé ; crée un bouton bascule |\n| `onPressedChange?` | `(pressed: boolean) => void` | `undefined` | Callback appelé lorsque l'état de bascule change |\n| `children?` | `React.ReactNode` | `undefined` | Contenu du composant |\n| `onClick?` | `React.MouseEventHandler<HTMLButtonElement>` | `undefined` | Gestionnaire d'événement de clic |\n| `onKeyDown?` | `React.KeyboardEventHandler<HTMLButtonElement>` | `undefined` | Gestionnaire d'événement clavier |\n| `className?` | `string` | `undefined` | Noms de classes CSS |\n| `style?` | `React.CSSProperties` | `undefined` | Styles en ligne |\n| `ref?` | `React.Ref<HTMLElement>` | `undefined` | Ref vers l'élément sous-jacent |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Événements**"
+    },
+    "8801714b2ba7": {
+      "source": "| Name              | Parameters                                        | Description         | When Triggered                                           |\n| ----------------- | ------------------------------------------------- | ------------------- | -------------------------------------------------------- |\n| `onClick`         | `(event: React.MouseEvent<HTMLButtonElement>)`    | Mouse click event   | User clicks the button                                   |\n| `onKeyDown`       | `(event: React.KeyboardEvent<HTMLButtonElement>)` | Keyboard event      | User presses a key while button is focused               |\n| `onPressedChange` | `(pressed: boolean)`                              | Toggle state change | Toggle button state changes (controlled or uncontrolled) |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ----------------- | ------------------------------------------------- | ------------------- | -------------------------------------------------------- |\n| `onClick` | `(event: React.MouseEvent<HTMLButtonElement>)` | Événement de clic de souris | L'utilisateur clique sur le bouton |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLButtonElement>)` | Événement clavier | L'utilisateur appuie sur une touche alors que le bouton a le focus |\n| `onPressedChange` | `(pressed: boolean)` | Changement de l'état de bascule | L'état du bouton bascule change (contrôlé ou non contrôlé) |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**Attributs HTML**"
+    },
+    "ee4bea3e2952": {
+      "source": "| Attribute        | Value | Purpose                                                        |\n| ---------------- | ----- | -------------------------------------------------------------- |\n| `data-disabled`  | `\"\"`  | Styling hook for disabled state                                |\n| `data-loading`   | `\"\"`  | Styling hook for loading state                                 |\n| `data-pressed`   | `\"\"`  | Present when component is in toggle mode and currently pressed |\n| `data-autofocus` | `\"\"`  | Styling hook for auto-focused buttons                          |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ---------------- | ----- | -------------------------------------------------------------- |\n| `data-disabled` | `\"\"` | Point d'ancrage de style pour l'état désactivé |\n| `data-loading` | `\"\"` | Point d'ancrage de style pour l'état de chargement |\n| `data-pressed` | `\"\"` | Présent lorsque le composant est en mode bascule et actuellement enfoncé |\n| `data-autofocus` | `\"\"` | Point d'ancrage de style pour les boutons avec focus automatique |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "9cdc5b4acdbf": {
+      "source": "Complete keyboard behavior for the Button component:",
+      "translation": "Comportement clavier complet du composant Button :"
+    },
+    "90d6a4b8b33a": {
+      "source": "| Key           | Action                    | Context        | Notes                                          |\n| ------------- | ------------------------- | -------------- | ---------------------------------------------- |\n| `Tab`         | Navigate to button        | Always         | Moves focus to the button (unless disabled)    |\n| `Shift + Tab` | Navigate away from button | Always         | Moves focus away from the button               |\n| `Enter`       | Activate button           | Button focused | Triggers click handler and toggle state change |\n| `Space`       | Activate button           | Button focused | Alternative activation method, same as Enter   |",
+      "translation": "| Touche | Action | Contexte | Remarques |\n| ------------- | ------------------------- | -------------- | ---------------------------------------------- |\n| `Tab` | Aller au bouton | Toujours | Déplace le focus sur le bouton (sauf s'il est désactivé) |\n| `Shift + Tab` | Quitter le bouton | Toujours | Retire le focus du bouton |\n| `Enter` | Activer le bouton | Bouton ayant le focus | Déclenche le gestionnaire de clic et le changement d'état de bascule |\n| `Space` | Activer le bouton | Bouton ayant le focus | Autre méthode d'activation, identique à Enter |"
+    },
+    "c5ad3b37a6f6": {
+      "source": "**Accessibility Notes:**",
+      "translation": "**Remarques sur l'accessibilité :**"
+    },
+    "cfc158553df2": {
+      "source": "- Disabled buttons have `tabIndex={-1}` and cannot receive focus\n- Loading buttons remain focusable and announce loading state to screen readers\n- Toggle buttons properly announce their pressed state via `aria-pressed`\n- Screen reader users receive loading announcements via `aria-live=\"polite\"`\n- Polymorphic rendering maintains button semantics with proper `role` attribute",
+      "translation": "- Les boutons désactivés ont `tabIndex={-1}` et ne peuvent pas recevoir le focus\n- Les boutons en chargement restent focalisables et annoncent l'état de chargement aux lecteurs d'écran\n- Les boutons bascule annoncent correctement leur état enfoncé via `aria-pressed`\n- Les utilisateurs de lecteurs d'écran reçoivent les annonces de chargement via `aria-live=\"polite\"`\n- Le rendu polymorphe préserve la sémantique du bouton grâce à l'attribut `role` approprié"
+    }
+  }
+}

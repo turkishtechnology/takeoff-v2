@@ -1,0 +1,221 @@
+{
+  "source": "headless/Components/Field.mdx",
+  "segments": {
+    "c326a4660b67": {
+      "source": "Field",
+      "translation": "Field"
+    },
+    "ff428f00de8e": {
+      "source": "A generic headless form-field container that provides shared ARIA context, coordinated IDs, and validation state for any form control.",
+      "translation": "Her form kontrolü için paylaşılan ARIA context'i, koordineli ID'ler ve doğrulama durumu sağlayan genel amaçlı, headless bir form alanı kapsayıcısı."
+    },
+    "47a9ed9afcb0": {
+      "source": "# Field {#field}",
+      "translation": "# Field {#field}"
+    },
+    "376a75fbdfc0": {
+      "source": "A generic headless form-field container that provides shared ARIA context,\ncoordinated IDs, and validation/disabled/required/read-only state for any form\ncontrol. Does **not** own validation logic — `invalid` is a controlled prop\ndriven by external validators (Zod, etc.).",
+      "translation": "Her form kontrolü için paylaşılan ARIA context'i, koordineli ID'ler ve\ndoğrulama/devre dışı/zorunlu/salt okunur durumu sağlayan genel amaçlı, headless bir form\nalanı kapsayıcısı. Doğrulama mantığına **sahip değildir** — `invalid`, harici doğrulayıcılar\n(Zod vb.) tarafından yönetilen kontrollü bir prop'tur."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "547c957af1d6": {
+      "source": "- ✅ Coordinated ARIA IDs for label, description, error, and field elements\n- ✅ Validation, disabled, required, and read-only state propagation\n- ✅ Conditional error message rendering (only when `invalid`)\n- ✅ Polymorphic `as` prop on all compound parts\n- ✅ Render props support for children function with field state\n- ✅ Works with any form control (Input, Switch, Checkbox, Select, etc.)",
+      "translation": "- ✅ Etiket, açıklama, hata ve alan öğeleri için koordineli ARIA ID'leri\n- ✅ Doğrulama, devre dışı, zorunlu ve salt okunur durumlarının aktarılması\n- ✅ Koşullu hata mesajı oluşturma (yalnızca `invalid` olduğunda)\n- ✅ Tüm birleşik parçalarda polimorfik `as` prop'u\n- ✅ Alan durumuyla çocuk fonksiyonu için render props desteği\n- ✅ Her form kontrolüyle çalışır (Input, Switch, Checkbox, Select vb.)"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "6c857b8c3d76": {
+      "source": "`Field` and `Field.Root` refer to the same component — the difference is only\nnotation style:",
+      "translation": "`Field` ve `Field.Root` aynı komponenti ifade eder — fark yalnızca gösterim biçimindedir:"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Yapı {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Veri Akışı:**"
+    },
+    "669dee5c10bc": {
+      "source": "- **Field.Root**: Context provider managing coordinated IDs and form state\n- **Field.Label**: Accessible `<label>` auto-linked via `htmlFor` to the field's\n  control\n- **Field.Description**: Helper/hint text linked via `aria-describedby`\n- **Field.ErrorMessage**: Error text with `role=\"alert\"`, only renders when\n  `invalid` is `true`",
+      "translation": "- **Field.Root**: Koordineli ID'leri ve form durumunu yöneten context provider\n- **Field.Label**: `htmlFor` aracılığıyla alanın kontrolüne otomatik bağlanan erişilebilir\n  `<label>`\n- **Field.Description**: `aria-describedby` aracılığıyla bağlanan yardımcı/ipucu metni\n- **Field.ErrorMessage**: `role=\"alert\"` içeren hata metni; yalnızca `invalid` `true`\n  olduğunda oluşturulur"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "5dc0788503f3": {
+      "source": "### Basic Field with Input {#basic-field-with-input}",
+      "translation": "### Input ile Temel Field {#basic-field-with-input}"
+    },
+    "04fb9bc7ec1d": {
+      "source": "A simple field wrapping a native input with label and description.",
+      "translation": "Yerel bir input'u etiket ve açıklamayla saran basit bir alan."
+    },
+    "79940f4703c7": {
+      "source": "### Invalid State with Error Message {#invalid-state-with-error-message}",
+      "translation": "### Hata Mesajıyla Geçersiz Durum {#invalid-state-with-error-message}"
+    },
+    "c35b18615efa": {
+      "source": "When `invalid` is set, `Field.ErrorMessage` renders and gets announced via\n`role=\"alert\"`.",
+      "translation": "`invalid` ayarlandığında `Field.ErrorMessage` oluşturulur ve `role=\"alert\"` aracılığıyla\nduyurulur."
+    },
+    "4e7b98932065": {
+      "source": "### Disabled Field {#disabled-field}",
+      "translation": "### Devre Dışı Field {#disabled-field}"
+    },
+    "fe0a3222a863": {
+      "source": "Disabled state propagates to all compound children via context.",
+      "translation": "Devre dışı durumu, context aracılığıyla tüm birleşik çocuklara aktarılır."
+    },
+    "ed5195be0579": {
+      "source": "### Polymorphic Rendering with `as` {#polymorphic-rendering-with-as}",
+      "translation": "### `as` ile Polimorfik Oluşturma {#polymorphic-rendering-with-as}"
+    },
+    "c9c5df497f7a": {
+      "source": "Use the `as` prop to change the rendered element on any part.",
+      "translation": "Herhangi bir parçada oluşturulan öğeyi değiştirmek için `as` prop'unu kullanın."
+    },
+    "ec01958ce46a": {
+      "source": "### Render Props {#render-props}",
+      "translation": "### Render Prop'ları {#render-props}"
+    },
+    "cc44c850fff5": {
+      "source": "Use a children function to access field state and conditionally render content.",
+      "translation": "Alan durumuna erişmek ve içeriği koşullu olarak oluşturmak için bir çocuk fonksiyonu kullanın."
+    },
+    "6c56f30335e8": {
+      "source": "### Render Props with Dynamic Styling {#render-props-with-dynamic-styling}",
+      "translation": "### Dinamik Stil ile Render Prop'ları {#render-props-with-dynamic-styling}"
+    },
+    "867cde0d5919": {
+      "source": "Render props let you apply conditional styles based on field state.",
+      "translation": "Render prop'ları, alan durumuna göre koşullu stiller uygulamanıza olanak tanır."
+    },
+    "de2dda0c40b6": {
+      "source": "### Render Props with Custom Badge {#render-props-with-custom-badge}",
+      "translation": "### Özel Rozet ile Render Prop'ları {#render-props-with-custom-badge}"
+    },
+    "7ab7b593a782": {
+      "source": "Use render props to show status badges alongside field state.",
+      "translation": "Alan durumunun yanında durum rozetleri göstermek için render prop'larını kullanın."
+    },
+    "2b47e47114c4": {
+      "source": "### Combined with useFieldContext Hook {#combined-with-usefieldcontext-hook}",
+      "translation": "### useFieldContext Hook'u ile Birlikte {#combined-with-usefieldcontext-hook}"
+    },
+    "f7343b87b7e5": {
+      "source": "For components nested deeper than direct children, use the `useFieldContext`\nhook.",
+      "translation": "Doğrudan çocuklardan daha derinde iç içe geçmiş komponentler için `useFieldContext`\nhook'unu kullanın."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "b9e0a6af4d02": {
+      "source": "### Field / Field.Root {#field--fieldroot}",
+      "translation": "### Field / Field.Root {#field--fieldroot}"
+    },
+    "0c0a90035c59": {
+      "source": "The root context provider that wraps all compound field parts. `Field` and\n`Field.Root` are the same component. Renders a `<div>` by default.",
+      "translation": "Tüm birleşik alan parçalarını saran kök context provider. `Field` ve `Field.Root` aynı\nkomponenttir. Varsayılan olarak bir `<div>` oluşturur."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Prop'lar**"
+    },
+    "8731581eae25": {
+      "source": "| Name        | Type                                                          | Default     | Description                                                            |\n| ----------- | ------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------- |\n| `id?`       | `string`                                                      | `undefined` | Base ID for ARIA relationships. Sub-element IDs are derived from this. |\n| `as?`       | `React.ElementType`                                           | `'div'`     | Polymorphic element type                                               |\n| `ref?`      | `React.Ref<T>`                                                | `undefined` | Ref for the root element                                               |\n| `children`  | `React.ReactNode \\| ((props: FieldRenderProps) => ReactNode)` | -           | Static content or render function receiving field state                |\n| `invalid?`  | `boolean`                                                     | `false`     | Validation state propagated to all compound parts                      |\n| `disabled?` | `boolean`                                                     | `false`     | Disabled state propagated to all compound parts                        |\n| `required?` | `boolean`                                                     | `false`     | Required state propagated to all compound parts                        |\n| `optional?` | `boolean`                                                     | `false`     | Optional state propagated to all compound parts                        |\n| `readOnly?` | `boolean`                                                     | `false`     | Read-only state propagated to all compound parts                       |\n| `...props`  | `React.ComponentProps<T>`                                     | -           | All standard HTML attributes for the root element                      |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | ------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------- |\n| `id?` | `string` | `undefined` | ARIA ilişkileri için temel ID. Alt öğe ID'leri bundan türetilir. |\n| `as?` | `React.ElementType` | `'div'` | Polimorfik öğe türü |\n| `ref?` | `React.Ref<T>` | `undefined` | Kök öğe için ref |\n| `children` | `React.ReactNode \\| ((props: FieldRenderProps) => ReactNode)` | - | Statik içerik veya alan durumunu alan render fonksiyonu |\n| `invalid?` | `boolean` | `false` | Doğrulama durumu; tüm birleşik parçalara aktarılır |\n| `disabled?` | `boolean` | `false` | Devre dışı durumu; tüm birleşik parçalara aktarılır |\n| `required?` | `boolean` | `false` | Zorunlu durumu; tüm birleşik parçalara aktarılır |\n| `optional?` | `boolean` | `false` | İsteğe bağlı durumu; tüm birleşik parçalara aktarılır |\n| `readOnly?` | `boolean` | `false` | Salt okunur durumu; tüm birleşik parçalara aktarılır |\n| `...props` | `React.ComponentProps<T>` | - | Kök öğe için tüm standart HTML nitelikleri |"
+    },
+    "15483c9eede1": {
+      "source": "**FieldRenderProps** (passed to children function)",
+      "translation": "**FieldRenderProps** (çocuk fonksiyonuna geçirilir)"
+    },
+    "3288b9719163": {
+      "source": "| Name       | Type      | Description                         |\n| ---------- | --------- | ----------------------------------- |\n| `invalid`  | `boolean` | Whether the field is in error state |\n| `disabled` | `boolean` | Whether the field is disabled       |\n| `required` | `boolean` | Whether the field is required       |\n| `optional` | `boolean` | Whether the field is optional       |\n| `readOnly` | `boolean` | Whether the field is read-only      |",
+      "translation": "| Ad | Tür | Açıklama |\n| ---------- | --------- | ----------------------------------- |\n| `invalid` | `boolean` | Alanın hata durumunda olup olmadığı |\n| `disabled` | `boolean` | Alanın devre dışı olup olmadığı |\n| `required` | `boolean` | Alanın zorunlu olup olmadığı |\n| `optional` | `boolean` | Alanın isteğe bağlı olup olmadığı |\n| `readOnly` | `boolean` | Alanın salt okunur olup olmadığı |"
+    },
+    "f357f24a7f56": {
+      "source": "**Data Attributes**",
+      "translation": "**Data Nitelikleri**"
+    },
+    "0bd71c16f0b9": {
+      "source": "| Attribute       | Value               | Purpose                    |\n| --------------- | ------------------- | -------------------------- |\n| `data-invalid`  | `\"\"` \\| `undefined` | Indicates validation state |\n| `data-disabled` | `\"\"` \\| `undefined` | Indicates disabled state   |\n| `data-required` | `\"\"` \\| `undefined` | Indicates required state   |\n| `data-optional` | `\"\"` \\| `undefined` | Indicates optional state   |\n| `data-readonly` | `\"\"` \\| `undefined` | Indicates read-only state  |",
+      "translation": "| Nitelik | Değer | Amaç |\n| --------------- | ------------------- | -------------------------- |\n| `data-invalid` | `\"\"` \\| `undefined` | Doğrulama durumunu belirtir |\n| `data-disabled` | `\"\"` \\| `undefined` | Devre dışı durumunu belirtir |\n| `data-required` | `\"\"` \\| `undefined` | Zorunlu durumunu belirtir |\n| `data-optional` | `\"\"` \\| `undefined` | İsteğe bağlı durumunu belirtir |\n| `data-readonly` | `\"\"` \\| `undefined` | Salt okunur durumunu belirtir |"
+    },
+    "cec6f15b9068": {
+      "source": "### Field.Label {#fieldlabel}",
+      "translation": "### Field.Label {#fieldlabel}"
+    },
+    "285c737277bb": {
+      "source": "Accessible label auto-linked to the field's control via `htmlFor`. Renders\n`<label>` by default.",
+      "translation": "`htmlFor` aracılığıyla alanın kontrolüne otomatik bağlanan erişilebilir etiket. Varsayılan\nolarak `<label>` oluşturur."
+    },
+    "2c9c29a72141": {
+      "source": "| Name       | Type                | Default     | Description               |\n| ---------- | ------------------- | ----------- | ------------------------- |\n| `as?`      | `React.ElementType` | `'label'`   | Polymorphic element type  |\n| `children` | `React.ReactNode`   | -           | Label content             |\n| `ref?`     | `React.Ref<T>`      | `undefined` | Ref for the label element |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ---------- | ------------------- | ----------- | ------------------------- |\n| `as?` | `React.ElementType` | `'label'` | Polimorfik öğe türü |\n| `children` | `React.ReactNode` | - | Etiket içeriği |\n| `ref?` | `React.Ref<T>` | `undefined` | Etiket öğesi için ref |"
+    },
+    "856f19c238ee": {
+      "source": "**Auto-set from context:**",
+      "translation": "**Context'ten otomatik ayarlananlar:**"
+    },
+    "54cf3509213a": {
+      "source": "- `id` → `${rootId}-label`\n- `htmlFor` → `${rootId}-field`\n- `disabled`, `required`, `optional`, `readOnly`, `invalid` mirror the root\n  state",
+      "translation": "- `id` → `${rootId}-label`\n- `htmlFor` → `${rootId}-field`\n- `disabled`, `required`, `optional`, `readOnly`, `invalid` kök öğenin durumunu\n  yansıtır"
+    },
+    "09b8b96a52e0": {
+      "source": "### Field.Description {#fielddescription}",
+      "translation": "### Field.Description {#fielddescription}"
+    },
+    "053977796a9e": {
+      "source": "Helper/hint text linked to the control via `aria-describedby`. Renders `<div>`\nby default.",
+      "translation": "`aria-describedby` aracılığıyla kontrole bağlanan yardımcı/ipucu metni. Varsayılan olarak\n`<div>` oluşturur."
+    },
+    "29d4372c4946": {
+      "source": "| Name       | Type                | Default     | Description              |\n| ---------- | ------------------- | ----------- | ------------------------ |\n| `as?`      | `React.ElementType` | `'div'`     | Polymorphic element type |\n| `children` | `React.ReactNode`   | -           | Description content      |\n| `ref?`     | `React.Ref<T>`      | `undefined` | Ref for the element      |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ---------- | ------------------- | ----------- | ------------------------ |\n| `as?` | `React.ElementType` | `'div'` | Polimorfik öğe türü |\n| `children` | `React.ReactNode` | - | Açıklama içeriği |\n| `ref?` | `React.Ref<T>` | `undefined` | Öğe için ref |"
+    },
+    "ce11cdd53a43": {
+      "source": "| Attribute       | Value               | Purpose                   |\n| --------------- | ------------------- | ------------------------- |\n| `data-disabled` | `\"\"` \\| `undefined` | Indicates disabled state  |\n| `data-readonly` | `\"\"` \\| `undefined` | Indicates read-only state |",
+      "translation": "| Nitelik | Değer | Amaç |\n| --------------- | ------------------- | ------------------------- |\n| `data-disabled` | `\"\"` \\| `undefined` | Devre dışı durumunu belirtir |\n| `data-readonly` | `\"\"` \\| `undefined` | Salt okunur durumunu belirtir |"
+    },
+    "f478ccadc83d": {
+      "source": "### Field.ErrorMessage {#fielderrormessage}",
+      "translation": "### Field.ErrorMessage {#fielderrormessage}"
+    },
+    "777feda688ad": {
+      "source": "Error message that only renders when `invalid` is `true`. Uses `role=\"alert\"`\nfor immediate screen reader announcement.",
+      "translation": "Yalnızca `invalid` `true` olduğunda oluşturulan hata mesajı. Ekran okuyucuların anında\nduyurması için `role=\"alert\"` kullanır."
+    },
+    "0945bc1e0916": {
+      "source": "| Name       | Type                | Default     | Description              |\n| ---------- | ------------------- | ----------- | ------------------------ |\n| `as?`      | `React.ElementType` | `'div'`     | Polymorphic element type |\n| `children` | `React.ReactNode`   | -           | Error content            |\n| `ref?`     | `React.Ref<T>`      | `undefined` | Ref for the element      |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ---------- | ------------------- | ----------- | ------------------------ |\n| `as?` | `React.ElementType` | `'div'` | Polimorfik öğe türü |\n| `children` | `React.ReactNode` | - | Hata içeriği |\n| `ref?` | `React.Ref<T>` | `undefined` | Öğe için ref |"
+    },
+    "425f6b295b62": {
+      "source": "| Attribute       | Value               | Purpose                           |\n| --------------- | ------------------- | --------------------------------- |\n| `role`          | `\"alert\"`           | Announces error to screen readers |\n| `data-invalid`  | `\"\"` \\| `undefined` | Indicates validation state        |\n| `data-disabled` | `\"\"` \\| `undefined` | Indicates disabled state          |\n| `data-readonly` | `\"\"` \\| `undefined` | Indicates read-only state         |",
+      "translation": "| Nitelik | Değer | Amaç |\n| --------------- | ------------------- | --------------------------------- |\n| `role` | `\"alert\"` | Hatayı ekran okuyuculara duyurur |\n| `data-invalid` | `\"\"` \\| `undefined` | Doğrulama durumunu belirtir |\n| `data-disabled` | `\"\"` \\| `undefined` | Devre dışı durumunu belirtir |\n| `data-readonly` | `\"\"` \\| `undefined` | Salt okunur durumunu belirtir |"
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "8e46deea2952": {
+      "source": "| Feature              | Implementation                                                 |\n| -------------------- | -------------------------------------------------------------- |\n| Label association    | `Field.Label` auto-sets `htmlFor` matching the field's control |\n| Description linking  | `Field.Description` ID used in `aria-describedby`              |\n| Error announcement   | `Field.ErrorMessage` uses `role=\"alert\"` (assertive live)      |\n| Disabled propagation | Context shares `disabled` to all compound parts                |\n| Required propagation | Context shares `required` to all compound parts                |\n| Data attributes      | Styling hooks via `data-invalid`, `data-disabled`, etc.        |",
+      "translation": "| Özellik | Uygulama |\n| -------------------- | -------------------------------------------------------------- |\n| Etiket ilişkilendirmesi | `Field.Label`, alanın kontrolüyle eşleşen `htmlFor` değerini otomatik ayarlar |\n| Açıklama bağlantısı | `Field.Description` ID'si `aria-describedby` içinde kullanılır |\n| Hata duyurusu | `Field.ErrorMessage`, `role=\"alert\"` kullanır (assertive live) |\n| Devre dışı durumunun aktarılması | Context, `disabled` değerini tüm birleşik parçalarla paylaşır |\n| Zorunlu durumunun aktarılması | Context, `required` değerini tüm birleşik parçalarla paylaşır |\n| Data nitelikleri | `data-invalid`, `data-disabled` vb. aracılığıyla stil kancaları |"
+    }
+  }
+}

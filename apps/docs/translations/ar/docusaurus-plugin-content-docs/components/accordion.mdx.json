@@ -1,0 +1,81 @@
+{
+  "source": "docs/components/accordion.mdx",
+  "segments": {
+    "21191a043a61": {
+      "source": "Accordion",
+      "translation": "Accordion"
+    },
+    "44bad98a555d": {
+      "source": "Organizes related content into collapsible sections so users can scan a page and reveal details as needed.",
+      "translation": "ينظّم المحتوى المترابط في أقسام قابلة للطي ليتمكن المستخدمون من تصفّح الصفحة وإظهار التفاصيل عند الحاجة."
+    },
+    "a5c03b24c027": {
+      "source": "# Accordion {#accordion}",
+      "translation": "# Accordion {#accordion}"
+    },
+    "00db751610b9": {
+      "source": "`Accordion` organizes related content into collapsible sections so users can\nscan dense pages and open the details they need. Keep behavior props on the root\nso Spar owns the open/closed state model.",
+      "translation": "ينظّم `Accordion` المحتوى المترابط في أقسام قابلة للطي ليتمكن المستخدمون من\nتصفّح الصفحات الكثيفة وفتح التفاصيل التي يحتاجونها. أبقِ خصائص (props) السلوك على الجذر\nليتولى Spar نموذج حالة الفتح/الإغلاق."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## النوع {#type}"
+    },
+    "6d3869d14436": {
+      "source": "`type` sets the visual grouping. `grouped` (default) renders each item as its\nown bordered card; `divided` joins the items into a single list separated by\nrules. The prop is set on the root and cascades to every item via `data-type`.",
+      "translation": "تحدد `type` التجميع المرئي. يعرض `grouped` (الافتراضي) كل عنصر\nكبطاقة مستقلة ذات حدود؛ بينما يضم `divided` العناصر في قائمة واحدة تفصل بينها\nخطوط. تُضبط هذه الخاصية على الجذر وتنتقل إلى كل عنصر عبر `data-type`."
+    },
+    "99660f08cfcd": {
+      "source": "## Multiple Panels {#multiple-panels}",
+      "translation": "## لوحات متعددة {#multiple-panels}"
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## الوضع المتحكَّم به {#controlled}"
+    },
+    "61e29b6a588c": {
+      "source": "## Custom Indicator {#custom-indicator}",
+      "translation": "## مؤشر مخصص {#custom-indicator}"
+    },
+    "76115549b469": {
+      "source": "## Disabled Item {#disabled-item}",
+      "translation": "## عنصر معطّل {#disabled-item}"
+    },
+    "a42b869de82f": {
+      "source": "## Without Indicator {#without-indicator}",
+      "translation": "## بدون مؤشر {#without-indicator}"
+    },
+    "3687b1c26602": {
+      "source": "## Force-Mounted Content {#force-mounted-content}",
+      "translation": "## محتوى مُثبَّت قسرًا {#force-mounted-content}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "13a9757345bb": {
+      "source": "- Each `Accordion.Trigger` renders a native `<button>` and exposes\n  `aria-expanded` plus `aria-controls` pointing at its panel.\n- Each `Accordion.Content` is a `role=\"region\"` labelled by the matching trigger\n  via `aria-labelledby`.\n- `Accordion.Header` renders an `h1`–`h6` heading; pick the level that fits the\n  surrounding document outline.\n- Stable trigger / panel ids (`${id}-trigger` / `${id}-content`) derive from the\n  `id` set on `Accordion.Item`; override there if you need deterministic markup.\n  The item element itself does not receive that `id`.",
+      "translation": "- يعرض كل `Accordion.Trigger` عنصر `<button>` أصليًا ويكشف\n  `aria-expanded` إضافةً إلى `aria-controls` الذي يشير إلى لوحته.\n- كل `Accordion.Content` هو `role=\"region\"` تُسمّيه أداة التشغيل المطابقة\n  عبر `aria-labelledby`.\n- يعرض `Accordion.Header` عنوانًا من `h1` إلى `h6`؛ اختر المستوى الذي يناسب\n  بنية المستند المحيط.\n- تُشتق معرّفات أداة التشغيل / اللوحة الثابتة (`${id}-trigger` / `${id}-content`) من\n  `id` المضبوط على `Accordion.Item`؛ تجاوزه هناك إذا كنت بحاجة إلى ترميز حتمي.\n  ولا يتلقى عنصر الـ item نفسه ذلك `id`."
+    },
+    "819c1b483c6f": {
+      "source": "| Key                                 | Behavior                                                                |\n| ----------------------------------- | ----------------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Toggle the focused trigger.                                             |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Move focus to the next / previous trigger (vertical orientation).       |\n| <kbd>→</kbd> / <kbd>←</kbd>         | Move focus to the next / previous trigger (`orientation=\"horizontal\"`). |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | Move focus to the first / last trigger.                                 |",
+      "translation": "| المفتاح | السلوك |\n| ----------------------------------- | ----------------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | تبديل حالة أداة التشغيل التي عليها التركيز. |\n| <kbd>↓</kbd> / <kbd>↑</kbd> | نقل التركيز إلى أداة التشغيل التالية / السابقة (الاتجاه العمودي). |\n| <kbd>→</kbd> / <kbd>←</kbd> | نقل التركيز إلى أداة التشغيل التالية / السابقة (`orientation=\"horizontal\"`). |\n| <kbd>Home</kbd> / <kbd>End</kbd> | نقل التركيز إلى أداة التشغيل الأولى / الأخيرة. |"
+    },
+    "80a3dc8cbbb3": {
+      "source": "Disabled items skip both pointer and keyboard activation and surface\n`data-disabled` on the item root for theme recipes.",
+      "translation": "تتخطى العناصر المعطّلة التفعيل بالمؤشر وبلوحة المفاتيح معًا، وتُظهر\n`data-disabled` على جذر العنصر لوصفات السمات."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

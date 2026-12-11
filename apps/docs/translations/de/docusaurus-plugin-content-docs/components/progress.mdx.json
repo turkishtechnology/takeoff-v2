@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/progress.mdx",
+  "segments": {
+    "1b90271d66cf": {
+      "source": "Progress",
+      "translation": "Progress"
+    },
+    "15465b05473c": {
+      "source": "Shows how far a task has advanced as a linear bar or a circular ring, with color variants and a disabled state.",
+      "translation": "Zeigt als linearer Balken oder kreisförmiger Ring an, wie weit eine Aufgabe fortgeschritten ist, mit Farbvarianten und einem deaktivierten Zustand."
+    },
+    "521f86d20266": {
+      "source": "# Progress {#progress}",
+      "translation": "# Progress {#progress}"
+    },
+    "bdaca0501bd8": {
+      "source": "`Progress` shows how far a task has advanced as a horizontal bar (`'linear'`) or\na ring (`'circular'`). The anatomy is the same for both appearances: the root is\nthe wrapper and accessibility owner, `Progress.Track` is the rail (the linear\nrail bar, or the ring svg drawing the rail circle), `Progress.Indicator` is the\nfilled portion, and `Progress.Value` composes decorative value or status text —\nin flow next to the linear track, centered inside the circular ring.",
+      "translation": "`Progress` zeigt als horizontalen Balken (`'linear'`) oder als\nRing (`'circular'`) an, wie weit eine Aufgabe fortgeschritten ist. Der Aufbau ist bei beiden Erscheinungsbildern gleich: Die Wurzel ist\nder Wrapper und für die Barrierefreiheit zuständig, `Progress.Track` ist die Schiene (der lineare\nSchienenbalken bzw. das Ring-SVG, das den Schienenkreis zeichnet), `Progress.Indicator` ist der\ngefüllte Anteil, und `Progress.Value` setzt dekorativen Wert- oder Statustext zusammen –\nim Fluss neben der linearen Spur, zentriert im kreisförmigen Ring."
+    },
+    "15d2367f05b9": {
+      "source": "Set `indeterminate` while the work's extent is unknown — the indicator loops a\nsweep animation instead of a fill. For standalone loading states with no\nprogress semantics, a [`Spinner`](/docs/components/spinner) is still the right\ncomponent.",
+      "translation": "Setzen Sie `indeterminate`, solange der Umfang der Arbeit unbekannt ist – der Indikator wiederholt dann eine\nWischanimation statt einer Füllung. Für eigenständige Ladezustände ohne\nFortschrittssemantik ist weiterhin ein [`Spinner`](/docs/components/spinner) die richtige\nKomponente."
+    },
+    "ba3e303a0dc3": {
+      "source": "The root carries `role=\"progressbar\"` with the full `aria-valuemin` /\n`aria-valuemax` / `aria-valuenow` surface, so assistive technology announces the\nvalue without extra wiring. Compose it inside a\n[`Field`](/docs/components/input#using-with-field) with `Field.Label` for a\nvisible label — the accessible name and the field's disabled state wire up\nautomatically.",
+      "translation": "Die Wurzel trägt `role=\"progressbar\"` mit dem vollständigen Satz aus `aria-valuemin` /\n`aria-valuemax` / `aria-valuenow`, sodass assistive Technologien den\nWert ohne zusätzliche Verknüpfung ansagen. Setzen Sie sie für ein sichtbares Label in einem\n[`Field`](/docs/components/input#using-with-field) mit `Field.Label` ein – der barrierefreie Name und der deaktivierte Zustand des Felds\nwerden automatisch verknüpft."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varianten {#variants}"
+    },
+    "e30d4684ca7a": {
+      "source": "`variant` recolors the filled portion of the track.",
+      "translation": "`variant` färbt den gefüllten Anteil der Spur um."
+    },
+    "285462841ed5": {
+      "source": "## Circular {#circular}",
+      "translation": "## Kreisförmig {#circular}"
+    },
+    "89034e180779": {
+      "source": "`appearance=\"circular\"` renders `Progress.Track` as the ring svg — it draws the\nrail circle and hosts the arc indicator. `Progress.Value` composes value or\nstatus text centered inside the ring — it is decorative (`aria-hidden`), so keep\nthe accessible name on the root via `aria-label` or a `Field.Label`.",
+      "translation": "`appearance=\"circular\"` rendert `Progress.Track` als Ring-SVG – es zeichnet den\nSchienenkreis und enthält den Bogen-Indikator. `Progress.Value` setzt Wert- oder\nStatustext zentriert im Ring zusammen – er ist dekorativ (`aria-hidden`), daher sollte\nder barrierefreie Name über `aria-label` oder ein `Field.Label` auf der Wurzel bleiben."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "b553c149ee2b": {
+      "source": "`size` scales the linear track height and the composed linear `Progress.Value`\ntypography, plus the circular ring diameter. Circular sizes are `64px`, `96px`,\nand `128px` for `small`, `base`, and `large` — the centered `Progress.Value`\ntypography scales with the ring automatically.",
+      "translation": "`size` skaliert die Höhe der linearen Spur und die Typografie des zusammengesetzten linearen `Progress.Value`\nsowie den Durchmesser des kreisförmigen Rings. Die kreisförmigen Größen sind `64px`, `96px`\nund `128px` für `small`, `base` und `large` – die Typografie des zentrierten `Progress.Value`\nskaliert automatisch mit dem Ring."
+    },
+    "7907c4a47246": {
+      "source": "## Indeterminate {#indeterminate}",
+      "translation": "## Unbestimmt {#indeterminate}"
+    },
+    "34613043019d": {
+      "source": "Set `indeterminate` when the work's extent is unknown — the indicator loops a\nsweep animation, the root drops `aria-valuenow`, and `data-indeterminate` is\nemitted for styling hooks. It takes precedence over `value`.",
+      "translation": "Setzen Sie `indeterminate`, wenn der Umfang der Arbeit unbekannt ist – der Indikator wiederholt eine\nWischanimation, die Wurzel lässt `aria-valuenow` weg, und `data-indeterminate` wird\nals Styling-Hook gesetzt. Es hat Vorrang vor `value`."
+    },
+    "b473f3999658": {
+      "source": "## Disabled {#disabled}",
+      "translation": "## Deaktiviert {#disabled}"
+    },
+    "601a5c92efb8": {
+      "source": "`disabled` mutes the fill and sets `aria-disabled`. Inside a disabled `Field`\nthe state is inherited, so the label and the filled portion gray out together.",
+      "translation": "`disabled` dämpft die Füllung und setzt `aria-disabled`. Innerhalb eines deaktivierten `Field`\nwird der Zustand geerbt, sodass Label und gefüllter Anteil gemeinsam ausgegraut werden."
+    },
+    "b904ad3905b8": {
+      "source": "## Block / Inline {#block--inline}",
+      "translation": "## Block / Inline {#block--inline}"
+    },
+    "0bebf5338cdd": {
+      "source": "Linear progress can be composed as a block pattern with the percentage below the\nbar, or as an inline pattern with the percentage beside the bar. The linear root\nstacks `Progress.Track` and `Progress.Value` with the design's sign gap; for the\ninline pattern flip the root to a row layout with an inline `style` (the\nrecipe's layout styles take precedence over utility classes).",
+      "translation": "Linearer Fortschritt lässt sich als Block-Muster mit dem Prozentwert unter dem\nBalken oder als Inline-Muster mit dem Prozentwert neben dem Balken zusammensetzen. Die lineare Wurzel\nstapelt `Progress.Track` und `Progress.Value` mit dem im Design vorgesehenen Abstand; für das\nInline-Muster stellen Sie die Wurzel mit einem Inline-`style` auf ein Zeilenlayout um (die\nLayout-Stile des Rezepts haben Vorrang vor Utility-Klassen)."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "af1677b23993": {
+      "source": "- The root exposes `role=\"progressbar\"` with `aria-valuemin`, `aria-valuemax`,\n  and the clamped `aria-valuenow`. When indeterminate, `aria-valuenow` is\n  omitted so assistive technology announces a busy progressbar instead of a\n  bogus percentage.\n- Composing inside a `Field` with `Field.Label` wires `aria-labelledby` to the\n  label automatically. Outside a `Field`, pass `aria-label` or\n  `aria-labelledby`; without either, the root falls back to a default\n  `aria-label`.\n- Pass `aria-valuetext` when the raw number reads poorly — e.g.\n  `aria-valuetext=\"3 of 10 steps\"` — and assistive technology announces the\n  formatted text instead of the percentage.\n- The rendered track, indicator, and `Progress.Value` are decorative and hidden\n  from assistive technology — the value is announced through `aria-valuenow`.\n- Motion respects `prefers-reduced-motion`: the determinate fill transition is\n  dropped entirely, and the indeterminate sweep slows down (it still conveys\n  \"working\", the same policy as `Spinner`).",
+      "translation": "- Die Wurzel stellt `role=\"progressbar\"` mit `aria-valuemin`, `aria-valuemax`\n  und dem begrenzten `aria-valuenow` bereit. Im unbestimmten Zustand wird `aria-valuenow`\n  weggelassen, sodass assistive Technologien einen beschäftigten Fortschrittsbalken statt eines\n  falschen Prozentwerts ansagen.\n- Beim Zusammensetzen in einem `Field` mit `Field.Label` wird `aria-labelledby` automatisch mit dem\n  Label verknüpft. Übergeben Sie außerhalb eines `Field` `aria-label` oder\n  `aria-labelledby`; fehlen beide, greift die Wurzel auf ein\n  Standard-`aria-label` zurück.\n- Übergeben Sie `aria-valuetext`, wenn sich die reine Zahl schlecht vorlesen lässt – z. B.\n  `aria-valuetext=\"3 of 10 steps\"` –, dann sagen assistive Technologien den\n  formatierten Text statt des Prozentwerts an.\n- Die gerenderte Spur, der Indikator und `Progress.Value` sind dekorativ und vor\n  assistiven Technologien verborgen – der Wert wird über `aria-valuenow` angesagt.\n- Bewegung berücksichtigt `prefers-reduced-motion`: Der Übergang der bestimmten Füllung entfällt\n  vollständig, und die unbestimmte Wischanimation wird verlangsamt (sie vermittelt weiterhin\n  „in Arbeit“, nach derselben Regel wie bei `Spinner`)."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

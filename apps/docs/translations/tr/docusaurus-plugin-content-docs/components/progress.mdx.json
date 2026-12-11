@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/progress.mdx",
+  "segments": {
+    "1b90271d66cf": {
+      "source": "Progress",
+      "translation": "Progress"
+    },
+    "15465b05473c": {
+      "source": "Shows how far a task has advanced as a linear bar or a circular ring, with color variants and a disabled state.",
+      "translation": "Bir görevin ne kadar ilerlediğini doğrusal bir çubuk veya dairesel bir halka olarak, renk varyantları ve devre dışı durumu ile gösterir."
+    },
+    "521f86d20266": {
+      "source": "# Progress {#progress}",
+      "translation": "# Progress {#progress}"
+    },
+    "bdaca0501bd8": {
+      "source": "`Progress` shows how far a task has advanced as a horizontal bar (`'linear'`) or\na ring (`'circular'`). The anatomy is the same for both appearances: the root is\nthe wrapper and accessibility owner, `Progress.Track` is the rail (the linear\nrail bar, or the ring svg drawing the rail circle), `Progress.Indicator` is the\nfilled portion, and `Progress.Value` composes decorative value or status text —\nin flow next to the linear track, centered inside the circular ring.",
+      "translation": "`Progress`, bir görevin ne kadar ilerlediğini yatay bir çubuk (`'linear'`) veya bir halka\n(`'circular'`) olarak gösterir. Anatomi her iki görünüm için de aynıdır: kök öğe\nsarmalayıcıdır ve erişilebilirlikten sorumludur, `Progress.Track` raydır (doğrusal ray\nçubuğu veya ray dairesini çizen halka svg'si), `Progress.Indicator` dolu kısımdır ve\n`Progress.Value` dekoratif değer veya durum metnini oluşturur — doğrusal izin yanında\nakış içinde, dairesel halkanın içinde ise ortalanmış olarak."
+    },
+    "15d2367f05b9": {
+      "source": "Set `indeterminate` while the work's extent is unknown — the indicator loops a\nsweep animation instead of a fill. For standalone loading states with no\nprogress semantics, a [`Spinner`](/docs/components/spinner) is still the right\ncomponent.",
+      "translation": "İşin kapsamı bilinmediği sürece `indeterminate` ayarlayın — gösterge dolum yerine döngüsel\nbir tarama animasyonu oynatır. İlerleme semantiği olmayan bağımsız yükleme durumları için\ndoğru komponent yine [`Spinner`](/docs/components/spinner)'dır."
+    },
+    "ba3e303a0dc3": {
+      "source": "The root carries `role=\"progressbar\"` with the full `aria-valuemin` /\n`aria-valuemax` / `aria-valuenow` surface, so assistive technology announces the\nvalue without extra wiring. Compose it inside a\n[`Field`](/docs/components/input#using-with-field) with `Field.Label` for a\nvisible label — the accessible name and the field's disabled state wire up\nautomatically.",
+      "translation": "Kök öğe, eksiksiz `aria-valuemin` / `aria-valuemax` / `aria-valuenow` yüzeyiyle\n`role=\"progressbar\"` taşır; bu sayede yardımcı teknolojiler ek bağlantı gerektirmeden değeri\nduyurur. Görünür bir etiket için onu `Field.Label` ile bir\n[`Field`](/docs/components/input#using-with-field) içinde birleştirin — erişilebilir ad ve\nalanın devre dışı durumu otomatik olarak bağlanır."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varyantlar {#variants}"
+    },
+    "e30d4684ca7a": {
+      "source": "`variant` recolors the filled portion of the track.",
+      "translation": "`variant`, izin dolu kısmını yeniden renklendirir."
+    },
+    "285462841ed5": {
+      "source": "## Circular {#circular}",
+      "translation": "## Dairesel {#circular}"
+    },
+    "89034e180779": {
+      "source": "`appearance=\"circular\"` renders `Progress.Track` as the ring svg — it draws the\nrail circle and hosts the arc indicator. `Progress.Value` composes value or\nstatus text centered inside the ring — it is decorative (`aria-hidden`), so keep\nthe accessible name on the root via `aria-label` or a `Field.Label`.",
+      "translation": "`appearance=\"circular\"`, `Progress.Track`'i halka svg'si olarak oluşturur — ray dairesini\nçizer ve yay göstergesini barındırır. `Progress.Value`, halkanın içinde ortalanmış değer\nveya durum metni oluşturur — dekoratiftir (`aria-hidden`), bu nedenle erişilebilir adı\n`aria-label` veya bir `Field.Label` aracılığıyla kök öğede tutun."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "b553c149ee2b": {
+      "source": "`size` scales the linear track height and the composed linear `Progress.Value`\ntypography, plus the circular ring diameter. Circular sizes are `64px`, `96px`,\nand `128px` for `small`, `base`, and `large` — the centered `Progress.Value`\ntypography scales with the ring automatically.",
+      "translation": "`size`, doğrusal izin yüksekliğini ve birleştirilmiş doğrusal `Progress.Value`\ntipografisini, ayrıca dairesel halka çapını ölçekler. Dairesel boyutlar `small`, `base` ve\n`large` için `64px`, `96px` ve `128px`'tir — ortalanmış `Progress.Value` tipografisi\nhalkayla birlikte otomatik olarak ölçeklenir."
+    },
+    "7907c4a47246": {
+      "source": "## Indeterminate {#indeterminate}",
+      "translation": "## Belirsiz {#indeterminate}"
+    },
+    "34613043019d": {
+      "source": "Set `indeterminate` when the work's extent is unknown — the indicator loops a\nsweep animation, the root drops `aria-valuenow`, and `data-indeterminate` is\nemitted for styling hooks. It takes precedence over `value`.",
+      "translation": "İşin kapsamı bilinmediğinde `indeterminate` ayarlayın — gösterge döngüsel bir tarama\nanimasyonu oynatır, kök öğe `aria-valuenow` değerini kaldırır ve stil kancaları için\n`data-indeterminate` eklenir. `value` değerine göre önceliklidir."
+    },
+    "b473f3999658": {
+      "source": "## Disabled {#disabled}",
+      "translation": "## Devre Dışı {#disabled}"
+    },
+    "601a5c92efb8": {
+      "source": "`disabled` mutes the fill and sets `aria-disabled`. Inside a disabled `Field`\nthe state is inherited, so the label and the filled portion gray out together.",
+      "translation": "`disabled`, dolumu soluklaştırır ve `aria-disabled` ayarlar. Devre dışı bir `Field` içinde\nbu durum devralınır; böylece etiket ve dolu kısım birlikte grileşir."
+    },
+    "b904ad3905b8": {
+      "source": "## Block / Inline {#block--inline}",
+      "translation": "## Blok / Satır İçi {#block--inline}"
+    },
+    "0bebf5338cdd": {
+      "source": "Linear progress can be composed as a block pattern with the percentage below the\nbar, or as an inline pattern with the percentage beside the bar. The linear root\nstacks `Progress.Track` and `Progress.Value` with the design's sign gap; for the\ninline pattern flip the root to a row layout with an inline `style` (the\nrecipe's layout styles take precedence over utility classes).",
+      "translation": "Doğrusal ilerleme, yüzde değeri çubuğun altında olan bir blok deseni veya yüzde değeri\nçubuğun yanında olan bir satır içi desen olarak birleştirilebilir. Doğrusal kök öğe,\n`Progress.Track` ve `Progress.Value`'yu tasarımdaki boşlukla alt alta dizer; satır içi\ndesen için kök öğeyi satır içi bir `style` ile satır yerleşimine çevirin (tarifin yerleşim\nstilleri yardımcı sınıflara göre önceliklidir)."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "af1677b23993": {
+      "source": "- The root exposes `role=\"progressbar\"` with `aria-valuemin`, `aria-valuemax`,\n  and the clamped `aria-valuenow`. When indeterminate, `aria-valuenow` is\n  omitted so assistive technology announces a busy progressbar instead of a\n  bogus percentage.\n- Composing inside a `Field` with `Field.Label` wires `aria-labelledby` to the\n  label automatically. Outside a `Field`, pass `aria-label` or\n  `aria-labelledby`; without either, the root falls back to a default\n  `aria-label`.\n- Pass `aria-valuetext` when the raw number reads poorly — e.g.\n  `aria-valuetext=\"3 of 10 steps\"` — and assistive technology announces the\n  formatted text instead of the percentage.\n- The rendered track, indicator, and `Progress.Value` are decorative and hidden\n  from assistive technology — the value is announced through `aria-valuenow`.\n- Motion respects `prefers-reduced-motion`: the determinate fill transition is\n  dropped entirely, and the indeterminate sweep slows down (it still conveys\n  \"working\", the same policy as `Spinner`).",
+      "translation": "- Kök öğe `aria-valuemin`, `aria-valuemax` ve sınırlandırılmış `aria-valuenow` ile\n  `role=\"progressbar\"` sunar. Belirsiz durumdayken `aria-valuenow` atlanır; böylece\n  yardımcı teknolojiler sahte bir yüzde yerine meşgul bir progressbar duyurur.\n- `Field` içinde `Field.Label` ile birleştirmek, `aria-labelledby` değerini otomatik olarak\n  etikete bağlar. `Field` dışında `aria-label` veya `aria-labelledby` geçirin; ikisi de\n  yoksa kök öğe varsayılan bir `aria-label` değerine geri döner.\n- Ham sayı iyi okunmadığında `aria-valuetext` geçirin — örn.\n  `aria-valuetext=\"3 of 10 steps\"` — böylece yardımcı teknolojiler yüzde yerine\n  biçimlendirilmiş metni duyurur.\n- Oluşturulan iz, gösterge ve `Progress.Value` dekoratiftir ve yardımcı teknolojilerden\n  gizlenir — değer `aria-valuenow` aracılığıyla duyurulur.\n- Hareket `prefers-reduced-motion` tercihine uyar: belirli dolum geçişi tamamen kaldırılır,\n  belirsiz tarama ise yavaşlar (yine de \"çalışıyor\" bilgisini iletir; `Spinner` ile aynı\n  ilke)."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

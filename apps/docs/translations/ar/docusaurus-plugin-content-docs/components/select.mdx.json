@@ -1,0 +1,117 @@
+{
+  "source": "docs/components/select.mdx",
+  "segments": {
+    "8598222918d3": {
+      "source": "Select",
+      "translation": "Select"
+    },
+    "9fa112597004": {
+      "source": "Accessible custom select with controlled / uncontrolled state, keyboard typeahead, and grouped options.",
+      "translation": "قائمة اختيار مخصصة قابلة للوصول مع حالة متحكَّم بها / غير متحكَّم بها، وبحث أثناء الكتابة بلوحة المفاتيح، وخيارات مجمّعة."
+    },
+    "0ce38e94efb7": {
+      "source": "# Select {#select}",
+      "translation": "# Select {#select}"
+    },
+    "10974ae3d876": {
+      "source": "`Select` is a fully-keyboard, accessible custom select. State (value, open\nstate, disabled, required) lives on the root; the trigger renders the collapsed\nbutton, and the content portals a positioned dropdown. Wrap `Select` in a\n`Field` to attach a label, helper text, or error message — the field-level state\ncascades into the trigger automatically.",
+      "translation": "`Select` قائمة اختيار مخصصة قابلة للوصول تعمل بالكامل بلوحة المفاتيح. وتوجد الحالة (القيمة، وحالة\nالفتح، والتعطيل، والإلزام) على العنصر الجذر؛ ويعرض المشغّل الزر\nالمطوي، وينقل المحتوى قائمة منسدلة موضوعة عبر portal. غلّف `Select` داخل\n`Field` لإرفاق تسمية أو نص مساعد أو رسالة خطأ؛ إذ تنتقل حالة الحقل\nإلى المشغّل تلقائيًا."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "5a1bebe3b6a7": {
+      "source": "> `Select.Viewport` is optional — short lists can render items directly in\n> `Select.Content`. Wrap the items in a viewport when the list can grow long\n> enough to need a bounded, scrollable area; the panel itself no longer scrolls,\n> so a long list without a viewport will overflow.",
+      "translation": "> `Select.Viewport` اختياري؛ إذ يمكن للقوائم القصيرة عرض العناصر مباشرةً في\n> `Select.Content`. غلّف العناصر داخل منفذ عرض عندما يمكن أن تطول القائمة\n> بما يكفي لتحتاج إلى منطقة محدودة قابلة للتمرير؛ فاللوحة نفسها لم تعد قابلة للتمرير،\n> لذا ستفيض القائمة الطويلة بلا منفذ عرض."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "db7ae5694df9": {
+      "source": "## Using with `Field` {#using-with-field}",
+      "translation": "## الاستخدام مع `Field` {#using-with-field}"
+    },
+    "7a6e0c79dae7": {
+      "source": "`Field` is the generic ARIA wrapper. Setting `invalid`, `disabled`, `required`,\n`optional`, or `readOnly` on `Field` cascades into the nested `Select`, and\n`Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\ntrigger through shared IDs.",
+      "translation": "`Field` هو غلاف ARIA العام. وضبط `invalid` أو `disabled` أو `required` أو\n`optional` أو `readOnly` على `Field` ينتقل إلى `Select` المتداخل، كما\nتُربط `Field.Label` و`Field.Description` و`Field.ErrorMessage`\nبالمشغّل عبر معرّفات مشتركة."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "b86b1cebe26f": {
+      "source": "## Groups, Disabled Item {#groups-disabled-item}",
+      "translation": "## المجموعات والعنصر المعطّل {#groups-disabled-item}"
+    },
+    "d620da5f657e": {
+      "source": "## Scrollable options {#scrollable-options}",
+      "translation": "## خيارات قابلة للتمرير {#scrollable-options}"
+    },
+    "d0579a19a973": {
+      "source": "Wrap the items in `Select.Viewport` to cap a long list and scroll within it. The\nviewport is the sole scroll container — the panel itself no longer scrolls — and\nit renders a slim branded scrollbar. Scrolling also works via wheel, trackpad,\nand keyboard, and typeahead / arrow navigation keep the highlighted option in\nview.",
+      "translation": "غلّف العناصر داخل `Select.Viewport` لتحديد طول القائمة الطويلة والتمرير داخلها. ومنفذ\nالعرض هو حاوية التمرير الوحيدة، إذ لم تعد اللوحة نفسها قابلة للتمرير،\nويعرض شريط تمرير رفيعًا يحمل طابع العلامة التجارية. ويعمل التمرير أيضًا بعجلة الفأرة ولوحة اللمس\nولوحة المفاتيح، ويُبقي البحث أثناء الكتابة / التنقل بالأسهم الخيار المميّز\nظاهرًا."
+    },
+    "5edf04b6d75d": {
+      "source": "## Searching {#searching}",
+      "translation": "## البحث {#searching}"
+    },
+    "230dd7886704": {
+      "source": "Put a `Select.Search` above the viewport to filter a long list. The field takes\nfocus when the list opens; arrows, <kbd>Enter</kbd> and <kbd>Esc</kbd> still\ndrive the list, while characters, <kbd>Space</kbd>, <kbd>Home</kbd> and\n<kbd>End</kbd> edit the text. The search does not filter by itself — render only\nthe items that match its `value`, and a `Select.Empty` when none do. The query\nresets when the list closes, and the trigger keeps showing a selected value even\nwhile the query hides it.",
+      "translation": "ضع `Select.Search` فوق منطقة العرض لتصفية قائمة طويلة. يحصل الحقل على التركيز عند فتح القائمة؛ تواصل الأسهم و<kbd>Enter</kbd> و<kbd>Esc</kbd> التحكم في القائمة، بينما تعدّل الأحرف و<kbd>Space</kbd> و<kbd>Home</kbd> و<kbd>End</kbd> النص. لا يقوم البحث بالتصفية بنفسه، لذا اعرض فقط العناصر التي تطابق قيمته `value`، و`Select.Empty` عندما لا يطابق أي منها. يُعاد ضبط نص البحث عند إغلاق القائمة، ويواصل المشغّل عرض القيمة المحددة حتى عندما يخفيها البحث."
+    },
+    "bf30387dad8b": {
+      "source": "With a search present, `Select.Viewport` becomes the listbox (a listbox may not\nhold a text field), so the items must sit inside one.",
+      "translation": "عند وجود بحث، يصبح `Select.Viewport` هو مربع القائمة (listbox) (إذ لا يجوز لمربع القائمة أن\nيحتوي حقلًا نصيًا)، لذا يجب أن تكون العناصر داخله."
+    },
+    "be4ba985929d": {
+      "source": "## Arrow {#arrow}",
+      "translation": "## السهم {#arrow}"
+    },
+    "dfa861c8bce4": {
+      "source": "Drop `Select.Arrow` inside `Select.Content` — as a sibling of `Select.Viewport`\n— to render a small pointer from the panel toward the trigger. Spar's Floating\nUI middleware positions and rotates it automatically, and its fill matches the\npanel surface. Keep it outside the viewport so the scroll region never clips it.",
+      "translation": "ضع `Select.Arrow` داخل `Select.Content`، بوصفه شقيقًا لـ `Select.Viewport`،\nلعرض مؤشر صغير من اللوحة نحو المشغّل. وتتولى البرمجيات الوسيطة Floating\nUI في Spar تحديد موضعه وتدويره تلقائيًا، وتطابق تعبئته\nسطح اللوحة. أبقه خارج منفذ العرض كي لا تقصه منطقة التمرير أبدًا."
+    },
+    "f3152bb9c287": {
+      "source": "## Indicator {#indicator}",
+      "translation": "## المؤشر {#indicator}"
+    },
+    "4d38434a27f4": {
+      "source": "`Select.Trigger` renders a disclosure chevron at its trailing edge by default —\nit flips direction (and switches to the primary color) with the open state, the\nsame visual language as [`Accordion.Indicator`](/docs/components/accordion).\nPass the `indicator` prop to customize it: a node for a custom static icon, a\nrender function `({ isOpen }) => …` to swap icons by open state, or `false` to\nhide it.",
+      "translation": "يعرض `Select.Trigger` افتراضيًا سهم إفصاح (chevron) عند حافته اللاحقة؛\nفينقلب اتجاهه (ويتحول إلى اللون الأساسي) مع حالة الفتح، وهي\nاللغة البصرية نفسها لـ [`Accordion.Indicator`](/docs/components/accordion).\nمرّر الخاصية `indicator` لتخصيصه: عقدة لأيقونة ثابتة مخصصة، أو\nدالة عرض `({ isOpen }) => …` لتبديل الأيقونات حسب حالة الفتح، أو `false` لإخفائه."
+    },
+    "58c11ae02253": {
+      "source": "For full layout control, drive the trigger's render-prop `children`. A\nrender-function `children` opts the trigger out of its built-in indicator and\nvalue wrapper entirely — you own every node, so place a standalone\n`<Select.Indicator />` wherever you need it. Its `children` accept the same\nnode-or-render-function form, so you can swap the glyph by `isOpen` without\nreaching for a hook.",
+      "translation": "للتحكم الكامل في التخطيط، استخدم خاصية العرض `children` للمشغّل. فدالة\nالعرض المُمرَّرة إلى `children` تُخرج المشغّل كليًا من مؤشره المدمج وغلاف\nالقيمة؛ إذ تملك أنت كل عقدة، لذا ضع\n`<Select.Indicator />` مستقلًا حيثما احتجت إليه. وتقبل `children` الخاصة به الصيغة نفسها\n(عقدة أو دالة عرض)، فيمكنك تبديل الرمز حسب `isOpen` دون\nاللجوء إلى hook."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## الوضع المتحكَّم به {#controlled}"
+    },
+    "bf2c49c763dd": {
+      "source": "## Invalid State {#invalid-state}",
+      "translation": "## الحالة غير الصالحة {#invalid-state}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "7dace92aafdf": {
+      "source": "- `Select.Trigger` renders a button with `role=\"combobox\"`,\n  `aria-haspopup=\"listbox\"`, and `aria-expanded`.\n- `Select.Content` is a `role=\"listbox\"` portalled to `document.body` by default\n  and positioned with Floating UI.\n- The trigger displays the selected item's `label` (or the configured\n  `placeholder`) and exposes that as its accessible name; when nested in a\n  `Field` it also gets `aria-labelledby` pointing at the Field label.",
+      "translation": "- يعرض `Select.Trigger` زرًا مع `role=\"combobox\"` و`aria-haspopup=\"listbox\"` و`aria-expanded`.\n- `Select.Content` عنصر `role=\"listbox\"` يُنقل عبر portal إلى `document.body` افتراضيًا ويُحدَّد موضعه باستخدام Floating UI.\n- يعرض المشغّل `label` العنصر المحدد (أو `placeholder` المضبوط) ويكشفه بوصفه اسمه القابل للوصول؛ وعند تداخله في `Field` يحصل أيضًا على `aria-labelledby` الذي يشير إلى تسمية Field."
+    },
+    "241af2a93524": {
+      "source": "| Key                                 | Behavior                                                     |\n| ----------------------------------- | ------------------------------------------------------------ |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Open the dropdown or select the highlighted item.            |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Open the dropdown / move highlight to next or previous item. |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | Move highlight to the first / last item.                     |\n| <kbd>Esc</kbd>                      | Close the dropdown without changing selection.               |\n| typing characters                   | Typeahead — jumps to the first matching item.                |",
+      "translation": "| المفتاح                                 | السلوك                                                     |\n| ----------------------------------- | ------------------------------------------------------------ |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | فتح القائمة المنسدلة أو تحديد العنصر المميّز.            |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | فتح القائمة المنسدلة / نقل التمييز إلى العنصر التالي أو السابق. |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | نقل التمييز إلى العنصر الأول / الأخير.                     |\n| <kbd>Esc</kbd>                      | إغلاق القائمة المنسدلة دون تغيير التحديد.               |\n| كتابة الأحرف                   | البحث أثناء الكتابة: الانتقال إلى أول عنصر مطابق.                |"
+    },
+    "46e1b4adaef1": {
+      "source": "With a `Select.Search`, the field is the combobox (`aria-controls` the viewport,\nwhich is the listbox, and `aria-activedescendant` the highlighted option):\ntyping edits the query instead of running typeahead, and <kbd>Space</kbd>,\n<kbd>Home</kbd> and <kbd>End</kbd> stay in the field.",
+      "translation": "عند وجود `Select.Search` يكون الحقل هو الـ combobox (يشير `aria-controls` إلى منطقة العرض، وهي الـ listbox، ويشير `aria-activedescendant` إلى الخيار المميَّز): تعدّل الكتابة نص البحث بدلًا من تشغيل البحث أثناء الكتابة (typeahead)، وتبقى <kbd>Space</kbd> و<kbd>Home</kbd> و<kbd>End</kbd> داخل الحقل."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

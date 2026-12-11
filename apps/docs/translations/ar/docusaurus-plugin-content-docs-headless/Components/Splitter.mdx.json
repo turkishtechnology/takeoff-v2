@@ -1,0 +1,157 @@
+{
+  "source": "headless/Components/Splitter.mdx",
+  "segments": {
+    "3c9a6d76f1ce": {
+      "source": "Splitter",
+      "translation": "Splitter"
+    },
+    "7a27166fb974": {
+      "source": "Headless resizable panels — window splitter separators with pointer and keyboard resizing, min / max sizes and collapsible panels.",
+      "translation": "لوحات قابلة لتغيير الحجم غير مرتبطة بالواجهة (headless) — فواصل نوافذ (window splitter) مع تغيير الحجم بالمؤشر ولوحة المفاتيح، وأحجام دنيا / قصوى، ولوحات قابلة للطي."
+    },
+    "07326e777822": {
+      "source": "# Splitter {#splitter}",
+      "translation": "# Splitter {#splitter}"
+    },
+    "b23055348fb8": {
+      "source": "Panels side by side or stacked, with a handle between each pair. `Splitter` owns\nthe sizes (percentages summing to 100) and lays the panels out as a flex row or\ncolumn; `Splitter.Handle` is the region between two panels, `Splitter.Separator`\nthe focusable `role=\"separator\"` inside it, and `Splitter.CollapseTrigger` a\nbutton that collapses or expands the panel beside it. The look of the line, its\nhit area and the buttons are yours.",
+      "translation": "لوحات متجاورة أو مكدّسة، مع مقبض بين كل زوج منها. يتولى `Splitter` الأحجام (نسب مئوية مجموعها 100) ويرتّب اللوحات كصف أو عمود flex؛ و`Splitter.Handle` هو المنطقة بين لوحتين، و`Splitter.Separator` هو عنصر `role=\"separator\"` القابل للتركيز داخلها، و`Splitter.CollapseTrigger` زر يطوي اللوحة المجاورة له أو يوسّعها. أما مظهر الخط ومنطقة النقر والأزرار فهي من مسؤوليتك."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض حي {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "cfe68932a0e4": {
+      "source": "- ✅ WAI-ARIA window splitter: `role=\"separator\"` with `aria-valuenow`,\n  `aria-valuemin`, `aria-valuemax`, `aria-controls` and `aria-orientation`\n- ✅ Pointer dragging with pointer capture; arrow keys, Home and End\n- ✅ Per-panel `minSize` / `maxSize`; a handle moves only its two panels\n- ✅ Collapsible panels that restore their previous size\n- ✅ Controlled or uncontrolled sizes\n- ✅ Right-to-left aware arrow keys\n- ✅ Polymorphic parts (`as`)",
+      "translation": "- ✅ فاصل نوافذ وفق WAI-ARIA: `role=\"separator\"` مع `aria-valuenow` و`aria-valuemin` و`aria-valuemax` و`aria-controls` و`aria-orientation`\n- ✅ السحب بالمؤشر مع التقاط المؤشر؛ ومفاتيح الأسهم وHome وEnd\n- ✅ `minSize` / `maxSize` لكل لوحة؛ ولا يحرّك المقبض سوى لوحتيه\n- ✅ لوحات قابلة للطي تستعيد حجمها السابق\n- ✅ أحجام متحكَّم بها أو غير متحكَّم بها\n- ✅ مفاتيح أسهم تراعي الاتجاه من اليمين إلى اليسار (RTL)\n- ✅ أجزاء متعددة الأشكال (`as`)"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "338b2ec75145": {
+      "source": "The collapse triggers are siblings of the separator: a separator's children are\npresentational.",
+      "translation": "مشغّلات الطي عناصر شقيقة للفاصل: فالعناصر الأبناء للفاصل عرضية فقط (presentational)."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## أمثلة برمجية {#code-examples}"
+    },
+    "e4c519b00305": {
+      "source": "### Controlled {#controlled}",
+      "translation": "### الوضع المتحكَّم به {#controlled}"
+    },
+    "65c0a3b6d51f": {
+      "source": "### Collapse buttons {#collapse-buttons}",
+      "translation": "### أزرار الطي {#collapse-buttons}"
+    },
+    "0b2ff55e2134": {
+      "source": "`Splitter.CollapseTrigger` renders only while its action is available, and its\nchildren may be a function of `{ action }` (`'collapse'` or `'expand'`):",
+      "translation": "لا يُعرض `Splitter.CollapseTrigger` إلا ما دام إجراؤه متاحًا، ويمكن أن تكون عناصره الأبناء دالة في `{ action }` (`'collapse'` أو `'expand'`):"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    },
+    "afa8cbe73ee5": {
+      "source": "### Splitter / Splitter.Root {#splitter--splitterroot}",
+      "translation": "### Splitter / Splitter.Root {#splitter--splitterroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### الخصائص (Props) {#props}"
+    },
+    "80af5764e799": {
+      "source": "| Name            | Type                         | Default        | Description                                 |\n| --------------- | ---------------------------- | -------------- | ------------------------------------------- |\n| `as?`           | `React.ElementType`          | `'div'`        | Element type to render                      |\n| `orientation?`  | `'horizontal' \\| 'vertical'` | `'horizontal'` | `horizontal` places the panels side by side |\n| `sizes?`        | `number[]`                   | `undefined`    | Controlled sizes, one percentage per panel  |\n| `defaultSizes?` | `number[]`                   | equal shares   | Initial sizes for uncontrolled usage        |\n| `disabled?`     | `boolean`                    | `false`        | Disables every handle                       |\n| `children?`     | `ReactNode`                  | —              | Panels and handles                          |",
+      "translation": "| الاسم            | النوع                         | القيمة الافتراضية        | الوصف                                 |\n| --------------- | ---------------------------- | -------------- | ------------------------------------------- |\n| `as?`           | `React.ElementType`          | `'div'`        | نوع العنصر المراد عرضه                      |\n| `orientation?`  | `'horizontal' \\| 'vertical'` | `'horizontal'` | تضع `horizontal` اللوحات جنبًا إلى جنب |\n| `sizes?`        | `number[]`                   | `undefined`    | الأحجام المتحكَّم بها، نسبة مئوية واحدة لكل لوحة  |\n| `defaultSizes?` | `number[]`                   | حصص متساوية   | الأحجام الأولية للاستخدام غير المتحكَّم به        |\n| `disabled?`     | `boolean`                    | `false`        | يعطّل كل المقابض                       |\n| `children?`     | `ReactNode`                  | —              | اللوحات والمقابض                          |"
+    },
+    "e316b7171d06": {
+      "source": "A sizes list without exactly one finite, non-negative entry per panel is\nignored, and the panels share the space equally.",
+      "translation": "تُتجاهل قائمة الأحجام التي لا تحتوي على إدخال واحد بالضبط، محدود وغير سالب، لكل لوحة، وتتقاسم اللوحات المساحة بالتساوي."
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### الأحداث {#events}"
+    },
+    "db9a815262af": {
+      "source": "| Name             | Parameters        | Description            | When Triggered                                 |\n| ---------------- | ----------------- | ---------------------- | ---------------------------------------------- |\n| `onSizesChange?` | `sizes: number[]` | Reports the next sizes | Each drag move, key press or collapse / expand |",
+      "translation": "| الاسم             | المعاملات        | الوصف            | وقت الإطلاق                                 |\n| ---------------- | ----------------- | ---------------------- | ---------------------------------------------- |\n| `onSizesChange?` | `sizes: number[]` | يُبلغ عن الأحجام التالية | كل حركة سحب أو ضغطة مفتاح أو طي / توسيع |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### سمات HTML {#html-attributes}"
+    },
+    "e3f75d841668": {
+      "source": "| Attribute          | Value                    | Purpose                  |\n| ------------------ | ------------------------ | ------------------------ |\n| `data-orientation` | `horizontal \\| vertical` | Layout direction         |\n| `data-disabled`    | present when `disabled`  | Every handle is disabled |",
+      "translation": "| السمة          | القيمة                    | الغرض                  |\n| ------------------ | ------------------------ | ------------------------ |\n| `data-orientation` | `horizontal \\| vertical` | اتجاه التخطيط         |\n| `data-disabled`    | موجودة عند `disabled`  | كل المقابض معطّلة |"
+    },
+    "ab28c4343059": {
+      "source": "### Splitter.Panel {#splitterpanel}",
+      "translation": "### Splitter.Panel {#splitterpanel}"
+    },
+    "38b065f35cfa": {
+      "source": "| Name           | Type                | Default   | Description                                      |\n| -------------- | ------------------- | --------- | ------------------------------------------------ |\n| `as?`          | `React.ElementType` | `'div'`   | Element type to render                           |\n| `id?`          | `string`            | generated | Target of the previous handle's `aria-controls`  |\n| `minSize?`     | `number`            | `0`       | Smallest size in percent                         |\n| `maxSize?`     | `number`            | `100`     | Largest size in percent                          |\n| `collapsible?` | `boolean`           | `false`   | Lets the panel collapse to 0 below its `minSize` |",
+      "translation": "| الاسم           | النوع                | القيمة الافتراضية   | الوصف                                      |\n| -------------- | ------------------- | --------- | ------------------------------------------------ |\n| `as?`          | `React.ElementType` | `'div'`   | نوع العنصر المراد عرضه                           |\n| `id?`          | `string`            | مُولَّد | هدف `aria-controls` الخاصة بالمقبض السابق  |\n| `minSize?`     | `number`            | `0`       | أصغر حجم بالنسبة المئوية                         |\n| `maxSize?`     | `number`            | `100`     | أكبر حجم بالنسبة المئوية                          |\n| `collapsible?` | `boolean`           | `false`   | يتيح للوحة الانطواء إلى 0 تحت `minSize` الخاصة بها |"
+    },
+    "2a2a2e221ad0": {
+      "source": "The size is applied as an inline `flex: <size> 1 0px`. Emits `data-collapsed`\nwhile a collapsible panel is at 0.",
+      "translation": "يُطبَّق الحجم بوصفه `flex: <size> 1 0px` مضمّنًا. ويُصدر `data-collapsed` ما دامت اللوحة القابلة للطي عند 0."
+    },
+    "c25cf416b1ad": {
+      "source": "### Splitter.Handle {#splitterhandle}",
+      "translation": "### Splitter.Handle {#splitterhandle}"
+    },
+    "02a14e0d30bb": {
+      "source": "| Name        | Type      | Default | Description                           |\n| ----------- | --------- | ------- | ------------------------------------- |\n| `disabled?` | `boolean` | `false` | Keeps the two panels next to it fixed |",
+      "translation": "| الاسم        | النوع      | القيمة الافتراضية | الوصف                           |\n| ----------- | --------- | ------- | ------------------------------------- |\n| `disabled?` | `boolean` | `false` | يُبقي اللوحتين المجاورتين له ثابتتين |"
+    },
+    "8864128a8f33": {
+      "source": "Emits `data-orientation`, `data-dragging` while dragged and `data-disabled`.",
+      "translation": "يُصدر `data-orientation`، و`data-dragging` أثناء السحب، و`data-disabled`."
+    },
+    "a6f253188df3": {
+      "source": "### Splitter.Separator {#splitterseparator}",
+      "translation": "### Splitter.Separator {#splitterseparator}"
+    },
+    "38593b8d4c2f": {
+      "source": "The focusable `role=\"separator\"`; name it with `aria-label`. A consumer\n`onKeyDown` / `onPointerDown` runs first; `event.preventDefault()` in it skips\nthe resize.",
+      "translation": "عنصر `role=\"separator\"` القابل للتركيز؛ سمّه عبر `aria-label`. يُنفَّذ `onKeyDown` / `onPointerDown` الخاص بالمستخدم أولًا؛ ويؤدي استدعاء `event.preventDefault()` فيه إلى تخطي تغيير الحجم."
+    },
+    "a23add2e5c84": {
+      "source": "| Attribute          | Value                    | Purpose                                    |\n| ------------------ | ------------------------ | ------------------------------------------ |\n| `aria-valuenow`    | previous panel's size    | Current position, rounded                  |\n| `aria-valuemin`    | number                   | Lowest reachable size (0 when collapsible) |\n| `aria-valuemax`    | number                   | Highest reachable size                     |\n| `aria-controls`    | previous panel id        | The panel it resizes                       |\n| `aria-orientation` | `vertical \\| horizontal` | The line's direction                       |\n| `aria-disabled`    | `true`                   | Set while disabled (then `tabIndex` is -1) |",
+      "translation": "| السمة          | القيمة                    | الغرض                                    |\n| ------------------ | ------------------------ | ------------------------------------------ |\n| `aria-valuenow`    | حجم اللوحة السابقة    | الموضع الحالي، مقرّبًا                  |\n| `aria-valuemin`    | رقم                   | أدنى حجم يمكن الوصول إليه (0 عندما تكون قابلة للطي) |\n| `aria-valuemax`    | رقم                   | أعلى حجم يمكن الوصول إليه                     |\n| `aria-controls`    | معرّف اللوحة السابقة        | اللوحة التي يغيّر حجمها                       |\n| `aria-orientation` | `vertical \\| horizontal` | اتجاه الخط                       |\n| `aria-disabled`    | `true`                   | تُعيَّن أثناء التعطيل (وعندها تكون `tabIndex` مساوية لـ -1) |"
+    },
+    "2d39d426b0fd": {
+      "source": "### Splitter.CollapseTrigger {#splittercollapsetrigger}",
+      "translation": "### Splitter.CollapseTrigger {#splittercollapsetrigger}"
+    },
+    "3d3e280e6971": {
+      "source": "A Spar `Button` kept out of the tab order. Renders nothing while its action is\nunavailable.",
+      "translation": "عنصر `Button` من Spar مُبقى خارج ترتيب التنقل. لا يعرض شيئًا ما دام إجراؤه غير متاح."
+    },
+    "6d77df97bc86": {
+      "source": "| Name        | Type                                     | Default | Description                                           |\n| ----------- | ---------------------------------------- | ------- | ----------------------------------------------------- |\n| `direction` | `'start' \\| 'end'`                       | —       | `start` acts on the previous panel, `end` on the next |\n| `children?` | `ReactNode \\| ({ action }) => ReactNode` | —       | Content, or a function of the current action          |",
+      "translation": "| الاسم        | النوع                                     | القيمة الافتراضية | الوصف                                           |\n| ----------- | ---------------------------------------- | ------- | ----------------------------------------------------- |\n| `direction` | `'start' \\| 'end'`                       | —       | تعمل `start` على اللوحة السابقة، و`end` على التالية |\n| `children?` | `ReactNode \\| ({ action }) => ReactNode` | —       | المحتوى، أو دالة في الإجراء الحالي          |"
+    },
+    "2eed93e64e64": {
+      "source": "Emits `data-direction` and `data-action` (`collapse` \\| `expand`). A consumer\n`onClick` runs first; `event.preventDefault()` in it skips the action.",
+      "translation": "يُصدر `data-direction` و`data-action` (`collapse` \\| `expand`). يُنفَّذ `onClick` الخاص بالمستخدم أولًا؛ ويؤدي استدعاء `event.preventDefault()` فيه إلى تخطي الإجراء."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## تفاعلات لوحة المفاتيح {#keyboard-interactions}"
+    },
+    "78c9c6d56928": {
+      "source": "| Key                                       | Action                                                   |\n| ----------------------------------------- | -------------------------------------------------------- |\n| `ArrowLeft` / `ArrowRight` (side by side) | Moves the handle 10%; flipped in right-to-left layouts   |\n| `ArrowUp` / `ArrowDown` (stacked)         | Moves the handle 10%                                     |\n| `Home` / `End`                            | Moves it to its minimum / maximum, collapsing if allowed |\n| `Enter`                                   | Collapses or restores the collapsible panel beside it    |",
+      "translation": "| المفتاح                                       | الإجراء                                                   |\n| ----------------------------------------- | -------------------------------------------------------- |\n| `ArrowLeft` / `ArrowRight` (جنبًا إلى جنب) | يحرّك المقبض بنسبة 10%؛ ويُعكس في التخطيطات من اليمين إلى اليسار   |\n| `ArrowUp` / `ArrowDown` (مكدّسة)         | يحرّك المقبض بنسبة 10%                                     |\n| `Home` / `End`                            | ينقله إلى حده الأدنى / الأقصى، مع الطي إذا كان مسموحًا |\n| `Enter`                                   | يطوي اللوحة القابلة للطي المجاورة له أو يستعيدها    |"
+    }
+  }
+}

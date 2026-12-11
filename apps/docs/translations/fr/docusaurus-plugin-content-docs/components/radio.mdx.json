@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/radio.mdx",
+  "segments": {
+    "b11bf19e3f65": {
+      "source": "Radio",
+      "translation": "Radio"
+    },
+    "9564f868a565": {
+      "source": "Lets users choose a single option from a small, mutually exclusive set — ideal for fare classes, seat preferences, and other one-of-many decisions.",
+      "translation": "Permet de choisir une seule option parmi un petit ensemble mutuellement exclusif — idéal pour les classes tarifaires, les préférences de siège et autres choix uniques."
+    },
+    "11c6bacf6bbd": {
+      "source": "# Radio {#radio}",
+      "translation": "# Radio {#radio}"
+    },
+    "6addb352fc21": {
+      "source": "`Radio` lets users pick a single option from a small, mutually exclusive set.\nThe root owns the group state (`value`, `defaultValue`, `onChange`) and cascades\nvisual props (`size`, `position`, `invalid`) to every item.",
+      "translation": "`Radio` permet de choisir une seule option parmi un petit ensemble mutuellement exclusif.\nLa racine gère l'état du groupe (`value`, `defaultValue`, `onChange`) et répercute\nles props visuelles (`size`, `position`, `invalid`) sur chaque élément."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Tailles {#sizes}"
+    },
+    "155843eada05": {
+      "source": "## Layout {#layout}",
+      "translation": "## Disposition {#layout}"
+    },
+    "b18cd12af89a": {
+      "source": "Switch the group to `orientation=\"horizontal\"` for inline choices, opt into\n`spread` to stretch items along the axis, or flip the indicator to the trailing\nedge with `position=\"right\"`. Per-item `position` overrides the group default.",
+      "translation": "Passez le groupe en `orientation=\"horizontal\"` pour des choix en ligne, activez\n`spread` pour étirer les éléments le long de l'axe, ou placez l'indicateur sur le bord\nde fin avec `position=\"right\"`. La `position` définie sur un élément remplace celle du groupe."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Mode contrôlé {#controlled}"
+    },
+    "76115549b469": {
+      "source": "## Disabled Item {#disabled-item}",
+      "translation": "## Élément désactivé {#disabled-item}"
+    },
+    "290938a69d2f": {
+      "source": "## Invalid {#invalid}",
+      "translation": "## Invalide {#invalid}"
+    },
+    "dc3b99544a64": {
+      "source": "## Item Render-Prop {#item-render-prop}",
+      "translation": "## Render prop des éléments {#item-render-prop}"
+    },
+    "610c4b4afbdb": {
+      "source": "`Radio.Item` accepts a function child that receives the per-item state from Spar\n(`isChecked`, `disabled`, `isFocused`, `select`), so each item can react to its\nown selection without reading context manually.",
+      "translation": "`Radio.Item` accepte un enfant sous forme de fonction qui reçoit l'état de l'élément depuis Spar\n(`isChecked`, `disabled`, `isFocused`, `select`) ; chaque élément peut ainsi réagir à sa\npropre sélection sans lire le contexte manuellement."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Accessibilité et clavier {#accessibility--keyboard}"
+    },
+    "8c1cafda4ed5": {
+      "source": "- The root renders `role=\"radiogroup\"`; each `Radio.Item` is a\n  `<span role=\"radio\">` wrapping a visually hidden `<input type=\"radio\">` so the\n  group participates in native form submission. (`<label>` allows no ARIA role,\n  so it is not the default — pass `as` for another element if you need one.)\n- Provide a group label via `aria-label` or `aria-labelledby`. `Radio.Label`\n  labels the individual item — compose helper text or richer markup directly\n  inside it.\n- `Radio.Indicator` is decorative (`aria-hidden`); the checked state is surfaced\n  to assistive tech via `aria-checked` on the item.",
+      "translation": "- La racine rend `role=\"radiogroup\"` ; chaque `Radio.Item` est un\n  `<span role=\"radio\">` qui enveloppe un `<input type=\"radio\">` visuellement masqué, afin que le\n  groupe participe à la soumission native du formulaire. (`<label>` n'admet aucun rôle ARIA ;\n  ce n'est donc pas l'élément par défaut — passez `as` pour un autre élément si besoin.)\n- Fournissez un libellé de groupe via `aria-label` ou `aria-labelledby`. `Radio.Label`\n  étiquette l'élément individuel — composez un texte d'aide ou un balisage plus riche directement\n  à l'intérieur.\n- `Radio.Indicator` est décoratif (`aria-hidden`) ; l'état coché est exposé\n  aux technologies d'assistance via `aria-checked` sur l'élément."
+    },
+    "d5dd36145477": {
+      "source": "| Key                                 | Behavior                                                             |\n| ----------------------------------- | -------------------------------------------------------------------- |\n| <kbd>Tab</kbd>                      | Move focus into the group (lands on the checked item, or the first). |\n| <kbd>↓</kbd> / <kbd>→</kbd>         | Move focus to the next item and select it.                           |\n| <kbd>↑</kbd> / <kbd>←</kbd>         | Move focus to the previous item and select it.                       |\n| <kbd>Space</kbd> / <kbd>Enter</kbd> | Select the focused item.                                             |",
+      "translation": "| Touche                              | Comportement                                                                       |\n| ----------------------------------- | ---------------------------------------------------------------------------------- |\n| <kbd>Tab</kbd>                      | Déplace le focus dans le groupe (sur l'élément coché, ou sinon le premier).        |\n| <kbd>↓</kbd> / <kbd>→</kbd>         | Déplace le focus vers l'élément suivant et le sélectionne.                         |\n| <kbd>↑</kbd> / <kbd>←</kbd>         | Déplace le focus vers l'élément précédent et le sélectionne.                       |\n| <kbd>Space</kbd> / <kbd>Enter</kbd> | Sélectionne l'élément ayant le focus.                                              |"
+    },
+    "125a204d6322": {
+      "source": "Disabled items skip both pointer and keyboard activation, and the first enabled\nitem becomes the tab stop when the checked one is disabled. Set `selectOnFocus`\nto `false` if you want focus and selection to decouple, and `autoFocus` to move\nfocus into the group on mount. A `readOnly` group still moves focus with the\nkeyboard but never changes its value.",
+      "translation": "Les éléments désactivés ignorent l'activation au pointeur comme au clavier, et le premier élément activé\ndevient l'arrêt de tabulation lorsque l'élément coché est désactivé. Définissez `selectOnFocus`\nsur `false` si vous voulez dissocier focus et sélection, et `autoFocus` pour déplacer\nle focus dans le groupe au montage. Un groupe `readOnly` déplace toujours le focus au\nclavier, mais ne change jamais sa valeur."
+    },
+    "16ca1ff1637b": {
+      "source": ":::info Consumer event handlers are composed with Spar's",
+      "translation": ":::info Les gestionnaires d'événements du consommateur sont composés avec ceux de Spar"
+    },
+    "d63c5d9297d7": {
+      "source": "A consumer `onKeyDown` / `onFocus` / `onBlur` on `Radio`, and `onClick` /\n`onKeyDown` / `onFocus` on `Radio.Item`, run _before_ the built-in handler and\ndo not replace it. Call `event.preventDefault()` inside your handler to veto the\nbuilt-in navigation or selection for that event.",
+      "translation": "Un `onKeyDown` / `onFocus` / `onBlur` du consommateur sur `Radio`, et `onClick` /\n`onKeyDown` / `onFocus` sur `Radio.Item`, s'exécutent _avant_ le gestionnaire intégré et\nne le remplacent pas. Appelez `event.preventDefault()` dans votre gestionnaire pour bloquer\nla navigation ou la sélection intégrée pour cet événement."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

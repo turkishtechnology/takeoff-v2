@@ -1,0 +1,69 @@
+{
+  "source": "docs/components/skeleton.mdx",
+  "segments": {
+    "4337ef337ecb": {
+      "source": "Skeleton",
+      "translation": "Skeleton"
+    },
+    "f191646c49e3": {
+      "source": "A decorative loading placeholder that reserves layout while content is being fetched. Supports rectangular and circular shapes with optional shimmer.",
+      "translation": "Ein dekorativer Lade-Platzhalter, der das Layout reserviert, während Inhalte geladen werden. Unterstützt rechteckige und kreisförmige Formen mit optionalem Schimmer-Effekt."
+    },
+    "59c7c2b11716": {
+      "source": "# Skeleton {#skeleton}",
+      "translation": "# Skeleton {#skeleton}"
+    },
+    "d7ce8b172ebd": {
+      "source": "`Skeleton` renders a visual placeholder for content that is still loading. Use\nit when the final layout is known enough to reserve space and avoid a jumpy\ntransition when data arrives.",
+      "translation": "`Skeleton` rendert einen visuellen Platzhalter für Inhalte, die noch geladen werden. Verwenden Sie\nihn, wenn das endgültige Layout gut genug bekannt ist, um Platz zu reservieren und einen sprunghaften\nÜbergang beim Eintreffen der Daten zu vermeiden."
+    },
+    "8e4c1f429f05": {
+      "source": "The component is decorative by default and renders `aria-hidden=\"true\"`. Pair it\nwith surrounding loading text, a region state, or another status component when\nthe loading state needs to be announced.",
+      "translation": "Die Komponente ist standardmäßig dekorativ und rendert `aria-hidden=\"true\"`. Kombinieren Sie sie\nmit umgebendem Ladetext, einem Bereichszustand oder einer anderen Statuskomponente, wenn\nder Ladezustand angesagt werden muss."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "02b30712c287": {
+      "source": "## Shapes {#shapes}",
+      "translation": "## Formen {#shapes}"
+    },
+    "f5af26092fcd": {
+      "source": "`shape=\"rectangle\"` renders a rounded bar. `shape=\"circle\"` turns the root into\na full-radius disc whose diameter follows `height`.",
+      "translation": "`shape=\"rectangle\"` rendert einen abgerundeten Balken. `shape=\"circle\"` macht den Root zu\neiner vollständig gerundeten Scheibe, deren Durchmesser `height` folgt."
+    },
+    "ab23c92c094b": {
+      "source": "## Sizing {#sizing}",
+      "translation": "## Größe {#sizing}"
+    },
+    "733b5e9d31e7": {
+      "source": "`width` and `height` accept numbers in pixels or any CSS length string. Omitting\n`width` lets the placeholder fill its container.",
+      "translation": "`width` und `height` akzeptieren Zahlen in Pixeln oder einen beliebigen CSS-Längenstring. Ohne\n`width` füllt der Platzhalter seinen Container aus."
+    },
+    "69a1fe35b719": {
+      "source": "## Animation {#animation}",
+      "translation": "## Animation {#animation}"
+    },
+    "a73d405abfb9": {
+      "source": "Use `animation=\"none\"` for static placeholders, especially inside surfaces where\nmotion would distract from other loading or status indicators.",
+      "translation": "Verwenden Sie `animation=\"none\"` für statische Platzhalter, besonders auf Flächen, auf denen\nBewegung von anderen Lade- oder Statusanzeigen ablenken würde."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "02981753e68d": {
+      "source": "- `Skeleton` is hidden from assistive technology by default because it does not\n  carry meaningful content on its own.\n- Announce loading through nearby copy, a labeled region with `aria-busy`, or a\n  [`Spinner`](/docs/components/spinner) when users need active status feedback.\n- Avoid replacing labels, headings, or controls with focusable placeholders.\n  Render the real interactive element only when it is ready.",
+      "translation": "- `Skeleton` ist standardmäßig vor assistiven Technologien verborgen, da es für sich allein\n  keinen bedeutungstragenden Inhalt hat.\n- Kündigen Sie das Laden über nahestehenden Text, eine beschriftete Region mit `aria-busy` oder einen\n  [`Spinner`](/docs/components/spinner) an, wenn Benutzer eine aktive Statusrückmeldung benötigen.\n- Ersetzen Sie Beschriftungen, Überschriften oder Steuerelemente nicht durch fokussierbare Platzhalter.\n  Rendern Sie das echte interaktive Element erst, wenn es bereit ist."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

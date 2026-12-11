@@ -1,0 +1,61 @@
+{
+  "source": "docs/components/divider.mdx",
+  "segments": {
+    "912fc14508ef": {
+      "source": "Divider",
+      "translation": "Divider"
+    },
+    "f554d59da460": {
+      "source": "A separator between content sections. Supports horizontal and vertical orientation, line styles, and an optional aligned label.",
+      "translation": "Eine Trennlinie zwischen Inhaltsabschnitten. Unterstützt horizontale und vertikale Ausrichtung, Linienstile und ein optionales ausgerichtetes Label."
+    },
+    "caa35fea3871": {
+      "source": "# Divider {#divider}",
+      "translation": "# Divider {#divider}"
+    },
+    "5aeaa699dfd3": {
+      "source": "`Divider` separates sections of content or groups of items. It is a standalone\ncomponent (no upstream Spar primitive) that renders a semantic\n`role=\"separator\"` by default and draws its line entirely in CSS, so optional\nlabel content can sit anywhere along the line.",
+      "translation": "`Divider` trennt Inhaltsabschnitte oder Gruppen von Items. Sie ist eine eigenständige\nKomponente (ohne zugrunde liegendes Spar-Primitive), die standardmäßig ein semantisches\n`role=\"separator\"` rendert und ihre Linie vollständig in CSS zeichnet, sodass optionaler\nLabel-Inhalt an beliebiger Stelle entlang der Linie stehen kann."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Ausrichtung {#orientation}"
+    },
+    "bd175607248d": {
+      "source": "Vertical dividers stretch to the height of their flex container.",
+      "translation": "Vertikale Divider dehnen sich auf die Höhe ihres Flex-Containers aus."
+    },
+    "ff01baf861b3": {
+      "source": "## Appearances {#appearances}",
+      "translation": "## Erscheinungsbilder {#appearances}"
+    },
+    "8fa8f507a94d": {
+      "source": "## Customization {#customization}",
+      "translation": "## Anpassung {#customization}"
+    },
+    "704ff16a433b": {
+      "source": "- **Line color** — the line follows `currentColor`; set `color` on the root via\n  `style` or your own CSS. Dashed and dotted lines pick the color up too.\n- **Spacing** — outer margins default to `16px` (`margin-block` for horizontal,\n  `margin-inline` for vertical). Override them with inline `style` (e.g.\n  `marginBlock`), which always wins over the recipe.\n- **Label** — target the label slot with `classNames={{ label: … }}` for extra\n  classes or `slotProps={{ label: { style: … } }}` for inline styles. The gap\n  between the line and the label is the label's `paddingInline` (`paddingBlock`\n  on vertical dividers), `8px` by default.",
+      "translation": "- **Linienfarbe** – die Linie folgt `currentColor`; setzen Sie `color` auf der Wurzel über\n  `style` oder Ihr eigenes CSS. Gestrichelte und gepunktete Linien übernehmen die Farbe ebenfalls.\n- **Abstände** – die äußeren Ränder betragen standardmäßig `16px` (`margin-block` bei horizontaler,\n  `margin-inline` bei vertikaler Ausrichtung). Überschreiben Sie sie mit Inline-`style` (z. B.\n  `marginBlock`), das immer Vorrang vor dem Rezept hat.\n- **Label** – sprechen Sie den Label-Slot mit `classNames={{ label: … }}` für zusätzliche\n  Klassen oder mit `slotProps={{ label: { style: … } }}` für Inline-Stile an. Der Abstand\n  zwischen Linie und Label ist das `paddingInline` des Labels (`paddingBlock`\n  bei vertikalen Dividern), standardmäßig `8px`."
+    },
+    "6bcbf60c7c8e": {
+      "source": "## Align {#align}",
+      "translation": "## Ausrichtung des Labels {#align}"
+    },
+    "a09234204d08": {
+      "source": "Use `align` to position the label along the line: `start`, `center` (the\ndefault), or `end`.",
+      "translation": "Verwenden Sie `align`, um das Label entlang der Linie zu positionieren: `start`, `center` (der\nStandard) oder `end`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

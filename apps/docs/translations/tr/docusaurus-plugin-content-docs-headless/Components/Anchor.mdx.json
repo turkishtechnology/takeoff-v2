@@ -1,0 +1,113 @@
+{
+  "source": "headless/Components/Anchor.mdx",
+  "segments": {
+    "8f8c77e7404c": {
+      "source": "Anchor",
+      "translation": "Anchor"
+    },
+    "d9d8b302d212": {
+      "source": "Headless in-page navigation — a navigation landmark whose links follow the scroll position and scroll smoothly to their section.",
+      "translation": "Headless sayfa içi gezinme — bağlantıları kaydırma konumunu izleyen ve ilgili bölüme yumuşak bir şekilde kaydıran bir navigation landmark'ı."
+    },
+    "f65c72afa60e": {
+      "source": "# Anchor {#anchor}",
+      "translation": "# Anchor {#anchor}"
+    },
+    "278b305e6a5a": {
+      "source": "A table of contents for the current page. `Anchor` renders a `<nav>`, watches a\nscroll container and reports which section is current (scroll spy);\n`Anchor.Link` points at a section with a fragment `href`, carries\n`aria-current=\"location\"` while that section is current, and scrolls to it on\npress. List markup, indentation and the indicator are yours.",
+      "translation": "Geçerli sayfa için bir içindekiler tablosu. `Anchor` bir `<nav>` oluşturur, bir kaydırma\nkapsayıcısını izler ve hangi bölümün geçerli olduğunu bildirir (scroll spy);\n`Anchor.Link` bir fragment `href` ile bir bölümü işaret eder, o bölüm geçerliyken\n`aria-current=\"location\"` taşır ve basıldığında oraya kaydırır. Liste işaretlemesi, girinti\nve gösterge size aittir."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "c3d1037182d8": {
+      "source": "- ✅ `<nav>` landmark; the current link gets `aria-current=\"location\"`\n- ✅ Scroll spy on the window or any scroll container, one measurement per frame\n- ✅ Activation line (`offset`) for sticky headers, with a `bounds` tolerance\n- ✅ The last section becomes current at the end of the container\n- ✅ Smooth scroll on press (instant under reduced motion), focus moves to the\n  section, and the hash is pushed, replaced or left alone\n- ✅ The pressed section stays current until the scroll settles\n- ✅ Controlled or uncontrolled current section\n- ✅ Polymorphic parts (`as`) for router links",
+      "translation": "- ✅ `<nav>` landmark'ı; geçerli bağlantı `aria-current=\"location\"` alır\n- ✅ Pencere veya herhangi bir kaydırma kapsayıcısı üzerinde scroll spy, kare başına tek ölçüm\n- ✅ Yapışkan header'lar için `bounds` toleranslı etkinleşme çizgisi (`offset`)\n- ✅ Kapsayıcının sonunda son bölüm geçerli olur\n- ✅ Basıldığında yumuşak kaydırma (azaltılmış harekette anında), odak bölüme taşınır ve\n  hash eklenir, değiştirilir veya olduğu gibi bırakılır\n- ✅ Basılan bölüm, kaydırma tamamlanana kadar geçerli kalır\n- ✅ Kontrollü veya kontrolsüz geçerli bölüm\n- ✅ Router bağlantıları için polimorfik parçalar (`as`)"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "49c13b7e8926": {
+      "source": "Nest your own lists inside the root for sub-sections; the spy is flat, so every\n`Anchor.Link` takes part wherever it sits.",
+      "translation": "Alt bölümler için kök öğenin içine kendi listelerinizi yerleştirin; spy düzdür, bu yüzden\nher `Anchor.Link` nerede bulunursa bulunsun sürece dahil olur."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "33ca87ab050b": {
+      "source": "### Under a sticky header {#under-a-sticky-header}",
+      "translation": "### Yapışkan bir header altında {#under-a-sticky-header}"
+    },
+    "e4c519b00305": {
+      "source": "### Controlled {#controlled}",
+      "translation": "### Kontrollü {#controlled}"
+    },
+    "5ad24f9c701f": {
+      "source": "### Scrolling from elsewhere {#scrolling-from-elsewhere}",
+      "translation": "### Başka bir yerden kaydırma {#scrolling-from-elsewhere}"
+    },
+    "28768c470d96": {
+      "source": "`useAnchorContext()` exposes `scrollTo(href)` to any component inside the root,\nfor example a \"Next section\" button.",
+      "translation": "`useAnchorContext()`, kök öğe içindeki herhangi bir komponente `scrollTo(href)` sunar;\nörneğin bir \"Sonraki bölüm\" butonu için."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "b294da555a98": {
+      "source": "### Anchor / Anchor.Root {#anchor--anchorroot}",
+      "translation": "### Anchor / Anchor.Root {#anchor--anchorroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Prop'lar {#props}"
+    },
+    "d9dafc271ac7": {
+      "source": "| Name              | Type                                  | Default        | Description                                                    |\n| ----------------- | ------------------------------------- | -------------- | -------------------------------------------------------------- |\n| `as?`             | `React.ElementType`                   | `'nav'`        | Element type to render                                         |\n| `value?`          | `string`                              | `undefined`    | Controlled `href` of the current section (`''` for none)       |\n| `defaultValue?`   | `string`                              | `''`           | Initial current section for uncontrolled usage                 |\n| `offset?`         | `number`                              | `0`            | Activation line in px from the container top; press target too |\n| `bounds?`         | `number`                              | `5`            | Tolerance in px below the activation line                      |\n| `getContainer?`   | `() => HTMLElement \\| Window \\| null` | `() => window` | Scroll container; keep it stable                               |\n| `scrollBehavior?` | `'smooth' \\| 'auto'`                  | `'smooth'`     | Press scroll; `smooth` becomes `auto` under reduced motion     |\n| `hashMode?`       | `'push' \\| 'replace' \\| 'none'`       | `'push'`       | How a press writes the hash into the history                   |\n| `children?`       | `ReactNode`                           | —              | Links and your own list markup                                 |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------------- | ------------------------------------- | -------------- | -------------------------------------------------------------- |\n| `as?` | `React.ElementType` | `'nav'` | Oluşturulacak öğe türü |\n| `value?` | `string` | `undefined` | Geçerli bölümün kontrollü `href` değeri (hiçbiri için `''`) |\n| `defaultValue?` | `string` | `''` | Kontrolsüz kullanım için başlangıçtaki geçerli bölüm |\n| `offset?` | `number` | `0` | Kapsayıcının üstünden px cinsinden etkinleşme çizgisi; basma hedefi de budur |\n| `bounds?` | `number` | `5` | Etkinleşme çizgisinin altında px cinsinden tolerans |\n| `getContainer?` | `() => HTMLElement \\| Window \\| null` | `() => window` | Kaydırma kapsayıcısı; kararlı tutun |\n| `scrollBehavior?` | `'smooth' \\| 'auto'` | `'smooth'` | Basmayla kaydırma; azaltılmış harekette `smooth`, `auto` olur |\n| `hashMode?` | `'push' \\| 'replace' \\| 'none'` | `'push'` | Basmanın hash'i geçmişe nasıl yazacağı |\n| `children?` | `ReactNode` | — | Bağlantılar ve kendi liste işaretlemeniz |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Olaylar {#events}"
+    },
+    "699516efd5de": {
+      "source": "| Name             | Parameters      | Description                     | When Triggered                                  |\n| ---------------- | --------------- | ------------------------------- | ----------------------------------------------- |\n| `onValueChange?` | `value: string` | Reports the new current section | The spy crosses a section, or a link is pressed |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| ---------------- | --------------- | ------------------------------- | ----------------------------------------------- |\n| `onValueChange?` | `value: string` | Yeni geçerli bölümü bildirir | Spy bir bölümü geçtiğinde veya bir bağlantıya basıldığında |"
+    },
+    "966cfc32c587": {
+      "source": "### Anchor.Link {#anchorlink}",
+      "translation": "### Anchor.Link {#anchorlink}"
+    },
+    "e0bd1f40905a": {
+      "source": "| Name        | Type                | Default | Description                                            |\n| ----------- | ------------------- | ------- | ------------------------------------------------------ |\n| `as?`       | `React.ElementType` | `'a'`   | Element type to render (e.g. a router `Link`)          |\n| `href`      | `string`            | —       | `#id` of the section; other hrefs navigate as usual    |\n| `disabled?` | `boolean`           | `false` | Drops `href`, sets `aria-disabled` and `data-disabled` |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | ------------------- | ------- | ------------------------------------------------------ |\n| `as?` | `React.ElementType` | `'a'` | Oluşturulacak öğe türü (örn. bir router `Link`) |\n| `href` | `string` | — | Bölümün `#id` değeri; diğer href'ler her zamanki gibi gezinir |\n| `disabled?` | `boolean` | `false` | `href` değerini kaldırır, `aria-disabled` ve `data-disabled` ayarlar |"
+    },
+    "7868d75f70e1": {
+      "source": "A consumer `onClick` runs first; `event.preventDefault()` in it cancels the\nscroll. Modified clicks (new tab, new window) keep the browser's behavior.",
+      "translation": "Kullanıcının `onClick` işleyicisi önce çalışır; içindeki `event.preventDefault()` kaydırmayı\niptal eder. Değiştirici tuşlu tıklamalar (yeni sekme, yeni pencere) tarayıcının davranışını korur."
+    },
+    "05476e143755": {
+      "source": "| Attribute       | Value      | Purpose                                                |\n| --------------- | ---------- | ------------------------------------------------------ |\n| `aria-current`  | `location` | Set while the section is current (a passed value wins) |\n| `data-active`   | present    | Set while the section is current                       |\n| `data-disabled` | present    | Set while `disabled`                                   |",
+      "translation": "| Nitelik | Değer | Amaç |\n| --------------- | ---------- | ------------------------------------------------------ |\n| `aria-current` | `location` | Bölüm geçerliyken ayarlanır (geçirilen bir değer önceliklidir) |\n| `data-active` | mevcut | Bölüm geçerliyken ayarlanır |\n| `data-disabled` | mevcut | `disabled` iken ayarlanır |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "d4c719f04a1a": {
+      "source": "| Key     | Action                                               |\n| ------- | ---------------------------------------------------- |\n| `Tab`   | Moves through the links (disabled links are skipped) |\n| `Enter` | Scrolls to the section and moves focus to it         |",
+      "translation": "| Tuş | Eylem |\n| ------- | ---------------------------------------------------- |\n| `Tab` | Bağlantılar arasında gezinir (devre dışı bağlantılar atlanır) |\n| `Enter` | Bölüme kaydırır ve odağı oraya taşır |"
+    }
+  }
+}

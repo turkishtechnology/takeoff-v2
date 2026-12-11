@@ -1,0 +1,65 @@
+{
+  "source": "docs/components/flight-loader.mdx",
+  "segments": {
+    "9f18c2e43eba": {
+      "source": "FlightLoader",
+      "translation": "FlightLoader"
+    },
+    "aa398959e132": {
+      "source": "A branded loading card. A plane takes off from a runway between a logo and a tagline, above an indeterminate bar and a status line.",
+      "translation": "Eine Lade-Karte im Markendesign. Ein Flugzeug hebt zwischen einem Logo und einem Slogan von einer Startbahn ab, über einem unbestimmten Fortschrittsbalken und einer Statuszeile."
+    },
+    "6187acec5f50": {
+      "source": "# FlightLoader {#flightloader}",
+      "translation": "# FlightLoader {#flightloader}"
+    },
+    "a3146481f647": {
+      "source": "A branded loading card for page and panel loads in admin and back-office\nscreens. Every text and the logo are supplied by the consumer.",
+      "translation": "Eine Lade-Karte im Markendesign für das Laden von Seiten und Panels in Admin- und Backoffice-Oberflächen.\nAlle Texte und das Logo werden vom Verwender bereitgestellt."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "7f4c7046b423": {
+      "source": "The plane, runway and progress bar are always rendered by the root.\n`FlightLoader.Logo`, `FlightLoader.Tagline` and `FlightLoader.Status` are\noptional and may be written in any order — the recipe places them as logo,\nscene, tagline, progress, status.",
+      "translation": "Flugzeug, Startbahn und Fortschrittsbalken werden immer von der Root gerendert.\n`FlightLoader.Logo`, `FlightLoader.Tagline` und `FlightLoader.Status` sind\noptional und können in beliebiger Reihenfolge geschrieben werden — das Rezept ordnet sie als Logo,\nSzene, Slogan, Fortschritt, Status an."
+    },
+    "bc449b63d69d": {
+      "source": "## Color {#color}",
+      "translation": "## Farbe {#color}"
+    },
+    "80294edee3ea": {
+      "source": "`variant` sets the accent (plane tail and progress bar). For a color outside the\npalette, set `--tk-flight-loader-accent` on the root;\n`--tk-flight-loader-plane`, `--tk-flight-loader-detail` and\n`--tk-flight-loader-runway` work the same way.",
+      "translation": "`variant` legt die Akzentfarbe fest (Leitwerk des Flugzeugs und Fortschrittsbalken). Für eine Farbe außerhalb der\nPalette setzen Sie `--tk-flight-loader-accent` an der Root;\n`--tk-flight-loader-plane`, `--tk-flight-loader-detail` und\n`--tk-flight-loader-runway` funktionieren auf dieselbe Weise."
+    },
+    "2e98f46f12a4": {
+      "source": "## Full-screen overlay {#full-screen-overlay}",
+      "translation": "## Vollbild-Overlay {#full-screen-overlay}"
+    },
+    "4d0da2a33a21": {
+      "source": "`FlightLoader` is only the card. Center it in your own overlay, or render it\ninside a `Dialog` when the page behind must be blocked.",
+      "translation": "`FlightLoader` ist nur die Karte. Zentrieren Sie sie in Ihrem eigenen Overlay, oder rendern Sie sie\ninnerhalb eines `Dialog`, wenn die Seite dahinter blockiert werden muss."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "8a875a5ee1f4": {
+      "source": "`FlightLoader` renders a polite `status` named `Loading` by default. Point\n`aria-labelledby` at `FlightLoader.Status` to name it from the visible text. The\nscene and the progress bar are hidden from assistive technology. Under\n`prefers-reduced-motion: reduce` the motion slows down rather than stopping.",
+      "translation": "`FlightLoader` rendert standardmäßig einen höflichen (polite) `status` mit dem Namen `Loading`. Verweisen Sie\nmit `aria-labelledby` auf `FlightLoader.Status`, um ihn über den sichtbaren Text zu benennen. Die\nSzene und der Fortschrittsbalken sind vor assistiven Technologien verborgen. Bei\n`prefers-reduced-motion: reduce` wird die Bewegung verlangsamt, statt anzuhalten."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

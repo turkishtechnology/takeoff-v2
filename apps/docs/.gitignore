@@ -8,3 +8,7 @@ static/headless/
 static/icons-inventory.md
 static/llms.txt
 static/llms-full.txt
+
+# Localized doc pages, generated from the English pages and translations/ by
+# `pnpm run gen:i18n` (scripts/i18n-pages.mjs) on every predev/prebuild.
+i18n/*/docusaurus-plugin-content-docs*/current/

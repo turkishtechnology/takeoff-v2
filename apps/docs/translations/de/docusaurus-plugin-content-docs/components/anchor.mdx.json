@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/anchor.mdx",
+  "segments": {
+    "8f8c77e7404c": {
+      "source": "Anchor",
+      "translation": "Anchor"
+    },
+    "e01e84162bd0": {
+      "source": "In-page navigation that follows the scroll position. Highlights the section in view, scrolls smoothly to a section on press and supports nested links, sizes and both sides.",
+      "translation": "Seiteninterne Navigation, die der Scrollposition folgt. Hebt den sichtbaren Abschnitt hervor, scrollt beim Klick sanft zu einem Abschnitt und unterstützt verschachtelte Links, Größen und beide Seiten."
+    },
+    "f65c72afa60e": {
+      "source": "# Anchor {#anchor}",
+      "translation": "# Anchor {#anchor}"
+    },
+    "4ffc6c8c78de": {
+      "source": "`Anchor` is an in-page table of contents. It renders a `<nav>` landmark with a\nlist of links to sections of the page and follows the scroll position (scroll\nspy): the link of the section in view is highlighted and carries\n`aria-current=\"location\"`. Pressing a link scrolls its section smoothly into\nplace, moves focus to it and writes the hash into the URL.",
+      "translation": "`Anchor` ist ein seiteninternes Inhaltsverzeichnis. Es rendert eine `<nav>`-Landmark mit einer\nListe von Links zu Abschnitten der Seite und folgt der Scrollposition (Scroll\nSpy): Der Link des sichtbaren Abschnitts wird hervorgehoben und trägt\n`aria-current=\"location\"`. Ein Klick auf einen Link scrollt seinen Abschnitt sanft an\nseinen Platz, verschiebt den Fokus dorthin und schreibt den Hash in die URL."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "5e106c633345": {
+      "source": "Each `Anchor.Link` points at a section with a fragment `href` (`#install`); the\nsection is the element with that `id`. The landmark is named \"On this page\" by\ndefault; pass `aria-label` to change it.",
+      "translation": "Jeder `Anchor.Link` verweist mit einem Fragment-`href` (`#install`) auf einen Abschnitt; der\nAbschnitt ist das Element mit dieser `id`. Die Landmark heißt standardmäßig \"On this page\";\nübergeben Sie `aria-label`, um das zu ändern."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "08e0b5882f42": {
+      "source": "When the sections scroll inside an element rather than the page, pass\n`getContainer` returning that element. Keep the function stable (`useCallback`)\nso the anchor does not re-subscribe on every render.",
+      "translation": "Wenn die Abschnitte nicht in der Seite, sondern in einem Element scrollen, übergeben Sie\n`getContainer`, das dieses Element zurückgibt. Halten Sie die Funktion stabil (`useCallback`),\ndamit sich der Anchor nicht bei jedem Rendern neu registriert."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "8b086e3ba860": {
+      "source": "`size` sets the padding and the type scale: `large` (16px text), `base` (14px,\nthe default) and `small` (12px). Links in a group are one step smaller.",
+      "translation": "`size` legt Innenabstand und Schriftgrößenskala fest: `large` (16px Text), `base` (14px,\nStandard) und `small` (12px). Links in einer Gruppe sind eine Stufe kleiner."
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Platzierung {#placement}"
+    },
+    "2d8bc16e7d00": {
+      "source": "`placement=\"end\"` moves the track and the indicator after the links and aligns\nthe links to that side, for a table of contents on the right of the content.",
+      "translation": "`placement=\"end\"` verschiebt die Spur und den Indikator hinter die Links und richtet\ndie Links an dieser Seite aus – für ein Inhaltsverzeichnis rechts vom Inhalt."
+    },
+    "6069d47cbb6b": {
+      "source": "## Nested links {#nested-links}",
+      "translation": "## Verschachtelte Links {#nested-links}"
+    },
+    "bc69d1408b80": {
+      "source": "Put the links of sub-sections in an `Anchor.Group` right after the link of their\nparent section. Groups are indented, use the smaller nested type scale, and can\nnest further. The indicator of a nested link still sits on the root track.",
+      "translation": "Setzen Sie die Links von Unterabschnitten in eine `Anchor.Group` direkt nach dem Link ihres\nübergeordneten Abschnitts. Gruppen sind eingerückt, verwenden die kleinere verschachtelte Schriftgrößenskala und lassen sich\nweiter verschachteln. Der Indikator eines verschachtelten Links sitzt weiterhin auf der Root-Spur."
+    },
+    "d71dc3b6b992": {
+      "source": "## Content and disabled links {#content-and-disabled-links}",
+      "translation": "## Inhalte und deaktivierte Links {#content-and-disabled-links}"
+    },
+    "25c98c1c1419": {
+      "source": "`startContent` and `endContent` place an icon or a count beside the label. They\nare hidden from assistive technology, so put anything they mean into the label.\nA `disabled` link keeps its place but cannot be focused or pressed.",
+      "translation": "`startContent` und `endContent` platzieren ein Icon oder eine Anzahl neben der Beschriftung. Sie\nsind vor assistiven Technologien verborgen, nehmen Sie deren Bedeutung daher in die Beschriftung auf.\nEin `disabled`-Link behält seinen Platz, kann aber weder fokussiert noch angeklickt werden."
+    },
+    "863ba2c17661": {
+      "source": "## Scroll behavior {#scroll-behavior}",
+      "translation": "## Scrollverhalten {#scroll-behavior}"
+    },
+    "86448ff56335": {
+      "source": "- **Activation line.** A section becomes current once its top reaches `offset`\n  px below the top of the container (plus a `bounds` tolerance, 5px by default).\n  Set `offset` to the height of a sticky header; a link press scrolls its\n  section to the same line.\n- **End of the page.** When the container cannot scroll further, the last\n  section on screen becomes current even if it never reaches the line.\n- **Link press.** The pressed section stays current until the scroll settles, so\n  the highlight does not run through the sections in between. Scrolling is\n  instant when the user prefers reduced motion, or with `scrollBehavior=\"auto\"`.\n- **History.** `hashMode` decides how the hash is written: `push` (the default,\n  Back returns to the previous section), `replace` or `none`.\n- **Controlled.** `value` decides which link is current; the spy keeps reporting\n  through `onValueChange`, so storing the reported value gives the default\n  behavior and ignoring it pins a link. `''` means no section is current.",
+      "translation": "- **Aktivierungslinie.** Ein Abschnitt wird aktuell, sobald seine Oberkante `offset`\n  px unterhalb der Oberkante des Containers erreicht (plus eine Toleranz `bounds`, standardmäßig 5px).\n  Setzen Sie `offset` auf die Höhe eines Sticky-Headers; ein Klick auf einen Link scrollt seinen\n  Abschnitt an dieselbe Linie.\n- **Seitenende.** Wenn der Container nicht weiter scrollen kann, wird der letzte\n  sichtbare Abschnitt aktuell, auch wenn er die Linie nie erreicht.\n- **Klick auf einen Link.** Der angeklickte Abschnitt bleibt aktuell, bis das Scrollen abgeschlossen ist, sodass\n  die Hervorhebung nicht durch die dazwischenliegenden Abschnitte wandert. Das Scrollen erfolgt\n  sofort, wenn der Benutzer reduzierte Bewegung bevorzugt, oder mit `scrollBehavior=\"auto\"`.\n- **Verlauf.** `hashMode` bestimmt, wie der Hash geschrieben wird: `push` (Standard,\n  Zurück kehrt zum vorherigen Abschnitt zurück), `replace` oder `none`.\n- **Kontrolliert.** `value` bestimmt, welcher Link aktuell ist; der Spy meldet weiterhin\n  über `onValueChange`, sodass das Speichern des gemeldeten Werts das Standardverhalten ergibt\n  und das Ignorieren einen Link fixiert. `''` bedeutet, dass kein Abschnitt aktuell ist."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "e77535ffaa7c": {
+      "source": "- The root is a `<nav>` landmark (default name \"On this page\") holding a list;\n  groups are nested lists.\n- The current link carries `aria-current=\"location\"`.\n- A link press moves focus to the section (adding `tabindex=\"-1\"` when it is not\n  focusable), so the next Tab continues from there as with a native jump.\n- Modified clicks (open in a new tab or window) keep the browser's behavior.",
+      "translation": "- Der Root ist eine `<nav>`-Landmark (Standardname \"On this page\") mit einer Liste;\n  Gruppen sind verschachtelte Listen.\n- Der aktuelle Link trägt `aria-current=\"location\"`.\n- Ein Klick auf einen Link verschiebt den Fokus auf den Abschnitt (und fügt `tabindex=\"-1\"` hinzu, wenn dieser nicht\n  fokussierbar ist), sodass der nächste Tab-Druck wie bei einem nativen Sprung von dort aus weitergeht.\n- Klicks mit Modifikatortasten (Öffnen in neuem Tab oder Fenster) behalten das Browserverhalten bei."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

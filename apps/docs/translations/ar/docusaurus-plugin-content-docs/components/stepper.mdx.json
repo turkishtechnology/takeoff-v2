@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/stepper.mdx",
+  "segments": {
+    "b6694adff489": {
+      "source": "Stepper",
+      "translation": "Stepper"
+    },
+    "cd62f2845d30": {
+      "source": "Guides users through a multi-step flow with indicators, connecting rails, and per-step status. Supports linear progression, compact mode, orientations, and sizes.",
+      "translation": "يرشد المستخدمين خلال مسار متعدد الخطوات باستخدام المؤشرات والمسارات الواصلة وحالة كل خطوة. يدعم التقدّم الخطي والوضع المدمج والاتجاهات والأحجام."
+    },
+    "ccd5b1588377": {
+      "source": "# Stepper {#stepper}",
+      "translation": "# Stepper {#stepper}"
+    },
+    "682a29884545": {
+      "source": "`Stepper` guides users through a multi-step flow. Each step renders an indicator\n(status dot, status glyph, or custom content), an optional connecting rail, and\na title with an optional description. The active step is index-based and can be\ncontrolled or uncontrolled.",
+      "translation": "يرشد `Stepper` المستخدمين خلال مسار متعدد الخطوات. تعرض كل خطوة مؤشرًا (نقطة حالة، أو رمز حالة، أو محتوى مخصصًا)، ومسارًا واصلًا اختياريًا، وعنوانًا مع وصف اختياري. تعتمد الخطوة النشطة على الفهرس ويمكن أن تكون متحكَّمًا بها أو غير متحكَّم بها."
+    },
+    "d1169ac27eb3": {
+      "source": "Steps are real `<button>` elements: keyboard users activate them with `Enter` or\n`Space`, arrow keys (plus `Home`/`End`) move focus along the list, and the\nactive step is announced through `aria-current=\"step\"`.",
+      "translation": "الخطوات عناصر `<button>` حقيقية: يفعّلها مستخدمو لوحة المفاتيح بالمفتاح `Enter` أو `Space`، وتنقل مفاتيح الأسهم (إضافةً إلى `Home`/`End`) التركيز على امتداد القائمة، ويُعلَن عن الخطوة النشطة عبر `aria-current=\"step\"`."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "5a36d3693593": {
+      "source": "## Step status {#step-status}",
+      "translation": "## حالة الخطوة {#step-status}"
+    },
+    "60ac8ad232be": {
+      "source": "Steps before the active index show the completed treatment. Mark a step with\n`error` or `disabled`; both apply as modifiers without replacing the derived\nprogress status. Disabled steps are natively disabled buttons — they are\nunfocusable and unselectable.",
+      "translation": "تُظهر الخطوات التي تسبق الفهرس النشط معالجة الاكتمال. ميّز خطوة بـ `error` أو `disabled`؛ إذ يُطبَّق كلاهما كمُعدِّل دون استبدال حالة التقدّم المشتقة. الخطوات المعطّلة أزرار معطّلة تعطيلًا أصليًا — فهي غير قابلة للتركيز ولا للتحديد."
+    },
+    "57b42c4b7db5": {
+      "source": "## Numbered indicators {#numbered-indicators}",
+      "translation": "## مؤشرات مرقّمة {#numbered-indicators}"
+    },
+    "da247466e4bb": {
+      "source": "Pass a number through `Stepper.Item`'s `indicator` prop when the indicator\nshould show step numbers instead of the default status glyphs. `indicator` also\naccepts a render function receiving the step's `status` and `index` — returning\n`undefined` falls back to the built-in glyphs, so completed steps regain the\ncheck.",
+      "translation": "مرّر رقمًا عبر الخاصية `indicator` في `Stepper.Item` عندما يجب أن يعرض المؤشر أرقام الخطوات بدلًا من رموز الحالة الافتراضية. وتقبل `indicator` أيضًا دالة عرض تتلقى `status` و`index` الخاصين بالخطوة — وعند إرجاع `undefined` تُستخدم الرموز المدمجة، فتستعيد الخطوات المكتملة علامة الصح."
+    },
+    "3308c33b0883": {
+      "source": "## Linear progression {#linear-progression}",
+      "translation": "## التقدّم الخطي {#linear-progression}"
+    },
+    "4dc8add3f85f": {
+      "source": "With `linear`, users can revisit any previous step but only advance to the\nimmediate next step — and only while the current step is neither errored nor\ndisabled.",
+      "translation": "مع `linear`، يمكن للمستخدمين العودة إلى أي خطوة سابقة، لكن لا يمكنهم التقدّم إلا إلى الخطوة التالية مباشرةً — وفقط ما دامت الخطوة الحالية ليست في حالة خطأ ولا معطّلة."
+    },
+    "1ed407ad2c02": {
+      "source": "## Clickability {#clickability}",
+      "translation": "## القابلية للنقر {#clickability}"
+    },
+    "47d0818662dc": {
+      "source": "Use `isClickable={false}` when a step should stay in the visual flow but not\nchange the active step on press.",
+      "translation": "استخدم `isClickable={false}` عندما يجب أن تبقى الخطوة ضمن التدفق المرئي دون أن تغيّر الخطوة النشطة عند الضغط عليها."
+    },
+    "cddbdecd5239": {
+      "source": "## Reverse {#reverse}",
+      "translation": "## العكس {#reverse}"
+    },
+    "a6d8a64fffe2": {
+      "source": "Use `reverse` to flip indicators and content along the cross axis without\nchanging the step order.",
+      "translation": "استخدم `reverse` لقلب المؤشرات والمحتوى على امتداد المحور المتعامد دون تغيير ترتيب الخطوات."
+    },
+    "cc197ae77601": {
+      "source": "## Vertical {#vertical}",
+      "translation": "## الاتجاه العمودي {#vertical}"
+    },
+    "2e01e1430c44": {
+      "source": "## Compact {#compact}",
+      "translation": "## الوضع المدمج {#compact}"
+    },
+    "60ff3a163eec": {
+      "source": "`mode=\"compact\"` drops the rails: each step carries a progress border that\nrecolors with its status.",
+      "translation": "يُلغي `mode=\"compact\"` المسارات: تحمل كل خطوة حدّ تقدّم يتغير لونه بحسب حالتها."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "28659a9079f6": {
+      "source": "- The root is an ordered list; each step is a list item wrapping a real\n  `<button>` trigger, so steps are focusable and keyboard-activatable by\n  default.\n- The active step's trigger carries `aria-current=\"step\"`.\n- Steps that cannot change the active step (non-clickable or blocked by\n  `linear`) expose `aria-disabled` and stay silent on press; `disabled` steps\n  are natively disabled and removed from the tab order.\n- Indicators and rails are decorative and hidden from assistive technology; a\n  step's accessible name comes from its title text, extended with a visually\n  hidden status suffix on completed/errored steps — localize it through the\n  root's `completedLabel`/`errorLabel` props.\n- `Stepper.Description` is linked to the trigger through `aria-describedby`\n  instead of inflating the accessible name.\n- Arrow keys along the stepper's orientation move focus between step triggers;\n  `Home` and `End` jump to the first and last focusable step.",
+      "translation": "- العنصر الجذري قائمة مرتبة؛ وكل خطوة عنصر قائمة يغلّف مشغّل `<button>` حقيقيًا، لذا تكون الخطوات قابلة للتركيز والتفعيل بلوحة المفاتيح افتراضيًا.\n- يحمل مشغّل الخطوة النشطة `aria-current=\"step\"`.\n- الخطوات التي لا يمكنها تغيير الخطوة النشطة (غير القابلة للنقر أو المحظورة بسبب `linear`) تكشف `aria-disabled` ولا تستجيب عند الضغط؛ أما خطوات `disabled` فمعطّلة تعطيلًا أصليًا ومُزالة من ترتيب التنقل.\n- المؤشرات والمسارات زخرفية ومخفية عن التقنيات المساعدة؛ ويأتي الاسم المتاح للخطوة من نص عنوانها، مع لاحقة حالة مخفية بصريًا في الخطوات المكتملة/الخاطئة — يمكنك ترجمتها عبر الخاصيتين `completedLabel`/`errorLabel` في العنصر الجذري.\n- يُربط `Stepper.Description` بالمشغّل عبر `aria-describedby` بدلًا من تضخيم الاسم المتاح.\n- تنقل مفاتيح الأسهم على امتداد اتجاه المكوّن التركيز بين مشغّلات الخطوات؛ وينتقل `Home` و`End` إلى أول خطوة وآخر خطوة قابلتين للتركيز."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

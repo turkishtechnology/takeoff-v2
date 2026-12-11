@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/checkbox.mdx",
+  "segments": {
+    "1d66c3d0758e": {
+      "source": "Checkbox",
+      "translation": "Checkbox"
+    },
+    "e165d2f18f18": {
+      "source": "Lets users select one or more options or toggle a single setting on or off, with support for an indeterminate mixed state.",
+      "translation": "Permet aux utilisateurs de sélectionner une ou plusieurs options ou d'activer et de désactiver un réglage, avec la prise en charge d'un état mixte indéterminé."
+    },
+    "7478040b1cb3": {
+      "source": "# Checkbox {#checkbox}",
+      "translation": "# Checkbox {#checkbox}"
+    },
+    "0bb1105f9f4e": {
+      "source": "`Checkbox` is a compound, accessible toggle control. The root owns visual state\n(`size`, plus inherited `invalid` / `disabled` / `required` / `optional` /\n`readOnly`), and `Checkbox.Indicator` is the bordered box that hosts the icon.\nWrap `Checkbox` in a `Field` to attach a form-level label, description, or error\nmessage — the field-level state cascades into the checkbox automatically.",
+      "translation": "`Checkbox` est un contrôle de bascule composé et accessible. La racine gère l'état visuel\n(`size`, plus les états hérités `invalid` / `disabled` / `required` / `optional` /\n`readOnly`), et `Checkbox.Indicator` est la case bordée qui contient l'icône.\nEnveloppez `Checkbox` dans un `Field` pour associer un libellé, une description ou un message\nd'erreur au niveau du formulaire : l'état du champ se répercute automatiquement sur la case à cocher."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "db7ae5694df9": {
+      "source": "## Using with `Field` {#using-with-field}",
+      "translation": "## Utilisation avec `Field` {#using-with-field}"
+    },
+    "928cf33501c9": {
+      "source": "`Field` is the generic ARIA wrapper. Setting `invalid`, `disabled`, `required`,\n`optional`, or `readOnly` on `Field` cascades into the nested `Checkbox`, and\n`Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\nfield control through shared IDs.",
+      "translation": "`Field` est le wrapper ARIA générique. Définir `invalid`, `disabled`, `required`,\n`optional` ou `readOnly` sur `Field` se répercute sur le `Checkbox` imbriqué, et\n`Field.Label`, `Field.Description` et `Field.ErrorMessage` sont reliés au\ncontrôle du champ par des ID partagés."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Contrôlé {#controlled}"
+    },
+    "7907c4a47246": {
+      "source": "## Indeterminate {#indeterminate}",
+      "translation": "## Indéterminé {#indeterminate}"
+    },
+    "0cfff26b54f9": {
+      "source": "`indeterminate` overrides `checked` and `defaultChecked` while set, and emits\n`aria-checked=\"mixed\"`. The first user toggle transitions out of the mixed state\n— `onChange` is always called with a plain `boolean`. In uncontrolled mode,\nclear `indeterminate` from your own state in response to `onChange`; the\ncheckbox then shows the toggled value from that single interaction.",
+      "translation": "`indeterminate` prend le pas sur `checked` et `defaultChecked` tant qu'il est défini, et émet\n`aria-checked=\"mixed\"`. La première bascule par l'utilisateur fait sortir de l'état mixte :\n`onChange` est toujours appelé avec un simple `boolean`. En mode non contrôlé,\nretirez `indeterminate` de votre propre état en réponse à `onChange` ; la\ncase à cocher affiche alors la valeur basculée par cette seule interaction."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Tailles {#sizes}"
+    },
+    "6977544dc0df": {
+      "source": "## Custom Icon {#custom-icon}",
+      "translation": "## Icône personnalisée {#custom-icon}"
+    },
+    "03212cf97e08": {
+      "source": "`Checkbox.Indicator` accepts function children that receive the current\n`checked` and `indeterminate` state, so you can render different glyphs per\nstate without mounting two icons. Passing a `ReactNode` instead replaces the\ndefault `icon` slot entirely.",
+      "translation": "`Checkbox.Indicator` accepte des enfants sous forme de fonction qui reçoivent l'état\n`checked` et `indeterminate` courant, ce qui vous permet d'afficher un glyphe différent selon\nl'état sans monter deux icônes. Passer un `ReactNode` à la place remplace entièrement\nl'emplacement `icon` par défaut."
+    },
+    "a99092f8d667": {
+      "source": "## Disabled, Read-Only, and Invalid {#disabled-read-only-and-invalid}",
+      "translation": "## Désactivé, lecture seule et invalide {#disabled-read-only-and-invalid}"
+    },
+    "08c50ea5c5c5": {
+      "source": "## Form Submission {#form-submission}",
+      "translation": "## Soumission de formulaire {#form-submission}"
+    },
+    "4ea425120660": {
+      "source": "When `name` is set, Spar renders a synchronized hidden checkbox input for native\nform submission. Multiple checkboxes sharing the same `name` produce an array\nvia `FormData.getAll`.",
+      "translation": "Lorsque `name` est défini, Spar affiche un input checkbox masqué synchronisé pour la\nsoumission de formulaire native. Plusieurs cases à cocher partageant le même `name` produisent un tableau\nvia `FormData.getAll`."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "675c3011d6a9": {
+      "source": "- `Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\n  control via stable IDs derived from the `Field` root (`aria-labelledby`,\n  `aria-describedby`, `aria-invalid`).\n- `Checkbox` renders a focusable control with `role=\"checkbox\"` and reflects its\n  value through `aria-checked` (including `\"mixed\"` for the indeterminate\n  state).\n- The asterisk inside `Field.Label` is decorative — `required` is also surfaced\n  to assistive tech via the input's native `required` / `aria-required`.\n- Disabled checkboxes are removed from the tab order. Read-only checkboxes\n  remain focusable and do not change value.",
+      "translation": "- `Field.Label`, `Field.Description` et `Field.ErrorMessage` sont reliés au\n  contrôle par des ID stables dérivés de la racine `Field` (`aria-labelledby`,\n  `aria-describedby`, `aria-invalid`).\n- `Checkbox` affiche un contrôle focalisable avec `role=\"checkbox\"` et reflète sa\n  valeur via `aria-checked` (y compris `\"mixed\"` pour l'état\n  indéterminé).\n- L'astérisque dans `Field.Label` est décoratif : `required` est aussi exposé\n  aux technologies d'assistance via les attributs natifs `required` / `aria-required` de l'input.\n- Les cases à cocher désactivées sont retirées de l'ordre de tabulation. Les cases à cocher en lecture seule\n  restent focalisables et ne changent pas de valeur."
+    },
+    "9c8bc7eeee9e": {
+      "source": "| Key              | Behavior                            |\n| ---------------- | ----------------------------------- |\n| <kbd>Space</kbd> | Toggle the focused checkbox.        |\n| <kbd>Tab</kbd>   | Move focus to the next tabbable UI. |",
+      "translation": "| Touche | Comportement |\n| ---------------- | ----------------------------------- |\n| <kbd>Space</kbd> | Bascule la case à cocher focalisée. |\n| <kbd>Tab</kbd> | Déplace le focus vers l'élément d'interface tabulable suivant. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

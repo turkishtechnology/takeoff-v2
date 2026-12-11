@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/splitter.mdx",
+  "segments": {
+    "3c9a6d76f1ce": {
+      "source": "Splitter",
+      "translation": "Splitter"
+    },
+    "e2161c45c93f": {
+      "source": "Resizable panels separated by drag handles, side by side or stacked, with min / max sizes, collapsible panels and keyboard support.",
+      "translation": "Panneaux redimensionnables séparés par des poignées de glissement, côte à côte ou empilés, avec tailles min / max, panneaux repliables et prise en charge du clavier."
+    },
+    "07326e777822": {
+      "source": "# Splitter {#splitter}",
+      "translation": "# Splitter {#splitter}"
+    },
+    "a33b85d6110a": {
+      "source": "`Splitter` lays out panels side by side or stacked, with a drag handle between\neach pair. Dragging a handle, or moving it with the keyboard, resizes the two\npanels next to it. Panels can have a minimum and a maximum size, and a\ncollapsible panel can be folded away entirely.",
+      "translation": "`Splitter` dispose des panneaux côte à côte ou empilés, avec une poignée de glissement entre\nchaque paire. Faire glisser une poignée, ou la déplacer au clavier, redimensionne les deux\npanneaux adjacents. Les panneaux peuvent avoir une taille minimale et maximale, et un\npanneau repliable peut être entièrement masqué."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "066dd76d1c98": {
+      "source": "Sizes are percentages of the splitter, one per panel, summing to 100. Give the\nsplitter a size: it fills its container (`width` and `height` `100%`), so a\nvertical splitter needs a parent with a height.",
+      "translation": "Les tailles sont des pourcentages du splitter, une par panneau, dont la somme vaut 100. Donnez une taille au\nsplitter : il remplit son conteneur (`width` et `height` à `100%`) ; un\nsplitter vertical nécessite donc un parent doté d'une hauteur."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Orientation {#orientation}"
+    },
+    "83752c5d590b": {
+      "source": "`orientation=\"horizontal\"` (the default) places the panels side by side with\nvertical handles; `orientation=\"vertical\"` stacks them with horizontal handles.\nIn the Figma library these are the _vertical_ and _horizontal_ splitters, named\nafter the line.",
+      "translation": "`orientation=\"horizontal\"` (par défaut) place les panneaux côte à côte avec des poignées\nverticales ; `orientation=\"vertical\"` les empile avec des poignées horizontales.\nDans la bibliothèque Figma, ce sont respectivement les splitters _vertical_ et _horizontal_, nommés\nd'après la ligne."
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## Type {#type}"
+    },
+    "9e6c6d46109c": {
+      "source": "`type` sets the look of every handle: `basic` (the default) is a 2px line with a\nshort marker; `divided` is a 1px line with a pill that shows a grip on hover and\nwhile dragging. Hover a handle, and drag it, to see its states.",
+      "translation": "`type` définit l'apparence de chaque poignée : `basic` (par défaut) est une ligne de 2px avec un\ncourt marqueur ; `divided` est une ligne de 1px avec une pilule qui affiche une prise au survol et\npendant le glissement. Survolez une poignée, puis faites-la glisser, pour voir ses états."
+    },
+    "f50e6f848603": {
+      "source": "## Sizes and limits {#sizes-and-limits}",
+      "translation": "## Tailles et limites {#sizes-and-limits}"
+    },
+    "e55c027fd037": {
+      "source": "`defaultSizes` sets the starting sizes; panels share the space equally without\nit. `minSize` and `maxSize` on a panel (percentages, default `0` and `100`) stop\na handle from moving past them. A list that does not have one valid size per\npanel is ignored, and the panels share the space equally.",
+      "translation": "`defaultSizes` définit les tailles de départ ; sans lui, les panneaux se partagent l'espace équitablement.\n`minSize` et `maxSize` sur un panneau (pourcentages, `0` et `100` par défaut) empêchent\nune poignée de les dépasser. Une liste qui n'a pas exactement une taille valide par\npanneau est ignorée, et les panneaux se partagent l'espace équitablement."
+    },
+    "d2593fb3f5de": {
+      "source": "## Collapsible panels {#collapsible-panels}",
+      "translation": "## Panneaux repliables {#collapsible-panels}"
+    },
+    "0c4ac0e669ce": {
+      "source": "A `collapsible` panel can shrink to 0: drag the handle past half its `minSize`,\npress <kbd>Enter</kbd>, <kbd>Home</kbd> or <kbd>End</kbd> on the handle, or use\nthe chevron buttons that appear beside the line. Expanding brings the panel back\nto the size it had before. A collapsed panel carries `data-collapsed`.",
+      "translation": "Un panneau `collapsible` peut être réduit à 0 : faites glisser la poignée au-delà de la moitié de son `minSize`,\nappuyez sur <kbd>Enter</kbd>, <kbd>Home</kbd> ou <kbd>End</kbd> sur la poignée, ou utilisez\nles boutons chevrons qui apparaissent à côté de la ligne. Le déploiement redonne au panneau\nla taille qu'il avait auparavant. Un panneau replié porte `data-collapsed`."
+    },
+    "3cab575aac7a": {
+      "source": "## Nested and disabled {#nested-and-disabled}",
+      "translation": "## Imbrication et désactivation {#nested-and-disabled}"
+    },
+    "01127b96d10d": {
+      "source": "A splitter inside a panel splits it again along the other axis. `disabled` on a\n`Splitter.Handle` (or on the root, for every handle) keeps its panels at a fixed\nsize; here the stacked sections cannot be resized.",
+      "translation": "Un splitter placé dans un panneau le divise à nouveau selon l'autre axe. `disabled` sur un\n`Splitter.Handle` (ou sur la racine, pour toutes les poignées) maintient ses panneaux à une taille\nfixe ; ici, les sections empilées ne peuvent pas être redimensionnées."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Contrôlé {#controlled}"
+    },
+    "4548cd97c199": {
+      "source": "`sizes` / `onSizesChange` are a controlled pair. `onSizesChange` fires on every\npointer move while dragging, on every key press and on every collapse button\npress, with one size per panel.",
+      "translation": "`sizes` / `onSizesChange` forment une paire contrôlée. `onSizesChange` se déclenche à chaque\nmouvement du pointeur pendant le glissement, à chaque appui de touche et à chaque appui sur un bouton de repli,\navec une taille par panneau."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## Libellés {#labels}"
+    },
+    "42ab13903c86": {
+      "source": "`labels` names every handle's separator and the collapse buttons, merged per key\nover provider `defaultProps.labels`. `aria-label` on a `Splitter.Handle` wins\nover `labels.handle`, for example to name the panel it resizes.",
+      "translation": "`labels` nomme le séparateur de chaque poignée et les boutons de repli, fusionnés clé par clé\npar-dessus `defaultProps.labels` du provider. `aria-label` sur un `Splitter.Handle` l'emporte\nsur `labels.handle`, par exemple pour nommer le panneau qu'il redimensionne."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Accessibilité et clavier {#accessibility--keyboard}"
+    },
+    "4018d04c9556": {
+      "source": "- Each handle holds a focusable `role=\"separator\"` (the WAI-ARIA window splitter\n  pattern) named by `labels.handle` (`\"Resize panels\"`).\n- `aria-valuenow` is the previous panel's size in percent, `aria-valuemin` /\n  `aria-valuemax` how far the handle can move it (0 when the panel can\n  collapse), and `aria-controls` points at the previous panel.\n  `aria-orientation` is `vertical` for side-by-side panels.\n- <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> (side by side) or\n  <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd> (stacked) move the handle 10%; the\n  left and right keys flip in a right-to-left layout.\n- <kbd>Home</kbd> / <kbd>End</kbd> move it to its minimum / maximum, collapsing\n  a collapsible panel.\n- <kbd>Enter</kbd> collapses the previous panel, or restores it, when it is\n  collapsible (otherwise the next panel).\n- The collapse buttons are named by `labels` and stay out of the tab order,\n  since the keys above do the same.\n- A disabled handle is not focusable and carries `aria-disabled=\"true\"`.",
+      "translation": "- Chaque poignée contient un `role=\"separator\"` focalisable (le modèle WAI-ARIA window splitter)\n  nommé par `labels.handle` (`\"Resize panels\"`).\n- `aria-valuenow` est la taille du panneau précédent en pourcentage, `aria-valuemin` /\n  `aria-valuemax` la plage dans laquelle la poignée peut la faire varier (0 lorsque le panneau peut\n  se replier), et `aria-controls` pointe vers le panneau précédent.\n  `aria-orientation` vaut `vertical` pour des panneaux côte à côte.\n- <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> (côte à côte) ou\n  <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd> (empilés) déplacent la poignée de 10 % ; les\n  touches gauche et droite sont inversées dans une mise en page de droite à gauche (RTL).\n- <kbd>Home</kbd> / <kbd>End</kbd> la déplacent à son minimum / maximum, en repliant\n  un panneau repliable.\n- <kbd>Enter</kbd> replie le panneau précédent, ou le restaure, lorsqu'il est\n  repliable (sinon le panneau suivant).\n- Les boutons de repli sont nommés par `labels` et restent hors de l'ordre de tabulation,\n  puisque les touches ci-dessus font la même chose.\n- Une poignée désactivée n'est pas focalisable et porte `aria-disabled=\"true\"`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

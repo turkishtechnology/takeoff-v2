@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/pagination.mdx",
+  "segments": {
+    "100325b8d6de": {
+      "source": "Pagination",
+      "translation": "Pagination"
+    },
+    "d15dbf8d742f": {
+      "source": "Moves through pages of results with page reports, a page range with ellipses, first/previous/next/last controls, a page-size select, and a page-jump input.",
+      "translation": "Sayfa raporları, üç nokta içeren bir sayfa aralığı, ilk/önceki/sonraki/son kontrolleri, sayfa boyutu seçimi ve sayfaya atlama input'u ile sonuç sayfaları arasında gezinir."
+    },
+    "af0f81f6cb21": {
+      "source": "# Pagination {#pagination}",
+      "translation": "# Pagination {#pagination}"
+    },
+    "e3cbc37ce440": {
+      "source": "`Pagination` moves through pages of results. It reports the current page and\nitem range, shows a page range that keeps the same width while paging (an\nellipsis stands for the hidden pages), offers first/previous/next/last buttons,\nand lets the user change the page size or jump to a page by number. For a\n`Table`, use its built-in `pagination` prop instead; both share the same Spar\nprimitive.",
+      "translation": "`Pagination`, sonuç sayfaları arasında gezinmeyi sağlar. Geçerli sayfayı ve öğe aralığını\nbildirir, sayfalar arasında gezinirken aynı genişliği koruyan bir sayfa aralığı gösterir\n(gizli sayfaları bir üç nokta temsil eder), ilk/önceki/sonraki/son butonları sunar ve\nkullanıcının sayfa boyutunu değiştirmesine veya numarasıyla bir sayfaya atlamasına olanak\ntanır. Bir `Table` için bunun yerine yerleşik `pagination` prop'unu kullanın; ikisi de aynı\nSpar primitive'ini paylaşır."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "58e258d054aa": {
+      "source": "Without children, `Pagination` renders exactly this anatomy (or the compact one,\nsee below), so `<Pagination totalItems={240} />` is a complete control.",
+      "translation": "Çocuk verilmediğinde `Pagination` tam olarak bu anatomiyi (veya aşağıda açıklanan kompakt\nolanı) oluşturur; bu nedenle `<Pagination totalItems={240} />` tek başına eksiksiz bir kontroldür."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## Tür {#type}"
+    },
+    "77f5142cac3b": {
+      "source": "`type=\"outlined\"` (the default) borders every page cell, `type=\"text\"` leaves\nthem bare, and `type=\"grouped\"` draws one box around the control row with a\ndivider between each pair of edge buttons.",
+      "translation": "`type=\"outlined\"` (varsayılan) her sayfa hücresine kenarlık ekler, `type=\"text\"` onları\nyalın bırakır, `type=\"grouped\"` ise kontrol satırının etrafına tek bir kutu çizer ve her\nkenar butonu çiftinin arasına bir ayırıcı koyar."
+    },
+    "e8c6f55b0f07": {
+      "source": "## Rounded {#rounded}",
+      "translation": "## Yuvarlatılmış {#rounded}"
+    },
+    "2e01e1430c44": {
+      "source": "## Compact {#compact}",
+      "translation": "## Kompakt {#compact}"
+    },
+    "cd9ee096ae34": {
+      "source": "`mode=\"compact\"` swaps the page range for a page input between the previous and\nnext buttons. The input applies the typed page on <kbd>Enter</kbd> or when it\nloses focus; the page size stays at the end.",
+      "translation": "`mode=\"compact\"`, sayfa aralığının yerine önceki ve sonraki butonları arasında bir sayfa\ninput'u koyar. Input, yazılan sayfayı <kbd>Enter</kbd> tuşuna basıldığında veya odağı\nkaybettiğinde uygular; sayfa boyutu sonda kalır."
+    },
+    "11c281760391": {
+      "source": "## Composition {#composition}",
+      "translation": "## Kompozisyon {#composition}"
+    },
+    "9a76208a0ea6": {
+      "source": "Compose the parts to drop or reorder pieces: here only the item report, the\nprevious/next buttons and the page range. `Pagination.Info`,\n`Pagination.Controls` and `Pagination.Actions` render their default children\nwhen left empty.",
+      "translation": "Parçaları çıkarmak veya yeniden sıralamak için onları birleştirin: burada yalnızca öğe\nraporu, önceki/sonraki butonları ve sayfa aralığı var. `Pagination.Info`,\n`Pagination.Controls` ve `Pagination.Actions` boş bırakıldığında varsayılan çocuklarını\noluşturur."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrollü {#controlled}"
+    },
+    "ffed12196b72": {
+      "source": "`page` / `onPageChange` and `pageSize` / `onPageSizeChange` are controlled\npairs; `defaultPage` / `defaultPageSize` start an uncontrolled one. Pages are\n1-based. Changing the page size keeps the first visible item on screen, so it\ncan move the page as well: `onPageChange` fires first, then `onPageSizeChange`.",
+      "translation": "`page` / `onPageChange` ve `pageSize` / `onPageSizeChange` kontrollü çiftlerdir;\n`defaultPage` / `defaultPageSize` kontrolsüz bir çift başlatır. Sayfalar 1'den başlar.\nSayfa boyutunu değiştirmek ilk görünür öğeyi ekranda tutar, bu yüzden sayfayı da\ndeğiştirebilir: önce `onPageChange`, ardından `onPageSizeChange` tetiklenir."
+    },
+    "e007bbdbdd71": {
+      "source": "## Page range {#page-range}",
+      "translation": "## Sayfa aralığı {#page-range}"
+    },
+    "b01db4c57139": {
+      "source": "The range always shows the first and last page (`boundaryCount`, default `1`)\nand the current page with `siblingCount` neighbours on each side (default `1`).\nThe number of items stays the same while paging, so the row never changes width.",
+      "translation": "Aralık her zaman ilk ve son sayfayı (`boundaryCount`, varsayılan `1`) ve geçerli sayfayı her\niki yanında `siblingCount` komşusuyla (varsayılan `1`) gösterir. Sayfalar arasında\ngezinirken öğe sayısı aynı kalır, böylece satırın genişliği hiç değişmez."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## Etiketler {#labels}"
+    },
+    "83e702dddef7": {
+      "source": "Every visible string and accessible name comes from `labels`, merged per key\nover provider `defaultProps.labels`. Templates use `{page}`, `{pageCount}`,\n`{start}`, `{end}` and `{total}`; an empty value falls back to the English\ndefault.",
+      "translation": "Görünür her metin ve erişilebilir ad `labels` değerinden gelir; anahtar bazında provider\n`defaultProps.labels` üzerine birleştirilir. Şablonlar `{page}`, `{pageCount}`,\n`{start}`, `{end}` ve `{total}` kullanır; boş bir değer İngilizce varsayılana geri döner."
+    },
+    "b473f3999658": {
+      "source": "## Disabled {#disabled}",
+      "translation": "## Devre Dışı {#disabled}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "da8d4094dc8f": {
+      "source": "- The root is a `<nav>` landmark named by `labels.landmark` (`\"Pagination\"`); an\n  explicit `aria-label` wins.\n- Page buttons are named `\"Go to page {page}\"`, and the current one\n  `\"Page {page}, current page\"` with `aria-current=\"page\"`.\n- First/previous/next/last are icon buttons named by `labels`; they are natively\n  disabled when there is nowhere to go.\n- Ellipses are `aria-hidden`: the page buttons on either side already say where\n  the range jumps.\n- The page and item reports are `aria-live=\"polite\"`, so a page change is\n  announced.\n- The page-jump input keeps digits only. <kbd>Enter</kbd>, the submit button or,\n  unless `applyOnBlur={false}`, leaving the field applies the page; a page\n  outside the range is rejected and the field shows the current page again.\n- Below a 600px container the report column hides and the controls centre.",
+      "translation": "- Kök öğe, `labels.landmark` (`\"Pagination\"`) ile adlandırılan bir `<nav>` landmark'ıdır;\n  açıkça verilen bir `aria-label` önceliklidir.\n- Sayfa butonları `\"Go to page {page}\"` olarak, geçerli olan ise\n  `aria-current=\"page\"` ile `\"Page {page}, current page\"` olarak adlandırılır.\n- İlk/önceki/sonraki/son, `labels` ile adlandırılan ikon butonlarıdır; gidilecek bir yer\n  olmadığında yerel olarak devre dışı kalırlar.\n- Üç noktalar `aria-hidden` olarak işaretlenir: iki yanındaki sayfa butonları aralığın\n  nereye atladığını zaten belirtir.\n- Sayfa ve öğe raporları `aria-live=\"polite\"` olduğundan sayfa değişikliği duyurulur.\n- Sayfaya atlama input'u yalnızca rakamları kabul eder. <kbd>Enter</kbd>, gönder butonu veya\n  `applyOnBlur={false}` ayarlanmadıkça alandan çıkmak sayfayı uygular; aralık dışındaki\n  bir sayfa reddedilir ve alan yeniden geçerli sayfayı gösterir.\n- 600px'ten dar bir kapsayıcıda rapor sütunu gizlenir ve kontroller ortalanır."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

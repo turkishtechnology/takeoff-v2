@@ -1,0 +1,21 @@
+{
+  "source": "icons/changelog.mdx",
+  "segments": {
+    "164b3d4809f9": {
+      "source": "Changelog",
+      "translation": "سجل التغييرات"
+    },
+    "7bf40af29a5c": {
+      "source": "The icons each Takeoff Icons release added, plus the existing icons it redrew or gave new variants, newest first.",
+      "translation": "الأيقونات التي أضافها كل إصدار من Takeoff Icons، إضافةً إلى الأيقونات الموجودة التي أعاد رسمها أو أضاف لها متغيرات جديدة، مرتبةً من الأحدث إلى الأقدم."
+    },
+    "70f2355f4a02": {
+      "source": "# Changelog {#changelog}",
+      "translation": "# سجل التغييرات {#changelog}"
+    },
+    "dd14859f4182": {
+      "source": "What each release of Takeoff Icons added, newest first. Select an icon to open\nit in the [gallery](./gallery.mdx). The lists are generated from the published\n`@takeoff-icons/core` packages; the full release notes are on\n[GitHub](https://github.com/turkishtechnology/takeoff-icons/releases).",
+      "translation": "ما أضافه كل إصدار من Takeoff Icons، مرتبًا من الأحدث إلى الأقدم. اختر أيقونة لفتحها\nفي [المعرض](./gallery.mdx). تُولَّد القوائم من حزم\n`@takeoff-icons/core` المنشورة؛ أما ملاحظات الإصدار الكاملة فهي متاحة على\n[GitHub](https://github.com/turkishtechnology/takeoff-icons/releases)."
+    }
+  }
+}

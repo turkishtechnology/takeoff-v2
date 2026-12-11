@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/header.mdx",
+  "segments": {
+    "31341c6f0c7a": {
+      "source": "Header",
+      "translation": "Header"
+    },
+    "7d9a68c48f3c": {
+      "source": "The top app bar — brand, navigation links, search and actions in a banner landmark, with a navigation menu that collapses behind a toggle on narrow screens.",
+      "translation": "Üst uygulama çubuğu: bir banner landmark'ı içinde marka, navigasyon bağlantıları, arama ve eylemler; dar ekranlarda bir toggle'ın arkasına daraltılan bir navigasyon menüsüyle."
+    },
+    "8a8f70df74f1": {
+      "source": "# Header {#header}",
+      "translation": "# Header {#header}"
+    },
+    "fcc002cd3824": {
+      "source": "`Header` is the top app bar: a `<header>` banner landmark holding the brand, the\nmain navigation, a search field and icon actions. Behavior — the navigation\nmenu's open state, `aria-current`, `aria-expanded` and Escape — comes from the\nheadless Spar `Header` primitive; the look follows the Takeoff design.",
+      "translation": "`Header`, üst uygulama çubuğudur: markayı, ana navigasyonu, bir arama alanını ve ikon\neylemlerini barındıran bir `<header>` banner landmark'ı. Davranış (navigasyon\nmenüsünün açık durumu, `aria-current`, `aria-expanded` ve Escape) headless Spar\n`Header` primitive'inden gelir; görünüm Takeoff tasarımını izler."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "30388cf2bc76": {
+      "source": "Search, menus and the avatar are the library's own components placed in\n`Header.Actions`: an `Input`, a `Dropdown` or `Popover` whose trigger is\n`Header.Action` (`<Dropdown.Trigger as={Header.Action}>`), an `Avatar`.",
+      "translation": "Arama, menüler ve avatar, kütüphanenin `Header.Actions` içine yerleştirilen kendi\nkomponentleridir: bir `Input`, tetikleyicisi `Header.Action` olan bir `Dropdown` veya `Popover`\n(`<Dropdown.Trigger as={Header.Action}>`) ve bir `Avatar`."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "3e217d566349": {
+      "source": "`size` sets the bar height (`small` 56px, `base` 64px, `large` 72px), the link\npadding and the action size.",
+      "translation": "`size`, çubuk yüksekliğini (`small` 56px, `base` 64px, `large` 72px), bağlantı\niç boşluğunu ve eylem boyutunu belirler."
+    },
+    "325e60010fcb": {
+      "source": "## Distributed layout and the sub bar {#distributed-layout-and-the-sub-bar}",
+      "translation": "## Dağıtılmış yerleşim ve alt çubuk {#distributed-layout-and-the-sub-bar}"
+    },
+    "1f83caf52742": {
+      "source": "`type=\"distributed\"` centres the bar's middle child between the brand and the\nactions — the navigation, or a search field. `Header.SubBar` adds a light second\nrow; pill links (`variant=\"pill\"`) suit it.",
+      "translation": "`type=\"distributed\"`, çubuğun ortadaki alt öğesini (navigasyon veya bir arama alanı)\nmarka ile eylemlerin arasında ortalar. `Header.SubBar` açık renkli ikinci bir\nsatır ekler; hap biçimli bağlantılar (`variant=\"pill\"`) buna uygundur."
+    },
+    "27593a8422dd": {
+      "source": "## Top bar {#top-bar}",
+      "translation": "## Üst çubuk {#top-bar}"
+    },
+    "fc9ff22acd78": {
+      "source": "`Header.TopBar` is a dark utility row above the main bar; actions inside it turn\nlight. A link can carry an `endContent` chevron when it opens a menu.",
+      "translation": "`Header.TopBar`, ana çubuğun üzerindeki koyu bir yardımcı satırdır; içindeki eylemler\naçık renge döner. Bir bağlantı, bir menü açtığında `endContent` chevron'u taşıyabilir."
+    },
+    "353091a2b623": {
+      "source": "## Responsive navigation {#responsive-navigation}",
+      "translation": "## Duyarlı navigasyon {#responsive-navigation}"
+    },
+    "e3aaa27f4874": {
+      "source": "The header measures its own width. Below 1248px the main bar's `Header.Nav`\ncollapses and `Header.MenuToggle` appears; the toggle opens the links as a panel\nunder the bar. Pressing a link or <kbd>Escape</kbd> closes it. Place the toggle\nwhere the design wants it — before the brand, or after the actions.",
+      "translation": "Header kendi genişliğini ölçer. 1248px'in altında ana çubuğun `Header.Nav` öğesi\ndaraltılır ve `Header.MenuToggle` görünür; toggle bağlantıları çubuğun altında bir panel\nolarak açar. Bir bağlantıya veya <kbd>Escape</kbd> tuşuna basmak paneli kapatır. Toggle'ı\ntasarımın istediği yere yerleştirin: markadan önce veya eylemlerden sonra."
+    },
+    "8c6f86a91542": {
+      "source": "`open` / `onOpenChange` control the menu. A layout whose toggle drives a sidebar\ninstead passes the sidebar's id as `aria-controls` on `Header.MenuToggle` and\nreads `open`.",
+      "translation": "`open` / `onOpenChange` menüyü kontrol eder. Toggle'ı bunun yerine bir kenar çubuğunu\nyöneten bir yerleşim, kenar çubuğunun id'sini `Header.MenuToggle` üzerinde `aria-controls`\nolarak verir ve `open` değerini okur."
+    },
+    "956b1bd19236": {
+      "source": "## Layout hooks {#layout-hooks}",
+      "translation": "## Yerleşim kancaları {#layout-hooks}"
+    },
+    "e4e5b7fc4cb5": {
+      "source": "`sticky` keeps the header at the top of its scroll container. The bar height is\npublished on the root as the `--tk-header-bar-height` custom property for\nlayouts that offset content under a sticky header.",
+      "translation": "`sticky`, header'ı kaydırma kapsayıcısının üst kısmında tutar. Çubuk yüksekliği,\nyapışkan bir header'ın altındaki içeriği kaydıran yerleşimler için kök öğede\n`--tk-header-bar-height` özel özelliği olarak yayımlanır."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "479933581f24": {
+      "source": "- The root is a `<header>`: the page's banner landmark when it is not inside an\n  `<article>`, `<aside>`, `<main>`, `<nav>` or `<section>`.\n- `Header.Nav` is a `<nav>` named \"Main\" by default. Give every nav its own\n  `aria-label` when the header has more than one.\n- `active` on `Header.NavLink` sets `aria-current=\"page\"`.\n- `Header.MenuToggle` is named \"Menu\" by default and reports the menu state with\n  `aria-expanded`; `aria-controls` points at the nav.\n- <kbd>Escape</kbd> inside the header closes the open menu and returns focus to\n  the toggle. Escape inside a dropdown or popover opened from the header closes\n  only that popup.\n- `Header.Action` is icon-only: give it an `aria-label`, and say in it what the\n  `indicator` dot means (\"Notifications, 3 unread\").",
+      "translation": "- Kök öğe bir `<header>` öğesidir: bir `<article>`, `<aside>`, `<main>`, `<nav>` veya\n  `<section>` içinde olmadığında sayfanın banner landmark'ıdır.\n- `Header.Nav`, varsayılan olarak \"Main\" adlı bir `<nav>` öğesidir. Header'da birden fazla\n  nav varsa her birine kendi `aria-label` değerini verin.\n- `Header.NavLink` üzerindeki `active`, `aria-current=\"page\"` ayarlar.\n- `Header.MenuToggle` varsayılan olarak \"Menu\" şeklinde adlandırılır ve menü durumunu\n  `aria-expanded` ile bildirir; `aria-controls` nav'a işaret eder.\n- Header içinde <kbd>Escape</kbd> açık menüyü kapatır ve odağı toggle'a\n  geri verir. Header'dan açılan bir dropdown veya popover içinde Escape yalnızca\n  o açılır pencereyi kapatır.\n- `Header.Action` yalnızca ikondan oluşur: ona bir `aria-label` verin ve bu etikette\n  `indicator` noktasının ne anlama geldiğini belirtin (\"Notifications, 3 unread\")."
+    },
+    "0c1791045019": {
+      "source": "| Key               | Action                                   |\n| ----------------- | ---------------------------------------- |\n| `Tab`             | Moves through the links and actions      |\n| `Enter` / `Space` | Activates a link, action or the toggle   |\n| `Escape`          | Closes the open menu, focuses the toggle |",
+      "translation": "| Tuş | Eylem |\n| ----------------- | ---------------------------------------- |\n| `Tab` | Bağlantılar ve eylemler arasında gezinir |\n| `Enter` / `Space` | Bir bağlantıyı, eylemi veya toggle'ı etkinleştirir |\n| `Escape` | Açık menüyü kapatır, toggle'a odaklanır |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

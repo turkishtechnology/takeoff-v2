@@ -1,0 +1,81 @@
+{
+  "source": "docs/foundations/right-to-left.md",
+  "segments": {
+    "fe82ba6f5d66": {
+      "source": "Right-to-left",
+      "translation": "من اليمين إلى اليسار (RTL)"
+    },
+    "be042ae5026a": {
+      "source": "How Takeoff components follow the text direction, how to switch an app to right-to-left, and which values are direction-relative.",
+      "translation": "كيف تتبع مكوّنات Takeoff اتجاه النص، وكيف تحوّل تطبيقًا إلى الاتجاه من اليمين إلى اليسار، وما القيم النسبية للاتجاه."
+    },
+    "4a9ca284e342": {
+      "source": "# Right-to-left {#right-to-left}",
+      "translation": "# من اليمين إلى اليسار (RTL) {#right-to-left}"
+    },
+    "6df7f61fbffb": {
+      "source": "Takeoff components lay out along the text direction of the page. In a\nright-to-left page (Arabic is the language this was built for) the layout, the\ndirectional icons and the keyboard all mirror, with no per-component prop.",
+      "translation": "تُرتَّب مكوّنات Takeoff وفق اتجاه النص في الصفحة. ففي الصفحة ذات الاتجاه من اليمين إلى اليسار (والعربية هي اللغة التي بُنيت هذه الميزة من أجلها) ينعكس التخطيط والأيقونات الاتجاهية ولوحة المفاتيح جميعًا، دون أي خاصية خاصة بكل مكوّن."
+    },
+    "816a95294b99": {
+      "source": "The **RTL** switch in the top bar of this site flips the whole site, so you can\ncheck any component in both directions.",
+      "translation": "يقلب مفتاح **RTL** في الشريط العلوي لهذا الموقع الموقع بأكمله، بحيث يمكنك التحقق من أي مكوّن في كلا الاتجاهين."
+    },
+    "fb085c557b55": {
+      "source": "## Turn it on {#turn-it-on}",
+      "translation": "## التفعيل {#turn-it-on}"
+    },
+    "35de61ee11ee": {
+      "source": "Give the provider a `dir`. It writes the value to `<html dir>`, which is where\nboth the page and portalled content (dialogs, drawers, popovers, toasts) take\ntheir direction from:",
+      "translation": "امنح الموفّر الخاصية `dir`. فهو يكتب القيمة في `<html dir>`، وهو المكان الذي تأخذ منه الصفحة والمحتوى المعروض عبر portal (مربعات الحوار، والأدراج، والنوافذ المنبثقة، والإشعارات) اتجاهها:"
+    },
+    "54315647b60c": {
+      "source": "Setting `<html dir=\"rtl\">` yourself works the same way, and is what a\nserver-rendered app should do so the first paint is already mirrored. The\nprovider's `dir` is optional: without it the document's direction is left alone.",
+      "translation": "يعمل تعيين `<html dir=\"rtl\">` بنفسك بالطريقة نفسها، وهو ما ينبغي أن يفعله التطبيق المعروض من جهة الخادم كي يكون العرض الأول منعكسًا من البداية. خاصية `dir` في الموفّر اختيارية: فمن دونها يُترك اتجاه المستند كما هو."
+    },
+    "4e8147092fe5": {
+      "source": "A `dir=\"rtl\"` on any element also works for the part of the page inside it.\nPopovers, tooltips, dropdown menus and selects opened from there carry the\ndirection over to their portalled content. A dialog, drawer or toast has no\nanchor to take it from and follows the document.",
+      "translation": "يعمل `dir=\"rtl\"` على أي عنصر أيضًا للجزء الواقع داخله من الصفحة. وتنقل النوافذ المنبثقة والتلميحات والقوائم المنسدلة وقوائم الاختيار المفتوحة من هناك الاتجاه إلى محتواها المعروض عبر portal. أما مربع الحوار أو الدرج أو الإشعار فليس له عنصر مرجعي يأخذ منه الاتجاه، لذا يتبع المستند."
+    },
+    "5a8910720ce5": {
+      "source": "## What follows the direction {#what-follows-the-direction}",
+      "translation": "## ما الذي يتبع الاتجاه {#what-follows-the-direction}"
+    },
+    "af05634b7a20": {
+      "source": "| Area             | In a right-to-left page                                                                                                                                                    |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Layout           | Paddings, borders, radii and offsets that describe a start or end edge swap sides. Switch thumbs, Slider rails, Stepper rails and Tabs indicators run from the right.      |\n| Icons            | The built-in chevrons and arrows that mean \"next\", \"previous\", \"back\" or \"expand\" point the other way (Pagination, Carousel, Sidebar, Breadcrumb, Tree View, Table, Chat). |\n| Arrow keys       | `ArrowLeft` moves to the next tab, radio, toggle, step, slide or menu item, and `ArrowRight` to the previous one. In Tree View `ArrowLeft` expands a branch.               |\n| Slider           | The smallest value is on the right. A track press, a drag and the horizontal arrow keys all follow that. A vertical slider is unaffected.                                  |\n| Calendar         | The grid, its navigation and its arrow keys mirror. It takes the direction from its own `dir`, then the provider, then the page.                                           |\n| Floating content | `align=\"start\"` and `align=\"end\"` on Popover, Tooltip, Dropdown and Select resolve against the direction.                                                                  |",
+      "translation": "| المجال             | في صفحة من اليمين إلى اليسار                                                                                                                                                    |\n| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| التخطيط           | تتبادل الجوانب كلٌّ من الحشوات والحدود ونصف الأقطار والإزاحات التي تصف حافة بداية أو نهاية. وتبدأ مقابض Switch ومسارات Slider ومسارات Stepper ومؤشرات Tabs من اليمين.      |\n| الأيقونات            | تشير الأسهم وعلامات الشيفرون المدمجة التي تعني \"التالي\" أو \"السابق\" أو \"رجوع\" أو \"توسيع\" إلى الاتجاه المعاكس (Pagination وCarousel وSidebar وBreadcrumb وTree View وTable وChat). |\n| مفاتيح الأسهم       | ينتقل `ArrowLeft` إلى علامة التبويب أو زر الاختيار أو زر التبديل أو الخطوة أو الشريحة أو عنصر القائمة التالي، وينتقل `ArrowRight` إلى السابق. وفي Tree View يوسّع `ArrowLeft` الفرع.               |\n| Slider           | تقع أصغر قيمة على اليمين. ويتبع ذلك كلٌّ من الضغط على المسار والسحب ومفاتيح الأسهم الأفقية. ولا يتأثر شريط التمرير العمودي.                                  |\n| Calendar         | تنعكس الشبكة وتنقلها ومفاتيح الأسهم فيها. ويأخذ الاتجاه من `dir` الخاصة به، ثم من الموفّر، ثم من الصفحة.                                           |\n| المحتوى العائم | تُحسم `align=\"start\"` و`align=\"end\"` في Popover وTooltip وDropdown وSelect وفقًا للاتجاه.                                                                  |"
+    },
+    "6af9d416b776": {
+      "source": "## Direction-relative values {#direction-relative-values}",
+      "translation": "## القيم النسبية للاتجاه {#direction-relative-values}"
+    },
+    "a71b2adc9b35": {
+      "source": "`left` and `right` name a side of the screen and mean the same thing in every\ndirection. Where a component should follow the direction instead, use the\n`start` / `end` values:",
+      "translation": "تسمّي `left` و`right` جانبًا من الشاشة وتعنيان الشيء نفسه في كل اتجاه. أما حيث يجب أن يتبع المكوّن الاتجاه، فاستخدم القيمتين `start` / `end`:"
+    },
+    "f4165c7e5f45": {
+      "source": "| Component | Prop        | Physical        | Follows the direction                                |\n| --------- | ----------- | --------------- | ---------------------------------------------------- |\n| Drawer    | `placement` | `left`, `right` | `start`, `end`                                       |\n| Table     | `sticky`    | `left`, `right` | `start`, `end`                                       |\n| Toast     | `placement` | (none)          | `top-start`, `top-end`, `bottom-start`, `bottom-end` |\n| Table     | `align`     | (none)          | `start`, `end`                                       |",
+      "translation": "| المكوّن | الخاصية        | فعلية        | تتبع الاتجاه                                |\n| --------- | ----------- | --------------- | ---------------------------------------------------- |\n| Drawer    | `placement` | `left`، `right` | `start`، `end`                                       |\n| Table     | `sticky`    | `left`، `right` | `start`، `end`                                       |\n| Toast     | `placement` | (لا يوجد)          | `top-start`، `top-end`، `bottom-start`، `bottom-end` |\n| Table     | `align`     | (لا يوجد)          | `start`، `end`                                       |"
+    },
+    "204a6963d7e0": {
+      "source": "A Table that renders in both directions should pin with `start` / `end`: a\n`left` pin stays a physical offset, which only suits a left-to-right table.",
+      "translation": "ينبغي أن يُثبَّت Table الذي يُعرض في كلا الاتجاهين باستخدام `start` / `end`: إذ يبقى التثبيت بـ `left` إزاحةً فعلية، وهو ما لا يناسب إلا جدولًا من اليسار إلى اليمين."
+    },
+    "60a551969f91": {
+      "source": "## What stays the same on purpose {#what-stays-the-same-on-purpose}",
+      "translation": "## ما يبقى ثابتًا عن قصد {#what-stays-the-same-on-purpose}"
+    },
+    "5da3052b5523": {
+      "source": "- **One-time codes.** OTP Input keeps its first box on the left: a code is a\n  number, and numbers read left to right in every script.\n- **Times.** Time Picker keeps the hour on the left of the minute, as on a\n  clock, and its dial is not mirrored.\n- **Phone dial codes.** Phone Input shows `+90` with the plus sign in front in\n  both directions.\n- **Color Picker area.** The saturation and brightness plane is a picture, not\n  text, so it and its arrow keys are not mirrored. The hue and alpha rails are\n  sliders and do run from the right.\n- **Vertical controls.** A vertical Slider, vertical Tabs and the vertical arrow\n  keys do not depend on the direction.\n- **Your own icons.** Only the built-in directional glyphs are mirrored. An icon\n  you pass in is rendered as given, except inside the parts listed above, which\n  mirror any `svg` they hold.",
+      "translation": "- **الرموز لمرة واحدة.** يُبقي OTP Input المربع الأول على اليسار: فالرمز رقم، والأرقام تُقرأ من اليسار إلى اليمين في كل نظام كتابة.\n- **الأوقات.** يُبقي Time Picker الساعة على يسار الدقيقة، كما في الساعة، ولا ينعكس قرصه.\n- **رموز الاتصال الدولية.** يعرض Phone Input القيمة `+90` مع علامة الزائد في المقدمة في كلا الاتجاهين.\n- **منطقة Color Picker.** مستوى التشبع والسطوع صورة وليس نصًا، لذا لا ينعكس هو ولا مفاتيح الأسهم الخاصة به. أما مسارا تدرج اللون والشفافية فهما شريطا تمرير ويبدآن فعلًا من اليمين.\n- **عناصر التحكم العمودية.** لا يعتمد Slider العمودي ولا Tabs العمودية ولا مفاتيح الأسهم العمودية على الاتجاه.\n- **أيقوناتك الخاصة.** لا تنعكس إلا الرموز الاتجاهية المدمجة. أما الأيقونة التي تمررها فتُعرض كما هي، إلا داخل الأجزاء المذكورة أعلاه، التي تعكس أي `svg` تحتويه."
+    },
+    "c95645048c6a": {
+      "source": "## Not covered yet {#not-covered-yet}",
+      "translation": "## ما لم تتم تغطيته بعد {#not-covered-yet}"
+    },
+    "7ce99bb2263f": {
+      "source": "- Number systems and calendars other than the Gregorian one with Western digits.\n  Calendar accepts `numerals` and a `locale`, but Persian and Urdu conventions\n  have not been reviewed.\n- Decorative motion (Skeleton shimmer, the indeterminate Progress bar, Flight\n  Loader) keeps its left-to-right travel.\n- Direction is read from the `dir` attribute. A CSS `direction` property set\n  without a matching `dir` attribute is not supported: styles follow the\n  attribute, and the two would disagree.",
+      "translation": "- أنظمة الأرقام والتقويمات غير التقويم الميلادي بالأرقام الغربية. يقبل Calendar الخاصيتين `numerals` و`locale`، لكن أعراف الفارسية والأردية لم تُراجَع بعد.\n- تحتفظ الحركة الزخرفية (وميض Skeleton، وشريط Progress غير المحدد، وFlight Loader) بمسارها من اليسار إلى اليمين.\n- يُقرأ الاتجاه من السمة `dir`. ولا تُدعم الخاصية `direction` في CSS المعيّنة دون سمة `dir` مطابقة: فالأنماط تتبع السمة، وسيتعارض الاثنان."
+    }
+  }
+}

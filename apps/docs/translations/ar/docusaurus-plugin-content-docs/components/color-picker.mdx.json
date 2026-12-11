@@ -1,0 +1,109 @@
+{
+  "source": "docs/components/color-picker.mdx",
+  "segments": {
+    "f337123a75bd": {
+      "source": "ColorPicker",
+      "translation": "ColorPicker"
+    },
+    "b236bdbe9558": {
+      "source": "A color field with a popover panel — saturation/brightness area, hue and alpha sliders, typed HEX / RGB / HSL channels, an eyedropper and preset swatches. Also renders inline.",
+      "translation": "حقل ألوان مع لوحة popover — منطقة التشبع/السطوع، ومنزلقا التدرج اللوني والشفافية، وقنوات HEX / RGB / HSL قابلة للكتابة، وقطّارة ألوان، وعيّنات ألوان مسبقة. ويمكن عرضه أيضًا ضمن السطر."
+    },
+    "3da0e94c23c4": {
+      "source": "# ColorPicker {#colorpicker}",
+      "translation": "# ColorPicker {#colorpicker}"
+    },
+    "84163fc6e968": {
+      "source": "`ColorPicker` is Core `tk-color-picker` for React: a typable field that opens a\npanel with a saturation/brightness area, hue and alpha sliders, typed channel\nfields, an eyedropper and preset swatches. Spar has no slider or 2D area\nprimitive, so the wrapper owns the value model and the area; the disclosure is\n`Popover`, the sliders are `Slider`, and the fields are `Input` and `Select`, so\ntheir keyboard, sizing and accessibility apply unchanged.",
+      "translation": "`ColorPicker` هو `tk-color-picker` من Core لـ React: حقل قابل للكتابة يفتح\nلوحة تضم منطقة التشبع/السطوع، ومنزلقي التدرج اللوني والشفافية، وحقول قنوات\nقابلة للكتابة، وقطّارة ألوان، وعيّنات ألوان مسبقة. لا يملك Spar عنصرًا أساسيًا للمنزلق أو للمنطقة\nثنائية الأبعاد، لذا يمتلك الغلاف نموذج القيمة والمنطقة؛ أما الإفصاح فهو\n`Popover`، والمنزلقات هي `Slider`، والحقول هي `Input` و`Select`، لذا\nتنطبق لوحة المفاتيح وتحديد الحجم وإمكانية الوصول الخاصة بها دون تغيير."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "4c268037b997": {
+      "source": "Compose it inside a `Field` to wire the label, the description and the shared\n`disabled` / `readOnly` / `invalid` / `required` state. The Field names the\ntrigger field and the panel; the controls inside the panel keep their own names\n(Hue, Opacity, Hex…).",
+      "translation": "ركّبه داخل `Field` لربط التسمية والوصف والحالة المشتركة\n`disabled` / `readOnly` / `invalid` / `required`. يُسمّي الـ Field\nحقلَ أداة التشغيل واللوحة؛ بينما تحتفظ عناصر التحكم داخل اللوحة بأسمائها الخاصة\n(Hue، Opacity، Hex…)."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "13f580346634": {
+      "source": "## Value and formats {#value-and-formats}",
+      "translation": "## القيمة والصيغ {#value-and-formats}"
+    },
+    "be296e568777": {
+      "source": "`value` is a CSS color string in the active `format` — `#rrggbb` (`#rrggbbaa`\nbelow full opacity), `rgb(r, g, b)` / `rgba(r, g, b, a)` or `hsl(h, s%, l%)` /\n`hsla(h, s%, l%, a)` — and `''` means no color. The field parses any of the\nthree notations whatever the format (`#rgb`, `#rgba`, the `#` optional, and the\ncomma or space `rgb()` / `hsl()` forms); text that is not a color is rejected\nand the value stays. The format select, or a controlled `format`, re-serializes\nthe same color.",
+      "translation": "`value` سلسلة لون CSS بالصيغة `format` النشطة — `#rrggbb` (`#rrggbbaa`\nعندما تكون الشفافية دون الكاملة)، أو `rgb(r, g, b)` / `rgba(r, g, b, a)` أو `hsl(h, s%, l%)` /\n`hsla(h, s%, l%, a)` — وتعني `''` عدم وجود لون. يحلّل الحقل أيًّا من\nالترميزات الثلاثة أيًّا كانت الصيغة (`#rgb`، و`#rgba`، والرمز `#` اختياري، وصيغ\n`rgb()` / `hsl()` بالفاصلة أو بالمسافة)؛ ويُرفض النص الذي لا يمثل لونًا\nوتبقى القيمة كما هي. تعيد قائمة اختيار الصيغة، أو `format` متحكَّم بها، تسلسل\nاللون نفسه."
+    },
+    "9725e2d35a6b": {
+      "source": "`onValueChange` streams every change, including each drag frame;\n`onValueChangeEnd` fires once per settled change — pointer release, a key press,\na committed field, a swatch, the eyedropper, or Escape restoring the opened\nvalue.",
+      "translation": "تبثّ `onValueChange` كل تغيير، بما في ذلك كل إطار أثناء السحب؛\nبينما تُطلَق `onValueChangeEnd` مرة واحدة لكل تغيير مستقر — تحرير المؤشر، أو ضغطة مفتاح،\nأو حقل معتمد، أو عيّنة لون، أو قطّارة الألوان، أو Escape الذي يستعيد القيمة\nعند الفتح."
+    },
+    "d7b394037146": {
+      "source": "## Inline {#inline}",
+      "translation": "## ضمن السطر {#inline}"
+    },
+    "8ffe1b7d61ca": {
+      "source": "Render a `ColorPicker.Panel` without the field and popover for an always-visible\npicker.",
+      "translation": "اعرض `ColorPicker.Panel` بدون الحقل والـ popover للحصول على أداة اختيار\nظاهرة دائمًا."
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## الاتجاه {#orientation}"
+    },
+    "c28ea2363393": {
+      "source": "`orientation=\"horizontal\"` is Core’s second layout: preview, upright sliders and\neyedropper beside the area.",
+      "translation": "`orientation=\"horizontal\"` هو التخطيط الثاني في Core: المعاينة والمنزلقات العمودية\nوقطّارة الألوان بجانب المنطقة."
+    },
+    "906c8ca25434": {
+      "source": "## Alpha and swatches {#alpha-and-swatches}",
+      "translation": "## الشفافية وعيّنات الألوان {#alpha-and-swatches}"
+    },
+    "0444cc3968aa": {
+      "source": "`alpha={false}` hides the alpha slider and field and keeps every value opaque.\n`swatches` replaces Core’s preset row; `[]` removes it.",
+      "translation": "يُخفي `alpha={false}` منزلق الشفافية وحقلها ويُبقي كل القيم معتمة.\nتستبدل `swatches` صف الألوان المسبقة في Core؛ وتزيله `[]`."
+    },
+    "11c281760391": {
+      "source": "## Composition {#composition}",
+      "translation": "## التركيب {#composition}"
+    },
+    "edb9cd978d9d": {
+      "source": "Every part of the default panel is public, so a panel can drop or reorder\ncontrols. `ColorPicker.Swatches` with children shows your own swatches instead\nof the root list.",
+      "translation": "كل أجزاء اللوحة الافتراضية عامة، لذا يمكن للوحة أن تحذف عناصر التحكم أو تعيد\nترتيبها. ويعرض `ColorPicker.Swatches` مع عناصر أبناء عيّنات ألوانك الخاصة بدلًا\nمن قائمة الجذر."
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## الحالات {#states}"
+    },
+    "8ba5483e761d": {
+      "source": "A disabled or read-only picker never opens its panel.",
+      "translation": "لا تفتح أداة الاختيار المعطّلة أو المخصصة للقراءة فقط لوحتها أبدًا."
+    },
+    "f4f3556d08fa": {
+      "source": "## Forms {#forms}",
+      "translation": "## النماذج {#forms}"
+    },
+    "85a37437602a": {
+      "source": "With `name`, a hidden input submits the committed value. Typed text that was\nnever committed is not submitted, and a disabled picker submits nothing.",
+      "translation": "مع `name`، يُرسل حقل إدخال مخفي القيمة المعتمدة. لا يُرسَل النص المكتوب\nالذي لم يُعتمد قط، ولا ترسل أداة الاختيار المعطّلة شيئًا."
+    },
+    "187a076356f9": {
+      "source": "## Keyboard {#keyboard}",
+      "translation": "## لوحة المفاتيح {#keyboard}"
+    },
+    "8f71a4f07593": {
+      "source": "| Element        | Key                                        | Action                                            |\n| -------------- | ------------------------------------------ | ------------------------------------------------- |\n| Field          | <kbd>Enter</kbd>, blur                     | Parse and commit the typed text                   |\n| Field          | <kbd>Escape</kbd>                          | Restore the typed text to the value               |\n| Field          | <kbd>↓</kbd>                               | Open the panel                                    |\n| Area           | <kbd>←</kbd> <kbd>→</kbd>                  | Saturation −1 / +1 (<kbd>Shift</kbd>: ±10)        |\n| Area           | <kbd>↑</kbd> <kbd>↓</kbd>                  | Brightness +1 / −1 (<kbd>Shift</kbd>: ±10)        |\n| Area           | <kbd>Page Up</kbd> <kbd>Page Down</kbd>    | Brightness ±10                                    |\n| Area           | <kbd>Home</kbd> <kbd>End</kbd>             | Saturation 0 / 100                                |\n| Hue, alpha     | Slider keys                                | See [Slider](/docs/components/slider#keyboard)    |\n| Channel fields | <kbd>↑</kbd> <kbd>↓</kbd>                  | Step the channel (<kbd>Shift</kbd>: ±10)          |\n| Channel fields | <kbd>Enter</kbd>, blur / <kbd>Escape</kbd> | Commit / revert the typed channel                 |\n| Open panel     | <kbd>Escape</kbd>                          | Close and restore the value the panel opened with |",
+      "translation": "| العنصر | المفتاح | الإجراء |\n| -------------- | ------------------------------------------ | ------------------------------------------------- |\n| الحقل | <kbd>Enter</kbd>، فقدان التركيز | تحليل النص المكتوب واعتماده |\n| الحقل | <kbd>Escape</kbd> | إعادة النص المكتوب إلى القيمة |\n| الحقل | <kbd>↓</kbd> | فتح اللوحة |\n| المنطقة | <kbd>←</kbd> <kbd>→</kbd> | التشبع −1 / +1 (<kbd>Shift</kbd>: ±10) |\n| المنطقة | <kbd>↑</kbd> <kbd>↓</kbd> | السطوع +1 / −1 (<kbd>Shift</kbd>: ±10) |\n| المنطقة | <kbd>Page Up</kbd> <kbd>Page Down</kbd> | السطوع ±10 |\n| المنطقة | <kbd>Home</kbd> <kbd>End</kbd> | التشبع 0 / 100 |\n| التدرج اللوني، الشفافية | مفاتيح المنزلق | راجع [Slider](/docs/components/slider#keyboard) |\n| حقول القنوات | <kbd>↑</kbd> <kbd>↓</kbd> | تغيير القناة بخطوة (<kbd>Shift</kbd>: ±10) |\n| حقول القنوات | <kbd>Enter</kbd>، فقدان التركيز / <kbd>Escape</kbd> | اعتماد / التراجع عن القناة المكتوبة |\n| اللوحة المفتوحة | <kbd>Escape</kbd> | الإغلاق واستعادة القيمة التي فُتحت بها اللوحة |"
+    },
+    "52578fe7c691": {
+      "source": "An outside click closes the panel and keeps the current value.",
+      "translation": "تؤدي النقرة في الخارج إلى إغلاق اللوحة والإبقاء على القيمة الحالية."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

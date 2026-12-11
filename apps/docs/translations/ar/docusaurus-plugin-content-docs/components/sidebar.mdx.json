@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/sidebar.mdx",
+  "segments": {
+    "f5171c931c5c": {
+      "source": "Sidebar",
+      "translation": "Sidebar"
+    },
+    "f3922ab142d5": {
+      "source": "Side navigation for an application shell, with grouped items, nested submenus, a search row, header and footer bands, and a collapsible icon rail.",
+      "translation": "تنقل جانبي لإطار التطبيق، مع عناصر مجمّعة، وقوائم فرعية متداخلة، وصف للبحث، وشريطَي ترويسة وتذييل، وشريط أيقونات ضيق قابل للطي."
+    },
+    "ce880947b153": {
+      "source": "# Sidebar {#sidebar}",
+      "translation": "# Sidebar {#sidebar}"
+    },
+    "9e7fca8e040b": {
+      "source": "`Sidebar` is the side navigation of an application shell. It holds groups of\nitems, items that disclose nested submenus, an optional search row, and header\nand footer bands for a logo, a user or a support card. It collapses to an\nicon-only rail, either on its own (uncontrolled) or driven by the layout around\nit (controlled).",
+      "translation": "`Sidebar` هو التنقل الجانبي لإطار التطبيق. يحتوي على مجموعات من\nالعناصر، وعناصر تكشف قوائم فرعية متداخلة، وصف بحث اختياري، وشريطَي ترويسة\nوتذييل لشعار أو مستخدم أو بطاقة دعم. ويُطوى إلى شريط ضيق\nبالأيقونات فقط، إما من تلقاء نفسه (غير متحكَّم به) أو بتوجيه من التخطيط المحيط\nبه (متحكَّم به)."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "4ff7aa3762ec": {
+      "source": "`Sidebar.Item` renders a link (`<a>`) by default. Pass your router's link\ncomponent through `as` (for example `as={NextLink}`), or `as=\"button\"` for an\naction.",
+      "translation": "يعرض `Sidebar.Item` رابطًا (`<a>`) افتراضيًا. مرّر مكوّن الرابط الخاص بالموجّه\nعبر `as` (مثلًا `as={NextLink}`)، أو `as=\"button\"` لتنفيذ\nإجراء."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "1d417d5f0bf0": {
+      "source": "## Collapsed {#collapsed}",
+      "translation": "## الحالة المطويّة {#collapsed}"
+    },
+    "e0325ce0e251": {
+      "source": "`Sidebar.Trigger` collapses the sidebar to a rail that keeps only the\n`startContent` of each item. Labels stay in the accessibility tree, the search\nrow hides, and group labels give way to dividers. Pressing a submenu trigger on\nthe rail expands the sidebar and opens that submenu.",
+      "translation": "يطوي `Sidebar.Trigger` الشريط الجانبي إلى شريط ضيق لا يُبقي إلا\n`startContent` لكل عنصر. تبقى التسميات في شجرة إمكانية الوصول، ويُخفى صف\nالبحث، وتُستبدل تسميات المجموعات بفواصل. والضغط على مُشغِّل قائمة فرعية في\nالشريط الضيق يوسّع الشريط الجانبي ويفتح تلك القائمة الفرعية."
+    },
+    "ebe7e2a75a74": {
+      "source": "`collapsed` / `onCollapsedChange` are a controlled pair, and `defaultCollapsed`\nstarts an uncontrolled sidebar collapsed. The root emits `data-state`\n(`expanded` | `collapsed`) and `data-collapsed`.",
+      "translation": "`collapsed` / `onCollapsedChange` زوج للتحكم، و`defaultCollapsed`\nيبدأ الشريط الجانبي غير المتحكَّم به مطويًّا. ويُصدر العنصر الجذر `data-state`\n(`expanded` | `collapsed`) و`data-collapsed`."
+    },
+    "aa9ed015006c": {
+      "source": "### Width {#width}",
+      "translation": "### العرض {#width}"
+    },
+    "0a9a2fe2a842": {
+      "source": "The sidebar is `248px` wide and `80px` collapsed. A layout can read or change\nboth through the `--tk-sidebar-expanded-width` and\n`--tk-sidebar-collapsed-width` custom properties, set on the sidebar or any\nancestor. Give the sidebar a height (for example the full viewport) and its\ncontent scrolls between the header and the footer.",
+      "translation": "عرض الشريط الجانبي `248px`، و`80px` عندما يكون مطويًّا. ويمكن للتخطيط قراءة\nالقيمتين أو تغييرهما عبر الخاصيتين المخصصتين `--tk-sidebar-expanded-width` و\n`--tk-sidebar-collapsed-width`، المضبوطتين على الشريط الجانبي أو على أي\nعنصر سلف. امنح الشريط الجانبي ارتفاعًا (مثل كامل منفذ العرض) وسيُمرَّر\nمحتواه بين الترويسة والتذييل."
+    },
+    "381a8b16f23a": {
+      "source": "## Size {#size}",
+      "translation": "## الحجم {#size}"
+    },
+    "64da3aee552a": {
+      "source": "`size` scales the padding and gap of every item: `small`, `base` (the default)\nor `large`.",
+      "translation": "يغيّر `size` مقياس الحشوة والفجوة لكل عنصر: `small` أو `base` (الافتراضي)\nأو `large`."
+    },
+    "ef27a682f634": {
+      "source": "## Header and footer bands {#header-and-footer-bands}",
+      "translation": "## شريطا الترويسة والتذييل {#header-and-footer-bands}"
+    },
+    "bf296953dbba": {
+      "source": "`Sidebar.Header` and `Sidebar.Footer` take a `type`: `basic` (the default),\n`divided` (a border toward the content), `light` (a light band), `dark` or\n`primary` (a filled band with light content). Both accept a function of\n`{ collapsed }` as children, to show a smaller logo or only an avatar on the\nrail.",
+      "translation": "يقبل `Sidebar.Header` و`Sidebar.Footer` الخاصية `type`: `basic` (الافتراضي)،\nأو `divided` (حد باتجاه المحتوى)، أو `light` (شريط فاتح)، أو `dark` أو\n`primary` (شريط مُعبّأ بمحتوى فاتح). ويقبل كلاهما دالة تأخذ\n`{ collapsed }` كعناصر أبناء، لإظهار شعار أصغر أو صورة رمزية فقط على\nالشريط الضيق."
+    },
+    "90dcc5fa5b2b": {
+      "source": "## Item states {#item-states}",
+      "translation": "## حالات العناصر {#item-states}"
+    },
+    "41b32e4da001": {
+      "source": "`current` marks the page the user is on (`aria-current=\"page\"`). `disabled`\ntakes a link out of the tab order and cancels its clicks; on a `button` it sets\nthe native `disabled` attribute. `endContent` holds a count or a badge and hides\non the rail.",
+      "translation": "يحدد `current` الصفحة التي يوجد فيها المستخدم (`aria-current=\"page\"`). ويُخرج `disabled`\nالرابط من ترتيب التنقل بالمفتاح Tab ويُلغي نقراته؛ وعلى `button` يضبط\nالسمة الأصلية `disabled`. ويحتوي `endContent` على عدد أو شارة ويُخفى\nعلى الشريط الضيق."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## التسميات {#labels}"
+    },
+    "b2e38a03107f": {
+      "source": "`labels` names the landmark and the trigger in both states, merged per key over\nprovider `defaultProps.labels`. An explicit `aria-label` on the root or the\ntrigger wins.",
+      "translation": "تُسمّي `labels` المَعلم والمُشغِّل في الحالتين، وتُدمج لكل مفتاح على حدة متقدّمةً على\n`defaultProps.labels` في المزوّد. وتكون الأولوية لـ `aria-label` الصريحة على العنصر الجذر أو\nالمُشغِّل."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "d5b4524e76a7": {
+      "source": "- The root is a `<nav>` landmark named by `labels.landmark` (`\"Sidebar\"`).\n- `Sidebar.Trigger` is a button with `aria-expanded` and `aria-controls`\n  pointing at the sidebar. Its name switches between `labels.collapse` and\n  `labels.expand`.\n- `Sidebar.Group` is a `role=\"group\"`, named by its `Sidebar.GroupLabel` when it\n  has one.\n- The current item carries `aria-current=\"page\"`.\n- `Sidebar.SubmenuTrigger` is a disclosure button with `aria-expanded`, and\n  `aria-controls` while open.\n- On the rail, item labels are visually hidden but still name each item.\n- <kbd>Tab</kbd> moves through the items in order. While focus is on an item,\n  <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> move to the next or previous item\n  and <kbd>Home</kbd> / <kbd>End</kbd> to the first or last, skipping disabled\n  ones. Focus does not wrap.\n- <kbd>Enter</kbd> follows a link; <kbd>Enter</kbd> or <kbd>Space</kbd> presses\n  a button item or a submenu trigger.",
+      "translation": "- العنصر الجذر مَعلم `<nav>` يُسمّى عبر `labels.landmark` (`\"Sidebar\"`).\n- `Sidebar.Trigger` زر يحمل `aria-expanded` و`aria-controls`\n  يشيران إلى الشريط الجانبي. ويتبدل اسمه بين `labels.collapse` و\n  `labels.expand`.\n- `Sidebar.Group` هو `role=\"group\"`، يُسمّى عبر `Sidebar.GroupLabel` الخاص به عندما\n  يكون موجودًا.\n- يحمل العنصر الحالي `aria-current=\"page\"`.\n- `Sidebar.SubmenuTrigger` زر إفصاح يحمل `aria-expanded`، و\n  `aria-controls` أثناء فتحه.\n- على الشريط الضيق، تكون تسميات العناصر مخفية بصريًا لكنها لا تزال تُسمّي كل عنصر.\n- ينقل <kbd>Tab</kbd> عبر العناصر بالترتيب. وأثناء وجود التركيز على عنصر، ينقل\n  <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> إلى العنصر التالي أو السابق\n  وينقل <kbd>Home</kbd> / <kbd>End</kbd> إلى الأول أو الأخير، مع تخطي العناصر\n  المعطّلة. ولا يلتف التركيز.\n- يتبع <kbd>Enter</kbd> الرابط؛ ويضغط <kbd>Enter</kbd> أو <kbd>Space</kbd>\n  عنصر الزر أو مُشغِّل القائمة الفرعية."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    }
+  }
+}

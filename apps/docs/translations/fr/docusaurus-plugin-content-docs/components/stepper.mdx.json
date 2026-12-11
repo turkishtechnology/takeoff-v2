@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/stepper.mdx",
+  "segments": {
+    "b6694adff489": {
+      "source": "Stepper",
+      "translation": "Stepper"
+    },
+    "cd62f2845d30": {
+      "source": "Guides users through a multi-step flow with indicators, connecting rails, and per-step status. Supports linear progression, compact mode, orientations, and sizes.",
+      "translation": "Guide les utilisateurs à travers un parcours en plusieurs étapes, avec des indicateurs, des rails de liaison et un statut par étape. Prend en charge la progression linéaire, le mode compact, les orientations et les tailles."
+    },
+    "ccd5b1588377": {
+      "source": "# Stepper {#stepper}",
+      "translation": "# Stepper {#stepper}"
+    },
+    "682a29884545": {
+      "source": "`Stepper` guides users through a multi-step flow. Each step renders an indicator\n(status dot, status glyph, or custom content), an optional connecting rail, and\na title with an optional description. The active step is index-based and can be\ncontrolled or uncontrolled.",
+      "translation": "`Stepper` guide les utilisateurs à travers un parcours en plusieurs étapes. Chaque étape affiche un indicateur\n(point de statut, glyphe de statut ou contenu personnalisé), un rail de liaison facultatif, et\nun titre avec une description facultative. L'étape active est définie par son index et peut être\ncontrôlée ou non contrôlée."
+    },
+    "d1169ac27eb3": {
+      "source": "Steps are real `<button>` elements: keyboard users activate them with `Enter` or\n`Space`, arrow keys (plus `Home`/`End`) move focus along the list, and the\nactive step is announced through `aria-current=\"step\"`.",
+      "translation": "Les étapes sont de vrais éléments `<button>` : les utilisateurs du clavier les activent avec `Enter` ou\n`Space`, les touches fléchées (ainsi que `Home`/`End`) déplacent le focus le long de la liste, et\nl'étape active est annoncée via `aria-current=\"step\"`."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "5a36d3693593": {
+      "source": "## Step status {#step-status}",
+      "translation": "## Statut des étapes {#step-status}"
+    },
+    "60ac8ad232be": {
+      "source": "Steps before the active index show the completed treatment. Mark a step with\n`error` or `disabled`; both apply as modifiers without replacing the derived\nprogress status. Disabled steps are natively disabled buttons — they are\nunfocusable and unselectable.",
+      "translation": "Les étapes situées avant l'index actif affichent le traitement « terminé ». Marquez une étape avec\n`error` ou `disabled` ; les deux s'appliquent comme modificateurs sans remplacer le statut de\nprogression dérivé. Les étapes désactivées sont des boutons désactivés nativement : elles ne peuvent\nni recevoir le focus ni être sélectionnées."
+    },
+    "57b42c4b7db5": {
+      "source": "## Numbered indicators {#numbered-indicators}",
+      "translation": "## Indicateurs numérotés {#numbered-indicators}"
+    },
+    "da247466e4bb": {
+      "source": "Pass a number through `Stepper.Item`'s `indicator` prop when the indicator\nshould show step numbers instead of the default status glyphs. `indicator` also\naccepts a render function receiving the step's `status` and `index` — returning\n`undefined` falls back to the built-in glyphs, so completed steps regain the\ncheck.",
+      "translation": "Passez un nombre via la prop `indicator` de `Stepper.Item` lorsque l'indicateur\ndoit afficher des numéros d'étape au lieu des glyphes de statut par défaut. `indicator`\naccepte aussi une fonction de rendu qui reçoit le `status` et l'`index` de l'étape ; renvoyer\n`undefined` rétablit les glyphes intégrés, de sorte que les étapes terminées retrouvent\nla coche."
+    },
+    "3308c33b0883": {
+      "source": "## Linear progression {#linear-progression}",
+      "translation": "## Progression linéaire {#linear-progression}"
+    },
+    "4dc8add3f85f": {
+      "source": "With `linear`, users can revisit any previous step but only advance to the\nimmediate next step — and only while the current step is neither errored nor\ndisabled.",
+      "translation": "Avec `linear`, les utilisateurs peuvent revenir à n'importe quelle étape précédente, mais n'avancer qu'à\nl'étape immédiatement suivante, et seulement si l'étape courante n'est ni en erreur ni\ndésactivée."
+    },
+    "1ed407ad2c02": {
+      "source": "## Clickability {#clickability}",
+      "translation": "## Cliquabilité {#clickability}"
+    },
+    "47d0818662dc": {
+      "source": "Use `isClickable={false}` when a step should stay in the visual flow but not\nchange the active step on press.",
+      "translation": "Utilisez `isClickable={false}` lorsqu'une étape doit rester dans le flux visuel sans\nchanger l'étape active lorsqu'on appuie dessus."
+    },
+    "cddbdecd5239": {
+      "source": "## Reverse {#reverse}",
+      "translation": "## Inversé {#reverse}"
+    },
+    "a6d8a64fffe2": {
+      "source": "Use `reverse` to flip indicators and content along the cross axis without\nchanging the step order.",
+      "translation": "Utilisez `reverse` pour inverser les indicateurs et le contenu le long de l'axe transversal sans\nchanger l'ordre des étapes."
+    },
+    "cc197ae77601": {
+      "source": "## Vertical {#vertical}",
+      "translation": "## Vertical {#vertical}"
+    },
+    "2e01e1430c44": {
+      "source": "## Compact {#compact}",
+      "translation": "## Compact {#compact}"
+    },
+    "60ff3a163eec": {
+      "source": "`mode=\"compact\"` drops the rails: each step carries a progress border that\nrecolors with its status.",
+      "translation": "`mode=\"compact\"` supprime les rails : chaque étape porte une bordure de progression dont la couleur\nchange selon son statut."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Tailles {#sizes}"
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "28659a9079f6": {
+      "source": "- The root is an ordered list; each step is a list item wrapping a real\n  `<button>` trigger, so steps are focusable and keyboard-activatable by\n  default.\n- The active step's trigger carries `aria-current=\"step\"`.\n- Steps that cannot change the active step (non-clickable or blocked by\n  `linear`) expose `aria-disabled` and stay silent on press; `disabled` steps\n  are natively disabled and removed from the tab order.\n- Indicators and rails are decorative and hidden from assistive technology; a\n  step's accessible name comes from its title text, extended with a visually\n  hidden status suffix on completed/errored steps — localize it through the\n  root's `completedLabel`/`errorLabel` props.\n- `Stepper.Description` is linked to the trigger through `aria-describedby`\n  instead of inflating the accessible name.\n- Arrow keys along the stepper's orientation move focus between step triggers;\n  `Home` and `End` jump to the first and last focusable step.",
+      "translation": "- La racine est une liste ordonnée ; chaque étape est un élément de liste qui enveloppe un vrai\n  déclencheur `<button>` : les étapes sont donc focalisables et activables au clavier par\n  défaut.\n- Le déclencheur de l'étape active porte `aria-current=\"step\"`.\n- Les étapes qui ne peuvent pas changer l'étape active (non cliquables ou bloquées par\n  `linear`) exposent `aria-disabled` et ne réagissent pas à l'appui ; les étapes `disabled`\n  sont désactivées nativement et retirées de l'ordre de tabulation.\n- Les indicateurs et les rails sont décoratifs et masqués aux technologies d'assistance ; le\n  nom accessible d'une étape provient du texte de son titre, complété par un suffixe de statut\n  visuellement masqué sur les étapes terminées ou en erreur ; localisez-le via les props\n  `completedLabel`/`errorLabel` de la racine.\n- `Stepper.Description` est relié au déclencheur via `aria-describedby`\n  au lieu d'alourdir le nom accessible.\n- Les touches fléchées dans l'orientation du stepper déplacent le focus entre les déclencheurs d'étape ;\n  `Home` et `End` vont à la première et à la dernière étape focalisable."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

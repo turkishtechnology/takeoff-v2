@@ -1,0 +1,365 @@
+{
+  "source": "headless/Components/DropdownMenu.mdx",
+  "segments": {
+    "4566ff9b2ea6": {
+      "source": "DropdownMenu",
+      "translation": "DropdownMenu"
+    },
+    "e636ece2d021": {
+      "source": "Accessible dropdown menu component with keyboard navigation, typeahead search, and complete ARIA support.",
+      "translation": "Composant de menu déroulant accessible avec navigation au clavier, recherche par saisie prédictive et prise en charge ARIA complète."
+    },
+    "19fc86ff0943": {
+      "source": "# DropdownMenu {#dropdownmenu}",
+      "translation": "# DropdownMenu {#dropdownmenu}"
+    },
+    "48c2ee56b44e": {
+      "source": "Accessible dropdown menu component for creating interactive command menus with\nkeyboard navigation, typeahead search, and full ARIA support.",
+      "translation": "Composant de menu déroulant accessible pour créer des menus de commandes interactifs avec\nnavigation au clavier, recherche par saisie prédictive et prise en charge ARIA complète."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "8c1c4c26d54f": {
+      "source": "This example wraps the items in a `DropdownMenu.Viewport` with a bounded height,\nso the list scrolls within the menu. Keyboard navigation and typeahead keep the\nhighlighted item in view. It also demonstrates item highlighting, selection\naffordances, and the optional arrow.",
+      "translation": "Cet exemple enveloppe les éléments dans un `DropdownMenu.Viewport` de hauteur bornée,\nafin que la liste défile à l'intérieur du menu. La navigation au clavier et la saisie prédictive gardent\nl'élément en surbrillance visible. Il illustre aussi la mise en surbrillance des éléments, les indications\nde sélection et la flèche facultative."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "b218f3445b10": {
+      "source": "- ✅ Typeahead search for quick item selection\n- ✅ Controlled and uncontrolled state management\n- ✅ Automatic positioning with collision detection\n- ✅ Modal and non-modal modes\n- ✅ Customizable close behavior per item type\n- ✅ Automatic portal rendering to document.body\n- ✅ Polymorphic component API",
+      "translation": "- ✅ Recherche par saisie prédictive pour sélectionner rapidement un élément\n- ✅ Gestion d'état contrôlée et non contrôlée\n- ✅ Positionnement automatique avec détection des collisions\n- ✅ Modes modal et non modal\n- ✅ Comportement de fermeture personnalisable par type d'élément\n- ✅ Rendu automatique via un portail dans document.body\n- ✅ API de composant polymorphe"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "aa840b90f38a": {
+      "source": "The DropdownMenu component is built as a compound component with multiple parts:",
+      "translation": "Le composant DropdownMenu est un composant composé de plusieurs parties :"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Structure {#structure}"
+    },
+    "2c106281df1d": {
+      "source": "> `DropdownMenu.Viewport` is optional — omit it for short menus. Wrap the items\n> in a viewport when the list can grow long enough to need a bounded, scrollable\n> area.",
+      "translation": "> `DropdownMenu.Viewport` est facultatif — omettez-le pour les menus courts. Enveloppez les éléments\n> dans un viewport lorsque la liste peut devenir assez longue pour nécessiter une zone bornée et\n> défilante."
+    },
+    "b638b3ac82a5": {
+      "source": "**Alternative: Tree-shakeable named imports**",
+      "translation": "**Alternative : imports nommés compatibles avec le tree-shaking**"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Flux de données :**"
+    },
+    "8ac1296da5d1": {
+      "source": "- `DropdownMenu.Root` manages open/close state and provides context\n- `DropdownMenu.Trigger` controls menu visibility and manages focus\n- `DropdownMenu.Content` handles positioning, keyboard navigation, and item\n  collection\n- Menu items register themselves for keyboard navigation and typeahead",
+      "translation": "- `DropdownMenu.Root` gère l'état ouvert/fermé et fournit le contexte\n- `DropdownMenu.Trigger` contrôle la visibilité du menu et gère le focus\n- `DropdownMenu.Content` gère le positionnement, la navigation au clavier et la\n  collecte des éléments\n- Les éléments du menu s'enregistrent eux-mêmes pour la navigation au clavier et la saisie prédictive"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Exemples de code {#code-examples}"
+    },
+    "6b8b3e458b01": {
+      "source": "### Basic Dropdown Menu {#basic-dropdown-menu}",
+      "translation": "### Menu déroulant de base {#basic-dropdown-menu}"
+    },
+    "e56f4449c659": {
+      "source": "A simple dropdown menu with standard items.",
+      "translation": "Un menu déroulant simple avec des éléments standard."
+    },
+    "4e9b042f6c63": {
+      "source": "### Controlled Menu State {#controlled-menu-state}",
+      "translation": "### État du menu contrôlé {#controlled-menu-state}"
+    },
+    "bf2c70815e87": {
+      "source": "Control the menu's open state externally.",
+      "translation": "Contrôlez l'état d'ouverture du menu depuis l'extérieur."
+    },
+    "20eb99e80add": {
+      "source": "### Custom Positioning {#custom-positioning}",
+      "translation": "### Positionnement personnalisé {#custom-positioning}"
+    },
+    "627970944010": {
+      "source": "Control menu positioning.",
+      "translation": "Contrôlez le positionnement du menu."
+    },
+    "a5b6ccc44936": {
+      "source": "### Grouped Menu Items {#grouped-menu-items}",
+      "translation": "### Éléments de menu groupés {#grouped-menu-items}"
+    },
+    "a7a7d03afe50": {
+      "source": "Group related items together.",
+      "translation": "Regroupez les éléments liés."
+    },
+    "a1db1d906894": {
+      "source": "### Scrollable Menu {#scrollable-menu}",
+      "translation": "### Menu défilant {#scrollable-menu}"
+    },
+    "465e46f8f547": {
+      "source": "Wrap the items in `DropdownMenu.Viewport` to keep a long list within a bounded,\nscrollable area. The Viewport is headless — set a `max-height` and `overflow`\nvia CSS to enable scrolling. Keyboard navigation and typeahead automatically\nkeep the highlighted item in view.",
+      "translation": "Enveloppez les éléments dans `DropdownMenu.Viewport` pour contenir une longue liste dans une zone bornée\net défilante. Le Viewport est headless — définissez `max-height` et `overflow`\nen CSS pour activer le défilement. La navigation au clavier et la saisie prédictive gardent\nautomatiquement l'élément en surbrillance visible."
+    },
+    "2c578a1a9c44": {
+      "source": "### Disabled Items {#disabled-items}",
+      "translation": "### Éléments désactivés {#disabled-items}"
+    },
+    "5b0e2679c355": {
+      "source": "Disable specific menu items.",
+      "translation": "Désactivez certains éléments du menu."
+    },
+    "9aca579439e3": {
+      "source": "### Non-Modal Menu {#non-modal-menu}",
+      "translation": "### Menu non modal {#non-modal-menu}"
+    },
+    "a82c1ca6d9f4": {
+      "source": "Allow focus to leave the menu without closing.",
+      "translation": "Permettez au focus de quitter le menu sans le fermer."
+    },
+    "6b0936263fd9": {
+      "source": "### Menu with Arrow {#menu-with-arrow}",
+      "translation": "### Menu avec flèche {#menu-with-arrow}"
+    },
+    "5a96558273fc": {
+      "source": "Add a decorative arrow pointing to the trigger.",
+      "translation": "Ajoutez une flèche décorative pointant vers le déclencheur."
+    },
+    "53500f77a6f4": {
+      "source": "### Custom Close Behavior {#custom-close-behavior}",
+      "translation": "### Comportement de fermeture personnalisé {#custom-close-behavior}"
+    },
+    "4e0a2f0e632c": {
+      "source": "Control when the menu closes on selection.",
+      "translation": "Contrôlez quand le menu se ferme lors d'une sélection."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "7c7c189368f6": {
+      "source": "### DropdownMenu / DropdownMenu.Root {#dropdownmenu--dropdownmenuroot}",
+      "translation": "### DropdownMenu / DropdownMenu.Root {#dropdownmenu--dropdownmenuroot}"
+    },
+    "251cb9462217": {
+      "source": "The root container that manages the dropdown menu state and provides context to\nall child components. `DropdownMenu` and `DropdownMenu.Root` are the same\ncomponent - the difference is only import/notation style.",
+      "translation": "Le conteneur racine qui gère l'état du menu déroulant et fournit le contexte à\ntous les composants enfants. `DropdownMenu` et `DropdownMenu.Root` sont le même\ncomposant - seule la forme d'import/de notation diffère."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Props**"
+    },
+    "d7846d69f297": {
+      "source": "| Name             | Type                      | Default     | Description                                                                                                                                |\n| ---------------- | ------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ |\n| `id?`            | `string`                  | `undefined` | Custom base ID for ARIA relationships. Auto-generated if not provided. Sub-element IDs are derived as `${id}-trigger` and `${id}-content`. |\n| `open?`          | `boolean`                 | `undefined` | Controlled open state                                                                                                                      |\n| `defaultOpen?`   | `boolean`                 | `false`     | Initial open state (uncontrolled)                                                                                                          |\n| `onOpenChange?`  | `(open: boolean) => void` | `undefined` | Callback when open state changes                                                                                                           |\n| `modal?`         | `boolean`                 | `true`      | Whether menu traps focus (modal) or allows focus to leave                                                                                  |\n| `disabled?`      | `boolean`                 | `false`     | Disables all dropdown menu triggers (prevents opening)                                                                                     |\n| `dir?`           | `'ltr' \\| 'rtl'`          | `'ltr'`     | Reading direction for menu positioning                                                                                                     |\n| `closeOnSelect?` | `boolean`                 | `true`      | Whether to close menu on item selection                                                                                                    |\n| `children?`      | `React.ReactNode`         | `undefined` | Menu trigger and content                                                                                                                   |",
+      "translation": "| Nom              | Type                      | Défaut      | Description                                                                                                                                                  |\n| ---------------- | ------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| `id?`            | `string`                  | `undefined` | ID de base personnalisé pour les relations ARIA. Généré automatiquement s'il n'est pas fourni. Les ID des sous-éléments en sont dérivés : `${id}-trigger` et `${id}-content`. |\n| `open?`          | `boolean`                 | `undefined` | État d'ouverture contrôlé                                                                                                                                    |\n| `defaultOpen?`   | `boolean`                 | `false`     | État d'ouverture initial (non contrôlé)                                                                                                                      |\n| `onOpenChange?`  | `(open: boolean) => void` | `undefined` | Callback appelé lorsque l'état d'ouverture change                                                                                                            |\n| `modal?`         | `boolean`                 | `true`      | Indique si le menu piège le focus (modal) ou le laisse sortir                                                                                                |\n| `disabled?`      | `boolean`                 | `false`     | Désactive tous les déclencheurs du menu déroulant (empêche l'ouverture)                                                                                      |\n| `dir?`           | `'ltr' \\| 'rtl'`          | `'ltr'`     | Sens de lecture pour le positionnement du menu                                                                                                               |\n| `closeOnSelect?` | `boolean`                 | `true`      | Indique si le menu se ferme lors de la sélection d'un élément                                                                                                |\n| `children?`      | `React.ReactNode`         | `undefined` | Déclencheur et contenu du menu                                                                                                                               |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Événements**"
+    },
+    "1b4f598a4377": {
+      "source": "| Name           | Parameters        | Description               | When Triggered                                |\n| -------------- | ----------------- | ------------------------- | --------------------------------------------- |\n| `onOpenChange` | `(open: boolean)` | Open state change handler | User interaction or programmatic state change |",
+      "translation": "| Nom            | Paramètres        | Description                                   | Déclenchement                                               |\n| -------------- | ----------------- | --------------------------------------------- | ----------------------------------------------------------- |\n| `onOpenChange` | `(open: boolean)` | Gestionnaire du changement d'état d'ouverture | Interaction de l'utilisateur ou changement d'état par programmation |"
+    },
+    "9255804c539c": {
+      "source": "### DropdownMenu.Trigger {#dropdownmenutrigger}",
+      "translation": "### DropdownMenu.Trigger {#dropdownmenutrigger}"
+    },
+    "c2e0ee47806a": {
+      "source": "The button element that toggles the dropdown menu visibility. Extends all\n`Button` component props including polymorphic rendering via the `as` prop.",
+      "translation": "L'élément bouton qui bascule la visibilité du menu déroulant. Il reprend toutes les\nprops du composant `Button`, y compris le rendu polymorphe via la prop `as`."
+    },
+    "e469465383b0": {
+      "source": "| Name               | Type                                                                              | Default     | Description                                         |\n| ------------------ | --------------------------------------------------------------------------------- | ----------- | --------------------------------------------------- |\n| `as?`              | `React.ElementType`                                                               | `\"button\"`  | Element type to render as                           |\n| `children`         | `React.ReactNode \\| ((state: DropdownMenuTriggerRenderProps) => React.ReactNode)` | `undefined` | Trigger content or render props function            |\n| `disabled?`        | `boolean`                                                                         | `false`     | Whether the trigger is disabled                     |\n| `autoFocus?`       | `boolean`                                                                         | `false`     | Whether the button should receive focus on mount    |\n| `isLoading?`       | `boolean`                                                                         | `false`     | Loading state with screen reader support            |\n| `isPressed?`       | `boolean`                                                                         | `undefined` | Toggle state - creates a toggle button when defined |\n| `onPressedChange?` | `(pressed: boolean) => void`                                                      | `undefined` | Callback fired when toggle state changes            |\n| `ref?`             | `React.Ref<HTMLButtonElement \\| null>`                                            | `undefined` | Forwarded ref to trigger element                    |\n| `onClick?`         | `(event: React.MouseEvent) => void`                                               | `undefined` | Click event handler                                 |\n| `onKeyDown?`       | `(event: React.KeyboardEvent) => void`                                            | `undefined` | Keyboard event handler                              |\n| `...props`         | `ButtonProps`                                                                     | -           | All standard Button component attributes            |",
+      "translation": "| Nom                | Type                                                                              | Défaut      | Description                                                          |\n| ------------------ | --------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------- |\n| `as?`              | `React.ElementType`                                                               | `\"button\"`  | Type d'élément à rendre                                              |\n| `children`         | `React.ReactNode \\| ((state: DropdownMenuTriggerRenderProps) => React.ReactNode)` | `undefined` | Contenu du déclencheur ou fonction de render props                   |\n| `disabled?`        | `boolean`                                                                         | `false`     | Indique si le déclencheur est désactivé                              |\n| `autoFocus?`       | `boolean`                                                                         | `false`     | Indique si le bouton doit recevoir le focus au montage               |\n| `isLoading?`       | `boolean`                                                                         | `false`     | État de chargement pris en charge par les lecteurs d'écran           |\n| `isPressed?`       | `boolean`                                                                         | `undefined` | État de bascule - crée un bouton bascule lorsqu'il est défini        |\n| `onPressedChange?` | `(pressed: boolean) => void`                                                      | `undefined` | Callback déclenché lorsque l'état de bascule change                  |\n| `ref?`             | `React.Ref<HTMLButtonElement \\| null>`                                            | `undefined` | Ref transmise à l'élément déclencheur                                |\n| `onClick?`         | `(event: React.MouseEvent) => void`                                               | `undefined` | Gestionnaire de l'événement de clic                                  |\n| `onKeyDown?`       | `(event: React.KeyboardEvent) => void`                                            | `undefined` | Gestionnaire des événements clavier                                  |\n| `...props`         | `ButtonProps`                                                                     | -           | Tous les attributs standard du composant Button                      |"
+    },
+    "9bf9562b994b": {
+      "source": "**Render Props (DropdownMenuTriggerRenderProps)**",
+      "translation": "**Render props (DropdownMenuTriggerRenderProps)**"
+    },
+    "239ca11a3c67": {
+      "source": "| Property   | Type         | Description                          |\n| ---------- | ------------ | ------------------------------------ |\n| `isOpen`   | `boolean`    | Whether the dropdown menu is open    |\n| `disabled` | `boolean`    | Whether the trigger is disabled      |\n| `open`     | `() => void` | Function to open the dropdown menu   |\n| `close`    | `() => void` | Function to close the dropdown menu  |\n| `toggle`   | `() => void` | Function to toggle the dropdown menu |",
+      "translation": "| Propriété  | Type         | Description                                     |\n| ---------- | ------------ | ----------------------------------------------- |\n| `isOpen`   | `boolean`    | Indique si le menu déroulant est ouvert         |\n| `disabled` | `boolean`    | Indique si le déclencheur est désactivé         |\n| `open`     | `() => void` | Fonction qui ouvre le menu déroulant            |\n| `close`    | `() => void` | Fonction qui ferme le menu déroulant            |\n| `toggle`   | `() => void` | Fonction qui bascule le menu déroulant          |"
+    },
+    "82dc06fbde6c": {
+      "source": "| Name        | Parameters                     | Description            | When Triggered                 |\n| ----------- | ------------------------------ | ---------------------- | ------------------------------ |\n| `onClick`   | `(event: React.MouseEvent)`    | Mouse click handler    | User clicks trigger            |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Keyboard event handler | User presses key while focused |",
+      "translation": "| Nom         | Paramètres                     | Description                          | Déclenchement                                        |\n| ----------- | ------------------------------ | ------------------------------------ | ---------------------------------------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | Gestionnaire du clic de souris       | L'utilisateur clique sur le déclencheur              |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Gestionnaire des événements clavier  | L'utilisateur appuie sur une touche avec le focus    |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**Attributs HTML**"
+    },
+    "cd9c9f33b673": {
+      "source": "| Attribute       | Value                | Purpose                   |\n| --------------- | -------------------- | ------------------------- |\n| `data-state`    | `'open' \\| 'closed'` | Current state for styling |\n| `data-disabled` | `''`                 | Present when disabled     |",
+      "translation": "| Attribut        | Valeur               | Rôle                                 |\n| --------------- | -------------------- | ------------------------------------ |\n| `data-state`    | `'open' \\| 'closed'` | État actuel, pour le style           |\n| `data-disabled` | `''`                 | Présent lorsqu'il est désactivé      |"
+    },
+    "a7c20d3c56b2": {
+      "source": "### DropdownMenu.Content {#dropdownmenucontent}",
+      "translation": "### DropdownMenu.Content {#dropdownmenucontent}"
+    },
+    "2cef84fc63fc": {
+      "source": "The container for menu items with positioning, keyboard navigation, and\ntypeahead support.",
+      "translation": "Le conteneur des éléments du menu, avec positionnement, navigation au clavier et\nprise en charge de la saisie prédictive."
+    },
+    "ecd91760b7e3": {
+      "source": "| Name                    | Type                                     | Default         | Description                                                                                                              |\n| ----------------------- | ---------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------ |\n| `as?`                   | `React.ElementType`                      | `'div'`         | Polymorphic element type to render                                                                                       |\n| `side?`                 | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'bottom'`      | Preferred side for positioning                                                                                           |\n| `align?`                | `'start' \\| 'center' \\| 'end'`           | `'center'`      | Alignment relative to trigger                                                                                            |\n| `sideOffset?`           | `number`                                 | `8`             | Distance in pixels between the panel and the trigger                                                                     |\n| `container?`            | `HTMLElement \\| null`                    | `document.body` | Custom portal container element                                                                                          |\n| `onEscapeKeyDown?`      | `(event: KeyboardEvent) => void`         | `undefined`     | Escape key handler; `event.preventDefault()` prevents close                                                              |\n| `onPointerDownOutside?` | `(event: PointerEvent) => void`          | `undefined`     | Outside click handler; `event.preventDefault()` prevents close                                                           |\n| `onFocusOutside?`       | `(event: FocusEvent) => void`            | `undefined`     | Outside focus handler (cancelable event); `event.preventDefault()` prevents close (non-modal) or focus recapture (modal) |\n| `onKeyDown?`            | `(event: React.KeyboardEvent) => void`   | `undefined`     | Keyboard event handler                                                                                                   |\n| `ref?`                  | `React.Ref<HTMLElement \\| null>`         | `undefined`     | Forwarded ref to content element                                                                                         |\n| `children?`             | `React.ReactNode`                        | `undefined`     | Menu items and groups                                                                                                    |",
+      "translation": "| Nom                     | Type                                     | Défaut          | Description                                                                                                                                                  |\n| ----------------------- | ---------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| `as?`                   | `React.ElementType`                      | `'div'`         | Type d'élément polymorphe à rendre                                                                                                                           |\n| `side?`                 | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'bottom'`      | Côté préféré pour le positionnement                                                                                                                          |\n| `align?`                | `'start' \\| 'center' \\| 'end'`           | `'center'`      | Alignement par rapport au déclencheur                                                                                                                        |\n| `sideOffset?`           | `number`                                 | `8`             | Distance en pixels entre le panneau et le déclencheur                                                                                                        |\n| `container?`            | `HTMLElement \\| null`                    | `document.body` | Élément conteneur de portail personnalisé                                                                                                                    |\n| `onEscapeKeyDown?`      | `(event: KeyboardEvent) => void`         | `undefined`     | Gestionnaire de la touche Escape ; `event.preventDefault()` empêche la fermeture                                                                             |\n| `onPointerDownOutside?` | `(event: PointerEvent) => void`          | `undefined`     | Gestionnaire des clics à l'extérieur ; `event.preventDefault()` empêche la fermeture                                                                         |\n| `onFocusOutside?`       | `(event: FocusEvent) => void`            | `undefined`     | Gestionnaire du focus à l'extérieur (événement annulable) ; `event.preventDefault()` empêche la fermeture (non modal) ou la reprise du focus (modal)          |\n| `onKeyDown?`            | `(event: React.KeyboardEvent) => void`   | `undefined`     | Gestionnaire des événements clavier                                                                                                                          |\n| `ref?`                  | `React.Ref<HTMLElement \\| null>`         | `undefined`     | Ref transmise à l'élément de contenu                                                                                                                         |\n| `children?`             | `React.ReactNode`                        | `undefined`     | Éléments et groupes du menu                                                                                                                                  |"
+    },
+    "2ffd26056341": {
+      "source": "| Name                   | Parameters                     | Description         | When Triggered                                 |\n| ---------------------- | ------------------------------ | ------------------- | ---------------------------------------------- |\n| `onEscapeKeyDown`      | `(event: KeyboardEvent)`       | Escape key pressed  | User presses Escape while menu is open         |\n| `onPointerDownOutside` | `(event: PointerEvent)`        | Click outside menu  | User clicks outside menu bounds                |\n| `onFocusOutside`       | `(event: FocusEvent)`          | Focus leaves menu   | Focus moves outside menu (modal and non-modal) |\n| `onKeyDown`            | `(event: React.KeyboardEvent)` | Key pressed in menu | User presses any key while menu is focused     |",
+      "translation": "| Nom                    | Paramètres                     | Description                         | Déclenchement                                                          |\n| ---------------------- | ------------------------------ | ----------------------------------- | ---------------------------------------------------------------------- |\n| `onEscapeKeyDown`      | `(event: KeyboardEvent)`       | Touche Escape enfoncée              | L'utilisateur appuie sur Escape alors que le menu est ouvert           |\n| `onPointerDownOutside` | `(event: PointerEvent)`        | Clic à l'extérieur du menu          | L'utilisateur clique en dehors des limites du menu                     |\n| `onFocusOutside`       | `(event: FocusEvent)`          | Le focus quitte le menu             | Le focus sort du menu (modal et non modal)                             |\n| `onKeyDown`            | `(event: React.KeyboardEvent)` | Touche enfoncée dans le menu        | L'utilisateur appuie sur une touche alors que le menu a le focus       |"
+    },
+    "0b8ca0c4e9ed": {
+      "source": "| Attribute    | Value    | Purpose                        |\n| ------------ | -------- | ------------------------------ |\n| `data-state` | `'open'` | Indicates open state           |\n| `data-side`  | Side     | Current placement side         |\n| `data-align` | Align    | Current alignment              |\n| `tabIndex`   | `-1`     | Manages focus programmatically |",
+      "translation": "| Attribut     | Valeur   | Rôle                                          |\n| ------------ | -------- | --------------------------------------------- |\n| `data-state` | `'open'` | Indique l'état ouvert                         |\n| `data-side`  | Côté     | Côté de placement actuel                      |\n| `data-align` | Alignement | Alignement actuel                           |\n| `tabIndex`   | `-1`     | Gère le focus par programmation               |"
+    },
+    "5b8934aff2fb": {
+      "source": "### DropdownMenu.Viewport {#dropdownmenuviewport}",
+      "translation": "### DropdownMenu.Viewport {#dropdownmenuviewport}"
+    },
+    "73ebde742fb1": {
+      "source": "An optional scrollable region that wraps the menu items. Use it when the list\ncan grow long enough to need a bounded, scrollable area. Headless: renders a\nplain element with no visual opinions — apply a `max-height` and `overflow`\n(e.g. `overflow-y: auto`) via `className`/`style` to enable scrolling.",
+      "translation": "Une région défilante facultative qui enveloppe les éléments du menu. Utilisez-la lorsque la liste\npeut devenir assez longue pour nécessiter une zone bornée et défilante. Headless : elle rend\nun élément simple, sans parti pris visuel — appliquez un `max-height` et un `overflow`\n(par ex. `overflow-y: auto`) via `className`/`style` pour activer le défilement."
+    },
+    "d8409d6f46c0": {
+      "source": "Because menu items are focused programmatically (with `preventScroll`), the\nbrowser will not reveal off-screen items on its own. `DropdownMenu.Viewport` is\npurely presentational — it just provides the bounded, scrollable box. Keeping\nthe highlighted item visible during keyboard navigation and typeahead is handled\nby `DropdownMenu.Content`, which scrolls the item into its nearest scrollable\nancestor (this Viewport). It works the same whether or not a Viewport is\npresent.",
+      "translation": "Comme les éléments du menu reçoivent le focus par programmation (avec `preventScroll`), le\nnavigateur ne fait pas apparaître de lui-même les éléments hors écran. `DropdownMenu.Viewport` est\npurement présentationnel — il fournit simplement la boîte bornée et défilante. Garder\nl'élément en surbrillance visible pendant la navigation au clavier et la saisie prédictive est assuré\npar `DropdownMenu.Content`, qui fait défiler l'élément dans son ancêtre défilant le plus proche\n(ce Viewport). Le fonctionnement est identique, qu'un Viewport soit présent\nou non."
+    },
+    "a4697e58d642": {
+      "source": "Defaults to `role=\"presentation\"` so it stays transparent in the accessibility\ntree, preserving the `menu` → `menuitem` structure. Override `role` if you need\ndifferent semantics.",
+      "translation": "Il utilise par défaut `role=\"presentation\"` afin de rester transparent dans l'arbre\nd'accessibilité, en préservant la structure `menu` → `menuitem`. Remplacez `role` si vous avez besoin\nd'une sémantique différente."
+    },
+    "8a4fc324c182": {
+      "source": "| Name        | Type                             | Default          | Description                                                  |\n| ----------- | -------------------------------- | ---------------- | ------------------------------------------------------------ |\n| `as?`       | `React.ElementType`              | `'div'`          | Polymorphic element type to render                           |\n| `role?`     | `string`                         | `'presentation'` | ARIA role for the viewport element                           |\n| `ref?`      | `React.Ref<HTMLElement \\| null>` | `undefined`      | Forwarded ref to the viewport element                        |\n| `children?` | `React.ReactNode`                | `undefined`      | Menu items, groups, labels, and separators                   |\n| `...props`  | `HTMLAttributes`                 | -                | All standard element attributes (`className`, `style`, etc.) |",
+      "translation": "| Nom         | Type                             | Défaut           | Description                                                              |\n| ----------- | -------------------------------- | ---------------- | ------------------------------------------------------------------------ |\n| `as?`       | `React.ElementType`              | `'div'`          | Type d'élément polymorphe à rendre                                       |\n| `role?`     | `string`                         | `'presentation'` | Rôle ARIA de l'élément viewport                                          |\n| `ref?`      | `React.Ref<HTMLElement \\| null>` | `undefined`      | Ref transmise à l'élément viewport                                       |\n| `children?` | `React.ReactNode`                | `undefined`      | Éléments, groupes, libellés et séparateurs du menu                       |\n| `...props`  | `HTMLAttributes`                 | -                | Tous les attributs d'élément standard (`className`, `style`, etc.)       |"
+    },
+    "ccd82fec7d2f": {
+      "source": "| Name | Parameters | Description           | When Triggered                        |\n| ---- | ---------- | --------------------- | ------------------------------------- |\n| N/A  | N/A        | No interactive events | Viewport is a non-interactive wrapper |",
+      "translation": "| Nom  | Paramètres | Description                  | Déclenchement                                  |\n| ---- | ---------- | ---------------------------- | ---------------------------------------------- |\n| N/A  | N/A        | Aucun événement interactif   | Le viewport est un wrapper non interactif      |"
+    },
+    "1bcee7979f69": {
+      "source": "| Attribute | Value            | Purpose                                         |\n| --------- | ---------------- | ----------------------------------------------- |\n| `role`    | `'presentation'` | Keeps the viewport transparent in the a11y tree |",
+      "translation": "| Attribut  | Valeur           | Rôle                                                          |\n| --------- | ---------------- | ------------------------------------------------------------- |\n| `role`    | `'presentation'` | Garde le viewport transparent dans l'arbre d'accessibilité    |"
+    },
+    "9b4f45b1d12d": {
+      "source": "### DropdownMenu.Item {#dropdownmenuitem}",
+      "translation": "### DropdownMenu.Item {#dropdownmenuitem}"
+    },
+    "5112843a2dc1": {
+      "source": "A selectable menu item.",
+      "translation": "Un élément de menu sélectionnable."
+    },
+    "1fccb8b625e4": {
+      "source": "| Name         | Type                                    | Default      | Description                                                           |\n| ------------ | --------------------------------------- | ------------ | --------------------------------------------------------------------- |\n| `as?`        | `React.ElementType`                     | `'div'`      | Polymorphic element type to render                                    |\n| `role?`      | `string`                                | `'menuitem'` | ARIA role for the item element                                        |\n| `disabled?`  | `boolean`                               | `false`      | Whether item is disabled                                              |\n| `onSelect?`  | `(event: React.SyntheticEvent) => void` | `undefined`  | Selection handler                                                     |\n| `textValue?` | `string`                                | `undefined`  | Text value for typeahead (auto-detected from content if not provided) |\n| `ref?`       | `React.Ref<HTMLElement \\| null>`        | `undefined`  | Forwarded ref to item element                                         |\n| `children?`  | `React.ReactNode`                       | `undefined`  | Item content                                                          |",
+      "translation": "| Nom          | Type                                    | Défaut       | Description                                                                              |\n| ------------ | --------------------------------------- | ------------ | ---------------------------------------------------------------------------------------- |\n| `as?`        | `React.ElementType`                     | `'div'`      | Type d'élément polymorphe à rendre                                                       |\n| `role?`      | `string`                                | `'menuitem'` | Rôle ARIA de l'élément                                                                   |\n| `disabled?`  | `boolean`                               | `false`      | Indique si l'élément est désactivé                                                       |\n| `onSelect?`  | `(event: React.SyntheticEvent) => void` | `undefined`  | Gestionnaire de sélection                                                                |\n| `textValue?` | `string`                                | `undefined`  | Valeur textuelle pour la saisie prédictive (détectée depuis le contenu si non fournie)   |\n| `ref?`       | `React.Ref<HTMLElement \\| null>`        | `undefined`  | Ref transmise à l'élément                                                                |\n| `children?`  | `React.ReactNode`                       | `undefined`  | Contenu de l'élément                                                                     |"
+    },
+    "20adbeb34899": {
+      "source": "| Name             | Parameters                      | Description         | When Triggered                              |\n| ---------------- | ------------------------------- | ------------------- | ------------------------------------------- |\n| `onSelect`       | `(event: React.SyntheticEvent)` | Item selected       | User clicks or activates item with keyboard |\n| `onClick`        | `(event: React.MouseEvent)`     | Mouse click         | User clicks item                            |\n| `onKeyDown`      | `(event: React.KeyboardEvent)`  | Key pressed         | User presses key while item focused         |\n| `onPointerMove`  | `(event: React.PointerEvent)`   | Pointer movement    | Pointer moves over item                     |\n| `onPointerLeave` | `(event: React.PointerEvent)`   | Pointer leaves item | Pointer moves away from item                |\n| `onFocus`        | `(event: React.FocusEvent)`     | Item receives focus | Item gains focus                            |",
+      "translation": "| Nom              | Paramètres                      | Description                        | Déclenchement                                                    |\n| ---------------- | ------------------------------- | ---------------------------------- | ---------------------------------------------------------------- |\n| `onSelect`       | `(event: React.SyntheticEvent)` | Élément sélectionné                | L'utilisateur clique sur l'élément ou l'active au clavier        |\n| `onClick`        | `(event: React.MouseEvent)`     | Clic de souris                     | L'utilisateur clique sur l'élément                               |\n| `onKeyDown`      | `(event: React.KeyboardEvent)`  | Touche enfoncée                    | L'utilisateur appuie sur une touche alors que l'élément a le focus |\n| `onPointerMove`  | `(event: React.PointerEvent)`   | Déplacement du pointeur            | Le pointeur se déplace sur l'élément                             |\n| `onPointerLeave` | `(event: React.PointerEvent)`   | Le pointeur quitte l'élément       | Le pointeur s'éloigne de l'élément                               |\n| `onFocus`        | `(event: React.FocusEvent)`     | L'élément reçoit le focus          | L'élément obtient le focus                                       |"
+    },
+    "4556f16cb2be": {
+      "source": "| Attribute          | Value     | Purpose                                                               |\n| ------------------ | --------- | --------------------------------------------------------------------- |\n| `tabIndex`         | `0 \\| -1` | Controls keyboard focus (0 when highlighted, -1 otherwise)            |\n| `aria-disabled`    | `true`    | Present when disabled; conveys disabled state to assistive technology |\n| `data-disabled`    | `''`      | Present when disabled                                                 |\n| `data-highlighted` | `''`      | Present when highlighted                                              |",
+      "translation": "| Attribut           | Valeur    | Rôle                                                                                      |\n| ------------------ | --------- | ----------------------------------------------------------------------------------------- |\n| `tabIndex`         | `0 \\| -1` | Contrôle le focus clavier (0 en surbrillance, -1 sinon)                                   |\n| `aria-disabled`    | `true`    | Présent lorsqu'il est désactivé ; transmet l'état désactivé aux technologies d'assistance |\n| `data-disabled`    | `''`      | Présent lorsqu'il est désactivé                                                           |\n| `data-highlighted` | `''`      | Présent lorsqu'il est en surbrillance                                                     |"
+    },
+    "386cfee54331": {
+      "source": "### DropdownMenu.Separator {#dropdownmenuseparator}",
+      "translation": "### DropdownMenu.Separator {#dropdownmenuseparator}"
+    },
+    "b3133e226f9b": {
+      "source": "A visual separator between menu sections.",
+      "translation": "Un séparateur visuel entre les sections du menu."
+    },
+    "de988accb702": {
+      "source": "| Name   | Type                             | Default     | Description                        |\n| ------ | -------------------------------- | ----------- | ---------------------------------- |\n| `as?`  | `React.ElementType`              | `'div'`     | Polymorphic element type to render |\n| `ref?` | `React.Ref<HTMLElement \\| null>` | `undefined` | Forwarded ref to separator element |",
+      "translation": "| Nom    | Type                             | Défaut      | Description                                 |\n| ------ | -------------------------------- | ----------- | ------------------------------------------- |\n| `as?`  | `React.ElementType`              | `'div'`     | Type d'élément polymorphe à rendre          |\n| `ref?` | `React.Ref<HTMLElement \\| null>` | `undefined` | Ref transmise à l'élément séparateur        |"
+    },
+    "410da3b11f14": {
+      "source": "| Name | Parameters | Description           | When Triggered               |\n| ---- | ---------- | --------------------- | ---------------------------- |\n| N/A  | N/A        | No interactive events | Separator is non-interactive |",
+      "translation": "| Nom  | Paramètres | Description                  | Déclenchement                       |\n| ---- | ---------- | ---------------------------- | ----------------------------------- |\n| N/A  | N/A        | Aucun événement interactif   | Le séparateur n'est pas interactif  |"
+    },
+    "58df0345fae5": {
+      "source": "| Attribute          | Value          | Purpose               |\n| ------------------ | -------------- | --------------------- |\n| `data-orientation` | `'horizontal'` | Indicates orientation |",
+      "translation": "| Attribut           | Valeur         | Rôle                     |\n| ------------------ | -------------- | ------------------------ |\n| `data-orientation` | `'horizontal'` | Indique l'orientation    |"
+    },
+    "a1fd55942620": {
+      "source": "### DropdownMenu.Label {#dropdownmenulabel}",
+      "translation": "### DropdownMenu.Label {#dropdownmenulabel}"
+    },
+    "52185d4acca0": {
+      "source": "A non-interactive label for menu sections.",
+      "translation": "Un libellé non interactif pour les sections du menu."
+    },
+    "3aa0827ac74f": {
+      "source": "| Name        | Type                             | Default     | Description                        |\n| ----------- | -------------------------------- | ----------- | ---------------------------------- |\n| `as?`       | `React.ElementType`              | `'div'`     | Polymorphic element type to render |\n| `ref?`      | `React.Ref<HTMLElement \\| null>` | `undefined` | Forwarded ref to label element     |\n| `children?` | `React.ReactNode`                | `undefined` | Label content                      |",
+      "translation": "| Nom         | Type                             | Défaut      | Description                                 |\n| ----------- | -------------------------------- | ----------- | ------------------------------------------- |\n| `as?`       | `React.ElementType`              | `'div'`     | Type d'élément polymorphe à rendre          |\n| `ref?`      | `React.Ref<HTMLElement \\| null>` | `undefined` | Ref transmise à l'élément libellé           |\n| `children?` | `React.ReactNode`                | `undefined` | Contenu du libellé                          |"
+    },
+    "adbab9c569c1": {
+      "source": "| Name | Parameters | Description           | When Triggered           |\n| ---- | ---------- | --------------------- | ------------------------ |\n| N/A  | N/A        | No interactive events | Label is non-interactive |",
+      "translation": "| Nom  | Paramètres | Description                  | Déclenchement                    |\n| ---- | ---------- | ---------------------------- | -------------------------------- |\n| N/A  | N/A        | Aucun événement interactif   | Le libellé n'est pas interactif  |"
+    },
+    "fb0b1ce8f419": {
+      "source": "### DropdownMenu.Group {#dropdownmenugroup}",
+      "translation": "### DropdownMenu.Group {#dropdownmenugroup}"
+    },
+    "c3fbe880a3b2": {
+      "source": "A logical grouping container for related menu items.",
+      "translation": "Un conteneur de regroupement logique pour des éléments de menu liés."
+    },
+    "cfa88e99c24a": {
+      "source": "| Name        | Type                             | Default     | Description                        |\n| ----------- | -------------------------------- | ----------- | ---------------------------------- |\n| `as?`       | `React.ElementType`              | `'div'`     | Polymorphic element type to render |\n| `ref?`      | `React.Ref<HTMLElement \\| null>` | `undefined` | Forwarded ref to group element     |\n| `children?` | `React.ReactNode`                | `undefined` | Menu items or labels               |",
+      "translation": "| Nom         | Type                             | Défaut      | Description                                 |\n| ----------- | -------------------------------- | ----------- | ------------------------------------------- |\n| `as?`       | `React.ElementType`              | `'div'`     | Type d'élément polymorphe à rendre          |\n| `ref?`      | `React.Ref<HTMLElement \\| null>` | `undefined` | Ref transmise à l'élément groupe            |\n| `children?` | `React.ReactNode`                | `undefined` | Éléments ou libellés du menu                |"
+    },
+    "81056e33d2e5": {
+      "source": "| Name | Parameters | Description           | When Triggered                     |\n| ---- | ---------- | --------------------- | ---------------------------------- |\n| N/A  | N/A        | No interactive events | Group is non-interactive container |",
+      "translation": "| Nom  | Paramètres | Description                  | Déclenchement                                  |\n| ---- | ---------- | ---------------------------- | ---------------------------------------------- |\n| N/A  | N/A        | Aucun événement interactif   | Le groupe est un conteneur non interactif      |"
+    },
+    "5b38796ea446": {
+      "source": "| Attribute | Value     | Purpose                                         |\n| --------- | --------- | ----------------------------------------------- |\n| `role`    | `'group'` | Semantic grouping role for assistive technology |",
+      "translation": "| Attribut  | Valeur    | Rôle                                                                   |\n| --------- | --------- | ---------------------------------------------------------------------- |\n| `role`    | `'group'` | Rôle de regroupement sémantique pour les technologies d'assistance     |"
+    },
+    "7ab38240da4a": {
+      "source": "### DropdownMenu.Arrow {#dropdownmenuarrow}",
+      "translation": "### DropdownMenu.Arrow {#dropdownmenuarrow}"
+    },
+    "709a8cfb025e": {
+      "source": "Optional decorative arrow element that points to the trigger. Headless: renders\na plain element with no visual opinions — user provides all styling. Arrow ref\nis automatically managed via context.",
+      "translation": "Élément flèche décoratif facultatif qui pointe vers le déclencheur. Headless : il rend\nun élément simple, sans parti pris visuel — c'est à vous de fournir tout le style. La ref de la flèche\nest gérée automatiquement via le contexte."
+    },
+    "4596b60a0a8e": {
+      "source": "Supports polymorphic rendering via the `as` prop. When rendered as the default\n`svg`, sensible SVG defaults (`width`, `height`, `viewBox`, and a triangle\n`polygon`) are applied automatically. When rendered as another element (e.g.,\n`as=\"div\"`), SVG-specific attributes and default children are omitted.",
+      "translation": "Prend en charge le rendu polymorphe via la prop `as`. Lorsqu'il est rendu en tant que\n`svg` par défaut, des valeurs SVG par défaut raisonnables (`width`, `height`, `viewBox` et un\n`polygon` triangulaire) sont appliquées automatiquement. Lorsqu'il est rendu comme un autre élément (par ex.\n`as=\"div\"`), les attributs propres au SVG et les enfants par défaut sont omis."
+    },
+    "8af9fdc37f43": {
+      "source": "| Name         | Type                  | Default     | Description                                                                       |\n| ------------ | --------------------- | ----------- | --------------------------------------------------------------------------------- |\n| `as?`        | `React.ElementType`   | `'svg'`     | Polymorphic element type to render                                                |\n| `ref?`       | `React.Ref<Element>`  | `undefined` | Forward ref support                                                               |\n| `children?`  | `React.ReactNode`     | `undefined` | Custom arrow content. When `as=\"svg\"` (default), falls back to a triangle polygon |\n| `className?` | `string`              | `undefined` | CSS class names for styling                                                       |\n| `style?`     | `React.CSSProperties` | `undefined` | Custom styles for arrow                                                           |",
+      "translation": "| Nom          | Type                  | Défaut      | Description                                                                                    |\n| ------------ | --------------------- | ----------- | ---------------------------------------------------------------------------------------------- |\n| `as?`        | `React.ElementType`   | `'svg'`     | Type d'élément polymorphe à rendre                                                             |\n| `ref?`       | `React.Ref<Element>`  | `undefined` | Prise en charge de la transmission de ref                                                      |\n| `children?`  | `React.ReactNode`     | `undefined` | Contenu de flèche personnalisé. Avec `as=\"svg\"` (par défaut), se rabat sur un polygone triangulaire |\n| `className?` | `string`              | `undefined` | Noms de classes CSS pour le style                                                              |\n| `style?`     | `React.CSSProperties` | `undefined` | Styles personnalisés de la flèche                                                              |"
+    },
+    "028e9690dd9a": {
+      "source": "| Name | Parameters | Description                | When Triggered |\n| ---- | ---------- | -------------------------- | -------------- |\n| None | -          | Arrow is purely decorative | -              |",
+      "translation": "| Nom   | Paramètres | Description                           | Déclenchement |\n| ----- | ---------- | ------------------------------------- | ------------- |\n| Aucun | -          | La flèche est purement décorative     | -             |"
+    },
+    "03d5e5cdc937": {
+      "source": "| Attribute        | Value                                                          | Purpose                          |\n| ---------------- | -------------------------------------------------------------- | -------------------------------- |\n| `aria-hidden`    | `\"true\"`                                                       | Hidden from assistive technology |\n| `data-placement` | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"` (with optional align) | Indicates arrow placement        |",
+      "translation": "| Attribut         | Valeur                                                         | Rôle                                         |\n| ---------------- | -------------------------------------------------------------- | -------------------------------------------- |\n| `aria-hidden`    | `\"true\"`                                                       | Masqué des technologies d'assistance         |\n| `data-placement` | `\"top\" \\| \"bottom\" \\| \"left\" \\| \"right\"` (avec alignement facultatif) | Indique le placement de la flèche     |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "dce9f879ae2c": {
+      "source": "Complete keyboard behavior for the DropdownMenu component:",
+      "translation": "Comportement clavier complet du composant DropdownMenu :"
+    },
+    "54a16fb04129": {
+      "source": "| Key              | Action                                   | Context             | Notes                                                                               |\n| ---------------- | ---------------------------------------- | ------------------- | ----------------------------------------------------------------------------------- |\n| `Space`          | Opens menu / Activates item              | Trigger / Menu item | Opens menu from trigger, activates focused item                                     |\n| `Enter`          | Opens menu / Activates item              | Trigger / Menu item | Opens menu from trigger, activates focused item                                     |\n| `ArrowDown`      | Opens menu focusing first / Next item    | Trigger / Menu      | From trigger opens and focuses first item, in menu moves to next item               |\n| `ArrowUp`        | Opens menu focusing last / Previous item | Trigger / Menu      | From trigger opens and focuses last item, in menu moves to previous item            |\n| `Escape`         | Closes menu                              | Menu                | Restores focus to trigger; `onEscapeKeyDown(event.preventDefault())` prevents close |\n| `Tab`            | Navigate / Close                         | Menu                | In modal mode, moves through items; in non-modal mode, closes menu                  |\n| `Shift + Tab`    | Navigate backward                        | Menu (modal)        | Moves to previous item in modal mode                                                |\n| `Home`           | First item                               | Menu                | Moves focus to first item                                                           |\n| `End`            | Last item                                | Menu                | Moves focus to last item                                                            |\n| `Character keys` | Typeahead search                         | Menu                | Focuses first item matching typed characters                                        |",
+      "translation": "| Touche              | Action                                                      | Contexte                     | Remarques                                                                                              |\n| ------------------- | ----------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------ |\n| `Space`             | Ouvre le menu / Active l'élément                            | Déclencheur / Élément de menu | Ouvre le menu depuis le déclencheur, active l'élément qui a le focus                                  |\n| `Enter`             | Ouvre le menu / Active l'élément                            | Déclencheur / Élément de menu | Ouvre le menu depuis le déclencheur, active l'élément qui a le focus                                  |\n| `ArrowDown`         | Ouvre le menu sur le premier élément / Élément suivant      | Déclencheur / Menu           | Depuis le déclencheur, ouvre et place le focus sur le premier élément ; dans le menu, passe à l'élément suivant |\n| `ArrowUp`           | Ouvre le menu sur le dernier élément / Élément précédent    | Déclencheur / Menu           | Depuis le déclencheur, ouvre et place le focus sur le dernier élément ; dans le menu, passe à l'élément précédent |\n| `Escape`            | Ferme le menu                                               | Menu                         | Rend le focus au déclencheur ; `onEscapeKeyDown(event.preventDefault())` empêche la fermeture         |\n| `Tab`               | Navigue / Ferme                                             | Menu                         | En mode modal, parcourt les éléments ; en mode non modal, ferme le menu                               |\n| `Shift + Tab`       | Revient en arrière                                          | Menu (modal)                 | Passe à l'élément précédent en mode modal                                                              |\n| `Home`              | Premier élément                                             | Menu                         | Place le focus sur le premier élément                                                                  |\n| `End`               | Dernier élément                                             | Menu                         | Place le focus sur le dernier élément                                                                  |\n| `Character keys`    | Recherche par saisie prédictive                             | Menu                         | Place le focus sur le premier élément correspondant aux caractères saisis                              |"
+    }
+  }
+}

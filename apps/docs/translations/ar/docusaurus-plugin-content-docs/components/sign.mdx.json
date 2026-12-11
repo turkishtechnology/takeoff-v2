@@ -1,0 +1,81 @@
+{
+  "source": "docs/components/sign.mdx",
+  "segments": {
+    "8b3d8d665a76": {
+      "source": "Sign",
+      "translation": "Sign"
+    },
+    "fa370dbb7421": {
+      "source": "A compact status icon in a coloured box — four statuses with default icons, twelve palette colours for your own icon, five appearances, seven sizes.",
+      "translation": "أيقونة حالة مدمجة داخل مربع ملوّن — أربع حالات بأيقونات افتراضية، واثنا عشر لونًا من لوحة الألوان لأيقونتك الخاصة، وخمسة مظاهر، وسبعة أحجام."
+    },
+    "4801680964e3": {
+      "source": "# Sign {#sign}",
+      "translation": "# Sign {#sign}"
+    },
+    "7ee046c1326d": {
+      "source": "`Sign` is a compact icon in a coloured box. It marks a status or a category next\nto text — in a list row, a card header, an alert or a result screen. It is pure\nmarkup with no state or keyboard handling.",
+      "translation": "`Sign` أيقونة مدمجة داخل مربع ملوّن. تشير إلى حالة أو فئة بجوار\nالنص — في صف قائمة، أو ترويسة بطاقة، أو تنبيه، أو شاشة نتيجة. وهو ترميز بحت\nبلا حالة ولا معالجة للوحة المفاتيح."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "1b9c564d3a33": {
+      "source": "A status variant draws its own icon; for any other colour, pass the icon as\nchildren.",
+      "translation": "يرسم متغير الحالة أيقونته الخاصة؛ أما لأي لون آخر فمرّر الأيقونة كعناصر\nأبناء."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "db55c2e16d60": {
+      "source": "## Statuses {#statuses}",
+      "translation": "## الحالات {#statuses}"
+    },
+    "7a52a9d5e8dd": {
+      "source": "`info` (the default), `success`, `warning` and `danger` draw a default icon:\ninfo, check circle, warning triangle and alert circle. Children replace it.",
+      "translation": "ترسم `info` (الافتراضية) و`success` و`warning` و`danger` أيقونة افتراضية:\nمعلومات، ودائرة علامة صح، ومثلث تحذير، ودائرة تنبيه. وتستبدلها العناصر الأبناء."
+    },
+    "d5ef4f2aaf54": {
+      "source": "`appearance` picks the box: `filled` (the default) is a solid box with a light\nicon; `filledLight` a tinted box with a matching border; `outlinedLight` a light\nbox with a coloured border; `light` a light box with no border; `outlined` a\ntransparent box with a neutral border.",
+      "translation": "تختار `appearance` شكل المربع: `filled` (الافتراضي) مربع مصمت بأيقونة\nفاتحة؛ و`filledLight` مربع مُلوَّن بدرجة خفيفة مع حدّ مطابق؛ و`outlinedLight` مربع\nفاتح بحدّ ملوّن؛ و`light` مربع فاتح بلا حدّ؛ و`outlined` مربع\nشفاف بحدّ محايد."
+    },
+    "511b8c8eacef": {
+      "source": "## Colours with your own icon {#colours-with-your-own-icon}",
+      "translation": "## الألوان مع أيقونتك الخاصة {#colours-with-your-own-icon}"
+    },
+    "e2fa994e1add": {
+      "source": "`primary`, `secondary`, `neutral`, `verified`, `purple`, `cyan`, `business`,\n`teal` and `black` have no default icon — pass one as children. Any `svg`, icon\ncomponent or `img` works; the box sizes it.",
+      "translation": "لا تملك `primary` و`secondary` و`neutral` و`verified` و`purple` و`cyan` و`business`\nو`teal` و`black` أيقونة افتراضية — مرّر واحدة كعناصر أبناء. يصلح أي `svg` أو مكوّن\nأيقونة أو `img`؛ إذ يتولى المربع تحديد حجمها."
+    },
+    "f4dae753f1f1": {
+      "source": "## On dark surfaces {#on-dark-surfaces}",
+      "translation": "## على الأسطح الداكنة {#on-dark-surfaces}"
+    },
+    "a225a94c790a": {
+      "source": "`white` is made for dark backgrounds and supports every appearance.\n`whiteOverlay` and `darkOverlay` are translucent boxes for photos and coloured\nsurfaces; they have a single look and ignore `appearance`.",
+      "translation": "صُمّم `white` للخلفيات الداكنة ويدعم جميع المظاهر.\nأما `whiteOverlay` و`darkOverlay` فهما مربعان شبه شفافين للصور والأسطح\nالملوّنة؛ ولهما مظهر واحد ويتجاهلان `appearance`."
+    },
+    "354c362c396f": {
+      "source": "## Sizes and shape {#sizes-and-shape}",
+      "translation": "## الأحجام والشكل {#sizes-and-shape}"
+    },
+    "25a5e7c333c9": {
+      "source": "`size` runs from `xxsmall` (16px) through `xsmall` (20px), `small` (24px),\n`base` (32px, the default), `large` (40px) and `xlarge` (48px) to `xxlarge`\n(64px); the icon and the corner radius scale with it. `rounded` makes the box a\ncircle.",
+      "translation": "تمتد `size` من `xxsmall` (16px) مرورًا بـ `xsmall` (20px) و`small` (24px)\nو`base` (32px، الافتراضي) و`large` (40px) و`xlarge` (48px) وصولًا إلى `xxlarge`\n(64px)؛ ويتدرّج حجم الأيقونة ونصف قطر الزوايا معها. أما `rounded` فيجعل المربع\nدائرة."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "d242724f2bea": {
+      "source": "- A sign is decorative by default: it renders `aria-hidden=\"true\"`, because the\n  text beside it carries the meaning (the first row below).\n- When the sign itself carries information, give it an `aria-label` (or\n  `aria-labelledby`). It then renders `role=\"img\"` and is announced once with\n  that name (the second row).\n- The icon inside is always `aria-hidden`, so an icon's own title is never read\n  twice.\n- Colour alone should not carry the meaning: pair a status sign with text or a\n  label.",
+      "translation": "- الإشارة زخرفية افتراضيًا: فهي تعرض `aria-hidden=\"true\"`، لأن\n  النص المجاور لها يحمل المعنى (الصف الأول أدناه).\n- عندما تحمل الإشارة نفسها معلومة، أعطها `aria-label` (أو\n  `aria-labelledby`). عندئذٍ تعرض `role=\"img\"` ويُعلَن عنها مرة واحدة بذلك\n  الاسم (الصف الثاني).\n- الأيقونة الداخلية دائمًا `aria-hidden`، لذا لا يُقرأ عنوان الأيقونة نفسها\n  مرتين.\n- لا ينبغي أن يحمل اللون وحده المعنى: اقرن إشارة الحالة بنص أو\n  تسمية."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

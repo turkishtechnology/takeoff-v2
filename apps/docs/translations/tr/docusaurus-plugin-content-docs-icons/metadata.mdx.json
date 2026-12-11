@@ -1,0 +1,53 @@
+{
+  "source": "icons/metadata.mdx",
+  "segments": {
+    "db1c784524e1": {
+      "source": "Reference",
+      "translation": "Referans"
+    },
+    "8df265873f0d": {
+      "source": "# Reference {#reference}",
+      "translation": "# Referans {#reference}"
+    },
+    "0f350cf12ce7": {
+      "source": "Generated from `@takeoff-icons/core` metadata. Run\n`pnpm --filter docs gen:icons` to refresh the tables below after any icon\nchange.",
+      "translation": "`@takeoff-icons/core` meta verilerinden oluşturulmuştur. Herhangi bir ikon değişikliğinden\nsonra aşağıdaki tabloları yenilemek için `pnpm --filter docs gen:icons` komutunu çalıştırın."
+    },
+    "931f8f6bfc9e": {
+      "source": "## Categories {#categories}",
+      "translation": "## Kategoriler {#categories}"
+    },
+    "50ed783a08df": {
+      "source": "There are **1252** icons across **18** categories.",
+      "translation": "**18** kategoride toplam **1252** ikon bulunmaktadır."
+    },
+    "d4c2340f132f": {
+      "source": "| Category           | ID                   | Icons | Description                                         |\n| ------------------ | -------------------- | ----- | --------------------------------------------------- |\n| Actions            | `actions`            | 337   | General-purpose action and control icons.           |\n| AI                 | `ai`                 | 36    | Artificial intelligence, assistants and generation. |\n| Arrow              | `arrow`              | 167   | Directional arrows, carets and chevrons.            |\n| Aviation           | `aviation`           | 84    |                                                     |\n| Commerce           | `commerce`           | 45    | Money, payments, shopping and banking.              |\n| Data Analytics     | `data-analytics`     | 44    |                                                     |\n| Devices Hardware   | `devices-hardware`   | 58    |                                                     |\n| Files Documents    | `files-documents`    | 21    |                                                     |\n| Lifestyle          | `lifestyle`          | 171   |                                                     |\n| Lock Open Right    | `lock-open-right`    | 3     |                                                     |\n| Logistic           | `logistic`           | 29    |                                                     |\n| Media              | `media`              | 21    |                                                     |\n| People             | `people`             | 47    | Accounts, persons, groups and contacts.             |\n| Pin                | `pin`                | 9     |                                                     |\n| Security           | `security`           | 31    | Locks, passwords and encryption.                    |\n| Shapes Ui Elements | `shapes-ui-elements` | 68    |                                                     |\n| System Settings    | `system-settings`    | 28    |                                                     |\n| Uncategorized      | `uncategorized`      | 53    | Icons that have not been categorized yet.           |",
+      "translation": "| Kategori | ID | İkonlar | Açıklama |\n| ------------------ | -------------------- | ----- | --------------------------------------------------- |\n| Eylemler | `actions` | 337 | Genel amaçlı eylem ve kontrol ikonları. |\n| Yapay Zekâ | `ai` | 36 | Yapay zekâ, asistanlar ve üretim. |\n| Ok | `arrow` | 167 | Yön okları, şapka okları ve köşeli oklar. |\n| Havacılık | `aviation` | 84 |  |\n| Ticaret | `commerce` | 45 | Para, ödemeler, alışveriş ve bankacılık. |\n| Veri Analitiği | `data-analytics` | 44 |  |\n| Cihazlar ve Donanım | `devices-hardware` | 58 |  |\n| Dosyalar ve Belgeler | `files-documents` | 21 |  |\n| Yaşam Tarzı | `lifestyle` | 171 |  |\n| Lock Open Right | `lock-open-right` | 3 |  |\n| Lojistik | `logistic` | 29 |  |\n| Medya | `media` | 21 |  |\n| Kişiler | `people` | 47 | Hesaplar, kişiler, gruplar ve bağlantılar. |\n| Pin | `pin` | 9 |  |\n| Güvenlik | `security` | 31 | Kilitler, parolalar ve şifreleme. |\n| Şekiller ve UI Öğeleri | `shapes-ui-elements` | 68 |  |\n| Sistem Ayarları | `system-settings` | 28 |  |\n| Kategorisiz | `uncategorized` | 53 | Henüz kategorize edilmemiş ikonlar. |"
+    },
+    "f773989282ca": {
+      "source": "## Variant coverage {#variant-coverage}",
+      "translation": "## Varyant kapsamı {#variant-coverage}"
+    },
+    "afaa65249a5f": {
+      "source": "How many icons ship each `style/type` variant.",
+      "translation": "Her `style/type` varyantının kaç ikonla sunulduğu."
+    },
+    "6b671ad12715": {
+      "source": "| Variant            | Icons |\n| ------------------ | ----- |\n| `outlined/rounded` | 1252  |\n| `outlined/sharp`   | 1252  |\n| `outlined/bevel`   | 1250  |\n| `outlined/tk`      | 1196  |\n| `filled/rounded`   | 1251  |\n| `filled/sharp`     | 1252  |\n| `filled/bevel`     | 1250  |\n| `filled/tk`        | 1196  |",
+      "translation": "| Varyant | İkonlar |\n| ------------------ | ----- |\n| `outlined/rounded` | 1252 |\n| `outlined/sharp` | 1252 |\n| `outlined/bevel` | 1250 |\n| `outlined/tk` | 1196 |\n| `filled/rounded` | 1251 |\n| `filled/sharp` | 1252 |\n| `filled/bevel` | 1250 |\n| `filled/tk` | 1196 |"
+    },
+    "eb21c3fa5831": {
+      "source": "## Aliases {#aliases}",
+      "translation": "## Takma adlar {#aliases}"
+    },
+    "1ed2de280d48": {
+      "source": "**12** icons have search aliases.",
+      "translation": "**12** ikonun arama takma adları vardır."
+    },
+    "a3a68a283bda": {
+      "source": "| Icon                     | Aliases                         |\n| ------------------------ | ------------------------------- |\n| `chevron-top-circle`     | `chevron-circle-top`            |\n| `currency-lira-circle`   | `currency-liracircle`           |\n| `dialpad-1-circle`       | `dailpad-1-circle`              |\n| `drag-square`            | `drag-squre`                    |\n| `fast-forward`           | `fast-foward`                   |\n| `fast-forward-circle`    | `fast-foward-circle`            |\n| `fast-forward-square`    | `fast-foward-square`            |\n| `forward-circle`         | `foward-circle`                 |\n| `forward-square`         | `foward-square`                 |\n| `hard-drive-circle`      | `hard-drive-cirlce`             |\n| `place-square-square`    | `place-squarearrow-left-square` |\n| `repeat-vertical-circle` | `repeat-vertical-acircle`       |",
+      "translation": "| İkon | Takma adlar |\n| ------------------------ | ------------------------------- |\n| `chevron-top-circle` | `chevron-circle-top` |\n| `currency-lira-circle` | `currency-liracircle` |\n| `dialpad-1-circle` | `dailpad-1-circle` |\n| `drag-square` | `drag-squre` |\n| `fast-forward` | `fast-foward` |\n| `fast-forward-circle` | `fast-foward-circle` |\n| `fast-forward-square` | `fast-foward-square` |\n| `forward-circle` | `foward-circle` |\n| `forward-square` | `foward-square` |\n| `hard-drive-circle` | `hard-drive-cirlce` |\n| `place-square-square` | `place-squarearrow-left-square` |\n| `repeat-vertical-circle` | `repeat-vertical-acircle` |"
+    }
+  }
+}

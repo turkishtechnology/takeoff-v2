@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/meter-group.mdx",
+  "segments": {
+    "a0a610780306": {
+      "source": "MeterGroup",
+      "translation": "MeterGroup"
+    },
+    "4c3ae5332f29": {
+      "source": "Several values as coloured segments of one rail, with a legend or value cards beside it, horizontal or vertical.",
+      "translation": "Birkaç değeri, yanında bir gösterge veya değer kartlarıyla tek bir rayın renkli bölümleri olarak yatay ya da dikey gösterir."
+    },
+    "fe5a6a2c69eb": {
+      "source": "# MeterGroup {#metergroup}",
+      "translation": "# MeterGroup {#metergroup}"
+    },
+    "4d99c88aa952": {
+      "source": "`MeterGroup` shows several values as coloured segments of one rail, with a\nlegend or value cards beside it. Use [Progress](/docs/components/progress) for a\nsingle value. It is display only: no state, no keyboard handling.",
+      "translation": "`MeterGroup`, birkaç değeri tek bir rayın renkli bölümleri olarak, yanında bir\ngösterge veya değer kartlarıyla gösterir. Tek bir değer için\n[Progress](/docs/components/progress) kullanın. Yalnızca görüntüleme amaçlıdır:\ndurumu ve klavye işlemesi yoktur."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "1a9e665862fc": {
+      "source": "`value` is an array of `{ label, value, color?, icon? }`. Each segment takes\n`value / max` of the rail (`max` defaults to `100`), and segments past `max` are\ncut so the rail never overflows. Without children, the root renders the legend\nabove the rail.",
+      "translation": "`value`, `{ label, value, color?, icon? }` nesnelerinden oluşan bir dizidir. Her\nbölüm rayın `value / max` kadarını kaplar (`max` varsayılan olarak `100`'dür) ve\n`max` değerini aşan bölümler kesilir; böylece ray hiçbir zaman taşmaz. Children\nverilmediğinde kök, göstergeyi rayın üstünde oluşturur."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "b601be5fd22c": {
+      "source": "## Legend placement {#legend-placement}",
+      "translation": "## Gösterge yerleşimi {#legend-placement}"
+    },
+    "db417aa1567d": {
+      "source": "Parts render in the order you write them: put `MeterGroup.Legend` before the\nrail to show it above, after the rail to show it below.",
+      "translation": "Parçalar yazdığınız sırayla oluşturulur: `MeterGroup.Legend` öğesini üstte\ngöstermek için raydan önce, altta göstermek için raydan sonra yerleştirin."
+    },
+    "795b6aa0e01c": {
+      "source": "## Value cards {#value-cards}",
+      "translation": "## Değer kartları {#value-cards}"
+    },
+    "fa0a844a286b": {
+      "source": "`MeterGroup.Cards` shows one card per item: the label, the percentage and the\nitem's `icon`. The icon slot has no box of its own. It takes any node and gives\nit the item colour, so a plain icon or a status box fits.",
+      "translation": "`MeterGroup.Cards` her öğe için bir kart gösterir: etiket, yüzde ve öğenin\n`icon` değeri. İkon slot'unun kendine ait bir kutusu yoktur. Herhangi bir düğümü\nalır ve ona öğenin rengini verir; böylece düz bir ikon da bir durum kutusu da uyar."
+    },
+    "cc197ae77601": {
+      "source": "## Vertical {#vertical}",
+      "translation": "## Dikey {#vertical}"
+    },
+    "dd927d6e1527": {
+      "source": "`orientation=\"vertical\"` turns the rail upright and lays the parts out in a row;\nwithout children the legend sits to the right of the rail. Give the root a\nheight: the rail stretches to it.",
+      "translation": "`orientation=\"vertical\"` rayı dikey konuma getirir ve parçaları bir satırda\ndizer; children verilmediğinde gösterge rayın sağında yer alır. Köke bir\nyükseklik verin: ray bu yüksekliğe uzar."
+    },
+    "bfa8c36985cd": {
+      "source": "## Sizes and colours {#sizes-and-colours}",
+      "translation": "## Boyutlar ve renkler {#sizes-and-colours}"
+    },
+    "32b083a05599": {
+      "source": "`size` sets the rail thickness: `small` 4px, `base` 6px, `large` 8px. Items\nwithout a `color` take the next one of `info`, `success`, `danger`, `warning`,\n`purple` and `dark`.",
+      "translation": "`size` ray kalınlığını ayarlar: `small` 4px, `base` 6px, `large` 8px. `color`\ndeğeri olmayan öğeler sırayla `info`, `success`, `danger`, `warning`, `purple`\nve `dark` renklerinden bir sonrakini alır."
+    },
+    "5894751004ec": {
+      "source": "## Legend {#legend}",
+      "translation": "## Gösterge {#legend}"
+    },
+    "7e9b85948f0f": {
+      "source": "`MeterGroup.LegendItem` draws a `circle` (the default), `square` or `line`\nmarker, or an `icon` in its place. The legend also works outside a `MeterGroup`,\nfor example next to a chart: give it `LegendItem` children. On its own it is a\nreadable list.",
+      "translation": "`MeterGroup.LegendItem` bir `circle` (varsayılan), `square` veya `line`\nişaretçisi ya da onun yerine bir `icon` çizer. Gösterge bir `MeterGroup`\ndışında da, örneğin bir grafiğin yanında çalışır: ona `LegendItem` alt öğeleri\nverin. Tek başına kullanıldığında okunabilir bir listedir."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## Etiketler {#labels}"
+    },
+    "8b74db4c0d85": {
+      "source": "`labels` sets the legend text, the segment value text and the card unit. The\ntemplates take `{label}`, `{value}` and `{percent}`, so a translation can put\nthe percent sign first.",
+      "translation": "`labels` gösterge metnini, bölüm değer metnini ve kart birimini ayarlar.\nŞablonlar `{label}`, `{value}` ve `{percent}` alır; böylece bir çeviri yüzde\nişaretini başa koyabilir."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "f61411a8f272": {
+      "source": "- The root is a `role=\"group\"` named by `aria-label` (default `Meter group`) or\n  `aria-labelledby`. Name it after what it measures.\n- Each segment is a `role=\"meter\"` named by its `label`, with `aria-valuenow`,\n  `aria-valuemin`, `aria-valuemax` and an `aria-valuetext` such as `16%`.\n- Inside a `MeterGroup`, the legend and the cards repeat what the meters already\n  say, so they are hidden from assistive technology. A legend on its own is a\n  normal list.",
+      "translation": "- Kök, `aria-label` (varsayılan `Meter group`) veya `aria-labelledby` ile\n  adlandırılan bir `role=\"group\"` öğesidir. Ona ölçtüğü şeye göre ad verin.\n- Her bölüm, `label` değeriyle adlandırılan; `aria-valuenow`, `aria-valuemin`,\n  `aria-valuemax` ve `16%` gibi bir `aria-valuetext` içeren bir `role=\"meter\"` öğesidir.\n- Bir `MeterGroup` içinde gösterge ve kartlar, meter'ların zaten söylediğini\n  tekrar ettiğinden yardımcı teknolojilerden gizlenir. Tek başına bir gösterge\n  normal bir listedir."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

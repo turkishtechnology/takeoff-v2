@@ -1,0 +1,73 @@
+{
+  "source": "docs/components/button.mdx",
+  "segments": {
+    "794145f030ff": {
+      "source": "Button",
+      "translation": "Button"
+    },
+    "c60390d79e42": {
+      "source": "A clickable element that triggers an action. Supports loading, toggle, and icon slots.",
+      "translation": "عنصر قابل للنقر يُطلق إجراءً. يدعم حالة التحميل ووضع التبديل ومواضع الأيقونات."
+    },
+    "bed6d8af5fb7": {
+      "source": "# Button {#button}",
+      "translation": "# Button {#button}"
+    },
+    "a5d99b8ebe1e": {
+      "source": "`Button` triggers an action when clicked. It wraps the Spar headless button\nprimitive and adds Takeoff visual vocabulary — variant, size, loading state, and\nicon slots.",
+      "translation": "يُطلق `Button` إجراءً عند النقر عليه. وهو يغلّف العنصر الأساسي للزر عديم الواجهة (headless) في Spar\nويضيف إليه المفردات المرئية الخاصة بـ Takeoff — المتغير والحجم وحالة التحميل ومواضع\nالأيقونات."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## المتغيرات {#variants}"
+    },
+    "3400fccc5f66": {
+      "source": "## Appearance {#appearance}",
+      "translation": "## المظهر {#appearance}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "df654efded49": {
+      "source": "## Loading {#loading}",
+      "translation": "## التحميل {#loading}"
+    },
+    "b473f3999658": {
+      "source": "## Disabled {#disabled}",
+      "translation": "## التعطيل {#disabled}"
+    },
+    "5a0229875384": {
+      "source": "## Toggle {#toggle}",
+      "translation": "## التبديل {#toggle}"
+    },
+    "dc62be0f487a": {
+      "source": "## Icons {#icons}",
+      "translation": "## الأيقونات {#icons}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "6a0df9d376f1": {
+      "source": "- Renders a native `<button>` element by default with correct `type=\"button\"`.\n- `loading` surfaces `aria-busy=\"true\"` and `aria-live=\"polite\"` for screen\n  readers.\n- Toggle mode exposes `aria-pressed` reflecting the current state.\n- Disabled buttons set `tabIndex={-1}` and the native `disabled` attribute.",
+      "translation": "- يعرض افتراضيًا عنصر `<button>` أصليًا مع `type=\"button\"` الصحيح.\n- تُظهر `loading` السمتين `aria-busy=\"true\"` و`aria-live=\"polite\"` لقارئات الشاشة.\n- يكشف وضع التبديل عن `aria-pressed` الذي يعكس الحالة الحالية.\n- تضبط الأزرار المعطّلة `tabIndex={-1}` والسمة الأصلية `disabled`."
+    },
+    "f6168f170e9d": {
+      "source": "| Key                                 | Behavior                   |\n| ----------------------------------- | -------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Activate the button.       |\n| <kbd>Tab</kbd>                      | Move focus to/from button. |",
+      "translation": "| المفتاح | السلوك |\n| ----------------------------------- | -------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | تفعيل الزر. |\n| <kbd>Tab</kbd> | نقل التركيز إلى الزر أو منه. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

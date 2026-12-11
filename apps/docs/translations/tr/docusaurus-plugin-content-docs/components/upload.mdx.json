@@ -1,0 +1,229 @@
+{
+  "source": "docs/components/upload.mdx",
+  "segments": {
+    "8bdf057f91e7": {
+      "source": "Upload",
+      "translation": "Upload"
+    },
+    "8eea2add2528": {
+      "source": "A file upload control with a click-to-browse trigger, drag-and-drop dropzone, per-file list, validation, and read-only view mode. Composes with Field for labels and helper text.",
+      "translation": "Tıklayıp göz atma tetikleyicisi, sürükle-bırak alanı, dosya bazında liste, doğrulama ve salt okunur görüntüleme modu sunan bir dosya yükleme kontrolü. Etiketler ve yardımcı metin için Field ile birlikte kullanılır."
+    },
+    "fb043f1e3193": {
+      "source": "# Upload {#upload}",
+      "translation": "# Upload {#upload}"
+    },
+    "d19365b4fb36": {
+      "source": "`Upload` is a compound, composition-first file control. The root owns the value\nand validation; the dropzone, trigger, list, and per-file actions are parts you\ncompose — the parts you place are the parts you get.",
+      "translation": "`Upload`, kompozisyon öncelikli, bileşik bir dosya kontrolüdür. Değer ve doğrulama köke\naittir; bırakma alanı, tetikleyici, liste ve dosya bazındaki eylemler sizin bir araya\ngetirdiğiniz parçalardır: yerleştirdiğiniz parçalar, elde ettiğiniz parçalardır."
+    },
+    "3d789d944fd8": {
+      "source": "It never uploads — no part of it does, `Upload.Submit` included. The transfer is\nyours: start it from `onFileAccept` as files are accepted, or from\n`Upload.Submit`'s `onClick` when the user sends the batch.",
+      "translation": "Hiçbir zaman yükleme yapmaz; `Upload.Submit` dahil hiçbir parçası yapmaz. Aktarım size\naittir: dosyalar kabul edildikçe `onFileAccept` içinden ya da kullanıcı grubu gönderdiğinde\n`Upload.Submit` öğesinin `onClick` işleyicisinden başlatın."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "4885d863cc00": {
+      "source": "## The value {#the-value}",
+      "translation": "## Değer {#the-value}"
+    },
+    "3620207b9151": {
+      "source": "An `UploadFile` points at a `File` rather than being one. `Upload` builds them\nfor picked and dropped files; for attachments already on the server, you build\nthem:",
+      "translation": "Bir `UploadFile`, kendisi bir dosya olmak yerine bir `File` nesnesine işaret eder. `Upload`,\nseçilen ve bırakılan dosyalar için bunları oluşturur; sunucuda zaten bulunan ekler için bunları\nsiz oluşturursunuz:"
+    },
+    "fdb4257cc2d9": {
+      "source": "| Field                  | Notes                                                                       |\n| ---------------------- | --------------------------------------------------------------------------- |\n| `name`, `size`, `type` | The entry's own value wins; its `File` is the fallback                      |\n| `file`, `url`          | The two ways an entry can have content. With neither, `download` is dropped |\n| `thumbUrl`             | A picture _of_ the file, for the preview. Never downloaded                  |\n| `status`               | Omitted means `idle`                                                        |",
+      "translation": "| Alan | Notlar |\n| ---------------------- | --------------------------------------------------------------------------- |\n| `name`, `size`, `type` | Girdinin kendi değeri önceliklidir; `File` nesnesi yedektir |\n| `file`, `url` | Bir girdinin içeriğe sahip olabileceği iki yol. İkisi de yoksa `download` kaldırılır |\n| `thumbUrl` | Önizleme için dosyanın _bir resmi_. Asla indirilmez |\n| `status` | Belirtilmezse `idle` anlamına gelir |"
+    },
+    "5a61511ebef7": {
+      "source": "## Validation {#validation}",
+      "translation": "## Doğrulama {#validation}"
+    },
+    "4f2aab4557b0": {
+      "source": "`accept`, `maxFileSize` (bytes), `maxFileCount`, and `multiple` go on the root.\nRejected files never enter `value` — `onFilesReject` reports them, carrying the\nlimit that broke rather than a message:",
+      "translation": "`accept`, `maxFileSize` (bayt), `maxFileCount` ve `multiple` köke verilir.\nReddedilen dosyalar asla `value` içine girmez; `onFilesReject` bunları bir mesaj yerine\naşılan sınırla birlikte bildirir:"
+    },
+    "fa95f60378a4": {
+      "source": "| `code`              | Also carries                          |\n| ------------------- | ------------------------------------- |\n| `file-too-large`    | `maxFileSize`                         |\n| `file-invalid-type` | `accept`                              |\n| `too-many-files`    | `maxFileCount` (1 without `multiple`) |",
+      "translation": "| `code` | Ayrıca taşıdığı |\n| ------------------- | ------------------------------------- |\n| `file-too-large` | `maxFileSize` |\n| `file-invalid-type` | `accept` |\n| `too-many-files` | `maxFileCount` (`multiple` olmadan 1) |"
+    },
+    "d3adb4dc7896": {
+      "source": "`onFileAccept` reports only the entries that just entered the value;\n`onValueChange` reports the whole next array, removals included. A duplicate of\na file already held fires neither — it is discarded before the limits are\nchecked, so re-offering a file a full upload already has is a no-op rather than\na `too-many-files` rejection.",
+      "translation": "`onFileAccept` yalnızca değere yeni giren girdileri bildirir; `onValueChange` ise\nkaldırmalar dahil sonraki dizinin tamamını bildirir. Zaten tutulan bir dosyanın kopyası\nikisini de tetiklemez; sınırlar kontrol edilmeden önce atılır, bu nedenle dolu bir yüklemede\nzaten bulunan bir dosyayı yeniden sunmak bir `too-many-files` reddi değil, etkisiz bir\nişlemdir."
+    },
+    "154b8eec03dd": {
+      "source": "`Upload.Dropzone` commits what was dropped after your own `onDrop` runs, and\ndoes so unconditionally. It is the one part that does **not** read\n`preventDefault()` as a veto: on a click, preventing the default is a deliberate\nact, but on a drop it is the boilerplate that stops the browser navigating to\nthe dropped file, and most `onDrop` handlers write it by reflex — so honouring\nit would turn that reflex into a zone that silently accepts nothing. To route a\ndrop through your own uploader, control the value: `onValueChange` (with\n`value`) sees the batch before it is kept.",
+      "translation": "`Upload.Dropzone`, bırakılanı sizin `onDrop` işleyiciniz çalıştıktan sonra koşulsuz olarak\nkaydeder. `preventDefault()` çağrısını bir veto olarak **okumayan** tek parça budur: bir\ntıklamada varsayılanı engellemek bilinçli bir eylemdir, ancak bir bırakmada tarayıcının\nbırakılan dosyaya gitmesini durduran standart koddur ve çoğu `onDrop` işleyicisi bunu\nalışkanlıkla yazar; buna uymak, o alışkanlığı sessizce hiçbir şey kabul etmeyen bir alana\ndönüştürürdü. Bir bırakmayı kendi yükleyicinizden geçirmek için değeri kontrol edin:\n`onValueChange` (`value` ile birlikte) grubu saklanmadan önce görür."
+    },
+    "e827afc9dedb": {
+      "source": "## Folders {#folders}",
+      "translation": "## Klasörler {#folders}"
+    },
+    "2a566e5d425e": {
+      "source": "`directory` turns the picker into a folder picker: choosing one takes every file\ninside it, recursively. It implies `multiple` — a folder is a batch by\ndefinition — and each `File` keeps its `webkitRelativePath`, which is where in\nthe tree it came from:",
+      "translation": "`directory`, seçiciyi bir klasör seçiciye dönüştürür: bir klasör seçmek, içindeki tüm\ndosyaları özyinelemeli olarak alır. `multiple` anlamını taşır (klasör tanımı gereği bir\ngruptur) ve her `File`, ağaçta nereden geldiğini gösteren `webkitRelativePath` değerini\nkorur:"
+    },
+    "21ab02f67429": {
+      "source": "Only the picker changes: `Upload.Dropzone` does not expand a dropped folder, so\na folder-first upload should say so in the zone's own copy rather than promise a\ndrop that never lands. Validation is unchanged — `accept` and `maxFileSize` run\nper file, and `maxFileCount` counts the flattened batch rather than the folders\nit arrived in.",
+      "translation": "Yalnızca seçici değişir: `Upload.Dropzone` bırakılan bir klasörü açmaz; bu nedenle klasör\nodaklı bir yükleme, hiç gerçekleşmeyecek bir bırakma vaat etmek yerine bunu alanın kendi\nmetninde belirtmelidir. Doğrulama değişmez: `accept` ve `maxFileSize` dosya başına çalışır,\n`maxFileCount` ise geldiği klasörleri değil, düzleştirilmiş grubu sayar."
+    },
+    "35648e6ae4ff": {
+      "source": "## Status & progress {#status--progress}",
+      "translation": "## Durum ve ilerleme {#status--progress}"
+    },
+    "9e28aaf5ead9": {
+      "source": "`status` and `progress` are consumer-owned — the component only displays them,\nin `Upload.ItemContent`'s support line under the file name:",
+      "translation": "`status` ve `progress` kullanıcıya aittir; komponent bunları yalnızca dosya adının altındaki\n`Upload.ItemContent` destek satırında gösterir:"
+    },
+    "9728383abc9a": {
+      "source": "| `status`     | Shows                                                             |\n| ------------ | ----------------------------------------------------------------- |\n| `idle`       | nothing                                                           |\n| `uploading`  | spinner + `Uploading…`, plus the bar while `progress` is a number |\n| `processing` | spinner + `Processing…`, never a bar                              |\n| `completed`  | check + `Completed`                                               |\n| `error`      | warning + the entry's `error`                                     |",
+      "translation": "| `status` | Gösterilen |\n| ------------ | ----------------------------------------------------------------- |\n| `idle` | hiçbir şey |\n| `uploading` | yükleme göstergesi + `Uploading…`, ayrıca `progress` bir sayı olduğu sürece çubuk |\n| `processing` | yükleme göstergesi + `Processing…`, asla çubuk yok |\n| `completed` | onay işareti + `Completed` |\n| `error` | uyarı + girdinin `error` değeri |"
+    },
+    "9dea7967f376": {
+      "source": "Driving them is your job, and the two in-flight statuses split it: `uploading`\nis the transfer, which knows its own percentage, and `processing` is whatever\nthe server does once the bytes have landed — a virus scan, a transcode, a parse\n— which reports only that it is running. The demo below mocks that scan and\nhands its verdict to a `Toaster` rather than to the row, because a result the\nuser may have to act on outlives the row it came from. Anything ending in `.zip`\nor `.exe` comes back quarantined, so both outcomes are reachable:",
+      "translation": "Bunları yönetmek sizin işinizdir ve süren iki durum bu işi böler: `uploading` kendi\nyüzdesini bilen aktarımdır; `processing` ise baytlar ulaştıktan sonra sunucunun yaptığı\nher şeydir (virüs taraması, dönüştürme, ayrıştırma) ve yalnızca çalıştığını bildirir.\nAşağıdaki demo bu taramayı taklit eder ve sonucunu satıra değil bir `Toaster` öğesine\niletir, çünkü kullanıcının üzerine işlem yapması gerekebilecek bir sonuç, geldiği satırdan\ndaha uzun yaşar. `.zip` veya `.exe` ile biten her şey karantinaya alınmış olarak döner;\nböylece her iki sonuca da ulaşılabilir:"
+    },
+    "6d5578554d97": {
+      "source": "Recovery is composition: replace the row's `Upload.ItemContent` and put the\nentry back to `uploading`.",
+      "translation": "Kurtarma bir kompozisyon meselesidir: satırın `Upload.ItemContent` öğesini değiştirin ve\ngirdiyi yeniden `uploading` durumuna getirin."
+    },
+    "5c824ae0f747": {
+      "source": "Every word the component renders on its own comes from a root prop, one per\nstring — the same shape as `Stepper`'s `completedLabel` / `errorLabel` or\n`Alert`'s `closeLabel`:",
+      "translation": "Komponentin kendiliğinden render ettiği her kelime, her metin için bir tane olmak üzere bir\nkök prop'tan gelir; `Stepper` komponentinin `completedLabel` / `errorLabel` ya da\n`Alert` komponentinin `closeLabel` prop'larıyla aynı yapıdadır:"
+    },
+    "55f16baa51cb": {
+      "source": "| Prop              | Default                  | Where it shows                                      |\n| ----------------- | ------------------------ | --------------------------------------------------- |\n| `uploadingLabel`  | `Uploading…`             | row support text while `uploading`                  |\n| `processingLabel` | `Processing…`            | row support text while `processing`                 |\n| `completedLabel`  | `Completed`              | row support text on `completed`                     |\n| `errorLabel`      | `Failed`                 | row support text on `error` with no `error` message |\n| `progressLabel`   | `{name} upload progress` | the progress bar's accessible name                  |\n| `downloadLabel`   | `Download {name}`        | `action=\"download\"` accessible name                 |\n| `removeLabel`     | `Remove {name}`          | `action=\"remove\"` accessible name                   |",
+      "translation": "| Prop | Varsayılan | Nerede görünür |\n| ----------------- | ------------------------ | --------------------------------------------------- |\n| `uploadingLabel` | `Uploading…` | `uploading` sırasında satır destek metni |\n| `processingLabel` | `Processing…` | `processing` sırasında satır destek metni |\n| `completedLabel` | `Completed` | `completed` durumunda satır destek metni |\n| `errorLabel` | `Failed` | `error` mesajı olmayan `error` durumunda satır destek metni |\n| `progressLabel` | `{name} upload progress` | ilerleme çubuğunun erişilebilir adı |\n| `downloadLabel` | `Download {name}` | `action=\"download\"` erişilebilir adı |\n| `removeLabel` | `Remove {name}` | `action=\"remove\"` erişilebilir adı |"
+    },
+    "cc7a6a66458d": {
+      "source": "The first four name the state alone — the row already shows the file and that it\nis an upload. The last three take a `{name}` placeholder so a translation can\nmove the file name inside the sentence\n(`removeLabel=\"{name} dosyasını kaldır\"`), which concatenating a verb and a name\ncannot do. An entry's own `error` beats `errorLabel`; an action's own `label`\nbeats `downloadLabel` / `removeLabel`.",
+      "translation": "İlk dördü yalnızca durumu adlandırır; satır zaten dosyayı ve bunun bir yükleme olduğunu\ngösterir. Son üçü bir `{name}` yer tutucusu alır; böylece bir çeviri dosya adını cümlenin\niçine taşıyabilir (`removeLabel=\"{name} dosyasını kaldır\"`); bir fiil ile bir adı yan yana\neklemek bunu yapamaz. Bir girdinin kendi `error` değeri `errorLabel` değerine üstün gelir;\nbir eylemin kendi `label` değeri `downloadLabel` / `removeLabel` değerlerine üstün gelir."
+    },
+    "d4b4057f60a7": {
+      "source": "A label that resolves to nothing (`''`, or an `undefined` out of a partial\ndictionary) is read differently by half: a blank status label drops the support\nline, glyph included, while a blank `progressLabel` / `downloadLabel` /\n`removeLabel` is ignored and the default stands — those exist only as accessible\nnames, and an icon-only control cannot go unnamed.",
+      "translation": "Hiçbir şeye çözümlenmeyen bir etiket (`''` ya da eksik bir sözlükten gelen `undefined`)\niki grupta farklı yorumlanır: boş bir durum etiketi destek satırını simgesiyle birlikte\nkaldırır; boş bir `progressLabel` / `downloadLabel` / `removeLabel` ise yok sayılır ve\nvarsayılan geçerli kalır, çünkü bunlar yalnızca erişilebilir ad olarak vardır ve yalnızca\nikon içeren bir kontrol adsız kalamaz."
+    },
+    "effa26bdf235": {
+      "source": "A localized app sets them once through the provider's `components` map rather\nthan at every call site:",
+      "translation": "Yerelleştirilmiş bir uygulama bunları her çağrı yerinde değil, provider'ın `components`\nharitası üzerinden bir kez ayarlar:"
+    },
+    "64ef6271c296": {
+      "source": "The file size is not in here. It is a number, so `Intl` writes it in the\nruntime's locale — the unit and the decimal mark both (`1.5 MB` in English,\n`1,5 MB` in Turkish).",
+      "translation": "Dosya boyutu burada yer almaz. Bir sayı olduğu için `Intl` onu çalışma zamanının yerel\nayarında yazar; hem birimi hem ondalık işaretini (İngilizcede `1.5 MB`,\nTürkçede `1,5 MB`)."
+    },
+    "b0e5d452e2bd": {
+      "source": "## Sending the batch {#sending-the-batch}",
+      "translation": "## Grubu gönderme {#sending-the-batch}"
+    },
+    "8df2f4eec2ba": {
+      "source": "`onFileAccept` sends each file the moment it is accepted. `Upload.Submit` is the\nother model: the value fills up, the user reads the list back, and one press\nsends what is in it. Nothing about the part performs the upload — it is a\n`Button` that knows when sending makes sense, and disables itself when it does\nnot: while the value is empty, and while a batch is already going (any file\n`uploading` or `processing`). The second is the double-submit the status\nvocabulary makes visible — press again mid-transfer and the same files go twice\n— so the part reads the status rather than asking you to wire\n`disabled={inFlight}` yourself. The transfer is still yours; only the guard is\nnot.",
+      "translation": "`onFileAccept`, her dosyayı kabul edildiği anda gönderir. `Upload.Submit` diğer modeldir:\ndeğer dolar, kullanıcı listeyi gözden geçirir ve tek bir basış içindekileri gönderir.\nParçanın kendisi yüklemeyi gerçekleştirmez; göndermenin ne zaman anlamlı olduğunu bilen ve\nanlamlı olmadığında kendini devre dışı bırakan bir `Button` öğesidir: değer boşken ve bir\ngrup zaten gönderilirken (herhangi bir dosya `uploading` veya `processing` durumundaysa).\nİkincisi, durum terimlerinin görünür kıldığı çift gönderimdir (aktarımın ortasında yeniden\nbasarsanız aynı dosyalar iki kez gider); bu yüzden parça, sizden `disabled={inFlight}`\nbağlamanızı istemek yerine durumu okur. Aktarım yine size aittir; yalnızca koruma\nsize ait değildir."
+    },
+    "4347cd5f1bd8": {
+      "source": "Its place is beside the Trigger, in the zone: browse and send are one decision,\nso they belong on one line. The zone stacks its children, so wrap the two in\n`Upload.Actions` — a row that holds whatever you put in it, `8px` apart rather\nthan on the zone's own looser rhythm. It is a layout box and nothing else, so a\nthird control or a file count goes in it just as well, and a zone holding only a\nTrigger needs none of it.",
+      "translation": "Yeri, alanın içinde Trigger'ın yanıdır: göz atma ve gönderme tek bir karardır, bu yüzden\ntek bir satıra aittir. Alan child'larını alt alta dizer; bu nedenle ikisini\n`Upload.Actions` içine sarın: içine koyduğunuz her şeyi alanın kendi daha gevşek ritmi yerine\n`8px` aralıkla tutan bir satır. Yalnızca bir düzen kutusudur; bu nedenle üçüncü bir kontrol\nya da dosya sayısı da aynı şekilde içine girer ve yalnızca bir Trigger içeren bir alanın\nbuna hiç ihtiyacı yoktur."
+    },
+    "903ebbeee145": {
+      "source": "Which model to pick is a question about the value, not about the API: an\nattachment that is only useful once the rest of a form is filled in belongs to a\nbatch, while a picture that has to appear in the row before anything else\nhappens does not. They compose — an `onFileAccept` that uploads to scratch\nstorage and a Submit that commits the batch is one flow, not two.",
+      "translation": "Hangi modelin seçileceği API ile değil, değerle ilgili bir sorudur: yalnızca formun geri\nkalanı doldurulduktan sonra işe yarayan bir ek bir gruba aittir; başka bir şey olmadan önce\nsatırda görünmesi gereken bir resim ise aitlik taşımaz. İkisi birlikte kullanılabilir:\ngeçici depolamaya yükleyen bir `onFileAccept` ve grubu kesinleştiren bir Submit iki değil,\ntek bir akıştır."
+    },
+    "7a25b589552f": {
+      "source": "This is also the part `readOnly` treats differently from the others. It freezes\nthe trigger and drops the remove action, but Submit stays live, because a review\nstep that shows what is attached and lets you send it is the whole point of the\nstate. Only `disabled` — the inert root — takes it down.",
+      "translation": "Bu aynı zamanda `readOnly` durumunun diğerlerinden farklı ele aldığı parçadır. Tetikleyiciyi\ndondurur ve kaldırma eylemini kaldırır, ancak Submit etkin kalır; çünkü ekli olanı gösteren\nve göndermenize izin veren bir gözden geçirme adımı bu durumun asıl amacıdır. Onu yalnızca\n`disabled` (etkisiz kök) devre dışı bırakır."
+    },
+    "baa9f927351a": {
+      "source": "## Per-file actions {#per-file-actions}",
+      "translation": "## Dosya bazında eylemler {#per-file-actions}"
+    },
+    "c6805d82b8b8": {
+      "source": "Each control in `Upload.ItemActions` is an `Upload.ItemAction` — an icon\n`Button` whose `action` names it and is mirrored as `data-action`. Two arrive\nwired:",
+      "translation": "`Upload.ItemActions` içindeki her kontrol bir `Upload.ItemAction` öğesidir; `action`\ndeğeri onu adlandıran ve `data-action` olarak yansıtılan bir ikon `Button`. İkisi\nhazır bağlanmış olarak gelir:"
+    },
+    "4105e43bf270": {
+      "source": "| `action`       | Does                                                                               | In read-only    |\n| -------------- | ---------------------------------------------------------------------------------- | --------------- |\n| `\"download\"`   | Saves the file — its `File` through an object URL, a preloaded entry via its `url` | Stays available |\n| `\"remove\"`     | Drops the file from `value`                                                        | Not rendered    |\n| any other name | Whatever your `onClick` does — `\"preview\"`, `\"retry\"`, …                           | Stays available |",
+      "translation": "| `action` | Ne yapar | Salt okunurda |\n| -------------- | ---------------------------------------------------------------------------------- | --------------- |\n| `\"download\"` | Dosyayı kaydeder: `File` nesnesini bir nesne URL'si üzerinden, önceden yüklenmiş bir girdiyi `url` değeriyle | Kullanılabilir kalır |\n| `\"remove\"` | Dosyayı `value` içinden çıkarır | Render edilmez |\n| başka herhangi bir ad | `onClick` işleyiciniz ne yapıyorsa: `\"preview\"`, `\"retry\"`, … | Kullanılabilir kalır |"
+    },
+    "b9a6ec8e8407": {
+      "source": "Each action reads the file from its `Upload.Item`. `label` sets your own\n`{name}` template, an explicit `aria-label` wins over both, and a built-in\nbehavior runs after your `onClick` unless you `preventDefault()` it.",
+      "translation": "Her eylem dosyayı kendi `Upload.Item` öğesinden okur. `label` kendi `{name}` şablonunuzu\nayarlar, açıkça verilen bir `aria-label` ikisine de üstün gelir ve yerleşik bir davranış,\n`preventDefault()` ile engellemediğiniz sürece `onClick` işleyicinizden sonra çalışır."
+    },
+    "754f413d7e13": {
+      "source": "Children are the override: on `Upload.ItemActions` they replace the default\ndownload + remove pair, on an `Upload.ItemAction` they replace its glyph. Bare\nactions on an `Upload.Item` are the shorthand for the first:",
+      "translation": "Children geçersiz kılma yoludur: `Upload.ItemActions` üzerinde varsayılan indirme + kaldırma\nçiftinin yerini alır, bir `Upload.ItemAction` üzerinde ise simgesinin yerini alır. Bir\n`Upload.Item` üzerindeki yalın eylemler, birincisinin kısa yoludur:"
+    },
+    "9d5e4bbb951d": {
+      "source": "All three kinds in one row below — a `\"preview\"` of your own beside the two that\narrive wired, and a remove that asks first. The veto is what makes that last one\npossible, and it is synchronous: the built-in reads `defaultPrevented` as soon\nas your handler returns, so a confirmation that resolves later has already\nmissed its chance to stop the removal.",
+      "translation": "Aşağıda üç türün tümü tek bir satırda: hazır bağlanmış gelen ikisinin yanında kendi\n`\"preview\"` eyleminiz ve önce soran bir kaldırma. Sonuncusunu mümkün kılan vetodur ve\nsenkrondur: yerleşik davranış, işleyiciniz döner dönmez `defaultPrevented` değerini okur;\nbu nedenle daha sonra sonuçlanan bir onay, kaldırmayı durdurma fırsatını çoktan kaçırmış olur."
+    },
+    "7709c6338cf1": {
+      "source": "The part is polymorphic, and the built-in save steps aside for an `href` on the\nlink form. It takes `as=\"a\"` to do that — a plain button has nowhere to put the\nattribute, so an `href` without it is ignored and the built-in save still runs.\n`download` is only honoured same-origin, so a cross-origin link opens the file:",
+      "translation": "Parça polimorfiktir ve yerleşik kaydetme, bağlantı biçimindeki bir `href` için kenara çekilir.\nBunun için `as=\"a\"` gerekir; düz bir düğmenin bu özniteliği koyacak yeri yoktur, bu nedenle\nonsuz bir `href` yok sayılır ve yerleşik kaydetme yine çalışır. `download` yalnızca aynı\nkaynakta (same-origin) dikkate alınır; bu nedenle farklı kaynaktaki bir bağlantı dosyayı açar:"
+    },
+    "c09551775c00": {
+      "source": "## The preview {#the-preview}",
+      "translation": "## Önizleme {#the-preview}"
+    },
+    "2e22867f093e": {
+      "source": "`Upload.Item` renders `Upload.ItemPreview` for you, in three branches per file:",
+      "translation": "`Upload.Item`, `Upload.ItemPreview` öğesini sizin için her dosya başına üç daldan biriyle render eder:"
+    },
+    "d0a5cf49e714": {
+      "source": "| Branch          | When                                                                   | Renders                                                         |\n| --------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------- |\n| Image thumbnail | The entry has a `thumbUrl`, or is itself an image (picked, or a `url`) | `<img>`: that URL directly, or an object URL revoked on unmount |\n| File-type icon  | PDF, Word, Excel, PowerPoint, JPG, PNG, MP4, TXT, ZIP                  | The shipped Takeoff icon for that format                        |\n| Extension badge | Anything else                                                          | The uppercased extension (`RTF`), or `FILE`                     |",
+      "translation": "| Dal | Ne zaman | Render ettiği |\n| --------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------- |\n| Görsel küçük resmi | Girdinin bir `thumbUrl` değeri var ya da kendisi bir görsel (seçilmiş veya bir `url`) | `<img>`: doğrudan o URL ya da unmount sırasında iptal edilen bir nesne URL'si |\n| Dosya türü ikonu | PDF, Word, Excel, PowerPoint, JPG, PNG, MP4, TXT, ZIP | O biçim için birlikte gelen Takeoff ikonu |\n| Uzantı rozeti | Diğer her şey | Büyük harfe çevrilmiş uzantı (`RTF`) ya da `FILE` |"
+    },
+    "445008ba0790": {
+      "source": "Matched on extension first, MIME type second. `thumbUrl` outranks both other\nbranches and takes no MIME check; an image whose URL fails to load falls back to\nthe icon.",
+      "translation": "Önce uzantıya, sonra MIME türüne göre eşleştirilir. `thumbUrl` diğer iki dala üstün gelir\nve MIME kontrolüne tabi değildir; URL'si yüklenemeyen bir görsel ikona geri döner."
+    },
+    "e0e3ab3dbfee": {
+      "source": "One entry per branch below — the two PDFs are the same format and differ only in\nwhether they carry a `thumbUrl`:",
+      "translation": "Aşağıda her dal için bir girdi var; iki PDF aynı biçimdedir ve yalnızca bir `thumbUrl`\ntaşıyıp taşımadıklarına göre farklılaşır:"
+    },
+    "5bc8901f74e2": {
+      "source": "`thumbUrl` is a picture _of_ the file, so it is the only way a format the\nbrowser cannot draw — a PDF's first page, a video's poster frame — reaches the\nimage branch. The download ignores it and still saves the file itself. The last\ntwo rows carry neither a `file` nor a `url`, which is also why they have nothing\nto download.",
+      "translation": "`thumbUrl` dosyanın _bir resmidir_; bu yüzden tarayıcının çizemediği bir biçimin (bir PDF'in\nilk sayfası, bir videonun poster karesi) görsel dalına ulaşmasının tek yolu odur. İndirme\nonu yok sayar ve yine dosyanın kendisini kaydeder. Son iki satır ne bir `file` ne de bir\n`url` taşır; indirilecek bir şeylerinin olmamasının nedeni de budur."
+    },
+    "ff16e0e88a94": {
+      "source": "Compose the part to replace the default outright, or use `classNames` /\n`slotProps` / `style` to keep it and restyle the box (`image`, `icon`,\n`extension` are its slots).",
+      "translation": "Varsayılanı tamamen değiştirmek için parçayı kendiniz oluşturun ya da onu koruyup kutuyu\nyeniden stillendirmek için `classNames` / `slotProps` / `style` kullanın (`image`, `icon`,\n`extension` onun yuvalarıdır)."
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## Durumlar {#states}"
+    },
+    "fd78710cf3f0": {
+      "source": "| Prop       | Effect                                                                                                                                                              |\n| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `readOnly` | Files stay downloadable; adding and removing are blocked. The remove action is not rendered at all, `Upload.Trigger` is frozen in place, `Upload.Submit` stays live |\n| `disabled` | Same anatomy, every control inert under `data-disabled`. The dropzone is recoloured, not faded                                                                      |\n| `invalid`  | Danger treatment, usually inherited from `Field`                                                                                                                    |",
+      "translation": "| Prop | Etki |\n| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `readOnly` | Dosyalar indirilebilir kalır; ekleme ve kaldırma engellenir. Kaldırma eylemi hiç render edilmez, `Upload.Trigger` yerinde dondurulur, `Upload.Submit` etkin kalır |\n| `disabled` | Aynı anatomi, her kontrol `data-disabled` altında etkisizdir. Bırakma alanı soluklaştırılmaz, yeniden renklendirilir |\n| `invalid` | Tehlike görünümü, genellikle `Field` öğesinden devralınır |"
+    },
+    "37e1b89d1641": {
+      "source": "All three resolve as `own prop ?? Field ?? false`. There is no `required` — a\nhidden file input cannot carry it, so `<Field required>` is the whole story.",
+      "translation": "Üçü de `own prop ?? Field ?? false` olarak çözümlenir. `required` yoktur; gizli bir dosya\ninput'u bunu taşıyamaz, bu yüzden her şey `<Field required>` ile ilgilidir."
+    },
+    "7af28855effb": {
+      "source": "The demo sets them on the `Field` rather than on the `Upload`, which is how a\nform usually reaches them:",
+      "translation": "Demo bunları `Upload` yerine `Field` üzerinde ayarlar; bir form genellikle bunlara bu yolla\nulaşır:"
+    },
+    "6fa26851fb3c": {
+      "source": "`readOnly` and `disabled` differ in shape, not just in weight: read-only takes\nthe remove action out of every row while leaving download and the files\nthemselves, because a view mode with a dead remove button is worse than one\nwithout it — and it freezes the trigger in place rather than dropping it, since\na zone with no browse button is a dashed box promising a drop that never lands.\n`disabled` changes nothing about the anatomy; every control in it just goes\ninert.",
+      "translation": "`readOnly` ve `disabled` yalnızca ağırlık olarak değil, biçim olarak da farklıdır: salt okunur\nmod, indirmeyi ve dosyaların kendisini bırakırken her satırdan kaldırma eylemini çıkarır;\nçünkü çalışmayan bir kaldırma düğmesi içeren bir görüntüleme modu, onsuz olandan daha kötüdür.\nAyrıca tetikleyiciyi kaldırmak yerine yerinde dondurur, çünkü göz atma düğmesi olmayan bir alan,\nhiç gerçekleşmeyecek bir bırakma vaat eden kesikli bir kutudur. `disabled` anatomide hiçbir\nşeyi değiştirmez; içindeki her kontrol yalnızca etkisiz\nhale gelir."
+    },
+    "a0850d1071a6": {
+      "source": "Paint your own dropzone content with `--tk-upload-dropzone-mark` and\n`--tk-upload-dropzone-support`, or it stays lit while the zone goes quiet.",
+      "translation": "Kendi bırakma alanı içeriğinizi `--tk-upload-dropzone-mark` ve\n`--tk-upload-dropzone-support` ile renklendirin; aksi halde alan sönükleşirken içerik parlak kalır."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "69a5ad982447": {
+      "source": "- The trigger and the per-file actions are real, focusable `<button>`s.\n  Icon-only actions carry a file-specific `aria-label` (\"Remove report.pdf\").\n- Inside a `Field`, the root is the labelled region (`role=\"group\"`), named by\n  `Field.Label` and described by `Field.Description` / `Field.ErrorMessage`.\n  Your own ARIA always wins.\n- The native file input is visually hidden but reachable through the trigger.\n- Removing a row moves focus before the row unmounts: to the next row's matching\n  action, or to the row above when the last one goes, or to `Upload.Trigger`\n  when the list empties. An unmounted control would otherwise hand focus back to\n  the document body, restarting every subsequent `Tab` from the top of the page.\n- Parts rendered through `as` stay operable from the keyboard — `Enter` and\n  `Space` run the same built-in behavior a click does — and an `as=\"a\"` trigger\n  or action is announced as a link while it has an `href` to follow.",
+      "translation": "- Tetikleyici ve dosya bazındaki eylemler gerçek, odaklanabilir `<button>` öğeleridir.\n  Yalnızca ikon içeren eylemler dosyaya özgü bir `aria-label` taşır (\"Remove report.pdf\").\n- Bir `Field` içinde kök, `Field.Label` ile adlandırılan ve `Field.Description` /\n  `Field.ErrorMessage` ile tanımlanan etiketli bölgedir (`role=\"group\"`).\n  Kendi ARIA değerleriniz her zaman önceliklidir.\n- Yerel dosya input'u görsel olarak gizlidir ancak tetikleyici aracılığıyla erişilebilirdir.\n- Bir satırı kaldırmak, satır unmount edilmeden önce odağı taşır: sonraki satırın eşleşen\n  eylemine, son satır kaldırılıyorsa üstteki satıra, liste boşalırsa `Upload.Trigger`\n  öğesine. Aksi halde unmount edilen bir kontrol odağı document body'ye geri verir ve\n  sonraki her `Tab` sayfanın en üstünden yeniden başlar.\n- `as` ile render edilen parçalar klavyeden kullanılabilir kalır (`Enter` ve\n  `Space`, bir tıklamanın çalıştırdığı yerleşik davranışın aynısını çalıştırır); `as=\"a\"`\n  olan bir tetikleyici veya eylem, izlenecek bir `href` değeri olduğu sürece bağlantı olarak duyurulur."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

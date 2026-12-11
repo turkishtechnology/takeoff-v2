@@ -1,0 +1,53 @@
+{
+  "source": "icons/usage/font.mdx",
+  "segments": {
+    "89c81de560ba": {
+      "source": "Icon font",
+      "translation": "خط الأيقونات"
+    },
+    "a2e9ae4d5dac": {
+      "source": "# Icon font {#icon-font}",
+      "translation": "# خط الأيقونات {#icon-font}"
+    },
+    "0472da7ae442": {
+      "source": "`@takeoff-icons/font` ships a webfont plus a stylesheet of utility classes. Use\nit when you want icons via CSS classes with zero JavaScript.",
+      "translation": "توفّر الحزمة `@takeoff-icons/font` خط ويب إلى جانب ملف أنماط يحتوي على أصناف مساعدة. استخدمها\nعندما تريد عرض الأيقونات عبر أصناف CSS دون أي JavaScript."
+    },
+    "dd96cf38252c": {
+      "source": "## Setup {#setup}",
+      "translation": "## الإعداد {#setup}"
+    },
+    "835b11c7a175": {
+      "source": "Import the stylesheet once (it pulls in the `@font-face` rules and `woff2`\nfiles):",
+      "translation": "استورد ملف الأنماط مرة واحدة (فهو يجلب قواعد `@font-face` وملفات `woff2`):"
+    },
+    "9af51091e4af": {
+      "source": "## Using an icon {#using-an-icon}",
+      "translation": "## استخدام أيقونة {#using-an-icon}"
+    },
+    "c6333a90d947": {
+      "source": "Apply the base `.ti` class plus the per-icon class `.ti-<name>`:",
+      "translation": "طبّق الصنف الأساسي `.ti` إضافةً إلى الصنف الخاص بكل أيقونة `.ti-<name>`:"
+    },
+    "33daed7471a7": {
+      "source": "## Choosing a variant {#choosing-a-variant}",
+      "translation": "## اختيار متغير {#choosing-a-variant}"
+    },
+    "99539451e9a0": {
+      "source": "The default is `outlined/rounded`. Switch **type** with a modifier class and\n**style** with the `-filled` suffix on the icon class:",
+      "translation": "المتغير الافتراضي هو `outlined/rounded`. غيّر **النوع** باستخدام صنف معدِّل، وغيّر\n**النمط** باستخدام اللاحقة `-filled` على صنف الأيقونة:"
+    },
+    "bbbe094677c0": {
+      "source": "## Sizing & color {#sizing--color}",
+      "translation": "## الحجم واللون {#sizing--color}"
+    },
+    "8dbe50626dd2": {
+      "source": "Icons are glyphs, so they size with `font-size` and color with `color`:",
+      "translation": "الأيقونات عبارة عن رموز خطية (glyphs)، لذا يُضبط حجمها باستخدام `font-size` ولونها باستخدام `color`:"
+    },
+    "79573479ee5a": {
+      "source": "Browse every icon name in the [Gallery](../gallery).",
+      "translation": "تصفّح أسماء جميع الأيقونات في [المعرض](../gallery)."
+    }
+  }
+}

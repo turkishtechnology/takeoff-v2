@@ -1,0 +1,129 @@
+{
+  "source": "headless/Components/Tour.mdx",
+  "segments": {
+    "cd9e8f38bcfe": {
+      "source": "Tour",
+      "translation": "Tour"
+    },
+    "9bd39ed080b1": {
+      "source": "Headless product tour — steps that point at elements on the page, a dimmed overlay with a spotlight cutout, and a step card that is centered when a step has no target.",
+      "translation": "Visite guidée de produit headless — des étapes qui pointent vers des éléments de la page, un overlay assombri avec une découpe en projecteur, et une carte d'étape centrée lorsqu'une étape n'a pas de cible."
+    },
+    "20a60f61a79b": {
+      "source": "# Tour {#tour}",
+      "translation": "# Tour {#tour}"
+    },
+    "0a0e8bbfaa15": {
+      "source": "A guided walkthrough of an interface. `Tour.Root` owns the open state and the\nactive step. Each `Tour.Step` names the element it points at; while it is the\nactive step its `Tour.Content` is portaled next to that element, or centered on\nscreen when the step has no target. `Tour.Overlay` dims the page and cuts a\nrounded hole around the active target.",
+      "translation": "Une présentation guidée d'une interface. `Tour.Root` gère l'état d'ouverture et\nl'étape active. Chaque `Tour.Step` désigne l'élément vers lequel elle pointe ; tant qu'elle est\nl'étape active, son `Tour.Content` est rendu via un portail à côté de cet élément, ou centré à\nl'écran lorsque l'étape n'a pas de cible. `Tour.Overlay` assombrit la page et découpe un\ntrou arrondi autour de la cible active."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "f7f8e931dbcb": {
+      "source": "- ✅ Steps target a CSS selector, an element, a ref or a function; a step with\n  no target, or one whose target is not found, is centered\n- ✅ Controlled or uncontrolled open state and active step\n- ✅ `onOpenChange(open, reason)` says why the tour closed: `finish`, `close`,\n  `escape` or `programmatic`\n- ✅ Floating UI placement with flip, shift and an arrow;\n  `data-reference-hidden` when the target scrolls out of view\n- ✅ Scrolls the target into view when a step opens (only when it is not already\n  fully visible)\n- ✅ SVG overlay with a spotlight cutout (`padding`, `radius`); the cutout\n  blocks clicks unless `allowTargetInteraction`\n- ✅ `role=\"dialog\"` content named by its title and described by its\n  description; `aria-modal` and a focus trap in modal tours\n- ✅ Escape closes, ArrowRight / ArrowLeft move between steps\n- ✅ Focus returns to where it was before the tour opened",
+      "translation": "- ✅ Les étapes ciblent un sélecteur CSS, un élément, une ref ou une fonction ; une étape sans\n  cible, ou dont la cible est introuvable, est centrée\n- ✅ État d'ouverture et étape active contrôlés ou non contrôlés\n- ✅ `onOpenChange(open, reason)` indique pourquoi la visite s'est fermée : `finish`, `close`,\n  `escape` ou `programmatic`\n- ✅ Placement Floating UI avec flip, shift et une flèche ;\n  `data-reference-hidden` lorsque la cible sort de la vue par défilement\n- ✅ Fait défiler la cible jusqu'à la vue à l'ouverture d'une étape (uniquement si elle n'est pas déjà\n  entièrement visible)\n- ✅ Overlay SVG avec une découpe en projecteur (`padding`, `radius`) ; la découpe\n  bloque les clics, sauf avec `allowTargetInteraction`\n- ✅ Contenu `role=\"dialog\"` nommé par son titre et décrit par sa\n  description ; `aria-modal` et piège à focus dans les visites modales\n- ✅ Escape ferme la visite, ArrowRight / ArrowLeft permettent de passer d'une étape à l'autre\n- ✅ Le focus revient là où il se trouvait avant l'ouverture de la visite"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "5cd9a0c7971d": {
+      "source": "Parts are also exported by name: `Tour` (the root, as `Tour.Root`), `TourStep`,\n`TourOverlay`, `TourContent`, `TourTitle`, `TourDescription`, `TourNext`,\n`TourPrev`, `TourClose`, `TourArrow`, plus `useTourContext`.",
+      "translation": "Les parties sont aussi exportées par nom : `Tour` (la racine, comme `Tour.Root`), `TourStep`,\n`TourOverlay`, `TourContent`, `TourTitle`, `TourDescription`, `TourNext`,\n`TourPrev`, `TourClose`, `TourArrow`, ainsi que `useTourContext`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "9595a8ac48c2": {
+      "source": "### Tour.Root {#tourroot}",
+      "translation": "### Tour.Root {#tourroot}"
+    },
+    "16f60de75009": {
+      "source": "State only; renders no DOM.",
+      "translation": "État uniquement ; ne rend aucun DOM."
+    },
+    "bd56a6012af6": {
+      "source": "| Name                  | Type      | Default   | Description                                              |\n| --------------------- | --------- | --------- | -------------------------------------------------------- |\n| `id?`                 | `string`  | generated | Base id; step title and description ids derive from it   |\n| `open?`               | `boolean` | —         | Controlled open state                                    |\n| `defaultOpen?`        | `boolean` | `false`   | Initial open state                                       |\n| `active?`             | `number`  | —         | Controlled zero-based active step                        |\n| `defaultActive?`      | `number`  | `0`       | Initial step; an uncontrolled tour returns to it on open |\n| `modal?`              | `boolean` | `true`    | `aria-modal` and a focus trap on the content             |\n| `keyboardNavigation?` | `boolean` | `true`    | ArrowRight / ArrowLeft move between steps                |\n| `closeOnEscape?`      | `boolean` | `true`    | Escape closes the tour                                   |",
+      "translation": "| Nom                   | Type      | Défaut    | Description                                                                  |\n| --------------------- | --------- | --------- | ---------------------------------------------------------------------------- |\n| `id?`                 | `string`  | généré    | Id de base ; les id du titre et de la description des étapes en dérivent     |\n| `open?`               | `boolean` | —         | État d'ouverture contrôlé                                                    |\n| `defaultOpen?`        | `boolean` | `false`   | État d'ouverture initial                                                     |\n| `active?`             | `number`  | —         | Étape active contrôlée, indexée à partir de zéro                             |\n| `defaultActive?`      | `number`  | `0`       | Étape initiale ; une visite non contrôlée y revient à l'ouverture            |\n| `modal?`              | `boolean` | `true`    | `aria-modal` et piège à focus sur le contenu                                 |\n| `keyboardNavigation?` | `boolean` | `true`    | ArrowRight / ArrowLeft permettent de passer d'une étape à l'autre            |\n| `closeOnEscape?`      | `boolean` | `true`    | Escape ferme la visite                                                       |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Événements {#events}"
+    },
+    "ccbf397c6fb9": {
+      "source": "| Name              | Parameters                                | When Triggered                                |\n| ----------------- | ----------------------------------------- | --------------------------------------------- |\n| `onOpenChange?`   | `open: boolean, reason?: TourCloseReason` | The tour opens or closes                      |\n| `onActiveChange?` | `index: number`                           | The active step changes                       |\n| `onFinish?`       | —                                         | Next on the last step, right before it closes |",
+      "translation": "| Nom               | Paramètres                                | Déclenchement                                                  |\n| ----------------- | ----------------------------------------- | -------------------------------------------------------------- |\n| `onOpenChange?`   | `open: boolean, reason?: TourCloseReason` | La visite s'ouvre ou se ferme                                  |\n| `onActiveChange?` | `index: number`                           | L'étape active change                                          |\n| `onFinish?`       | —                                         | Suivant sur la dernière étape, juste avant la fermeture        |"
+    },
+    "9a63e3855b86": {
+      "source": "### Tour.Step {#tourstep}",
+      "translation": "### Tour.Step {#tourstep}"
+    },
+    "678d6a747c79": {
+      "source": "Renders no DOM; its children render only while it is the active step. Steps are\nordered by mount order.",
+      "translation": "Ne rend aucun DOM ; ses enfants ne sont rendus que tant qu'elle est l'étape active. Les étapes sont\nordonnées selon leur ordre de montage."
+    },
+    "0f41156f2dd3": {
+      "source": "| Name              | Type                                     | Default    | Description                                 |\n| ----------------- | ---------------------------------------- | ---------- | ------------------------------------------- |\n| `target?`         | `TourTarget`                             | —          | Selector, element, ref or function          |\n| `side?`           | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'bottom'` | Preferred side; flips when there is no room |\n| `align?`          | `'start' \\| 'center' \\| 'end'`           | `'center'` | Alignment along the side                    |\n| `sideOffset?`     | `number`                                 | `12`       | Gap between target and content              |\n| `scrollIntoView?` | `boolean \\| ScrollIntoViewOptions`       | `true`     | Scroll the target to the viewport centre    |",
+      "translation": "| Nom               | Type                                     | Défaut     | Description                                              |\n| ----------------- | ---------------------------------------- | ---------- | -------------------------------------------------------- |\n| `target?`         | `TourTarget`                             | —          | Sélecteur, élément, ref ou fonction                      |\n| `side?`           | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'bottom'` | Côté préféré ; se retourne en cas de manque de place     |\n| `align?`          | `'start' \\| 'center' \\| 'end'`           | `'center'` | Alignement le long du côté                               |\n| `sideOffset?`     | `number`                                 | `12`       | Écart entre la cible et le contenu                       |\n| `scrollIntoView?` | `boolean \\| ScrollIntoViewOptions`       | `true`     | Fait défiler la cible jusqu'au centre du viewport        |"
+    },
+    "7921bc746c01": {
+      "source": "### Tour.Overlay {#touroverlay}",
+      "translation": "### Tour.Overlay {#touroverlay}"
+    },
+    "63b858da1446": {
+      "source": "A portaled, fixed `<svg>`: a `path[data-tour-overlay-mask]` with an even-odd\nhole, plus a transparent `rect[data-tour-overlay-shield]` over the hole unless\n`allowTargetInteraction`. Style the dim colour with `fill` on the path.",
+      "translation": "Un `<svg>` fixe rendu via un portail : un `path[data-tour-overlay-mask]` avec un trou\neven-odd, plus un `rect[data-tour-overlay-shield]` transparent au-dessus du trou, sauf avec\n`allowTargetInteraction`. Stylez la couleur d'assombrissement avec `fill` sur le path."
+    },
+    "27761752ccd6": {
+      "source": "| Name                      | Type                  | Default         | Description                     |\n| ------------------------- | --------------------- | --------------- | ------------------------------- |\n| `padding?`                | `number`              | `4`             | Space between target and cutout |\n| `radius?`                 | `number`              | `8`             | Corner radius of the cutout     |\n| `allowTargetInteraction?` | `boolean`             | `false`         | Let clicks reach the target     |\n| `container?`              | `HTMLElement \\| null` | `document.body` | Portal container                |",
+      "translation": "| Nom                       | Type                  | Défaut          | Description                                    |\n| ------------------------- | --------------------- | --------------- | ---------------------------------------------- |\n| `padding?`                | `number`              | `4`             | Espace entre la cible et la découpe            |\n| `radius?`                 | `number`              | `8`             | Rayon d'angle de la découpe                    |\n| `allowTargetInteraction?` | `boolean`             | `false`         | Laisse les clics atteindre la cible            |\n| `container?`              | `HTMLElement \\| null` | `document.body` | Conteneur du portail                           |"
+    },
+    "d223024a3ba2": {
+      "source": "| Attribute        | Value  | Purpose                      |\n| ---------------- | ------ | ---------------------------- |\n| `data-state`     | `open` | Always while rendered        |\n| `data-spotlight` | —      | The active step has a target |",
+      "translation": "| Attribut         | Valeur | Rôle                                  |\n| ---------------- | ------ | ------------------------------------- |\n| `data-state`     | `open` | Toujours présent pendant le rendu     |\n| `data-spotlight` | —      | L'étape active a une cible            |"
+    },
+    "0d3dc58d16a9": {
+      "source": "### Tour.Content {#tourcontent}",
+      "translation": "### Tour.Content {#tourcontent}"
+    },
+    "3248ee89e29c": {
+      "source": "| Name               | Type                             | Default         | Description                                |\n| ------------------ | -------------------------------- | --------------- | ------------------------------------------ |\n| `container?`       | `HTMLElement \\| null`            | `document.body` | Portal container                           |\n| `onOpenAutoFocus?` | `(event: Event) => void`         | —               | `preventDefault()` keeps focus where it is |\n| `onEscapeKeyDown?` | `(event: KeyboardEvent) => void` | —               | `preventDefault()` keeps the tour open     |",
+      "translation": "| Nom                | Type                             | Défaut          | Description                                       |\n| ------------------ | -------------------------------- | --------------- | ------------------------------------------------- |\n| `container?`       | `HTMLElement \\| null`            | `document.body` | Conteneur du portail                              |\n| `onOpenAutoFocus?` | `(event: Event) => void`         | —               | `preventDefault()` laisse le focus où il est      |\n| `onEscapeKeyDown?` | `(event: KeyboardEvent) => void` | —               | `preventDefault()` garde la visite ouverte        |"
+    },
+    "80f9fcbc7733": {
+      "source": "| Attribute               | Value                                      | Purpose                                  |\n| ----------------------- | ------------------------------------------ | ---------------------------------------- |\n| `role`                  | `dialog`                                   | Dialog semantics                         |\n| `aria-modal`            | `true`                                     | Modal tours                              |\n| `data-placement`        | `top \\| right \\| bottom \\| left \\| center` | Resolved side; `center` without a target |\n| `data-side`             | side                                       | Resolved side (targeted steps)           |\n| `data-align`            | `start \\| center \\| end`                   | Resolved alignment                       |\n| `data-reference-hidden` | —                                          | The target is out of view                |",
+      "translation": "| Attribut                | Valeur                                     | Rôle                                            |\n| ----------------------- | ------------------------------------------ | ----------------------------------------------- |\n| `role`                  | `dialog`                                   | Sémantique de boîte de dialogue                 |\n| `aria-modal`            | `true`                                     | Visites modales                                 |\n| `data-placement`        | `top \\| right \\| bottom \\| left \\| center` | Côté résolu ; `center` sans cible               |\n| `data-side`             | côté                                       | Côté résolu (étapes avec cible)                 |\n| `data-align`            | `start \\| center \\| end`                   | Alignement résolu                               |\n| `data-reference-hidden` | —                                          | La cible est hors de la vue                     |"
+    },
+    "b13348ed8167": {
+      "source": "### Tour.Next / Tour.Prev / Tour.Close {#tournext--tourprev--tourclose}",
+      "translation": "### Tour.Next / Tour.Prev / Tour.Close {#tournext--tourprev--tourclose}"
+    },
+    "f076677c05b4": {
+      "source": "Plain polymorphic `<button type=\"button\">`s. Children may be a function of\n`{ active, count, isFirst, isLast }`. A consumer `onClick` runs first;\n`event.preventDefault()` in it skips the action. `Tour.Next` finishes the tour\non the last step and carries `data-last` there. `Tour.Prev` renders nothing on\nthe first step.",
+      "translation": "De simples `<button type=\"button\">` polymorphes. Les enfants peuvent être une fonction de\n`{ active, count, isFirst, isLast }`. Un `onClick` du consommateur s'exécute en premier ;\n`event.preventDefault()` dans celui-ci empêche l'action. `Tour.Next` termine la visite\nà la dernière étape et y porte `data-last`. `Tour.Prev` ne rend rien à\nla première étape."
+    },
+    "e3498b68c279": {
+      "source": "### Tour.Title / Tour.Description / Tour.Arrow {#tourtitle--tourdescription--tourarrow}",
+      "translation": "### Tour.Title / Tour.Description / Tour.Arrow {#tourtitle--tourdescription--tourarrow}"
+    },
+    "5d089129cdec": {
+      "source": "`Tour.Title` (`<h2>`) and `Tour.Description` (`<p>`) carry the ids the content\npoints at. `Tour.Arrow` draws the pointer on the edge facing the target and\nrenders nothing on a centered step.",
+      "translation": "`Tour.Title` (`<h2>`) et `Tour.Description` (`<p>`) portent les id vers lesquels pointe\nle contenu. `Tour.Arrow` dessine le pointeur sur le bord tourné vers la cible et\nne rend rien sur une étape centrée."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "a5a50fbab766": {
+      "source": "| Key                        | Action                                         |\n| -------------------------- | ---------------------------------------------- |\n| `Escape`                   | Closes the tour (`closeOnEscape`)              |\n| `ArrowRight` / `ArrowLeft` | Next / previous step, not from text fields     |\n| `Tab` / `Shift+Tab`        | Cycles focus inside the content in modal tours |",
+      "translation": "| Touche                     | Action                                                              |\n| -------------------------- | ------------------------------------------------------------------- |\n| `Escape`                   | Ferme la visite (`closeOnEscape`)                                   |\n| `ArrowRight` / `ArrowLeft` | Étape suivante / précédente, sauf depuis un champ de texte          |\n| `Tab` / `Shift+Tab`        | Fait circuler le focus dans le contenu des visites modales          |"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/rating.mdx",
+  "segments": {
+    "6437b7bf6558": {
+      "source": "Rating",
+      "translation": "Rating"
+    },
+    "3e2e291cf227": {
+      "source": "Lets people pick a score from a row of stars, hearts, dots or numbered boxes, with half-value display, read-only and disabled states.",
+      "translation": "يتيح للمستخدمين اختيار درجة من صف من النجوم أو القلوب أو النقاط أو الصناديق المرقّمة، مع عرض أنصاف القيم وحالتَي القراءة فقط والتعطيل."
+    },
+    "df4cb97bac3b": {
+      "source": "# Rating {#rating}",
+      "translation": "# Rating {#rating}"
+    },
+    "76fc4b829cdb": {
+      "source": "`Rating` lets people pick a whole score from a row of stars, hearts, dots or\nnumbered boxes. It is a radio group underneath: the root is a\n`role=\"radiogroup\"` and every score is a `role=\"radio\"`, so keyboard, focus,\nform submission and `Field` wiring come from Spar's `Radio`.",
+      "translation": "يتيح `Rating` للمستخدمين اختيار درجة صحيحة من صف من النجوم أو القلوب أو النقاط أو\nالصناديق المرقّمة. وهو في جوهره مجموعة أزرار راديو: العنصر الجذر\n`role=\"radiogroup\"` وكل درجة `role=\"radio\"`، لذا تأتي لوحة المفاتيح والتركيز\nوإرسال النماذج والربط مع `Field` من `Radio` في Spar."
+    },
+    "42c08ae31c63": {
+      "source": "Without children the root renders `max` items on its own, so `<Rating />` is the\nwhole anatomy in most screens. Compose `Rating.Item`s when a score needs custom\ncontent.",
+      "translation": "عند عدم وجود عناصر أبناء يعرض العنصر الجذر عددًا من العناصر يساوي `max` بنفسه، لذا فإن `<Rating />` هو\nالبنية الكاملة في معظم الشاشات. ركّب عناصر `Rating.Item` عندما تحتاج درجة ما إلى محتوى\nمخصص."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "158c390de567": {
+      "source": "## Types {#types}",
+      "translation": "## الأنواع {#types}"
+    },
+    "f3a634e52b85": {
+      "source": "`type` picks the glyph: `star` (default), `heart`, `dot`, or `number` for\nnumbered boxes that take a red-to-green colour as they are picked.",
+      "translation": "يختار `type` الرمز: `star` (الافتراضي)، أو `heart`، أو `dot`، أو `number` للصناديق\nالمرقّمة التي تأخذ لونًا متدرجًا من الأحمر إلى الأخضر عند اختيارها."
+    },
+    "88569ac1f500": {
+      "source": "## Max and value text {#max-and-value-text}",
+      "translation": "## الحد الأقصى ونص القيمة {#max-and-value-text}"
+    },
+    "3335eb0be202": {
+      "source": "`max` sets how many items the root renders (default `5`). `showValue` prints the\nzero-padded score under each glyph; numbered boxes already show theirs.",
+      "translation": "يضبط `max` عدد العناصر التي يعرضها العنصر الجذر (الافتراضي `5`). ويطبع `showValue`\nالدرجة مسبوقةً بأصفار أسفل كل رمز؛ أما الصناديق المرقّمة فتعرض درجاتها أصلًا."
+    },
+    "92b202a51979": {
+      "source": "## Half values {#half-values}",
+      "translation": "## أنصاف القيم {#half-values}"
+    },
+    "9efb50050f0b": {
+      "source": "A fractional `value` (e.g. an average of `3.5`) draws a half fill on the next\nitem. Half values are display-only: no item reads as checked, nothing is\nsubmitted, and picking always yields a whole score — so pair them with\n`readOnly` and put the exact value in the accessible name.",
+      "translation": "ترسم `value` الكسرية (مثل متوسط قدره `3.5`) نصف تعبئة على العنصر\nالتالي. أنصاف القيم للعرض فقط: لا يُعدّ أي عنصر محددًا، ولا يُرسَل شيء،\nوالاختيار يُنتج دائمًا درجة صحيحة — لذا استخدمها مع\n`readOnly` وضع القيمة الدقيقة في الاسم القابل للوصول."
+    },
+    "82a7d0527dd1": {
+      "source": "## Read-only and disabled {#read-only-and-disabled}",
+      "translation": "## القراءة فقط والتعطيل {#read-only-and-disabled}"
+    },
+    "86d5926cbecc": {
+      "source": "`readOnly` keeps the rating focusable and its value announced, but blocks\nchanges and the hover preview. `disabled` greys every item out and takes the\ngroup out of the tab order. Both are inherited from a surrounding `Field`.",
+      "translation": "يُبقي `readOnly` التقييم قابلًا للتركيز ويُعلن عن قيمته، لكنه يمنع\nالتغييرات والمعاينة عند التمرير بالمؤشر. ويجعل `disabled` جميع العناصر رمادية ويُخرج\nالمجموعة من ترتيب التنقل بالمفتاح Tab. وكلاهما يُورَث من `Field` المحيط."
+    },
+    "f4f3556d08fa": {
+      "source": "## Forms {#forms}",
+      "translation": "## النماذج {#forms}"
+    },
+    "c86aab2744e9": {
+      "source": "Give the rating a `name` and the picked score is submitted with the form as a\nstring (`\"4\"`). `required` (own or from a `Field`) uses native radio validation.",
+      "translation": "امنح التقييم `name` لتُرسَل الدرجة المختارة مع النموذج على شكل\nسلسلة نصية (`\"4\"`). ويستخدم `required` (الخاص به أو القادم من `Field`) التحقق الأصلي لأزرار الراديو."
+    },
+    "a0382859d25a": {
+      "source": "## Custom items {#custom-items}",
+      "translation": "## عناصر مخصصة {#custom-items}"
+    },
+    "0fe1e6d69e5b": {
+      "source": "Children replace the default glyph. A function child receives the item's `fill`\n(`'full' | 'half' | 'empty'`), `isChecked` and `value`.",
+      "translation": "تحل العناصر الأبناء محل الرمز الافتراضي. ويتلقى العنصر الابن من نوع الدالة قيمة `fill`\nللعنصر (`'full' | 'half' | 'empty'`) و`isChecked` و`value`."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "19f9a3df3dab": {
+      "source": "- The root is a `role=\"radiogroup\"`; name it with `aria-label` or a\n  `Field.Label`. Each item is a `role=\"radio\"` named from `itemLabel` (default\n  `\"{value} of {max}\"`), so the glyphs themselves stay `aria-hidden`.\n- Arrow keys move and pick the score, Home and End jump to the first and last\n  item, and Tab leaves the group (roving tabindex).\n- `readOnly` exposes `aria-readonly` on the group; `disabled`, `required` and\n  `invalid` map to their ARIA counterparts and inherit from `Field`.\n- The hover preview is CSS only, so pointer movement never changes the value or\n  what assistive technology announces.",
+      "translation": "- العنصر الجذر `role=\"radiogroup\"`؛ سمّه باستخدام `aria-label` أو\n  `Field.Label`. كل عنصر `role=\"radio\"` يُسمّى من `itemLabel` (الافتراضي\n  `\"{value} of {max}\"`)، لذا تبقى الرموز نفسها `aria-hidden`.\n- تنقل مفاتيح الأسهم الدرجة وتختارها، وينتقل Home وEnd إلى العنصر الأول\n  والأخير، ويُغادر Tab المجموعة (roving tabindex).\n- يُظهر `readOnly` الخاصية `aria-readonly` على المجموعة؛ وتُربط `disabled` و`required`\n  و`invalid` بنظيراتها في ARIA وتُورَث من `Field`.\n- المعاينة عند التمرير بالمؤشر مبنية على CSS فقط، لذا لا تغيّر حركة المؤشر أبدًا القيمة أو\n  ما تُعلنه التقنيات المساعدة."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    }
+  }
+}

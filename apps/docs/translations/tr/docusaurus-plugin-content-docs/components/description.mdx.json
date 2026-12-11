@@ -1,0 +1,85 @@
+{
+  "source": "docs/components/description.mdx",
+  "segments": {
+    "55f8ebc805e6": {
+      "source": "Description",
+      "translation": "Description"
+    },
+    "07f86dac28a1": {
+      "source": "A read-only list of label/value pairs for detail pages. Supports aligned and unaligned values, one to four columns, stacked items and leading icons.",
+      "translation": "Detay sayfaları için salt okunur bir etiket/değer çiftleri listesi. Hizalanmış ve hizalanmamış değerleri, bir ila dört sütunu, alt alta dizilmiş öğeleri ve baştaki ikonları destekler."
+    },
+    "b62fd3d4a09e": {
+      "source": "# Description {#description}",
+      "translation": "# Description {#description}"
+    },
+    "a345a9af6f1e": {
+      "source": "`Description` lists label/value pairs on detail pages — booking details, contact\ninformation, flight data. It is a standalone component (no upstream Spar\nprimitive) that renders a semantic description list — a `<dl>` with one `<div>`\nper pair holding a `<dt>` and its `<dd>` — and lays everything out in CSS: there\nis no state or keyboard handling.",
+      "translation": "`Description`, detay sayfalarında etiket/değer çiftlerini listeler — rezervasyon\ndetayları, iletişim bilgileri, uçuş verileri. Bağımsız bir komponenttir (üst katmanda bir\nSpar primitive'i yoktur); semantik bir açıklama listesi oluşturur — her çift için bir\n`<dt>` ve ona ait `<dd>` öğesini barındıran bir `<div>` içeren bir `<dl>` — ve her şeyi\nCSS ile yerleştirir: state veya klavye yönetimi yoktur."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "02abbb6af3ec": {
+      "source": "To render from data, map an array to `Description.Item`s. A heading or actions\nabove the list are page content: put them next to it, and point the list at the\nheading with `aria-labelledby` when it helps.",
+      "translation": "Veriden oluşturmak için bir diziyi `Description.Item`'lara eşleyin. Listenin üstündeki\nbir başlık veya eylemler sayfa içeriğidir: bunları listenin yanına koyun ve faydalı\nolduğunda listeyi `aria-labelledby` ile başlığa bağlayın."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## Tür {#type}"
+    },
+    "93d820a092ae": {
+      "source": "`unaligned` (the default) puts every value right after its label. `aligned`\ngives the labels of a column one shared width, so the values start on one line.",
+      "translation": "`unaligned` (varsayılan) her değeri etiketinin hemen arkasına koyar. `aligned` ise bir\nsütundaki etiketlere ortak bir genişlik verir, böylece değerler aynı hizadan başlar."
+    },
+    "4b0b0c0b3beb": {
+      "source": "## Columns {#columns}",
+      "translation": "## Sütunlar {#columns}"
+    },
+    "35ac3a5e0275": {
+      "source": "`columns` (1 to 4) flows the items into a grid, row by row, that fills the\navailable width. Once the list is narrower than 32rem every item takes the whole\nrow, so a four-column list still reads on a phone or in a narrow card.",
+      "translation": "`columns` (1 ila 4), öğeleri satır satır, mevcut genişliği dolduran bir ızgaraya\nyerleştirir. Liste 32rem'den daraldığında her öğe tüm satırı kaplar; böylece dört\nsütunlu bir liste telefonda veya dar bir kartta da okunabilir kalır."
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Yönelim {#orientation}"
+    },
+    "076bfc81f8e7": {
+      "source": "`orientation=\"vertical\"` stacks each value under its label, which suits long\nvalues such as addresses. Set it on the root for every item, or on a single\n`Description.Item`.",
+      "translation": "`orientation=\"vertical\"`, her değeri etiketinin altına yerleştirir; bu, adresler gibi uzun\ndeğerler için uygundur. Tüm öğeler için kök öğede veya tek bir `Description.Item`\nüzerinde ayarlayın."
+    },
+    "46bedc20fbd0": {
+      "source": "## Icon {#icon}",
+      "translation": "## İkon {#icon}"
+    },
+    "d887a7ba16ad": {
+      "source": "Pass `icon` to a label to show a leading icon. It is decorative and hidden from\nassistive technology; in a vertical item the value lines up with the label text.",
+      "translation": "Başta bir ikon göstermek için bir etikete `icon` geçirin. İkon dekoratiftir ve yardımcı\nteknolojilerden gizlenir; dikey bir öğede değer, etiket metniyle hizalanır."
+    },
+    "8ceb58a40ff2": {
+      "source": "## Custom content {#custom-content}",
+      "translation": "## Özel içerik {#custom-content}"
+    },
+    "57176d14eea8": {
+      "source": "A value renders any children — a link, a badge, or a copy button. `separator`\nchanges the text after each label; an empty string removes it.",
+      "translation": "Bir değer her türlü çocuğu oluşturabilir — bir bağlantı, bir rozet veya bir kopyalama\nbutonu. `separator`, her etiketten sonraki metni değiştirir; boş bir dize onu kaldırır."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "e5bfcf96eb17": {
+      "source": "- The list is a native `<dl>`: assistive technology announces each `<dt>` with\n  its `<dd>`, so the visible colon and the icon are `aria-hidden`.\n- Give the list a name with `aria-label` or `aria-labelledby` when the page has\n  more than one.\n- Put the meaning in the label text, not in the icon alone.",
+      "translation": "- Liste yerel bir `<dl>`'dir: yardımcı teknolojiler her `<dt>`'yi kendi `<dd>`'siyle\n  birlikte okur; bu nedenle görünür iki nokta ve ikon `aria-hidden` olarak işaretlenir.\n- Sayfada birden fazla liste varsa listeye `aria-label` veya `aria-labelledby` ile bir ad verin.\n- Anlamı yalnızca ikona değil, etiket metnine koyun."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

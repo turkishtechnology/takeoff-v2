@@ -1,0 +1,189 @@
+{
+  "source": "headless/Components/Toast.mdx",
+  "segments": {
+    "3babbd03dec4": {
+      "source": "Toast",
+      "translation": "Toast"
+    },
+    "f77cc5574358": {
+      "source": "Headless toast primitives for rendering transient notifications with queueing, timers, promise updates, and accessible live-region behavior.",
+      "translation": "عناصر أولية عديمة الواجهة للإشعارات المنبثقة (toast) لعرض الإشعارات المؤقتة مع قائمة الانتظار، والمؤقتات، وتحديثات الوعود، وسلوك المناطق الحية سهل الوصول."
+    },
+    "b35a8640ed5a": {
+      "source": "# Toast {#toast}",
+      "translation": "# Toast {#toast}"
+    },
+    "8f84ca1c5b47": {
+      "source": "Toast provides a headless notification controller and compound parts for\nrendering transient feedback. Spar owns the queue, timers, pause and resume\nbehavior, promise updates, and live-region semantics; you bring the visual\ndesign.",
+      "translation": "يوفّر Toast وحدة تحكم عديمة الواجهة للإشعارات وأجزاء مركّبة لعرض\nالملاحظات المؤقتة. تملك Spar قائمة الانتظار، والمؤقتات، وسلوك الإيقاف المؤقت والاستئناف،\nوتحديثات الوعود، ودلالات المناطق الحية؛ وأنت تتولى التصميم\nالمرئي."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض توضيحي حي {#live-demo}"
+    },
+    "30eb1db9daa5": {
+      "source": "The live demo creates a toast through the controller and renders every visible\nitem through the `Toaster` render prop.",
+      "translation": "يُنشئ العرض التوضيحي الحي إشعارًا عبر وحدة التحكم ويعرض كل عنصر ظاهر\nعبر خاصية العرض (render prop) في `Toaster`."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "7555a77aba7d": {
+      "source": "- ✅ Headless queue controller via `createToaster`\n- ✅ Visible queue limiting with `maxVisibleToasts` and `queued` status\n- ✅ Auto-dismiss timers with pause and resume on hover or focus\n- ✅ Promise lifecycle updates through `toaster.promise`\n- ✅ Accessible live-region behavior with `announcement: 'polite' | 'assertive'`\n- ✅ Compound anatomy with `Toast.Root`, `Toast.Title`, `Toast.Description`,\n  `Toast.Action`, and `Toast.Close`\n- ✅ Polymorphic rendering support via `as`",
+      "translation": "- ✅ وحدة تحكم عديمة الواجهة لقائمة الانتظار عبر `createToaster`\n- ✅ تقييد عدد العناصر الظاهرة باستخدام `maxVisibleToasts` والحالة `queued`\n- ✅ مؤقتات إغلاق تلقائي مع الإيقاف المؤقت والاستئناف عند التمرير بالمؤشر أو التركيز\n- ✅ تحديثات دورة حياة الوعود عبر `toaster.promise`\n- ✅ سلوك مناطق حية سهل الوصول باستخدام `announcement: 'polite' | 'assertive'`\n- ✅ بنية مركّبة تضم `Toast.Root` و`Toast.Title` و`Toast.Description`\n  و`Toast.Action` و`Toast.Close`\n- ✅ دعم العرض متعدد الأشكال عبر `as`"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "c50a368186c0": {
+      "source": "The Toast component is split into a controller, a viewport host, and item-level\ncompound parts:",
+      "translation": "ينقسم مكوّن Toast إلى وحدة تحكم، ومضيف لمنطقة العرض، وأجزاء مركّبة\nعلى مستوى العنصر:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### الهيكل {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**تدفق البيانات:**"
+    },
+    "9bf199583da1": {
+      "source": "- `createToaster`: Creates the controller that owns queue state, timers, and\n  updates\n- `Toaster`: Subscribes to the controller and renders the visible toast list\n- `Toast.Root`: Provides toast context and live-region attributes for one item\n- `Toast.Title`: Renders `toast.title` when children are omitted\n- `Toast.Description`: Renders `toast.description` when children are omitted\n- `Toast.Action`: Renders `toast.action.label`, calls `toast.action.onClick`,\n  then dismisses\n- `Toast.Close`: Dismisses the toast",
+      "translation": "- `createToaster`: يُنشئ وحدة التحكم التي تملك حالة قائمة الانتظار والمؤقتات\n  والتحديثات\n- `Toaster`: يشترك في وحدة التحكم ويعرض قائمة الإشعارات الظاهرة\n- `Toast.Root`: يوفّر سياق الإشعار وسمات المنطقة الحية لعنصر واحد\n- `Toast.Title`: يعرض `toast.title` عند حذف العناصر الأبناء\n- `Toast.Description`: يعرض `toast.description` عند حذف العناصر الأبناء\n- `Toast.Action`: يعرض `toast.action.label`، ويستدعي `toast.action.onClick`،\n  ثم يُغلق الإشعار\n- `Toast.Close`: يُغلق الإشعار"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## أمثلة على الشيفرة {#code-examples}"
+    },
+    "428c82c62eb0": {
+      "source": "### Basic Toast {#basic-toast}",
+      "translation": "### إشعار أساسي {#basic-toast}"
+    },
+    "bca883c88a13": {
+      "source": "### Toast Types {#toast-types}",
+      "translation": "### أنواع الإشعارات {#toast-types}"
+    },
+    "5f047f4f2845": {
+      "source": "`ToastType` is intentionally limited to semantic notification states:",
+      "translation": "يقتصر `ToastType` عن قصد على حالات الإشعار الدلالية:"
+    },
+    "e424eca238ba": {
+      "source": "When `toaster.create(...)` is called without a type, Spar uses `default`.",
+      "translation": "عند استدعاء `toaster.create(...)` دون نوع، تستخدم Spar القيمة `default`."
+    },
+    "c158d6615f55": {
+      "source": "### Promise Toast {#promise-toast}",
+      "translation": "### إشعار الوعد {#promise-toast}"
+    },
+    "06c687c67c8a": {
+      "source": "Promise toasts automatically map lifecycle states to toast types: loading to\n`loading`, resolved to `success`, and rejected to `error`. Passing an explicit\n`type` overrides the default.",
+      "translation": "تربط إشعارات الوعود حالات دورة الحياة بأنواع الإشعارات تلقائيًا: التحميل بـ\n`loading`، والحل بـ `success`، والرفض بـ `error`. وتمرير\n`type` صريح يتجاوز القيمة الافتراضية."
+    },
+    "a322c1aca03e": {
+      "source": "### Global Controller {#global-controller}",
+      "translation": "### وحدة التحكم العامة {#global-controller}"
+    },
+    "cef4e28c63a5": {
+      "source": "`createToaster` returns a plain object. It is not a hook and it does not read\nReact context, so one controller can live at module scope and be called from\nanywhere, including code that runs outside React.",
+      "translation": "يُعيد `createToaster` كائنًا عاديًا. وهو ليس خطافًا ولا يقرأ\nسياق React، لذا يمكن أن توجد وحدة تحكم واحدة على مستوى الوحدة (module) وتُستدعى من\nأي مكان، بما في ذلك الشيفرة التي تعمل خارج React."
+    },
+    "00160de1e0ad": {
+      "source": "- Mount a single `Toaster` per controller. A second one renders every toast\n  twice.\n- The auto-dismiss timer starts when the toast is created, not when it is\n  rendered. A toast fired before `Toaster` mounts can expire unseen.\n- On the server a module-scope controller is shared by every request. Fire\n  toasts only from code that runs in the browser.\n- A controller created inside a component belongs in `useMemo` or a ref, and\n  needs `toaster.destroy()` when the component unmounts.",
+      "translation": "- ركّب `Toaster` واحدًا فقط لكل وحدة تحكم. فوجود مكوّن ثانٍ يعرض كل إشعار\n  مرتين.\n- يبدأ مؤقت الإغلاق التلقائي عند إنشاء الإشعار، لا عند\n  عرضه. فالإشعار الذي يُطلق قبل تركيب `Toaster` قد تنتهي مدته دون أن يُرى.\n- على الخادم، تُشارَك وحدة التحكم على مستوى الوحدة (module) بين جميع الطلبات. أطلق\n  الإشعارات فقط من الشيفرة التي تعمل في المتصفح.\n- وحدة التحكم التي تُنشأ داخل مكوّن مكانها `useMemo` أو مرجع (ref)، و\n  تحتاج إلى `toaster.destroy()` عند إلغاء تركيب المكوّن."
+    },
+    "90591de8b633": {
+      "source": "### Stable ID {#stable-id}",
+      "translation": "### معرّف ثابت {#stable-id}"
+    },
+    "28b753ac39f8": {
+      "source": "Every create method returns the toast `id`. Creating a toast with an `id` that\nis already in the queue replaces that toast and restarts its timer, so a\nrepeating event keeps a single toast instead of stacking new ones.",
+      "translation": "تُعيد كل دالة إنشاء `id` الإشعار. وإنشاء إشعار بـ `id`\nموجود بالفعل في قائمة الانتظار يستبدل ذلك الإشعار ويعيد تشغيل مؤقته، لذا فإن\nالحدث المتكرر يُبقي إشعارًا واحدًا بدلًا من تكديس إشعارات جديدة."
+    },
+    "4708c71d3ed4": {
+      "source": "### Pause and Resume {#pause-and-resume}",
+      "translation": "### الإيقاف المؤقت والاستئناف {#pause-and-resume}"
+    },
+    "958dda0c7046": {
+      "source": "### Custom Action {#custom-action}",
+      "translation": "### إجراء مخصص {#custom-action}"
+    },
+    "045e485c6e4c": {
+      "source": "### Announcement Priority {#announcement-priority}",
+      "translation": "### أولوية الإعلان {#announcement-priority}"
+    },
+    "088a55d7db98": {
+      "source": "Errors and warnings default to `assertive`; success, info, and loading toasts\ndefault to `polite`.",
+      "translation": "تكون الأخطاء والتحذيرات افتراضيًا `assertive`؛ أما إشعارات النجاح والمعلومات والتحميل\nفتكون افتراضيًا `polite`."
+    },
+    "0748225f9c20": {
+      "source": "### Hotkey {#hotkey}",
+      "translation": "### مفتاح الاختصار {#hotkey}"
+    },
+    "799c8e91f16b": {
+      "source": "The toaster region can be focused with a keyboard shortcut. By default, Spar\nuses `F8`.",
+      "translation": "يمكن التركيز على منطقة الإشعارات باستخدام اختصار لوحة المفاتيح. وافتراضيًا، تستخدم Spar\nالمفتاح `F8`."
+    },
+    "e068b92d69d9": {
+      "source": "Use an empty array to disable the shortcut.",
+      "translation": "استخدم مصفوفة فارغة لتعطيل الاختصار."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    },
+    "5afc479f62f0": {
+      "source": "Toast separates controller behavior from rendering concerns:",
+      "translation": "يفصل Toast سلوك وحدة التحكم عن اعتبارات العرض:"
+    },
+    "2749dbc2021c": {
+      "source": "- `CreateToasterOptions` configures queue and timer behavior.\n- `ToasterController` exposes the imperative API returned by `createToaster`.\n- `Toaster` props cover DOM, render, label, and hotkey behavior.\n- `ToastOptions` describes a single toast item.",
+      "translation": "- يضبط `CreateToasterOptions` سلوك قائمة الانتظار والمؤقتات.\n- يوفّر `ToasterController` الواجهة البرمجية الأمرية التي يُعيدها `createToaster`.\n- تغطي خصائص `Toaster` سلوك DOM والعرض والتسمية ومفتاح الاختصار.\n- يصف `ToastOptions` عنصر إشعار واحدًا."
+    },
+    "c70bcfb316c4": {
+      "source": "### `createToaster(options)` {#createtoasteroptions}",
+      "translation": "### `createToaster(options)` {#createtoasteroptions}"
+    },
+    "a25cb75c01ab": {
+      "source": "| Option             | Type                                                                              | Default          | Description                                                                                           |\n| ------------------ | --------------------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |\n| `placement`        | `'top-start' \\| 'top' \\| 'top-end' \\| 'bottom-start' \\| 'bottom' \\| 'bottom-end'` | `'bottom-end'`   | Placement reflected on `data-placement`.                                                              |\n| `duration`         | `number`                                                                          | `5000`           | Default auto-dismiss duration in milliseconds. Use item-level `duration: null` for persistent toasts. |\n| `maxVisibleToasts` | `number`                                                                          | `24`             | Maximum number of toasts to display at once. Extra items are `queued`.                                |\n| `pauseOnPageIdle`  | `boolean`                                                                         | `false`          | Pauses timers while the document is hidden.                                                           |\n| `removeDelay`      | `number`                                                                          | `200`            | Delay before a dismissing toast is removed.                                                           |\n| `idFactory`        | `() => string`                                                                    | internal counter | Custom id generator.                                                                                  |\n| `onCreate`         | `(toast: ToastData) => void`                                                      | -                | Called when a toast is created.                                                                       |\n| `onUpdate`         | `(toast: ToastData) => void`                                                      | -                | Called when a toast is updated.                                                                       |\n| `onDismiss`        | `(toast: ToastData) => void`                                                      | -                | Called when a toast enters `dismissing`.                                                              |\n| `onRemove`         | `(toast: ToastData) => void`                                                      | -                | Called when a toast is removed.                                                                       |\n| `onPause`          | `(toast: ToastData) => void`                                                      | -                | Called when a visible timer pauses.                                                                   |\n| `onResume`         | `(toast: ToastData) => void`                                                      | -                | Called when a visible timer resumes.                                                                  |",
+      "translation": "| الخيار             | النوع                                                                              | الافتراضي          | الوصف                                                                                           |\n| ------------------ | --------------------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |\n| `placement`        | `'top-start' \\| 'top' \\| 'top-end' \\| 'bottom-start' \\| 'bottom' \\| 'bottom-end'` | `'bottom-end'`   | الموضع المنعكس على `data-placement`.                                                              |\n| `duration`         | `number`                                                                          | `5000`           | المدة الافتراضية للإغلاق التلقائي بالمللي ثانية. استخدم `duration: null` على مستوى العنصر للإشعارات الدائمة. |\n| `maxVisibleToasts` | `number`                                                                          | `24`             | الحد الأقصى لعدد الإشعارات المعروضة في وقت واحد. وتكون العناصر الإضافية `queued`.                                |\n| `pauseOnPageIdle`  | `boolean`                                                                         | `false`          | يوقف المؤقتات مؤقتًا أثناء إخفاء المستند.                                                           |\n| `removeDelay`      | `number`                                                                          | `200`            | التأخير قبل إزالة الإشعار الجاري إغلاقه.                                                           |\n| `idFactory`        | `() => string`                                                                    | عدّاد داخلي | مولّد معرّفات مخصص.                                                                                  |\n| `onCreate`         | `(toast: ToastData) => void`                                                      | -                | يُستدعى عند إنشاء إشعار.                                                                       |\n| `onUpdate`         | `(toast: ToastData) => void`                                                      | -                | يُستدعى عند تحديث إشعار.                                                                       |\n| `onDismiss`        | `(toast: ToastData) => void`                                                      | -                | يُستدعى عندما يدخل الإشعار حالة `dismissing`.                                                              |\n| `onRemove`         | `(toast: ToastData) => void`                                                      | -                | يُستدعى عند إزالة إشعار.                                                                       |\n| `onPause`          | `(toast: ToastData) => void`                                                      | -                | يُستدعى عند الإيقاف المؤقت لمؤقت ظاهر.                                                                   |\n| `onResume`         | `(toast: ToastData) => void`                                                      | -                | يُستدعى عند استئناف مؤقت ظاهر.                                                                  |"
+    },
+    "98fe9d9a14b0": {
+      "source": "### Controller Methods {#controller-methods}",
+      "translation": "### دوال وحدة التحكم {#controller-methods}"
+    },
+    "6abb307b3856": {
+      "source": "| Method                      | Description                                                                                              |\n| --------------------------- | -------------------------------------------------------------------------------------------------------- |\n| `create(options)`           | Creates a `default` toast unless `options.type` is provided.                                             |\n| `success(options)`          | Creates a success toast.                                                                                 |\n| `error(options)`            | Creates an error toast.                                                                                  |\n| `warning(options)`          | Creates a warning toast.                                                                                 |\n| `info(options)`             | Creates an info toast.                                                                                   |\n| `loading(options)`          | Creates a loading toast with `duration: null` by default so it stays visible until updated or dismissed. |\n| `update(id, options)`       | Updates an existing toast.                                                                               |\n| `dismiss(id?)`              | Gracefully dismisses one toast, or all toasts when no id is provided. `removeDelay` still applies.       |\n| `pause(id?)`                | Pauses one visible toast timer or all visible timers.                                                    |\n| `resume(id?)`               | Resumes one visible toast timer or all visible timers.                                                   |\n| `clear()`                   | Removes every toast immediately without waiting for `removeDelay`.                                       |\n| `destroy()`                 | Clears all timers and listeners and tears down the controller.                                           |\n| `promise(promise, options)` | Creates a loading toast and updates it after resolution or rejection.                                    |\n| `subscribe(listener)`       | Subscribes to controller changes.                                                                        |\n| `getSnapshot()`             | Returns the current toast list.                                                                          |",
+      "translation": "| الدالة                      | الوصف                                                                                              |\n| --------------------------- | -------------------------------------------------------------------------------------------------------- |\n| `create(options)`           | يُنشئ إشعارًا من نوع `default` ما لم يُوفَّر `options.type`.                                             |\n| `success(options)`          | يُنشئ إشعار نجاح.                                                                                 |\n| `error(options)`            | يُنشئ إشعار خطأ.                                                                                   |\n| `warning(options)`          | يُنشئ إشعار تحذير.                                                                                 |\n| `info(options)`             | يُنشئ إشعار معلومات.                                                                                   |\n| `loading(options)`          | يُنشئ إشعار تحميل مع `duration: null` افتراضيًا ليبقى ظاهرًا حتى يُحدَّث أو يُغلق. |\n| `update(id, options)`       | يحدّث إشعارًا موجودًا.                                                                               |\n| `dismiss(id?)`              | يُغلق إشعارًا واحدًا بسلاسة، أو جميع الإشعارات عند عدم توفير معرّف. ويظل `removeDelay` ساريًا.       |\n| `pause(id?)`                | يوقف مؤقتًا مؤقت إشعار ظاهر واحد أو جميع المؤقتات الظاهرة.                                                    |\n| `resume(id?)`               | يستأنف مؤقت إشعار ظاهر واحد أو جميع المؤقتات الظاهرة.                                                   |\n| `clear()`                   | يزيل كل الإشعارات فورًا دون انتظار `removeDelay`.                                       |\n| `destroy()`                 | يمسح جميع المؤقتات والمستمعين ويُنهي وحدة التحكم.                                           |\n| `promise(promise, options)` | يُنشئ إشعار تحميل ويحدّثه بعد الحل أو الرفض.                                    |\n| `subscribe(listener)`       | يشترك في تغييرات وحدة التحكم.                                                                        |\n| `getSnapshot()`             | يُعيد قائمة الإشعارات الحالية.                                                                          |"
+    },
+    "497323adc9e8": {
+      "source": "### Toast Options {#toast-options}",
+      "translation": "### خيارات الإشعار {#toast-options}"
+    },
+    "0b816d60e68a": {
+      "source": "Options accepted by `create`, `success`, `error`, `warning`, `info`, and\n`loading`. `update` accepts the same options except `id`.",
+      "translation": "الخيارات التي تقبلها `create` و`success` و`error` و`warning` و`info` و\n`loading`. وتقبل `update` الخيارات نفسها باستثناء `id`."
+    },
+    "765412fb53ea": {
+      "source": "| Option         | Type                           | Default               | Description                                                                               |\n| -------------- | ------------------------------ | --------------------- | ----------------------------------------------------------------------------------------- |\n| `id`           | `string`                       | generated             | Stable identifier. Reusing the `id` of an existing toast replaces that toast.             |\n| `title`        | `ReactNode`                    | -                     | Toast title.                                                                              |\n| `description`  | `ReactNode`                    | -                     | Supporting text.                                                                          |\n| `type`         | `ToastType`                    | `'default'`           | Semantic intent. The shortcut methods set it for you.                                     |\n| `duration`     | `number \\| null`               | controller `duration` | Auto-dismiss duration in milliseconds. `null` keeps the toast open until it is dismissed. |\n| `announcement` | `'polite' \\| 'assertive'`      | by type               | Live-region priority.                                                                     |\n| `action`       | `{ label, altText, onClick? }` | -                     | Action rendered by `Toast.Action`.                                                        |\n| `dismissible`  | `boolean`                      | `true`                | When `false`, `Toast.Close` renders nothing.                                              |\n| `data`         | `unknown`                      | -                     | Arbitrary payload, available as `toast.data`.                                             |",
+      "translation": "| الخيار         | النوع                           | الافتراضي               | الوصف                                                                               |\n| -------------- | ------------------------------ | --------------------- | ----------------------------------------------------------------------------------------- |\n| `id`           | `string`                       | مُولَّد             | معرّف ثابت. وإعادة استخدام `id` إشعار موجود تستبدل ذلك الإشعار.             |\n| `title`        | `ReactNode`                    | -                     | عنوان الإشعار.                                                                              |\n| `description`  | `ReactNode`                    | -                     | نص داعم.                                                                          |\n| `type`         | `ToastType`                    | `'default'`           | الغرض الدلالي. وتضبطه الدوال المختصرة نيابةً عنك.                                     |\n| `duration`     | `number \\| null`               | `duration` الخاصة بوحدة التحكم | مدة الإغلاق التلقائي بالمللي ثانية. وتُبقي `null` الإشعار مفتوحًا حتى يُغلق. |\n| `announcement` | `'polite' \\| 'assertive'`      | حسب النوع               | أولوية المنطقة الحية.                                                                     |\n| `action`       | `{ label, altText, onClick? }` | -                     | الإجراء الذي يعرضه `Toast.Action`.                                                        |\n| `dismissible`  | `boolean`                      | `true`                | عندما تكون `false`، لا يعرض `Toast.Close` شيئًا.                                              |\n| `data`         | `unknown`                      | -                     | حمولة اعتباطية، متاحة بوصفها `toast.data`.                                             |"
+    },
+    "208cb38ad407": {
+      "source": "### Types {#types}",
+      "translation": "### الأنواع {#types}"
+    },
+    "6c7b2953165e": {
+      "source": "### Data Attributes {#data-attributes}",
+      "translation": "### سمات البيانات {#data-attributes}"
+    },
+    "24720076ff33": {
+      "source": "| Attribute        | Element      | Description                                                                 |\n| ---------------- | ------------ | --------------------------------------------------------------------------- |\n| `data-toaster`   | `Toaster`    | Marks the toast viewport.                                                   |\n| `data-placement` | `Toaster`    | Reflects the configured placement.                                          |\n| `data-toast`     | `Toast.Root` | Marks an individual toast item.                                             |\n| `data-toast-id`  | `Toast.Root` | Stable item id for targeting individual toasts in CSS or layout animations. |\n| `data-status`    | `Toast.Root` | Reflects `queued`, `visible`, or `dismissing`.                              |\n| `data-type`      | `Toast.Root` | Reflects the toast type.                                                    |",
+      "translation": "| السمة        | العنصر      | الوصف                                                                 |\n| ---------------- | ------------ | --------------------------------------------------------------------------- |\n| `data-toaster`   | `Toaster`    | تميّز منطقة عرض الإشعارات.                                                   |\n| `data-placement` | `Toaster`    | تعكس الموضع المضبوط.                                          |\n| `data-toast`     | `Toast.Root` | تميّز عنصر إشعار فردي.                                             |\n| `data-toast-id`  | `Toast.Root` | معرّف ثابت للعنصر لاستهداف إشعارات فردية في CSS أو في حركات التخطيط. |\n| `data-status`    | `Toast.Root` | تعكس `queued` أو `visible` أو `dismissing`.                              |\n| `data-type`      | `Toast.Root` | تعكس نوع الإشعار.                                                    |"
+    }
+  }
+}

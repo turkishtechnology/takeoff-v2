@@ -1,0 +1,105 @@
+{
+  "source": "docs/components/toggle-button-group.mdx",
+  "segments": {
+    "5aabaeccadce": {
+      "source": "ToggleButtonGroup",
+      "translation": "ToggleButtonGroup"
+    },
+    "e2e6a2864974": {
+      "source": "A set of toggle buttons with single or multiple selection and one keyboard tab stop — for view switchers, alignment and formatting toolbars, and filters.",
+      "translation": "Un ensemble de boutons bascule à sélection simple ou multiple avec un seul arrêt de tabulation, pour les sélecteurs de vue, les barres d'outils d'alignement et de mise en forme, et les filtres."
+    },
+    "239cc3088e3e": {
+      "source": "# ToggleButtonGroup {#togglebuttongroup}",
+      "translation": "# ToggleButtonGroup {#togglebuttongroup}"
+    },
+    "fa3933f7d03c": {
+      "source": "`ToggleButtonGroup` is a row (or column) of toggle buttons. In single mode one\nitem is pressed at a time; with `multiple` any number can be. The group is a\nsingle tab stop and the arrow keys move between its items. Behavior comes from\nthe headless Spar `ToggleGroup` primitive; this wrapper adds the Takeoff group\nsurface and the pressed-item appearances.",
+      "translation": "`ToggleButtonGroup` est une rangée (ou une colonne) de boutons bascule. En mode simple, un seul\nélément est enfoncé à la fois ; avec `multiple`, autant d'éléments que souhaité peuvent l'être. Le groupe constitue un\nseul arrêt de tabulation et les touches fléchées permettent de passer d'un élément à l'autre. Le comportement provient de\nla primitive headless `ToggleGroup` de Spar ; ce wrapper ajoute la surface de groupe Takeoff\net les apparences des éléments enfoncés."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "4bff4870c9b4": {
+      "source": "## Multiple selection {#multiple-selection}",
+      "translation": "## Sélection multiple {#multiple-selection}"
+    },
+    "4e067637c894": {
+      "source": "With `multiple`, every item toggles on its own and `value` / `onValueChange` use\na `string[]`.",
+      "translation": "Avec `multiple`, chaque élément bascule indépendamment et `value` / `onValueChange` utilisent\nun `string[]`."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Contrôlé {#controlled}"
+    },
+    "b60c04700690": {
+      "source": "`onValueChange` reports a `string` in single mode and a `string[]` with\n`multiple`. In single mode, pressing the pressed item releases it and reports\n`''`; set `deselectable={false}` when one option must stay selected.",
+      "translation": "`onValueChange` renvoie une `string` en mode simple et un `string[]` avec\n`multiple`. En mode simple, appuyer sur l'élément enfoncé le relâche et renvoie\n`''` ; définissez `deselectable={false}` lorsqu'une option doit rester sélectionnée."
+    },
+    "ac20b865f8cf": {
+      "source": "## Group types {#group-types}",
+      "translation": "## Types de groupe {#group-types}"
+    },
+    "eee8e5b56298": {
+      "source": "`type` draws the group surface: `basic` (transparent), `divided` (bordered\ntrack) or `light` (bordered, lightest background).",
+      "translation": "`type` dessine la surface du groupe : `basic` (transparente), `divided` (piste\nbordée) ou `light` (bordée, fond le plus clair)."
+    },
+    "17bd3e24193e": {
+      "source": "## Appearances and variants {#appearances-and-variants}",
+      "translation": "## Apparences et variantes {#appearances-and-variants}"
+    },
+    "a4d6a8111d8e": {
+      "source": "An item that is not pressed is transparent. `appearance` and `variant` decide\nhow the pressed item is drawn. Both cascade from the group and can be set per\nitem.",
+      "translation": "Un élément non enfoncé est transparent. `appearance` et `variant` déterminent\nle rendu de l'élément enfoncé. Les deux se transmettent depuis le groupe et peuvent être définis\npar élément."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Tailles {#sizes}"
+    },
+    "3439b81c5b69": {
+      "source": "## Icons, rounded and vertical {#icons-rounded-and-vertical}",
+      "translation": "## Icônes, arrondi et vertical {#icons-rounded-and-vertical}"
+    },
+    "dd4094672cc7": {
+      "source": "`startContent` / `endContent` place an icon around the label. An item without\nchildren is icon-only and needs an `aria-label`. `rounded` makes the group and\nits items pill-shaped; `orientation=\"vertical\"` stacks them and switches the\narrow keys to <kbd>↑</kbd> / <kbd>↓</kbd>. Disabled items are skipped.",
+      "translation": "`startContent` / `endContent` placent une icône autour du libellé. Un élément sans\nenfants n'affiche qu'une icône et nécessite un `aria-label`. `rounded` donne au groupe et à\nses éléments une forme de pilule ; `orientation=\"vertical\"` les empile et fait passer\nles touches fléchées à <kbd>↑</kbd> / <kbd>↓</kbd>. Les éléments désactivés sont ignorés."
+    },
+    "fb197b51380e": {
+      "source": "## A single toggle button {#a-single-toggle-button}",
+      "translation": "## Un bouton bascule seul {#a-single-toggle-button}"
+    },
+    "65ec3b19556c": {
+      "source": "A lone toggle is a [`Button`](/docs/components/button) with `pressed` /\n`onPressedChange` (controlled) or `defaultPressed` (uncontrolled); it renders\nthe same `aria-pressed` state.",
+      "translation": "Un bouton bascule isolé est un [`Button`](/docs/components/button) avec `pressed` /\n`onPressedChange` (contrôlé) ou `defaultPressed` (non contrôlé) ; il affiche\nle même état `aria-pressed`."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Accessibilité et clavier {#accessibility--keyboard}"
+    },
+    "cf95af20db14": {
+      "source": "- The root renders `role=\"group\"`. Name it with `aria-label` or\n  `aria-labelledby`.\n- Each `ToggleButtonGroup.Item` is a native `<button>` with `aria-pressed`, in\n  both single and multiple mode.\n- Exactly one item is in the tab order: the last focused item, else the first\n  pressed one, else the first enabled one.",
+      "translation": "- La racine affiche `role=\"group\"`. Nommez-la avec `aria-label` ou\n  `aria-labelledby`.\n- Chaque `ToggleButtonGroup.Item` est un `<button>` natif avec `aria-pressed`, en\n  mode simple comme en mode multiple.\n- Un seul élément se trouve dans l'ordre de tabulation : le dernier élément focalisé, à défaut le premier\n  élément enfoncé, à défaut le premier élément activé."
+    },
+    "3cfadd85d264": {
+      "source": "| Key                                 | Behavior                                                        |\n| ----------------------------------- | --------------------------------------------------------------- |\n| <kbd>Tab</kbd>                      | Move focus into the group, then out of it.                      |\n| <kbd>→</kbd> / <kbd>←</kbd>         | Next / previous item (horizontal); wraps, skips disabled items. |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Next / previous item (vertical); wraps, skips disabled items.   |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | First / last enabled item.                                      |\n| <kbd>Space</kbd> / <kbd>Enter</kbd> | Press or release the focused item. Moving focus never selects.  |",
+      "translation": "| Touche | Comportement |\n| ----------------------------------- | --------------------------------------------------------------- |\n| <kbd>Tab</kbd> | Déplace le focus dans le groupe, puis en dehors. |\n| <kbd>→</kbd> / <kbd>←</kbd> | Élément suivant / précédent (horizontal) ; boucle et ignore les éléments désactivés. |\n| <kbd>↓</kbd> / <kbd>↑</kbd> | Élément suivant / précédent (vertical) ; boucle et ignore les éléments désactivés. |\n| <kbd>Home</kbd> / <kbd>End</kbd> | Premier / dernier élément activé. |\n| <kbd>Space</kbd> / <kbd>Enter</kbd> | Enfonce ou relâche l'élément focalisé. Déplacer le focus ne sélectionne jamais. |"
+    },
+    "16ca1ff1637b": {
+      "source": ":::info Consumer event handlers are composed with Spar's",
+      "translation": ":::info Les gestionnaires d'événements du consommateur sont composés avec ceux de Spar"
+    },
+    "c054b33382b3": {
+      "source": "A consumer `onKeyDown` / `onBlur` on `ToggleButtonGroup` and `onFocus` on\n`ToggleButtonGroup.Item` run _before_ the built-in handler. Call\n`event.preventDefault()` inside the group's `onKeyDown` to veto the built-in\nnavigation for that key.",
+      "translation": "Un `onKeyDown` / `onBlur` du consommateur sur `ToggleButtonGroup` et un `onFocus` sur\n`ToggleButtonGroup.Item` s'exécutent _avant_ le gestionnaire intégré. Appelez\n`event.preventDefault()` dans le `onKeyDown` du groupe pour empêcher la navigation\nintégrée pour cette touche."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

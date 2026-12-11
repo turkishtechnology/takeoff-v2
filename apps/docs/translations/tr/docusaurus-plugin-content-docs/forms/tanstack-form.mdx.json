@@ -1,0 +1,165 @@
+{
+  "source": "docs/forms/tanstack-form.mdx",
+  "segments": {
+    "c4ede98a6b0e": {
+      "source": "TanStack Form",
+      "translation": "TanStack Form"
+    },
+    "86478957e8df": {
+      "source": "Build Takeoff React Spar forms with TanStack Form field state, validators, and consistent error display.",
+      "translation": "TanStack Form alan durumu, doğrulayıcılar ve tutarlı hata gösterimiyle Takeoff React Spar formları oluşturun."
+    },
+    "108609852091": {
+      "source": "# TanStack Form {#tanstack-form}",
+      "translation": "# TanStack Form {#tanstack-form}"
+    },
+    "c27d3afc1406": {
+      "source": "Build forms by letting TanStack Form manage values, validation, submission, and\nfield state. Use Takeoff `Field` components for the visible field anatomy:\nlabel, description, invalid state, and error message.",
+      "translation": "Değerleri, doğrulamayı, gönderimi ve alan durumunu TanStack Form'a yönettirerek formlar\noluşturun. Görünür alan anatomisi için Takeoff `Field` komponentlerini kullanın:\netiket, açıklama, geçersiz durum ve hata mesajı."
+    },
+    "969e4e658a28": {
+      "source": "## Demo {#demo}",
+      "translation": "## Demo {#demo}"
+    },
+    "ee9272d5f180": {
+      "source": "The form below shows the field structure and error display behavior.",
+      "translation": "Aşağıdaki form, alan yapısını ve hata gösterim davranışını gösterir."
+    },
+    "919c48ea2727": {
+      "source": "## Approach {#approach}",
+      "translation": "## Yaklaşım {#approach}"
+    },
+    "7d59c05d2683": {
+      "source": "Use TanStack Form's `useForm` hook to create the form instance. Use `form.Field`\nwhen a component is composed or controlled, because the render function gives\nyou a clear place to map form state into Takeoff props.",
+      "translation": "Form örneğini oluşturmak için TanStack Form'un `useForm` hook'unu kullanın. Bir komponent\nbileşik veya kontrollü olduğunda `form.Field` kullanın, çünkü render fonksiyonu size form\ndurumunu Takeoff prop'larına eşlemek için net bir yer sağlar."
+    },
+    "00f578d890b8": {
+      "source": "- `field.state.value` contains the current field value.\n- `field.handleChange` and `field.handleBlur` connect the component to the form.\n- `field.state.meta.errors` contains validation messages.\n- `Field invalid={...}` drives the field-level visual state.\n- `aria-invalid={...}` belongs on the interactive control.",
+      "translation": "- `field.state.value` alanın geçerli değerini içerir.\n- `field.handleChange` ve `field.handleBlur` komponenti forma bağlar.\n- `field.state.meta.errors` doğrulama mesajlarını içerir.\n- `Field invalid={...}` alan düzeyindeki görsel durumu yönetir.\n- `aria-invalid={...}` etkileşimli kontrole aittir."
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "aade8f58b864": {
+      "source": "## Form {#form}",
+      "translation": "## Form {#form}"
+    },
+    "1128042926b1": {
+      "source": "### Create a Form Schema {#create-a-form-schema}",
+      "translation": "### Form Şeması Oluşturma {#create-a-form-schema}"
+    },
+    "32a3159557c6": {
+      "source": "Define the shape and validation messages in your validators. TanStack Form lets\nyou attach validation where the field lives, or provide a form-level schema with\na Standard Schema library such as Zod.",
+      "translation": "Yapıyı ve doğrulama mesajlarını doğrulayıcılarınızda tanımlayın. TanStack Form,\ndoğrulamayı alanın bulunduğu yere eklemenize veya Zod gibi bir Standard Schema\nkütüphanesiyle form düzeyinde bir şema sağlamanıza olanak tanır."
+    },
+    "6ca4be2ae5be": {
+      "source": "### Set Up the Form {#set-up-the-form}",
+      "translation": "### Formu Kurma {#set-up-the-form}"
+    },
+    "9a98060fd976": {
+      "source": "Create the form instance with `useForm`, pass the schema to `validators`, and\nhandle submit at the form level.",
+      "translation": "Form örneğini `useForm` ile oluşturun, şemayı `validators` değerine verin ve\ngönderimi form düzeyinde işleyin."
+    },
+    "5f9c1961a1a1": {
+      "source": "### Build the Form {#build-the-form}",
+      "translation": "### Formu Oluşturma {#build-the-form}"
+    },
+    "b45e3cf6f9f0": {
+      "source": "Use `form.Field` for each field and map its state into `Field`.",
+      "translation": "Her alan için `form.Field` kullanın ve durumunu `Field` öğesine eşleyin."
+    },
+    "639956e84900": {
+      "source": "### Done {#done}",
+      "translation": "### Tamamlandı {#done}"
+    },
+    "6305209bfa52": {
+      "source": "When the user submits, TanStack Form validates the data and calls your submit\nhandler with the final values. Invalid fields receive errors through\n`field.state.meta.errors`, and each field can render its own\n`Field.ErrorMessage`.",
+      "translation": "Kullanıcı gönderdiğinde TanStack Form verileri doğrular ve gönderim işleyicinizi\nson değerlerle çağırır. Geçersiz alanlar hataları\n`field.state.meta.errors` aracılığıyla alır ve her alan kendi\n`Field.ErrorMessage` öğesini render edebilir."
+    },
+    "5a61511ebef7": {
+      "source": "## Validation {#validation}",
+      "translation": "## Doğrulama {#validation}"
+    },
+    "c630b39502ab": {
+      "source": "### Client-Side Validation {#client-side-validation}",
+      "translation": "### İstemci Tarafı Doğrulama {#client-side-validation}"
+    },
+    "489042d77cfb": {
+      "source": "Validation lives in the field validators. Field rendering does not need to know\nwhere the error came from; it only reads `field.state.meta.errors`.",
+      "translation": "Doğrulama, alan doğrulayıcılarında bulunur. Alan render'ının hatanın nereden geldiğini\nbilmesi gerekmez; yalnızca `field.state.meta.errors` değerini okur."
+    },
+    "422d6f06f788": {
+      "source": "### Schema Validation with Zod {#schema-validation-with-zod}",
+      "translation": "### Zod ile Şema Doğrulama {#schema-validation-with-zod}"
+    },
+    "acc176425d93": {
+      "source": "TanStack Form supports Standard Schema validators, so you can pass a Zod schema\ndirectly to the form or to an individual field validator. This keeps the data\nshape and validation rules in one place.",
+      "translation": "TanStack Form, Standard Schema doğrulayıcılarını destekler; böylece bir Zod şemasını\ndoğrudan forma veya tek bir alan doğrulayıcısına verebilirsiniz. Bu, veri yapısını ve\ndoğrulama kurallarını tek bir yerde tutar."
+    },
+    "dd7e5e82b7e1": {
+      "source": "### Validation Modes {#validation-modes}",
+      "translation": "### Doğrulama Modları {#validation-modes}"
+    },
+    "a211ae190d36": {
+      "source": "TanStack Form lets you choose when each validator runs:",
+      "translation": "TanStack Form, her doğrulayıcının ne zaman çalışacağını seçmenize olanak tanır:"
+    },
+    "e094d7fd5a84": {
+      "source": "| Mode       | Description                             |\n| ---------- | --------------------------------------- |\n| `onChange` | Validate on every change.               |\n| `onBlur`   | Validate when a field loses focus.      |\n| `onSubmit` | Validate when the form is submitted.    |\n| `onMount`  | Validate when the form or field mounts. |",
+      "translation": "| Mod | Açıklama |\n| ---------- | --------------------------------------- |\n| `onChange` | Her değişiklikte doğrular. |\n| `onBlur` | Bir alan odağı kaybettiğinde doğrular. |\n| `onSubmit` | Form gönderildiğinde doğrular. |\n| `onMount` | Form veya alan mount edildiğinde doğrular. |"
+    },
+    "337c75fa3c09": {
+      "source": "## Displaying Errors {#displaying-errors}",
+      "translation": "## Hataları Gösterme {#displaying-errors}"
+    },
+    "38e34018fce5": {
+      "source": "Display errors next to the field they belong to. For styling and accessibility:",
+      "translation": "Hataları ait oldukları alanın yanında gösterin. Stil ve erişilebilirlik için:"
+    },
+    "0e64ac6bdc28": {
+      "source": "- Compute `invalid` from the field meta.\n- Pass that value to `Field invalid`.\n- Pass the same value to the interactive control with `aria-invalid`.\n- Render `Field.ErrorMessage` only when the field is invalid.",
+      "translation": "- `invalid` değerini alan meta verisinden hesaplayın.\n- Bu değeri `Field invalid` öğesine verin.\n- Aynı değeri `aria-invalid` ile etkileşimli kontrole verin.\n- `Field.ErrorMessage` öğesini yalnızca alan geçersiz olduğunda render edin."
+    },
+    "8473ad9b86d4": {
+      "source": "If you use field-level string validators, render\n`String(field.state.meta.errors[0])`. If you use a schema validator such as Zod,\nrender the structured error message.",
+      "translation": "Alan düzeyinde string doğrulayıcılar kullanıyorsanız\n`String(field.state.meta.errors[0])` render edin. Zod gibi bir şema doğrulayıcısı kullanıyorsanız\nyapılandırılmış hata mesajını render edin."
+    },
+    "b8e64614dea1": {
+      "source": "## Working with Different Field Types {#working-with-different-field-types}",
+      "translation": "## Farklı Alan Türleriyle Çalışma {#working-with-different-field-types}"
+    },
+    "0bf32928cf10": {
+      "source": "The field anatomy stays the same. Only the value mapping changes:",
+      "translation": "Alan anatomisi aynı kalır. Yalnızca değer eşlemesi değişir:"
+    },
+    "9032aec691a9": {
+      "source": "| Component     | Mapping                                                                                                                  |\n| ------------- | ------------------------------------------------------------------------------------------------------------------------ |\n| `Input.Field` | Use `value={field.state.value}` and pass `event.target.value` to `field.handleChange`.                                   |\n| `Select`      | Use `value={field.state.value}` and `onChange={field.handleChange}` on `Select`; put `aria-invalid` on `Select.Trigger`. |\n| `Checkbox`    | Use `checked={field.state.value}` and `onChange={field.handleChange}`.                                                   |\n| `Switch`      | Use `checked={field.state.value}` and `onChange={field.handleChange}`.                                                   |\n| `Radio`       | Use `value={field.state.value}` and `onChange={field.handleChange}` on the `Radio` root.                                 |\n| Date picker   | Hold `useDatePicker` in the field's own component and give it `onValueChange={field.handleChange}`.                      |",
+      "translation": "| Komponent | Eşleme |\n| ------------- | ------------------------------------------------------------------------------------------------------------------------ |\n| `Input.Field` | `value={field.state.value}` kullanın ve `event.target.value` değerini `field.handleChange` fonksiyonuna verin. |\n| `Select` | `Select` üzerinde `value={field.state.value}` ve `onChange={field.handleChange}` kullanın; `aria-invalid` değerini `Select.Trigger` üzerine koyun. |\n| `Checkbox` | `checked={field.state.value}` ve `onChange={field.handleChange}` kullanın. |\n| `Switch` | `checked={field.state.value}` ve `onChange={field.handleChange}` kullanın. |\n| `Radio` | `Radio` kökü üzerinde `value={field.state.value}` ve `onChange={field.handleChange}` kullanın. |\n| Tarih seçici | `useDatePicker` hook'unu alanın kendi komponentinde tutun ve ona `onValueChange={field.handleChange}` verin. |"
+    },
+    "cd63a8018e0f": {
+      "source": "A date picker is composed and controlled, so it binds through the field render\nfunction rather than a DOM input. Give `field.handleChange` to the **hook**, not\nto `Input.Field`: that is the one channel both halves report through, and it\ncarries a `Date`. `field.handleBlur` has to be added by hand — `inputProps` does\nnot carry it — and a half-typed date holds the value at `undefined` until it is\nwhole.",
+      "translation": "Tarih seçici bileşik ve kontrollü olduğundan bir DOM input'u yerine alan render\nfonksiyonu aracılığıyla bağlanır. `field.handleChange` fonksiyonunu `Input.Field` öğesine değil,\n**hook**'a verin: iki yarının da bildirim yaptığı tek kanal budur ve bir `Date`\ntaşır. `field.handleBlur` elle eklenmelidir, çünkü `inputProps` onu\ntaşımaz; yarım yazılmış bir tarih, tamamlanana kadar değeri `undefined` olarak\ntutar."
+    },
+    "7a5d12dfae85": {
+      "source": "## Array Fields {#array-fields}",
+      "translation": "## Dizi Alanları {#array-fields}"
+    },
+    "2c8b032f56ce": {
+      "source": "Use `mode=\"array\"` when the form needs a repeatable set of fields such as\npassengers, baggage items, or contact methods. Keep the array state in TanStack\nForm, then render one `Field` per item.",
+      "translation": "Form; yolcular, bagaj öğeleri veya iletişim yöntemleri gibi tekrarlanabilir bir alan\nkümesine ihtiyaç duyduğunda `mode=\"array\"` kullanın. Dizi durumunu TanStack Form'da\ntutun, ardından her öğe için bir `Field` render edin."
+    },
+    "a893bbddf2dc": {
+      "source": "The live demo below mirrors the same add, remove, reset, and submit flow as the\ncode sample.",
+      "translation": "Aşağıdaki canlı demo, kod örneğindeki ekleme, kaldırma, sıfırlama ve gönderme\nakışının aynısını yansıtır."
+    },
+    "f7241fb32330": {
+      "source": "## Notes {#notes}",
+      "translation": "## Notlar {#notes}"
+    },
+    "fd330032771e": {
+      "source": "- Keep validation and value transformation in TanStack Form.\n- Pass visual validation state to `Field invalid`.\n- Put `aria-invalid` on the interactive control.\n- Prefer `Field.ErrorMessage` for new examples. `Field.ErrorMessage` remains\n  supported.",
+      "translation": "- Doğrulamayı ve değer dönüşümünü TanStack Form'da tutun.\n- Görsel doğrulama durumunu `Field invalid` öğesine verin.\n- `aria-invalid` değerini etkileşimli kontrole koyun.\n- Yeni örnekler için `Field.ErrorMessage` tercih edin. `Field.ErrorMessage` desteklenmeye\n  devam etmektedir."
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/app-shell.mdx",
+  "segments": {
+    "641dc8456642": {
+      "source": "AppShell",
+      "translation": "AppShell"
+    },
+    "7523e54508fd": {
+      "source": "The page frame that places a Header, a Sidebar and the main content, with a sticky header and sidebar, a skip link, and a drawer for the sidebar on narrow screens.",
+      "translation": "إطار الصفحة الذي يضع Header وSidebar والمحتوى الرئيسي، مع ترويسة وشريط جانبي ثابتين، ورابط تخطٍّ، ودرج (drawer) للشريط الجانبي على الشاشات الضيقة."
+    },
+    "a7214646d9f0": {
+      "source": "# AppShell {#appshell}",
+      "translation": "# AppShell {#appshell}"
+    },
+    "a3fa8cab421a": {
+      "source": "`AppShell` is the frame of an application page. It places a\n[Header](/docs/components/header), a [Sidebar](/docs/components/sidebar) and the\npage content on a grid. The header and the sidebar stay in view while the page\nscrolls. On narrow screens the sidebar moves into a drawer. It has no look of\nits own: the parts inside it bring the design.",
+      "translation": "`AppShell` هو إطار صفحة التطبيق. يضع\n[Header](/docs/components/header) و[Sidebar](/docs/components/sidebar)\nومحتوى الصفحة على شبكة (grid). تبقى الترويسة والشريط الجانبي ظاهرَين أثناء تمرير\nالصفحة. وعلى الشاشات الضيقة ينتقل الشريط الجانبي إلى درج. ليس له مظهر\nخاص به: الأجزاء التي بداخله هي التي تحدد التصميم."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "1b1465a6b72d": {
+      "source": "Every part is optional: a shell can have no header, or no sidebar.",
+      "translation": "كل جزء اختياري: يمكن أن يخلو الإطار من الترويسة، أو من الشريط الجانبي."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "b56e35dd9df0": {
+      "source": "## Layouts {#layouts}",
+      "translation": "## التخطيطات {#layouts}"
+    },
+    "2e3c196a947b": {
+      "source": "`layout` decides which of the two runs edge to edge.",
+      "translation": "تحدد `layout` أيّ الجزأين يمتد من حافة إلى حافة."
+    },
+    "04225a3ea3e6": {
+      "source": "- `header` (default): the header spans the full width and the sidebar sits under\n  it.\n- `sidebar`: the sidebar spans the full height and the header sits beside it,\n  over the content.",
+      "translation": "- `header` (الافتراضي): تمتد الترويسة على كامل العرض ويقع الشريط الجانبي\n  أسفلها.\n- `sidebar`: يمتد الشريط الجانبي على كامل الارتفاع وتقع الترويسة بجانبه،\n  فوق المحتوى."
+    },
+    "652f448d11b6": {
+      "source": "## Scrolling {#scrolling}",
+      "translation": "## التمرير {#scrolling}"
+    },
+    "4612471f3e29": {
+      "source": "The page itself scrolls, so anchors, find-in-page and scroll restoration work as\nusual. `AppShell.Header` sticks to the top and `AppShell.Sidebar` sticks under\nit: the shell measures the header (all its bars) and publishes the height as\n`--tk-app-shell-header-height` on the root. A long sidebar scrolls inside its\nown `Sidebar.Content`.",
+      "translation": "الصفحة نفسها هي التي تُمرَّر، لذا تعمل المراسي والبحث داخل الصفحة واستعادة موضع التمرير\nكالمعتاد. يلتصق `AppShell.Header` بأعلى الصفحة ويلتصق `AppShell.Sidebar` أسفله:\nيقيس الإطار ارتفاع الترويسة (بجميع أشرطتها) وينشره بوصفه\n`--tk-app-shell-header-height` على العنصر الجذر. ويُمرَّر الشريط الجانبي الطويل داخل\n`Sidebar.Content` الخاص به."
+    },
+    "9e5552674bec": {
+      "source": "The shell is at least as tall as the viewport. A shell embedded in a scrolling\nbox of its own sets `--tk-app-shell-height` to that box's height, as the\nplayground above does.",
+      "translation": "يكون ارتفاع الإطار مساويًا لارتفاع منفذ العرض (viewport) على الأقل. أما الإطار المضمَّن في\nصندوق تمرير خاص به فيضبط `--tk-app-shell-height` على ارتفاع ذلك الصندوق، كما تفعل\nساحة التجربة أعلاه."
+    },
+    "a67d00ea6a60": {
+      "source": "Leave `Header`'s own `sticky` prop off inside the shell: `AppShell.Header`\nalready sticks.",
+      "translation": "اترك الخاصية `sticky` الخاصة بـ `Header` معطّلة داخل الإطار: فـ `AppShell.Header`\nملتصق أصلًا."
+    },
+    "fc22d4e024ae": {
+      "source": "## Narrow screens {#narrow-screens}",
+      "translation": "## الشاشات الضيقة {#narrow-screens}"
+    },
+    "fe59c8d9ef78": {
+      "source": "Below 905px of viewport width (the `md` breakpoint), the sidebar leaves the grid\nand opens as a drawer from the start edge. `AppShell.SidebarTrigger` opens it.\nThe trigger renders only its button and hides itself at wider widths, so place\nit in the header bar. Narrow the browser window to try it in the playground.",
+      "translation": "عندما يقل عرض منفذ العرض عن 905px (نقطة التوقف `md`)، يغادر الشريط الجانبي الشبكة\nويُفتح كدرج من حافة البداية. يفتحه `AppShell.SidebarTrigger`.\nلا يعرض المُشغِّل سوى زره ويُخفي نفسه في العروض الأوسع، لذا ضعه\nفي شريط الترويسة. ضيّق نافذة المتصفح لتجربته في ساحة التجربة."
+    },
+    "910ddf753718": {
+      "source": "The drawer is a Takeoff [Drawer](/docs/components/drawer): it traps focus,\ncloses on <kbd>Escape</kbd> or an overlay click, and returns focus to the\ntrigger. Following a link inside it closes it too, including client-side router\nlinks. Widening the window past the breakpoint closes an open drawer.",
+      "translation": "الدرج هو [Drawer](/docs/components/drawer) من Takeoff: يحبس التركيز،\nويُغلق عند الضغط على <kbd>Escape</kbd> أو النقر على الطبقة الخلفية، ويعيد التركيز إلى\nالمُشغِّل. كما يُغلق عند اتباع رابط بداخله، بما في ذلك روابط الموجّه\nمن جهة العميل. وتوسيع النافذة إلى ما بعد نقطة التوقف يُغلق الدرج المفتوح."
+    },
+    "9c587dc9df07": {
+      "source": "`sidebarOpen` / `defaultSidebarOpen` / `onSidebarOpenChange` control the drawer.\nThe drawer shows the `Sidebar` as it is, so a collapsed sidebar stays a rail\nthere. Keep the sidebar expanded on narrow screens, or hide its\n`Sidebar.Trigger`.",
+      "translation": "تتحكم `sidebarOpen` / `defaultSidebarOpen` / `onSidebarOpenChange` في الدرج.\nيعرض الدرج `Sidebar` كما هو، لذا يبقى الشريط الجانبي المطويّ شريطًا ضيقًا (rail)\nهناك. أبقِ الشريط الجانبي موسّعًا على الشاشات الضيقة، أو أخفِ\n`Sidebar.Trigger` الخاص به."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "ec0183561d48": {
+      "source": "- `AppShell.Main` is the page's `<main>` landmark. `Header` and `Sidebar` bring\n  the banner and navigation landmarks.\n- The first focusable element is a \"Skip to main content\" link. It stays hidden\n  until it gets focus, then jumps to `AppShell.Main` and moves focus there.\n- `AppShell.SidebarTrigger` is named \"Open navigation\" by default and reports\n  the drawer state with `aria-expanded`.\n- The drawer is a dialog named \"Navigation\".\n- `labels` (`skipToContent`, `navigation`, `openNavigation`) changes these\n  strings, per key, over provider `defaultProps.labels`.",
+      "translation": "- `AppShell.Main` هو المَعلم `<main>` للصفحة. ويوفّر `Header` و`Sidebar`\n  مَعلمَي الترويسة (banner) والتنقل.\n- أول عنصر قابل للتركيز هو رابط \"Skip to main content\". يبقى مخفيًا\n  حتى يتلقى التركيز، ثم ينتقل إلى `AppShell.Main` وينقل التركيز إليه.\n- يحمل `AppShell.SidebarTrigger` الاسم \"Open navigation\" افتراضيًا ويُبلغ\n  عن حالة الدرج عبر `aria-expanded`.\n- الدرج مربع حوار يحمل الاسم \"Navigation\".\n- تغيّر `labels` (`skipToContent`، `navigation`، `openNavigation`) هذه\n  النصوص، لكل مفتاح على حدة، متقدّمةً على `defaultProps.labels` في المزوّد."
+    },
+    "e6adbdd7ecf9": {
+      "source": "| Key               | Action                                       |\n| ----------------- | -------------------------------------------- |\n| `Tab` (first)     | Shows the skip link                          |\n| `Enter`           | On the skip link, moves focus to the content |\n| `Enter` / `Space` | On the trigger, opens the drawer             |\n| `Escape`          | Closes the drawer and focuses the trigger    |",
+      "translation": "| المفتاح               | الإجراء                                       |\n| ----------------- | -------------------------------------------- |\n| `Tab` (الأول)     | يُظهر رابط التخطي                          |\n| `Enter`           | على رابط التخطي، ينقل التركيز إلى المحتوى |\n| `Enter` / `Space` | على المُشغِّل، يفتح الدرج             |\n| `Escape`          | يُغلق الدرج وينقل التركيز إلى المُشغِّل    |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "source": "headless/Components/Dialog.mdx",
+  "segments": {
+    "a31bda55fa9a": {
+      "source": "Dialog",
+      "translation": "Dialog"
+    },
+    "cb90469f2fa1": {
+      "source": "Accessible modal and non-modal dialog component with focus management, escape key handling, click outside behavior, and complete ARIA support.",
+      "translation": "مكوّن مربع حوار مشروط وغير مشروط وسهل الوصول، مع إدارة التركيز، ومعالجة المفتاح Escape، وسلوك النقر خارجه، ودعم كامل لـ ARIA."
+    },
+    "c5b5ad6539a8": {
+      "source": "# Dialog {#dialog}",
+      "translation": "# Dialog {#dialog}"
+    },
+    "4532ff3e780d": {
+      "source": "A headless modal and non-modal dialog component that provides accessibility\nfeatures and focus management.",
+      "translation": "مكوّن مربع حوار مشروط وغير مشروط عديم الواجهة يوفّر ميزات إمكانية\nالوصول وإدارة التركيز."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض توضيحي حي {#live-demo}"
+    },
+    "7cb04c5975f3": {
+      "source": "The live demo presents a common confirmation dialog pattern with title,\ndescription, dismiss action, and primary action.",
+      "translation": "يقدّم العرض التوضيحي الحي نمطًا شائعًا لمربع حوار التأكيد يتضمن عنوانًا،\nووصفًا، وإجراء إغلاق، وإجراءً أساسيًا."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "9f1888d64dd2": {
+      "source": "- ✅ Modal and non-modal dialog support\n- ✅ Controlled and uncontrolled state management\n- ✅ Focus trapping and restoration\n- ✅ Click outside to close\n- ✅ Automatic portal rendering to document.body\n- ✅ Polymorphic components with `as` prop\n- ✅ Custom focus management with initial and final focus\n- ✅ Force mount for animation libraries",
+      "translation": "- ✅ دعم مربعات الحوار المشروطة وغير المشروطة\n- ✅ إدارة الحالة المتحكَّم بها وغير المتحكَّم بها\n- ✅ حبس التركيز واستعادته\n- ✅ الإغلاق بالنقر خارجه\n- ✅ العرض التلقائي عبر بوابة (portal) إلى document.body\n- ✅ مكوّنات متعددة الأشكال عبر الخاصية `as`\n- ✅ إدارة مخصصة للتركيز مع تركيز أولي ونهائي\n- ✅ التركيب القسري لمكتبات الحركة"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "7a4d6eed2470": {
+      "source": "The Dialog component is built as a compound component with multiple parts:",
+      "translation": "بُني مكوّن Dialog كمكوّن مركّب من عدة أجزاء:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### الهيكل {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**تدفق البيانات:**"
+    },
+    "7411caab0485": {
+      "source": "- `Dialog.Root` manages open/close state and provides context to all child\n  components\n- `Dialog.Trigger` toggles the dialog state and maintains focus reference\n- `Dialog.Overlay` provides background overlay with click-outside-to-close\n  behavior (portals to `document.body` by default)\n- `Dialog.Content` handles focus management and keyboard interactions (portals\n  to `document.body` by default)\n- `Dialog.Title` and `Dialog.Description` provide accessible labeling\n- `Dialog.Close` provides a way to close the dialog from within the content",
+      "translation": "- يدير `Dialog.Root` حالة الفتح/الإغلاق ويوفّر السياق لجميع المكوّنات\n  الأبناء\n- يبدّل `Dialog.Trigger` حالة مربع الحوار ويحتفظ بمرجع التركيز\n- يوفّر `Dialog.Overlay` طبقة خلفية مع سلوك الإغلاق عند النقر خارجه\n  (يُعرض عبر بوابة إلى `document.body` افتراضيًا)\n- يتولى `Dialog.Content` إدارة التركيز والتفاعلات بلوحة المفاتيح (يُعرض عبر بوابة\n  إلى `document.body` افتراضيًا)\n- يوفّر `Dialog.Title` و`Dialog.Description` تسمية سهلة الوصول\n- يوفّر `Dialog.Close` طريقة لإغلاق مربع الحوار من داخل المحتوى"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## أمثلة على الشيفرة {#code-examples}"
+    },
+    "f5f41aa64ea4": {
+      "source": "### Controlled State Management {#controlled-state-management}",
+      "translation": "### إدارة الحالة المتحكَّم بها {#controlled-state-management}"
+    },
+    "624dee15287c": {
+      "source": "Control the dialog's open state externally for integration with other components\nor form validation.",
+      "translation": "تحكّم في حالة فتح مربع الحوار من الخارج للتكامل مع مكوّنات أخرى\nأو مع التحقق من النماذج."
+    },
+    "aa10247a679a": {
+      "source": "### Uncontrolled with Default State {#uncontrolled-with-default-state}",
+      "translation": "### غير متحكَّم به مع حالة افتراضية {#uncontrolled-with-default-state}"
+    },
+    "449f2fe197a8": {
+      "source": "Use uncontrolled mode when you don't need to manage the dialog state externally.",
+      "translation": "استخدم الوضع غير المتحكَّم به عندما لا تحتاج إلى إدارة حالة مربع الحوار من الخارج."
+    },
+    "59711a377d38": {
+      "source": "### Non-Modal Dialog {#non-modal-dialog}",
+      "translation": "### مربع حوار غير مشروط {#non-modal-dialog}"
+    },
+    "a336cf0cdd14": {
+      "source": "Create non-modal dialogs that don't block interaction with the underlying page.",
+      "translation": "أنشئ مربعات حوار غير مشروطة لا تحجب التفاعل مع الصفحة الأساسية."
+    },
+    "f074bbe7184e": {
+      "source": "### Custom Focus Management {#custom-focus-management}",
+      "translation": "### إدارة مخصصة للتركيز {#custom-focus-management}"
+    },
+    "5723479d2179": {
+      "source": "Control initial focus and focus restoration for optimal user experience.",
+      "translation": "تحكّم في التركيز الأولي واستعادة التركيز لتحقيق أفضل تجربة للمستخدم."
+    },
+    "336732e3cf14": {
+      "source": "### Polymorphic Components {#polymorphic-components}",
+      "translation": "### مكوّنات متعددة الأشكال {#polymorphic-components}"
+    },
+    "4f204df917c4": {
+      "source": "Use the `as` prop to render dialog parts as different HTML elements or custom\ncomponents.",
+      "translation": "استخدم الخاصية `as` لعرض أجزاء مربع الحوار كعناصر HTML مختلفة أو مكوّنات\nمخصصة."
+    },
+    "7846086094aa": {
+      "source": "### Animation Support {#animation-support}",
+      "translation": "### دعم الحركة {#animation-support}"
+    },
+    "56feee9b2897": {
+      "source": "Use `forceMount` on the root for animation libraries that need to control\nmounting and unmounting.",
+      "translation": "استخدم `forceMount` على العنصر الجذر لمكتبات الحركة التي تحتاج إلى التحكم في\nالتركيب وإلغاء التركيب."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    },
+    "b68526edb687": {
+      "source": "### Dialog / Dialog.Root {#dialog--dialogroot}",
+      "translation": "### Dialog / Dialog.Root {#dialog--dialogroot}"
+    },
+    "c47e53a49609": {
+      "source": "The root container that manages dialog state and provides context to all child\ncomponents. `Dialog` and `Dialog.Root` are the same component - the difference\nis only import/notation style.",
+      "translation": "الحاوية الجذرية التي تدير حالة مربع الحوار وتوفّر السياق لجميع المكوّنات\nالأبناء. `Dialog` و`Dialog.Root` هما المكوّن نفسه - والفرق\nيقتصر على أسلوب الاستيراد/الكتابة."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**الخصائص (Props)**"
+    },
+    "64bfd6d5761f": {
+      "source": "| Name            | Type                      | Default        | Description                                                                                                       |\n| --------------- | ------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------- |\n| `children`      | `React.ReactNode`         | -              | Dialog trigger, overlay, and content components                                                                   |\n| `id?`           | `string`                  | auto-generated | Custom base ID for ARIA relationships; sub-IDs are derived as `${id}-title`, `${id}-description`, `${id}-content` |\n| `open?`         | `boolean`                 | `undefined`    | Controlled open state                                                                                             |\n| `onOpenChange?` | `(open: boolean) => void` | `undefined`    | Callback when open state changes                                                                                  |\n| `defaultOpen?`  | `boolean`                 | `false`        | Initial open state for uncontrolled usage                                                                         |\n| `modal?`        | `boolean`                 | `true`         | Whether dialog is modal (blocks interaction outside)                                                              |\n| `disabled?`     | `boolean`                 | `false`        | Disables all dialog triggers (prevents opening)                                                                   |\n| `forceMount?`   | `boolean`                 | `false`        | Always render portal/overlay/content for animation libraries                                                      |",
+      "translation": "| الاسم            | النوع                      | الافتراضي        | الوصف                                                                                                       |\n| --------------- | ------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------- |\n| `children`      | `React.ReactNode`         | -              | مكوّنات المُشغِّل والطبقة الخلفية والمحتوى لمربع الحوار                                                                   |\n| `id?`           | `string`                  | مُولَّد تلقائيًا | معرّف أساسي مخصص لعلاقات ARIA؛ وتُشتق المعرّفات الفرعية بوصفها `${id}-title` و`${id}-description` و`${id}-content` |\n| `open?`         | `boolean`                 | `undefined`    | حالة الفتح المتحكَّم بها                                                                                             |\n| `onOpenChange?` | `(open: boolean) => void` | `undefined`    | دالة استدعاء عند تغيّر حالة الفتح                                                                                  |\n| `defaultOpen?`  | `boolean`                 | `false`        | حالة الفتح الأولية للاستخدام غير المتحكَّم به                                                                         |\n| `modal?`        | `boolean`                 | `true`         | ما إذا كان مربع الحوار مشروطًا (يحجب التفاعل خارجه)                                                              |\n| `disabled?`     | `boolean`                 | `false`        | يعطّل جميع مُشغِّلات مربع الحوار (يمنع الفتح)                                                                   |\n| `forceMount?`   | `boolean`                 | `false`        | يعرض دائمًا البوابة/الطبقة الخلفية/المحتوى لمكتبات الحركة                                                      |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**الأحداث**"
+    },
+    "9c159473d1d0": {
+      "source": "| Name           | Parameters        | Description        | When Triggered                          |\n| -------------- | ----------------- | ------------------ | --------------------------------------- |\n| `onOpenChange` | `(open: boolean)` | Open state changes | User interaction or programmatic change |",
+      "translation": "| الاسم           | المعاملات        | الوصف        | وقت الإطلاق                          |\n| -------------- | ----------------- | ------------------ | --------------------------------------- |\n| `onOpenChange` | `(open: boolean)` | تغيّر حالة الفتح | تفاعل المستخدم أو التغيير البرمجي |"
+    },
+    "3ced7f98eaff": {
+      "source": "### Dialog.Trigger {#dialogtrigger}",
+      "translation": "### Dialog.Trigger {#dialogtrigger}"
+    },
+    "928e70d2bf97": {
+      "source": "Interactive element that opens the dialog when activated. Extends all `Button`\ncomponent props including polymorphic rendering via the `as` prop.",
+      "translation": "عنصر تفاعلي يفتح مربع الحوار عند تفعيله. يوسّع جميع خصائص مكوّن\n`Button` بما في ذلك العرض متعدد الأشكال عبر الخاصية `as`."
+    },
+    "05db7359176f": {
+      "source": "| Name               | Type                                                                        | Default     | Description                                         |\n| ------------------ | --------------------------------------------------------------------------- | ----------- | --------------------------------------------------- |\n| `children`         | `React.ReactNode \\| ((state: DialogTriggerRenderProps) => React.ReactNode)` | -           | Trigger content or render props function            |\n| `disabled?`        | `boolean`                                                                   | `false`     | Disables trigger interaction                        |\n| `autoFocus?`       | `boolean`                                                                   | `false`     | Whether the button should receive focus on mount    |\n| `isLoading?`       | `boolean`                                                                   | `false`     | Loading state with screen reader support            |\n| `isPressed?`       | `boolean`                                                                   | `undefined` | Toggle state - creates a toggle button when defined |\n| `onPressedChange?` | `(pressed: boolean) => void`                                                | `undefined` | Callback fired when toggle state changes            |\n| `ref?`             | `React.Ref<HTMLElement>`                                                    | `undefined` | Ref forwarded to trigger element                    |\n| `...props`         | `ButtonProps`                                                               | -           | All standard Button component attributes            |",
+      "translation": "| الاسم               | النوع                                                                        | الافتراضي     | الوصف                                         |\n| ------------------ | --------------------------------------------------------------------------- | ----------- | --------------------------------------------------- |\n| `children`         | `React.ReactNode \\| ((state: DialogTriggerRenderProps) => React.ReactNode)` | -           | محتوى المُشغِّل أو دالة خصائص العرض            |\n| `disabled?`        | `boolean`                                                                   | `false`     | يعطّل التفاعل مع المُشغِّل                        |\n| `autoFocus?`       | `boolean`                                                                   | `false`     | ما إذا كان الزر يتلقى التركيز عند التركيب    |\n| `isLoading?`       | `boolean`                                                                   | `false`     | حالة التحميل مع دعم قارئات الشاشة            |\n| `isPressed?`       | `boolean`                                                                   | `undefined` | حالة التبديل - يُنشئ زر تبديل عند تعريفها |\n| `onPressedChange?` | `(pressed: boolean) => void`                                                | `undefined` | دالة استدعاء تُطلَق عند تغيّر حالة التبديل            |\n| `ref?`             | `React.Ref<HTMLElement>`                                                    | `undefined` | مرجع يُمرَّر إلى عنصر المُشغِّل                    |\n| `...props`         | `ButtonProps`                                                               | -           | جميع السمات القياسية لمكوّن Button            |"
+    },
+    "24d2e213e372": {
+      "source": "**Render Props (DialogTriggerRenderProps)**",
+      "translation": "**خصائص العرض (DialogTriggerRenderProps)**"
+    },
+    "e390e7cdff84": {
+      "source": "| Property   | Type         | Description                                                             |\n| ---------- | ------------ | ----------------------------------------------------------------------- |\n| `isOpen`   | `boolean`    | Whether the dialog is currently visible                                 |\n| `disabled` | `boolean`    | Whether the trigger is disabled                                         |\n| `open`     | `() => void` | Function to programmatically open the dialog (no-op while `disabled`)   |\n| `close`    | `() => void` | Function to programmatically close the dialog                           |\n| `toggle`   | `() => void` | Function to programmatically toggle the dialog (no-op while `disabled`) |",
+      "translation": "| الخاصية   | النوع         | الوصف                                                             |\n| ---------- | ------------ | ----------------------------------------------------------------------- |\n| `isOpen`   | `boolean`    | ما إذا كان مربع الحوار ظاهرًا حاليًا                                 |\n| `disabled` | `boolean`    | ما إذا كان المُشغِّل معطّلًا                                         |\n| `open`     | `() => void` | دالة لفتح مربع الحوار برمجيًا (بلا أثر أثناء `disabled`)   |\n| `close`    | `() => void` | دالة لإغلاق مربع الحوار برمجيًا                           |\n| `toggle`   | `() => void` | دالة لتبديل حالة مربع الحوار برمجيًا (بلا أثر أثناء `disabled`) |"
+    },
+    "e2a8d50c4f64": {
+      "source": "| Name        | Parameters                     | Description            | When Triggered       |\n| ----------- | ------------------------------ | ---------------------- | -------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | Trigger clicked        | Mouse click          |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Key pressed on trigger | Keyboard interaction |",
+      "translation": "| الاسم        | المعاملات                     | الوصف            | وقت الإطلاق       |\n| ----------- | ------------------------------ | ---------------------- | -------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | النقر على المُشغِّل        | النقر بالفأرة          |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | الضغط على مفتاح في المُشغِّل | التفاعل بلوحة المفاتيح |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**سمات HTML**"
+    },
+    "134b5c8ac44c": {
+      "source": "| Attribute        | Value                | Purpose                              |\n| ---------------- | -------------------- | ------------------------------------ |\n| `data-state`     | `\"open\" \\| \"closed\"` | Current dialog state                 |\n| `data-disabled`  | `\"\"`                 | Present when disabled                |\n| `data-loading`   | `\"\"`                 | Present when loading                 |\n| `data-pressed`   | `\"\"`                 | Present when toggle button is active |\n| `data-autofocus` | `\"\"`                 | Present when autoFocus is true       |",
+      "translation": "| السمة        | القيمة                | الغرض                              |\n| ---------------- | -------------------- | ------------------------------------ |\n| `data-state`     | `\"open\" \\| \"closed\"` | الحالة الحالية لمربع الحوار                 |\n| `data-disabled`  | `\"\"`                 | موجودة عند التعطيل                |\n| `data-loading`   | `\"\"`                 | موجودة أثناء التحميل                 |\n| `data-pressed`   | `\"\"`                 | موجودة عندما يكون زر التبديل نشطًا |\n| `data-autofocus` | `\"\"`                 | موجودة عندما تكون autoFocus صحيحة (true)       |"
+    },
+    "a2fa6b608431": {
+      "source": "### Dialog.Overlay {#dialogoverlay}",
+      "translation": "### Dialog.Overlay {#dialogoverlay}"
+    },
+    "477b06937d91": {
+      "source": "Background overlay that appears behind dialog content and handles click-outside\nbehavior.",
+      "translation": "طبقة خلفية تظهر خلف محتوى مربع الحوار وتتولى سلوك النقر\nخارجه."
+    },
+    "da1a501204d0": {
+      "source": "| Name         | Type                     | Default         | Description                      |\n| ------------ | ------------------------ | --------------- | -------------------------------- |\n| `children?`  | `React.ReactNode`        | `undefined`     | Overlay content (usually none)   |\n| `as?`        | `React.ElementType`      | `'div'`         | Polymorphic element type         |\n| `container?` | `HTMLElement \\| null`    | `document.body` | Custom portal container element  |\n| `ref?`       | `React.Ref<HTMLElement>` | `undefined`     | Ref forwarded to overlay element |",
+      "translation": "| الاسم         | النوع                     | الافتراضي         | الوصف                      |\n| ------------ | ------------------------ | --------------- | -------------------------------- |\n| `children?`  | `React.ReactNode`        | `undefined`     | محتوى الطبقة الخلفية (عادةً لا شيء)   |\n| `as?`        | `React.ElementType`      | `'div'`         | نوع العنصر متعدد الأشكال         |\n| `container?` | `HTMLElement \\| null`    | `document.body` | عنصر حاوية مخصص للبوابة  |\n| `ref?`       | `React.Ref<HTMLElement>` | `undefined`     | مرجع يُمرَّر إلى عنصر الطبقة الخلفية |"
+    },
+    "bbb9c07b7b91": {
+      "source": "| Name      | Parameters                  | Description     | When Triggered              |\n| --------- | --------------------------- | --------------- | --------------------------- |\n| `onClick` | `(event: React.MouseEvent)` | Overlay clicked | Click on overlay background |",
+      "translation": "| الاسم      | المعاملات                  | الوصف     | وقت الإطلاق              |\n| --------- | --------------------------- | --------------- | --------------------------- |\n| `onClick` | `(event: React.MouseEvent)` | النقر على الطبقة الخلفية | النقر على خلفية الطبقة |"
+    },
+    "41b86fe6e070": {
+      "source": "| Attribute    | Value                | Purpose              |\n| ------------ | -------------------- | -------------------- |\n| `data-state` | `\"open\" \\| \"closed\"` | Current dialog state |",
+      "translation": "| السمة    | القيمة                | الغرض              |\n| ------------ | -------------------- | -------------------- |\n| `data-state` | `\"open\" \\| \"closed\"` | الحالة الحالية لمربع الحوار |"
+    },
+    "5a030f404883": {
+      "source": "### Dialog.Content {#dialogcontent}",
+      "translation": "### Dialog.Content {#dialogcontent}"
+    },
+    "cc460c3a6c29": {
+      "source": "Main dialog container that handles focus management and keyboard interactions.",
+      "translation": "الحاوية الرئيسية لمربع الحوار التي تتولى إدارة التركيز والتفاعلات بلوحة المفاتيح."
+    },
+    "57ab21ee1ac3": {
+      "source": "| Name            | Type                                 | Default         | Description                                                                              |\n| --------------- | ------------------------------------ | --------------- | ---------------------------------------------------------------------------------------- |\n| `children`      | `React.ReactNode`                    | -               | Dialog content                                                                           |\n| `as?`           | `React.ElementType`                  | `'div'`         | Polymorphic element type                                                                 |\n| `role?`         | `React.AriaRole`                     | `'dialog'`      | ARIA role for dialog type. `'alertdialog'` ignores outside presses (Escape still closes) |\n| `trapFocus?`    | `boolean`                            | `true`          | Enable focus trapping                                                                    |\n| `restoreFocus?` | `boolean`                            | `true`          | Restore focus on close                                                                   |\n| `initialFocus?` | `HTMLElement \\| (() => HTMLElement)` | `undefined`     | Element to focus on open                                                                 |\n| `finalFocus?`   | `HTMLElement \\| (() => HTMLElement)` | `undefined`     | Element to focus on close                                                                |\n| `container?`    | `HTMLElement \\| null`                | `document.body` | Custom portal container element                                                          |\n| `ref?`          | `React.Ref<HTMLElement>`             | `undefined`     | Ref forwarded to content element                                                         |",
+      "translation": "| الاسم            | النوع                                 | الافتراضي         | الوصف                                                                              |\n| --------------- | ------------------------------------ | --------------- | ---------------------------------------------------------------------------------------- |\n| `children`      | `React.ReactNode`                    | -               | محتوى مربع الحوار                                                                           |\n| `as?`           | `React.ElementType`                  | `'div'`         | نوع العنصر متعدد الأشكال                                                                 |\n| `role?`         | `React.AriaRole`                     | `'dialog'`      | دور ARIA لنوع مربع الحوار. يتجاهل `'alertdialog'` الضغطات خارجه (ويظل Escape يُغلقه) |\n| `trapFocus?`    | `boolean`                            | `true`          | تفعيل حبس التركيز                                                                    |\n| `restoreFocus?` | `boolean`                            | `true`          | استعادة التركيز عند الإغلاق                                                                   |\n| `initialFocus?` | `HTMLElement \\| (() => HTMLElement)` | `undefined`     | العنصر الذي يُركَّز عليه عند الفتح                                                                 |\n| `finalFocus?`   | `HTMLElement \\| (() => HTMLElement)` | `undefined`     | العنصر الذي يُركَّز عليه عند الإغلاق                                                                |\n| `container?`    | `HTMLElement \\| null`                | `document.body` | عنصر حاوية مخصص للبوابة                                                          |\n| `ref?`          | `React.Ref<HTMLElement>`             | `undefined`     | مرجع يُمرَّر إلى عنصر المحتوى                                                         |"
+    },
+    "7610b5e4c9a4": {
+      "source": "| Name                   | Parameters               | Description                   | When Triggered                          |\n| ---------------------- | ------------------------ | ----------------------------- | --------------------------------------- |\n| `onOpenAutoFocus`      | `(event: Event)`         | Before auto-focus on open     | Dialog opens                            |\n| `onCloseAutoFocus`     | `(event: Event)`         | Before focus restore on close | Dialog closes                           |\n| `onEscapeKeyDown`      | `(event: KeyboardEvent)` | Escape key pressed            | Escape key interaction                  |\n| `onPointerDownOutside` | `(event: PointerEvent)`  | Pointer down outside content  | Outside interaction                     |\n| `onInteractOutside`    | `(event: PointerEvent)`  | Interaction outside content   | Outside interaction with preventDefault |",
+      "translation": "| الاسم                   | المعاملات               | الوصف                   | وقت الإطلاق                          |\n| ---------------------- | ------------------------ | ----------------------------- | --------------------------------------- |\n| `onOpenAutoFocus`      | `(event: Event)`         | قبل التركيز التلقائي عند الفتح     | عند فتح مربع الحوار                            |\n| `onCloseAutoFocus`     | `(event: Event)`         | قبل استعادة التركيز عند الإغلاق | عند إغلاق مربع الحوار                           |\n| `onEscapeKeyDown`      | `(event: KeyboardEvent)` | الضغط على المفتاح Escape            | التفاعل بالمفتاح Escape                  |\n| `onPointerDownOutside` | `(event: PointerEvent)`  | الضغط بالمؤشر خارج المحتوى  | التفاعل خارجه                     |\n| `onInteractOutside`    | `(event: PointerEvent)`  | التفاعل خارج المحتوى   | التفاعل خارجه مع preventDefault |"
+    },
+    "c8e2eef736f6": {
+      "source": "| Attribute    | Value                | Purpose                                |\n| ------------ | -------------------- | -------------------------------------- |\n| `data-state` | `\"open\" \\| \"closed\"` | Current dialog state                   |\n| `data-modal` | `\"true\" \\| \"false\"`  | Indicates whether the dialog is modal  |\n| `data-role`  | `string`             | ARIA role value applied to the element |",
+      "translation": "| السمة    | القيمة                | الغرض                                |\n| ------------ | -------------------- | -------------------------------------- |\n| `data-state` | `\"open\" \\| \"closed\"` | الحالة الحالية لمربع الحوار                   |\n| `data-modal` | `\"true\" \\| \"false\"`  | تشير إلى ما إذا كان مربع الحوار مشروطًا  |\n| `data-role`  | `string`             | قيمة دور ARIA المطبّقة على العنصر |"
+    },
+    "fcc35aaeb527": {
+      "source": "### Dialog.Title {#dialogtitle}",
+      "translation": "### Dialog.Title {#dialogtitle}"
+    },
+    "408039957b12": {
+      "source": "Dialog title that provides an accessible name for the dialog.",
+      "translation": "عنوان مربع الحوار الذي يوفّر اسمًا قابلًا للوصول لمربع الحوار."
+    },
+    "bd74cdb23feb": {
+      "source": "| Name       | Type                     | Default     | Description                    |\n| ---------- | ------------------------ | ----------- | ------------------------------ |\n| `children` | `React.ReactNode`        | -           | Title content                  |\n| `as?`      | `React.ElementType`      | `'h2'`      | Polymorphic element type       |\n| `level?`   | `number`                 | `2`         | Heading level (1-6)            |\n| `ref?`     | `React.Ref<HTMLElement>` | `undefined` | Ref forwarded to title element |",
+      "translation": "| الاسم       | النوع                     | الافتراضي     | الوصف                    |\n| ---------- | ------------------------ | ----------- | ------------------------------ |\n| `children` | `React.ReactNode`        | -           | محتوى العنوان                  |\n| `as?`      | `React.ElementType`      | `'h2'`      | نوع العنصر متعدد الأشكال       |\n| `level?`   | `number`                 | `2`         | مستوى العنوان (1-6)            |\n| `ref?`     | `React.Ref<HTMLElement>` | `undefined` | مرجع يُمرَّر إلى عنصر العنوان |"
+    },
+    "0528d51f0831": {
+      "source": "| Name | Parameters | Description | When Triggered |\n| ---- | ---------- | ----------- | -------------- |\n| -    | -          | No events   | -              |",
+      "translation": "| الاسم | المعاملات | الوصف | وقت الإطلاق |\n| ---- | ---------- | ----------- | -------------- |\n| -    | -          | لا توجد أحداث   | -              |"
+    },
+    "0cd254e82eb1": {
+      "source": "| Attribute    | Value    | Purpose                                    |\n| ------------ | -------- | ------------------------------------------ |\n| `data-level` | `string` | Heading level applied to the title element |",
+      "translation": "| السمة    | القيمة    | الغرض                                    |\n| ------------ | -------- | ------------------------------------------ |\n| `data-level` | `string` | مستوى العنوان المطبّق على عنصر العنوان |"
+    },
+    "30e4c65ed553": {
+      "source": "### Dialog.Description {#dialogdescription}",
+      "translation": "### Dialog.Description {#dialogdescription}"
+    },
+    "86f610d5280d": {
+      "source": "Dialog description that provides additional accessible information about the\ndialog.",
+      "translation": "وصف مربع الحوار الذي يوفّر معلومات إضافية قابلة للوصول حول\nمربع الحوار."
+    },
+    "14ec25907fd8": {
+      "source": "| Name       | Type                     | Default     | Description                          |\n| ---------- | ------------------------ | ----------- | ------------------------------------ |\n| `children` | `React.ReactNode`        | -           | Description content                  |\n| `as?`      | `React.ElementType`      | `'p'`       | Polymorphic element type             |\n| `ref?`     | `React.Ref<HTMLElement>` | `undefined` | Ref forwarded to description element |",
+      "translation": "| الاسم       | النوع                     | الافتراضي     | الوصف                          |\n| ---------- | ------------------------ | ----------- | ------------------------------------ |\n| `children` | `React.ReactNode`        | -           | محتوى الوصف                  |\n| `as?`      | `React.ElementType`      | `'p'`       | نوع العنصر متعدد الأشكال             |\n| `ref?`     | `React.Ref<HTMLElement>` | `undefined` | مرجع يُمرَّر إلى عنصر الوصف |"
+    },
+    "3be7f075e79e": {
+      "source": "### Dialog.Close {#dialogclose}",
+      "translation": "### Dialog.Close {#dialogclose}"
+    },
+    "42b0d762aec8": {
+      "source": "Button that closes the dialog when activated. Extends all `Button` component\nprops including polymorphic rendering via the `as` prop.",
+      "translation": "زر يُغلق مربع الحوار عند تفعيله. يوسّع جميع خصائص مكوّن `Button`\nبما في ذلك العرض متعدد الأشكال عبر الخاصية `as`."
+    },
+    "bd391e811bd8": {
+      "source": "| Name               | Type                                                                      | Default     | Description                                         |\n| ------------------ | ------------------------------------------------------------------------- | ----------- | --------------------------------------------------- |\n| `as?`              | `React.ElementType`                                                       | `'button'`  | Polymorphic element type                            |\n| `children`         | `React.ReactNode \\| ((state: DialogCloseRenderProps) => React.ReactNode)` | -           | Close button content or render props function       |\n| `disabled?`        | `boolean`                                                                 | `false`     | Whether close button is disabled                    |\n| `autoFocus?`       | `boolean`                                                                 | `false`     | Whether the button should receive focus on mount    |\n| `isLoading?`       | `boolean`                                                                 | `false`     | Loading state with screen reader support            |\n| `isPressed?`       | `boolean`                                                                 | `undefined` | Toggle state - creates a toggle button when defined |\n| `onPressedChange?` | `(pressed: boolean) => void`                                              | `undefined` | Callback fired when toggle state changes            |\n| `ref?`             | `React.Ref<HTMLElement>`                                                  | `undefined` | Ref forwarded to close button element               |\n| `...props`         | `ButtonProps`                                                             | -           | All standard Button component attributes            |",
+      "translation": "| الاسم               | النوع                                                                      | الافتراضي     | الوصف                                         |\n| ------------------ | ------------------------------------------------------------------------- | ----------- | --------------------------------------------------- |\n| `as?`              | `React.ElementType`                                                       | `'button'`  | نوع العنصر متعدد الأشكال                            |\n| `children`         | `React.ReactNode \\| ((state: DialogCloseRenderProps) => React.ReactNode)` | -           | محتوى زر الإغلاق أو دالة خصائص العرض       |\n| `disabled?`        | `boolean`                                                                 | `false`     | ما إذا كان زر الإغلاق معطّلًا                    |\n| `autoFocus?`       | `boolean`                                                                 | `false`     | ما إذا كان الزر يتلقى التركيز عند التركيب    |\n| `isLoading?`       | `boolean`                                                                 | `false`     | حالة التحميل مع دعم قارئات الشاشة            |\n| `isPressed?`       | `boolean`                                                                 | `undefined` | حالة التبديل - يُنشئ زر تبديل عند تعريفها |\n| `onPressedChange?` | `(pressed: boolean) => void`                                              | `undefined` | دالة استدعاء تُطلَق عند تغيّر حالة التبديل            |\n| `ref?`             | `React.Ref<HTMLElement>`                                                  | `undefined` | مرجع يُمرَّر إلى عنصر زر الإغلاق               |\n| `...props`         | `ButtonProps`                                                             | -           | جميع السمات القياسية لمكوّن Button            |"
+    },
+    "3f845be33212": {
+      "source": "**Render Props (DialogCloseRenderProps)**",
+      "translation": "**خصائص العرض (DialogCloseRenderProps)**"
+    },
+    "7fe4ffbb827e": {
+      "source": "| Property | Type         | Description                                   |\n| -------- | ------------ | --------------------------------------------- |\n| `isOpen` | `boolean`    | Whether the dialog is currently visible       |\n| `close`  | `() => void` | Function to programmatically close the dialog |",
+      "translation": "| الخاصية | النوع         | الوصف                                   |\n| -------- | ------------ | --------------------------------------------- |\n| `isOpen` | `boolean`    | ما إذا كان مربع الحوار ظاهرًا حاليًا       |\n| `close`  | `() => void` | دالة لإغلاق مربع الحوار برمجيًا |"
+    },
+    "c7622c7d4ea0": {
+      "source": "| Name        | Parameters                     | Description                 | When Triggered       |\n| ----------- | ------------------------------ | --------------------------- | -------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | Close button clicked        | Mouse click          |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Key pressed on close button | Keyboard interaction |",
+      "translation": "| الاسم        | المعاملات                     | الوصف                 | وقت الإطلاق       |\n| ----------- | ------------------------------ | --------------------------- | -------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | النقر على زر الإغلاق        | النقر بالفأرة          |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | الضغط على مفتاح في زر الإغلاق | التفاعل بلوحة المفاتيح |"
+    },
+    "d3dbea0ec25b": {
+      "source": "| Attribute           | Value | Purpose                                |\n| ------------------- | ----- | -------------------------------------- |\n| `data-dialog-close` | `\"\"`  | Always present, marks the close button |\n| `data-disabled`     | `\"\"`  | Present when disabled                  |\n| `data-loading`      | `\"\"`  | Present when loading                   |\n| `data-pressed`      | `\"\"`  | Present when toggle button is active   |\n| `data-autofocus`    | `\"\"`  | Present when autoFocus is true         |",
+      "translation": "| السمة           | القيمة | الغرض                                |\n| ------------------- | ----- | -------------------------------------- |\n| `data-dialog-close` | `\"\"`  | موجودة دائمًا، تميّز زر الإغلاق |\n| `data-disabled`     | `\"\"`  | موجودة عند التعطيل                  |\n| `data-loading`      | `\"\"`  | موجودة أثناء التحميل                   |\n| `data-pressed`      | `\"\"`  | موجودة عندما يكون زر التبديل نشطًا   |\n| `data-autofocus`    | `\"\"`  | موجودة عندما تكون autoFocus صحيحة (true)         |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## تفاعلات لوحة المفاتيح {#keyboard-interactions}"
+    },
+    "6d31c68e12a7": {
+      "source": "Complete keyboard behavior for the entire Dialog component:",
+      "translation": "السلوك الكامل للوحة المفاتيح في مكوّن Dialog بأكمله:"
+    },
+    "9f00ad1135d2": {
+      "source": "| Key           | Action            | Context               | Notes                                                  |\n| ------------- | ----------------- | --------------------- | ------------------------------------------------------ |\n| `Tab`         | Navigate forward  | Dialog content        | Moves focus through interactive elements within dialog |\n| `Shift + Tab` | Navigate backward | Dialog content        | Moves focus backward through elements within dialog    |\n| `Enter`       | Activate          | Trigger/Close buttons | Opens or closes dialog                                 |\n| `Space`       | Activate          | Trigger/Close buttons | Alternative activation method for buttons              |\n| `Escape`      | Close dialog      | Dialog open           | Closes dialog and returns focus to trigger             |",
+      "translation": "| المفتاح           | الإجراء            | السياق               | ملاحظات                                                  |\n| ------------- | ----------------- | --------------------- | ------------------------------------------------------ |\n| `Tab`         | التنقل للأمام  | محتوى مربع الحوار        | ينقل التركيز عبر العناصر التفاعلية داخل مربع الحوار |\n| `Shift + Tab` | التنقل للخلف | محتوى مربع الحوار        | ينقل التركيز للخلف عبر العناصر داخل مربع الحوار    |\n| `Enter`       | التفعيل          | أزرار المُشغِّل/الإغلاق | يفتح مربع الحوار أو يُغلقه                                 |\n| `Space`       | التفعيل          | أزرار المُشغِّل/الإغلاق | طريقة تفعيل بديلة للأزرار              |\n| `Escape`      | إغلاق مربع الحوار      | مربع الحوار مفتوح           | يُغلق مربع الحوار ويعيد التركيز إلى المُشغِّل             |"
+    },
+    "6427d96b587d": {
+      "source": "**Focus Management:**",
+      "translation": "**إدارة التركيز:**"
+    },
+    "a7f1891efa8d": {
+      "source": "- When dialog opens, focus moves to the first focusable element or\n  `initialFocus` element\n- Focus is trapped within the dialog content while open\n- Tab cycling is constrained to dialog content\n- When dialog closes, focus returns to the trigger or `finalFocus` element\n- Focus restoration can be customized or disabled via props",
+      "translation": "- عند فتح مربع الحوار، ينتقل التركيز إلى أول عنصر قابل للتركيز أو إلى العنصر\n  `initialFocus`\n- يُحبس التركيز داخل محتوى مربع الحوار أثناء فتحه\n- يقتصر التنقل الدوري بـ Tab على محتوى مربع الحوار\n- عند إغلاق مربع الحوار، يعود التركيز إلى المُشغِّل أو إلى العنصر `finalFocus`\n- يمكن تخصيص استعادة التركيز أو تعطيلها عبر الخصائص"
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "source": "docs/components/toast.mdx",
+  "segments": {
+    "3babbd03dec4": {
+      "source": "Toast",
+      "translation": "Toast"
+    },
+    "d99522dfdfdc": {
+      "source": "A transient notification system built on the headless Spar toast controller and rendered with Takeoff Alert anatomy.",
+      "translation": "Un système de notifications éphémères construit sur le contrôleur de toasts headless de Spar et rendu avec l'anatomie d'Alert de Takeoff."
+    },
+    "b35a8640ed5a": {
+      "source": "# Toast {#toast}",
+      "translation": "# Toast {#toast}"
+    },
+    "cd2cc6194911": {
+      "source": "`Toast` displays transient feedback without interrupting the current workflow.\nThe queue, timers, pause/resume behavior, hotkey focus, and live-region\nsemantics come from Spar's headless toast controller; React Spar renders each\nitem with Takeoff Alert anatomy by default.",
+      "translation": "`Toast` affiche un retour éphémère sans interrompre le flux de travail en cours.\nLa file d'attente, les minuteurs, la mise en pause/reprise, le focus par raccourci clavier et la\nsémantique de région live proviennent du contrôleur de toasts headless de Spar ; React Spar rend chaque\nélément avec l'anatomie d'Alert de Takeoff par défaut."
+    },
+    "dadd455bc962": {
+      "source": "Use variants to show the visual tone of the toast.",
+      "translation": "Utilisez les variantes pour indiquer la tonalité visuelle du toast."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "278ac28590c0": {
+      "source": "## Global Toaster {#global-toaster}",
+      "translation": "## Toaster global {#global-toaster}"
+    },
+    "7e130ccf8818": {
+      "source": "`createToaster` returns a plain object. It is not a hook and it does not read\nReact context, so the controller can live at module scope and be called from\nanywhere: event handlers, data-layer code, request interceptors, or stores.",
+      "translation": "`createToaster` renvoie un objet simple. Ce n'est pas un hook et il ne lit pas le\ncontexte React ; le contrôleur peut donc résider au niveau du module et être appelé de\nn'importe où : gestionnaires d'événements, code de la couche de données, intercepteurs de requêtes ou stores."
+    },
+    "a7764318af1e": {
+      "source": "Create the controller once and export it:",
+      "translation": "Créez le contrôleur une seule fois et exportez-le :"
+    },
+    "4c59fe0771bb": {
+      "source": "Mount one `<Toaster>` for it at the application root:",
+      "translation": "Montez un `<Toaster>` pour celui-ci à la racine de l'application :"
+    },
+    "12807494e57c": {
+      "source": "Then import the controller wherever feedback is needed, including code that runs\noutside React:",
+      "translation": "Importez ensuite le contrôleur partout où un retour est nécessaire, y compris dans du code qui s'exécute\nen dehors de React :"
+    },
+    "7204b57cf826": {
+      "source": "Keep these rules in mind:",
+      "translation": "Gardez ces règles à l'esprit :"
+    },
+    "4b5c11369e34": {
+      "source": "- Mount a single `<Toaster>` per controller. A second one renders every toast\n  twice.\n- The auto-dismiss timer starts when the toast is created, not when it is\n  rendered. A toast fired before `<Toaster>` mounts can expire unseen.\n- On the server a module-scope controller is shared by every request. Fire\n  toasts only from code that runs in the browser, such as event handlers and\n  effects.\n- A controller created inside a component belongs in `useMemo` or a ref, and\n  needs `toaster.destroy()` when the component unmounts.",
+      "translation": "- Montez un seul `<Toaster>` par contrôleur. Un second afficherait chaque toast\n  deux fois.\n- Le minuteur de fermeture automatique démarre à la création du toast, pas à son\n  rendu. Un toast déclenché avant le montage de `<Toaster>` peut expirer sans avoir été vu.\n- Côté serveur, un contrôleur au niveau du module est partagé par toutes les requêtes. Ne déclenchez\n  des toasts que depuis du code qui s'exécute dans le navigateur, comme les gestionnaires d'événements et\n  les effets.\n- Un contrôleur créé dans un composant doit être placé dans `useMemo` ou une ref, et\n  nécessite `toaster.destroy()` au démontage du composant."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "25e8c01d28fa": {
+      "source": "## Type/Variants {#typevariants}",
+      "translation": "## Type/Variantes {#typevariants}"
+    },
+    "65253d88f7b7": {
+      "source": "Toast uses `type` for semantic intent. React Spar maps that intent to the Alert\nvariant internally, so consumers do not pass a separate `variant` prop.",
+      "translation": "Toast utilise `type` pour l'intention sémantique. React Spar associe en interne cette intention à la variante\nd'Alert ; les consommateurs ne passent donc pas de prop `variant` distincte."
+    },
+    "3400fccc5f66": {
+      "source": "## Appearance {#appearance}",
+      "translation": "## Apparence {#appearance}"
+    },
+    "a06f565c736e": {
+      "source": "## Positions {#positions}",
+      "translation": "## Positions {#positions}"
+    },
+    "04ed0e7db4d9": {
+      "source": "## Persistent Toast {#persistent-toast}",
+      "translation": "## Toast persistant {#persistent-toast}"
+    },
+    "9129e98846b7": {
+      "source": "## Update Toast {#update-toast}",
+      "translation": "## Mise à jour d'un toast {#update-toast}"
+    },
+    "cd74c7e808d6": {
+      "source": "## Promise Toasts {#promise-toasts}",
+      "translation": "## Toasts de promesse {#promise-toasts}"
+    },
+    "afc21cf5583f": {
+      "source": "## Overlap {#overlap}",
+      "translation": "## Chevauchement {#overlap}"
+    },
+    "a4014cdb678b": {
+      "source": "## Max Visible {#max-visible}",
+      "translation": "## Nombre maximal visible {#max-visible}"
+    },
+    "77605f24873d": {
+      "source": "## Duration {#duration}",
+      "translation": "## Durée {#duration}"
+    },
+    "23b358bdd5e2": {
+      "source": "## Page Idle {#page-idle}",
+      "translation": "## Inactivité de la page {#page-idle}"
+    },
+    "7b102c161840": {
+      "source": "## External Close {#external-close}",
+      "translation": "## Fermeture externe {#external-close}"
+    },
+    "5bb628701e2c": {
+      "source": "## Stable ID {#stable-id}",
+      "translation": "## Identifiant stable {#stable-id}"
+    },
+    "995d9ad85cc2": {
+      "source": "Every create method returns the toast `id`. Pass your own `id` to keep a single\ntoast for a repeating event: creating a toast with an `id` that is already on\nscreen replaces that toast and restarts its timer instead of stacking a new one.",
+      "translation": "Chaque méthode de création renvoie l'`id` du toast. Passez votre propre `id` pour conserver un seul\ntoast pour un événement récurrent : créer un toast avec un `id` déjà affiché\nremplace ce toast et redémarre son minuteur au lieu d'en empiler un nouveau."
+    },
+    "bd4eb5487e2a": {
+      "source": "## Pause and Resume {#pause-and-resume}",
+      "translation": "## Pause et reprise {#pause-and-resume}"
+    },
+    "23ef6d8587aa": {
+      "source": "Timers pause on hover and focus by default. `toaster.pause()` and\n`toaster.resume()` do the same from code, for one toast when an `id` is passed\nor for every visible toast when it is omitted.",
+      "translation": "Par défaut, les minuteurs se mettent en pause au survol et au focus. `toaster.pause()` et\n`toaster.resume()` font de même depuis le code, pour un toast lorsqu'un `id` est passé,\nou pour tous les toasts visibles lorsqu'il est omis."
+    },
+    "6fac35901b5e": {
+      "source": "## Custom Rendering {#custom-rendering}",
+      "translation": "## Rendu personnalisé {#custom-rendering}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "76c18179aed0": {
+      "source": "### Controller Values {#controller-values}",
+      "translation": "### Valeurs du contrôleur {#controller-values}"
+    },
+    "181d083b29af": {
+      "source": "| Option             | Default        | Behavior                                                                                                     |\n| ------------------ | -------------- | ------------------------------------------------------------------------------------------------------------ |\n| `placement`        | `'bottom-end'` | Reflected on `data-placement` for viewport positioning.                                                      |\n| `duration`         | `5000`         | Auto-dismiss duration for ordinary toasts.                                                                   |\n| `maxVisibleToasts` | `24`           | Maximum number of toasts to display at once. Extra items stay queued; lower this for denser product screens. |\n| `removeDelay`      | `200`          | Time a dismissing toast remains mounted for exit motion.                                                     |\n| `pauseOnPageIdle`  | `false`        | Timers continue unless this option is enabled.                                                               |",
+      "translation": "| Option             | Défaut         | Comportement                                                                                                                     |\n| ------------------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------- |\n| `placement`        | `'bottom-end'` | Reflété sur `data-placement` pour le positionnement du viewport.                                                                 |\n| `duration`         | `5000`         | Durée de fermeture automatique des toasts ordinaires.                                                                            |\n| `maxVisibleToasts` | `24`           | Nombre maximal de toasts affichés simultanément. Les éléments en trop restent en file d'attente ; réduisez cette valeur pour les écrans produit plus denses. |\n| `removeDelay`      | `200`          | Durée pendant laquelle un toast en cours de fermeture reste monté pour l'animation de sortie.                                    |\n| `pauseOnPageIdle`  | `false`        | Les minuteurs continuent, sauf si cette option est activée.                                                                      |"
+    },
+    "497323adc9e8": {
+      "source": "### Toast Options {#toast-options}",
+      "translation": "### Options des toasts {#toast-options}"
+    },
+    "0b816d60e68a": {
+      "source": "Options accepted by `create`, `success`, `error`, `warning`, `info`, and\n`loading`. `update` accepts the same options except `id`.",
+      "translation": "Options acceptées par `create`, `success`, `error`, `warning`, `info` et\n`loading`. `update` accepte les mêmes options, à l'exception de `id`."
+    },
+    "387ee213d950": {
+      "source": "| Option         | Type                           | Default               | Description                                                                                     |\n| -------------- | ------------------------------ | --------------------- | ----------------------------------------------------------------------------------------------- |\n| `id`           | `string`                       | generated             | Stable identifier. Reusing the `id` of an existing toast replaces that toast.                   |\n| `title`        | `ReactNode`                    | -                     | Toast title.                                                                                    |\n| `description`  | `ReactNode`                    | -                     | Supporting text below the title.                                                                |\n| `type`         | `ToastType`                    | `'default'`           | Semantic intent. The shortcut methods set it for you.                                           |\n| `duration`     | `number \\| null`               | controller `duration` | Auto-dismiss duration in milliseconds. `null` keeps the toast open until it is dismissed.       |\n| `announcement` | `'polite' \\| 'assertive'`      | by type               | Live-region priority. Errors and warnings default to `assertive`, every other type to `polite`. |\n| `action`       | `{ label, altText, onClick? }` | -                     | Action button. `onClick` receives the toast, and the toast is dismissed after the click.        |\n| `dismissible`  | `boolean`                      | `true`                | Set to `false` to hide the close control.                                                       |\n| `data`         | `unknown`                      | -                     | Arbitrary payload, available as `toast.data` in custom rendering.                               |",
+      "translation": "| Option         | Type                           | Défaut                | Description                                                                                                        |\n| -------------- | ------------------------------ | --------------------- | ------------------------------------------------------------------------------------------------------------------ |\n| `id`           | `string`                       | généré                | Identifiant stable. Réutiliser l'`id` d'un toast existant remplace ce toast.                                       |\n| `title`        | `ReactNode`                    | -                     | Titre du toast.                                                                                                    |\n| `description`  | `ReactNode`                    | -                     | Texte d'accompagnement sous le titre.                                                                              |\n| `type`         | `ToastType`                    | `'default'`           | Intention sémantique. Les méthodes raccourcies la définissent pour vous.                                           |\n| `duration`     | `number \\| null`               | `duration` du contrôleur | Durée de fermeture automatique en millisecondes. `null` garde le toast ouvert jusqu'à sa fermeture.             |\n| `announcement` | `'polite' \\| 'assertive'`      | selon le type         | Priorité de la région live. Les erreurs et avertissements valent `assertive` par défaut, tous les autres types `polite`. |\n| `action`       | `{ label, altText, onClick? }` | -                     | Bouton d'action. `onClick` reçoit le toast, et le toast est fermé après le clic.                                   |\n| `dismissible`  | `boolean`                      | `true`                | Définissez-le sur `false` pour masquer le contrôle de fermeture.                                                   |\n| `data`         | `unknown`                      | -                     | Charge utile arbitraire, disponible sous `toast.data` dans le rendu personnalisé.                                  |"
+    },
+    "98fe9d9a14b0": {
+      "source": "### Controller Methods {#controller-methods}",
+      "translation": "### Méthodes du contrôleur {#controller-methods}"
+    },
+    "1aa40ee4b71d": {
+      "source": "| Method                      | Returns          | Description                                                                                              |\n| --------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------- |\n| `create(options)`           | `string`         | Creates a `default` toast unless `options.type` is provided. Returns the toast `id`.                     |\n| `success(options)`          | `string`         | Creates a success toast.                                                                                 |\n| `error(options)`            | `string`         | Creates an error toast.                                                                                  |\n| `warning(options)`          | `string`         | Creates a warning toast.                                                                                 |\n| `info(options)`             | `string`         | Creates an info toast.                                                                                   |\n| `loading(options)`          | `string`         | Creates a loading toast with `duration: null` by default, so it stays until it is updated or dismissed.  |\n| `promise(promise, options)` | `Promise<TData>` | Shows a loading toast and turns it into success or error. Returns the same result and rethrows on error. |\n| `update(id, options)`       | `void`           | Updates an existing toast and restarts its timer. Does nothing when the `id` is unknown.                 |\n| `dismiss(id?)`              | `void`           | Dismisses one toast, or every toast when no `id` is passed. The exit motion (`removeDelay`) still runs.  |\n| `pause(id?)`                | `void`           | Pauses the timer of one visible toast, or of every visible toast.                                        |\n| `resume(id?)`               | `void`           | Resumes the timer of one visible toast, or of every visible toast.                                       |\n| `clear()`                   | `void`           | Removes every toast immediately, without the exit motion.                                                |\n| `destroy()`                 | `void`           | Clears toasts, timers, and listeners. Call it when a controller is thrown away.                          |\n| `subscribe(listener)`       | `() => void`     | Subscribes to queue changes and returns the unsubscribe function. `<Toaster>` uses this internally.      |\n| `getSnapshot()`             | `ToastData[]`    | Returns the current toast list, newest first.                                                            |",
+      "translation": "| Méthode                     | Retour           | Description                                                                                                                       |\n| --------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |\n| `create(options)`           | `string`         | Crée un toast `default`, sauf si `options.type` est fourni. Renvoie l'`id` du toast.                                              |\n| `success(options)`          | `string`         | Crée un toast de succès.                                                                                                          |\n| `error(options)`            | `string`         | Crée un toast d'erreur.                                                                                                           |\n| `warning(options)`          | `string`         | Crée un toast d'avertissement.                                                                                                    |\n| `info(options)`             | `string`         | Crée un toast d'information.                                                                                                      |\n| `loading(options)`          | `string`         | Crée un toast de chargement avec `duration: null` par défaut ; il reste affiché jusqu'à sa mise à jour ou sa fermeture.            |\n| `promise(promise, options)` | `Promise<TData>` | Affiche un toast de chargement et le transforme en succès ou en erreur. Renvoie le même résultat et relance l'erreur en cas d'échec. |\n| `update(id, options)`       | `void`           | Met à jour un toast existant et redémarre son minuteur. Sans effet si l'`id` est inconnu.                                         |\n| `dismiss(id?)`              | `void`           | Ferme un toast, ou tous les toasts si aucun `id` n'est passé. L'animation de sortie (`removeDelay`) s'exécute quand même.          |\n| `pause(id?)`                | `void`           | Met en pause le minuteur d'un toast visible, ou de tous les toasts visibles.                                                      |\n| `resume(id?)`               | `void`           | Reprend le minuteur d'un toast visible, ou de tous les toasts visibles.                                                           |\n| `clear()`                   | `void`           | Supprime immédiatement tous les toasts, sans animation de sortie.                                                                 |\n| `destroy()`                 | `void`           | Efface les toasts, les minuteurs et les écouteurs. Appelez-la lorsqu'un contrôleur est abandonné.                                 |\n| `subscribe(listener)`       | `() => void`     | S'abonne aux changements de la file et renvoie la fonction de désabonnement. `<Toaster>` l'utilise en interne.                    |\n| `getSnapshot()`             | `ToastData[]`    | Renvoie la liste actuelle des toasts, du plus récent au plus ancien.                                                              |"
+    }
+  }
+}

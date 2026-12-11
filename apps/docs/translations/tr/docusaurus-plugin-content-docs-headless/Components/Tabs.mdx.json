@@ -1,0 +1,245 @@
+{
+  "source": "headless/Components/Tabs.mdx",
+  "segments": {
+    "2a4d562b1d9a": {
+      "source": "Tabs",
+      "translation": "Tabs"
+    },
+    "3a913a9e85ab": {
+      "source": "Headless tabs primitives for organizing related content into labeled panels with accessible keyboard navigation and controlled or uncontrolled selection.",
+      "translation": "İlgili içeriği erişilebilir klavye navigasyonu ve kontrollü ya da kontrolsüz seçimle etiketli panellerde düzenlemek için headless tabs primitive'leri."
+    },
+    "4f2d2f85d12c": {
+      "source": "# Tabs {#tabs}",
+      "translation": "# Tabs {#tabs}"
+    },
+    "386a8bf5f792": {
+      "source": "A headless, accessible tabs component that provides complete keyboard\nnavigation, orientation support, and ARIA compliance for tabbed interfaces.",
+      "translation": "Sekmeli arayüzler için eksiksiz klavye navigasyonu, yön desteği ve ARIA uyumluluğu\nsunan headless, erişilebilir bir tabs komponenti."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "fb8dfbc758e4": {
+      "source": "This demo starts with the `Trend` tab selected and highlights the active trigger\nwith an underline treatment.",
+      "translation": "Bu demo `Trend` sekmesi seçili olarak başlar ve etkin tetikleyiciyi\nalt çizgiyle vurgular."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "eba41098abc2": {
+      "source": "- ✅ Controlled and uncontrolled state management\n- ✅ Automatic first-tab selection in uncontrolled mode when no `value` /\n  `defaultValue` is provided (without calling `onValueChange`)\n- ✅ Horizontal and vertical orientation configuration\n- ✅ Automatic and manual activation behavior\n- ✅ Lazy content rendering for performance\n- ✅ Force mount option for always-rendered content\n- ✅ Polymorphic rendering with `as` prop\n- ✅ Render props pattern for Tabs.Trigger customization\n- ✅ Disabled tab support",
+      "translation": "- ✅ Kontrollü ve kontrolsüz durum yönetimi\n- ✅ Kontrolsüz modda `value` / `defaultValue` verilmediğinde ilk sekmenin\n  otomatik seçilmesi (`onValueChange` çağrılmadan)\n- ✅ Yatay ve dikey yön yapılandırması\n- ✅ Otomatik ve manuel etkinleştirme davranışı\n- ✅ Performans için tembel (lazy) içerik render'ı\n- ✅ Her zaman render edilen içerik için zorla mount seçeneği\n- ✅ `as` prop'u ile polimorfik render\n- ✅ Tabs.Trigger özelleştirmesi için render prop deseni\n- ✅ Devre dışı sekme desteği"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "74bdc3f84bae": {
+      "source": "The Tabs component consists of compound parts that work together:",
+      "translation": "Tabs komponenti, birlikte çalışan bileşik parçalardan oluşur:"
+    },
+    "63c8d38df920": {
+      "source": "### Data Flow {#data-flow}",
+      "translation": "### Veri Akışı {#data-flow}"
+    },
+    "41c49ad62975": {
+      "source": "1. **Tabs.Root** manages selected value state and provides context to\n   descendants\n2. **Tabs.List** handles roving focus and keyboard-driven tab traversal\n3. **Tabs.Trigger** registers itself in the tab registry and updates selection\n4. **Tabs.Content** renders the matching panel and reflects active/inactive\n   state",
+      "translation": "1. **Tabs.Root** seçili değer durumunu yönetir ve alt öğelere context\n   sağlar\n2. **Tabs.List** gezici odağı ve klavyeyle sekmeler arası geçişi yönetir\n3. **Tabs.Trigger** kendini sekme kaydına ekler ve seçimi günceller\n4. **Tabs.Content** eşleşen paneli render eder ve etkin/etkin olmayan\n   durumu yansıtır"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "51c14c4366b8": {
+      "source": "### Controlled Tabs {#controlled-tabs}",
+      "translation": "### Kontrollü Tabs {#controlled-tabs}"
+    },
+    "8e4ea39b5060": {
+      "source": "Use controlled tabs when the active panel needs to stay synced with routing,\nsaved preferences, or external UI state.",
+      "translation": "Etkin panelin yönlendirme, kayıtlı tercihler veya harici UI durumuyla\neşitlenmiş kalması gerektiğinde kontrollü tabs kullanın."
+    },
+    "83018e48d3a1": {
+      "source": "### Vertical Orientation {#vertical-orientation}",
+      "translation": "### Dikey Yön {#vertical-orientation}"
+    },
+    "ee50ce3c4e0f": {
+      "source": "Vertical tabs work well for settings pages and other layouts where labels need\nmore room.",
+      "translation": "Dikey sekmeler, ayar sayfaları ve etiketlerin daha fazla alana ihtiyaç duyduğu\ndiğer yerleşimler için uygundur."
+    },
+    "a58689bc3c0f": {
+      "source": "### Manual Activation Mode {#manual-activation-mode}",
+      "translation": "### Manuel Etkinleştirme Modu {#manual-activation-mode}"
+    },
+    "4bb242d4247b": {
+      "source": "Manual activation separates focus from selection so users can explore tab labels\nwith the keyboard before committing.",
+      "translation": "Manuel etkinleştirme odağı seçimden ayırır; böylece kullanıcılar seçimi onaylamadan önce\nsekme etiketlerini klavyeyle gezebilir."
+    },
+    "6944a9ce28c9": {
+      "source": "### Render Props Pattern {#render-props-pattern}",
+      "translation": "### Render Prop Deseni {#render-props-pattern}"
+    },
+    "5146caa7c0fa": {
+      "source": "Render props let you build richer trigger content while still reading tab\nselection and focus state from the component.",
+      "translation": "Render prop'ları, sekme seçimini ve odak durumunu komponentten okumaya devam ederken\ndaha zengin tetikleyici içerikleri oluşturmanızı sağlar."
+    },
+    "d37ebc86ffad": {
+      "source": "### Force Mount Content {#force-mount-content}",
+      "translation": "### Zorla Mount Edilen İçerik {#force-mount-content}"
+    },
+    "bb281e0a98ed": {
+      "source": "Use `forceMount` for panels that should stay in the DOM, such as forms, media\nplayers, or stateful widgets.",
+      "translation": "Formlar, medya oynatıcılar veya durum tutan widget'lar gibi DOM'da kalması gereken\npaneller için `forceMount` kullanın."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "b37cc9a1a9c7": {
+      "source": "### Tabs / Tabs.Root {#tabs--tabsroot}",
+      "translation": "### Tabs / Tabs.Root {#tabs--tabsroot}"
+    },
+    "b07143778a8f": {
+      "source": "The root state container for the tabs system. `Tabs` and `Tabs.Root` are the\nsame component - the difference is only import/notation style.",
+      "translation": "Tabs sistemi için kök durum kapsayıcısı. `Tabs` ve `Tabs.Root` aynı\nkomponenttir; fark yalnızca içe aktarma/yazım biçimindedir."
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Prop'lar {#props}"
+    },
+    "9339aaf48691": {
+      "source": "| Name              | Type                                                | Default        | Description                                                            |\n| ----------------- | --------------------------------------------------- | -------------- | ---------------------------------------------------------------------- |\n| `id?`             | `string`                                            | `undefined`    | Base id used to derive trigger/panel ids (`{id}-trigger-{value}` etc.) |\n| `value?`          | `string`                                            | `undefined`    | Controlled selected tab value                                          |\n| `defaultValue?`   | `string`                                            | `undefined`    | Initial selected tab value for uncontrolled usage                      |\n| `onValueChange?`  | `(value: string) => void`                           | `undefined`    | Called when the user changes the selected tab; never on mount          |\n| `orientation?`    | `'horizontal' \\| 'vertical'`                        | `'horizontal'` | Orientation used by list/panels and keyboard rules                     |\n| `dir?`            | `'ltr' \\| 'rtl'`                                    | `'ltr'`        | Direction used by horizontal arrow navigation                          |\n| `activationMode?` | `'automatic' \\| 'manual'`                           | `'automatic'`  | `automatic`: focus activates, `manual`: Enter/Space activates          |\n| `as?`             | `React.ElementType`                                 | `'div'`        | Element type to render                                                 |\n| `...props`        | `ComponentPropsWithRef<'div'>` + `as` element props | —              | Forwards supported HTML attributes/events to the rendered root element |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------------- | --------------------------------------------------- | -------------- | ---------------------------------------------------------------------- |\n| `id?` | `string` | `undefined` | Tetikleyici/panel id'lerini türetmek için kullanılan temel id (`{id}-trigger-{value}` vb.) |\n| `value?` | `string` | `undefined` | Kontrollü seçili sekme değeri |\n| `defaultValue?` | `string` | `undefined` | Kontrolsüz kullanım için başlangıçta seçili sekme değeri |\n| `onValueChange?` | `(value: string) => void` | `undefined` | Kullanıcı seçili sekmeyi değiştirdiğinde çağrılır; mount sırasında asla çağrılmaz |\n| `orientation?` | `'horizontal' \\| 'vertical'` | `'horizontal'` | Liste/paneller ve klavye kuralları tarafından kullanılan yön |\n| `dir?` | `'ltr' \\| 'rtl'` | `'ltr'` | Yatay ok navigasyonunda kullanılan metin yönü |\n| `activationMode?` | `'automatic' \\| 'manual'` | `'automatic'` | `automatic`: odak etkinleştirir, `manual`: Enter/Space etkinleştirir |\n| `as?` | `React.ElementType` | `'div'` | Render edilecek öğe türü |\n| `...props` | `ComponentPropsWithRef<'div'>` + `as` element props | — | Desteklenen HTML özniteliklerini/olaylarını render edilen kök öğeye iletir |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Olaylar {#events}"
+    },
+    "76aedefaed69": {
+      "source": "| Name             | Parameters      | Description                 | When Triggered                                                                                                             |\n| ---------------- | --------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------- |\n| `onValueChange?` | `value: string` | Reports next selected value | The value changes via click, keyboard activation, or `select()`; not fired on mount or when re-activating the selected tab |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ---------------- | --------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------- |\n| `onValueChange?` | `value: string` | Bir sonraki seçili değeri bildirir | Değer tıklama, klavyeyle etkinleştirme veya `select()` ile değiştiğinde; mount sırasında veya seçili sekme yeniden etkinleştirildiğinde tetiklenmez |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### HTML Öznitelikleri {#html-attributes}"
+    },
+    "c3ab709b95e6": {
+      "source": "| Attribute          | Value                    | Purpose                           |\n| ------------------ | ------------------------ | --------------------------------- |\n| `data-orientation` | `horizontal \\| vertical` | Exposes configured orientation    |\n| `data-dir`         | `ltr \\| rtl`             | Exposes configured text direction |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ------------------ | ------------------------ | --------------------------------- |\n| `data-orientation` | `horizontal \\| vertical` | Yapılandırılan yönü sunar |\n| `data-dir` | `ltr \\| rtl` | Yapılandırılan metin yönünü sunar |"
+    },
+    "d3f549fbad6e": {
+      "source": "### Tabs.List {#tabslist}",
+      "translation": "### Tabs.List {#tabslist}"
+    },
+    "e3a0acf442bd": {
+      "source": "#### Props {#props-1}",
+      "translation": "#### Prop'lar {#props-1}"
+    },
+    "d3cc0cd4cc74": {
+      "source": "| Name       | Type                                                | Default | Description                                           |\n| ---------- | --------------------------------------------------- | ------- | ----------------------------------------------------- |\n| `as?`      | `React.ElementType`                                 | `'div'` | Element type to render                                |\n| `...props` | `ComponentPropsWithRef<'div'>` + `as` element props | —       | Forwards supported HTML attributes/events to the list |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ---------- | --------------------------------------------------- | ------- | ----------------------------------------------------- |\n| `as?` | `React.ElementType` | `'div'` | Render edilecek öğe türü |\n| `...props` | `ComponentPropsWithRef<'div'>` + `as` element props | — | Desteklenen HTML özniteliklerini/olaylarını listeye iletir |"
+    },
+    "67bd1da75dde": {
+      "source": "#### Events {#events-1}",
+      "translation": "#### Olaylar {#events-1}"
+    },
+    "8fa478c60220": {
+      "source": "| Name         | Parameters                                   | Description                   | When Triggered                                  |\n| ------------ | -------------------------------------------- | ----------------------------- | ----------------------------------------------- |\n| `onKeyDown?` | `event: React.KeyboardEvent<HTMLDivElement>` | Custom key handler (composed) | Called after built-in keyboard navigation logic |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ------------ | -------------------------------------------- | ----------------------------- | ----------------------------------------------- |\n| `onKeyDown?` | `event: React.KeyboardEvent<HTMLDivElement>` | Özel tuş işleyicisi (birleştirilmiş) | Yerleşik klavye navigasyonu mantığından sonra çağrılır |"
+    },
+    "bf1ebe3e4545": {
+      "source": "#### HTML Attributes {#html-attributes-1}",
+      "translation": "#### HTML Öznitelikleri {#html-attributes-1}"
+    },
+    "fa184450eca8": {
+      "source": "| Attribute          | Value                    | Purpose                              |\n| ------------------ | ------------------------ | ------------------------------------ |\n| `role`             | `tablist`                | Identifies the element as a tab list |\n| `aria-orientation` | `horizontal \\| vertical` | Indicates tab list orientation       |\n| `data-orientation` | `horizontal \\| vertical` | Indicates tab list orientation       |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ------------------ | ------------------------ | ------------------------------------ |\n| `role` | `tablist` | Öğeyi bir sekme listesi olarak tanımlar |\n| `aria-orientation` | `horizontal \\| vertical` | Sekme listesinin yönünü belirtir |\n| `data-orientation` | `horizontal \\| vertical` | Sekme listesinin yönünü belirtir |"
+    },
+    "7994e4700a81": {
+      "source": "### Tabs.Trigger {#tabstrigger}",
+      "translation": "### Tabs.Trigger {#tabstrigger}"
+    },
+    "4602497125e6": {
+      "source": "Extends all `Button` component props including polymorphic rendering via the\n`as` prop.",
+      "translation": "`as` prop'u ile polimorfik render dahil tüm `Button` komponenti prop'larını\ngenişletir."
+    },
+    "a40e32885069": {
+      "source": "#### Props {#props-2}",
+      "translation": "#### Prop'lar {#props-2}"
+    },
+    "c35e2ac4687c": {
+      "source": "| Name               | Type                                                                      | Default     | Description                                             |\n| ------------------ | ------------------------------------------------------------------------- | ----------- | ------------------------------------------------------- |\n| `value`            | `string`                                                                  | —           | Unique identifier for this tab                          |\n| `children?`        | `React.ReactNode \\| ((state: TabsTriggerRenderProps) => React.ReactNode)` | `undefined` | Trigger content or render-prop function                 |\n| `as?`              | `React.ElementType`                                                       | `'button'`  | Element type to render                                  |\n| `disabled?`        | `boolean`                                                                 | `false`     | Disables trigger selection and interaction              |\n| `autoFocus?`       | `boolean`                                                                 | `false`     | Focuses trigger on mount                                |\n| `isLoading?`       | `boolean`                                                                 | `false`     | Inherited from `Button`; exposes loading semantics      |\n| `isPressed?`       | `boolean`                                                                 | `undefined` | Inherited from `Button`; enables toggle-button behavior |\n| `onPressedChange?` | `(pressed: boolean) => void`                                              | `undefined` | Inherited callback for toggle state changes             |\n| `...props`         | `Button` HTML/button props + `as` element props                           | —           | Forwards supported attributes/events to the trigger     |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------------------ | ------------------------------------------------------------------------- | ----------- | ------------------------------------------------------- |\n| `value` | `string` | — | Bu sekme için benzersiz tanımlayıcı |\n| `children?` | `React.ReactNode \\| ((state: TabsTriggerRenderProps) => React.ReactNode)` | `undefined` | Tetikleyici içeriği veya render prop fonksiyonu |\n| `as?` | `React.ElementType` | `'button'` | Render edilecek öğe türü |\n| `disabled?` | `boolean` | `false` | Tetikleyici seçimini ve etkileşimini devre dışı bırakır |\n| `autoFocus?` | `boolean` | `false` | Mount sırasında tetikleyiciye odaklanır |\n| `isLoading?` | `boolean` | `false` | `Button` komponentinden devralınır; yükleme semantiğini sunar |\n| `isPressed?` | `boolean` | `undefined` | `Button` komponentinden devralınır; toggle button davranışını etkinleştirir |\n| `onPressedChange?` | `(pressed: boolean) => void` | `undefined` | Toggle durum değişiklikleri için devralınan callback |\n| `...props` | `Button` HTML/button props + `as` element props | — | Desteklenen öznitelikleri/olayları tetikleyiciye iletir |"
+    },
+    "7fdb3284c2f9": {
+      "source": "#### TabsTriggerRenderProps {#tabstriggerrenderprops}",
+      "translation": "#### TabsTriggerRenderProps {#tabstriggerrenderprops}"
+    },
+    "1b888f8691cc": {
+      "source": "| Property      | Type          | Description                                  |\n| ------------- | ------------- | -------------------------------------------- |\n| `isSelected`  | `boolean`     | Whether this tab is currently selected       |\n| `select`      | `() => void`  | Function to select this tab programmatically |\n| `disabled`    | `boolean`     | Whether this tab is disabled                 |\n| `isFocused`   | `boolean`     | Whether this tab is currently focused        |\n| `orientation` | `Orientation` | The tab's orientation                        |",
+      "translation": "| Özellik | Tür | Açıklama |\n| ------------- | ------------- | -------------------------------------------- |\n| `isSelected` | `boolean` | Bu sekmenin şu anda seçili olup olmadığı |\n| `select` | `() => void` | Bu sekmeyi programatik olarak seçen fonksiyon |\n| `disabled` | `boolean` | Bu sekmenin devre dışı olup olmadığı |\n| `isFocused` | `boolean` | Bu sekmenin şu anda odakta olup olmadığı |\n| `orientation` | `Orientation` | Sekmenin yönü |"
+    },
+    "b19551478c1e": {
+      "source": "#### Events {#events-2}",
+      "translation": "#### Olaylar {#events-2}"
+    },
+    "233c1e69afb5": {
+      "source": "| Name       | Parameters                                   | Description | When Triggered                           |\n| ---------- | -------------------------------------------- | ----------- | ---------------------------------------- |\n| `onClick?` | `event: React.MouseEvent<HTMLButtonElement>` | Tab clicked | User clicks the tab trigger              |\n| `onFocus?` | `event: React.FocusEvent<HTMLButtonElement>` | Tab focused | Tab receives focus via keyboard or mouse |\n| `onBlur?`  | `event: React.FocusEvent<HTMLButtonElement>` | Tab blurred | Tab loses focus                          |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ---------- | -------------------------------------------- | ----------- | ---------------------------------------- |\n| `onClick?` | `event: React.MouseEvent<HTMLButtonElement>` | Sekmeye tıklandı | Kullanıcı sekme tetikleyicisine tıkladığında |\n| `onFocus?` | `event: React.FocusEvent<HTMLButtonElement>` | Sekme odaklandı | Sekme klavye veya fare ile odak aldığında |\n| `onBlur?` | `event: React.FocusEvent<HTMLButtonElement>` | Sekme odağı kaybetti | Sekme odağı kaybettiğinde |"
+    },
+    "315ce313198f": {
+      "source": "#### HTML Attributes {#html-attributes-2}",
+      "translation": "#### HTML Öznitelikleri {#html-attributes-2}"
+    },
+    "2314bf78cd1d": {
+      "source": "| Attribute          | Value                          | Purpose                                                        |\n| ------------------ | ------------------------------ | -------------------------------------------------------------- |\n| `id`               | `\\${baseId}-trigger-\\${value}` | Stable trigger id used by panel relationship                   |\n| `role`             | `tab`                          | Identifies the element as a tab                                |\n| `aria-selected`    | `true \\| false`                | Indicates whether this tab is selected                         |\n| `aria-controls`    | `\\${baseId}-panel-\\${value}`   | References controlled tab panel                                |\n| `tabIndex`         | `0 \\| -1`                      | Implements roving tabindex behavior                            |\n| `disabled`         | `boolean`                      | Native disabled attribute when rendered as `button`            |\n| `aria-disabled`    | `true` (conditional)           | Added by `Button` when disabled and rendered as non-`button`   |\n| `data-state`       | `active \\| inactive`           | Exposes selected state                                         |\n| `data-orientation` | `horizontal \\| vertical`       | Exposes current orientation                                    |\n| `data-value`       | `string`                       | Stores trigger value for keyboard navigation                   |\n| `data-disabled`    | `'' \\| undefined`              | Inherited from `Button` when disabled                          |\n| `data-loading`     | `'' \\| undefined`              | Inherited from `Button` when `isLoading` is true               |\n| `data-pressed`     | `'' \\| undefined`              | Inherited from `Button` when toggle mode is active and pressed |\n| `data-autofocus`   | `'' \\| undefined`              | Inherited from `Button` when `autoFocus` is true               |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ------------------ | ------------------------------ | -------------------------------------------------------------- |\n| `id` | `\\${baseId}-trigger-\\${value}` | Panel ilişkisinde kullanılan sabit tetikleyici id'si |\n| `role` | `tab` | Öğeyi bir sekme olarak tanımlar |\n| `aria-selected` | `true \\| false` | Bu sekmenin seçili olup olmadığını belirtir |\n| `aria-controls` | `\\${baseId}-panel-\\${value}` | Kontrol edilen sekme paneline başvurur |\n| `tabIndex` | `0 \\| -1` | Gezici tabindex davranışını uygular |\n| `disabled` | `boolean` | `button` olarak render edildiğinde yerel disabled özniteliği |\n| `aria-disabled` | `true` (koşullu) | Devre dışıyken ve `button` dışında bir öğe olarak render edildiğinde `Button` tarafından eklenir |\n| `data-state` | `active \\| inactive` | Seçili durumu sunar |\n| `data-orientation` | `horizontal \\| vertical` | Geçerli yönü sunar |\n| `data-value` | `string` | Klavye navigasyonu için tetikleyici değerini saklar |\n| `data-disabled` | `'' \\| undefined` | Devre dışıyken `Button` komponentinden devralınır |\n| `data-loading` | `'' \\| undefined` | `isLoading` true olduğunda `Button` komponentinden devralınır |\n| `data-pressed` | `'' \\| undefined` | Toggle modu etkin ve basılıyken `Button` komponentinden devralınır |\n| `data-autofocus` | `'' \\| undefined` | `autoFocus` true olduğunda `Button` komponentinden devralınır |"
+    },
+    "f77e5cb74b5c": {
+      "source": "### Tabs.Content {#tabscontent}",
+      "translation": "### Tabs.Content {#tabscontent}"
+    },
+    "9a92ba336c8e": {
+      "source": "#### Props {#props-3}",
+      "translation": "#### Prop'lar {#props-3}"
+    },
+    "03ab29e61ec6": {
+      "source": "| Name          | Type                                                | Default | Description                                 |\n| ------------- | --------------------------------------------------- | ------- | ------------------------------------------- |\n| `value`       | `string`                                            | —       | Unique identifier matching a `Tabs.Trigger` |\n| `forceMount?` | `boolean`                                           | `false` | Keeps panel mounted even when inactive      |\n| `as?`         | `React.ElementType`                                 | `'div'` | Element type to render                      |\n| `...props`    | `ComponentPropsWithRef<'div'>` + `as` element props | —       | Forwards supported HTML attributes/events   |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------------- | --------------------------------------------------- | ------- | ------------------------------------------- |\n| `value` | `string` | — | Bir `Tabs.Trigger` ile eşleşen benzersiz tanımlayıcı |\n| `forceMount?` | `boolean` | `false` | Paneli etkin değilken bile mount edilmiş tutar |\n| `as?` | `React.ElementType` | `'div'` | Render edilecek öğe türü |\n| `...props` | `ComponentPropsWithRef<'div'>` + `as` element props | — | Desteklenen HTML özniteliklerini/olaylarını iletir |"
+    },
+    "baf96a851998": {
+      "source": "#### Events {#events-3}",
+      "translation": "#### Olaylar {#events-3}"
+    },
+    "84a8efff627a": {
+      "source": "No component-specific events are defined. Standard forwarded DOM events can be\npassed via `...props`.",
+      "translation": "Komponente özgü bir olay tanımlanmamıştır. İletilen standart DOM olayları\n`...props` aracılığıyla verilebilir."
+    },
+    "73dfd3b2100c": {
+      "source": "#### HTML Attributes {#html-attributes-3}",
+      "translation": "#### HTML Öznitelikleri {#html-attributes-3}"
+    },
+    "d578a4aa689f": {
+      "source": "| Attribute          | Value                          | Purpose                                         |\n| ------------------ | ------------------------------ | ----------------------------------------------- |\n| `id`               | `\\${baseId}-panel-\\${value}`   | Stable panel id for trigger relationship        |\n| `role`             | `tabpanel`                     | Identifies the element as a tab panel           |\n| `aria-labelledby`  | `\\${baseId}-trigger-\\${value}` | References controlling trigger                  |\n| `tabIndex`         | `0`                            | Makes rendered panel programmatically focusable |\n| `hidden`           | `true \\| false`                | Marks mounted but inactive panel as hidden      |\n| `data-state`       | `active \\| inactive`           | Exposes panel active state                      |\n| `data-orientation` | `horizontal \\| vertical`       | Exposes current orientation                     |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ------------------ | ------------------------------ | ----------------------------------------------- |\n| `id` | `\\${baseId}-panel-\\${value}` | Tetikleyici ilişkisi için sabit panel id'si |\n| `role` | `tabpanel` | Öğeyi bir sekme paneli olarak tanımlar |\n| `aria-labelledby` | `\\${baseId}-trigger-\\${value}` | Kontrol eden tetikleyiciye başvurur |\n| `tabIndex` | `0` | Render edilen paneli programatik olarak odaklanabilir yapar |\n| `hidden` | `true \\| false` | Mount edilmiş ancak etkin olmayan paneli gizli olarak işaretler |\n| `data-state` | `active \\| inactive` | Panelin etkin durumunu sunar |\n| `data-orientation` | `horizontal \\| vertical` | Geçerli yönü sunar |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "d685b84c1a77": {
+      "source": "| Key                | Action                            | Context         | Notes                                                                |\n| ------------------ | --------------------------------- | --------------- | -------------------------------------------------------------------- |\n| `Tab`              | Moves focus in document tab order | Global          | Browser-native behavior; not intercepted by `Tabs`                   |\n| `ArrowRight`       | Focuses next enabled tab          | Horizontal list | Uses `dir`; wraps when end is reached; skips disabled tabs           |\n| `ArrowLeft`        | Focuses previous enabled tab      | Horizontal list | Uses `dir`; wraps when start is reached; skips disabled tabs         |\n| `ArrowDown`        | Focuses next enabled tab          | Vertical list   | Wraps when end is reached; skips disabled tabs                       |\n| `ArrowUp`          | Focuses previous enabled tab      | Vertical list   | Wraps when start is reached; skips disabled tabs                     |\n| `Home`             | Focuses first enabled tab         | List focused    | Selects it in `automatic` mode                                       |\n| `End`              | Focuses last enabled tab          | List focused    | Selects it in `automatic` mode                                       |\n| `Enter` or `Space` | Activates focused trigger         | Trigger focused | Commits the focused tab in manual mode; ignored on disabled triggers |",
+      "translation": "| Tuş | Eylem | Bağlam | Notlar |\n| ------------------ | --------------------------------- | --------------- | -------------------------------------------------------------------- |\n| `Tab` | Odağı belgenin sekme sırasında taşır | Genel | Tarayıcının yerel davranışı; `Tabs` tarafından yakalanmaz |\n| `ArrowRight` | Sonraki etkin sekmeye odaklanır | Yatay liste | `dir` kullanır; sona ulaşıldığında başa sarar; devre dışı sekmeleri atlar |\n| `ArrowLeft` | Önceki etkin sekmeye odaklanır | Yatay liste | `dir` kullanır; başa ulaşıldığında sona sarar; devre dışı sekmeleri atlar |\n| `ArrowDown` | Sonraki etkin sekmeye odaklanır | Dikey liste | Sona ulaşıldığında başa sarar; devre dışı sekmeleri atlar |\n| `ArrowUp` | Önceki etkin sekmeye odaklanır | Dikey liste | Başa ulaşıldığında sona sarar; devre dışı sekmeleri atlar |\n| `Home` | İlk etkin sekmeye odaklanır | Liste odakta | `automatic` modda onu seçer |\n| `End` | Son etkin sekmeye odaklanır | Liste odakta | `automatic` modda onu seçer |\n| `Enter` veya `Space` | Odaklanmış tetikleyiciyi etkinleştirir | Tetikleyici odakta | Manuel modda odaklanmış sekmeyi onaylar; devre dışı tetikleyicilerde yok sayılır |"
+    },
+    "1dc9c9d739d6": {
+      "source": "**Note:** In `automatic` mode, arrow/home/end navigation both focuses and\nselects. In `manual` mode, those keys only move focus; use `Enter` or `Space` to\ncommit selection after moving focus.",
+      "translation": "**Not:** `automatic` modda ok/home/end navigasyonu hem odaklar hem de\nseçer. `manual` modda bu tuşlar yalnızca odağı taşır; odağı taşıdıktan sonra seçimi\nonaylamak için `Enter` veya `Space` kullanın."
+    }
+  }
+}

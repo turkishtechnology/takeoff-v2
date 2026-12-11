@@ -1,0 +1,225 @@
+{
+  "source": "headless/Components/Accordion.mdx",
+  "segments": {
+    "21191a043a61": {
+      "source": "Accordion",
+      "translation": "Accordion"
+    },
+    "b43931ebb2a5": {
+      "source": "A headless accordion component that supports single and multiple panel expansion with full keyboard navigation and accessibility.",
+      "translation": "Tekli ve çoklu panel açılmasını tam klavye gezintisi ve erişilebilirlikle destekleyen headless bir accordion komponenti."
+    },
+    "a5c03b24c027": {
+      "source": "# Accordion {#accordion}",
+      "translation": "# Accordion {#accordion}"
+    },
+    "f06f53b19ead": {
+      "source": "A collapsible content component that supports single or multiple panel expansion\nwith keyboard navigation and full accessibility support.",
+      "translation": "Klavye gezintisi ve tam erişilebilirlik desteğiyle tekli veya çoklu panel\naçılmasını destekleyen, daraltılabilir bir içerik komponenti."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "68d3fb65f491": {
+      "source": "The live demo shows a single-expand accordion with custom trigger content, an\ninline icon, and rotating chevron feedback.",
+      "translation": "Canlı demo; özel tetikleyici içeriği, satır içi bir ikon ve dönen chevron\ngeri bildirimi olan, tek panel açılan bir accordion gösterir."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "fb8250822120": {
+      "source": "- ✅ Single or multiple panel expansion modes\n- ✅ Controlled and uncontrolled state management\n- ✅ Optional collapsible behavior for single mode\n- ✅ Disabled state support for individual items or entire accordion\n- ✅ Semantic heading structure with configurable heading levels\n- ✅ Horizontal and vertical orientation support\n- ✅ Polymorphic component support with `as` prop\n- ✅ Force mount option for content preservation",
+      "translation": "- ✅ Tekli veya çoklu panel açılma modları\n- ✅ Kontrollü ve kontrolsüz durum yönetimi\n- ✅ Tekli mod için isteğe bağlı daraltılabilir davranış\n- ✅ Tek tek öğeler veya accordion'un tamamı için devre dışı durum desteği\n- ✅ Yapılandırılabilir başlık seviyeleriyle anlamsal başlık yapısı\n- ✅ Yatay ve dikey yönelim desteği\n- ✅ `as` prop'u ile polimorfik komponent desteği\n- ✅ İçeriği korumak için zorla bağlama (force mount) seçeneği"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "1b2ad7389934": {
+      "source": "The Accordion component is built as a compound component with multiple parts:",
+      "translation": "Accordion komponenti, birden çok parçadan oluşan bileşik bir komponent olarak oluşturulmuştur:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Yapı {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Veri Akışı:**"
+    },
+    "e7baf384597e": {
+      "source": "- `Accordion`: Root context provider that manages state\n- `Accordion.Item`: Represents a single collapsible section\n- `Accordion.Header`: Semantic heading wrapper for proper document structure\n- `Accordion.Trigger`: Button to toggle the item\n- `Accordion.Content`: Panel revealed when open",
+      "translation": "- `Accordion`: Durumu yöneten kök context sağlayıcısı\n- `Accordion.Item`: Daraltılabilir tek bir bölümü temsil eder\n- `Accordion.Header`: Doğru belge yapısı için anlamsal başlık sarmalayıcısı\n- `Accordion.Trigger`: Öğeyi açıp kapatan düğme\n- `Accordion.Content`: Açıkken görünen panel"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "724bbf94a81e": {
+      "source": "### Basic Single Panel Accordion {#basic-single-panel-accordion}",
+      "translation": "### Temel Tek Panelli Accordion {#basic-single-panel-accordion}"
+    },
+    "0ca521f3ae9c": {
+      "source": "Basic accordion that allows only one panel to be expanded at a time:",
+      "translation": "Aynı anda yalnızca bir panelin açılmasına izin veren temel accordion:"
+    },
+    "ff548dce1158": {
+      "source": "### Multiple Panel Expansion {#multiple-panel-expansion}",
+      "translation": "### Çoklu Panel Açılması {#multiple-panel-expansion}"
+    },
+    "80a633f96c75": {
+      "source": "Accordion that allows multiple panels to be expanded simultaneously:",
+      "translation": "Birden çok panelin aynı anda açılmasına izin veren accordion:"
+    },
+    "f5f41aa64ea4": {
+      "source": "### Controlled State Management {#controlled-state-management}",
+      "translation": "### Kontrollü Durum Yönetimi {#controlled-state-management}"
+    },
+    "65c85f98ab55": {
+      "source": "Accordion with external state control and change handling:",
+      "translation": "Durumu dışarıdan kontrol edilen ve değişiklikleri işleyen accordion:"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "539c6fb09e03": {
+      "source": "### Accordion / Accordion.Root {#accordion--accordionroot}",
+      "translation": "### Accordion / Accordion.Root {#accordion--accordionroot}"
+    },
+    "79f59cea0ad1": {
+      "source": "The root container that provides context and manages the state for all accordion\nitems within it. `Accordion` and `Accordion.Root` are the same component - the\ndifference is only import/notation style.",
+      "translation": "İçindeki tüm accordion öğeleri için context sağlayan ve durumlarını yöneten kök\nkapsayıcı. `Accordion` ve `Accordion.Root` aynı komponenttir; aradaki fark\nyalnızca içe aktarma/yazım biçimidir."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Prop'lar**"
+    },
+    "8941b657d443": {
+      "source": "| Name             | Type                                                        | Default      | Description                                              |\n| ---------------- | ----------------------------------------------------------- | ------------ | -------------------------------------------------------- |\n| `multiple?`      | `boolean`                                                   | `false`      | Whether multiple panels can be expanded simultaneously   |\n| `collapsible?`   | `boolean`                                                   | `true`       | Whether panels can be collapsed (only for `single` mode) |\n| `value?`         | `string \\| number \\| (string \\| number)[]`                  | `undefined`  | Controlled state - single value or array for multiple    |\n| `defaultValue?`  | `string \\| number \\| (string \\| number)[]`                  | `undefined`  | Uncontrolled initial state                               |\n| `onValueChange?` | `(value: string \\| number \\| (string \\| number)[]) => void` | `undefined`  | Callback when state changes                              |\n| `disabled?`      | `boolean`                                                   | `false`      | Disables all accordion items                             |\n| `orientation?`   | `\"vertical\" \\| \"horizontal\"`                                | `\"vertical\"` | Orientation for keyboard navigation                      |\n| `as?`            | `React.ElementType`                                         | `\"div\"`      | Polymorphic component type                               |\n| `children`       | `React.ReactNode`                                           | -            | Accordion.Item components                                |",
+      "translation": "| Ad             | Tip                                                        | Varsayılan      | Açıklama                                              |\n| ---------------- | ----------------------------------------------------------- | ------------ | -------------------------------------------------------- |\n| `multiple?`      | `boolean`                                                   | `false`      | Birden çok panelin aynı anda açılıp açılamayacağı   |\n| `collapsible?`   | `boolean`                                                   | `true`       | Panellerin daraltılıp daraltılamayacağı (yalnızca `single` modu için) |\n| `value?`         | `string \\| number \\| (string \\| number)[]`                  | `undefined`  | Kontrollü durum - tek değer veya çoklu mod için dizi    |\n| `defaultValue?`  | `string \\| number \\| (string \\| number)[]`                  | `undefined`  | Kontrolsüz başlangıç durumu                               |\n| `onValueChange?` | `(value: string \\| number \\| (string \\| number)[]) => void` | `undefined`  | Durum değiştiğinde çağrılan callback                              |\n| `disabled?`      | `boolean`                                                   | `false`      | Tüm accordion öğelerini devre dışı bırakır                             |\n| `orientation?`   | `\"vertical\" \\| \"horizontal\"`                                | `\"vertical\"` | Klavye gezintisi için yönelim                      |\n| `as?`            | `React.ElementType`                                         | `\"div\"`      | Polimorfik komponent tipi                               |\n| `children`       | `React.ReactNode`                                           | -            | Accordion.Item komponentleri                                |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Olaylar**"
+    },
+    "d51ac9304432": {
+      "source": "| Name            | Parameters                    | Description                               | When Triggered                          |\n| --------------- | ----------------------------- | ----------------------------------------- | --------------------------------------- |\n| `onValueChange` | `(value: string \\| string[])` | State changes when panels expand/collapse | User interaction or programmatic change |",
+      "translation": "| Ad            | Parametreler                    | Açıklama                               | Ne Zaman Tetiklenir                          |\n| --------------- | ----------------------------- | ----------------------------------------- | --------------------------------------- |\n| `onValueChange` | `(value: string \\| string[])` | Paneller açılıp kapandığında durum değişir | Kullanıcı etkileşimi veya programatik değişiklik |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**HTML Nitelikleri**"
+    },
+    "962cc1181c11": {
+      "source": "| Attribute             | Value                        | Purpose                          |\n| --------------------- | ---------------------------- | -------------------------------- |\n| `data-orientation`    | `\"vertical\" \\| \"horizontal\"` | Indicates navigation orientation |\n| `data-selection-mode` | `\"single\" \\| \"multiple\"`     | Indicates the expansion mode     |",
+      "translation": "| Nitelik             | Değer                        | Amaç                          |\n| --------------------- | ---------------------------- | -------------------------------- |\n| `data-orientation`    | `\"vertical\" \\| \"horizontal\"` | Gezinti yönelimini belirtir |\n| `data-selection-mode` | `\"single\" \\| \"multiple\"`     | Açılma modunu belirtir     |"
+    },
+    "d0fecf7bdbce": {
+      "source": "### Accordion.Item {#accordionitem}",
+      "translation": "### Accordion.Item {#accordionitem}"
+    },
+    "51cbef84df3f": {
+      "source": "Individual accordion item that contains a header and content panel.",
+      "translation": "Bir başlık ve içerik paneli barındıran tekil accordion öğesi."
+    },
+    "a418d6cf9e07": {
+      "source": "| Name        | Type                | Default     | Description                                                            |\n| ----------- | ------------------- | ----------- | ---------------------------------------------------------------------- |\n| `value`     | `string`            | -           | Unique identifier for the item                                         |\n| `id?`       | `string`            | `undefined` | Custom base ID for ARIA relationships; derives trigger and content IDs |\n| `disabled?` | `boolean`           | `false`     | Disables this specific item                                            |\n| `as?`       | `React.ElementType` | `\"div\"`     | Polymorphic component type                                             |\n| `children`  | `React.ReactNode`   | -           | Accordion.Header and Accordion.Content components                      |",
+      "translation": "| Ad        | Tip                | Varsayılan     | Açıklama                                                            |\n| ----------- | ------------------- | ----------- | ---------------------------------------------------------------------- |\n| `value`     | `string`            | -           | Öğenin benzersiz tanımlayıcısı                                         |\n| `id?`       | `string`            | `undefined` | ARIA ilişkileri için özel temel ID; tetikleyici ve içerik ID'leri bundan türetilir |\n| `disabled?` | `boolean`           | `false`     | Yalnızca bu öğeyi devre dışı bırakır                                            |\n| `as?`       | `React.ElementType` | `\"div\"`     | Polimorfik komponent tipi                                             |\n| `children`  | `React.ReactNode`   | -           | Accordion.Header ve Accordion.Content komponentleri                      |"
+    },
+    "edd5e8105ba8": {
+      "source": "| Name | Parameters | Description                                 | When Triggered |\n| ---- | ---------- | ------------------------------------------- | -------------- |\n| None | -          | Item manages internal state through context | -              |",
+      "translation": "| Ad | Parametreler | Açıklama                                 | Ne Zaman Tetiklenir |\n| ---- | ---------- | ------------------------------------------- | -------------- |\n| Yok | -          | Öğe, iç durumunu context üzerinden yönetir | -              |"
+    },
+    "6d370fe04a34": {
+      "source": "| Attribute       | Value                | Purpose                                  |\n| --------------- | -------------------- | ---------------------------------------- |\n| `data-state`    | `\"open\" \\| \"closed\"` | Reflects the expansion state of the item |\n| `data-disabled` | `\"\"`                 | Present when the item is disabled        |",
+      "translation": "| Nitelik       | Değer                | Amaç                                  |\n| --------------- | -------------------- | ---------------------------------------- |\n| `data-state`    | `\"open\" \\| \"closed\"` | Öğenin açılma durumunu yansıtır |\n| `data-disabled` | `\"\"`                 | Öğe devre dışıyken bulunur        |"
+    },
+    "207fd8917005": {
+      "source": "### Accordion.Header {#accordionheader}",
+      "translation": "### Accordion.Header {#accordionheader}"
+    },
+    "bfb4a33ea052": {
+      "source": "Semantic heading wrapper for the accordion trigger button.",
+      "translation": "Accordion tetikleyici düğmesi için anlamsal başlık sarmalayıcısı."
+    },
+    "46bd3ef1559a": {
+      "source": "| Name       | Type                | Default | Description                                  |\n| ---------- | ------------------- | ------- | -------------------------------------------- |\n| `level?`   | `number`            | `3`     | Heading level (1-6) for document hierarchy   |\n| `as?`      | `React.ElementType` | `\"h3\"`  | Polymorphic component type (heading element) |\n| `children` | `React.ReactNode`   | -       | Accordion.Trigger component                  |",
+      "translation": "| Ad       | Tip                | Varsayılan | Açıklama                                  |\n| ---------- | ------------------- | ------- | -------------------------------------------- |\n| `level?`   | `number`            | `3`     | Belge hiyerarşisi için başlık seviyesi (1-6)   |\n| `as?`      | `React.ElementType` | `\"h3\"`  | Polimorfik komponent tipi (başlık elemanı) |\n| `children` | `React.ReactNode`   | -       | Accordion.Trigger komponenti                  |"
+    },
+    "7c976536e2d0": {
+      "source": "| Name | Parameters | Description               | When Triggered |\n| ---- | ---------- | ------------------------- | -------------- |\n| None | -          | Header is purely semantic | -              |",
+      "translation": "| Ad | Parametreler | Açıklama               | Ne Zaman Tetiklenir |\n| ---- | ---------- | ------------------------- | -------------- |\n| Yok | -          | Header yalnızca anlamsaldır | -              |"
+    },
+    "e6a53d58c338": {
+      "source": "| Attribute       | Value                | Purpose                                  |\n| --------------- | -------------------- | ---------------------------------------- |\n| `data-state`    | `\"open\" \\| \"closed\"` | Reflects the expansion state of the item |\n| `data-level`    | `number`             | Reflects the rendered heading level      |\n| `data-disabled` | `\"\"`                 | Present when the item is disabled        |",
+      "translation": "| Nitelik       | Değer                | Amaç                                  |\n| --------------- | -------------------- | ---------------------------------------- |\n| `data-state`    | `\"open\" \\| \"closed\"` | Öğenin açılma durumunu yansıtır |\n| `data-level`    | `number`             | Oluşturulan başlık seviyesini yansıtır      |\n| `data-disabled` | `\"\"`                 | Öğe devre dışıyken bulunur        |"
+    },
+    "2a8647cb4f65": {
+      "source": "### Accordion.Trigger {#accordiontrigger}",
+      "translation": "### Accordion.Trigger {#accordiontrigger}"
+    },
+    "1f8622e36ca9": {
+      "source": "Button that toggles the visibility of the associated content panel.",
+      "translation": "İlişkili içerik panelinin görünürlüğünü açıp kapatan düğme."
+    },
+    "9995e5df91cd": {
+      "source": "| Name         | Type                                                                           | Default     | Description                              |\n| ------------ | ------------------------------------------------------------------------------ | ----------- | ---------------------------------------- |\n| `as?`        | `React.ElementType`                                                            | `\"button\"`  | Polymorphic component type               |\n| `children`   | `React.ReactNode \\| ((state: AccordionTriggerRenderProps) => React.ReactNode)` | -           | Trigger content or render props function |\n| `onClick?`   | `(event: React.MouseEvent) => void`                                            | `undefined` | Custom click handler                     |\n| `onKeyDown?` | `(event: React.KeyboardEvent) => void`                                         | `undefined` | Custom keydown handler                   |",
+      "translation": "| Ad         | Tip                                                                           | Varsayılan     | Açıklama                              |\n| ------------ | ------------------------------------------------------------------------------ | ----------- | ---------------------------------------- |\n| `as?`        | `React.ElementType`                                                            | `\"button\"`  | Polimorfik komponent tipi               |\n| `children`   | `React.ReactNode \\| ((state: AccordionTriggerRenderProps) => React.ReactNode)` | -           | Tetikleyici içeriği veya render props fonksiyonu |\n| `onClick?`   | `(event: React.MouseEvent) => void`                                            | `undefined` | Özel tıklama işleyicisi                     |\n| `onKeyDown?` | `(event: React.KeyboardEvent) => void`                                         | `undefined` | Özel tuşa basma işleyicisi                   |"
+    },
+    "c26d2a7ca557": {
+      "source": "**Render Props (AccordionTriggerRenderProps)**",
+      "translation": "**Render Props (AccordionTriggerRenderProps)**"
+    },
+    "ac913fb587a7": {
+      "source": "| Property   | Type         | Description                                            |\n| ---------- | ------------ | ------------------------------------------------------ |\n| `isOpen`   | `boolean`    | Whether the accordion item is currently expanded       |\n| `disabled` | `boolean`    | Whether the trigger is disabled                        |\n| `open`     | `() => void` | Function to programmatically open the accordion item   |\n| `close`    | `() => void` | Function to programmatically close the accordion item  |\n| `toggle`   | `() => void` | Function to programmatically toggle the accordion item |",
+      "translation": "| Özellik   | Tip         | Açıklama                                            |\n| ---------- | ------------ | ------------------------------------------------------ |\n| `isOpen`   | `boolean`    | Accordion öğesinin şu anda açık olup olmadığı       |\n| `disabled` | `boolean`    | Tetikleyicinin devre dışı olup olmadığı                        |\n| `open`     | `() => void` | Accordion öğesini programatik olarak açan fonksiyon   |\n| `close`    | `() => void` | Accordion öğesini programatik olarak kapatan fonksiyon  |\n| `toggle`   | `() => void` | Accordion öğesini programatik olarak açıp kapatan fonksiyon |"
+    },
+    "d98f27a9cc85": {
+      "source": "| Name        | Parameters                     | Description            | When Triggered         |\n| ----------- | ------------------------------ | ---------------------- | ---------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | Trigger clicked        | Mouse click on trigger |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Key pressed on trigger | Keyboard interaction   |",
+      "translation": "| Ad        | Parametreler                     | Açıklama            | Ne Zaman Tetiklenir         |\n| ----------- | ------------------------------ | ---------------------- | ---------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | Tetikleyiciye tıklandı        | Tetikleyiciye fareyle tıklama |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Tetikleyici üzerinde bir tuşa basıldı | Klavye etkileşimi   |"
+    },
+    "0f18aba89b39": {
+      "source": "| Attribute                | Value                | Purpose                                                        |\n| ------------------------ | -------------------- | -------------------------------------------------------------- |\n| `id`                     | `string`             | Unique identifier matching the trigger element ARIA ID         |\n| `aria-expanded`          | `boolean`            | Indicates whether the associated panel is expanded             |\n| `aria-controls`          | `string`             | References the content panel element ID                        |\n| `data-state`             | `\"open\" \\| \"closed\"` | Reflects the expansion state of the item                       |\n| `data-disabled`          | `\"\"`                 | Present when the trigger is disabled                           |\n| `data-accordion-trigger` | `\"\"`                 | Always present; identifies the element as an accordion trigger |\n| `data-value`             | `string`             | The value of the accordion item this trigger belongs to        |",
+      "translation": "| Nitelik                | Değer                | Amaç                                                        |\n| ------------------------ | -------------------- | -------------------------------------------------------------- |\n| `id`                     | `string`             | Tetikleyici elemanın ARIA ID'siyle eşleşen benzersiz tanımlayıcı         |\n| `aria-expanded`          | `boolean`            | İlişkili panelin açık olup olmadığını belirtir             |\n| `aria-controls`          | `string`             | İçerik paneli elemanının ID'sine başvurur                        |\n| `data-state`             | `\"open\" \\| \"closed\"` | Öğenin açılma durumunu yansıtır                       |\n| `data-disabled`          | `\"\"`                 | Tetikleyici devre dışıyken bulunur                           |\n| `data-accordion-trigger` | `\"\"`                 | Her zaman bulunur; elemanı bir accordion tetikleyicisi olarak tanımlar |\n| `data-value`             | `string`             | Bu tetikleyicinin ait olduğu accordion öğesinin değeri        |"
+    },
+    "b9fae6cb9d5d": {
+      "source": "### Accordion.Content {#accordioncontent}",
+      "translation": "### Accordion.Content {#accordioncontent}"
+    },
+    "9e733efcb305": {
+      "source": "Collapsible panel containing the accordion item content.",
+      "translation": "Accordion öğesinin içeriğini barındıran daraltılabilir panel."
+    },
+    "cd378223f300": {
+      "source": "| Name             | Type                     | Default     | Description                                                   |\n| ---------------- | ------------------------ | ----------- | ------------------------------------------------------------- |\n| `forceMount?`    | `boolean`                | `false`     | Force content to remain mounted when collapsed                |\n| `onBeforeMatch?` | `(event: Event) => void` | `undefined` | Callback fired when content is found via browser Find command |\n| `as?`            | `React.ElementType`      | `\"div\"`     | Polymorphic component type                                    |\n| `children`       | `React.ReactNode`        | -           | Panel content                                                 |",
+      "translation": "| Ad             | Tip                     | Varsayılan     | Açıklama                                                   |\n| ---------------- | ------------------------ | ----------- | ------------------------------------------------------------- |\n| `forceMount?`    | `boolean`                | `false`     | Daraltıldığında içeriğin bağlı kalmasını zorlar                |\n| `onBeforeMatch?` | `(event: Event) => void` | `undefined` | İçerik tarayıcının Bul komutuyla bulunduğunda çağrılan callback |\n| `as?`            | `React.ElementType`      | `\"div\"`     | Polimorfik komponent tipi                                    |\n| `children`       | `React.ReactNode`        | -           | Panel içeriği                                                 |"
+    },
+    "06caead9c6d9": {
+      "source": "| Name            | Parameters       | Description                                                   | When Triggered                                                                        |\n| --------------- | ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------- |\n| `onBeforeMatch` | `(event: Event)` | Fired when hidden content is matched via browser Find command | Browser Find (`Ctrl+F`/`Cmd+F`) matches content inside a closed, `forceMount`ed panel |",
+      "translation": "| Ad            | Parametreler       | Açıklama                                                   | Ne Zaman Tetiklenir                                                                        |\n| --------------- | ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------- |\n| `onBeforeMatch` | `(event: Event)` | Gizli içerik tarayıcının Bul komutuyla eşleştiğinde tetiklenir | Tarayıcının Bul özelliği (`Ctrl+F`/`Cmd+F`), kapalı ve `forceMount` uygulanmış bir paneldeki içerikle eşleştiğinde |"
+    },
+    "7e2bfa68cc74": {
+      "source": "| Attribute         | Value                   | Purpose                                                                                                |\n| ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------ |\n| `id`              | `string`                | Unique identifier matching the content element ARIA ID                                                 |\n| `role`            | `\"region\"`              | Always present; marks the panel as a landmark region                                                   |\n| `aria-labelledby` | `string`                | References the trigger element that labels this panel                                                  |\n| `data-state`      | `\"open\" \\| \"closed\"`    | Reflects the visibility state of the panel                                                             |\n| `data-disabled`   | `\"\"`                    | Present when the item is disabled                                                                      |\n| `hidden`          | `true \\| \"until-found\"` | Present when closed and `forceMount` is `true`; `\"until-found\"` in modern browsers, `true` as fallback |",
+      "translation": "| Nitelik         | Değer                   | Amaç                                                                                                |\n| ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------ |\n| `id`              | `string`                | İçerik elemanının ARIA ID'siyle eşleşen benzersiz tanımlayıcı                                                 |\n| `role`            | `\"region\"`              | Her zaman bulunur; paneli bir landmark bölgesi olarak işaretler                                                   |\n| `aria-labelledby` | `string`                | Bu paneli etiketleyen tetikleyici elemana başvurur                                                  |\n| `data-state`      | `\"open\" \\| \"closed\"`    | Panelin görünürlük durumunu yansıtır                                                             |\n| `data-disabled`   | `\"\"`                    | Öğe devre dışıyken bulunur                                                                      |\n| `hidden`          | `true \\| \"until-found\"` | Kapalıyken ve `forceMount` `true` olduğunda bulunur; modern tarayıcılarda `\"until-found\"`, yedek olarak `true` |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "0df0fa5b5e2d": {
+      "source": "Complete keyboard behavior for the accordion component:",
+      "translation": "Accordion komponentinin eksiksiz klavye davranışı:"
+    },
+    "b67934bc5edf": {
+      "source": "| Key           | Action            | Context                      | Notes                                                                                    |\n| ------------- | ----------------- | ---------------------------- | ---------------------------------------------------------------------------------------- |\n| `Tab`         | Navigate          | Always                       | Moves focus to next focusable element in DOM order                                       |\n| `Shift + Tab` | Navigate backward | Always                       | Moves focus to previous focusable element                                                |\n| `Enter`       | Toggle panel      | Focused trigger              | Expands/collapses the associated panel                                                   |\n| `Space`       | Toggle panel      | Focused trigger              | Alternative activation method for triggers                                               |\n| `ArrowDown`   | Next trigger      | Focused trigger (vertical)   | Moves focus to the next enabled trigger in DOM order; wraps and skips disabled items     |\n| `ArrowUp`     | Previous trigger  | Focused trigger (vertical)   | Moves focus to the previous enabled trigger in DOM order; wraps and skips disabled items |\n| `ArrowRight`  | Next trigger      | Focused trigger (horizontal) | Moves focus to the next enabled trigger in DOM order; wraps and skips disabled items     |\n| `ArrowLeft`   | Previous trigger  | Focused trigger (horizontal) | Moves focus to the previous enabled trigger in DOM order; wraps and skips disabled items |\n| `Home`        | First trigger     | Focused trigger              | Moves focus to the first enabled trigger                                                 |\n| `End`         | Last trigger      | Focused trigger              | Moves focus to the last enabled trigger                                                  |",
+      "translation": "| Tuş           | Eylem            | Bağlam                      | Notlar                                                                                    |\n| ------------- | ----------------- | ---------------------------- | ---------------------------------------------------------------------------------------- |\n| `Tab`         | Gezinme          | Her zaman                       | Odağı DOM sırasındaki bir sonraki odaklanabilir elemana taşır                                       |\n| `Shift + Tab` | Geriye gezinme | Her zaman                       | Odağı bir önceki odaklanabilir elemana taşır                                                |\n| `Enter`       | Paneli aç/kapat      | Odaklanmış tetikleyici              | İlişkili paneli açar/kapatır                                                   |\n| `Space`       | Paneli aç/kapat      | Odaklanmış tetikleyici              | Tetikleyiciler için alternatif etkinleştirme yöntemi                                               |\n| `ArrowDown`   | Sonraki tetikleyici      | Odaklanmış tetikleyici (dikey)   | Odağı DOM sırasındaki bir sonraki etkin tetikleyiciye taşır; başa sarar ve devre dışı öğeleri atlar     |\n| `ArrowUp`     | Önceki tetikleyici  | Odaklanmış tetikleyici (dikey)   | Odağı DOM sırasındaki bir önceki etkin tetikleyiciye taşır; başa sarar ve devre dışı öğeleri atlar |\n| `ArrowRight`  | Sonraki tetikleyici      | Odaklanmış tetikleyici (yatay) | Odağı DOM sırasındaki bir sonraki etkin tetikleyiciye taşır; başa sarar ve devre dışı öğeleri atlar     |\n| `ArrowLeft`   | Önceki tetikleyici  | Odaklanmış tetikleyici (yatay) | Odağı DOM sırasındaki bir önceki etkin tetikleyiciye taşır; başa sarar ve devre dışı öğeleri atlar |\n| `Home`        | İlk tetikleyici     | Odaklanmış tetikleyici              | Odağı ilk etkin tetikleyiciye taşır                                                 |\n| `End`         | Son tetikleyici      | Odaklanmış tetikleyici              | Odağı son etkin tetikleyiciye taşır                                                  |"
+    }
+  }
+}

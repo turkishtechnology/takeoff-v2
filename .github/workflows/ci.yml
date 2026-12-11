@@ -78,6 +78,13 @@ jobs:
       - name: Validate docs API tables are in sync
         run: pnpm --filter docs gen:api:check
 
+      # Translated doc page segments (apps/docs/translations) must keep every
+      # code span, link target, anchor and tag of the English text; a broken one
+      # would silently show English. Untranslated or outdated segments only
+      # warn: the page shows them in English until they are translated.
+      - name: Validate docs translations
+        run: pnpm --filter docs i18n:status --strict
+
       # The Takeoff Icons changelog is generated from the published packages
       # (it needs the network, so it is committed). Fail when the docs install a
       # newer @takeoff-icons version than the changelog covers.

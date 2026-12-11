@@ -1,0 +1,157 @@
+{
+  "source": "headless/Components/Splitter.mdx",
+  "segments": {
+    "3c9a6d76f1ce": {
+      "source": "Splitter",
+      "translation": "Splitter"
+    },
+    "7a27166fb974": {
+      "source": "Headless resizable panels — window splitter separators with pointer and keyboard resizing, min / max sizes and collapsible panels.",
+      "translation": "Panneaux redimensionnables headless : séparateurs de fenêtre avec redimensionnement au pointeur et au clavier, tailles min / max et panneaux repliables."
+    },
+    "07326e777822": {
+      "source": "# Splitter {#splitter}",
+      "translation": "# Splitter {#splitter}"
+    },
+    "b23055348fb8": {
+      "source": "Panels side by side or stacked, with a handle between each pair. `Splitter` owns\nthe sizes (percentages summing to 100) and lays the panels out as a flex row or\ncolumn; `Splitter.Handle` is the region between two panels, `Splitter.Separator`\nthe focusable `role=\"separator\"` inside it, and `Splitter.CollapseTrigger` a\nbutton that collapses or expands the panel beside it. The look of the line, its\nhit area and the buttons are yours.",
+      "translation": "Des panneaux côte à côte ou empilés, avec une poignée entre chaque paire. `Splitter` gère\nles tailles (des pourcentages dont la somme vaut 100) et dispose les panneaux en ligne ou en\ncolonne flex ; `Splitter.Handle` est la zone située entre deux panneaux, `Splitter.Separator`\nle `role=\"separator\"` focalisable qu'elle contient, et `Splitter.CollapseTrigger` un\nbouton qui replie ou déplie le panneau voisin. L'apparence de la ligne, sa\nzone de clic et les boutons sont à votre charge."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "cfe68932a0e4": {
+      "source": "- ✅ WAI-ARIA window splitter: `role=\"separator\"` with `aria-valuenow`,\n  `aria-valuemin`, `aria-valuemax`, `aria-controls` and `aria-orientation`\n- ✅ Pointer dragging with pointer capture; arrow keys, Home and End\n- ✅ Per-panel `minSize` / `maxSize`; a handle moves only its two panels\n- ✅ Collapsible panels that restore their previous size\n- ✅ Controlled or uncontrolled sizes\n- ✅ Right-to-left aware arrow keys\n- ✅ Polymorphic parts (`as`)",
+      "translation": "- ✅ Séparateur de fenêtre WAI-ARIA : `role=\"separator\"` avec `aria-valuenow`,\n  `aria-valuemin`, `aria-valuemax`, `aria-controls` et `aria-orientation`\n- ✅ Glisser au pointeur avec capture du pointeur ; touches fléchées, Home et End\n- ✅ `minSize` / `maxSize` par panneau ; une poignée ne déplace que ses deux panneaux\n- ✅ Panneaux repliables qui retrouvent leur taille précédente\n- ✅ Tailles contrôlées ou non contrôlées\n- ✅ Touches fléchées adaptées à l'écriture de droite à gauche (RTL)\n- ✅ Parties polymorphes (`as`)"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Importation {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "338b2ec75145": {
+      "source": "The collapse triggers are siblings of the separator: a separator's children are\npresentational.",
+      "translation": "Les déclencheurs de repli sont des éléments frères du séparateur : les enfants d'un séparateur sont\nprésentationnels."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Exemples de code {#code-examples}"
+    },
+    "e4c519b00305": {
+      "source": "### Controlled {#controlled}",
+      "translation": "### Contrôlé {#controlled}"
+    },
+    "65c0a3b6d51f": {
+      "source": "### Collapse buttons {#collapse-buttons}",
+      "translation": "### Boutons de repli {#collapse-buttons}"
+    },
+    "0b2ff55e2134": {
+      "source": "`Splitter.CollapseTrigger` renders only while its action is available, and its\nchildren may be a function of `{ action }` (`'collapse'` or `'expand'`):",
+      "translation": "`Splitter.CollapseTrigger` n'est affiché que lorsque son action est disponible, et ses\nenfants peuvent être une fonction de `{ action }` (`'collapse'` ou `'expand'`) :"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "afa8cbe73ee5": {
+      "source": "### Splitter / Splitter.Root {#splitter--splitterroot}",
+      "translation": "### Splitter / Splitter.Root {#splitter--splitterroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Props {#props}"
+    },
+    "80af5764e799": {
+      "source": "| Name            | Type                         | Default        | Description                                 |\n| --------------- | ---------------------------- | -------------- | ------------------------------------------- |\n| `as?`           | `React.ElementType`          | `'div'`        | Element type to render                      |\n| `orientation?`  | `'horizontal' \\| 'vertical'` | `'horizontal'` | `horizontal` places the panels side by side |\n| `sizes?`        | `number[]`                   | `undefined`    | Controlled sizes, one percentage per panel  |\n| `defaultSizes?` | `number[]`                   | equal shares   | Initial sizes for uncontrolled usage        |\n| `disabled?`     | `boolean`                    | `false`        | Disables every handle                       |\n| `children?`     | `ReactNode`                  | —              | Panels and handles                          |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| --------------- | ---------------------------- | -------------- | ------------------------------------------- |\n| `as?` | `React.ElementType` | `'div'` | Type d'élément à afficher |\n| `orientation?` | `'horizontal' \\| 'vertical'` | `'horizontal'` | `horizontal` place les panneaux côte à côte |\n| `sizes?` | `number[]` | `undefined` | Tailles contrôlées, un pourcentage par panneau |\n| `defaultSizes?` | `number[]` | parts égales | Tailles initiales en mode non contrôlé |\n| `disabled?` | `boolean` | `false` | Désactive toutes les poignées |\n| `children?` | `ReactNode` | — | Panneaux et poignées |"
+    },
+    "e316b7171d06": {
+      "source": "A sizes list without exactly one finite, non-negative entry per panel is\nignored, and the panels share the space equally.",
+      "translation": "Une liste de tailles qui ne comporte pas exactement une valeur finie et non négative par panneau est\nignorée, et les panneaux se partagent alors l'espace à parts égales."
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Événements {#events}"
+    },
+    "db9a815262af": {
+      "source": "| Name             | Parameters        | Description            | When Triggered                                 |\n| ---------------- | ----------------- | ---------------------- | ---------------------------------------------- |\n| `onSizesChange?` | `sizes: number[]` | Reports the next sizes | Each drag move, key press or collapse / expand |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ---------------- | ----------------- | ---------------------- | ---------------------------------------------- |\n| `onSizesChange?` | `sizes: number[]` | Signale les nouvelles tailles | À chaque déplacement par glisser, appui sur une touche ou repli / dépli |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### Attributs HTML {#html-attributes}"
+    },
+    "e3f75d841668": {
+      "source": "| Attribute          | Value                    | Purpose                  |\n| ------------------ | ------------------------ | ------------------------ |\n| `data-orientation` | `horizontal \\| vertical` | Layout direction         |\n| `data-disabled`    | present when `disabled`  | Every handle is disabled |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ------------------ | ------------------------ | ------------------------ |\n| `data-orientation` | `horizontal \\| vertical` | Direction de la disposition |\n| `data-disabled` | présent lorsque `disabled` | Toutes les poignées sont désactivées |"
+    },
+    "ab28c4343059": {
+      "source": "### Splitter.Panel {#splitterpanel}",
+      "translation": "### Splitter.Panel {#splitterpanel}"
+    },
+    "38b065f35cfa": {
+      "source": "| Name           | Type                | Default   | Description                                      |\n| -------------- | ------------------- | --------- | ------------------------------------------------ |\n| `as?`          | `React.ElementType` | `'div'`   | Element type to render                           |\n| `id?`          | `string`            | generated | Target of the previous handle's `aria-controls`  |\n| `minSize?`     | `number`            | `0`       | Smallest size in percent                         |\n| `maxSize?`     | `number`            | `100`     | Largest size in percent                          |\n| `collapsible?` | `boolean`           | `false`   | Lets the panel collapse to 0 below its `minSize` |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| -------------- | ------------------- | --------- | ------------------------------------------------ |\n| `as?` | `React.ElementType` | `'div'` | Type d'élément à afficher |\n| `id?` | `string` | généré | Cible du `aria-controls` de la poignée précédente |\n| `minSize?` | `number` | `0` | Taille minimale en pourcentage |\n| `maxSize?` | `number` | `100` | Taille maximale en pourcentage |\n| `collapsible?` | `boolean` | `false` | Permet au panneau de se replier à 0 en dessous de son `minSize` |"
+    },
+    "2a2a2e221ad0": {
+      "source": "The size is applied as an inline `flex: <size> 1 0px`. Emits `data-collapsed`\nwhile a collapsible panel is at 0.",
+      "translation": "La taille est appliquée sous la forme d'un `flex: <size> 1 0px` en ligne. Émet `data-collapsed`\ntant qu'un panneau repliable est à 0."
+    },
+    "c25cf416b1ad": {
+      "source": "### Splitter.Handle {#splitterhandle}",
+      "translation": "### Splitter.Handle {#splitterhandle}"
+    },
+    "02a14e0d30bb": {
+      "source": "| Name        | Type      | Default | Description                           |\n| ----------- | --------- | ------- | ------------------------------------- |\n| `disabled?` | `boolean` | `false` | Keeps the two panels next to it fixed |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ----------- | --------- | ------- | ------------------------------------- |\n| `disabled?` | `boolean` | `false` | Garde fixes les deux panneaux qui l'entourent |"
+    },
+    "8864128a8f33": {
+      "source": "Emits `data-orientation`, `data-dragging` while dragged and `data-disabled`.",
+      "translation": "Émet `data-orientation`, `data-dragging` pendant le glisser et `data-disabled`."
+    },
+    "a6f253188df3": {
+      "source": "### Splitter.Separator {#splitterseparator}",
+      "translation": "### Splitter.Separator {#splitterseparator}"
+    },
+    "38593b8d4c2f": {
+      "source": "The focusable `role=\"separator\"`; name it with `aria-label`. A consumer\n`onKeyDown` / `onPointerDown` runs first; `event.preventDefault()` in it skips\nthe resize.",
+      "translation": "Le `role=\"separator\"` focalisable ; nommez-le avec `aria-label`. Un\n`onKeyDown` / `onPointerDown` du consommateur s'exécute en premier ; un `event.preventDefault()` dans celui-ci annule\nle redimensionnement."
+    },
+    "a23add2e5c84": {
+      "source": "| Attribute          | Value                    | Purpose                                    |\n| ------------------ | ------------------------ | ------------------------------------------ |\n| `aria-valuenow`    | previous panel's size    | Current position, rounded                  |\n| `aria-valuemin`    | number                   | Lowest reachable size (0 when collapsible) |\n| `aria-valuemax`    | number                   | Highest reachable size                     |\n| `aria-controls`    | previous panel id        | The panel it resizes                       |\n| `aria-orientation` | `vertical \\| horizontal` | The line's direction                       |\n| `aria-disabled`    | `true`                   | Set while disabled (then `tabIndex` is -1) |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ------------------ | ------------------------ | ------------------------------------------ |\n| `aria-valuenow` | taille du panneau précédent | Position actuelle, arrondie |\n| `aria-valuemin` | nombre | Plus petite taille atteignable (0 si repliable) |\n| `aria-valuemax` | nombre | Plus grande taille atteignable |\n| `aria-controls` | id du panneau précédent | Le panneau qu'il redimensionne |\n| `aria-orientation` | `vertical \\| horizontal` | La direction de la ligne |\n| `aria-disabled` | `true` | Défini lorsqu'il est désactivé (`tabIndex` vaut alors -1) |"
+    },
+    "2d39d426b0fd": {
+      "source": "### Splitter.CollapseTrigger {#splittercollapsetrigger}",
+      "translation": "### Splitter.CollapseTrigger {#splittercollapsetrigger}"
+    },
+    "3d3e280e6971": {
+      "source": "A Spar `Button` kept out of the tab order. Renders nothing while its action is\nunavailable.",
+      "translation": "Un `Button` Spar exclu de l'ordre de tabulation. N'affiche rien tant que son action n'est\npas disponible."
+    },
+    "6d77df97bc86": {
+      "source": "| Name        | Type                                     | Default | Description                                           |\n| ----------- | ---------------------------------------- | ------- | ----------------------------------------------------- |\n| `direction` | `'start' \\| 'end'`                       | —       | `start` acts on the previous panel, `end` on the next |\n| `children?` | `ReactNode \\| ({ action }) => ReactNode` | —       | Content, or a function of the current action          |",
+      "translation": "| Nom | Type | Par défaut | Description |\n| ----------- | ---------------------------------------- | ------- | ----------------------------------------------------- |\n| `direction` | `'start' \\| 'end'` | — | `start` agit sur le panneau précédent, `end` sur le suivant |\n| `children?` | `ReactNode \\| ({ action }) => ReactNode` | — | Contenu, ou fonction de l'action courante |"
+    },
+    "2eed93e64e64": {
+      "source": "Emits `data-direction` and `data-action` (`collapse` \\| `expand`). A consumer\n`onClick` runs first; `event.preventDefault()` in it skips the action.",
+      "translation": "Émet `data-direction` et `data-action` (`collapse` \\| `expand`). Un `onClick` du\nconsommateur s'exécute en premier ; un `event.preventDefault()` dans celui-ci annule l'action."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "78c9c6d56928": {
+      "source": "| Key                                       | Action                                                   |\n| ----------------------------------------- | -------------------------------------------------------- |\n| `ArrowLeft` / `ArrowRight` (side by side) | Moves the handle 10%; flipped in right-to-left layouts   |\n| `ArrowUp` / `ArrowDown` (stacked)         | Moves the handle 10%                                     |\n| `Home` / `End`                            | Moves it to its minimum / maximum, collapsing if allowed |\n| `Enter`                                   | Collapses or restores the collapsible panel beside it    |",
+      "translation": "| Touche | Action |\n| ----------------------------------------- | -------------------------------------------------------- |\n| `ArrowLeft` / `ArrowRight` (côte à côte) | Déplace la poignée de 10 % ; inversé dans les mises en page de droite à gauche (RTL) |\n| `ArrowUp` / `ArrowDown` (empilés) | Déplace la poignée de 10 % |\n| `Home` / `End` | La déplace à son minimum / maximum, en repliant le panneau si c'est permis |\n| `Enter` | Replie ou restaure le panneau repliable voisin |"
+    }
+  }
+}

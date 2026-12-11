@@ -1,0 +1,117 @@
+{
+  "source": "docs/components/breadcrumb.mdx",
+  "segments": {
+    "c766e665183d": {
+      "source": "Breadcrumb",
+      "translation": "Breadcrumb"
+    },
+    "d8bb09ae4451": {
+      "source": "Shows the user's current location as a trail of links back through the site hierarchy, so they can jump up the path without using the browser back button.",
+      "translation": "يعرض الموقع الحالي للمستخدم على شكل مسار من الروابط يعود عبر التسلسل الهرمي للموقع، ليتمكن من الانتقال إلى أعلى المسار دون استخدام زر الرجوع في المتصفح."
+    },
+    "18ca05ec4a40": {
+      "source": "# Breadcrumb {#breadcrumb}",
+      "translation": "# Breadcrumb {#breadcrumb}"
+    },
+    "86ce12d1a5f6": {
+      "source": "`Breadcrumb` shows the user's current location as a trail of links back through\nthe site hierarchy, so they can jump up the path without using the browser back\nbutton.",
+      "translation": "يعرض `Breadcrumb` الموقع الحالي للمستخدم على شكل مسار من الروابط يعود عبر\nالتسلسل الهرمي للموقع، ليتمكن من الانتقال إلى أعلى المسار دون استخدام زر الرجوع\nفي المتصفح."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "381a8b16f23a": {
+      "source": "## Size {#size}",
+      "translation": "## الحجم {#size}"
+    },
+    "c9f573d95498": {
+      "source": "## Variant {#variant}",
+      "translation": "## النوع {#variant}"
+    },
+    "ac9e151d25b7": {
+      "source": "`type=\"outlined\"` wraps each crumb in a bordered, backgrounded chip;\n`type=\"basic\"` (the default) is the bare text trail. A label-less (icon-only)\nchip opts into tighter padding with the `tk-breadcrumb-item-icon-only` class —\n`<Breadcrumb.Item className=\"tk-breadcrumb-item-icon-only\">` — since the\ncompound API has no label prop to auto-detect it.",
+      "translation": "يحيط `type=\"outlined\"` كل عنصر في المسار بشريحة ذات حدود وخلفية؛\nأما `type=\"basic\"` (الافتراضي) فهو مسار نصي مجرد. ويمكن للشريحة التي بلا تسمية (أيقونة فقط)\nأن تختار حشوة أضيق عبر الصنف `tk-breadcrumb-item-icon-only` —\n`<Breadcrumb.Item className=\"tk-breadcrumb-item-icon-only\">` — إذ لا تملك\nالواجهة المركّبة خاصية تسمية يمكن الاكتشاف التلقائي من خلالها."
+    },
+    "4c517c1893a6": {
+      "source": "## Separators {#separators}",
+      "translation": "## الفواصل {#separators}"
+    },
+    "99c52a45e6f3": {
+      "source": "`Breadcrumb.Separator` defaults to a chevron. Pass `children` to replace it with\ntext or an icon while keeping the same `<li aria-hidden>` owner node:",
+      "translation": "يستخدم `Breadcrumb.Separator` افتراضيًا سهمًا (chevron). مرّر `children` لاستبداله\nبنص أو أيقونة مع الإبقاء على العقدة المالكة `<li aria-hidden>` نفسها:"
+    },
+    "dc62be0f487a": {
+      "source": "## Icons {#icons}",
+      "translation": "## الأيقونات {#icons}"
+    },
+    "054fdfb5f682": {
+      "source": "Compose an icon before the label inside `Breadcrumb.Link` or `Breadcrumb.Page` —\nthe recipe sizes direct `svg`/`img` children and tones them with the crumb's\ntext color:",
+      "translation": "ضع أيقونة قبل التسمية داخل `Breadcrumb.Link` أو `Breadcrumb.Page` —\nإذ تضبط الوصفة حجم العناصر الأبناء المباشرة `svg`/`img` وتلوّنها بلون\nنص العنصر:"
+    },
+    "6e51b96b6530": {
+      "source": "## External Link {#external-link}",
+      "translation": "## رابط خارجي {#external-link}"
+    },
+    "d4cd9deb6c6a": {
+      "source": "## Routing Integration {#routing-integration}",
+      "translation": "## التكامل مع التوجيه {#routing-integration}"
+    },
+    "28d28a4e3963": {
+      "source": "`onNavigate` runs for every `Breadcrumb.Link` activation (click,\n<kbd>Enter</kbd>, or <kbd>Space</kbd>). Spar prevents the native navigation\nbefore invoking it, so hand the destination straight to your client-side router\n— no `event.preventDefault()` needed. A link-level `onPress` takes priority and\nshort-circuits `onNavigate` when both are set.",
+      "translation": "يعمل `onNavigate` عند كل تفعيل لـ `Breadcrumb.Link` (النقر أو <kbd>Enter</kbd> أو <kbd>Space</kbd>). يمنع Spar التنقل الأصلي قبل استدعائه، لذا مرّر الوجهة مباشرة إلى موجّه التطبيق من جهة العميل، دون الحاجة إلى `event.preventDefault()`. تكون الأولوية لـ `onPress` على مستوى الرابط، ويتجاوز `onNavigate` عند تعيين الاثنين معًا."
+    },
+    "71bef9444ea8": {
+      "source": "### Custom link components {#custom-link-components}",
+      "translation": "### مكوّنات روابط مخصصة {#custom-link-components}"
+    },
+    "5641a1656d81": {
+      "source": "Every part is polymorphic via `as`, so a router's link component can replace the\nanchor directly — no `onNavigate` interception needed:",
+      "translation": "كل جزء متعدد الأشكال عبر `as`، لذا يمكن لمكوّن الرابط الخاص بالموجّه أن يحل محل\nالرابط مباشرةً — دون الحاجة إلى اعتراض `onNavigate`:"
+    },
+    "bb237bfafe4b": {
+      "source": "`Breadcrumb.Item` also accepts a render function receiving\n`{ position, isCurrent, isDisabled }` for state-driven content:",
+      "translation": "يقبل `Breadcrumb.Item` أيضًا دالة عرض تتلقى\n`{ position, isCurrent, isDisabled }` لمحتوى يعتمد على الحالة:"
+    },
+    "b473f3999658": {
+      "source": "## Disabled {#disabled}",
+      "translation": "## الحالة المعطّلة {#disabled}"
+    },
+    "d68c0ce2273e": {
+      "source": "Setting `disabled` on the root cascades to every `Breadcrumb.Link`: it removes\nthe anchor's `href`, sets `aria-disabled` on both the `<nav>` and each link,\ndrops the disabled links from the tab order (`tabindex=\"-1\"`), and surfaces\n`data-disabled` on the trail so theme recipes can tone the colors down.",
+      "translation": "يؤدي ضبط `disabled` على العنصر الجذر إلى تعميمه على كل `Breadcrumb.Link`: فهو يزيل\n`href` من الرابط، ويضبط `aria-disabled` على كلٍّ من `<nav>` وكل رابط،\nويُسقط الروابط المعطّلة من ترتيب التنقل بالمفتاح Tab (`tabindex=\"-1\"`)، ويُظهر\n`data-disabled` على المسار لتتمكن وصفات السمات من تخفيف الألوان."
+    },
+    "733f5b216832": {
+      "source": "## Long Trails {#long-trails}",
+      "translation": "## المسارات الطويلة {#long-trails}"
+    },
+    "cef6966926ec": {
+      "source": "Crumbs never wrap: labels stay on a single line and the trail scrolls\nhorizontally (with a slim themed scrollbar) when it outgrows its container. The\nscroll container reserves a small gutter so the focus ring stays fully visible\nwhile tabbing through an overflowing trail.",
+      "translation": "لا تلتف عناصر المسار أبدًا: تبقى التسميات على سطر واحد ويُمرَّر المسار\nأفقيًا (بشريط تمرير رفيع متوافق مع السمة) عندما يتجاوز حاويته. وتحجز\nحاوية التمرير هامشًا صغيرًا لتبقى حلقة التركيز ظاهرة بالكامل\nأثناء التنقل بالمفتاح Tab عبر مسار فائض."
+    },
+    "adf5aa725934": {
+      "source": "## Collapsed Trail {#collapsed-trail}",
+      "translation": "## المسار المطويّ {#collapsed-trail}"
+    },
+    "87dc029fd0c2": {
+      "source": "Deep trails can keep only the first and last crumb visible and fold the middle\nones behind an ellipsis. The ellipsis crumb is a customizable area left to the\nconsumer:",
+      "translation": "يمكن للمسارات العميقة أن تُبقي العنصرين الأول والأخير فقط ظاهرَين وتطوي العناصر\nالوسطى خلف علامة حذف (ellipsis). وعنصر علامة الحذف منطقة قابلة للتخصيص متروكة\nللمستخدم المطوِّر:"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "3edbc0075e62": {
+      "source": "- `Breadcrumb` renders a `<nav>` landmark labelled `\"Breadcrumb\"` by default;\n  pass `aria-label` to localize it or scope it to the surrounding page.\n- `Breadcrumb.List` is an `<ol>`, so assistive tech announces the trail as an\n  ordered list.\n- `Breadcrumb.Page` marks the current location with `aria-current=\"page\"`.\n- `Breadcrumb.Separator` renders an `<li aria-hidden>` so screen readers do not\n  announce the chevron between items.\n- Links are native `<a>` elements, so focus and tab order follow standard anchor\n  semantics. When a routing handler (`onNavigate` or `onPress`) is attached,\n  both\n  <kbd>Enter</kbd> and <kbd>Space</kbd> activate it via\n  `event.preventDefault()`; without one, only native <kbd>Enter</kbd> activation\n  applies.",
+      "translation": "- يعرض `Breadcrumb` مَعلم `<nav>` يحمل التسمية `\"Breadcrumb\"` افتراضيًا؛\n  مرّر `aria-label` لترجمتها أو لربطها بالصفحة المحيطة.\n- `Breadcrumb.List` هو عنصر `<ol>`، لذا تُعلن التقنيات المساعدة عن المسار بوصفه\n  قائمة مرتبة.\n- يحدد `Breadcrumb.Page` الموقع الحالي عبر `aria-current=\"page\"`.\n- يعرض `Breadcrumb.Separator` عنصر `<li aria-hidden>` حتى لا تُعلن قارئات الشاشة\n  عن السهم بين العناصر.\n- الروابط عناصر `<a>` أصلية، لذا يتبع التركيز وترتيب التنقل دلالات الروابط\n  القياسية. وعند إرفاق معالج توجيه (`onNavigate` أو `onPress`)،\n  يفعّله كلٌّ من\n  <kbd>Enter</kbd> و<kbd>Space</kbd> عبر\n  `event.preventDefault()`؛ وبدونه، لا ينطبق إلا التفعيل الأصلي بـ <kbd>Enter</kbd>."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    }
+  }
+}

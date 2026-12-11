@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/listbox.mdx",
+  "segments": {
+    "3345a20c6180": {
+      "source": "Listbox",
+      "translation": "Listbox"
+    },
+    "2ade4f23ac72": {
+      "source": "An always-visible list of options to pick one or several from, with a header, a search band, groups, descriptions and an empty state.",
+      "translation": "Header, arama bandı, gruplar, açıklamalar ve boş durum içeren; bir veya birkaç seçenek seçmek için her zaman görünür bir seçenek listesi."
+    },
+    "33eb18a09095": {
+      "source": "# Listbox {#listbox}",
+      "translation": "# Listbox {#listbox}"
+    },
+    "6d656ef2ea8d": {
+      "source": "`Listbox` is a list of options that stays on the page, unlike a `Select`, which\nopens one in a popover. Pick one option or, with `multiple`, several. A header\nnames the list, an optional search band narrows it, and items can carry an icon\nor avatar, a description, and group headings.",
+      "translation": "`Listbox`, seçenekleri bir popover içinde açan `Select` komponentinden farklı olarak sayfada\nkalan bir seçenek listesidir. Bir seçenek veya `multiple` ile birkaç seçenek seçin. Bir header\nlisteyi adlandırır, isteğe bağlı bir arama bandı listeyi daraltır ve öğeler bir ikon\nveya avatar, bir açıklama ve grup başlıkları taşıyabilir."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "5bafb13ba9ba": {
+      "source": "`Listbox.Title` names the list. Without a title, put an `aria-label` on\n`Listbox.Content`, or wrap the Listbox in a `Field` with a `Field.Label`.",
+      "translation": "`Listbox.Title` listeyi adlandırır. Başlık yoksa `Listbox.Content` üzerine bir\n`aria-label` koyun veya Listbox'ı `Field.Label` içeren bir `Field` ile sarın."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "8c0a6e84d310": {
+      "source": "`value` / `onValueChange` are a controlled pair; `defaultValue` starts an\nuncontrolled listbox. `Listbox.Search` only reports what is typed: render the\nmatching items yourself, and render `Listbox.Empty` in place of\n`Listbox.Content` when nothing matches.",
+      "translation": "`value` / `onValueChange` kontrollü bir çifttir; `defaultValue` kontrolsüz bir\nlistbox başlatır. `Listbox.Search` yalnızca yazılanı bildirir: eşleşen öğeleri kendiniz\nrender edin ve hiçbir şey eşleşmediğinde `Listbox.Content` yerine\n`Listbox.Empty` render edin."
+    },
+    "4bff4870c9b4": {
+      "source": "## Multiple selection {#multiple-selection}",
+      "translation": "## Çoklu seçim {#multiple-selection}"
+    },
+    "82ae635d5c88": {
+      "source": "With `multiple`, the value is an array and every click or <kbd>Space</kbd>\ntoggles one option. Without it, selecting an option replaces the value, and\nselecting the selected option keeps it.",
+      "translation": "`multiple` ile değer bir dizidir ve her tıklama veya <kbd>Space</kbd> bir seçeneği\naçıp kapatır. Bu olmadan bir seçeneği seçmek değerin yerini alır; seçili seçeneği\nyeniden seçmek ise onu korur."
+    },
+    "97308902e693": {
+      "source": "## Header and search bands {#header-and-search-bands}",
+      "translation": "## Header ve arama bantları {#header-and-search-bands}"
+    },
+    "9f7ec0edcb46": {
+      "source": "`Listbox.Header` and `Listbox.Search` take a `type`: `basic`, `divided` (a\nborder toward the list), `light` (a light band), `dark` or `primary` (a filled\nband). The header defaults to `divided` and the search band to `basic`. Content\nafter the title, such as a `Badge`, sits at the end of the header.",
+      "translation": "`Listbox.Header` ve `Listbox.Search` bir `type` alır: `basic`, `divided` (listeye doğru\nbir kenarlık), `light` (açık renkli bir bant), `dark` veya `primary` (dolu bir\nbant). Header'ın varsayılanı `divided`, arama bandının varsayılanı `basic` değeridir. Başlıktan\nsonraki içerik (ör. bir `Badge`) header'ın sonunda yer alır."
+    },
+    "381a8b16f23a": {
+      "source": "## Size {#size}",
+      "translation": "## Boyut {#size}"
+    },
+    "8ccb9b65392b": {
+      "source": "`size` scales the items: `small`, `base` (the default) or `large`.",
+      "translation": "`size` öğeleri ölçeklendirir: `small`, `base` (varsayılan) veya `large`."
+    },
+    "e5320ae8b7a2": {
+      "source": "## Items {#items}",
+      "translation": "## Öğeler {#items}"
+    },
+    "9a1747594e8f": {
+      "source": "`startContent` holds an icon or an `Avatar`, and `description` a secondary line\nthat also describes the option to assistive technology. A selected item shows a\ncheck. `variant` colours the label and the selection border: `neutral` (the\ndefault), `info` or `danger`. `disabled` keeps an item visible but out of reach\nof the pointer and the keyboard.",
+      "translation": "`startContent` bir ikon veya bir `Avatar`, `description` ise seçeneği yardımcı\nteknolojilere de açıklayan ikincil bir satır barındırır. Seçili bir öğe bir onay işareti\ngösterir. `variant` etiketi ve seçim kenarlığını renklendirir: `neutral` (varsayılan),\n`info` veya `danger`. `disabled` bir öğeyi görünür tutar ancak işaretçinin ve klavyenin\nerişiminden çıkarır."
+    },
+    "79d2ee2f1acf": {
+      "source": "## Error and empty states {#error-and-empty-states}",
+      "translation": "## Hata ve boş durumlar {#error-and-empty-states}"
+    },
+    "c2af35347558": {
+      "source": "`invalid` draws the error border and sets `aria-invalid`; inside a `Field`, the\nListbox takes `invalid`, `required`, `disabled` and the label from the field.\n`Listbox.Empty` is what an empty list shows, typically an `EmptyState`, with the\nsearch band disabled.",
+      "translation": "`invalid` hata kenarlığını çizer ve `aria-invalid` ayarlar; bir `Field` içinde\nListbox, `invalid`, `required`, `disabled` ve etiketi alandan alır.\n`Listbox.Empty`, boş bir listenin gösterdiği içeriktir; genellikle arama bandı\ndevre dışıyken bir `EmptyState`."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## Etiketler {#labels}"
+    },
+    "09295c824921": {
+      "source": "`labels.search` (`\"Search\"`) is the placeholder and accessible name of\n`Listbox.Search`, merged per key over provider `defaultProps.labels`. An\nexplicit `placeholder` or `aria-label` wins.",
+      "translation": "`labels.search` (`\"Search\"`), `Listbox.Search` öğesinin yer tutucusu ve erişilebilir adıdır;\nprovider'ın `defaultProps.labels` değerinin üzerine anahtar bazında birleştirilir.\nAçıkça verilen bir `placeholder` veya `aria-label` önceliklidir."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "4cec4c83ac10": {
+      "source": "- `Listbox.Content` is a `role=\"listbox\"` and a single tab stop. Options are\n  `role=\"option\"` with `aria-selected`; the focused option is tracked with\n  `aria-activedescendant`, so focus stays on the list.\n- With `multiple`, the list carries `aria-multiselectable=\"true\"`.\n- `Listbox.Group` is a `role=\"group\"` named by its `Listbox.GroupLabel`.\n- `invalid`, `required` and `disabled` set `aria-invalid`, `aria-required` and\n  `aria-disabled` on the list. A disabled list leaves the tab order.\n- `Listbox.Search` is a `role=\"search\"` region around a native search field.\n- `Listbox.Empty` is a polite `role=\"status\"`, so a search that empties the list\n  is announced.\n- <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> move to the next or previous option\n  and <kbd>Home</kbd> / <kbd>End</kbd> to the first or last, skipping disabled\n  ones. Focus does not wrap.\n- <kbd>Space</kbd> or <kbd>Enter</kbd> selects the focused option (toggles it\n  with `multiple`).\n- Typing characters moves to the next option whose text starts with them.\n- With a `name`, the selection is submitted with the surrounding form.",
+      "translation": "- `Listbox.Content` bir `role=\"listbox\"` ve tek bir sekme durağıdır. Seçenekler\n  `aria-selected` içeren `role=\"option\"` öğeleridir; odaklanmış seçenek\n  `aria-activedescendant` ile izlenir, böylece odak listede kalır.\n- `multiple` ile liste `aria-multiselectable=\"true\"` taşır.\n- `Listbox.Group`, kendi `Listbox.GroupLabel` öğesiyle adlandırılan bir `role=\"group\"` öğesidir.\n- `invalid`, `required` ve `disabled`, liste üzerinde `aria-invalid`, `aria-required` ve\n  `aria-disabled` ayarlar. Devre dışı bir liste sekme sırasından çıkar.\n- `Listbox.Search`, yerel bir arama alanını çevreleyen bir `role=\"search\"` bölgesidir.\n- `Listbox.Empty` nazik bir `role=\"status\"` öğesidir, böylece listeyi boşaltan bir arama\n  duyurulur.\n- <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> devre dışı olanları atlayarak sonraki veya önceki seçeneğe,\n  <kbd>Home</kbd> / <kbd>End</kbd> ise ilk veya son seçeneğe gider.\n  Odak başa sarmaz.\n- <kbd>Space</kbd> veya <kbd>Enter</kbd> odaklanmış seçeneği seçer (`multiple` ile\n  açıp kapatır).\n- Karakter yazmak, metni bu karakterlerle başlayan bir sonraki seçeneğe gider.\n- `name` ile seçim, çevreleyen formla birlikte gönderilir."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

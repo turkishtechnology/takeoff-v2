@@ -1,0 +1,65 @@
+{
+  "source": "docs/components/flight-loader.mdx",
+  "segments": {
+    "9f18c2e43eba": {
+      "source": "FlightLoader",
+      "translation": "FlightLoader"
+    },
+    "aa398959e132": {
+      "source": "A branded loading card. A plane takes off from a runway between a logo and a tagline, above an indeterminate bar and a status line.",
+      "translation": "Markalı bir yükleme kartı. Bir uçak, logo ile slogan arasındaki pistten, belirsiz bir ilerleme çubuğu ve durum satırının üzerinde havalanır."
+    },
+    "6187acec5f50": {
+      "source": "# FlightLoader {#flightloader}",
+      "translation": "# FlightLoader {#flightloader}"
+    },
+    "a3146481f647": {
+      "source": "A branded loading card for page and panel loads in admin and back-office\nscreens. Every text and the logo are supplied by the consumer.",
+      "translation": "Yönetim ve back-office ekranlarında sayfa ve panel yüklemeleri için markalı bir yükleme\nkartı. Tüm metinleri ve logoyu kullanıcı sağlar."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "7f4c7046b423": {
+      "source": "The plane, runway and progress bar are always rendered by the root.\n`FlightLoader.Logo`, `FlightLoader.Tagline` and `FlightLoader.Status` are\noptional and may be written in any order — the recipe places them as logo,\nscene, tagline, progress, status.",
+      "translation": "Uçak, pist ve ilerleme çubuğu her zaman kök tarafından render edilir.\n`FlightLoader.Logo`, `FlightLoader.Tagline` ve `FlightLoader.Status` isteğe\nbağlıdır ve herhangi bir sırayla yazılabilir; tarif onları logo, sahne, slogan,\nilerleme, durum sırasıyla yerleştirir."
+    },
+    "bc449b63d69d": {
+      "source": "## Color {#color}",
+      "translation": "## Renk {#color}"
+    },
+    "80294edee3ea": {
+      "source": "`variant` sets the accent (plane tail and progress bar). For a color outside the\npalette, set `--tk-flight-loader-accent` on the root;\n`--tk-flight-loader-plane`, `--tk-flight-loader-detail` and\n`--tk-flight-loader-runway` work the same way.",
+      "translation": "`variant` vurgu rengini (uçak kuyruğu ve ilerleme çubuğu) belirler. Paletin dışındaki bir\nrenk için kökte `--tk-flight-loader-accent` ayarlayın;\n`--tk-flight-loader-plane`, `--tk-flight-loader-detail` ve\n`--tk-flight-loader-runway` da aynı şekilde çalışır."
+    },
+    "2e98f46f12a4": {
+      "source": "## Full-screen overlay {#full-screen-overlay}",
+      "translation": "## Tam ekran katman {#full-screen-overlay}"
+    },
+    "4d0da2a33a21": {
+      "source": "`FlightLoader` is only the card. Center it in your own overlay, or render it\ninside a `Dialog` when the page behind must be blocked.",
+      "translation": "`FlightLoader` yalnızca karttır. Onu kendi katmanınızda ortalayın ya da arkadaki sayfanın\nengellenmesi gerekiyorsa bir `Dialog` içinde render edin."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "8a875a5ee1f4": {
+      "source": "`FlightLoader` renders a polite `status` named `Loading` by default. Point\n`aria-labelledby` at `FlightLoader.Status` to name it from the visible text. The\nscene and the progress bar are hidden from assistive technology. Under\n`prefers-reduced-motion: reduce` the motion slows down rather than stopping.",
+      "translation": "`FlightLoader` varsayılan olarak `Loading` adlı kibar (polite) bir `status` render eder.\nGörünür metinden ad almak için `aria-labelledby` değerini `FlightLoader.Status` öğesine\nyöneltin. Sahne ve ilerleme çubuğu yardımcı teknolojilerden gizlenir.\n`prefers-reduced-motion: reduce` altında hareket durmaz, yavaşlar."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

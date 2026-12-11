@@ -1,0 +1,85 @@
+{
+  "source": "docs/components/description.mdx",
+  "segments": {
+    "55f8ebc805e6": {
+      "source": "Description",
+      "translation": "Description"
+    },
+    "07f86dac28a1": {
+      "source": "A read-only list of label/value pairs for detail pages. Supports aligned and unaligned values, one to four columns, stacked items and leading icons.",
+      "translation": "Une liste en lecture seule de paires libellé/valeur pour les pages de détail. Prend en charge les valeurs alignées et non alignées, d'une à quatre colonnes, les éléments empilés et les icônes en tête."
+    },
+    "b62fd3d4a09e": {
+      "source": "# Description {#description}",
+      "translation": "# Description {#description}"
+    },
+    "a345a9af6f1e": {
+      "source": "`Description` lists label/value pairs on detail pages — booking details, contact\ninformation, flight data. It is a standalone component (no upstream Spar\nprimitive) that renders a semantic description list — a `<dl>` with one `<div>`\nper pair holding a `<dt>` and its `<dd>` — and lays everything out in CSS: there\nis no state or keyboard handling.",
+      "translation": "`Description` liste des paires libellé/valeur sur les pages de détail : détails d'une réservation, coordonnées,\ndonnées de vol. C'est un composant autonome (sans primitive Spar\nsous-jacente) qui affiche une liste de description sémantique (un `<dl>` avec une `<div>`\npar paire contenant un `<dt>` et son `<dd>`) et gère toute la mise en page en CSS : il\nn'y a ni état ni gestion du clavier."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "02abbb6af3ec": {
+      "source": "To render from data, map an array to `Description.Item`s. A heading or actions\nabove the list are page content: put them next to it, and point the list at the\nheading with `aria-labelledby` when it helps.",
+      "translation": "Pour un rendu à partir de données, transformez un tableau en `Description.Item`. Un titre ou des actions\nau-dessus de la liste font partie du contenu de la page : placez-les à côté, et reliez la liste au\ntitre avec `aria-labelledby` lorsque cela est utile."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## Type {#type}"
+    },
+    "93d820a092ae": {
+      "source": "`unaligned` (the default) puts every value right after its label. `aligned`\ngives the labels of a column one shared width, so the values start on one line.",
+      "translation": "`unaligned` (la valeur par défaut) place chaque valeur juste après son libellé. `aligned`\ndonne aux libellés d'une colonne une largeur commune, de sorte que les valeurs commencent sur une même ligne."
+    },
+    "4b0b0c0b3beb": {
+      "source": "## Columns {#columns}",
+      "translation": "## Colonnes {#columns}"
+    },
+    "35ac3a5e0275": {
+      "source": "`columns` (1 to 4) flows the items into a grid, row by row, that fills the\navailable width. Once the list is narrower than 32rem every item takes the whole\nrow, so a four-column list still reads on a phone or in a narrow card.",
+      "translation": "`columns` (de 1 à 4) répartit les éléments dans une grille, ligne par ligne, qui occupe toute la\nlargeur disponible. Dès que la liste est plus étroite que 32rem, chaque élément occupe toute la\nligne : une liste à quatre colonnes reste ainsi lisible sur un téléphone ou dans une carte étroite."
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Orientation {#orientation}"
+    },
+    "076bfc81f8e7": {
+      "source": "`orientation=\"vertical\"` stacks each value under its label, which suits long\nvalues such as addresses. Set it on the root for every item, or on a single\n`Description.Item`.",
+      "translation": "`orientation=\"vertical\"` empile chaque valeur sous son libellé, ce qui convient aux valeurs longues\ncomme les adresses. Définissez-la sur la racine pour tous les éléments, ou sur un seul\n`Description.Item`."
+    },
+    "46bedc20fbd0": {
+      "source": "## Icon {#icon}",
+      "translation": "## Icône {#icon}"
+    },
+    "d887a7ba16ad": {
+      "source": "Pass `icon` to a label to show a leading icon. It is decorative and hidden from\nassistive technology; in a vertical item the value lines up with the label text.",
+      "translation": "Passez `icon` à un libellé pour afficher une icône en tête. Elle est décorative et masquée aux\ntechnologies d'assistance ; dans un élément vertical, la valeur s'aligne sur le texte du libellé."
+    },
+    "8ceb58a40ff2": {
+      "source": "## Custom content {#custom-content}",
+      "translation": "## Contenu personnalisé {#custom-content}"
+    },
+    "57176d14eea8": {
+      "source": "A value renders any children — a link, a badge, or a copy button. `separator`\nchanges the text after each label; an empty string removes it.",
+      "translation": "Une valeur affiche n'importe quels enfants : un lien, un badge ou un bouton de copie. `separator`\nchange le texte placé après chaque libellé ; une chaîne vide le supprime."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "e5bfcf96eb17": {
+      "source": "- The list is a native `<dl>`: assistive technology announces each `<dt>` with\n  its `<dd>`, so the visible colon and the icon are `aria-hidden`.\n- Give the list a name with `aria-label` or `aria-labelledby` when the page has\n  more than one.\n- Put the meaning in the label text, not in the icon alone.",
+      "translation": "- La liste est un `<dl>` natif : les technologies d'assistance annoncent chaque `<dt>` avec\n  son `<dd>` ; les deux-points visibles et l'icône sont donc `aria-hidden`.\n- Donnez un nom à la liste avec `aria-label` ou `aria-labelledby` lorsque la page en contient\n  plusieurs.\n- Exprimez le sens dans le texte du libellé, pas uniquement dans l'icône."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

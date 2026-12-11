@@ -1,0 +1,85 @@
+{
+  "source": "docs/components/switch.mdx",
+  "segments": {
+    "3e44c920427e": {
+      "source": "Switch",
+      "translation": "Switch"
+    },
+    "64f2b626db73": {
+      "source": "Lets users turn a single setting on or off, especially for preferences, permissions, and form options.",
+      "translation": "Kullanıcıların özellikle tercihler, izinler ve form seçenekleri için tek bir ayarı açıp kapatmasını sağlar."
+    },
+    "f8ff296d63ce": {
+      "source": "# Switch {#switch}",
+      "translation": "# Switch {#switch}"
+    },
+    "684e29b5515a": {
+      "source": "`Switch` lets users turn a single setting on or off, especially for preferences,\npermissions, and form options. The root owns visual state (`size`, `variant`,\nplus inherited `invalid` / `disabled` / `required` / `optional` / `readOnly`),\n`Switch.Indicator` is the track + sliding thumb. Wrap `Switch` in a `Field` to\nattach a label, description, or error message — the field-level state cascades\ninto the switch automatically.",
+      "translation": "`Switch`, kullanıcıların özellikle tercihler, izinler ve form seçenekleri için tek bir\nayarı açıp kapatmasını sağlar. Görsel durumun (`size`, `variant`, ayrıca devralınan\n`invalid` / `disabled` / `required` / `optional` / `readOnly`) sahibi kök öğedir;\n`Switch.Indicator` ise ray + kayan tutamaçtır. Bir etiket, açıklama veya hata mesajı\neklemek için `Switch` öğesini bir `Field` ile sarın; alan düzeyindeki durum\nswitch'e otomatik olarak aktarılır."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "db7ae5694df9": {
+      "source": "## Using with `Field` {#using-with-field}",
+      "translation": "## `Field` ile kullanım {#using-with-field}"
+    },
+    "fa3396735cbf": {
+      "source": "`Field` is the generic ARIA wrapper. Setting `invalid`, `disabled`, `required`,\n`optional`, or `readOnly` on `Field` cascades into the nested `Switch`, and\n`Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\nswitch through shared IDs.",
+      "translation": "`Field`, genel amaçlı ARIA sarmalayıcısıdır. `Field` üzerinde `invalid`, `disabled`, `required`,\n`optional` veya `readOnly` ayarlamak, içteki `Switch` öğesine aktarılır ve\n`Field.Label`, `Field.Description` ile `Field.ErrorMessage` paylaşılan ID'ler aracılığıyla\nswitch'e bağlanır."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrollü {#controlled}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varyantlar {#variants}"
+    },
+    "61e29b6a588c": {
+      "source": "## Custom Indicator {#custom-indicator}",
+      "translation": "## Özel Gösterge {#custom-indicator}"
+    },
+    "125856e71136": {
+      "source": "`Switch.Indicator` accepts function children that receive the current `checked`\n/ `disabled` / `readOnly` state, so you can render different content per state.\nPassing a `ReactNode` instead replaces the default `thumb` slot entirely — the\nconsumer becomes responsible for any `data-slot=\"thumb\"` wrapper they need for\ntheming.",
+      "translation": "`Switch.Indicator`, geçerli `checked` / `disabled` / `readOnly` durumunu alan\nfonksiyon biçiminde children kabul eder; böylece her durum için farklı içerik render edebilirsiniz.\nBunun yerine bir `ReactNode` vermek varsayılan `thumb` slotunun tamamen yerini alır;\ntema için gereken her `data-slot=\"thumb\"` sarmalayıcısından artık kullanan taraf sorumludur."
+    },
+    "8e8d5afe6978": {
+      "source": "## Render Prop {#render-prop}",
+      "translation": "## Render Prop {#render-prop}"
+    },
+    "08c50ea5c5c5": {
+      "source": "## Form Submission {#form-submission}",
+      "translation": "## Form Gönderimi {#form-submission}"
+    },
+    "13cd385b04cb": {
+      "source": "When `name` is set, Spar renders a synchronized hidden checkbox input for native\nform submission.",
+      "translation": "`name` ayarlandığında Spar, yerel form gönderimi için eşitlenmiş gizli bir checkbox\ninput'u render eder."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "af4b238f5d1c": {
+      "source": "- `Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\n  control via stable IDs derived from the `Field` root (`aria-labelledby`,\n  `aria-describedby`, `aria-invalid`).\n- `Switch` renders a focusable control with `role=\"switch\"` and reflects its\n  value through `aria-checked`.\n- When the switch has no visible label (for example a size sampler), pass\n  `aria-label` directly on `<Switch>`.\n- Disabled switches are removed from the tab order. Read-only switches remain\n  focusable and do not change value.\n- When `name` is provided, Spar renders a synchronized hidden checkbox input for\n  native form submission. `name` is the form field name, not the accessible\n  label.",
+      "translation": "- `Field.Label`, `Field.Description` ve `Field.ErrorMessage`, `Field` kökünden türetilen\n  sabit ID'ler aracılığıyla kontrole bağlanır (`aria-labelledby`,\n  `aria-describedby`, `aria-invalid`).\n- `Switch`, `role=\"switch\"` ile odaklanabilir bir kontrol render eder ve değerini\n  `aria-checked` ile yansıtır.\n- Switch'in görünür bir etiketi olmadığında (örneğin bir boyut örneği) `aria-label`\n  değerini doğrudan `<Switch>` üzerinde verin.\n- Devre dışı switch'ler sekme sırasından çıkarılır. Salt okunur switch'ler\n  odaklanabilir kalır ve değer değiştirmez.\n- `name` verildiğinde Spar, yerel form gönderimi için eşitlenmiş gizli bir checkbox\n  input'u render eder. `name` erişilebilir etiket değil, form alanının adıdır."
+    },
+    "80b2d94f656d": {
+      "source": "| Key                                 | Behavior                            |\n| ----------------------------------- | ----------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Toggle the focused switch.          |\n| <kbd>Tab</kbd>                      | Move focus to the next tabbable UI. |",
+      "translation": "| Tuş | Davranış |\n| ----------------------------------- | ----------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Odaklanmış switch'i açar/kapatır. |\n| <kbd>Tab</kbd> | Odağı sekmeyle ulaşılabilen bir sonraki arayüz öğesine taşır. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

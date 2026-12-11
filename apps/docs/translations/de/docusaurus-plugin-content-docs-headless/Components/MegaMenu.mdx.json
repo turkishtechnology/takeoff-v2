@@ -1,0 +1,157 @@
+{
+  "source": "headless/Components/MegaMenu.mdx",
+  "segments": {
+    "16ff321bd4e8": {
+      "source": "MegaMenu",
+      "translation": "MegaMenu"
+    },
+    "73a50e37b7c8": {
+      "source": "Headless mega menu — site navigation whose items open large panels, following the WAI-ARIA disclosure navigation pattern with hover intent and arrow keys.",
+      "translation": "Headless-Mega-Menü – Website-Navigation, deren Items große Panels öffnen, nach dem WAI-ARIA-Muster für Disclosure-Navigation mit Hover-Intent und Pfeiltasten."
+    },
+    "30e4085ee8db": {
+      "source": "# MegaMenu {#megamenu}",
+      "translation": "# MegaMenu {#megamenu}"
+    },
+    "47237885ff10": {
+      "source": "Site navigation whose top-level items open large panels of links. `MegaMenu`\nowns which panel is open (one at a time), `MegaMenu.Trigger` is the button that\nopens its item's panel, `MegaMenu.Content` is that panel and `MegaMenu.Link` is\na link in it or at the top level. It follows the WAI-ARIA disclosure navigation\npattern, not `role=\"menu\"`: triggers are buttons, links are links, and Tab moves\nthrough them as usual. Layout, panel positioning and styling are yours.",
+      "translation": "Website-Navigation, deren Items der obersten Ebene große Panels mit Links öffnen. `MegaMenu`\nbestimmt, welches Panel geöffnet ist (jeweils nur eines), `MegaMenu.Trigger` ist der Button, der\ndas Panel seines Items öffnet, `MegaMenu.Content` ist dieses Panel und `MegaMenu.Link` ist\nein Link darin oder auf der obersten Ebene. Sie folgt dem WAI-ARIA-Muster für Disclosure-Navigation,\nnicht `role=\"menu\"`: Trigger sind Buttons, Links sind Links, und Tab bewegt sich\nwie gewohnt durch sie hindurch. Layout, Panel-Positionierung und Styling liegen bei Ihnen."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Live-Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Funktionen {#features}"
+    },
+    "df6a2a0e0d30": {
+      "source": "- ✅ WAI-ARIA disclosure navigation: triggers are buttons with `aria-expanded`\n  and `aria-controls`; each panel is named by its trigger\n- ✅ One panel open at a time; controlled or uncontrolled\n- ✅ `openOn=\"hover\"` (default) with hover intent: `openDelay` before opening,\n  `closeDelay` grace after leaving, instant switching between open panels; touch\n  and pen never open on hover\n- ✅ Arrow keys, Home and End move between top-level triggers and links;\n  ArrowDown (ArrowRight when vertical) opens a panel and focuses its first link\n- ✅ Escape closes the open panel and refocuses its trigger; it calls\n  `preventDefault()`, so a surrounding `Header` keeps its menu open\n- ✅ Closes on an outside press, on focus leaving the menu and on a link press\n- ✅ Inside a `Header`, a link press also closes the header's collapsed menu\n- ✅ `MegaMenu.Tab`: a `Tabs` trigger that a resting mouse pointer also selects,\n  for a category sidebar inside a panel\n- ✅ Polymorphic parts (`as`) for router links",
+      "translation": "- ✅ WAI-ARIA-Disclosure-Navigation: Trigger sind Buttons mit `aria-expanded`\n  und `aria-controls`; jedes Panel wird von seinem Trigger benannt\n- ✅ Jeweils nur ein Panel geöffnet; kontrolliert oder unkontrolliert\n- ✅ `openOn=\"hover\"` (Standard) mit Hover-Intent: `openDelay` vor dem Öffnen,\n  `closeDelay` als Karenzzeit nach dem Verlassen, sofortiges Wechseln zwischen geöffneten Panels; Touch\n  und Stift öffnen nie per Hover\n- ✅ Pfeiltasten, Home und End wechseln zwischen Triggern und Links der obersten Ebene;\n  ArrowDown (ArrowRight bei vertikaler Ausrichtung) öffnet ein Panel und fokussiert dessen ersten Link\n- ✅ Escape schließt das geöffnete Panel und fokussiert wieder dessen Trigger; es ruft\n  `preventDefault()` auf, sodass ein umgebender `Header` sein Menü geöffnet lässt\n- ✅ Schließt bei einem Klick außerhalb, wenn der Fokus das Menü verlässt und beim Klick auf einen Link\n- ✅ Innerhalb eines `Header` schließt ein Klick auf einen Link auch das eingeklappte Menü des Headers\n- ✅ `MegaMenu.Tab`: ein `Tabs`-Trigger, der auch durch einen ruhenden Mauszeiger ausgewählt wird,\n  für eine Kategorie-Seitenleiste in einem Panel\n- ✅ Polymorphe Teile (`as`) für Router-Links"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Aufbau {#anatomy}"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Codebeispiele {#code-examples}"
+    },
+    "9882c1095bf1": {
+      "source": "### Controlled, opening on click {#controlled-opening-on-click}",
+      "translation": "### Kontrolliert, Öffnen per Klick {#controlled-opening-on-click}"
+    },
+    "b06897009431": {
+      "source": "### Category sidebar in a panel {#category-sidebar-in-a-panel}",
+      "translation": "### Kategorie-Seitenleiste in einem Panel {#category-sidebar-in-a-panel}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    },
+    "fbaa9e1e19b7": {
+      "source": "### MegaMenu / MegaMenu.Root {#megamenu--megamenuroot}",
+      "translation": "### MegaMenu / MegaMenu.Root {#megamenu--megamenuroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Props {#props}"
+    },
+    "b4d9f31a22d9": {
+      "source": "| Name            | Type                         | Default        | Description                                         |\n| --------------- | ---------------------------- | -------------- | --------------------------------------------------- |\n| `as?`           | `React.ElementType`          | `'div'`        | Element type to render                              |\n| `id?`           | `string`                     | generated      | Base id for trigger and panel ids                   |\n| `value?`        | `string`                     | `undefined`    | Controlled open item; `''` closes every panel       |\n| `defaultValue?` | `string`                     | `''`           | Initially open item for uncontrolled usage          |\n| `openOn?`       | `'hover' \\| 'click'`         | `'hover'`      | Whether a resting mouse pointer opens a panel       |\n| `openDelay?`    | `number`                     | `150`          | Hover intent in ms before a panel opens             |\n| `closeDelay?`   | `number`                     | `300`          | Ms after the pointer leaves before the panel closes |\n| `orientation?`  | `'horizontal' \\| 'vertical'` | `'horizontal'` | Direction of the list and its arrow keys            |\n| `disabled?`     | `boolean`                    | `false`        | Disables every trigger                              |",
+      "translation": "| Name            | Typ                          | Standard       | Beschreibung                                        |\n| --------------- | ---------------------------- | -------------- | --------------------------------------------------- |\n| `as?`           | `React.ElementType`          | `'div'`        | Zu rendernder Elementtyp                            |\n| `id?`           | `string`                     | generiert      | Basis-ID für die IDs von Triggern und Panels        |\n| `value?`        | `string`                     | `undefined`    | Kontrolliert geöffnetes Item; `''` schließt alle Panels |\n| `defaultValue?` | `string`                     | `''`           | Anfangs geöffnetes Item bei unkontrollierter Verwendung |\n| `openOn?`       | `'hover' \\| 'click'`         | `'hover'`      | Ob ein ruhender Mauszeiger ein Panel öffnet         |\n| `openDelay?`    | `number`                     | `150`          | Hover-Intent in ms, bevor ein Panel öffnet          |\n| `closeDelay?`   | `number`                     | `300`          | Ms nach dem Verlassen des Zeigers, bevor das Panel schließt |\n| `orientation?`  | `'horizontal' \\| 'vertical'` | `'horizontal'` | Ausrichtung der Liste und ihrer Pfeiltasten         |\n| `disabled?`     | `boolean`                    | `false`        | Deaktiviert alle Trigger                            |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Events {#events}"
+    },
+    "e923b17f0359": {
+      "source": "| Name             | Parameters      | Description                | When Triggered                                                   |\n| ---------------- | --------------- | -------------------------- | ---------------------------------------------------------------- |\n| `onValueChange?` | `value: string` | Reports the next open item | Trigger press or hover, Escape, outside press, focus out, a link |",
+      "translation": "| Name             | Parameter       | Beschreibung               | Auslöser                                                         |\n| ---------------- | --------------- | -------------------------- | ---------------------------------------------------------------- |\n| `onValueChange?` | `value: string` | Meldet das als Nächstes geöffnete Item | Klick oder Hover auf Trigger, Escape, Klick außerhalb, Fokusverlust, ein Link |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### HTML-Attribute {#html-attributes}"
+    },
+    "f490a33dc508": {
+      "source": "| Attribute          | Value                    | Purpose                |\n| ------------------ | ------------------------ | ---------------------- |\n| `data-state`       | `open \\| closed`         | Whether any panel open |\n| `data-orientation` | `horizontal \\| vertical` | Mirrors `orientation`  |\n| `data-disabled`    | present when `disabled`  | Whole menu disabled    |",
+      "translation": "| Attribut           | Wert                     | Zweck                  |\n| ------------------ | ------------------------ | ---------------------- |\n| `data-state`       | `open \\| closed`         | Ob ein Panel geöffnet ist |\n| `data-orientation` | `horizontal \\| vertical` | Spiegelt `orientation` |\n| `data-disabled`    | vorhanden bei `disabled` | Gesamtes Menü deaktiviert |"
+    },
+    "bf85330cef1c": {
+      "source": "### MegaMenu.List {#megamenulist}",
+      "translation": "### MegaMenu.List {#megamenulist}"
+    },
+    "733f2456e108": {
+      "source": "A `<ul>`. Arrow keys, Home and End move focus between the top-level triggers and\nlinks, wrapping at the ends and skipping disabled ones. Emits\n`data-orientation`.",
+      "translation": "Ein `<ul>`. Pfeiltasten, Home und End verschieben den Fokus zwischen den Triggern und\nLinks der obersten Ebene, springen an den Enden um und überspringen deaktivierte. Gibt\n`data-orientation` aus."
+    },
+    "d76b2cc7cad1": {
+      "source": "### MegaMenu.Item {#megamenuitem}",
+      "translation": "### MegaMenu.Item {#megamenuitem}"
+    },
+    "884d019df3eb": {
+      "source": "| Name        | Type                | Default | Description                 |\n| ----------- | ------------------- | ------- | --------------------------- |\n| `as?`       | `React.ElementType` | `'li'`  | Element type to render      |\n| `value`     | `string`            | —       | Unique value of the item    |\n| `disabled?` | `boolean`           | `false` | Disables the item's trigger |",
+      "translation": "| Name        | Typ                 | Standard | Beschreibung                |\n| ----------- | ------------------- | ------- | --------------------------- |\n| `as?`       | `React.ElementType` | `'li'`  | Zu rendernder Elementtyp    |\n| `value`     | `string`            | —       | Eindeutiger Wert des Items  |\n| `disabled?` | `boolean`           | `false` | Deaktiviert den Trigger des Items |"
+    },
+    "1fc7bb287340": {
+      "source": "Emits `data-state` (`open` | `closed`).",
+      "translation": "Gibt `data-state` (`open` | `closed`) aus."
+    },
+    "063f5d56fe38": {
+      "source": "### MegaMenu.Trigger {#megamenutrigger}",
+      "translation": "### MegaMenu.Trigger {#megamenutrigger}"
+    },
+    "db711a026e00": {
+      "source": "A `<button>`. Children may be a function of `{ isOpen }`.",
+      "translation": "Ein `<button>`. Children können eine Funktion von `{ isOpen }` sein."
+    },
+    "488d4d420948": {
+      "source": "| Attribute       | Value            | Purpose                    |\n| --------------- | ---------------- | -------------------------- |\n| `aria-expanded` | `true \\| false`  | Whether its panel is open  |\n| `aria-controls` | panel id         | Set while the panel exists |\n| `data-state`    | `open \\| closed` | Whether its panel is open  |",
+      "translation": "| Attribut        | Wert             | Zweck                      |\n| --------------- | ---------------- | -------------------------- |\n| `aria-expanded` | `true \\| false`  | Ob sein Panel geöffnet ist |\n| `aria-controls` | Panel-ID         | Gesetzt, solange das Panel existiert |\n| `data-state`    | `open \\| closed` | Ob sein Panel geöffnet ist |"
+    },
+    "c15542d2e938": {
+      "source": "A consumer `onClick` / `onKeyDown` runs first; `event.preventDefault()` in it\nskips the default behavior.",
+      "translation": "Ein `onClick` / `onKeyDown` des Verwenders läuft zuerst; `event.preventDefault()` darin\nüberspringt das Standardverhalten."
+    },
+    "b61c189ce0cb": {
+      "source": "### MegaMenu.Content {#megamenucontent}",
+      "translation": "### MegaMenu.Content {#megamenucontent}"
+    },
+    "f9ba95fc16ba": {
+      "source": "The panel, rendered only while open. `forceMount` keeps it in the DOM (with\n`hidden`) while closed. Named by its trigger through `aria-labelledby`; emits\n`data-state`.",
+      "translation": "Das Panel, nur gerendert, solange es geöffnet ist. `forceMount` hält es im geschlossenen Zustand im DOM (mit\n`hidden`). Wird von seinem Trigger über `aria-labelledby` benannt; gibt\n`data-state` aus."
+    },
+    "31ae026b18a1": {
+      "source": "### MegaMenu.Link {#megamenulink}",
+      "translation": "### MegaMenu.Link {#megamenulink}"
+    },
+    "62bdb01194e7": {
+      "source": "| Name        | Type                | Default | Description                                               |\n| ----------- | ------------------- | ------- | --------------------------------------------------------- |\n| `as?`       | `React.ElementType` | `'a'`   | Element type to render (e.g. a router `Link`)             |\n| `active?`   | `boolean`           | `false` | Sets `aria-current=\"page\"` (a passed `aria-current` wins) |\n| `disabled?` | `boolean`           | `false` | Drops `href` and sets `aria-disabled`                     |",
+      "translation": "| Name        | Typ                 | Standard | Beschreibung                                              |\n| ----------- | ------------------- | ------- | --------------------------------------------------------- |\n| `as?`       | `React.ElementType` | `'a'`   | Zu rendernder Elementtyp (z. B. ein Router-`Link`)        |\n| `active?`   | `boolean`           | `false` | Setzt `aria-current=\"page\"` (ein übergebenes `aria-current` hat Vorrang) |\n| `disabled?` | `boolean`           | `false` | Entfernt `href` und setzt `aria-disabled`                 |"
+    },
+    "ed9a9c2469c8": {
+      "source": "Pressing it closes the open panel, and the collapsed menu of a surrounding\n`Header`. A consumer `onClick` runs first; `event.preventDefault()` in it keeps\nthem open. Emits `data-active` and `data-disabled`.",
+      "translation": "Ein Klick darauf schließt das geöffnete Panel und das eingeklappte Menü eines umgebenden\n`Header`. Ein `onClick` des Verwenders läuft zuerst; `event.preventDefault()` darin lässt\nbeide geöffnet. Gibt `data-active` und `data-disabled` aus."
+    },
+    "c574a93beefa": {
+      "source": "### MegaMenu.Tab {#megamenutab}",
+      "translation": "### MegaMenu.Tab {#megamenutab}"
+    },
+    "3083682147c2": {
+      "source": "A `Tabs.Trigger` for use inside a `Tabs` in a panel. A mouse pointer resting on\nit selects it, so categories switch on hover; keyboard and click work as in\n`Tabs`.",
+      "translation": "Ein `Tabs.Trigger` zur Verwendung innerhalb eines `Tabs` in einem Panel. Ein darauf ruhender\nMauszeiger wählt ihn aus, sodass Kategorien beim Hovern wechseln; Tastatur und Klick funktionieren wie in\n`Tabs`."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Tastaturinteraktionen {#keyboard-interactions}"
+    },
+    "3bdedaf8b993": {
+      "source": "| Key                     | Action                                                                        |\n| ----------------------- | ----------------------------------------------------------------------------- |\n| `Enter` / `Space`       | Toggles the trigger's panel                                                   |\n| `ArrowDown`             | Opens the panel and focuses its first link (horizontal); next item (vertical) |\n| `ArrowRight`            | Next item (horizontal); opens the panel (vertical)                            |\n| `ArrowLeft` / `ArrowUp` | Previous item (horizontal / vertical)                                         |\n| `Home` / `End`          | First / last item                                                             |\n| `Escape`                | Closes the open panel and focuses its trigger                                 |\n| `Tab`                   | Moves through triggers and the open panel's links; leaving the menu closes it |",
+      "translation": "| Taste                   | Aktion                                                                        |\n| ----------------------- | ----------------------------------------------------------------------------- |\n| `Enter` / `Space`       | Schaltet das Panel des Triggers um                                            |\n| `ArrowDown`             | Öffnet das Panel und fokussiert dessen ersten Link (horizontal); nächstes Item (vertikal) |\n| `ArrowRight`            | Nächstes Item (horizontal); öffnet das Panel (vertikal)                       |\n| `ArrowLeft` / `ArrowUp` | Vorheriges Item (horizontal / vertikal)                                       |\n| `Home` / `End`          | Erstes / letztes Item                                                         |\n| `Escape`                | Schließt das geöffnete Panel und fokussiert dessen Trigger                    |\n| `Tab`                   | Bewegt sich durch die Trigger und die Links des geöffneten Panels; Verlassen des Menüs schließt es |"
+    }
+  }
+}

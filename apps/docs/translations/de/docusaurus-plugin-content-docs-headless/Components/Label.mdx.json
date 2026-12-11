@@ -1,0 +1,265 @@
+{
+  "source": "headless/Components/Label.mdx",
+  "segments": {
+    "74341e3c271d": {
+      "source": "Label",
+      "translation": "Label"
+    },
+    "1d672e48e21d": {
+      "source": "Headless label primitive for associating text with form controls while exposing simple styling hooks for form states.",
+      "translation": "Headless-Label-Primitive, das Text mit Formularelementen verknüpft und einfache Styling-Hooks für Formularzustände bereitstellt."
+    },
+    "07f753c49f87": {
+      "source": "# Label {#label}",
+      "translation": "# Label {#label}"
+    },
+    "b9fecc8d297f": {
+      "source": "A headless, accessible label component for form controls that establishes\nprogrammatic relationships and improves usability.",
+      "translation": "Eine barrierefreie Headless-Label-Komponente für Formularelemente, die programmatische\nBeziehungen herstellt und die Bedienbarkeit verbessert."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Live-Demo {#live-demo}"
+    },
+    "f8d493220698": {
+      "source": "This demo is intentionally simple because `Label` is most useful when paired\nwith an input, checkbox, radio, or other form control.",
+      "translation": "Diese Demo ist bewusst einfach gehalten, da `Label` am nützlichsten ist, wenn es mit\neinem Input, einer Checkbox, einem Radio oder einem anderen Formularelement kombiniert wird."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Funktionen {#features}"
+    },
+    "4a5c3ea782bb": {
+      "source": "- ✅ **Explicit Association**: Supports form-control association via `htmlFor`\n  and matching `id`\n- ✅ **Implicit Association**: Supports wrapping a form control inside the label\n- ✅ **Polymorphic Rendering**: Can render as different elements via the `as`\n  prop\n- ✅ **Native Props Pass-Through**: Forwards native HTML props and `ref` to the\n  rendered element\n- ✅ **State Flag Props**: Supports `required`, `optional`, `disabled`,\n  `readOnly`, and `invalid`",
+      "translation": "- ✅ **Explizite Verknüpfung**: Unterstützt die Verknüpfung mit Formularelementen über `htmlFor`\n  und eine passende `id`\n- ✅ **Implizite Verknüpfung**: Unterstützt das Einschließen eines Formularelements in das Label\n- ✅ **Polymorphes Rendern**: Kann über die Prop `as` als andere Elemente\n  gerendert werden\n- ✅ **Durchreichen nativer Props**: Leitet native HTML-Props und `ref` an das\n  gerenderte Element weiter\n- ✅ **Zustands-Props**: Unterstützt `required`, `optional`, `disabled`,\n  `readOnly` und `invalid`"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Aufbau {#anatomy}"
+    },
+    "5f0080bf9e6f": {
+      "source": "The Label component is a simple, single-element component that provides\naccessible labeling for form controls:",
+      "translation": "Die Komponente Label ist eine einfache Komponente aus einem einzigen Element, die\nFormularelemente barrierefrei beschriftet:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Struktur {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Datenfluss:**"
+    },
+    "d1124f8423a9": {
+      "source": "- `Label` renders a native `<label>` by default, allowing explicit association\n  via `htmlFor`\n- Implicit association works by nesting a form control inside `Label`\n- When state props are true, matching `data-*` attributes are added\n- Native props and `ref` are forwarded directly to the rendered element",
+      "translation": "- `Label` rendert standardmäßig ein natives `<label>` und ermöglicht so die explizite Verknüpfung\n  über `htmlFor`\n- Die implizite Verknüpfung funktioniert durch Verschachteln eines Formularelements in `Label`\n- Sind Zustands-Props true, werden die passenden `data-*`-Attribute hinzugefügt\n- Native Props und `ref` werden direkt an das gerenderte Element weitergeleitet"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Codebeispiele {#code-examples}"
+    },
+    "7a48ef533576": {
+      "source": "### Basic Label with Form Control {#basic-label-with-form-control}",
+      "translation": "### Einfaches Label mit Formularelement {#basic-label-with-form-control}"
+    },
+    "1aa7ec1a8a73": {
+      "source": "The most common usage pattern with explicit association using `htmlFor`:",
+      "translation": "Das häufigste Verwendungsmuster mit expliziter Verknüpfung über `htmlFor`:"
+    },
+    "09d9d1a08afb": {
+      "source": "### Required Field Indicator {#required-field-indicator}",
+      "translation": "### Kennzeichnung von Pflichtfeldern {#required-field-indicator}"
+    },
+    "c8b328abc716": {
+      "source": "Use `required` to mark fields as required. The label exposes a `data-required`\nattribute for styling hooks:",
+      "translation": "Verwenden Sie `required`, um Felder als Pflichtfelder zu kennzeichnen. Das Label stellt ein `data-required`-\nAttribut als Styling-Hook bereit:"
+    },
+    "e0397887fd59": {
+      "source": "**Note**: The `required` prop only adds a data attribute for styling. You must\nset the `required` attribute on the input itself for actual validation.",
+      "translation": "**Hinweis**: Die Prop `required` fügt nur ein Data-Attribut für das Styling hinzu. Für die eigentliche Validierung müssen Sie\ndas Attribut `required` am Input selbst setzen."
+    },
+    "5bf7cb5e1018": {
+      "source": "### Optional Field Indicator {#optional-field-indicator}",
+      "translation": "### Kennzeichnung optionaler Felder {#optional-field-indicator}"
+    },
+    "08b85ccd4ab4": {
+      "source": "Mark fields as optional with `optional`:",
+      "translation": "Kennzeichnen Sie Felder mit `optional` als optional:"
+    },
+    "2240db73f0ab": {
+      "source": "### Disabled State {#disabled-state}",
+      "translation": "### Deaktivierter Zustand {#disabled-state}"
+    },
+    "472d36732c25": {
+      "source": "Use `disabled` to visually indicate disabled controls:",
+      "translation": "Verwenden Sie `disabled`, um deaktivierte Steuerelemente visuell zu kennzeichnen:"
+    },
+    "b176c738efab": {
+      "source": "**Note**: The `disabled` prop only adds a data attribute. You must set the\n`disabled` attribute on the control itself.",
+      "translation": "**Hinweis**: Die Prop `disabled` fügt nur ein Data-Attribut hinzu. Sie müssen das\nAttribut `disabled` am Steuerelement selbst setzen."
+    },
+    "d3654a64d39e": {
+      "source": "### Read-Only State {#read-only-state}",
+      "translation": "### Schreibgeschützter Zustand {#read-only-state}"
+    },
+    "ba9bfa0b01b5": {
+      "source": "Use `readOnly` to visually indicate read-only controls:",
+      "translation": "Verwenden Sie `readOnly`, um schreibgeschützte Steuerelemente visuell zu kennzeichnen:"
+    },
+    "1e2a4a773d5a": {
+      "source": "**Note**: The `readOnly` prop only adds a data attribute. You must set the\n`readOnly` attribute on the control itself.",
+      "translation": "**Hinweis**: Die Prop `readOnly` fügt nur ein Data-Attribut hinzu. Sie müssen das\nAttribut `readOnly` am Steuerelement selbst setzen."
+    },
+    "3e69da8762b9": {
+      "source": "### Invalid State {#invalid-state}",
+      "translation": "### Ungültiger Zustand {#invalid-state}"
+    },
+    "7876c5065c73": {
+      "source": "Use `invalid` to visually indicate validation errors:",
+      "translation": "Verwenden Sie `invalid`, um Validierungsfehler visuell zu kennzeichnen:"
+    },
+    "0cc6a0c4a5f0": {
+      "source": "**Note**: The `invalid` prop only adds a data attribute. You must set\n`aria-invalid` on the control itself for proper accessibility.",
+      "translation": "**Hinweis**: Die Prop `invalid` fügt nur ein Data-Attribut hinzu. Für eine korrekte Barrierefreiheit müssen Sie\n`aria-invalid` am Steuerelement selbst setzen."
+    },
+    "b0dd2ab02d22": {
+      "source": "### Implicit Association (Wrapping) {#implicit-association-wrapping}",
+      "translation": "### Implizite Verknüpfung (Einschließen) {#implicit-association-wrapping}"
+    },
+    "0384c5010137": {
+      "source": "Wrap the form control inside the label for implicit association:",
+      "translation": "Schließen Sie das Formularelement für eine implizite Verknüpfung in das Label ein:"
+    },
+    "fb9dd4d61a2b": {
+      "source": "### Polymorphic Rendering {#polymorphic-rendering}",
+      "translation": "### Polymorphes Rendern {#polymorphic-rendering}"
+    },
+    "ce2e766dc251": {
+      "source": "Render as different elements using the `as` prop:",
+      "translation": "Rendern Sie mit der Prop `as` andere Elemente:"
+    },
+    "cde6d0d6217f": {
+      "source": "**Note**: When `as` is used with a non-`label` element, native label behavior is\nnot automatic. Use `aria-labelledby` on the form control.",
+      "translation": "**Hinweis**: Wird `as` mit einem anderen Element als `label` verwendet, ist das native Label-Verhalten\nnicht automatisch gegeben. Verwenden Sie `aria-labelledby` am Formularelement."
+    },
+    "244fdba4e48a": {
+      "source": "### Complex Label Content {#complex-label-content}",
+      "translation": "### Komplexe Label-Inhalte {#complex-label-content}"
+    },
+    "0c34c90cf71a": {
+      "source": "Labels can contain rich content like icons, badges, or help text:",
+      "translation": "Labels können reichhaltige Inhalte wie Icons, Badges oder Hilfetexte enthalten:"
+    },
+    "c42d4d23b5c8": {
+      "source": "### Multiple State Indicators {#multiple-state-indicators}",
+      "translation": "### Mehrere Zustandskennzeichnungen {#multiple-state-indicators}"
+    },
+    "1eba28ca6036": {
+      "source": "Combine multiple state indicators:",
+      "translation": "Kombinieren Sie mehrere Zustandskennzeichnungen:"
+    },
+    "b7abffd8837f": {
+      "source": "### With Custom Styling Hooks {#with-custom-styling-hooks}",
+      "translation": "### Mit eigenen Styling-Hooks {#with-custom-styling-hooks}"
+    },
+    "4ca0f3bd4148": {
+      "source": "Use data attributes for custom styling:",
+      "translation": "Verwenden Sie Data-Attribute für eigenes Styling:"
+    },
+    "f0e05bfa7015": {
+      "source": "### Form Group Pattern {#form-group-pattern}",
+      "translation": "### Muster für Formulargruppen {#form-group-pattern}"
+    },
+    "b934db7bb9cd": {
+      "source": "Complete form field pattern with label, input, and error message:",
+      "translation": "Vollständiges Formularfeld-Muster mit Label, Input und Fehlermeldung:"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    },
+    "7f3a0423b219": {
+      "source": "### Label {#label-1}",
+      "translation": "### Label {#label-1}"
+    },
+    "6baaee22850e": {
+      "source": "The Label component creates accessible labels for form controls with support for\nexplicit and implicit associations.",
+      "translation": "Die Komponente Label erstellt barrierefreie Beschriftungen für Formularelemente und unterstützt\nexplizite und implizite Verknüpfungen."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Props**"
+    },
+    "305bce1e3697": {
+      "source": "| Name        | Type                | Default     | Description                                                                                                   |\n| ----------- | ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------- |\n| `required?` | `boolean`           | `false`     | Adds the `data-required` attribute. Does not make the control required; set `required` on the control itself  |\n| `optional?` | `boolean`           | `false`     | Adds the `data-optional` attribute                                                                            |\n| `disabled?` | `boolean`           | `false`     | Adds the `data-disabled` attribute. Does not disable the control; set `disabled` on the control itself        |\n| `readOnly?` | `boolean`           | `false`     | Adds the `data-readonly` attribute. Does not make the control read-only; set `readOnly` on the control itself |\n| `invalid?`  | `boolean`           | `false`     | Adds the `data-invalid` attribute. Does not set control validity; set `aria-invalid` on the control itself    |\n| `as?`       | `React.ElementType` | `'label'`   | Element type to render                                                                                        |\n| `children?` | `React.ReactNode`   | `undefined` | Label content                                                                                                 |\n| `htmlFor?`  | `string`            | `undefined` | ID of the associated form control for explicit association                                                    |",
+      "translation": "| Name        | Typ                | Standard     | Beschreibung                                                                                                   |\n| ----------- | ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------- |\n| `required?` | `boolean`           | `false`     | Fügt das Attribut `data-required` hinzu. Macht das Steuerelement nicht zum Pflichtfeld; setzen Sie `required` am Steuerelement selbst  |\n| `optional?` | `boolean`           | `false`     | Fügt das Attribut `data-optional` hinzu                                                                            |\n| `disabled?` | `boolean`           | `false`     | Fügt das Attribut `data-disabled` hinzu. Deaktiviert das Steuerelement nicht; setzen Sie `disabled` am Steuerelement selbst        |\n| `readOnly?` | `boolean`           | `false`     | Fügt das Attribut `data-readonly` hinzu. Macht das Steuerelement nicht schreibgeschützt; setzen Sie `readOnly` am Steuerelement selbst |\n| `invalid?`  | `boolean`           | `false`     | Fügt das Attribut `data-invalid` hinzu. Setzt nicht die Gültigkeit des Steuerelements; setzen Sie `aria-invalid` am Steuerelement selbst    |\n| `as?`       | `React.ElementType` | `'label'`   | Zu renderndes Element                                                                                        |\n| `children?` | `React.ReactNode`   | `undefined` | Inhalt des Labels                                                                                                 |\n| `htmlFor?`  | `string`            | `undefined` | ID des verknüpften Formularelements für die explizite Verknüpfung                                                    |"
+    },
+    "1a553784b439": {
+      "source": "**Note**: `LabelProps<T>` is derived from\n`PolymorphicProps<'label', T, LabelOwnProps>`, so native props and `ref` support\ncome from the rendered element type.",
+      "translation": "**Hinweis**: `LabelProps<T>` wird von\n`PolymorphicProps<'label', T, LabelOwnProps>` abgeleitet, sodass die Unterstützung nativer Props und `ref`\nvom gerenderten Elementtyp stammt."
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Events**"
+    },
+    "cb7e4b796785": {
+      "source": "| Name                            | Parameters                  | Description                                                                   | When Triggered                                       |\n| ------------------------------- | --------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------- |\n| _(No component-specific event)_ | Depends on rendered element | The component defines no custom event API; native handlers are passed through | Triggered by native behavior of the rendered element |",
+      "translation": "| Name                            | Parameter                  | Beschreibung                                                                   | Auslöser                                       |\n| ------------------------------- | --------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------- |\n| _(Kein komponentenspezifisches Event)_ | Abhängig vom gerenderten Element | Die Komponente definiert keine eigene Event-API; native Handler werden durchgereicht | Ausgelöst durch das native Verhalten des gerenderten Elements |"
+    },
+    "f357f24a7f56": {
+      "source": "**Data Attributes**",
+      "translation": "**Data-Attribute**"
+    },
+    "0e82251edd60": {
+      "source": "| Attribute       | Value                  | Purpose                      |\n| --------------- | ---------------------- | ---------------------------- |\n| `data-required` | `\"\"` (when `required`) | Required state styling hook  |\n| `data-optional` | `\"\"` (when `optional`) | Optional state styling hook  |\n| `data-disabled` | `\"\"` (when `disabled`) | Disabled state styling hook  |\n| `data-readonly` | `\"\"` (when `readOnly`) | Read-only state styling hook |\n| `data-invalid`  | `\"\"` (when `invalid`)  | Invalid state styling hook   |",
+      "translation": "| Attribut       | Wert                  | Zweck                      |\n| --------------- | ---------------------- | ---------------------------- |\n| `data-required` | `\"\"` (bei `required`) | Styling-Hook für den Pflichtzustand  |\n| `data-optional` | `\"\"` (bei `optional`) | Styling-Hook für den optionalen Zustand  |\n| `data-disabled` | `\"\"` (bei `disabled`) | Styling-Hook für den deaktivierten Zustand  |\n| `data-readonly` | `\"\"` (bei `readOnly`) | Styling-Hook für den schreibgeschützten Zustand |\n| `data-invalid`  | `\"\"` (bei `invalid`)  | Styling-Hook für den ungültigen Zustand   |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**HTML-Attribute**"
+    },
+    "0132a7069da8": {
+      "source": "| Attribute | Value                     | Purpose                                                         |\n| --------- | ------------------------- | --------------------------------------------------------------- |\n| `for`     | Value from `htmlFor` prop | Provides explicit association when rendering a native `<label>` |\n| `id`      | `string`                  | Enables relationships such as `aria-labelledby`                 |",
+      "translation": "| Attribut | Wert                     | Zweck                                                         |\n| --------- | ------------------------- | --------------------------------------------------------------- |\n| `for`     | Wert aus der Prop `htmlFor` | Stellt die explizite Verknüpfung her, wenn ein natives `<label>` gerendert wird |\n| `id`      | `string`                  | Ermöglicht Beziehungen wie `aria-labelledby`                 |"
+    },
+    "1180356fbd24": {
+      "source": "**Accessibility Attributes**",
+      "translation": "**Barrierefreiheitsattribute**"
+    },
+    "b5ebf25c5df1": {
+      "source": "By default, the component renders a native `<label>`, so native label semantics\napply:",
+      "translation": "Standardmäßig rendert die Komponente ein natives `<label>`, sodass die native Label-Semantik\ngilt:"
+    },
+    "43c3b2020ff3": {
+      "source": "- Explicit association is available via `htmlFor` and control `id`\n- Implicit association is available by nesting the control inside the label\n- Clicking the label focuses the associated control (browser native behavior)\n- The component does not add ARIA attributes automatically; ARIA requirements\n  should be handled on the form control",
+      "translation": "- Die explizite Verknüpfung ist über `htmlFor` und die `id` des Steuerelements möglich\n- Die implizite Verknüpfung ist durch Verschachteln des Steuerelements im Label möglich\n- Ein Klick auf das Label fokussiert das verknüpfte Steuerelement (natives Browserverhalten)\n- Die Komponente fügt nicht automatisch ARIA-Attribute hinzu; ARIA-Anforderungen\n  sollten am Formularelement umgesetzt werden"
+    },
+    "65cd65eff01b": {
+      "source": "**When using `as` with non-label elements:**",
+      "translation": "**Bei Verwendung von `as` mit anderen Elementen als label:**"
+    },
+    "c61658a986ed": {
+      "source": "- Native label association is not automatic\n- Use `aria-labelledby` on the form control to establish labeling",
+      "translation": "- Die native Label-Verknüpfung erfolgt nicht automatisch\n- Verwenden Sie `aria-labelledby` am Formularelement, um die Beschriftung herzustellen"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Tastaturinteraktionen {#keyboard-interactions}"
+    },
+    "2e15f39b4226": {
+      "source": "The Label component does not implement component-specific keyboard handlers.",
+      "translation": "Die Komponente Label implementiert keine komponentenspezifischen Tastatur-Handler."
+    },
+    "b9e69a1ac3a2": {
+      "source": "| Key           | Action                                    | Context         | Notes                                               |\n| ------------- | ----------------------------------------- | --------------- | --------------------------------------------------- |\n| `Tab`         | Moves focus to next focusable element     | Form navigation | The label itself is not in the tab order by default |\n| `Shift + Tab` | Moves focus to previous focusable element | Form navigation | Keyboard navigation proceeds through form controls  |\n| `Space`       | Activates the focused control             | Focused control | Behavior is controlled by the focused input/control |\n| `Enter`       | Triggers focused control behavior         | Focused control | Behavior depends on the focused control type        |",
+      "translation": "| Taste           | Aktion                                    | Kontext         | Hinweise                                               |\n| ------------- | ----------------------------------------- | --------------- | --------------------------------------------------- |\n| `Tab`         | Verschiebt den Fokus zum nächsten fokussierbaren Element     | Formularnavigation | Das Label selbst ist standardmäßig nicht in der Tab-Reihenfolge |\n| `Shift + Tab` | Verschiebt den Fokus zum vorherigen fokussierbaren Element | Formularnavigation | Die Tastaturnavigation läuft durch die Formularelemente  |\n| `Space`       | Aktiviert das fokussierte Steuerelement             | Fokussiertes Steuerelement | Das Verhalten wird vom fokussierten Input/Steuerelement bestimmt |\n| `Enter`       | Löst das Verhalten des fokussierten Steuerelements aus         | Fokussiertes Steuerelement | Das Verhalten hängt vom Typ des fokussierten Steuerelements ab        |"
+    },
+    "1e235fe2b339": {
+      "source": "**Important**: Label does not define keyboard behavior itself; keyboard\ninteraction is handled by the associated form control.",
+      "translation": "**Wichtig**: Label definiert selbst kein Tastaturverhalten; die Tastatur-\ninteraktion übernimmt das verknüpfte Formularelement."
+    }
+  }
+}

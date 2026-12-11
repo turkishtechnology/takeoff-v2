@@ -1,0 +1,97 @@
+{
+  "source": "headless/Components/Slider.mdx",
+  "segments": {
+    "aa5db7d82232": {
+      "source": "Slider",
+      "translation": "Slider"
+    },
+    "5462a5c8de4b": {
+      "source": "Headless slider primitives following the WAI-ARIA slider pattern - single or range values, step snapping, keyboard and pointer dragging, thumb crossing and form submission.",
+      "translation": "عناصر أولية عديمة الواجهة لشريط التمرير وفق نمط slider في WAI-ARIA - قيم مفردة أو نطاقات، والالتقاط إلى الخطوات، والسحب بلوحة المفاتيح والمؤشر، وتقاطع المقابض، وإرسال النماذج."
+    },
+    "6c36cdb4f121": {
+      "source": "# Slider {#slider}",
+      "translation": "# Slider {#slider}"
+    },
+    "fb0fdc68d152": {
+      "source": "A headless, accessible slider. Spar owns the value (single or range, controlled\nor uncontrolled), step snapping, the keyboard model, pointer dragging, thumb\ncrossing, the `Field` wiring and the hidden form inputs; you position the thumbs\nwith the values from `useSliderContext()`. Spar adds no `data-*` attributes and\nno styles.",
+      "translation": "شريط تمرير عديم الواجهة وسهل الوصول. تملك Spar القيمة (مفردة أو نطاق، متحكَّم بها\nأو غير متحكَّم بها)، والالتقاط إلى الخطوات، ونموذج لوحة المفاتيح، والسحب بالمؤشر، وتقاطع\nالمقابض، والربط مع `Field`، وحقول النموذج المخفية؛ وأنت تحدد موضع المقابض\nباستخدام القيم من `useSliderContext()`. لا تضيف Spar أي سمات `data-*` ولا\nأي أنماط."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## عرض توضيحي حي {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## الميزات {#features}"
+    },
+    "f177789a6d1f": {
+      "source": "- Single value or `range` (two or more ascending thumbs).\n- `min` / `max` / `step` with fallbacks for invalid bounds; values snap to the\n  grid without float dust.\n- Arrow keys, PageUp / PageDown (10 steps), Home / End.\n- Press the track to seek the nearest movable thumb and keep dragging it; a\n  thumb grab never jumps the value. A dragged thumb crossing its neighbour swaps\n  with it, unless `minDistance` or a disabled neighbour blocks it.\n- `onValueChange` on every change, `onValueChangeEnd` once per settled\n  interaction.\n- Inside a `Field`: label, description / error, `disabled`, `readOnly`,\n  `invalid`, `required`.\n- `name` submits hidden inputs: `name`, or `name-min` / `name-max` (`name-1`,\n  `name-2`, … past two thumbs). A disabled slider submits nothing.",
+      "translation": "- قيمة مفردة أو `range` (مقبضان أو أكثر بترتيب تصاعدي).\n- `min` / `max` / `step` مع قيم بديلة للحدود غير الصالحة؛ وتلتقط القيم إلى\n  الشبكة دون بقايا أخطاء الفاصلة العائمة.\n- مفاتيح الأسهم، وPageUp / PageDown (10 خطوات)، وHome / End.\n- اضغط على المسار للانتقال إلى أقرب مقبض قابل للتحريك واستمر في سحبه؛ وإمساك\n  المقبض لا يُغيّر القيمة فجأة أبدًا. والمقبض المسحوب الذي يتجاوز جاره يتبادل\n  معه الموضع، ما لم يمنعه `minDistance` أو جار معطّل.\n- `onValueChange` عند كل تغيير، و`onValueChangeEnd` مرة واحدة لكل تفاعل\n  مكتمل.\n- داخل `Field`: التسمية، والوصف / الخطأ، و`disabled`، و`readOnly`،\n  و`invalid`، و`required`.\n- يُرسل `name` حقول إدخال مخفية: `name`، أو `name-min` / `name-max` (`name-1`،\n  `name-2`، … عند تجاوز مقبضين). ولا يُرسل شريط التمرير المعطّل شيئًا."
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## الاستيراد {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "f61ee6ba5314": {
+      "source": "Position a thumb with `useSliderContext()`: its percentage is\n`((values[index] - bounds.min) * 100) / (bounds.max - bounds.min)`.",
+      "translation": "حدد موضع المقبض باستخدام `useSliderContext()`: نسبته المئوية هي\n`((values[index] - bounds.min) * 100) / (bounds.max - bounds.min)`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    },
+    "c5efe0c1682c": {
+      "source": "### Slider / Slider.Root {#slider--sliderroot}",
+      "translation": "### Slider / Slider.Root {#slider--sliderroot}"
+    },
+    "34df7c22e807": {
+      "source": "| Name                | Type                                  | Default        | Description                                         |\n| ------------------- | ------------------------------------- | -------------- | --------------------------------------------------- |\n| `min?`              | `number`                              | `0`            | Lowest value                                        |\n| `max?`              | `number`                              | `100`          | Highest value; at or below `min` falls back to +100 |\n| `step?`             | `number`                              | `1`            | Granularity                                         |\n| `range?`            | `boolean`                             | `false`        | Array value, one thumb per entry                    |\n| `value?`            | `number \\| number[]`                  | —              | Controlled value                                    |\n| `defaultValue?`     | `number \\| number[]`                  | `min`          | Initial value (`[min, max]` in range mode)          |\n| `onValueChange?`    | `(value: number \\| number[]) => void` | —              | Every change                                        |\n| `onValueChangeEnd?` | `(value: number \\| number[]) => void` | —              | Once per settled interaction                        |\n| `minDistance?`      | `number`                              | `0`            | Gap kept between range thumbs; turns crossing off   |\n| `orientation?`      | `'horizontal' \\| 'vertical'`          | `'horizontal'` | Pointer axis; a vertical rail runs bottom to top    |\n| `disabled?`         | `boolean`                             | from `Field`   | Disables every thumb                                |\n| `readOnly?`         | `boolean`                             | from `Field`   | Shows the value, commits nothing                    |\n| `invalid?`          | `boolean`                             | from `Field`   | `aria-invalid` on the thumbs                        |\n| `required?`         | `boolean`                             | from `Field`   | `aria-required` on the thumbs                       |\n| `formatValue?`      | `(value: number) => string`           | —              | Sets `aria-valuetext`                               |\n| `name?` / `form?`   | `string`                              | —              | Hidden form inputs                                  |",
+      "translation": "| الاسم                | النوع                                  | الافتراضي        | الوصف                                         |\n| ------------------- | ------------------------------------- | -------------- | --------------------------------------------------- |\n| `min?`              | `number`                              | `0`            | أدنى قيمة                                        |\n| `max?`              | `number`                              | `100`          | أعلى قيمة؛ إذا كانت مساوية لـ `min` أو أقل منها تُستخدم القيمة +100 بدلًا منها |\n| `step?`             | `number`                              | `1`            | دقة التدرج                                         |\n| `range?`            | `boolean`                             | `false`        | قيمة مصفوفة، مقبض واحد لكل عنصر                    |\n| `value?`            | `number \\| number[]`                  | —              | القيمة المتحكَّم بها                                    |\n| `defaultValue?`     | `number \\| number[]`                  | `min`          | القيمة الأولية (`[min, max]` في وضع النطاق)          |\n| `onValueChange?`    | `(value: number \\| number[]) => void` | —              | كل تغيير                                        |\n| `onValueChangeEnd?` | `(value: number \\| number[]) => void` | —              | مرة واحدة لكل تفاعل مكتمل                        |\n| `minDistance?`      | `number`                              | `0`            | الفجوة المحفوظة بين مقابض النطاق؛ ويُلغي التقاطع   |\n| `orientation?`      | `'horizontal' \\| 'vertical'`          | `'horizontal'` | محور المؤشر؛ يمتد المسار العمودي من الأسفل إلى الأعلى    |\n| `disabled?`         | `boolean`                             | من `Field`   | يعطّل جميع المقابض                                |\n| `readOnly?`         | `boolean`                             | من `Field`   | يعرض القيمة، ولا يعتمد أي تغيير                    |\n| `invalid?`          | `boolean`                             | من `Field`   | `aria-invalid` على المقابض                        |\n| `required?`         | `boolean`                             | من `Field`   | `aria-required` على المقابض                       |\n| `formatValue?`      | `(value: number) => string`           | —              | يضبط `aria-valuetext`                               |\n| `name?` / `form?`   | `string`                              | —              | حقول النموذج المخفية                                  |"
+    },
+    "26ec794a6edf": {
+      "source": "A range root renders `role=\"group\"` named by its `aria-label` /\n`aria-labelledby` or the Field label. A single slider moves its `aria-label` /\n`aria-labelledby` to the thumb.",
+      "translation": "يعرض العنصر الجذر للنطاق `role=\"group\"` يُسمّى عبر `aria-label` /\n`aria-labelledby` الخاصة به أو عبر تسمية Field. أما شريط التمرير المفرد فينقل `aria-label` /\n`aria-labelledby` الخاصة به إلى المقبض."
+    },
+    "e8b0804b3bbb": {
+      "source": "### Slider.Track {#slidertrack}",
+      "translation": "### Slider.Track {#slidertrack}"
+    },
+    "4c099a3ccc7a": {
+      "source": "The rail. Press-to-seek; measured to map pointer coordinates.",
+      "translation": "المسار. يدعم الضغط للانتقال؛ ويُقاس لربط إحداثيات المؤشر."
+    },
+    "66f42a51f4f8": {
+      "source": "### Slider.Thumb {#sliderthumb}",
+      "translation": "### Slider.Thumb {#sliderthumb}"
+    },
+    "bca103196868": {
+      "source": "| Name        | Type      | Default | Description                                 |\n| ----------- | --------- | ------- | ------------------------------------------- |\n| `index?`    | `number`  | `0`     | Which value this thumb shows                |\n| `disabled?` | `boolean` | `false` | Disables this handle; a wall for neighbours |",
+      "translation": "| الاسم        | النوع      | الافتراضي | الوصف                                 |\n| ----------- | --------- | ------- | ------------------------------------------- |\n| `index?`    | `number`  | `0`     | القيمة التي يعرضها هذا المقبض                |\n| `disabled?` | `boolean` | `false` | يعطّل هذا المقبض؛ ويصبح حاجزًا أمام جيرانه |"
+    },
+    "29ba0f4cc56a": {
+      "source": "Renders `role=\"slider\"` with `aria-valuemin` / `aria-valuemax` bounded by its\nneighbours, `aria-valuenow`, `aria-orientation` and the state attributes. Range\nthumbs are named Minimum / Maximum (Value N past two). The first thumb takes the\nField id.",
+      "translation": "يعرض `role=\"slider\"` مع `aria-valuemin` / `aria-valuemax` المحدودتين\nبجيرانه، و`aria-valuenow`، و`aria-orientation`، وسمات الحالة. وتُسمّى مقابض\nالنطاق Minimum / Maximum (وValue N عند تجاوز مقبضين). ويأخذ المقبض الأول\nمعرّف Field."
+    },
+    "f54e8f7d2b3a": {
+      "source": "### useSliderContext() {#useslidercontext}",
+      "translation": "### useSliderContext() {#useslidercontext}"
+    },
+    "8bebd6be77b9": {
+      "source": "Returns `values`, `bounds`, `range`, `orientation`, `disabled`, `readOnly`,\n`invalid`, `required`, `draggingIndex`, `minDistance` and the actions.",
+      "translation": "يُعيد `values` و`bounds` و`range` و`orientation` و`disabled` و`readOnly`\nو`invalid` و`required` و`draggingIndex` و`minDistance` والإجراءات."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## تفاعلات لوحة المفاتيح {#keyboard-interactions}"
+    },
+    "a3d0106a3aeb": {
+      "source": "| Key                       | Action                 |\n| ------------------------- | ---------------------- |\n| `ArrowRight` / `ArrowUp`  | Increase by one step   |\n| `ArrowLeft` / `ArrowDown` | Decrease by one step   |\n| `PageUp`                  | Increase by ten steps  |\n| `PageDown`                | Decrease by ten steps  |\n| `Home`                    | Minimum (or neighbour) |\n| `End`                     | Maximum (or neighbour) |",
+      "translation": "| المفتاح                       | الإجراء                 |\n| ------------------------- | ---------------------- |\n| `ArrowRight` / `ArrowUp`  | زيادة بمقدار خطوة واحدة   |\n| `ArrowLeft` / `ArrowDown` | إنقاص بمقدار خطوة واحدة   |\n| `PageUp`                  | زيادة بمقدار عشر خطوات  |\n| `PageDown`                | إنقاص بمقدار عشر خطوات  |\n| `Home`                    | الحد الأدنى (أو الجار) |\n| `End`                     | الحد الأقصى (أو الجار) |"
+    }
+  }
+}

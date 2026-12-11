@@ -1,0 +1,97 @@
+{
+  "source": "headless/Components/Slider.mdx",
+  "segments": {
+    "aa5db7d82232": {
+      "source": "Slider",
+      "translation": "Slider"
+    },
+    "5462a5c8de4b": {
+      "source": "Headless slider primitives following the WAI-ARIA slider pattern - single or range values, step snapping, keyboard and pointer dragging, thumb crossing and form submission.",
+      "translation": "WAI-ARIA slider kalıbını izleyen headless slider primitifleri: tekli veya aralık değerleri, adıma yaslama, klavye ve işaretçiyle sürükleme, thumb'ların birbirinin üzerinden geçmesi ve form gönderimi."
+    },
+    "6c36cdb4f121": {
+      "source": "# Slider {#slider}",
+      "translation": "# Slider {#slider}"
+    },
+    "fb0fdc68d152": {
+      "source": "A headless, accessible slider. Spar owns the value (single or range, controlled\nor uncontrolled), step snapping, the keyboard model, pointer dragging, thumb\ncrossing, the `Field` wiring and the hidden form inputs; you position the thumbs\nwith the values from `useSliderContext()`. Spar adds no `data-*` attributes and\nno styles.",
+      "translation": "Headless ve erişilebilir bir slider. Değer (tekli veya aralık, kontrollü ya da\nkontrolsüz), adıma yaslama, klavye modeli, işaretçiyle sürükleme, thumb'ların\nbirbirinin üzerinden geçmesi, `Field` bağlantısı ve gizli form input'ları Spar'a\naittir; thumb'ları `useSliderContext()` değerleriyle siz konumlandırırsınız. Spar\nhiçbir `data-*` niteliği ve stil eklemez."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "f177789a6d1f": {
+      "source": "- Single value or `range` (two or more ascending thumbs).\n- `min` / `max` / `step` with fallbacks for invalid bounds; values snap to the\n  grid without float dust.\n- Arrow keys, PageUp / PageDown (10 steps), Home / End.\n- Press the track to seek the nearest movable thumb and keep dragging it; a\n  thumb grab never jumps the value. A dragged thumb crossing its neighbour swaps\n  with it, unless `minDistance` or a disabled neighbour blocks it.\n- `onValueChange` on every change, `onValueChangeEnd` once per settled\n  interaction.\n- Inside a `Field`: label, description / error, `disabled`, `readOnly`,\n  `invalid`, `required`.\n- `name` submits hidden inputs: `name`, or `name-min` / `name-max` (`name-1`,\n  `name-2`, … past two thumbs). A disabled slider submits nothing.",
+      "translation": "- Tekli değer veya `range` (artan sırada iki veya daha fazla thumb).\n- Geçersiz sınırlar için yedek değerlerle `min` / `max` / `step`; değerler\n  kayan nokta kalıntısı olmadan ızgaraya yaslanır.\n- Ok tuşları, PageUp / PageDown (10 adım), Home / End.\n- Track'e basmak en yakın hareket ettirilebilir thumb'ı oraya taşır ve\n  sürüklemeye devam etmenizi sağlar; bir thumb'ı tutmak değeri asla sıçratmaz.\n  Sürüklenen bir thumb komşusunun üzerinden geçtiğinde, `minDistance` veya devre\n  dışı bir komşu engellemedikçe onunla yer değiştirir.\n- Her değişiklikte `onValueChange`, tamamlanan her etkileşimde bir kez\n  `onValueChangeEnd`.\n- Bir `Field` içinde: label, açıklama / hata, `disabled`, `readOnly`,\n  `invalid`, `required`.\n- `name` gizli input'ları gönderir: `name` veya `name-min` / `name-max` (ikiden\n  fazla thumb'da `name-1`, `name-2`, …). Devre dışı bir slider hiçbir şey göndermez."
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "f61ee6ba5314": {
+      "source": "Position a thumb with `useSliderContext()`: its percentage is\n`((values[index] - bounds.min) * 100) / (bounds.max - bounds.min)`.",
+      "translation": "Bir thumb'ı `useSliderContext()` ile konumlandırın; yüzdesi şudur:\n`((values[index] - bounds.min) * 100) / (bounds.max - bounds.min)`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "c5efe0c1682c": {
+      "source": "### Slider / Slider.Root {#slider--sliderroot}",
+      "translation": "### Slider / Slider.Root {#slider--sliderroot}"
+    },
+    "34df7c22e807": {
+      "source": "| Name                | Type                                  | Default        | Description                                         |\n| ------------------- | ------------------------------------- | -------------- | --------------------------------------------------- |\n| `min?`              | `number`                              | `0`            | Lowest value                                        |\n| `max?`              | `number`                              | `100`          | Highest value; at or below `min` falls back to +100 |\n| `step?`             | `number`                              | `1`            | Granularity                                         |\n| `range?`            | `boolean`                             | `false`        | Array value, one thumb per entry                    |\n| `value?`            | `number \\| number[]`                  | —              | Controlled value                                    |\n| `defaultValue?`     | `number \\| number[]`                  | `min`          | Initial value (`[min, max]` in range mode)          |\n| `onValueChange?`    | `(value: number \\| number[]) => void` | —              | Every change                                        |\n| `onValueChangeEnd?` | `(value: number \\| number[]) => void` | —              | Once per settled interaction                        |\n| `minDistance?`      | `number`                              | `0`            | Gap kept between range thumbs; turns crossing off   |\n| `orientation?`      | `'horizontal' \\| 'vertical'`          | `'horizontal'` | Pointer axis; a vertical rail runs bottom to top    |\n| `disabled?`         | `boolean`                             | from `Field`   | Disables every thumb                                |\n| `readOnly?`         | `boolean`                             | from `Field`   | Shows the value, commits nothing                    |\n| `invalid?`          | `boolean`                             | from `Field`   | `aria-invalid` on the thumbs                        |\n| `required?`         | `boolean`                             | from `Field`   | `aria-required` on the thumbs                       |\n| `formatValue?`      | `(value: number) => string`           | —              | Sets `aria-valuetext`                               |\n| `name?` / `form?`   | `string`                              | —              | Hidden form inputs                                  |",
+      "translation": "| Ad                | Tip                                  | Varsayılan        | Açıklama                                         |\n| ------------------- | ------------------------------------- | -------------- | --------------------------------------------------- |\n| `min?`              | `number`                              | `0`            | En düşük değer                                        |\n| `max?`              | `number`                              | `100`          | En yüksek değer; `min` değerine eşit veya altındaysa +100'e döner |\n| `step?`             | `number`                              | `1`            | Adım büyüklüğü                                         |\n| `range?`            | `boolean`                             | `false`        | Dizi değeri, her giriş için bir thumb                    |\n| `value?`            | `number \\| number[]`                  | —              | Kontrollü değer                                    |\n| `defaultValue?`     | `number \\| number[]`                  | `min`          | Başlangıç değeri (aralık modunda `[min, max]`)          |\n| `onValueChange?`    | `(value: number \\| number[]) => void` | —              | Her değişiklikte                                        |\n| `onValueChangeEnd?` | `(value: number \\| number[]) => void` | —              | Tamamlanan her etkileşimde bir kez                        |\n| `minDistance?`      | `number`                              | `0`            | Aralık thumb'ları arasında korunan boşluk; üzerinden geçmeyi kapatır   |\n| `orientation?`      | `'horizontal' \\| 'vertical'`          | `'horizontal'` | İşaretçi ekseni; dikey ray aşağıdan yukarıya ilerler    |\n| `disabled?`         | `boolean`                             | `Field`'dan    | Tüm thumb'ları devre dışı bırakır                                |\n| `readOnly?`         | `boolean`                             | `Field`'dan    | Değeri gösterir, hiçbir şey kaydetmez                    |\n| `invalid?`          | `boolean`                             | `Field`'dan    | Thumb'larda `aria-invalid`                        |\n| `required?`         | `boolean`                             | `Field`'dan    | Thumb'larda `aria-required`                       |\n| `formatValue?`      | `(value: number) => string`           | —              | `aria-valuetext` değerini ayarlar                               |\n| `name?` / `form?`   | `string`                              | —              | Gizli form input'ları                                  |"
+    },
+    "26ec794a6edf": {
+      "source": "A range root renders `role=\"group\"` named by its `aria-label` /\n`aria-labelledby` or the Field label. A single slider moves its `aria-label` /\n`aria-labelledby` to the thumb.",
+      "translation": "Aralık modundaki kök, `aria-label` / `aria-labelledby` değeriyle veya Field\nlabel'ıyla adlandırılan bir `role=\"group\"` oluşturur. Tekli slider ise\n`aria-label` / `aria-labelledby` değerini thumb'a taşır."
+    },
+    "e8b0804b3bbb": {
+      "source": "### Slider.Track {#slidertrack}",
+      "translation": "### Slider.Track {#slidertrack}"
+    },
+    "4c099a3ccc7a": {
+      "source": "The rail. Press-to-seek; measured to map pointer coordinates.",
+      "translation": "Ray. Basılan noktaya gider; işaretçi koordinatlarını eşlemek için ölçülür."
+    },
+    "66f42a51f4f8": {
+      "source": "### Slider.Thumb {#sliderthumb}",
+      "translation": "### Slider.Thumb {#sliderthumb}"
+    },
+    "bca103196868": {
+      "source": "| Name        | Type      | Default | Description                                 |\n| ----------- | --------- | ------- | ------------------------------------------- |\n| `index?`    | `number`  | `0`     | Which value this thumb shows                |\n| `disabled?` | `boolean` | `false` | Disables this handle; a wall for neighbours |",
+      "translation": "| Ad        | Tip      | Varsayılan | Açıklama                                 |\n| ----------- | --------- | ------- | ------------------------------------------- |\n| `index?`    | `number`  | `0`     | Bu thumb'ın hangi değeri gösterdiği                |\n| `disabled?` | `boolean` | `false` | Bu tutamacı devre dışı bırakır; komşuları için bir duvar olur |"
+    },
+    "29ba0f4cc56a": {
+      "source": "Renders `role=\"slider\"` with `aria-valuemin` / `aria-valuemax` bounded by its\nneighbours, `aria-valuenow`, `aria-orientation` and the state attributes. Range\nthumbs are named Minimum / Maximum (Value N past two). The first thumb takes the\nField id.",
+      "translation": "Komşularıyla sınırlanan `aria-valuemin` / `aria-valuemax`, `aria-valuenow`,\n`aria-orientation` ve durum nitelikleriyle `role=\"slider\"` oluşturur. Aralık\nthumb'ları Minimum / Maximum olarak adlandırılır (ikiden fazla thumb'da Value N).\nİlk thumb Field id'sini alır."
+    },
+    "f54e8f7d2b3a": {
+      "source": "### useSliderContext() {#useslidercontext}",
+      "translation": "### useSliderContext() {#useslidercontext}"
+    },
+    "8bebd6be77b9": {
+      "source": "Returns `values`, `bounds`, `range`, `orientation`, `disabled`, `readOnly`,\n`invalid`, `required`, `draggingIndex`, `minDistance` and the actions.",
+      "translation": "`values`, `bounds`, `range`, `orientation`, `disabled`, `readOnly`,\n`invalid`, `required`, `draggingIndex`, `minDistance` değerlerini ve eylemleri döndürür."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "a3d0106a3aeb": {
+      "source": "| Key                       | Action                 |\n| ------------------------- | ---------------------- |\n| `ArrowRight` / `ArrowUp`  | Increase by one step   |\n| `ArrowLeft` / `ArrowDown` | Decrease by one step   |\n| `PageUp`                  | Increase by ten steps  |\n| `PageDown`                | Decrease by ten steps  |\n| `Home`                    | Minimum (or neighbour) |\n| `End`                     | Maximum (or neighbour) |",
+      "translation": "| Tuş                       | Eylem                 |\n| ------------------------- | ---------------------- |\n| `ArrowRight` / `ArrowUp`  | Bir adım artırır   |\n| `ArrowLeft` / `ArrowDown` | Bir adım azaltır   |\n| `PageUp`                  | On adım artırır  |\n| `PageDown`                | On adım azaltır  |\n| `Home`                    | Minimum (veya komşu) |\n| `End`                     | Maksimum (veya komşu) |"
+    }
+  }
+}

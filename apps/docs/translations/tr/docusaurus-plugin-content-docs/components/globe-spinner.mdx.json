@@ -1,0 +1,73 @@
+{
+  "source": "docs/components/globe-spinner.mdx",
+  "segments": {
+    "df2a963edeb7": {
+      "source": "GlobeSpinner",
+      "translation": "GlobeSpinner"
+    },
+    "f8e183a6fecb": {
+      "source": "A branded circular loader. An accent arc orbits a rotating globe, a plane leads it and a short line of text rides inside the arc.",
+      "translation": "Markaya özgü dairesel bir yükleyici. Vurgu renginde bir yay dönen bir dünyanın etrafında yörüngede döner, önünde bir uçak ilerler ve yayın içinde kısa bir metin satırı yer alır."
+    },
+    "8ef10a8fd572": {
+      "source": "# GlobeSpinner {#globespinner}",
+      "translation": "# GlobeSpinner {#globespinner}"
+    },
+    "9c7457f04f10": {
+      "source": "A branded circular loader for full-page or panel loading states. The accent arc,\nthe plane and the label orbit a globe that turns on its own axis.",
+      "translation": "Tam sayfa veya panel yükleme durumları için markaya özgü dairesel bir yükleyici.\nVurgu yayı, uçak ve etiket kendi ekseni etrafında dönen bir dünyanın etrafında yörüngede döner."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "d209e64af049": {
+      "source": "## Label {#label}",
+      "translation": "## Etiket {#label}"
+    },
+    "7196ac4d3ff9": {
+      "source": "`GlobeSpinner.Label` is stretched along the arc, so short and long texts both\nfill it evenly. Keep it to about 20 characters; it is rendered in upper case.\nThe label is decorative — the status is named by `aria-label` (default\n`Loading`) or `aria-labelledby`.",
+      "translation": "`GlobeSpinner.Label` yay boyunca yayılır; böylece hem kısa hem uzun metinler yayı\neşit şekilde doldurur. Yaklaşık 20 karakterle sınırlı tutun; büyük harfle\ngösterilir. Etiket dekoratiftir; durum `aria-label` (varsayılan `Loading`) veya\n`aria-labelledby` ile adlandırılır."
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varyantlar {#variants}"
+    },
+    "f0334687db85": {
+      "source": "`variant` sets the arc color from the Takeoff palette.",
+      "translation": "`variant`, yay rengini Takeoff paletinden ayarlar."
+    },
+    "2abc48b363af": {
+      "source": "## Custom color {#custom-color}",
+      "translation": "## Özel renk {#custom-color}"
+    },
+    "d21e6539c1e8": {
+      "source": "For a color outside the palette, set `--tk-globe-spinner-accent` on the root.\n`--tk-globe-spinner-track`, `--tk-globe-spinner-ocean`,\n`--tk-globe-spinner-land`, `--tk-globe-spinner-plane` and\n`--tk-globe-spinner-label-color` work the same way.",
+      "translation": "Paletin dışındaki bir renk için kökte `--tk-globe-spinner-accent` ayarlayın.\n`--tk-globe-spinner-track`, `--tk-globe-spinner-ocean`,\n`--tk-globe-spinner-land`, `--tk-globe-spinner-plane` ve\n`--tk-globe-spinner-label-color` da aynı şekilde çalışır."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "dc53fbd0306a": {
+      "source": "The label is not legible below `base` (128px). Use `Spinner` for inline loading.",
+      "translation": "Etiket `base` (128px) boyutunun altında okunaklı değildir. Satır içi yükleme için `Spinner` kullanın."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "dcaa87b474ef": {
+      "source": "`GlobeSpinner` renders a polite `status` named `Loading` by default, like\n`Spinner`. The whole SVG — label included — is hidden from assistive technology.\nUnder `prefers-reduced-motion: reduce` the motion slows down rather than\nstopping, so the loader does not look frozen.",
+      "translation": "`GlobeSpinner`, `Spinner` gibi varsayılan olarak `Loading` adlı, polite bir\n`status` oluşturur. Etiket dahil SVG'nin tamamı yardımcı teknolojilerden gizlenir.\n`prefers-reduced-motion: reduce` altında hareket durmak yerine yavaşlar; böylece\nyükleyici donmuş gibi görünmez."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

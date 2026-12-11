@@ -1,0 +1,85 @@
+{
+  "source": "docs/components/context-menu.mdx",
+  "segments": {
+    "dc67d5be6d23": {
+      "source": "ContextMenu",
+      "translation": "ContextMenu"
+    },
+    "809964be04a1": {
+      "source": "An action menu opened by right-click, touch long-press or Shift+F10 on an area, placed at the pointer, with Dropdown's items and look.",
+      "translation": "Un menu d'actions ouvert par clic droit, appui long tactile ou Shift+F10 sur une zone, positionné au niveau du pointeur, avec les éléments et l'apparence de Dropdown."
+    },
+    "7861770193a4": {
+      "source": "# ContextMenu {#contextmenu}",
+      "translation": "# ContextMenu {#contextmenu}"
+    },
+    "27298017e421": {
+      "source": "`ContextMenu` opens an action menu where the user right-clicks, holds a touch,\nor presses <kbd>Shift</kbd>+<kbd>F10</kbd> / the ContextMenu key inside an area.\nIt shares everything else with [Dropdown](/docs/components/dropdown): the same\nkeyboard model, the same item parts and the same look. Behavior comes from the\nheadless Spar `ContextMenu` primitive.",
+      "translation": "`ContextMenu` ouvre un menu d'actions là où l'utilisateur fait un clic droit, maintient un appui tactile,\nou appuie sur <kbd>Shift</kbd>+<kbd>F10</kbd> / la touche ContextMenu à l'intérieur d'une zone.\nIl partage tout le reste avec [Dropdown](/docs/components/dropdown) : le même\nmodèle clavier, les mêmes parties d'élément et la même apparence. Le comportement provient de la\nprimitive headless Spar `ContextMenu`."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "8caf02e4766b": {
+      "source": "`ContextMenu.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport` **are**\n`Dropdown.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport`: their props,\nclasses (`tk-dropdown-*`) and provider theme keys (`DropdownItem`, …) are\nshared, so see the [Dropdown API](/docs/components/dropdown#api-reference) for\nthem.",
+      "translation": "`ContextMenu.Item`, `.Group`, `.Label`, `.Separator` et `.Viewport` **sont**\n`Dropdown.Item`, `.Group`, `.Label`, `.Separator` et `.Viewport` : leurs props,\nclasses (`tk-dropdown-*`) et clés de thème du provider (`DropdownItem`, …) sont\npartagées ; consultez donc l'[API de Dropdown](/docs/components/dropdown#api-reference) à leur\nsujet."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "ac15329812b6": {
+      "source": "## Groups, disabled items and long lists {#groups-disabled-items-and-long-lists}",
+      "translation": "## Groupes, éléments désactivés et longues listes {#groups-disabled-items-and-long-lists}"
+    },
+    "749bb122e8b6": {
+      "source": "Group items under a `ContextMenu.Label`, disable the ones that do not apply, and\nwrap a long list in `ContextMenu.Viewport` to bound its height.",
+      "translation": "Regroupez les éléments sous un `ContextMenu.Label`, désactivez ceux qui ne s'appliquent pas, et\nenveloppez une longue liste dans `ContextMenu.Viewport` pour en limiter la hauteur."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Tailles {#sizes}"
+    },
+    "406224f74a7d": {
+      "source": "## Keyboard opening {#keyboard-opening}",
+      "translation": "## Ouverture au clavier {#keyboard-opening}"
+    },
+    "defb4fb29a80": {
+      "source": "<kbd>Shift</kbd>+<kbd>F10</kbd> or the ContextMenu key opens the menu from any\nfocused element inside the area, beside that element, with the first item\nhighlighted. Give an area with no control of its own `tabIndex={0}` and an\n`aria-label` so keyboard users can reach it.",
+      "translation": "<kbd>Shift</kbd>+<kbd>F10</kbd> ou la touche Menu contextuel ouvre le menu depuis n'importe quel élément ayant le focus dans la zone, à côté de cet élément, avec le premier élément mis en évidence. Donnez à une zone sans contrôle propre un `tabIndex={0}` et un `aria-label` pour que les utilisateurs du clavier puissent l'atteindre."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Mode contrôlé {#controlled}"
+    },
+    "b8a50590e733": {
+      "source": "`open` / `onOpenChange` control the menu. Opening it through `open` without a\ngesture places it by the area.",
+      "translation": "`open` / `onOpenChange` contrôlent le menu. L'ouvrir via `open` sans\ngeste le positionne à côté de la zone."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Accessibilité et clavier {#accessibility--keyboard}"
+    },
+    "302bc2ac60d8": {
+      "source": "- The area gets no role: it is your content. A right-click is a convention, so\n  keep every action reachable another way too (a row's own button, a toolbar).\n- The panel is `role=\"menu\"`. There is no trigger to label it, so name it with\n  `aria-label` on `ContextMenu.Content`.\n- Opening with the pointer focuses the panel without highlighting an item; the\n  first arrow key highlights one. Closing returns focus to the element that had\n  it before the menu opened.\n- A touch or pen press held still for 500 ms opens the menu (iOS fires no\n  `contextmenu` event); the area sets `-webkit-touch-callout: none` so iOS shows\n  no callout of its own.\n- `disabled` on the root stops the area from opening the menu and leaves the\n  browser's own menu in place.",
+      "translation": "- La zone ne reçoit aucun rôle : c'est votre contenu. Le clic droit est une convention ;\n  gardez donc chaque action accessible par un autre moyen (un bouton propre à la ligne, une barre d'outils).\n- Le panneau est `role=\"menu\"`. Aucun déclencheur ne permet de l'étiqueter ; nommez-le donc avec\n  `aria-label` sur `ContextMenu.Content`.\n- L'ouverture au pointeur donne le focus au panneau sans mettre d'élément en surbrillance ; la\n  première touche fléchée en met un en surbrillance. La fermeture rend le focus à l'élément qui\n  l'avait avant l'ouverture du menu.\n- Un appui tactile ou au stylet maintenu immobile pendant 500 ms ouvre le menu (iOS ne déclenche aucun\n  événement `contextmenu`) ; la zone définit `-webkit-touch-callout: none` afin qu'iOS n'affiche\n  pas sa propre bulle.\n- `disabled` sur la racine empêche la zone d'ouvrir le menu et laisse\n  le menu natif du navigateur en place."
+    },
+    "1358ec6aaa9b": {
+      "source": "| Key                                           | Behavior                                                        |\n| --------------------------------------------- | --------------------------------------------------------------- |\n| <kbd>Shift</kbd>+<kbd>F10</kbd> / ContextMenu | Open from focus inside the area; highlight the first item.      |\n| <kbd>↓</kbd> / <kbd>↑</kbd>                   | Next / previous enabled item; wraps.                            |\n| <kbd>Home</kbd> / <kbd>End</kbd>              | First / last enabled item.                                      |\n| <kbd>Enter</kbd> / <kbd>Space</kbd>           | Select the highlighted item.                                    |\n| <kbd>Esc</kbd>                                | Close and return focus.                                         |\n| <kbd>Tab</kbd>                                | Kept inside a modal menu (the default); closes a non-modal one. |\n| Characters                                    | Typeahead to the matching item.                                 |",
+      "translation": "| Touche                                        | Comportement                                                                  |\n| --------------------------------------------- | ----------------------------------------------------------------------------- |\n| <kbd>Shift</kbd>+<kbd>F10</kbd> / ContextMenu | Ouvre depuis le focus dans la zone ; met en surbrillance le premier élément.  |\n| <kbd>↓</kbd> / <kbd>↑</kbd>                   | Élément activé suivant / précédent ; boucle.                                  |\n| <kbd>Home</kbd> / <kbd>End</kbd>              | Premier / dernier élément activé.                                             |\n| <kbd>Enter</kbd> / <kbd>Space</kbd>           | Sélectionne l'élément en surbrillance.                                        |\n| <kbd>Esc</kbd>                                | Ferme et rend le focus.                                                       |\n| <kbd>Tab</kbd>                                | Reste dans un menu modal (par défaut) ; ferme un menu non modal.              |\n| Caractères                                    | Saisie prédictive vers l'élément correspondant.                               |"
+    },
+    "16ca1ff1637b": {
+      "source": ":::info Consumer event handlers are composed with Spar's",
+      "translation": ":::info Les gestionnaires d'événements du consommateur sont composés avec ceux de Spar"
+    },
+    "38713f064160": {
+      "source": "An `onContextMenu`, `onPointerDown` or `onKeyDown` on `ContextMenu.Trigger` runs\n_before_ the built-in handler. Call `event.preventDefault()` in it to keep the\nmenu closed for that event — for example to let the browser's own menu through\non a text selection.",
+      "translation": "Un `onContextMenu`, `onPointerDown` ou `onKeyDown` sur `ContextMenu.Trigger` s'exécute\n_avant_ le gestionnaire intégré. Appelez `event.preventDefault()` dans celui-ci pour garder le\nmenu fermé pour cet événement — par exemple pour laisser passer le menu natif du navigateur\nsur une sélection de texte."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

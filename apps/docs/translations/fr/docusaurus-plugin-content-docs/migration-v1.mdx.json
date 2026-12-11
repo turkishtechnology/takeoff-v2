@@ -1,0 +1,141 @@
+{
+  "source": "docs/migration-v1.mdx",
+  "segments": {
+    "e0bfe95f86e4": {
+      "source": "Migrating from Takeoff UI v1",
+      "translation": "Migrer depuis Takeoff UI v1"
+    },
+    "dc25a9bd613b": {
+      "source": "Move a React application from @takeoff-ui/react v1 to @takeoff-ui/react-spar v2 incrementally.",
+      "translation": "Faites migrer progressivement une application React de @takeoff-ui/react v1 vers @takeoff-ui/react-spar v2."
+    },
+    "457872dba29a": {
+      "source": "Migrating from v1",
+      "translation": "Migrer depuis la v1"
+    },
+    "209e1ebac45f": {
+      "source": "# Migrating from Takeoff UI v1 {#migrating-from-takeoff-ui-v1}",
+      "translation": "# Migrer depuis Takeoff UI v1 {#migrating-from-takeoff-ui-v1}"
+    },
+    "4578e1439400": {
+      "source": "`@takeoff-ui/react-spar` is not a drop-in replacement for v1. v1 uses\nStencil-backed `Tk*` components and `CustomEvent` values; v2 uses React 19\ncomponents, compound children, and direct-value callbacks. Migrate one screen at\na time and keep the two packages installed together until the remaining v1 usage\nis intentional.",
+      "translation": "`@takeoff-ui/react-spar` ne remplace pas la v1 tel quel. La v1 utilise des\ncomposants `Tk*` reposant sur Stencil et des valeurs `CustomEvent` ; la v2 utilise des composants React 19,\ndes enfants composés et des callbacks à valeur directe. Migrez un écran\nà la fois et gardez les deux paquets installés ensemble jusqu'à ce que l'usage restant de la v1\nsoit intentionnel."
+    },
+    "5923cca16dd2": {
+      "source": "For the product overview, component catalog, and current Takeoff UI resources,\nvisit [takeoffui.com](https://www.takeoffui.com/).",
+      "translation": "Pour la présentation du produit, le catalogue de composants et les ressources Takeoff UI actuelles,\nrendez-vous sur [takeoffui.com](https://www.takeoffui.com/)."
+    },
+    "436650c96764": {
+      "source": "## React 19 required {#react-19-required}",
+      "translation": "## React 19 requis {#react-19-required}"
+    },
+    "3e645565d123": {
+      "source": "`@takeoff-ui/react-spar` throws at runtime on React 18. Upgrade `react` and\n`react-dom` before migrating the first component.",
+      "translation": "`@takeoff-ui/react-spar` lève une erreur à l'exécution sous React 18. Mettez à jour `react` et\n`react-dom` avant de migrer le premier composant."
+    },
+    "a4e6412c7747": {
+      "source": "## The migration skill ships in the package {#the-migration-skill-ships-in-the-package}",
+      "translation": "## Le skill de migration est fourni dans le paquet {#the-migration-skill-ships-in-the-package}"
+    },
+    "313493ff8687": {
+      "source": "`@takeoff-ui/react-spar` 0.5.0 and newer ship the migration skill inside the\npackage, so there is nothing to clone and no script to install:",
+      "translation": "À partir de la version 0.5.0, `@takeoff-ui/react-spar` inclut le skill de migration dans le\npaquet ; il n'y a donc rien à cloner ni aucun script à installer :"
+    },
+    "bca29a94a69d": {
+      "source": "`SKILL.md` is the entry point; `references/` holds the inventory commands, the\nv1-to-v2 component map, the prop and event translation, the one-time setup, the\nrecurring patterns, and the known coverage gaps.",
+      "translation": "`SKILL.md` est le point d'entrée ; `references/` contient les commandes d'inventaire, la\ncorrespondance des composants de la v1 vers la v2, la traduction des props et des événements, la configuration initiale, les\nmodèles récurrents et les lacunes de couverture connues."
+    },
+    "36d9fcc4e06a": {
+      "source": "This migration is AI-assisted: the assistant takes the inventory, applies the\none-time package, provider, and CSS setup, migrates screens, and runs the\nvalidation. You review each diff and make the product decisions. The\ncomponent-specific v2 skills remain the API authority for props, slots, and\naccessibility.",
+      "translation": "Cette migration est assistée par IA : l'assistant dresse l'inventaire, applique la\nconfiguration initiale des paquets, du provider et du CSS, migre les écrans et exécute la\nvalidation. Vous relisez chaque diff et prenez les décisions produit. Les\nskills v2 propres à chaque composant restent la référence de l'API pour les props, les emplacements et\nl'accessibilité."
+    },
+    "da5e58a3ac20": {
+      "source": "## AI-assisted migration {#ai-assisted-migration}",
+      "translation": "## Migration assistée par IA {#ai-assisted-migration}"
+    },
+    "fabe23d17810": {
+      "source": "### 1. Point the assistant at the skill {#1-point-the-assistant-at-the-skill}",
+      "translation": "### 1. Indiquer le skill à l'assistant {#1-point-the-assistant-at-the-skill}"
+    },
+    "1be6d5b70888": {
+      "source": "Open the consumer repository in Chat or Agent mode. Either give the assistant\nthe skill path directly, or copy it next to the guidance it already loads:",
+      "translation": "Ouvrez le dépôt consommateur en mode Chat ou Agent. Donnez directement à l'assistant\nle chemin du skill, ou copiez-le à côté des instructions qu'il charge déjà :"
+    },
+    "8c1cba55d81d": {
+      "source": "### 2. Inventory and prepare {#2-inventory-and-prepare}",
+      "translation": "### 2. Inventorier et préparer {#2-inventory-and-prepare}"
+    },
+    "bdc2021283ce": {
+      "source": "Send the request below. The assistant should run the inventory commands from\n`references/inventory.md`, read the results, install v2 beside v1, and apply the\nprovider and token CSS setup when it is missing.",
+      "translation": "Envoyez la requête ci-dessous. L'assistant doit exécuter les commandes d'inventaire de\n`references/inventory.md`, lire les résultats, installer la v2 à côté de la v1, et appliquer la\nconfiguration CSS du provider et des tokens si elle est absente."
+    },
+    "ef64b6fd6082": {
+      "source": "The inventory is a set of `rg` searches you can also run yourself:",
+      "translation": "L'inventaire est un ensemble de recherches `rg` que vous pouvez aussi exécuter vous-même :"
+    },
+    "1554ae59f86c": {
+      "source": "They report, in order: the React version actually installed, every v1 import,\nthe `Tk*` components ranked by blast radius, the `onTk*` handlers to translate,\nand any raw `<tk-*>` custom elements. `rg` honours `.gitignore`, so\n`node_modules` and build output stay out of the counts. A React major below 19\nis a blocker — `@takeoff-ui/react-spar` throws at runtime on React 18.",
+      "translation": "Elles indiquent, dans l'ordre : la version de React réellement installée, chaque import de la v1,\nles composants `Tk*` classés par étendue d'impact, les gestionnaires `onTk*` à traduire,\net tout élément personnalisé `<tk-*>` brut. `rg` respecte `.gitignore` ; ainsi,\n`node_modules` et les fichiers de build sont exclus des décomptes. Une version majeure de React inférieure à 19\nest bloquante — `@takeoff-ui/react-spar` lève une erreur à l'exécution sous React 18."
+    },
+    "720f06cf8600": {
+      "source": "### 3. Migrate screens and validate {#3-migrate-screens-and-validate}",
+      "translation": "### 3. Migrer les écrans et valider {#3-migrate-screens-and-validate}"
+    },
+    "1c5cae64af5f": {
+      "source": "Continue in the same Agent session with a bounded route or screen:",
+      "translation": "Poursuivez dans la même session Agent avec une route ou un écran délimité :"
+    },
+    "9d4927b84268": {
+      "source": "The order of leaf controls and compound parents is an internal implementation\nchoice for the assistant, not a separate manual setup step.",
+      "translation": "L'ordre des contrôles feuilles et des parents composés est un choix d'implémentation interne\nlaissé à l'assistant, et non une étape de configuration manuelle distincte."
+    },
+    "dd10989d5107": {
+      "source": "Keep `@takeoff-ui/react`, `@takeoff-ui/core`, and `@takeoff-ui/tailwind`\ninstalled while screens still use them, and do not remove the v1 packages until\nthe remaining usage and gaps have been reviewed.",
+      "translation": "Gardez `@takeoff-ui/react`, `@takeoff-ui/core` et `@takeoff-ui/tailwind`\ninstallés tant que des écrans les utilisent encore, et ne supprimez pas les paquets v1 avant\nd'avoir examiné l'usage restant et les lacunes."
+    },
+    "0ea7e06a67f2": {
+      "source": "## Decide coverage gaps {#decide-coverage-gaps}",
+      "translation": "## Statuer sur les lacunes de couverture {#decide-coverage-gaps}"
+    },
+    "652e7617f465": {
+      "source": "The gap list below describes the current v2 release, not a permanent product\nboundary. These areas are candidates for future v2 components and will be closed\nincrementally in later releases as their React API, accessibility behavior,\ndesign-token recipes, and documentation are completed. Keep the v1\nimplementation or an app-local replacement in place for now, then revisit the\ndecision when the corresponding v2 component is shipped.",
+      "translation": "La liste des lacunes ci-dessous décrit la version v2 actuelle, et non une limite\npermanente du produit. Ces domaines sont des candidats pour de futurs composants v2 et seront comblés\nprogressivement dans les versions ultérieures, à mesure que leur API React, leur comportement d'accessibilité,\nleurs recettes de tokens de design et leur documentation seront finalisés. Conservez pour l'instant l'implémentation v1\nou un remplacement local à l'application, puis revenez sur cette\ndécision lorsque le composant v2 correspondant sera disponible."
+    },
+    "c1575cb61dd4": {
+      "source": "The following v1 components have no shipped v2 target:",
+      "translation": "Les composants v1 suivants n'ont pas encore d'équivalent v2 disponible :"
+    },
+    "717ae5c12037": {
+      "source": "`TkChart`, `TkEditor`, `TkGanttChart` and `TkOrgChart`.",
+      "translation": "`TkChart`, `TkEditor`, `TkGanttChart` et `TkOrgChart`."
+    },
+    "f8412a398647": {
+      "source": "For each usage, choose one of these explicitly:",
+      "translation": "Pour chaque usage, choisissez explicitement l'une de ces options :"
+    },
+    "0d4a471b2808": {
+      "source": "- keep the v1 component beside v2;\n- build an app-local replacement;\n- defer migration for that screen.",
+      "translation": "- conserver le composant v1 à côté de la v2 ;\n- créer un remplacement local à l'application ;\n- reporter la migration de cet écran."
+    },
+    "94e1bd661a31": {
+      "source": "`Table` includes pagination for migrated tables, but standalone `TkPagination`\nis still a gap. `TkDatepicker` is no longer a gap, but it is not a rename\neither: v2 ships no `DatePicker` component by decision, and a date field is\n`Popover` + `Calendar` composed in your own component, with the `useDatePicker`\nhook for a typable field. Core's `tk-datepicker` prop surface is not reproduced\n— `dateFormat`, `headerType`, `allowApplyButton`, `footerType`, `inline` and the\ntime-picker props have no v2 equivalent — so treat each date field as a rewrite\nand keep v1 where a screen depends on time selection. For `TkTextarea`, use the\nv2 `Input` compound component with `<Input.Field as=\"textarea\" rows={...} />`;\nthe `Input` skill is authoritative for the supported props and accessibility\nbehavior. `TkToggleButtonGroup` maps to `ToggleButtonGroup`; a lone\n`TkToggleButton` is a `Button` with `pressed` / `onPressedChange` (or\n`defaultPressed`).",
+      "translation": "`Table` inclut la pagination pour les tableaux migrés, mais `TkPagination` autonome\nreste une lacune. `TkDatepicker` n'est plus une lacune, mais ce n'est pas non plus un simple\nrenommage : la v2 ne fournit délibérément aucun composant `DatePicker`, et un champ de date se compose\nde `Popover` + `Calendar` dans votre propre composant, avec le hook `useDatePicker`\npour un champ saisissable. La surface de props de `tk-datepicker` de Core n'est pas reproduite\n— `dateFormat`, `headerType`, `allowApplyButton`, `footerType`, `inline` et les\nprops du sélecteur d'heure n'ont pas d'équivalent v2 — traitez donc chaque champ de date comme une réécriture\net conservez la v1 lorsqu'un écran dépend de la sélection de l'heure. Pour `TkTextarea`, utilisez le\ncomposant composé `Input` de la v2 avec `<Input.Field as=\"textarea\" rows={...} />` ;\nle skill `Input` fait foi pour les props prises en charge et le comportement\nd'accessibilité. `TkToggleButtonGroup` correspond à `ToggleButtonGroup` ; un\n`TkToggleButton` isolé est un `Button` avec `pressed` / `onPressedChange` (ou\n`defaultPressed`)."
+    },
+    "e4ca3eae65c2": {
+      "source": "When a gap closes, the migration map and the component's own v2 skill become the\nsource of truth. The inventory commands keep identifying any remaining gap usage\nso teams can migrate without a breaking package-wide switch.",
+      "translation": "Lorsqu'une lacune est comblée, la table de migration et le skill v2 propre au composant deviennent la\nsource de vérité. Les commandes d'inventaire continuent d'identifier tout usage restant d'une lacune,\nafin que les équipes puissent migrer sans bascule cassante à l'échelle du paquet."
+    },
+    "c2c281bc46c1": {
+      "source": "## Verify and remove v1 {#verify-and-remove-v1}",
+      "translation": "## Vérifier et supprimer la v1 {#verify-and-remove-v1}"
+    },
+    "94aa80f5b041": {
+      "source": "After each screen, run the consumer's typecheck and focused tests. Exercise\nkeyboard behavior, controlled values, validation, overlays, and light/dark mode.\nThen rerun the inventory, plus the styling checks:",
+      "translation": "Après chaque écran, exécutez la vérification de types et les tests ciblés du consommateur. Testez\nle comportement au clavier, les valeurs contrôlées, la validation, les overlays et le mode clair/sombre.\nRelancez ensuite l'inventaire, ainsi que les vérifications de style :"
+    },
+    "a4db4f275ecb": {
+      "source": "Remove `@takeoff-ui/react`, `@takeoff-ui/core`, and `@takeoff-ui/tailwind` only\nwhen React is 19 or newer and the searches report no remaining v1 imports, `Tk*`\nJSX, raw `tk-*` elements, or v1 styling dependencies outside the gap allowlist.\n`--tk-*` custom properties are v2 token names, not v1 leftovers — v1's own\ntokens are unprefixed, which is why the stylesheet import is the reliable\nsignal. The full criteria live in `references/inventory.md` inside the skill.",
+      "translation": "Supprimez `@takeoff-ui/react`, `@takeoff-ui/core` et `@takeoff-ui/tailwind` uniquement\nlorsque React est en version 19 ou ultérieure et que les recherches ne signalent plus aucun import v1, JSX `Tk*`,\nélément `tk-*` brut ni dépendance de style v1 en dehors de la liste d'exceptions des lacunes.\nLes propriétés personnalisées `--tk-*` sont des noms de tokens v2, pas des restes de la v1 — les\ntokens propres à la v1 n'ont pas de préfixe, c'est pourquoi l'import de la feuille de style est le signal\nfiable. Les critères complets se trouvent dans `references/inventory.md`, au sein du skill."
+    }
+  }
+}

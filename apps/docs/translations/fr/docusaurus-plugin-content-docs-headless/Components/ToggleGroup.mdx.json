@@ -1,0 +1,125 @@
+{
+  "source": "headless/Components/ToggleGroup.mdx",
+  "segments": {
+    "f612a84958d1": {
+      "source": "ToggleGroup",
+      "translation": "ToggleGroup"
+    },
+    "5a2e46f053c0": {
+      "source": "Headless toggle-button group with single or multiple selection, a roving tab stop and arrow-key navigation.",
+      "translation": "Groupe de boutons bascules headless avec sélection unique ou multiple, un arrêt de tabulation mobile et la navigation aux touches fléchées."
+    },
+    "424ac046e17f": {
+      "source": "# ToggleGroup {#togglegroup}",
+      "translation": "# ToggleGroup {#togglegroup}"
+    },
+    "0d4da67db46e": {
+      "source": "A headless group of toggle buttons. In single mode one item is pressed at a\ntime; with `multiple` any number can be. The group is one tab stop and the arrow\nkeys move focus between its items. Each item is a Spar [`Button`](./Button.mdx)\ntoggle, so `aria-pressed`, `data-pressed` and Space/Enter activation are the\nButton's.",
+      "translation": "Un groupe headless de boutons bascules. En mode unique, un seul élément est enfoncé à la\nfois ; avec `multiple`, autant que l'on veut. Le groupe constitue un seul arrêt de tabulation et les touches\nfléchées déplacent le focus entre ses éléments. Chaque élément est un [`Button`](./Button.mdx) Spar\nen mode bascule ; `aria-pressed`, `data-pressed` et l'activation par Space/Enter sont donc ceux du\nButton."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "f814763eebd3": {
+      "source": "- ✅ Single (`string`) or `multiple` (`string[]`) selection, controlled or\n  uncontrolled\n- ✅ Single mode releases the pressed item on a second press (reports `''`);\n  `deselectable={false}` keeps one pressed\n- ✅ Roving tabindex: one tab stop — the focused item, else the first pressed\n  enabled item, else the first enabled item\n- ✅ Arrow keys along `orientation`, Home / End, wrapping, disabled items\n  skipped; moving focus never changes the value\n- ✅ `role=\"group\"` with `aria-pressed` items (WAI-ARIA toggle buttons)\n- ✅ Polymorphic root and items via `as`",
+      "translation": "- ✅ Sélection unique (`string`) ou `multiple` (`string[]`), contrôlée ou\n  non contrôlée\n- ✅ En mode unique, un second appui relâche l'élément enfoncé (signale `''`) ;\n  `deselectable={false}` en garde un enfoncé\n- ✅ Tabindex mobile : un seul arrêt de tabulation — l'élément ayant le focus, sinon le premier élément\n  activé enfoncé, sinon le premier élément activé\n- ✅ Touches fléchées selon `orientation`, Home / End, bouclage, éléments désactivés\n  ignorés ; déplacer le focus ne change jamais la valeur\n- ✅ `role=\"group\"` avec des éléments `aria-pressed` (boutons bascules WAI-ARIA)\n- ✅ Racine et éléments polymorphes via `as`"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "1471985498a3": {
+      "source": "`ToggleGroup` and `ToggleGroup.Root` are the same component; `ToggleGroupItem`\nis also exported on its own.",
+      "translation": "`ToggleGroup` et `ToggleGroup.Root` sont le même composant ; `ToggleGroupItem`\nest également exporté séparément."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Exemples de code {#code-examples}"
+    },
+    "382210e16cfb": {
+      "source": "### Multiple selection {#multiple-selection}",
+      "translation": "### Sélection multiple {#multiple-selection}"
+    },
+    "a247078f3661": {
+      "source": "### Controlled, one item always pressed {#controlled-one-item-always-pressed}",
+      "translation": "### Contrôlé, un élément toujours enfoncé {#controlled-one-item-always-pressed}"
+    },
+    "32656bac5be1": {
+      "source": "### Vertical {#vertical}",
+      "translation": "### Vertical {#vertical}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "a9c9ed7d5ca7": {
+      "source": "### ToggleGroup / ToggleGroup.Root {#togglegroup--togglegrouproot}",
+      "translation": "### ToggleGroup / ToggleGroup.Root {#togglegroup--togglegrouproot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Props {#props}"
+    },
+    "53eb203b25b0": {
+      "source": "| Name            | Type                                                | Default        | Description                                                               |\n| --------------- | --------------------------------------------------- | -------------- | ------------------------------------------------------------------------- |\n| `multiple?`     | `boolean`                                           | `false`        | Any number of items can be pressed                                        |\n| `value?`        | `string \\| string[]`                                | `undefined`    | Controlled pressed value(s)                                               |\n| `defaultValue?` | `string \\| string[]`                                | `undefined`    | Initial pressed value(s) for uncontrolled usage                           |\n| `deselectable?` | `boolean`                                           | `true`         | Single mode: a second press releases the item. Ignored with `multiple`    |\n| `disabled?`     | `boolean`                                           | `false`        | Disables every item                                                       |\n| `orientation?`  | `'horizontal' \\| 'vertical'`                        | `'horizontal'` | Arrow-key axis: Left/Right or Up/Down                                     |\n| `as?`           | `React.ElementType`                                 | `'div'`        | Element type to render                                                    |\n| `...props`      | `ComponentPropsWithRef<'div'>` + `as` element props | —              | Forwards supported HTML attributes/events to the root (name it with ARIA) |",
+      "translation": "| Nom             | Type                                                | Défaut         | Description                                                                              |\n| --------------- | --------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------- |\n| `multiple?`     | `boolean`                                           | `false`        | Un nombre quelconque d'éléments peut être enfoncé                                        |\n| `value?`        | `string \\| string[]`                                | `undefined`    | Valeur(s) enfoncée(s) contrôlée(s)                                                       |\n| `defaultValue?` | `string \\| string[]`                                | `undefined`    | Valeur(s) enfoncée(s) initiale(s) en mode non contrôlé                                   |\n| `deselectable?` | `boolean`                                           | `true`         | Mode unique : un second appui relâche l'élément. Ignoré avec `multiple`                  |\n| `disabled?`     | `boolean`                                           | `false`        | Désactive tous les éléments                                                              |\n| `orientation?`  | `'horizontal' \\| 'vertical'`                        | `'horizontal'` | Axe des touches fléchées : Left/Right ou Up/Down                                         |\n| `as?`           | `React.ElementType`                                 | `'div'`        | Type d'élément à rendre                                                                  |\n| `...props`      | `ComponentPropsWithRef<'div'>` + `as` element props | —              | Transmet les attributs/événements HTML pris en charge à la racine (nommez-la avec ARIA)  |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Événements {#events}"
+    },
+    "6a5fe91eb76c": {
+      "source": "| Name             | Parameters                                   | Description                    | When Triggered                                                         |\n| ---------------- | -------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------- |\n| `onValueChange?` | `value: string \\| string[]`                  | Reports the next pressed value | An item is pressed or released; `string` in single mode, else an array |\n| `onKeyDown?`     | `event: React.KeyboardEvent<HTMLDivElement>` | Custom key handler (composed)  | Runs first; `preventDefault()` vetoes the built-in navigation          |",
+      "translation": "| Nom              | Paramètres                                   | Description                                   | Déclenchement                                                                         |\n| ---------------- | -------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------- |\n| `onValueChange?` | `value: string \\| string[]`                  | Signale la prochaine valeur enfoncée          | Un élément est enfoncé ou relâché ; `string` en mode unique, sinon un tableau         |\n| `onKeyDown?`     | `event: React.KeyboardEvent<HTMLDivElement>` | Gestionnaire de touches personnalisé (composé) | S'exécute en premier ; `preventDefault()` bloque la navigation intégrée              |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### Attributs HTML {#html-attributes}"
+    },
+    "5b119d6af9ea": {
+      "source": "| Attribute          | Value                    | Purpose                     |\n| ------------------ | ------------------------ | --------------------------- |\n| `role`             | `group`                  | Groups the toggle buttons   |\n| `data-orientation` | `horizontal \\| vertical` | Exposes the navigation axis |\n| `data-multiple`    | present when `multiple`  | Marks multiple selection    |\n| `data-disabled`    | present when `disabled`  | Marks a disabled group      |",
+      "translation": "| Attribut           | Valeur                       | Rôle                                   |\n| ------------------ | ---------------------------- | -------------------------------------- |\n| `role`             | `group`                      | Regroupe les boutons bascules          |\n| `data-orientation` | `horizontal \\| vertical`     | Expose l'axe de navigation             |\n| `data-multiple`    | présent avec `multiple`      | Signale la sélection multiple          |\n| `data-disabled`    | présent avec `disabled`      | Signale un groupe désactivé            |"
+    },
+    "b30858dee491": {
+      "source": "### ToggleGroup.Item {#togglegroupitem}",
+      "translation": "### ToggleGroup.Item {#togglegroupitem}"
+    },
+    "455f8babf068": {
+      "source": "Accepts every [`Button`](./Button.mdx) prop except `isPressed`, `defaultPressed`\nand `onPressedChange`, which the group owns.",
+      "translation": "Accepte toutes les props de [`Button`](./Button.mdx), sauf `isPressed`, `defaultPressed`\net `onPressedChange`, qui sont gérées par le groupe."
+    },
+    "e3a0acf442bd": {
+      "source": "#### Props {#props-1}",
+      "translation": "#### Props {#props-1}"
+    },
+    "590db072d210": {
+      "source": "| Name        | Type                | Default    | Description                              |\n| ----------- | ------------------- | ---------- | ---------------------------------------- |\n| `value`     | `string`            | —          | Value this item contributes when pressed |\n| `disabled?` | `boolean`           | `false`    | Disables the item; navigation skips it   |\n| `as?`       | `React.ElementType` | `'button'` | Element type to render                   |",
+      "translation": "| Nom         | Type                | Défaut     | Description                                              |\n| ----------- | ------------------- | ---------- | -------------------------------------------------------- |\n| `value`     | `string`            | —          | Valeur apportée par cet élément lorsqu'il est enfoncé    |\n| `disabled?` | `boolean`           | `false`    | Désactive l'élément ; la navigation l'ignore             |\n| `as?`       | `React.ElementType` | `'button'` | Type d'élément à rendre                                  |"
+    },
+    "bf1ebe3e4545": {
+      "source": "#### HTML Attributes {#html-attributes-1}",
+      "translation": "#### Attributs HTML {#html-attributes-1}"
+    },
+    "c21d4df9859e": {
+      "source": "| Attribute      | Value                          | Purpose                     |\n| -------------- | ------------------------------ | --------------------------- |\n| `aria-pressed` | `true \\| false`                | Pressed state (Spar Button) |\n| `data-pressed` | present when pressed           | Styling hook (Spar Button)  |\n| `data-value`   | the item `value`               | Identifies the item         |\n| `tabindex`     | `0` on the tab stop, else `-1` | Roving tabindex             |",
+      "translation": "| Attribut       | Valeur                                   | Rôle                                       |\n| -------------- | ---------------------------------------- | ------------------------------------------ |\n| `aria-pressed` | `true \\| false`                          | État enfoncé (Button Spar)                 |\n| `data-pressed` | présent lorsqu'il est enfoncé            | Point d'accroche de style (Button Spar)    |\n| `data-value`   | la `value` de l'élément                  | Identifie l'élément                        |\n| `tabindex`     | `0` sur l'arrêt de tabulation, sinon `-1` | Tabindex mobile                           |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "dfac159238fc": {
+      "source": "| Key               | Action                                                |\n| ----------------- | ----------------------------------------------------- |\n| `Tab`             | Moves focus into the group (one stop), then out of it |\n| `ArrowRight/Left` | Next / previous item when horizontal; wraps           |\n| `ArrowDown/Up`    | Next / previous item when vertical; wraps             |\n| `Home` / `End`    | First / last enabled item                             |\n| `Space` / `Enter` | Presses or releases the focused item                  |",
+      "translation": "| Touche            | Action                                                                   |\n| ----------------- | ------------------------------------------------------------------------ |\n| `Tab`             | Place le focus dans le groupe (un seul arrêt), puis le fait sortir       |\n| `ArrowRight/Left` | Élément suivant / précédent en horizontal ; boucle                       |\n| `ArrowDown/Up`    | Élément suivant / précédent en vertical ; boucle                         |\n| `Home` / `End`    | Premier / dernier élément activé                                         |\n| `Space` / `Enter` | Enfonce ou relâche l'élément ayant le focus                              |"
+    }
+  }
+}

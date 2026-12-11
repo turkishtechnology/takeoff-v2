@@ -1,0 +1,85 @@
+{
+  "source": "docs/components/description.mdx",
+  "segments": {
+    "55f8ebc805e6": {
+      "source": "Description",
+      "translation": "Description"
+    },
+    "07f86dac28a1": {
+      "source": "A read-only list of label/value pairs for detail pages. Supports aligned and unaligned values, one to four columns, stacked items and leading icons.",
+      "translation": "قائمة للقراءة فقط من أزواج التسمية/القيمة لصفحات التفاصيل. تدعم القيم المحاذاة وغير المحاذاة، ومن عمود واحد إلى أربعة أعمدة، والعناصر المكدّسة، والأيقونات البادئة."
+    },
+    "b62fd3d4a09e": {
+      "source": "# Description {#description}",
+      "translation": "# Description {#description}"
+    },
+    "a345a9af6f1e": {
+      "source": "`Description` lists label/value pairs on detail pages — booking details, contact\ninformation, flight data. It is a standalone component (no upstream Spar\nprimitive) that renders a semantic description list — a `<dl>` with one `<div>`\nper pair holding a `<dt>` and its `<dd>` — and lays everything out in CSS: there\nis no state or keyboard handling.",
+      "translation": "يعرض `Description` أزواج التسمية/القيمة في صفحات التفاصيل — تفاصيل الحجز، ومعلومات الاتصال، وبيانات الرحلات. وهو مكوّن مستقل (دون عنصر أساسي مقابل في Spar) يعرض قائمة وصف دلالية — عنصر `<dl>` يتضمن عنصر `<div>` لكل زوج يحتوي على `<dt>` و`<dd>` الخاص به — ويرتّب كل شيء عبر CSS: فلا توجد حالة ولا معالجة للوحة المفاتيح."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "02abbb6af3ec": {
+      "source": "To render from data, map an array to `Description.Item`s. A heading or actions\nabove the list are page content: put them next to it, and point the list at the\nheading with `aria-labelledby` when it helps.",
+      "translation": "لعرض البيانات، حوّل مصفوفة إلى عناصر `Description.Item`. أما العنوان أو الإجراءات فوق القائمة فهي من محتوى الصفحة: ضعها بجوارها، واربط القائمة بالعنوان عبر `aria-labelledby` عندما يكون ذلك مفيدًا."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## النوع {#type}"
+    },
+    "93d820a092ae": {
+      "source": "`unaligned` (the default) puts every value right after its label. `aligned`\ngives the labels of a column one shared width, so the values start on one line.",
+      "translation": "يضع `unaligned` (القيمة الافتراضية) كل قيمة مباشرةً بعد تسميتها. أما `aligned` فيمنح تسميات العمود الواحد عرضًا مشتركًا، بحيث تبدأ القيم على خط واحد."
+    },
+    "4b0b0c0b3beb": {
+      "source": "## Columns {#columns}",
+      "translation": "## الأعمدة {#columns}"
+    },
+    "35ac3a5e0275": {
+      "source": "`columns` (1 to 4) flows the items into a grid, row by row, that fills the\navailable width. Once the list is narrower than 32rem every item takes the whole\nrow, so a four-column list still reads on a phone or in a narrow card.",
+      "translation": "يوزّع `columns` (من 1 إلى 4) العناصر في شبكة، صفًا بعد صف، تملأ العرض المتاح. وعندما يصبح عرض القائمة أقل من 32rem يشغل كل عنصر الصف بأكمله، بحيث تظل القائمة ذات الأعمدة الأربعة مقروءة على الهاتف أو في بطاقة ضيقة."
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## الاتجاه {#orientation}"
+    },
+    "076bfc81f8e7": {
+      "source": "`orientation=\"vertical\"` stacks each value under its label, which suits long\nvalues such as addresses. Set it on the root for every item, or on a single\n`Description.Item`.",
+      "translation": "يكدّس `orientation=\"vertical\"` كل قيمة أسفل تسميتها، وهو ما يناسب القيم الطويلة مثل العناوين. عيّنه على العنصر الجذري لتطبيقه على جميع العناصر، أو على `Description.Item` واحد."
+    },
+    "46bedc20fbd0": {
+      "source": "## Icon {#icon}",
+      "translation": "## الأيقونة {#icon}"
+    },
+    "d887a7ba16ad": {
+      "source": "Pass `icon` to a label to show a leading icon. It is decorative and hidden from\nassistive technology; in a vertical item the value lines up with the label text.",
+      "translation": "مرّر `icon` إلى التسمية لعرض أيقونة بادئة. وهي زخرفية ومخفية عن التقنيات المساعدة؛ وفي العنصر العمودي تتحاذى القيمة مع نص التسمية."
+    },
+    "8ceb58a40ff2": {
+      "source": "## Custom content {#custom-content}",
+      "translation": "## محتوى مخصص {#custom-content}"
+    },
+    "57176d14eea8": {
+      "source": "A value renders any children — a link, a badge, or a copy button. `separator`\nchanges the text after each label; an empty string removes it.",
+      "translation": "تعرض القيمة أي عناصر أبناء — رابطًا أو شارة أو زر نسخ. يغيّر `separator` النص الذي يلي كل تسمية؛ والسلسلة الفارغة تزيله."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "e5bfcf96eb17": {
+      "source": "- The list is a native `<dl>`: assistive technology announces each `<dt>` with\n  its `<dd>`, so the visible colon and the icon are `aria-hidden`.\n- Give the list a name with `aria-label` or `aria-labelledby` when the page has\n  more than one.\n- Put the meaning in the label text, not in the icon alone.",
+      "translation": "- القائمة عنصر `<dl>` أصلي: تُعلن التقنيات المساعدة كل `<dt>` مع `<dd>` الخاص به، لذا فإن النقطتين المرئيتين والأيقونة تحمل `aria-hidden`.\n- امنح القائمة اسمًا عبر `aria-label` أو `aria-labelledby` عندما تحتوي الصفحة على أكثر من قائمة.\n- ضع المعنى في نص التسمية، لا في الأيقونة وحدها."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

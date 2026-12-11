@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/anchor.mdx",
+  "segments": {
+    "8f8c77e7404c": {
+      "source": "Anchor",
+      "translation": "Anchor"
+    },
+    "e01e84162bd0": {
+      "source": "In-page navigation that follows the scroll position. Highlights the section in view, scrolls smoothly to a section on press and supports nested links, sizes and both sides.",
+      "translation": "Navigation interne à la page qui suit la position de défilement. Met en évidence la section visible, fait défiler en douceur jusqu'à une section lors d'un appui et prend en charge les liens imbriqués, les tailles et les deux côtés."
+    },
+    "f65c72afa60e": {
+      "source": "# Anchor {#anchor}",
+      "translation": "# Anchor {#anchor}"
+    },
+    "4ffc6c8c78de": {
+      "source": "`Anchor` is an in-page table of contents. It renders a `<nav>` landmark with a\nlist of links to sections of the page and follows the scroll position (scroll\nspy): the link of the section in view is highlighted and carries\n`aria-current=\"location\"`. Pressing a link scrolls its section smoothly into\nplace, moves focus to it and writes the hash into the URL.",
+      "translation": "`Anchor` est une table des matières interne à la page. Il rend un point de repère `<nav>` contenant une\nliste de liens vers les sections de la page et suit la position de défilement (scroll\nspy) : le lien de la section visible est mis en évidence et porte\n`aria-current=\"location\"`. Un appui sur un lien fait défiler sa section en douceur jusqu'à\nsa place, y déplace le focus et inscrit le hash dans l'URL."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "5e106c633345": {
+      "source": "Each `Anchor.Link` points at a section with a fragment `href` (`#install`); the\nsection is the element with that `id`. The landmark is named \"On this page\" by\ndefault; pass `aria-label` to change it.",
+      "translation": "Chaque `Anchor.Link` pointe vers une section avec un `href` de fragment (`#install`) ; la\nsection est l'élément portant cet `id`. Le point de repère est nommé « On this page » par\ndéfaut ; passez `aria-label` pour le modifier."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "08e0b5882f42": {
+      "source": "When the sections scroll inside an element rather than the page, pass\n`getContainer` returning that element. Keep the function stable (`useCallback`)\nso the anchor does not re-subscribe on every render.",
+      "translation": "Lorsque les sections défilent à l'intérieur d'un élément plutôt que de la page, passez\n`getContainer` qui renvoie cet élément. Gardez la fonction stable (`useCallback`)\npour que l'ancre ne se réabonne pas à chaque rendu."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Tailles {#sizes}"
+    },
+    "8b086e3ba860": {
+      "source": "`size` sets the padding and the type scale: `large` (16px text), `base` (14px,\nthe default) and `small` (12px). Links in a group are one step smaller.",
+      "translation": "`size` définit les marges internes et l'échelle typographique : `large` (texte de 16px), `base` (14px,\nla valeur par défaut) et `small` (12px). Les liens d'un groupe sont d'un cran plus petits."
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Placement {#placement}"
+    },
+    "2d8bc16e7d00": {
+      "source": "`placement=\"end\"` moves the track and the indicator after the links and aligns\nthe links to that side, for a table of contents on the right of the content.",
+      "translation": "`placement=\"end\"` place la piste et l'indicateur après les liens et aligne\nles liens de ce côté, pour une table des matières à droite du contenu."
+    },
+    "6069d47cbb6b": {
+      "source": "## Nested links {#nested-links}",
+      "translation": "## Liens imbriqués {#nested-links}"
+    },
+    "bc69d1408b80": {
+      "source": "Put the links of sub-sections in an `Anchor.Group` right after the link of their\nparent section. Groups are indented, use the smaller nested type scale, and can\nnest further. The indicator of a nested link still sits on the root track.",
+      "translation": "Placez les liens des sous-sections dans un `Anchor.Group` juste après le lien de leur\nsection parente. Les groupes sont indentés, utilisent l'échelle typographique imbriquée plus petite et peuvent\nêtre imbriqués davantage. L'indicateur d'un lien imbriqué reste sur la piste racine."
+    },
+    "d71dc3b6b992": {
+      "source": "## Content and disabled links {#content-and-disabled-links}",
+      "translation": "## Contenu et liens désactivés {#content-and-disabled-links}"
+    },
+    "25c98c1c1419": {
+      "source": "`startContent` and `endContent` place an icon or a count beside the label. They\nare hidden from assistive technology, so put anything they mean into the label.\nA `disabled` link keeps its place but cannot be focused or pressed.",
+      "translation": "`startContent` et `endContent` placent une icône ou un compteur à côté du libellé. Ils\nsont masqués pour les technologies d'assistance : intégrez donc au libellé tout ce qu'ils signifient.\nUn lien `disabled` conserve sa place mais ne peut ni recevoir le focus ni être activé."
+    },
+    "863ba2c17661": {
+      "source": "## Scroll behavior {#scroll-behavior}",
+      "translation": "## Comportement de défilement {#scroll-behavior}"
+    },
+    "86448ff56335": {
+      "source": "- **Activation line.** A section becomes current once its top reaches `offset`\n  px below the top of the container (plus a `bounds` tolerance, 5px by default).\n  Set `offset` to the height of a sticky header; a link press scrolls its\n  section to the same line.\n- **End of the page.** When the container cannot scroll further, the last\n  section on screen becomes current even if it never reaches the line.\n- **Link press.** The pressed section stays current until the scroll settles, so\n  the highlight does not run through the sections in between. Scrolling is\n  instant when the user prefers reduced motion, or with `scrollBehavior=\"auto\"`.\n- **History.** `hashMode` decides how the hash is written: `push` (the default,\n  Back returns to the previous section), `replace` or `none`.\n- **Controlled.** `value` decides which link is current; the spy keeps reporting\n  through `onValueChange`, so storing the reported value gives the default\n  behavior and ignoring it pins a link. `''` means no section is current.",
+      "translation": "- **Ligne d'activation.** Une section devient courante dès que son bord supérieur atteint `offset` px sous le haut du conteneur (plus une tolérance `bounds`, de 5px par défaut). Réglez `offset` sur la hauteur d'un en-tête fixe ; un appui sur un lien fait défiler sa section jusqu'à cette même ligne.\n- **Fin de la page.** Lorsque le conteneur ne peut plus défiler, la dernière section affichée devient courante même si elle n'atteint jamais la ligne.\n- **Appui sur un lien.** La section activée reste courante jusqu'à la fin du défilement, de sorte que la mise en évidence ne parcourt pas les sections intermédiaires. Le défilement est instantané lorsque l'utilisateur préfère réduire les animations, ou avec `scrollBehavior=\"auto\"`.\n- **Historique.** `hashMode` détermine la manière dont le hash est écrit : `push` (par défaut, Retour ramène à la section précédente), `replace` ou `none`.\n- **Contrôlé.** `value` détermine quel lien est courant ; le suivi continue de signaler via `onValueChange`, donc stocker la valeur signalée donne le comportement par défaut et l'ignorer fige un lien. `''` signifie qu'aucune section n'est courante."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "e77535ffaa7c": {
+      "source": "- The root is a `<nav>` landmark (default name \"On this page\") holding a list;\n  groups are nested lists.\n- The current link carries `aria-current=\"location\"`.\n- A link press moves focus to the section (adding `tabindex=\"-1\"` when it is not\n  focusable), so the next Tab continues from there as with a native jump.\n- Modified clicks (open in a new tab or window) keep the browser's behavior.",
+      "translation": "- La racine est un point de repère `<nav>` (nommé « On this page » par défaut) contenant une liste ; les groupes sont des listes imbriquées.\n- Le lien courant porte `aria-current=\"location\"`.\n- Un appui sur un lien déplace le focus vers la section (en ajoutant `tabindex=\"-1\"` lorsqu'elle n'est pas focalisable), de sorte que la prochaine tabulation reprend à partir de là, comme avec un saut natif.\n- Les clics avec modificateur (ouverture dans un nouvel onglet ou une nouvelle fenêtre) conservent le comportement du navigateur."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

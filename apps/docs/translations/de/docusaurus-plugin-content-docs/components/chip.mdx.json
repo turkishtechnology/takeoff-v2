@@ -1,0 +1,77 @@
+{
+  "source": "docs/components/chip.mdx",
+  "segments": {
+    "f8fd9bc39f71": {
+      "source": "Chip",
+      "translation": "Chip"
+    },
+    "716e6a3a75a9": {
+      "source": "Compact inline labels for filters, selections, and user-entered values. Supports variants, sizes, and optional remove actions.",
+      "translation": "Kompakte Inline-Labels für Filter, Auswahlen und vom Benutzer eingegebene Werte. Unterstützt Varianten, Größen und optionale Aktionen zum Entfernen."
+    },
+    "3203cf392067": {
+      "source": "# Chip {#chip}",
+      "translation": "# Chip {#chip}"
+    },
+    "02632c6bad4b": {
+      "source": "`Chip` is a compact inline label used for filters, entered values, and short\nmetadata. It can optionally expose a built-in remove action that dismisses the\nchip from the DOM.",
+      "translation": "`Chip` ist ein kompaktes Inline-Label für Filter, eingegebene Werte und kurze\nMetadaten. Optional kann es eine eingebaute Aktion zum Entfernen bereitstellen, die den\nChip aus dem DOM entfernt."
+    },
+    "b70087bfb2dd": {
+      "source": "Static chips are not keyboard-focusable. A clickable chip makes its root\nfocusable and button-like. A removable chip exposes its remove button as the tab\nstop. A chip that is both clickable and removable keeps its root as a plain\ncontainer and moves the click action onto the label, so the label and the remove\nbutton are two sibling controls in the tab sequence. Disabled chips are removed\nfrom the tab order.",
+      "translation": "Statische Chips sind nicht per Tastatur fokussierbar. Ein klickbarer Chip macht seine Wurzel\nfokussierbar und verhält sich wie ein Button. Bei einem entfernbaren Chip ist der Button zum Entfernen der\nTab-Stopp. Ein Chip, der sowohl klickbar als auch entfernbar ist, behält seine Wurzel als einfachen\nContainer und verlagert die Klickaktion auf das Label, sodass Label und Button zum Entfernen\nzwei benachbarte Steuerelemente in der Tab-Reihenfolge sind. Deaktivierte Chips werden\naus der Tab-Reihenfolge entfernt."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varianten {#variants}"
+    },
+    "ff01baf861b3": {
+      "source": "## Appearances {#appearances}",
+      "translation": "## Erscheinungsbilder {#appearances}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "a4230d027578": {
+      "source": "## Remove {#remove}",
+      "translation": "## Entfernen {#remove}"
+    },
+    "b5bfa9dc8421": {
+      "source": "The remove button is a real, labeled `<button>` in the tab sequence, so keyboard\nand assistive-tech users can reach it directly and activate it with `Enter` or\n`Space`. Its click reports through `onRemove` only — it never doubles as the\nchip's `onClick`. A chip that is also `clickable` additionally accepts\n`Backspace` or `Delete` while its click action (the label, in that layout) is\nfocused to request removal; those keys do nothing on the remove button itself.",
+      "translation": "Der Button zum Entfernen ist ein echter, beschrifteter `<button>` in der Tab-Reihenfolge, sodass Tastaturnutzer\nund Nutzer assistiver Technologien ihn direkt erreichen und mit `Enter` oder\n`Space` aktivieren können. Sein Klick wird ausschließlich über `onRemove` gemeldet – er dient nie gleichzeitig als\n`onClick` des Chips. Ein Chip, der zusätzlich `clickable` ist, akzeptiert außerdem\n`Backspace` oder `Delete`, um das Entfernen anzufordern, solange seine Klickaktion (in diesem Layout das Label)\nfokussiert ist; auf dem Button zum Entfernen selbst bewirken diese Tasten nichts."
+    },
+    "a7195dc8eb21": {
+      "source": "Use `onRemove` to sync removal with application state. By default, a removable\nchip dismisses itself after a remove action. Set `autoDismiss={false}` when the\nparent owns the chip list — otherwise the chip's internal dismissed state and\nthe parent's list become two sources of truth.",
+      "translation": "Verwenden Sie `onRemove`, um das Entfernen mit dem Anwendungszustand zu synchronisieren. Standardmäßig blendet sich ein entfernbarer\nChip nach einer Aktion zum Entfernen selbst aus. Setzen Sie `autoDismiss={false}`, wenn die\nübergeordnete Komponente die Chip-Liste verwaltet – andernfalls werden der interne Ausblendezustand des Chips und\ndie Liste der übergeordneten Komponente zu zwei Quellen der Wahrheit."
+    },
+    "008b7bd90e5d": {
+      "source": "## Clickable {#clickable}",
+      "translation": "## Klickbar {#clickable}"
+    },
+    "e2039f8f6c6d": {
+      "source": "Use `clickable` when the chip performs an action, such as selecting a filter.\nClickable chips are keyboard-focusable and trigger their `onClick` handler with\n`Enter` or `Space`. When a clickable chip is also `removable`, the label carries\nthe action (`role=\"button\"`) next to the remove button — a remove `<button>`\nnested inside a `role=\"button\"` root would be hidden from assistive tech.",
+      "translation": "Verwenden Sie `clickable`, wenn der Chip eine Aktion ausführt, etwa die Auswahl eines Filters.\nKlickbare Chips sind per Tastatur fokussierbar und lösen ihren `onClick`-Handler mit\n`Enter` oder `Space` aus. Ist ein klickbarer Chip zugleich `removable`, trägt das Label\ndie Aktion (`role=\"button\"`) neben dem Button zum Entfernen – ein in eine `role=\"button\"`-Wurzel\nverschachtelter `<button>` zum Entfernen wäre für assistive Technologien verborgen."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "367e73cc1a08": {
+      "source": "- Static chip roots are not focusable.\n- Clickable chips use a button-like root and support `Enter` and `Space`.\n- The remove button is a labeled control in the tab sequence and is activated\n  with `Enter` or `Space`.\n- Clickable removable chips place the click action on the label, beside the\n  remove button, so both controls are reachable; they also support `Delete` and\n  `Backspace` while that action is focused.\n- Disabled chips do not receive focus (an explicit `tabIndex` resolves to `-1`)\n  and do not respond to remove actions.",
+      "translation": "- Die Wurzeln statischer Chips sind nicht fokussierbar.\n- Klickbare Chips verwenden eine Button-artige Wurzel und unterstützen `Enter` und `Space`.\n- Der Button zum Entfernen ist ein beschriftetes Steuerelement in der Tab-Reihenfolge und wird\n  mit `Enter` oder `Space` aktiviert.\n- Klickbare, entfernbare Chips legen die Klickaktion auf das Label neben dem\n  Button zum Entfernen, sodass beide Steuerelemente erreichbar sind; solange diese Aktion fokussiert ist, unterstützen sie außerdem `Delete` und\n  `Backspace`.\n- Deaktivierte Chips erhalten keinen Fokus (ein explizites `tabIndex` wird zu `-1` aufgelöst)\n  und reagieren nicht auf Aktionen zum Entfernen."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

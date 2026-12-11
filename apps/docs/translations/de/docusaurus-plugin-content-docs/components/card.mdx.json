@@ -1,0 +1,41 @@
+{
+  "source": "docs/components/card.mdx",
+  "segments": {
+    "4d4ce73b1566": {
+      "source": "Card",
+      "translation": "Card"
+    },
+    "d31d97ae7594": {
+      "source": "A flexible content container for grouped information, summaries, and actions. Provides composable header, title, description, body, and footer parts.",
+      "translation": "Ein flexibler Inhaltscontainer für gruppierte Informationen, Zusammenfassungen und Aktionen. Bietet kombinierbare Teile für Header, Titel, Beschreibung, Body und Footer."
+    },
+    "cb066b5c9a70": {
+      "source": "# Card {#card}",
+      "translation": "# Card {#card}"
+    },
+    "ea9d70d92e96": {
+      "source": "`Card` groups related content and actions in a flexible surface. It is a\nTakeoff-owned wrapper with compound parts for consistent spacing, typography,\nand theming.",
+      "translation": "`Card` gruppiert zusammengehörige Inhalte und Aktionen auf einer flexiblen Fläche. Sie ist ein\nTakeoff-eigener Wrapper mit zusammengesetzten Teilen für einheitliche Abstände, Typografie\nund Theming."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "812f79b7b2c5": {
+      "source": "## Header Type {#header-type}",
+      "translation": "## Header-Typ {#header-type}"
+    },
+    "e7bbc43f58d8": {
+      "source": "## Footer Type {#footer-type}",
+      "translation": "## Footer-Typ {#footer-type}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

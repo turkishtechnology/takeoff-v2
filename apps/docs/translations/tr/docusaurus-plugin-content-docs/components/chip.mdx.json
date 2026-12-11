@@ -1,0 +1,77 @@
+{
+  "source": "docs/components/chip.mdx",
+  "segments": {
+    "f8fd9bc39f71": {
+      "source": "Chip",
+      "translation": "Chip"
+    },
+    "716e6a3a75a9": {
+      "source": "Compact inline labels for filters, selections, and user-entered values. Supports variants, sizes, and optional remove actions.",
+      "translation": "Filtreler, seçimler ve kullanıcının girdiği değerler için kompakt satır içi etiketler. Varyantları, boyutları ve isteğe bağlı kaldırma eylemlerini destekler."
+    },
+    "3203cf392067": {
+      "source": "# Chip {#chip}",
+      "translation": "# Chip {#chip}"
+    },
+    "02632c6bad4b": {
+      "source": "`Chip` is a compact inline label used for filters, entered values, and short\nmetadata. It can optionally expose a built-in remove action that dismisses the\nchip from the DOM.",
+      "translation": "`Chip`, filtreler, girilen değerler ve kısa meta veriler için kullanılan kompakt bir satır\niçi etikettir. İsteğe bağlı olarak chip'i DOM'dan kaldıran yerleşik bir kaldırma eylemi\nsunabilir."
+    },
+    "b70087bfb2dd": {
+      "source": "Static chips are not keyboard-focusable. A clickable chip makes its root\nfocusable and button-like. A removable chip exposes its remove button as the tab\nstop. A chip that is both clickable and removable keeps its root as a plain\ncontainer and moves the click action onto the label, so the label and the remove\nbutton are two sibling controls in the tab sequence. Disabled chips are removed\nfrom the tab order.",
+      "translation": "Statik chip'ler klavyeyle odaklanamaz. Tıklanabilir bir chip, kök öğesini odaklanabilir ve\nbuton benzeri hâle getirir. Kaldırılabilir bir chip, kaldırma butonunu sekme durağı olarak\nsunar. Hem tıklanabilir hem kaldırılabilir olan bir chip, kökünü düz bir kapsayıcı olarak\ntutar ve tıklama eylemini etikete taşır; böylece etiket ve kaldırma butonu sekme\nsırasında iki kardeş kontrol olur. Devre dışı chip'ler sekme sırasından çıkarılır."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varyantlar {#variants}"
+    },
+    "ff01baf861b3": {
+      "source": "## Appearances {#appearances}",
+      "translation": "## Görünümler {#appearances}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "a4230d027578": {
+      "source": "## Remove {#remove}",
+      "translation": "## Kaldırma {#remove}"
+    },
+    "b5bfa9dc8421": {
+      "source": "The remove button is a real, labeled `<button>` in the tab sequence, so keyboard\nand assistive-tech users can reach it directly and activate it with `Enter` or\n`Space`. Its click reports through `onRemove` only — it never doubles as the\nchip's `onClick`. A chip that is also `clickable` additionally accepts\n`Backspace` or `Delete` while its click action (the label, in that layout) is\nfocused to request removal; those keys do nothing on the remove button itself.",
+      "translation": "Kaldırma butonu, sekme sırasında yer alan gerçek ve etiketli bir `<button>`'dır; böylece\nklavye ve yardımcı teknoloji kullanıcıları ona doğrudan ulaşabilir ve `Enter` veya\n`Space` ile etkinleştirebilir. Tıklaması yalnızca `onRemove` aracılığıyla bildirilir — asla\nchip'in `onClick`'i yerine geçmez. Aynı zamanda `clickable` olan bir chip, tıklama eylemi\n(bu yerleşimde etiket) odaktayken kaldırma isteği için ayrıca `Backspace` veya `Delete`\ntuşlarını da kabul eder; bu tuşlar kaldırma butonunun kendisinde hiçbir şey yapmaz."
+    },
+    "a7195dc8eb21": {
+      "source": "Use `onRemove` to sync removal with application state. By default, a removable\nchip dismisses itself after a remove action. Set `autoDismiss={false}` when the\nparent owns the chip list — otherwise the chip's internal dismissed state and\nthe parent's list become two sources of truth.",
+      "translation": "Kaldırmayı uygulama state'iyle senkronize etmek için `onRemove` kullanın. Varsayılan olarak\nkaldırılabilir bir chip, kaldırma eyleminden sonra kendini kapatır. Chip listesini üst\nkomponent yönetiyorsa `autoDismiss={false}` ayarlayın — aksi hâlde chip'in dahili kapatılma\ndurumu ile üst komponentin listesi iki ayrı doğruluk kaynağı olur."
+    },
+    "008b7bd90e5d": {
+      "source": "## Clickable {#clickable}",
+      "translation": "## Tıklanabilir {#clickable}"
+    },
+    "e2039f8f6c6d": {
+      "source": "Use `clickable` when the chip performs an action, such as selecting a filter.\nClickable chips are keyboard-focusable and trigger their `onClick` handler with\n`Enter` or `Space`. When a clickable chip is also `removable`, the label carries\nthe action (`role=\"button\"`) next to the remove button — a remove `<button>`\nnested inside a `role=\"button\"` root would be hidden from assistive tech.",
+      "translation": "Chip bir filtre seçmek gibi bir eylem gerçekleştirdiğinde `clickable` kullanın.\nTıklanabilir chip'ler klavyeyle odaklanabilir ve `onClick` işleyicilerini `Enter` veya\n`Space` ile tetikler. Tıklanabilir bir chip aynı zamanda `removable` olduğunda eylemi,\nkaldırma butonunun yanındaki etiket taşır (`role=\"button\"`) — `role=\"button\"` olan bir kökün\niçine yerleştirilmiş bir kaldırma `<button>`'ı yardımcı teknolojilerden gizlenirdi."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "367e73cc1a08": {
+      "source": "- Static chip roots are not focusable.\n- Clickable chips use a button-like root and support `Enter` and `Space`.\n- The remove button is a labeled control in the tab sequence and is activated\n  with `Enter` or `Space`.\n- Clickable removable chips place the click action on the label, beside the\n  remove button, so both controls are reachable; they also support `Delete` and\n  `Backspace` while that action is focused.\n- Disabled chips do not receive focus (an explicit `tabIndex` resolves to `-1`)\n  and do not respond to remove actions.",
+      "translation": "- Statik chip kökleri odaklanabilir değildir.\n- Tıklanabilir chip'ler buton benzeri bir kök kullanır ve `Enter` ile `Space` tuşlarını destekler.\n- Kaldırma butonu sekme sırasında yer alan etiketli bir kontroldür ve `Enter` veya\n  `Space` ile etkinleştirilir.\n- Tıklanabilir ve kaldırılabilir chip'ler tıklama eylemini kaldırma butonunun yanındaki\n  etikete yerleştirir, böylece her iki kontrole de ulaşılabilir; bu eylem odaktayken\n  `Delete` ve `Backspace` tuşlarını da desteklerler.\n- Devre dışı chip'ler odak almaz (açıkça verilen bir `tabIndex` `-1` olarak çözümlenir)\n  ve kaldırma eylemlerine yanıt vermez."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

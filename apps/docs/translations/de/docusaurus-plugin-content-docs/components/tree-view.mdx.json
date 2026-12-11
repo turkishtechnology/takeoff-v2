@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/tree-view.mdx",
+  "segments": {
+    "f7355f5fbdfe": {
+      "source": "TreeView",
+      "translation": "TreeView"
+    },
+    "60f746202236": {
+      "source": "A hierarchical list — expand and collapse branches, select items, check them with cascading checkboxes and load children on demand, with the WAI-ARIA tree keyboard model.",
+      "translation": "Eine hierarchische Liste – Zweige auf- und zuklappen, Items auswählen, mit kaskadierenden Checkboxen abhaken und Kinder bei Bedarf laden, mit dem WAI-ARIA-Tastaturmodell für Bäume."
+    },
+    "9b7be63868cc": {
+      "source": "# TreeView {#treeview}",
+      "translation": "# TreeView {#treeview}"
+    },
+    "469bc76cb8a6": {
+      "source": "`TreeView` shows a hierarchy — folders, categories, organisational units — as a\nnested list. Branches expand and collapse, items can be selected, and with\n`checkable` every item gets a checkbox whose state cascades through the tree.\nBehavior — the value models, the keyboard and the ARIA wiring — comes from the\nheadless Spar `Tree` primitive; the look follows the Takeoff design.",
+      "translation": "`TreeView` zeigt eine Hierarchie – Ordner, Kategorien, Organisationseinheiten – als\nverschachtelte Liste. Zweige lassen sich auf- und zuklappen, Items können ausgewählt werden, und mit\n`checkable` erhält jedes Item eine Checkbox, deren Zustand sich durch den Baum fortpflanzt.\nDas Verhalten – die Wertmodelle, die Tastatur und die ARIA-Verknüpfung – stammt vom\nHeadless-Spar-Primitive `Tree`; das Aussehen folgt dem Takeoff-Design."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "1764103004fe": {
+      "source": "Every item needs a `value` that is unique in the tree. The expand caret renders\non its own for items that have children, and the checkbox for every item of a\n`checkable` tree. Give the tree an `aria-label` (or `aria-labelledby`).",
+      "translation": "Jedes Item benötigt einen `value`, der im Baum eindeutig ist. Das Aufklapp-Caret wird\nbei Items mit Kindern automatisch gerendert, die Checkbox bei jedem Item eines\n`checkable`-Baums. Geben Sie dem Baum ein `aria-label` (oder `aria-labelledby`)."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "158c390de567": {
+      "source": "## Types {#types}",
+      "translation": "## Typen {#types}"
+    },
+    "3a1a4b46532e": {
+      "source": "`basic` has no container, `divided` adds a border and padding, `light` the same\nborder on a light background.",
+      "translation": "`basic` hat keinen Container, `divided` fügt Rahmen und Innenabstand hinzu, `light` denselben\nRahmen auf hellem Hintergrund."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "8a9f7a4bcbf3": {
+      "source": "## Selection {#selection}",
+      "translation": "## Auswahl {#selection}"
+    },
+    "16ba1b6be718": {
+      "source": "`selectionMode` is `single` by default: pressing an item selects it and the\nselected row gets the brand pointer bar (`showPointer={false}` hides the bar).\n`multiple` toggles each pressed item in or out of the selection, and `none`\nturns selection off. `value` / `defaultValue` / `onValueChange` hold the\nselected values.",
+      "translation": "`selectionMode` ist standardmäßig `single`: Drücken eines Items wählt es aus, und die\nausgewählte Zeile erhält den Zeigerbalken in der Markenfarbe (`showPointer={false}` blendet den Balken aus).\n`multiple` nimmt jedes gedrückte Item in die Auswahl auf oder entfernt es daraus, und `none`\nschaltet die Auswahl ab. `value` / `defaultValue` / `onValueChange` enthalten die\nausgewählten Werte."
+    },
+    "ac28b00d217e": {
+      "source": "`toggleTrigger=\"item\"` (default) also expands or collapses a branch when its row\nis pressed; with `toggleTrigger=\"icon\"` only the caret does, so pressing a\nbranch only selects it.",
+      "translation": "`toggleTrigger=\"item\"` (Standard) klappt einen Zweig auch auf oder zu, wenn seine Zeile\ngedrückt wird; mit `toggleTrigger=\"icon\"` tut das nur das Caret, sodass das Drücken eines\nZweigs ihn nur auswählt."
+    },
+    "5ca074bfd735": {
+      "source": "## Checkboxes {#checkboxes}",
+      "translation": "## Checkboxen {#checkboxes}"
+    },
+    "0665e776c199": {
+      "source": "`checkable` adds a checkbox to every item. `checkStrategy` decides how checks\nspread and what `onCheckedChange` reports:",
+      "translation": "`checkable` fügt jedem Item eine Checkbox hinzu. `checkStrategy` bestimmt, wie sich Häkchen\nausbreiten und was `onCheckedChange` meldet:"
+    },
+    "29a37f4eaa4f": {
+      "source": "- `all` (default): checking a branch checks its descendants, a branch is checked\n  when all its children are and indeterminate when some are; every fully checked\n  item is reported.\n- `leaf`: the same cascade, but only checked leaves are reported.\n- `independent`: no cascade; every item is checked on its own.",
+      "translation": "- `all` (Standard): Das Abhaken eines Zweigs hakt seine Nachfahren ab; ein Zweig ist abgehakt,\n  wenn alle seine Kinder es sind, und unbestimmt, wenn es einige sind; jedes vollständig abgehakte\n  Item wird gemeldet.\n- `leaf`: dieselbe Kaskade, aber nur abgehakte Blätter werden gemeldet.\n- `independent`: keine Kaskade; jedes Item wird einzeln abgehakt."
+    },
+    "bcc012797a06": {
+      "source": "Disabled items keep their state. A value in `checked` that no rendered item\ncarries (for example a child of a branch that has not loaded) is kept.",
+      "translation": "Deaktivierte Items behalten ihren Zustand. Ein Wert in `checked`, den kein gerendertes Item\nträgt (zum Beispiel ein Kind eines noch nicht geladenen Zweigs), bleibt erhalten."
+    },
+    "77a59698721f": {
+      "source": "## Lazy loading {#lazy-loading}",
+      "translation": "## Verzögertes Laden {#lazy-loading}"
+    },
+    "8ec7e6e00532": {
+      "source": "Mark an item with `hasChildren` while its children are not loaded. Expanding it\ncalls `onLoadChildren(value)`; while the returned promise is pending the caret\nturns into a spinner and the item is `aria-busy`. Render the children when they\narrive. If the promise rejects the branch collapses, and expanding it again\nretries.",
+      "translation": "Markieren Sie ein Item mit `hasChildren`, solange seine Kinder nicht geladen sind. Beim Aufklappen\nwird `onLoadChildren(value)` aufgerufen; solange das zurückgegebene Promise aussteht, wird das Caret\nzu einem Spinner und das Item ist `aria-busy`. Rendern Sie die Kinder, sobald sie\neintreffen. Wird das Promise abgelehnt, klappt der Zweig zu, und erneutes Aufklappen\nversucht es noch einmal."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "5e0cfb88d58b": {
+      "source": "- The root is a `role=\"tree\"` list and every item a focusable `role=\"treeitem\"`\n  with `aria-level`, `aria-expanded` (branches), `aria-selected`, `aria-checked`\n  (`mixed` when indeterminate) and `aria-disabled`. Only one item is in the tab\n  sequence (the last focused, else the selected, else the first).\n- The caret, the checkbox and `TreeView.ItemIcon` are decorative; their state is\n  announced by the item.\n- Disabled items are skipped by the keyboard.",
+      "translation": "- Die Wurzel ist eine `role=\"tree\"`-Liste und jedes Item ein fokussierbares `role=\"treeitem\"`\n  mit `aria-level`, `aria-expanded` (Zweige), `aria-selected`, `aria-checked`\n  (`mixed` bei unbestimmtem Zustand) und `aria-disabled`. Nur ein Item befindet sich in der\n  Tab-Reihenfolge (das zuletzt fokussierte, andernfalls das ausgewählte, andernfalls das erste).\n- Das Caret, die Checkbox und `TreeView.ItemIcon` sind dekorativ; ihr Zustand wird\n  vom Item angesagt.\n- Deaktivierte Items werden von der Tastatur übersprungen."
+    },
+    "41e9798850fb": {
+      "source": "| Key                        | Action                                                      |\n| -------------------------- | ----------------------------------------------------------- |\n| `ArrowDown` / `ArrowUp`    | Moves to the next / previous visible item                   |\n| `ArrowRight`               | Expands a closed branch, or moves to its first child        |\n| `ArrowLeft`                | Collapses an open branch, or moves to the parent            |\n| `Home` / `End`             | Moves to the first / last visible item                      |\n| `Enter`                    | Presses the item (as a click on its row)                    |\n| `Space`                    | Toggles the checkbox (`checkable`), otherwise the selection |\n| `*`                        | Expands every sibling branch                                |\n| Characters                 | Moves to the next item whose text starts with them          |\n| `Shift` + `ArrowDown`/`Up` | Moves and adds the item to the selection (`multiple`)       |\n| `Ctrl` / `Cmd` + `A`       | Selects every visible item (`multiple`)                     |",
+      "translation": "| Taste | Aktion |\n| -------------------------- | ----------------------------------------------------------- |\n| `ArrowDown` / `ArrowUp` | Wechselt zum nächsten / vorherigen sichtbaren Item |\n| `ArrowRight` | Klappt einen geschlossenen Zweig auf oder wechselt zu seinem ersten Kind |\n| `ArrowLeft` | Klappt einen offenen Zweig zu oder wechselt zum übergeordneten Item |\n| `Home` / `End` | Wechselt zum ersten / letzten sichtbaren Item |\n| `Enter` | Drückt das Item (wie ein Klick auf seine Zeile) |\n| `Space` | Schaltet die Checkbox um (`checkable`), andernfalls die Auswahl |\n| `*` | Klappt alle Geschwisterzweige auf |\n| Zeichen | Wechselt zum nächsten Item, dessen Text mit diesen Zeichen beginnt |\n| `Shift` + `ArrowDown`/`Up` | Bewegt sich und fügt das Item der Auswahl hinzu (`multiple`) |\n| `Ctrl` / `Cmd` + `A` | Wählt alle sichtbaren Items aus (`multiple`) |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

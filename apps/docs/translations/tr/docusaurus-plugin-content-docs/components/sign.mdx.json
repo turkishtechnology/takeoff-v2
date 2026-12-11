@@ -1,0 +1,81 @@
+{
+  "source": "docs/components/sign.mdx",
+  "segments": {
+    "8b3d8d665a76": {
+      "source": "Sign",
+      "translation": "Sign"
+    },
+    "fa370dbb7421": {
+      "source": "A compact status icon in a coloured box — four statuses with default icons, twelve palette colours for your own icon, five appearances, seven sizes.",
+      "translation": "Renkli bir kutu içinde kompakt bir durum ikonu: varsayılan ikonlara sahip dört durum, kendi ikonunuz için on iki palet rengi, beş görünüm, yedi boyut."
+    },
+    "4801680964e3": {
+      "source": "# Sign {#sign}",
+      "translation": "# Sign {#sign}"
+    },
+    "7ee046c1326d": {
+      "source": "`Sign` is a compact icon in a coloured box. It marks a status or a category next\nto text — in a list row, a card header, an alert or a result screen. It is pure\nmarkup with no state or keyboard handling.",
+      "translation": "`Sign`, renkli bir kutu içindeki kompakt bir ikondur. Metnin yanında bir durumu veya\nkategoriyi işaretler: bir liste satırında, bir kart başlığında, bir uyarıda veya bir sonuç ekranında.\nDurum veya klavye yönetimi içermeyen saf bir işaretlemedir."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "1b9c564d3a33": {
+      "source": "A status variant draws its own icon; for any other colour, pass the icon as\nchildren.",
+      "translation": "Bir durum varyantı kendi ikonunu çizer; diğer renkler için ikonu children olarak\nverin."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "db55c2e16d60": {
+      "source": "## Statuses {#statuses}",
+      "translation": "## Durumlar {#statuses}"
+    },
+    "7a52a9d5e8dd": {
+      "source": "`info` (the default), `success`, `warning` and `danger` draw a default icon:\ninfo, check circle, warning triangle and alert circle. Children replace it.",
+      "translation": "`info` (varsayılan), `success`, `warning` ve `danger` varsayılan bir ikon çizer:\nbilgi, onay dairesi, uyarı üçgeni ve uyarı dairesi. Children bu ikonun yerini alır."
+    },
+    "d5ef4f2aaf54": {
+      "source": "`appearance` picks the box: `filled` (the default) is a solid box with a light\nicon; `filledLight` a tinted box with a matching border; `outlinedLight` a light\nbox with a coloured border; `light` a light box with no border; `outlined` a\ntransparent box with a neutral border.",
+      "translation": "`appearance` kutuyu seçer: `filled` (varsayılan) açık renkli ikona sahip düz bir kutudur;\n`filledLight` uyumlu kenarlığa sahip renklendirilmiş bir kutu; `outlinedLight` renkli kenarlığa sahip\naçık renkli bir kutu; `light` kenarlıksız açık renkli bir kutu; `outlined` ise nötr kenarlığa sahip\nşeffaf bir kutudur."
+    },
+    "511b8c8eacef": {
+      "source": "## Colours with your own icon {#colours-with-your-own-icon}",
+      "translation": "## Kendi ikonunuzla renkler {#colours-with-your-own-icon}"
+    },
+    "e2fa994e1add": {
+      "source": "`primary`, `secondary`, `neutral`, `verified`, `purple`, `cyan`, `business`,\n`teal` and `black` have no default icon — pass one as children. Any `svg`, icon\ncomponent or `img` works; the box sizes it.",
+      "translation": "`primary`, `secondary`, `neutral`, `verified`, `purple`, `cyan`, `business`,\n`teal` ve `black` renklerinin varsayılan ikonu yoktur; children olarak bir ikon verin. Herhangi bir `svg`, ikon\nkomponenti veya `img` çalışır; boyutunu kutu belirler."
+    },
+    "f4dae753f1f1": {
+      "source": "## On dark surfaces {#on-dark-surfaces}",
+      "translation": "## Koyu yüzeylerde {#on-dark-surfaces}"
+    },
+    "a225a94c790a": {
+      "source": "`white` is made for dark backgrounds and supports every appearance.\n`whiteOverlay` and `darkOverlay` are translucent boxes for photos and coloured\nsurfaces; they have a single look and ignore `appearance`.",
+      "translation": "`white` koyu arka planlar için tasarlanmıştır ve her görünümü destekler.\n`whiteOverlay` ve `darkOverlay`, fotoğraflar ve renkli yüzeyler için yarı saydam kutulardır;\ntek bir görünümleri vardır ve `appearance` değerini yok sayarlar."
+    },
+    "354c362c396f": {
+      "source": "## Sizes and shape {#sizes-and-shape}",
+      "translation": "## Boyutlar ve şekil {#sizes-and-shape}"
+    },
+    "25a5e7c333c9": {
+      "source": "`size` runs from `xxsmall` (16px) through `xsmall` (20px), `small` (24px),\n`base` (32px, the default), `large` (40px) and `xlarge` (48px) to `xxlarge`\n(64px); the icon and the corner radius scale with it. `rounded` makes the box a\ncircle.",
+      "translation": "`size`, `xxsmall` (16px) değerinden başlayıp `xsmall` (20px), `small` (24px),\n`base` (32px, varsayılan), `large` (40px) ve `xlarge` (48px) üzerinden `xxlarge`\n(64px) değerine kadar uzanır; ikon ve köşe yarıçapı da buna göre ölçeklenir. `rounded` kutuyu\ndaire yapar."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "d242724f2bea": {
+      "source": "- A sign is decorative by default: it renders `aria-hidden=\"true\"`, because the\n  text beside it carries the meaning (the first row below).\n- When the sign itself carries information, give it an `aria-label` (or\n  `aria-labelledby`). It then renders `role=\"img\"` and is announced once with\n  that name (the second row).\n- The icon inside is always `aria-hidden`, so an icon's own title is never read\n  twice.\n- Colour alone should not carry the meaning: pair a status sign with text or a\n  label.",
+      "translation": "- Bir sign varsayılan olarak dekoratiftir: anlamı yanındaki metin taşıdığı için\n  `aria-hidden=\"true\"` render eder (aşağıdaki ilk satır).\n- Sign'ın kendisi bilgi taşıdığında ona bir `aria-label` (veya\n  `aria-labelledby`) verin. Bu durumda `role=\"img\"` render eder ve bu adla bir kez\n  duyurulur (ikinci satır).\n- İçindeki ikon her zaman `aria-hidden` olarak işaretlidir, böylece bir ikonun kendi başlığı\n  asla iki kez okunmaz.\n- Anlam yalnızca renkle taşınmamalıdır: bir durum sign'ını bir metin veya\n  etiketle eşleştirin."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

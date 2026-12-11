@@ -1,0 +1,41 @@
+{
+  "source": "icons/installation.mdx",
+  "segments": {
+    "c81b79df3c64": {
+      "source": "Installation",
+      "translation": "التثبيت"
+    },
+    "8e7ffd34f883": {
+      "source": "# Installation {#installation}",
+      "translation": "# التثبيت {#installation}"
+    },
+    "f2597725a345": {
+      "source": "Install the package that matches your stack. All packages are published under\nthe `@takeoff-icons/*` scope.",
+      "translation": "ثبّت الحزمة التي تناسب بيئة عملك. تُنشر جميع الحزم ضمن النطاق\n`@takeoff-icons/*`."
+    },
+    "0eef729f15d0": {
+      "source": "## React {#react}",
+      "translation": "## React {#react}"
+    },
+    "51ce0fa09f61": {
+      "source": "Each icon variant is a named export under a per-icon subpath:",
+      "translation": "كل نوع من أنواع الأيقونة هو تصدير مسمّى (named export) ضمن مسار فرعي خاص بكل أيقونة:"
+    },
+    "618078862ed2": {
+      "source": "React `>=18` is the only peer dependency.",
+      "translation": "React `>=18` هي الاعتمادية النظيرة (peer dependency) الوحيدة."
+    },
+    "17655540c92d": {
+      "source": "## Icon font {#icon-font}",
+      "translation": "## خط الأيقونات {#icon-font}"
+    },
+    "848719cd6474": {
+      "source": "## Raw SVG / core data {#raw-svg--core-data}",
+      "translation": "## ملفات SVG الخام / البيانات الأساسية {#raw-svg--core-data}"
+    },
+    "7f4ab5909fba": {
+      "source": "Once installed, browse everything available in the [Gallery](./gallery).",
+      "translation": "بعد التثبيت، تصفّح كل ما هو متاح في [المعرض](./gallery)."
+    }
+  }
+}

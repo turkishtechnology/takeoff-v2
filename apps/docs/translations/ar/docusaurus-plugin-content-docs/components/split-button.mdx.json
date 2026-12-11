@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/split-button.mdx",
+  "segments": {
+    "e616fdafd34a": {
+      "source": "SplitButton",
+      "translation": "SplitButton"
+    },
+    "caeccc30ee80": {
+      "source": "A main action joined to a menu toggle that opens related secondary actions, with Button's look and Dropdown's menu.",
+      "translation": "إجراء رئيسي مقترن بمبدّل قائمة يفتح إجراءات ثانوية ذات صلة، بمظهر Button وقائمة Dropdown."
+    },
+    "72c26762ddcc": {
+      "source": "# SplitButton {#splitbutton}",
+      "translation": "# SplitButton {#splitbutton}"
+    },
+    "c0a09855f8a2": {
+      "source": "`SplitButton` joins a main action to a menu toggle that opens related secondary\nactions, so the most common choice is one click away and the alternatives stay\nclose without crowding the layout. The halves are drawn by\n[Button](/docs/components/button) and the menu is\n[Dropdown](/docs/components/dropdown)'s: same items, keyboard model and look.\nBehavior comes from Spar's `Button` and `DropdownMenu` primitives.",
+      "translation": "يقرن `SplitButton` إجراءً رئيسيًا بمبدّل قائمة يفتح إجراءات ثانوية\nذات صلة، بحيث يكون الخيار الأكثر شيوعًا على بُعد نقرة واحدة وتبقى البدائل\nقريبة دون ازدحام التخطيط. ويرسم [Button](/docs/components/button) النصفين،\nوالقائمة هي قائمة [Dropdown](/docs/components/dropdown): العناصر نفسها ونموذج لوحة المفاتيح نفسه والمظهر نفسه.\nويأتي السلوك من العنصرين الأوليين `Button` و`DropdownMenu` في Spar."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "ff46ffa3d763": {
+      "source": "`SplitButton.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport` **are**\n`Dropdown.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport`: their props,\nclasses (`tk-dropdown-*`) and provider theme keys (`DropdownItem`, …) are\nshared, so see the [Dropdown API](/docs/components/dropdown#api-reference) for\nthem.",
+      "translation": "إن `SplitButton.Item` و`.Group` و`.Label` و`.Separator` و`.Viewport` **هي نفسها**\n`Dropdown.Item` و`.Group` و`.Label` و`.Separator` و`.Viewport`: فخصائصها (props)\nوأصنافها (`tk-dropdown-*`) ومفاتيح سمات المزوّد (`DropdownItem`، …) مشتركة،\nلذا راجع [واجهة Dropdown البرمجية](/docs/components/dropdown#api-reference) بشأنها."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "9320bb7d227a": {
+      "source": "## Combination types {#combination-types}",
+      "translation": "## أنواع الدمج {#combination-types}"
+    },
+    "31fc2385c8fe": {
+      "source": "`type` sets how the halves are combined: `basic` joins them with a divider line,\n`divided` joins them with a small gap, and `relaxed` keeps two separate buttons\nfor a lighter look and clearer targets.",
+      "translation": "تحدد `type` طريقة دمج النصفين: يربطهما `basic` بخط فاصل،\nويربطهما `divided` بفجوة صغيرة، ويُبقي `relaxed` زرين منفصلين\nلمظهر أخف وأهداف أوضح."
+    },
+    "e3b39b56511e": {
+      "source": "## Variants and appearances {#variants-and-appearances}",
+      "translation": "## المتغيرات والمظاهر {#variants-and-appearances}"
+    },
+    "e2f2da6c85f8": {
+      "source": "Use `primary` for the most important action on the page, `secondary` for less\nprominent ones, and `neutral` for contextual actions. `appearance` is `filled`,\n`outlined` or `filledLight`.",
+      "translation": "استخدم `primary` للإجراء الأهم في الصفحة، و`secondary` للإجراءات الأقل\nبروزًا، و`neutral` للإجراءات السياقية. وقيم `appearance` هي `filled` أو\n`outlined` أو `filledLight`."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "00250fdfc090": {
+      "source": "## Disabled and loading {#disabled-and-loading}",
+      "translation": "## التعطيل والتحميل {#disabled-and-loading}"
+    },
+    "66d140fcd33a": {
+      "source": "`disabled` on the root disables both halves. `disabled` on `SplitButton.Action`\nor `SplitButton.Trigger` disables only that half. `loading` on the action shows\nButton's spinner and blocks it while the menu stays usable.",
+      "translation": "تعطّل `disabled` على العنصر الجذر النصفين معًا. وتعطّل `disabled` على `SplitButton.Action`\nأو `SplitButton.Trigger` ذلك النصف فقط. وتعرض `loading` على الإجراء\nمؤشر الدوران الخاص بـ Button وتحجبه بينما تبقى القائمة قابلة للاستخدام."
+    },
+    "574c4d115953": {
+      "source": "## Remember the last choice {#remember-the-last-choice}",
+      "translation": "## تذكّر الاختيار الأخير {#remember-the-last-choice}"
+    },
+    "14b029634a18": {
+      "source": "The action is your own content, so a menu can switch what it runs: pick a merge\nmethod from the menu, then run it from the main button.",
+      "translation": "الإجراء هو المحتوى الخاص بك، لذا يمكن للقائمة تبديل ما يُنفّذه: اختر طريقة\nدمج من القائمة، ثم نفّذها من الزر الرئيسي."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## الوضع المتحكَّم به {#controlled}"
+    },
+    "18b75705d1ed": {
+      "source": "`open` / `onOpenChange` control the menu.",
+      "translation": "تتحكم `open` / `onOpenChange` في القائمة."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "2b8b57b5a420": {
+      "source": "- The root is `role=\"group\"`; name it with `aria-label` or `aria-labelledby`.\n- The action and the toggle are two tab stops. The toggle is icon-only and is\n  named by `triggerLabel` (default \"More options\"); translate it there or\n  through the provider's `SplitButton` `defaultProps`.\n- The toggle has `aria-haspopup=\"menu\"`, `aria-expanded` and `aria-controls`;\n  the panel is `role=\"menu\"`, labelled by the toggle.\n- Opening with a click focuses nothing inside the panel; opening with the\n  keyboard highlights the first (or last) item. Closing returns focus to the\n  toggle.",
+      "translation": "- العنصر الجذر هو `role=\"group\"`؛ سمّه باستخدام `aria-label` أو `aria-labelledby`.\n- الإجراء والمبدّل محطتا Tab منفصلتان. المبدّل أيقونة فقط ويسمّيه `triggerLabel` (الافتراضي \"More options\")؛ ترجمه هناك أو عبر `defaultProps` الخاصة بـ `SplitButton` في المزوّد.\n- يحمل المبدّل `aria-haspopup=\"menu\"` و`aria-expanded` و`aria-controls`؛ واللوحة `role=\"menu\"` ويسمّيها المبدّل.\n- الفتح بالنقر لا ينقل التركيز إلى أي شيء داخل اللوحة؛ والفتح بلوحة المفاتيح يميّز العنصر الأول (أو الأخير). ويعيد الإغلاق التركيز إلى المبدّل."
+    },
+    "249171b21f56": {
+      "source": "| Key                                 | Behavior                                                        |\n| ----------------------------------- | --------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | On the action: run it. On the toggle: open and highlight first. |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | On the toggle: open onto the first / last item.                 |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | In the menu: next / previous enabled item; wraps.               |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | First / last enabled item.                                      |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | In the menu: select the highlighted item.                       |\n| <kbd>Esc</kbd>                      | Close and return focus to the toggle.                           |\n| <kbd>Tab</kbd>                      | Kept inside a modal menu (the default); closes a non-modal one. |\n| Characters                          | Typeahead to the matching item.                                 |",
+      "translation": "| المفتاح                                 | السلوك                                                        |\n| ----------------------------------- | --------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | على الإجراء: تنفيذه. على المبدّل: الفتح وتمييز العنصر الأول. |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | على المبدّل: الفتح على العنصر الأول / الأخير.                 |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | في القائمة: العنصر المفعّل التالي / السابق؛ مع الالتفاف.               |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | أول / آخر عنصر مفعّل.                                      |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | في القائمة: تحديد العنصر المميّز.                       |\n| <kbd>Esc</kbd>                      | الإغلاق وإعادة التركيز إلى المبدّل.                           |\n| <kbd>Tab</kbd>                      | يبقى داخل القائمة المشروطة (الافتراضي)؛ ويغلق القائمة غير المشروطة. |\n| الأحرف                          | البحث أثناء الكتابة للانتقال إلى العنصر المطابق.                                 |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

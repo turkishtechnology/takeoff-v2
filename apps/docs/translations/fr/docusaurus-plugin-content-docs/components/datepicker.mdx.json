@@ -1,0 +1,173 @@
+{
+  "source": "docs/components/datepicker.mdx",
+  "segments": {
+    "713dab8be60e": {
+      "source": "DatePicker",
+      "translation": "DatePicker"
+    },
+    "55887cb72fef": {
+      "source": "A date picker is composed from Popover and Calendar — there is no DatePicker component.",
+      "translation": "Un sélecteur de date se compose à partir de Popover et Calendar — il n'existe pas de composant DatePicker."
+    },
+    "11c281760391": {
+      "source": "## Composition {#composition}",
+      "translation": "## Composition {#composition}"
+    },
+    "985370b55274": {
+      "source": "A date picker is built from [`Popover`](/docs/components/popover) and\n[`Calendar`](/docs/components/calendar) — **there is no `DatePicker`\ncomponent**. Both already own their half of the job: Popover the disclosure,\npositioning, dismissal and focus return; Calendar the grid, its keyboard model\nand every selection mode. What is left is the join between them, which differs\nenough per form that a component would have to guess.",
+      "translation": "Un sélecteur de date se construit à partir de [`Popover`](/docs/components/popover) et\n[`Calendar`](/docs/components/calendar) — **il n'existe pas de composant `DatePicker`**.\nChacun gère déjà sa moitié du travail : Popover l'affichage,\nle positionnement, la fermeture et le retour du focus ; Calendar la grille, son modèle clavier\net tous les modes de sélection. Il ne reste que la jonction entre les deux, qui varie\nsuffisamment d'un formulaire à l'autre pour qu'un composant doive la deviner."
+    },
+    "6b99e1a212aa": {
+      "source": "`tk-datepicker-panel` is the one class the design system supplies. Popover's\ncontent box is a text bubble — capped at 296px, with its own padding — so an\nunmodified panel clips a calendar. The class lifts the cap, drops the padding,\nand removes the calendar's standalone border. It is opt-in because nothing emits\nit for you; applying it is what keeps every picker in the system looking the\nsame.",
+      "translation": "`tk-datepicker-panel` est la seule classe fournie par le design system. La boîte de contenu\nde Popover est une bulle de texte — limitée à 296px, avec son propre padding — si bien qu'un\npanneau non modifié tronque un calendrier. La classe lève cette limite, supprime le padding\net retire la bordure autonome du calendrier. Elle est à activer explicitement, car rien ne l'émet\nà votre place ; c'est en l'appliquant que tous les sélecteurs du système gardent la même\napparence."
+    },
+    "6c6e21e61f42": {
+      "source": "## With a text input {#with-a-text-input}",
+      "translation": "## Avec un champ de saisie {#with-a-text-input}"
+    },
+    "4223bec0194c": {
+      "source": "For a typable field, [`useDatePicker`](#usedatepicker) is the join: it holds the\nvalue, masks the field, turns a completed date into a `Date`, and writes a\npicked day back as text. It renders nothing, so every element below is still\nyours to place.",
+      "translation": "Pour un champ saisissable, [`useDatePicker`](#usedatepicker) assure la jonction : il conserve la\nvaleur, applique le masque au champ, transforme une date complète en `Date` et réécrit sous forme de\ntexte le jour choisi. Il n'affiche rien ; c'est donc toujours à vous de placer chacun des éléments\nci-dessous."
+    },
+    "407436bf4f30": {
+      "source": "Each group is an ordinary object: spread it, override one key of it, or leave it\nout. `Input`'s anatomy is untouched — the trigger is just another part, and\norder decides placement: anything after the field lands at its inline end, which\nis where `Input.ClearButton` already sits. `tk-input-action` is Input's own hook\nfor a consumer-placed control, so the trigger is that button's twin at every\nsize rather than a second set of rules that can drift.",
+      "translation": "Chaque groupe est un objet ordinaire : étalez-le, surchargez l'une de ses clés ou\nomettez-le. L'anatomie d'`Input` reste intacte — le déclencheur n'est qu'une partie de plus, et\nl'ordre décide du placement : tout ce qui suit le champ se retrouve à sa fin inline, là où\nse trouve déjà `Input.ClearButton`. `tk-input-action` est le point d'accroche propre à Input pour\nun contrôle placé par le consommateur ; le déclencheur est ainsi le jumeau de ce bouton à chaque\ntaille, plutôt qu'un second jeu de règles susceptible de diverger."
+    },
+    "5a981c7ae002": {
+      "source": "## Bounds {#bounds}",
+      "translation": "## Bornes {#bounds}"
+    },
+    "28aea9a98afa": {
+      "source": "`min` and `max` reach both halves from one pair of dates: the grid takes them as\n`Date`s, the mask as ISO strings. Bound only the grid and a date the calendar\nrejects can still be typed — here `25/08/2026` clamps to the 20th instead.",
+      "translation": "`min` et `max` atteignent les deux moitiés à partir d'une seule paire de dates : la grille les reçoit\nsous forme de `Date`, le masque sous forme de chaînes ISO. Si vous ne bornez que la grille, une date\nrefusée par le calendrier peut encore être saisie — ici, `25/08/2026` est ramenée au 20."
+    },
+    "187a076356f9": {
+      "source": "## Keyboard {#keyboard}",
+      "translation": "## Clavier {#keyboard}"
+    },
+    "0665682b84e7": {
+      "source": "`inputProps.onKeyDown` opens the panel on `ArrowDown`, which is the affordance\nthat makes the calendar reachable without leaving the keyboard. It is one line\nwhen you wire a field yourself:",
+      "translation": "`inputProps.onKeyDown` ouvre le panneau sur `ArrowDown` ; c'est ce qui rend le\ncalendrier accessible sans quitter le clavier. Cela tient en une ligne\nlorsque vous câblez vous-même un champ :"
+    },
+    "65dab2b8d7ce": {
+      "source": "Drop it when the field is read-only and the trigger is the only way in. The\npanel is not modal: it does not trap focus, and `Escape` or an outside click\ndismisses it.",
+      "translation": "Supprimez-le lorsque le champ est en lecture seule et que le déclencheur est le seul accès. Le\npanneau n'est pas modal : il ne piège pas le focus, et `Escape` ou un clic à l'extérieur\nle ferme."
+    },
+    "11e42884ccf8": {
+      "source": "## Localization {#localization}",
+      "translation": "## Localisation {#localization}"
+    },
+    "1daa3280520e": {
+      "source": "A picker has two halves to localize, and they have to agree. The grid takes a\n`locale` object from `react-day-picker/locale` — import only the ones you use,\nso only those are bundled. The field is the other half: `delimiter` sets both\nthe separator the mask inserts as you type and the one written back on select,\nso `gg.aa.yyyy` is a mask that accepts what the field shows.",
+      "translation": "Un sélecteur comporte deux moitiés à localiser, et elles doivent concorder. La grille reçoit un\nobjet `locale` issu de `react-day-picker/locale` — n'importez que ceux que vous utilisez,\nafin que seuls ceux-ci soient inclus dans le bundle. Le champ est l'autre moitié : `delimiter` définit à la fois\nle séparateur que le masque insère pendant la saisie et celui réécrit lors de la sélection ;\n`gg.aa.yyyy` est donc un masque qui accepte ce qu'affiche le champ."
+    },
+    "815b5435d534": {
+      "source": "The day order is the field's own convention, not the grid's: `useDatePicker`\nwrites `dd<delimiter>mm<delimiter>yyyy`, which suits both examples above. A\nlocale that puts the month first needs `format` as well, and a mask whose\n`datePattern` matches it — see [Input](/docs/components/input) for the mask\nvocabulary.",
+      "translation": "L'ordre jour/mois relève de la convention du champ, pas de celle de la grille : `useDatePicker`\nécrit `dd<delimiter>mm<delimiter>yyyy`, ce qui convient aux deux exemples ci-dessus. Une\nlocale qui place le mois en premier nécessite aussi `format`, ainsi qu'un masque dont le\n`datePattern` lui correspond — consultez [Input](/docs/components/input) pour le vocabulaire\ndes masques."
+    },
+    "a74cb15e69b9": {
+      "source": "`Calendar` carries the rest of the grid's localization: `firstDayOfWeekIndex`\noverrides the locale's own first column, `numerals` switches the digit system,\nand `dir=\"rtl\"` mirrors the grid. See\n[Calendar → Localization](/docs/components/calendar#localization).",
+      "translation": "`Calendar` prend en charge le reste de la localisation de la grille : `firstDayOfWeekIndex`\nremplace la première colonne propre à la locale, `numerals` change le système de chiffres,\net `dir=\"rtl\"` inverse la grille en miroir. Voir\n[Calendar → Localisation](/docs/components/calendar#localization)."
+    },
+    "5a61511ebef7": {
+      "source": "## Validation {#validation}",
+      "translation": "## Validation {#validation}"
+    },
+    "59bb7c7d66c0": {
+      "source": "A mask keeps the _shape_ valid; a rule the mask cannot express is the app's own.\nMirror it on both halves — `disabledWeekDays` on the grid so the day cannot be\nclicked, and the same check on `picker.value` so a typed one is caught.",
+      "translation": "Un masque garantit une _forme_ valide ; une règle que le masque ne peut exprimer relève de l'application.\nReproduisez-la sur les deux moitiés — `disabledWeekDays` sur la grille pour que le jour ne puisse pas être\ncliqué, et la même vérification sur `picker.value` pour intercepter un jour saisi."
+    },
+    "98638471f305": {
+      "source": "## Presets {#presets}",
+      "translation": "## Préréglages {#presets}"
+    },
+    "84236a754cae": {
+      "source": "`Calendar`'s `footer` takes any node, so shortcuts live inside the panel rather\nthan beside it. `picker.setValue` is the whole handler: the field text follows,\nand the grid scrolls to a date that lands in another month.",
+      "translation": "Le `footer` de `Calendar` accepte n'importe quel nœud ; les raccourcis se trouvent donc dans le panneau\nplutôt qu'à côté. `picker.setValue` constitue à lui seul le gestionnaire : le texte du champ suit,\net la grille défile jusqu'à une date située dans un autre mois."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Tailles {#sizes}"
+    },
+    "0c83056df858": {
+      "source": "`size` on the `Input` cascades to the field and the trigger. The calendar has\nits own two-step scale, so pair them deliberately rather than assuming they\nshare a vocabulary.",
+      "translation": "`size` sur l'`Input` se répercute sur le champ et le déclencheur. Le calendrier a\nsa propre échelle à deux niveaux ; associez-les donc délibérément plutôt que de supposer qu'ils\npartagent le même vocabulaire."
+    },
+    "061176d27547": {
+      "source": "## Range across two fields {#range-across-two-fields}",
+      "translation": "## Plage sur deux champs {#range-across-two-fields}"
+    },
+    "844a8040f816": {
+      "source": "A range is two values in one panel, so the hook — which owns a single date and\nits field text — does not apply. Two fields and one panel is the usual booking\nshape: the grid writes back into both.",
+      "translation": "Une plage correspond à deux valeurs dans un seul panneau ; le hook — qui gère une seule date et\nle texte de son champ — ne s'applique donc pas. Deux champs et un panneau, c'est la forme\nhabituelle d'une réservation : la grille réécrit dans les deux."
+    },
+    "b3493efa4a1c": {
+      "source": "Spar anchors the panel to its trigger, and there is one `triggerRef` per popover\n— so use one trigger and let the other field open the same panel by click,\nrather than two triggers where the panel would always hang off whichever mounted\nlast. The fields are read-only here because the grid owns the selection.",
+      "translation": "Spar ancre le panneau à son déclencheur, et il n'y a qu'un `triggerRef` par popover\n— utilisez donc un seul déclencheur et laissez l'autre champ ouvrir le même panneau au clic,\nplutôt que deux déclencheurs, auquel cas le panneau serait toujours accroché à celui monté\nen dernier. Les champs sont ici en lecture seule, car c'est la grille qui gère la sélection."
+    },
+    "660e53f43f90": {
+      "source": "## Apply before committing {#apply-before-committing}",
+      "translation": "## Appliquer avant de valider {#apply-before-committing}"
+    },
+    "5ebe2312e97a": {
+      "source": "`Calendar` commits on the click — `onValueChange` fires the moment a day is\npicked, and there is no Apply button to wait for. When the form needs an\nexplicit confirmation step, hold two values: bind the grid to a draft, and let\nthe panel's own button promote the draft to the value the field shows. That is\ntwo values again, so this one is wired by hand rather than through the hook.",
+      "translation": "`Calendar` valide au clic — `onValueChange` se déclenche dès qu'un jour est\nchoisi, et il n'y a pas de bouton Appliquer à attendre. Lorsque le formulaire nécessite une\nétape de confirmation explicite, conservez deux valeurs : liez la grille à un brouillon, et laissez\nle bouton du panneau promouvoir ce brouillon en valeur affichée par le champ. Cela fait de nouveau\ndeux valeurs ; ce cas se câble donc à la main plutôt que via le hook."
+    },
+    "a934ddfc9b7d": {
+      "source": "Re-seeding the draft on open is what makes Cancel — and a dismissal by `Escape`\nor an outside click — a plain close: the next open starts from the applied value\nagain, so an abandoned edit cannot leak into the field. Note the buttons sit\nbeside the calendar rather than in `Calendar`'s `footer`, which the engine\nrenders as a live region.",
+      "translation": "C'est la réinitialisation du brouillon à l'ouverture qui fait d'Annuler — et d'une fermeture par `Escape`\nou par un clic à l'extérieur — une simple fermeture : l'ouverture suivante repart de la valeur\nappliquée, de sorte qu'une modification abandonnée ne peut pas se retrouver dans le champ. Notez que les boutons\nse trouvent à côté du calendrier plutôt que dans le `footer` de `Calendar`, que le moteur\naffiche comme une région live."
+    },
+    "9a9cd4106b3e": {
+      "source": "## Range in one panel {#range-in-one-panel}",
+      "translation": "## Plage dans un seul panneau {#range-in-one-panel}"
+    },
+    "3072b52eb6aa": {
+      "source": "`mode` behaves no differently inside a popover. A range is not finished on the\nfirst click, so this one does not close on select.",
+      "translation": "`mode` se comporte de la même façon à l'intérieur d'un popover. Une plage n'est pas terminée au\npremier clic ; celui-ci ne se ferme donc pas à la sélection."
+    },
+    "d7b394037146": {
+      "source": "## Inline {#inline}",
+      "translation": "## En ligne {#inline}"
+    },
+    "54fab4e82c47": {
+      "source": "Without the popover there is nothing to compose — use\n[`Calendar`](/docs/components/calendar) on its own.",
+      "translation": "Sans le popover, il n'y a rien à composer — utilisez\n[`Calendar`](/docs/components/calendar) seul."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "092724f1a085": {
+      "source": "There is no DatePicker component, so there is no component API. What the design\nsystem supplies is one hook and two classes; every other prop comes from the\ncomponents the pattern is built out of:",
+      "translation": "Il n'existe pas de composant DatePicker, donc pas d'API de composant. Le design\nsystem fournit un hook et deux classes ; toutes les autres props proviennent des\ncomposants à partir desquels le modèle est construit :"
+    },
+    "893fd6144814": {
+      "source": "- [Popover](/docs/components/popover) — `open`, `defaultOpen`, `onOpenChange`,\n  `side`, `align`, and the dismiss callbacks.\n- [Calendar](/docs/components/calendar) — `mode`, `value`, `onValueChange`,\n  `month`, `onMonthChange`, `minDate`, `maxDate`, `headerType`, `size`, and the\n  rest of the grid surface.\n- [Input](/docs/components/input) — the field, its `mask`, and the in-field\n  parts.",
+      "translation": "- [Popover](/docs/components/popover) — `open`, `defaultOpen`, `onOpenChange`,\n  `side`, `align` et les callbacks de fermeture.\n- [Calendar](/docs/components/calendar) — `mode`, `value`, `onValueChange`,\n  `month`, `onMonthChange`, `minDate`, `maxDate`, `headerType`, `size` et le\n  reste de la surface de la grille.\n- [Input](/docs/components/input) — le champ, son `mask` et les parties\n  intégrées au champ."
+    },
+    "08fe7835689a": {
+      "source": "### useDatePicker {#usedatepicker}",
+      "translation": "### useDatePicker {#usedatepicker}"
+    },
+    "b48030afc533": {
+      "source": "`useDatePicker(options?)` holds the value and the field text for a single-date\npicker. It renders nothing and owns no anatomy.",
+      "translation": "`useDatePicker(options?)` conserve la valeur et le texte du champ pour un sélecteur\nde date unique. Il n'affiche rien et ne possède aucune anatomie."
+    },
+    "361bc69aaaa9": {
+      "source": "| Option                             | Type                                    | Default        | What it does                                                             |\n| ---------------------------------- | --------------------------------------- | -------------- | ------------------------------------------------------------------------ |\n| <ApiBadge label=\"min\" />           | <code>Date</code>                       | -              | Earliest selectable date. Bounds the grid **and** the mask.              |\n| <ApiBadge label=\"max\" />           | <code>Date</code>                       | -              | Latest selectable date. Bounds the grid **and** the mask.                |\n| <ApiBadge label=\"defaultValue\" />  | <code>Date</code>                       | -              | Initial value, uncontrolled.                                             |\n| <ApiBadge label=\"delimiter\" />     | <code>string</code>                     | <code>/</code> | Separator between the day, month and year blocks, in the field and mask. |\n| <ApiBadge label=\"format\" />        | <code>(value: Date) =&gt; string</code> | `dd/mm/yyyy`   | Renders the picked date into the field.                                  |\n| <ApiBadge label=\"onValueChange\" /> | <code>(value?: Date) =&gt; void</code>  | -              | Fires on every change, from either half.                                 |",
+      "translation": "| Option                             | Type                                    | Défaut         | Rôle                                                                              |\n| ---------------------------------- | --------------------------------------- | -------------- | --------------------------------------------------------------------------------- |\n| <ApiBadge label=\"min\" />           | <code>Date</code>                       | -              | Date sélectionnable la plus ancienne. Borne la grille **et** le masque.           |\n| <ApiBadge label=\"max\" />           | <code>Date</code>                       | -              | Date sélectionnable la plus tardive. Borne la grille **et** le masque.            |\n| <ApiBadge label=\"defaultValue\" />  | <code>Date</code>                       | -              | Valeur initiale, non contrôlée.                                                   |\n| <ApiBadge label=\"delimiter\" />     | <code>string</code>                     | <code>/</code> | Séparateur entre les blocs jour, mois et année, dans le champ et le masque.       |\n| <ApiBadge label=\"format\" />        | <code>(value: Date) =&gt; string</code> | `dd/mm/yyyy`   | Écrit la date choisie dans le champ.                                              |\n| <ApiBadge label=\"onValueChange\" /> | <code>(value?: Date) =&gt; void</code>  | -              | Se déclenche à chaque modification, quelle que soit la moitié.                    |"
+    },
+    "49da4be2262f": {
+      "source": "| Returns                            | Type                                   | What it is                                                                 |\n| ---------------------------------- | -------------------------------------- | -------------------------------------------------------------------------- |\n| <ApiBadge label=\"value\" />         | <code>Date \\| undefined</code>         | The picked date; `undefined` while the field is empty or half-typed.       |\n| <ApiBadge label=\"text\" />          | <code>string</code>                    | The field's text, masked.                                                  |\n| <ApiBadge label=\"open\" />          | <code>boolean</code>                   | Whether the panel is open.                                                 |\n| <ApiBadge label=\"setValue\" />      | <code>(value?: Date) =&gt; void</code> | Drives the picker from outside — a preset, a reset, a restored form value. |\n| <ApiBadge label=\"popoverProps\" />  | <code>object</code>                    | `open` / `onOpenChange`, for `Popover`.                                    |\n| <ApiBadge label=\"inputProps\" />    | <code>object</code>                    | `mask`, `value`, `onValueChange`, `onKeyDown`, for `Input.Field`.          |\n| <ApiBadge label=\"calendarProps\" /> | <code>object</code>                    | `value`, `minDate`, `maxDate`, `onValueChange`, for `Calendar`.            |",
+      "translation": "| Valeur retournée                   | Type                                   | Description                                                                              |\n| ---------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------- |\n| <ApiBadge label=\"value\" />         | <code>Date \\| undefined</code>         | La date choisie ; `undefined` tant que le champ est vide ou partiellement saisi.         |\n| <ApiBadge label=\"text\" />          | <code>string</code>                    | Le texte du champ, masqué.                                                               |\n| <ApiBadge label=\"open\" />          | <code>boolean</code>                   | Indique si le panneau est ouvert.                                                        |\n| <ApiBadge label=\"setValue\" />      | <code>(value?: Date) =&gt; void</code> | Pilote le sélecteur depuis l'extérieur — un préréglage, une réinitialisation, une valeur de formulaire restaurée. |\n| <ApiBadge label=\"popoverProps\" />  | <code>object</code>                    | `open` / `onOpenChange`, pour `Popover`.                                                 |\n| <ApiBadge label=\"inputProps\" />    | <code>object</code>                    | `mask`, `value`, `onValueChange`, `onKeyDown`, pour `Input.Field`.                       |\n| <ApiBadge label=\"calendarProps\" /> | <code>object</code>                    | `value`, `minDate`, `maxDate`, `onValueChange`, pour `Calendar`.                         |"
+    },
+    "86272363ef2d": {
+      "source": "### Styling hooks {#datepicker-styling-hooks}",
+      "translation": "### Points d'accroche de style {#datepicker-styling-hooks}"
+    },
+    "a88021566594": {
+      "source": "| Class                                    | Applies to        | What it does                                                                                                                                                                                                      |\n| ---------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| <ApiBadge label=\"tk-datepicker-panel\" /> | `Popover.Content` | Lifts the bubble's width cap and padding so a calendar fits, and drops the grid's border.                                                                                                                         |\n| <ApiBadge label=\"tk-input-action\" />     | `Popover.Trigger` | Owned by [Input](/docs/components/input), not by this pattern — the opt-in hook for any control a consumer places in a field. Makes it `Input.ClearButton`'s twin at every size. Does nothing outside an `Input`. |",
+      "translation": "| Classe                                   | S'applique à      | Rôle                                                                                                                                                                                                                     |\n| ---------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| <ApiBadge label=\"tk-datepicker-panel\" /> | `Popover.Content` | Lève la limite de largeur et le padding de la bulle pour qu'un calendrier y tienne, et supprime la bordure de la grille.                                                                                                  |\n| <ApiBadge label=\"tk-input-action\" />     | `Popover.Trigger` | Appartient à [Input](/docs/components/input), pas à ce modèle — le point d'accroche à activer pour tout contrôle qu'un consommateur place dans un champ. En fait le jumeau d'`Input.ClearButton` à chaque taille. Sans effet en dehors d'un `Input`. |"
+    }
+  }
+}

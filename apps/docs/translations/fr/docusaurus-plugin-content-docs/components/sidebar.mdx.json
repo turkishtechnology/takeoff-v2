@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/sidebar.mdx",
+  "segments": {
+    "f5171c931c5c": {
+      "source": "Sidebar",
+      "translation": "Sidebar"
+    },
+    "f3922ab142d5": {
+      "source": "Side navigation for an application shell, with grouped items, nested submenus, a search row, header and footer bands, and a collapsible icon rail.",
+      "translation": "Navigation latérale pour un shell d'application, avec éléments groupés, sous-menus imbriqués, ligne de recherche, bandeaux d'en-tête et de pied, et rail d'icônes repliable."
+    },
+    "ce880947b153": {
+      "source": "# Sidebar {#sidebar}",
+      "translation": "# Sidebar {#sidebar}"
+    },
+    "9e7fca8e040b": {
+      "source": "`Sidebar` is the side navigation of an application shell. It holds groups of\nitems, items that disclose nested submenus, an optional search row, and header\nand footer bands for a logo, a user or a support card. It collapses to an\nicon-only rail, either on its own (uncontrolled) or driven by the layout around\nit (controlled).",
+      "translation": "`Sidebar` est la navigation latérale d'un shell d'application. Elle contient des groupes\nd'éléments, des éléments qui dévoilent des sous-menus imbriqués, une ligne de recherche facultative, ainsi que des bandeaux\nd'en-tête et de pied pour un logo, un utilisateur ou une carte de support. Elle se replie en un\nrail d'icônes seules, soit d'elle-même (non contrôlée), soit pilotée par la mise en page qui\nl'entoure (contrôlée)."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "4ff7aa3762ec": {
+      "source": "`Sidebar.Item` renders a link (`<a>`) by default. Pass your router's link\ncomponent through `as` (for example `as={NextLink}`), or `as=\"button\"` for an\naction.",
+      "translation": "`Sidebar.Item` rend par défaut un lien (`<a>`). Passez le composant de lien de votre routeur\nvia `as` (par exemple `as={NextLink}`), ou `as=\"button\"` pour une\naction."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "1d417d5f0bf0": {
+      "source": "## Collapsed {#collapsed}",
+      "translation": "## Repliée {#collapsed}"
+    },
+    "e0325ce0e251": {
+      "source": "`Sidebar.Trigger` collapses the sidebar to a rail that keeps only the\n`startContent` of each item. Labels stay in the accessibility tree, the search\nrow hides, and group labels give way to dividers. Pressing a submenu trigger on\nthe rail expands the sidebar and opens that submenu.",
+      "translation": "`Sidebar.Trigger` replie la barre latérale en un rail qui ne conserve que le\n`startContent` de chaque élément. Les libellés restent dans l'arbre d'accessibilité, la ligne de\nrecherche se masque et les libellés de groupe laissent place à des séparateurs. Appuyer sur un déclencheur de sous-menu sur\nle rail déploie la barre latérale et ouvre ce sous-menu."
+    },
+    "ebe7e2a75a74": {
+      "source": "`collapsed` / `onCollapsedChange` are a controlled pair, and `defaultCollapsed`\nstarts an uncontrolled sidebar collapsed. The root emits `data-state`\n(`expanded` | `collapsed`) and `data-collapsed`.",
+      "translation": "`collapsed` / `onCollapsedChange` forment une paire contrôlée, et `defaultCollapsed`\ndémarre une barre latérale non contrôlée à l'état replié. La racine émet `data-state`\n(`expanded` | `collapsed`) et `data-collapsed`."
+    },
+    "aa9ed015006c": {
+      "source": "### Width {#width}",
+      "translation": "### Largeur {#width}"
+    },
+    "0a9a2fe2a842": {
+      "source": "The sidebar is `248px` wide and `80px` collapsed. A layout can read or change\nboth through the `--tk-sidebar-expanded-width` and\n`--tk-sidebar-collapsed-width` custom properties, set on the sidebar or any\nancestor. Give the sidebar a height (for example the full viewport) and its\ncontent scrolls between the header and the footer.",
+      "translation": "La barre latérale mesure `248px` de large, et `80px` une fois repliée. Une mise en page peut lire ou modifier\nces deux valeurs via les propriétés personnalisées `--tk-sidebar-expanded-width` et\n`--tk-sidebar-collapsed-width`, définies sur la barre latérale ou sur n'importe quel\nancêtre. Donnez une hauteur à la barre latérale (par exemple tout le viewport) et son\ncontenu défile entre l'en-tête et le pied."
+    },
+    "381a8b16f23a": {
+      "source": "## Size {#size}",
+      "translation": "## Taille {#size}"
+    },
+    "64da3aee552a": {
+      "source": "`size` scales the padding and gap of every item: `small`, `base` (the default)\nor `large`.",
+      "translation": "`size` ajuste le padding et l'espacement de chaque élément : `small`, `base` (par défaut)\nou `large`."
+    },
+    "ef27a682f634": {
+      "source": "## Header and footer bands {#header-and-footer-bands}",
+      "translation": "## Bandeaux d'en-tête et de pied {#header-and-footer-bands}"
+    },
+    "bf296953dbba": {
+      "source": "`Sidebar.Header` and `Sidebar.Footer` take a `type`: `basic` (the default),\n`divided` (a border toward the content), `light` (a light band), `dark` or\n`primary` (a filled band with light content). Both accept a function of\n`{ collapsed }` as children, to show a smaller logo or only an avatar on the\nrail.",
+      "translation": "`Sidebar.Header` et `Sidebar.Footer` acceptent un `type` : `basic` (par défaut),\n`divided` (une bordure du côté du contenu), `light` (un bandeau clair), `dark` ou\n`primary` (un bandeau plein au contenu clair). Tous deux acceptent comme enfants une fonction de\n`{ collapsed }`, pour afficher un logo plus petit ou seulement un avatar sur le\nrail."
+    },
+    "90dcc5fa5b2b": {
+      "source": "## Item states {#item-states}",
+      "translation": "## États des éléments {#item-states}"
+    },
+    "41b32e4da001": {
+      "source": "`current` marks the page the user is on (`aria-current=\"page\"`). `disabled`\ntakes a link out of the tab order and cancels its clicks; on a `button` it sets\nthe native `disabled` attribute. `endContent` holds a count or a badge and hides\non the rail.",
+      "translation": "`current` marque la page où se trouve l'utilisateur (`aria-current=\"page\"`). `disabled`\nretire un lien de l'ordre de tabulation et annule ses clics ; sur un `button`, il définit\nl'attribut natif `disabled`. `endContent` contient un compteur ou un badge et se masque\nsur le rail."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## Libellés {#labels}"
+    },
+    "b2e38a03107f": {
+      "source": "`labels` names the landmark and the trigger in both states, merged per key over\nprovider `defaultProps.labels`. An explicit `aria-label` on the root or the\ntrigger wins.",
+      "translation": "`labels` nomme le repère et le déclencheur dans les deux états, fusionnés clé par clé par-dessus\n`defaultProps.labels` du provider. Un `aria-label` explicite sur la racine ou sur le\ndéclencheur est prioritaire."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Accessibilité et clavier {#accessibility--keyboard}"
+    },
+    "d5b4524e76a7": {
+      "source": "- The root is a `<nav>` landmark named by `labels.landmark` (`\"Sidebar\"`).\n- `Sidebar.Trigger` is a button with `aria-expanded` and `aria-controls`\n  pointing at the sidebar. Its name switches between `labels.collapse` and\n  `labels.expand`.\n- `Sidebar.Group` is a `role=\"group\"`, named by its `Sidebar.GroupLabel` when it\n  has one.\n- The current item carries `aria-current=\"page\"`.\n- `Sidebar.SubmenuTrigger` is a disclosure button with `aria-expanded`, and\n  `aria-controls` while open.\n- On the rail, item labels are visually hidden but still name each item.\n- <kbd>Tab</kbd> moves through the items in order. While focus is on an item,\n  <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> move to the next or previous item\n  and <kbd>Home</kbd> / <kbd>End</kbd> to the first or last, skipping disabled\n  ones. Focus does not wrap.\n- <kbd>Enter</kbd> follows a link; <kbd>Enter</kbd> or <kbd>Space</kbd> presses\n  a button item or a submenu trigger.",
+      "translation": "- La racine est un repère `<nav>` nommé par `labels.landmark` (`\"Sidebar\"`).\n- `Sidebar.Trigger` est un bouton avec `aria-expanded` et `aria-controls`\n  pointant vers la barre latérale. Son nom alterne entre `labels.collapse` et\n  `labels.expand`.\n- `Sidebar.Group` est un `role=\"group\"`, nommé par son `Sidebar.GroupLabel` lorsqu'il\n  en a un.\n- L'élément actuel porte `aria-current=\"page\"`.\n- `Sidebar.SubmenuTrigger` est un bouton de divulgation avec `aria-expanded`, et\n  `aria-controls` lorsqu'il est ouvert.\n- Sur le rail, les libellés des éléments sont visuellement masqués mais nomment toujours chaque élément.\n- <kbd>Tab</kbd> parcourt les éléments dans l'ordre. Lorsque le focus est sur un élément,\n  <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> passent à l'élément suivant ou précédent\n  et <kbd>Home</kbd> / <kbd>End</kbd> au premier ou au dernier, en ignorant les éléments\n  désactivés. Le focus ne boucle pas.\n- <kbd>Enter</kbd> suit un lien ; <kbd>Enter</kbd> ou <kbd>Space</kbd> active\n  un élément bouton ou un déclencheur de sous-menu."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

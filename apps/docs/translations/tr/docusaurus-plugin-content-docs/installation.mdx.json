@@ -1,0 +1,105 @@
+{
+  "source": "docs/installation.mdx",
+  "segments": {
+    "c81b79df3c64": {
+      "source": "Installation",
+      "translation": "Kurulum"
+    },
+    "c72537ea5af1": {
+      "source": "Install the packages, import the token stylesheet, wrap the provider.",
+      "translation": "Paketleri kurun, token stil dosyasını içe aktarın, provider ile sarmalayın."
+    },
+    "8e7ffd34f883": {
+      "source": "# Installation {#installation}",
+      "translation": "# Kurulum {#installation}"
+    },
+    "cdc5542c2c92": {
+      "source": "Three steps. No config file. No build tool wiring beyond a CSS import.",
+      "translation": "Üç adım. Yapılandırma dosyası yok. Bir CSS içe aktarımı dışında derleme aracı bağlantısı yok."
+    },
+    "66a872125dc9": {
+      "source": "## 1. Install the packages {#1-install-the-packages}",
+      "translation": "## 1. Paketleri kurun {#1-install-the-packages}"
+    },
+    "a8bf11dc4d73": {
+      "source": "`@takeoff-design/tokens` is a **peer dependency** of `@takeoff-ui/react-spar`,\nso you install both side by side. This keeps a single tokens copy in your tree\nand lets you upgrade tokens independently of the React wrapper.",
+      "translation": "`@takeoff-design/tokens`, `@takeoff-ui/react-spar`'ın bir **peer dependency**'sidir; bu\nyüzden ikisini yan yana kurarsınız. Bu, ağacınızda tek bir token kopyası tutar ve\ntoken'ları React sarmalayıcısından bağımsız olarak yükseltmenize olanak tanır."
+    },
+    "0ed6666f8d21": {
+      "source": "`@turkish-technology/spar` is still a regular dependency of\n`@takeoff-ui/react-spar` and is installed automatically. Add it to your own\n`package.json` only if your app imports from it directly (for example, when\nusing Spar primitives that `react-spar` does not re-export).",
+      "translation": "`@turkish-technology/spar` hâlâ `@takeoff-ui/react-spar`'ın normal bir bağımlılığıdır ve\notomatik olarak kurulur. Onu kendi `package.json` dosyanıza yalnızca uygulamanız doğrudan\nondan içe aktarma yapıyorsa ekleyin (örneğin `react-spar`'ın yeniden dışa aktarmadığı Spar\nprimitive'lerini kullanırken)."
+    },
+    "993b9ccff9c1": {
+      "source": "**React version:** `@takeoff-ui/react-spar` targets React 19 only. If your app\nis on React 18, you'll get a runtime error; pin React 19 before installing.",
+      "translation": "**React sürümü:** `@takeoff-ui/react-spar` yalnızca React 19'u hedefler. Uygulamanız\nReact 18 kullanıyorsa çalışma zamanı hatası alırsınız; kurulumdan önce React 19'a sabitleyin."
+    },
+    "be23dffa3c59": {
+      "source": "## 2. Import the token stylesheet {#2-import-the-token-stylesheet}",
+      "translation": "## 2. Token stil dosyasını içe aktarın {#2-import-the-token-stylesheet}"
+    },
+    "8c30119b3426": {
+      "source": "Add this once to your app entry — `main.tsx`, `app/layout.tsx`, wherever your\nglobal CSS lives.",
+      "translation": "Bunu uygulamanızın giriş noktasına bir kez ekleyin — `main.tsx`, `app/layout.tsx` ya da global\nCSS'iniz neredeyse orası."
+    },
+    "f909d0c8d333": {
+      "source": "The tokens file is ~20KB gzipped and provides every CSS custom property the\ncomponents read (`--primary-base`, `--radius-m-base`, `--effect-1-default-base`,\nand so on).",
+      "translation": "Token dosyası gzip ile yaklaşık 20KB'tır ve komponentlerin okuduğu tüm CSS özel\nözelliklerini sağlar (`--primary-base`, `--radius-m-base`, `--effect-1-default-base`\nvb.)."
+    },
+    "b3273096ad64": {
+      "source": "## 3. Wrap your tree in the provider {#3-wrap-your-tree-in-the-provider}",
+      "translation": "## 3. Ağacınızı provider ile sarmalayın {#3-wrap-your-tree-in-the-provider}"
+    },
+    "deb7099d1c47": {
+      "source": "The provider renders no DOM element. It writes `data-theme` and the optional\n`lang` value to `document.documentElement`, then distributes theme-level\ncomponent defaults through React context.",
+      "translation": "Provider hiçbir DOM öğesi oluşturmaz. `data-theme` ve isteğe bağlı `lang` değerini\n`document.documentElement`'a yazar, ardından tema düzeyindeki komponent varsayılanlarını\nReact context aracılığıyla dağıtır."
+    },
+    "c5dd75677088": {
+      "source": "## That's it {#thats-it}",
+      "translation": "## Hepsi bu kadar {#thats-it}"
+    },
+    "b115124568eb": {
+      "source": "Import any component and it just works:",
+      "translation": "Herhangi bir komponenti içe aktarın, hemen çalışır:"
+    },
+    "874cb64897ba": {
+      "source": "No Tailwind preset, no Sass config, no Webpack loader. Tokens are plain CSS;\ncomponents are plain React.",
+      "translation": "Tailwind preset'i yok, Sass yapılandırması yok, Webpack loader'ı yok. Token'lar düz CSS'tir;\nkomponentler düz React'tir."
+    },
+    "d8a6abf321e8": {
+      "source": "## Framework-specific notes {#framework-specific-notes}",
+      "translation": "## Framework'e özgü notlar {#framework-specific-notes}"
+    },
+    "709e25a489a6": {
+      "source": "- **Next.js App Router** — put `TakeoffSparProvider` in your root\n  `app/layout.tsx`. The token CSS can import from `app/globals.css`.\n- **Vite** — import the token CSS anywhere in your entry; Vite handles CSS\n  ordering.\n- **Remix** — wrap `root.tsx`'s `<App />` in `TakeoffSparProvider`; link the\n  token CSS via `links()`.",
+      "translation": "- **Next.js App Router** — `TakeoffSparProvider`'ı kök `app/layout.tsx` dosyanıza\n  koyun. Token CSS'i `app/globals.css` içinden içe aktarılabilir.\n- **Vite** — token CSS'ini giriş noktanızın herhangi bir yerinde içe aktarın; CSS\n  sıralamasını Vite halleder.\n- **Remix** — `root.tsx` içindeki `<App />`'i `TakeoffSparProvider` ile sarmalayın; token\n  CSS'ini `links()` aracılığıyla bağlayın."
+    },
+    "789dc7f85b83": {
+      "source": "Visual customization is handled entirely through the Takeoff design tokens\nimported above — override CSS custom properties at the app root to rebrand.",
+      "translation": "Görsel özelleştirme tamamen yukarıda içe aktarılan Takeoff tasarım token'ları aracılığıyla\nyapılır — markayı yeniden düzenlemek için uygulama kökünde CSS özel özelliklerini geçersiz\nkılın."
+    },
+    "e720fc435950": {
+      "source": "## One more step, if you use an AI assistant {#one-more-step-if-you-use-an-ai-assistant}",
+      "translation": "## Bir yapay zekâ asistanı kullanıyorsanız bir adım daha {#one-more-step-if-you-use-an-ai-assistant}"
+    },
+    "0e69feba185f": {
+      "source": "Copilot, Cursor, and Claude do not know this library's component contracts by\ndefault. Add the generated guidance to the location used by your tool. For\nCursor or Claude, copy it to the consumer repository root:",
+      "translation": "Copilot, Cursor ve Claude bu kütüphanenin komponent sözleşmelerini varsayılan olarak\nbilmez. Oluşturulan yönergeleri aracınızın kullandığı konuma ekleyin. Cursor veya Claude\niçin bunu tüketici deponun köküne kopyalayın:"
+    },
+    "6b9433d93f97": {
+      "source": "For GitHub Copilot, use `.github/copilot-instructions.md` instead:",
+      "translation": "GitHub Copilot için bunun yerine `.github/copilot-instructions.md` kullanın:"
+    },
+    "1c8c79290078": {
+      "source": "If either destination already exists, merge the generated sections instead of\noverwriting the project's existing instructions.",
+      "translation": "Hedeflerden biri zaten mevcutsa, projenin mevcut yönergelerinin üzerine yazmak yerine\noluşturulan bölümleri birleştirin."
+    },
+    "bc501bd3857b": {
+      "source": "See [Using AI assistants](./ai-assistants) for tool-specific paths and how to\ngive an assistant the full component API.",
+      "translation": "Araca özgü yollar ve bir asistana komponent API'sinin tamamını nasıl vereceğiniz için\n[Yapay zekâ asistanlarını kullanma](./ai-assistants) sayfasına bakın."
+    },
+    "445c2cb31367": {
+      "source": "Continue with [Theming & tokens](./foundations/theming) for color mode, branded\ntheme bundles, and shared component defaults.",
+      "translation": "Renk modu, markalı tema paketleri ve paylaşılan komponent varsayılanları için\n[Tema ve token'lar](./foundations/theming) ile devam edin."
+    }
+  }
+}

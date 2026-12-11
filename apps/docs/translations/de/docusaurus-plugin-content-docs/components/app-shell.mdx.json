@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/app-shell.mdx",
+  "segments": {
+    "641dc8456642": {
+      "source": "AppShell",
+      "translation": "AppShell"
+    },
+    "7523e54508fd": {
+      "source": "The page frame that places a Header, a Sidebar and the main content, with a sticky header and sidebar, a skip link, and a drawer for the sidebar on narrow screens.",
+      "translation": "Der Seitenrahmen, der einen Header, eine Sidebar und den Hauptinhalt anordnet – mit fixiertem Header und fixierter Sidebar, einem Skip-Link und einem Drawer für die Sidebar auf schmalen Bildschirmen."
+    },
+    "a7214646d9f0": {
+      "source": "# AppShell {#appshell}",
+      "translation": "# AppShell {#appshell}"
+    },
+    "a3fa8cab421a": {
+      "source": "`AppShell` is the frame of an application page. It places a\n[Header](/docs/components/header), a [Sidebar](/docs/components/sidebar) and the\npage content on a grid. The header and the sidebar stay in view while the page\nscrolls. On narrow screens the sidebar moves into a drawer. It has no look of\nits own: the parts inside it bring the design.",
+      "translation": "`AppShell` ist der Rahmen einer Anwendungsseite. Sie ordnet einen\n[Header](/docs/components/header), eine [Sidebar](/docs/components/sidebar) und den\nSeiteninhalt in einem Raster an. Header und Sidebar bleiben sichtbar, während die Seite\nscrollt. Auf schmalen Bildschirmen wandert die Sidebar in einen Drawer. Sie hat kein eigenes\nAussehen: Das Design bringen die Teile in ihr mit."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "1b1465a6b72d": {
+      "source": "Every part is optional: a shell can have no header, or no sidebar.",
+      "translation": "Jeder Teil ist optional: Eine Shell kann ohne Header oder ohne Sidebar auskommen."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "b56e35dd9df0": {
+      "source": "## Layouts {#layouts}",
+      "translation": "## Layouts {#layouts}"
+    },
+    "2e3c196a947b": {
+      "source": "`layout` decides which of the two runs edge to edge.",
+      "translation": "`layout` legt fest, welcher der beiden Teile von Rand zu Rand reicht."
+    },
+    "04225a3ea3e6": {
+      "source": "- `header` (default): the header spans the full width and the sidebar sits under\n  it.\n- `sidebar`: the sidebar spans the full height and the header sits beside it,\n  over the content.",
+      "translation": "- `header` (Standard): Der Header erstreckt sich über die volle Breite und die Sidebar liegt\n  darunter.\n- `sidebar`: Die Sidebar erstreckt sich über die volle Höhe und der Header liegt daneben,\n  über dem Inhalt."
+    },
+    "652f448d11b6": {
+      "source": "## Scrolling {#scrolling}",
+      "translation": "## Scrollen {#scrolling}"
+    },
+    "4612471f3e29": {
+      "source": "The page itself scrolls, so anchors, find-in-page and scroll restoration work as\nusual. `AppShell.Header` sticks to the top and `AppShell.Sidebar` sticks under\nit: the shell measures the header (all its bars) and publishes the height as\n`--tk-app-shell-header-height` on the root. A long sidebar scrolls inside its\nown `Sidebar.Content`.",
+      "translation": "Die Seite selbst scrollt, sodass Anker, die Suche auf der Seite und die Wiederherstellung der\nScrollposition wie gewohnt funktionieren. `AppShell.Header` bleibt oben fixiert und `AppShell.Sidebar` bleibt\ndarunter fixiert: Die Shell misst den Header (alle seine Leisten) und veröffentlicht die Höhe als\n`--tk-app-shell-header-height` am Root-Element. Eine lange Sidebar scrollt innerhalb ihres\neigenen `Sidebar.Content`."
+    },
+    "9e5552674bec": {
+      "source": "The shell is at least as tall as the viewport. A shell embedded in a scrolling\nbox of its own sets `--tk-app-shell-height` to that box's height, as the\nplayground above does.",
+      "translation": "Die Shell ist mindestens so hoch wie der Viewport. Eine Shell, die in eine eigene scrollende\nBox eingebettet ist, setzt `--tk-app-shell-height` auf die Höhe dieser Box, wie es der\nPlayground oben tut."
+    },
+    "a67d00ea6a60": {
+      "source": "Leave `Header`'s own `sticky` prop off inside the shell: `AppShell.Header`\nalready sticks.",
+      "translation": "Lassen Sie die eigene `sticky`-Prop des `Header` innerhalb der Shell weg: `AppShell.Header`\nist bereits fixiert."
+    },
+    "fc22d4e024ae": {
+      "source": "## Narrow screens {#narrow-screens}",
+      "translation": "## Schmale Bildschirme {#narrow-screens}"
+    },
+    "fe59c8d9ef78": {
+      "source": "Below 905px of viewport width (the `md` breakpoint), the sidebar leaves the grid\nand opens as a drawer from the start edge. `AppShell.SidebarTrigger` opens it.\nThe trigger renders only its button and hides itself at wider widths, so place\nit in the header bar. Narrow the browser window to try it in the playground.",
+      "translation": "Unterhalb einer Viewport-Breite von 905px (dem Breakpoint `md`) verlässt die Sidebar das Raster\nund öffnet sich als Drawer vom Anfangsrand. `AppShell.SidebarTrigger` öffnet ihn.\nDer Trigger rendert nur seinen Button und blendet sich bei größeren Breiten aus, platzieren Sie\nihn daher in der Header-Leiste. Verkleinern Sie das Browserfenster, um es im Playground auszuprobieren."
+    },
+    "910ddf753718": {
+      "source": "The drawer is a Takeoff [Drawer](/docs/components/drawer): it traps focus,\ncloses on <kbd>Escape</kbd> or an overlay click, and returns focus to the\ntrigger. Following a link inside it closes it too, including client-side router\nlinks. Widening the window past the breakpoint closes an open drawer.",
+      "translation": "Der Drawer ist ein Takeoff-[Drawer](/docs/components/drawer): Er hält den Fokus gefangen,\nschließt sich bei <kbd>Escape</kbd> oder einem Klick auf das Overlay und gibt den Fokus an den\nTrigger zurück. Auch das Folgen eines Links darin schließt ihn, einschließlich clientseitiger\nRouter-Links. Wird das Fenster über den Breakpoint hinaus verbreitert, schließt sich ein offener Drawer."
+    },
+    "9c587dc9df07": {
+      "source": "`sidebarOpen` / `defaultSidebarOpen` / `onSidebarOpenChange` control the drawer.\nThe drawer shows the `Sidebar` as it is, so a collapsed sidebar stays a rail\nthere. Keep the sidebar expanded on narrow screens, or hide its\n`Sidebar.Trigger`.",
+      "translation": "`sidebarOpen` / `defaultSidebarOpen` / `onSidebarOpenChange` steuern den Drawer.\nDer Drawer zeigt die `Sidebar` so, wie sie ist, sodass eine eingeklappte Sidebar dort eine\nRail bleibt. Lassen Sie die Sidebar auf schmalen Bildschirmen ausgeklappt oder blenden Sie ihren\n`Sidebar.Trigger` aus."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "ec0183561d48": {
+      "source": "- `AppShell.Main` is the page's `<main>` landmark. `Header` and `Sidebar` bring\n  the banner and navigation landmarks.\n- The first focusable element is a \"Skip to main content\" link. It stays hidden\n  until it gets focus, then jumps to `AppShell.Main` and moves focus there.\n- `AppShell.SidebarTrigger` is named \"Open navigation\" by default and reports\n  the drawer state with `aria-expanded`.\n- The drawer is a dialog named \"Navigation\".\n- `labels` (`skipToContent`, `navigation`, `openNavigation`) changes these\n  strings, per key, over provider `defaultProps.labels`.",
+      "translation": "- `AppShell.Main` ist die `<main>`-Landmark der Seite. `Header` und `Sidebar` bringen\n  die Banner- und Navigations-Landmarks mit.\n- Das erste fokussierbare Element ist ein Link „Skip to main content“. Er bleibt ausgeblendet,\n  bis er den Fokus erhält, springt dann zu `AppShell.Main` und verschiebt den Fokus dorthin.\n- `AppShell.SidebarTrigger` heißt standardmäßig „Open navigation“ und meldet\n  den Zustand des Drawers über `aria-expanded`.\n- Der Drawer ist ein Dialog mit dem Namen „Navigation“.\n- `labels` (`skipToContent`, `navigation`, `openNavigation`) ändert diese\n  Texte pro Schlüssel und hat Vorrang vor `defaultProps.labels` des Providers."
+    },
+    "e6adbdd7ecf9": {
+      "source": "| Key               | Action                                       |\n| ----------------- | -------------------------------------------- |\n| `Tab` (first)     | Shows the skip link                          |\n| `Enter`           | On the skip link, moves focus to the content |\n| `Enter` / `Space` | On the trigger, opens the drawer             |\n| `Escape`          | Closes the drawer and focuses the trigger    |",
+      "translation": "| Taste               | Aktion                                       |\n| ----------------- | -------------------------------------------- |\n| `Tab` (erstes Mal)     | Zeigt den Skip-Link                          |\n| `Enter`           | Verschiebt auf dem Skip-Link den Fokus zum Inhalt |\n| `Enter` / `Space` | Öffnet auf dem Trigger den Drawer             |\n| `Escape`          | Schließt den Drawer und fokussiert den Trigger    |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

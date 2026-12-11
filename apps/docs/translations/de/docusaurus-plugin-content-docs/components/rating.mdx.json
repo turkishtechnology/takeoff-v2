@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/rating.mdx",
+  "segments": {
+    "6437b7bf6558": {
+      "source": "Rating",
+      "translation": "Rating"
+    },
+    "3e2e291cf227": {
+      "source": "Lets people pick a score from a row of stars, hearts, dots or numbered boxes, with half-value display, read-only and disabled states.",
+      "translation": "Ermöglicht die Auswahl einer Bewertung aus einer Reihe von Sternen, Herzen, Punkten oder nummerierten Kästchen, mit Anzeige halber Werte sowie schreibgeschützten und deaktivierten Zuständen."
+    },
+    "df4cb97bac3b": {
+      "source": "# Rating {#rating}",
+      "translation": "# Rating {#rating}"
+    },
+    "76fc4b829cdb": {
+      "source": "`Rating` lets people pick a whole score from a row of stars, hearts, dots or\nnumbered boxes. It is a radio group underneath: the root is a\n`role=\"radiogroup\"` and every score is a `role=\"radio\"`, so keyboard, focus,\nform submission and `Field` wiring come from Spar's `Radio`.",
+      "translation": "Mit `Rating` lässt sich eine ganzzahlige Bewertung aus einer Reihe von Sternen, Herzen, Punkten oder\nnummerierten Kästchen auswählen. Darunter steckt eine Radio-Gruppe: Das Root-Element ist eine\n`role=\"radiogroup\"` und jede Bewertung ist ein `role=\"radio\"`, sodass Tastatur, Fokus,\nFormularübermittlung und `Field`-Anbindung vom `Radio` von Spar stammen."
+    },
+    "42c08ae31c63": {
+      "source": "Without children the root renders `max` items on its own, so `<Rating />` is the\nwhole anatomy in most screens. Compose `Rating.Item`s when a score needs custom\ncontent.",
+      "translation": "Ohne Kinder rendert das Root-Element selbst `max` Einträge, sodass `<Rating />` auf den meisten\nBildschirmen der komplette Aufbau ist. Kombinieren Sie `Rating.Item`s, wenn eine Bewertung eigene\nInhalte benötigt."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "158c390de567": {
+      "source": "## Types {#types}",
+      "translation": "## Typen {#types}"
+    },
+    "f3a634e52b85": {
+      "source": "`type` picks the glyph: `star` (default), `heart`, `dot`, or `number` for\nnumbered boxes that take a red-to-green colour as they are picked.",
+      "translation": "`type` wählt das Symbol: `star` (Standard), `heart`, `dot` oder `number` für\nnummerierte Kästchen, die bei der Auswahl eine Farbe von Rot bis Grün annehmen."
+    },
+    "88569ac1f500": {
+      "source": "## Max and value text {#max-and-value-text}",
+      "translation": "## Maximum und Werttext {#max-and-value-text}"
+    },
+    "3335eb0be202": {
+      "source": "`max` sets how many items the root renders (default `5`). `showValue` prints the\nzero-padded score under each glyph; numbered boxes already show theirs.",
+      "translation": "`max` legt fest, wie viele Einträge das Root-Element rendert (Standard `5`). `showValue` zeigt die\nmit Nullen aufgefüllte Bewertung unter jedem Symbol an; nummerierte Kästchen zeigen ihre bereits an."
+    },
+    "92b202a51979": {
+      "source": "## Half values {#half-values}",
+      "translation": "## Halbe Werte {#half-values}"
+    },
+    "9efb50050f0b": {
+      "source": "A fractional `value` (e.g. an average of `3.5`) draws a half fill on the next\nitem. Half values are display-only: no item reads as checked, nothing is\nsubmitted, and picking always yields a whole score — so pair them with\n`readOnly` and put the exact value in the accessible name.",
+      "translation": "Ein gebrochener `value` (z. B. ein Durchschnitt von `3.5`) füllt den nächsten Eintrag zur Hälfte.\nHalbe Werte dienen nur der Anzeige: Kein Eintrag gilt als ausgewählt, nichts wird\nübermittelt, und eine Auswahl ergibt immer eine ganzzahlige Bewertung – kombinieren Sie sie daher mit\n`readOnly` und geben Sie den genauen Wert im zugänglichen Namen an."
+    },
+    "82a7d0527dd1": {
+      "source": "## Read-only and disabled {#read-only-and-disabled}",
+      "translation": "## Schreibgeschützt und deaktiviert {#read-only-and-disabled}"
+    },
+    "86d5926cbecc": {
+      "source": "`readOnly` keeps the rating focusable and its value announced, but blocks\nchanges and the hover preview. `disabled` greys every item out and takes the\ngroup out of the tab order. Both are inherited from a surrounding `Field`.",
+      "translation": "`readOnly` hält die Bewertung fokussierbar und ihren Wert angesagt, verhindert aber\nÄnderungen und die Hover-Vorschau. `disabled` graut alle Einträge aus und nimmt die\nGruppe aus der Tab-Reihenfolge. Beide werden von einem umgebenden `Field` geerbt."
+    },
+    "f4f3556d08fa": {
+      "source": "## Forms {#forms}",
+      "translation": "## Formulare {#forms}"
+    },
+    "c86aab2744e9": {
+      "source": "Give the rating a `name` and the picked score is submitted with the form as a\nstring (`\"4\"`). `required` (own or from a `Field`) uses native radio validation.",
+      "translation": "Geben Sie der Bewertung einen `name`, und die gewählte Bewertung wird mit dem Formular als\nZeichenkette (`\"4\"`) übermittelt. `required` (eigenes oder von einem `Field`) nutzt die native Radio-Validierung."
+    },
+    "a0382859d25a": {
+      "source": "## Custom items {#custom-items}",
+      "translation": "## Eigene Einträge {#custom-items}"
+    },
+    "0fe1e6d69e5b": {
+      "source": "Children replace the default glyph. A function child receives the item's `fill`\n(`'full' | 'half' | 'empty'`), `isChecked` and `value`.",
+      "translation": "Kinder ersetzen das Standardsymbol. Ein Funktionskind erhält den `fill` des Eintrags\n(`'full' | 'half' | 'empty'`), `isChecked` und `value`."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "19f9a3df3dab": {
+      "source": "- The root is a `role=\"radiogroup\"`; name it with `aria-label` or a\n  `Field.Label`. Each item is a `role=\"radio\"` named from `itemLabel` (default\n  `\"{value} of {max}\"`), so the glyphs themselves stay `aria-hidden`.\n- Arrow keys move and pick the score, Home and End jump to the first and last\n  item, and Tab leaves the group (roving tabindex).\n- `readOnly` exposes `aria-readonly` on the group; `disabled`, `required` and\n  `invalid` map to their ARIA counterparts and inherit from `Field`.\n- The hover preview is CSS only, so pointer movement never changes the value or\n  what assistive technology announces.",
+      "translation": "- Das Root-Element ist eine `role=\"radiogroup\"`; benennen Sie sie mit `aria-label` oder einem\n  `Field.Label`. Jeder Eintrag ist ein `role=\"radio\"`, benannt über `itemLabel` (Standard\n  `\"{value} of {max}\"`), sodass die Symbole selbst `aria-hidden` bleiben.\n- Pfeiltasten bewegen und wählen die Bewertung, Home und End springen zum ersten und letzten\n  Eintrag, und Tab verlässt die Gruppe (Roving Tabindex).\n- `readOnly` setzt `aria-readonly` auf die Gruppe; `disabled`, `required` und\n  `invalid` werden ihren ARIA-Entsprechungen zugeordnet und von `Field` geerbt.\n- Die Hover-Vorschau ist reines CSS, sodass Zeigerbewegungen weder den Wert noch\n  die Ansage assistiver Technologien verändern."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

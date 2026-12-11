@@ -1,0 +1,73 @@
+{
+  "source": "docs/components/field.mdx",
+  "segments": {
+    "c326a4660b67": {
+      "source": "Field",
+      "translation": "Field"
+    },
+    "24eef392a713": {
+      "source": "Wraps a form control with a label, helper text, and validation message, and cascades disabled / required / invalid state to the control inside it.",
+      "translation": "Umschließt ein Formularsteuerelement mit Label, Hilfetext und Validierungsmeldung und gibt den Zustand disabled / required / invalid an das enthaltene Steuerelement weiter."
+    },
+    "47a9ed9afcb0": {
+      "source": "# Field {#field}",
+      "translation": "# Field {#field}"
+    },
+    "3b3aaed9fb16": {
+      "source": "`Field` is the wrapper you put around a form control. It renders the label,\nhelper text, and validation message, wires them to the control with the right\n`id` / `aria-describedby` / `aria-invalid` associations, and cascades\n`disabled`, `required`, `invalid`, `optional`, and `readOnly` down to whatever\ncontrol sits inside it.",
+      "translation": "`Field` ist der Wrapper, den Sie um ein Formularsteuerelement legen. Er rendert das Label,\nden Hilfetext und die Validierungsmeldung, verknüpft sie über die richtigen\n`id`- / `aria-describedby`- / `aria-invalid`-Zuordnungen mit dem Steuerelement und gibt\n`disabled`, `required`, `invalid`, `optional` und `readOnly` an jedes\nSteuerelement weiter, das sich darin befindet."
+    },
+    "0678af493cd9": {
+      "source": "You set state once on the `Field`; the control inherits it.",
+      "translation": "Sie setzen den Zustand einmal auf dem `Field`; das Steuerelement erbt ihn."
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Aufbau {#anatomy}"
+    },
+    "479b46af545c": {
+      "source": "Compose only the parts you need — each is optional except the control itself:",
+      "translation": "Verwenden Sie nur die Teile, die Sie benötigen – außer dem Steuerelement selbst ist jeder Teil optional:"
+    },
+    "09454fbdbce4": {
+      "source": "`Field.ErrorMessage` renders only while the field is `invalid`, so you can leave\nit mounted unconditionally.",
+      "translation": "`Field.ErrorMessage` wird nur gerendert, solange das Feld `invalid` ist, daher können Sie es\nbedingungslos gemountet lassen."
+    },
+    "aa57945bac1d": {
+      "source": "## Validation state {#validation-state}",
+      "translation": "## Validierungszustand {#validation-state}"
+    },
+    "26257fa55f89": {
+      "source": "Drive `invalid` from your own validation and swap the description for the error\nmessage. The control picks up `aria-invalid` from the Field — you don't set it\non the `Input`.",
+      "translation": "Steuern Sie `invalid` über Ihre eigene Validierung und tauschen Sie die Beschreibung gegen die\nFehlermeldung aus. Das Steuerelement übernimmt `aria-invalid` vom Field – Sie setzen es nicht\nauf dem `Input`."
+    },
+    "284c8018910d": {
+      "source": "## Any control, not just Input {#any-control-not-just-input}",
+      "translation": "## Jedes Steuerelement, nicht nur Input {#any-control-not-just-input}"
+    },
+    "f27dd15dfe55": {
+      "source": "The same wrapper works for `Switch`, `Checkbox`, `Radio`, `Select`, and\n`Slider`. Nothing about the markup changes.",
+      "translation": "Derselbe Wrapper funktioniert für `Switch`, `Checkbox`, `Radio`, `Select` und\n`Slider`. Am Markup ändert sich nichts."
+    },
+    "b8812f645d17": {
+      "source": ":::tip",
+      "translation": ":::tip"
+    },
+    "de626b429cc0": {
+      "source": "Reach for [`Label`](./label) instead when you only need the label primitive — a\nsection title, or a manual `htmlFor` association to a native control. `Field` is\nfor the full label + description + error layout with shared state.",
+      "translation": "Greifen Sie stattdessen zu [`Label`](./label), wenn Sie nur das Label-Primitive benötigen – einen\nAbschnittstitel oder eine manuelle `htmlFor`-Zuordnung zu einem nativen Steuerelement. `Field` ist\nfür das vollständige Layout aus Label, Beschreibung und Fehler mit gemeinsamem Zustand gedacht."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "419d122488b4": {
+      "source": "- The label is associated with the control via a generated `id`, so\n  `Field.Label` needs no `htmlFor`.\n- `Field.Description` and `Field.ErrorMessage` are linked through\n  `aria-describedby` on the control.\n- `Field.ErrorMessage` carries `role=\"alert\"`, so a validation failure is\n  announced when it appears.\n- `required` renders the asterisk as a decorative slot; the requirement itself\n  is conveyed to assistive technology through the control's `required`\n  attribute, not the glyph.\n- Setting `disabled` or `readOnly` on the Field applies the matching state to\n  the nested control — don't set it in both places.",
+      "translation": "- Das Label wird über eine generierte `id` mit dem Steuerelement verknüpft, daher\n  benötigt `Field.Label` kein `htmlFor`.\n- `Field.Description` und `Field.ErrorMessage` werden über\n  `aria-describedby` am Steuerelement verknüpft.\n- `Field.ErrorMessage` trägt `role=\"alert\"`, sodass ein Validierungsfehler\n  beim Erscheinen angesagt wird.\n- `required` rendert das Sternchen als dekorativen Slot; die Anforderung selbst\n  wird assistiven Technologien über das Attribut `required` des Steuerelements vermittelt,\n  nicht über das Zeichen.\n- Das Setzen von `disabled` oder `readOnly` auf dem Field wendet den entsprechenden Zustand auf\n  das verschachtelte Steuerelement an – setzen Sie es nicht an beiden Stellen."
+    },
+    "424c23b3df82": {
+      "source": "## API {#api}",
+      "translation": "## API {#api}"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/app-shell.mdx",
+  "segments": {
+    "641dc8456642": {
+      "source": "AppShell",
+      "translation": "AppShell"
+    },
+    "7523e54508fd": {
+      "source": "The page frame that places a Header, a Sidebar and the main content, with a sticky header and sidebar, a skip link, and a drawer for the sidebar on narrow screens.",
+      "translation": "Bir Header, bir Sidebar ve ana içeriği yerleştiren; yapışkan header ve sidebar, bir atlama bağlantısı ve dar ekranlarda sidebar için bir çekmece sunan sayfa çerçevesi."
+    },
+    "a7214646d9f0": {
+      "source": "# AppShell {#appshell}",
+      "translation": "# AppShell {#appshell}"
+    },
+    "a3fa8cab421a": {
+      "source": "`AppShell` is the frame of an application page. It places a\n[Header](/docs/components/header), a [Sidebar](/docs/components/sidebar) and the\npage content on a grid. The header and the sidebar stay in view while the page\nscrolls. On narrow screens the sidebar moves into a drawer. It has no look of\nits own: the parts inside it bring the design.",
+      "translation": "`AppShell` bir uygulama sayfasının çerçevesidir. Bir\n[Header](/docs/components/header), bir [Sidebar](/docs/components/sidebar) ve\nsayfa içeriğini bir ızgara üzerine yerleştirir. Sayfa kaydırılırken header ve\nsidebar görünür kalır. Dar ekranlarda sidebar bir çekmeceye taşınır. Kendine ait\nbir görünümü yoktur: tasarımı içindeki parçalar getirir."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "1b1465a6b72d": {
+      "source": "Every part is optional: a shell can have no header, or no sidebar.",
+      "translation": "Her parça isteğe bağlıdır: bir shell header'sız veya sidebar'sız olabilir."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "b56e35dd9df0": {
+      "source": "## Layouts {#layouts}",
+      "translation": "## Yerleşimler {#layouts}"
+    },
+    "2e3c196a947b": {
+      "source": "`layout` decides which of the two runs edge to edge.",
+      "translation": "`layout`, ikisinden hangisinin kenardan kenara uzanacağını belirler."
+    },
+    "04225a3ea3e6": {
+      "source": "- `header` (default): the header spans the full width and the sidebar sits under\n  it.\n- `sidebar`: the sidebar spans the full height and the header sits beside it,\n  over the content.",
+      "translation": "- `header` (varsayılan): header tüm genişliği kaplar ve sidebar onun altında\n  yer alır.\n- `sidebar`: sidebar tüm yüksekliği kaplar ve header onun yanında, içeriğin\n  üzerinde yer alır."
+    },
+    "652f448d11b6": {
+      "source": "## Scrolling {#scrolling}",
+      "translation": "## Kaydırma {#scrolling}"
+    },
+    "4612471f3e29": {
+      "source": "The page itself scrolls, so anchors, find-in-page and scroll restoration work as\nusual. `AppShell.Header` sticks to the top and `AppShell.Sidebar` sticks under\nit: the shell measures the header (all its bars) and publishes the height as\n`--tk-app-shell-header-height` on the root. A long sidebar scrolls inside its\nown `Sidebar.Content`.",
+      "translation": "Sayfanın kendisi kaydırılır; bu nedenle çapalar, sayfada bulma ve kaydırma\nkonumunun geri yüklenmesi her zamanki gibi çalışır. `AppShell.Header` en üste,\n`AppShell.Sidebar` ise onun altına yapışır: shell, header'ı (tüm çubuklarıyla)\nölçer ve yüksekliği kökte `--tk-app-shell-header-height` olarak yayımlar. Uzun\nbir sidebar kendi `Sidebar.Content` alanı içinde kaydırılır."
+    },
+    "9e5552674bec": {
+      "source": "The shell is at least as tall as the viewport. A shell embedded in a scrolling\nbox of its own sets `--tk-app-shell-height` to that box's height, as the\nplayground above does.",
+      "translation": "Shell en az viewport kadar yüksektir. Kendine ait kaydırılan bir kutunun içine\ngömülen bir shell, yukarıdaki deneme alanında olduğu gibi\n`--tk-app-shell-height` değerini o kutunun yüksekliğine ayarlar."
+    },
+    "a67d00ea6a60": {
+      "source": "Leave `Header`'s own `sticky` prop off inside the shell: `AppShell.Header`\nalready sticks.",
+      "translation": "Shell içinde `Header`'ın kendi `sticky` prop'unu kapalı bırakın: `AppShell.Header`\nzaten yapışkandır."
+    },
+    "fc22d4e024ae": {
+      "source": "## Narrow screens {#narrow-screens}",
+      "translation": "## Dar ekranlar {#narrow-screens}"
+    },
+    "fe59c8d9ef78": {
+      "source": "Below 905px of viewport width (the `md` breakpoint), the sidebar leaves the grid\nand opens as a drawer from the start edge. `AppShell.SidebarTrigger` opens it.\nThe trigger renders only its button and hides itself at wider widths, so place\nit in the header bar. Narrow the browser window to try it in the playground.",
+      "translation": "Viewport genişliği 905px'in (`md` kırılma noktası) altına düştüğünde sidebar\nızgaradan çıkar ve başlangıç kenarından açılan bir çekmeceye dönüşür. Çekmeceyi\n`AppShell.SidebarTrigger` açar. Tetikleyici yalnızca kendi düğmesini oluşturur ve\ndaha geniş ekranlarda kendini gizler; bu nedenle onu header çubuğuna yerleştirin.\nDeneme alanında denemek için tarayıcı penceresini daraltın."
+    },
+    "910ddf753718": {
+      "source": "The drawer is a Takeoff [Drawer](/docs/components/drawer): it traps focus,\ncloses on <kbd>Escape</kbd> or an overlay click, and returns focus to the\ntrigger. Following a link inside it closes it too, including client-side router\nlinks. Widening the window past the breakpoint closes an open drawer.",
+      "translation": "Çekmece bir Takeoff [Drawer](/docs/components/drawer) komponentidir: odağı\nhapseder, <kbd>Escape</kbd> tuşuyla veya katmana tıklanınca kapanır ve odağı\ntetikleyiciye döndürür. İçindeki bir bağlantıya gitmek de, istemci tarafı router\nbağlantıları dahil, çekmeceyi kapatır. Pencereyi kırılma noktasının ötesine\ngenişletmek açık bir çekmeceyi kapatır."
+    },
+    "9c587dc9df07": {
+      "source": "`sidebarOpen` / `defaultSidebarOpen` / `onSidebarOpenChange` control the drawer.\nThe drawer shows the `Sidebar` as it is, so a collapsed sidebar stays a rail\nthere. Keep the sidebar expanded on narrow screens, or hide its\n`Sidebar.Trigger`.",
+      "translation": "`sidebarOpen` / `defaultSidebarOpen` / `onSidebarOpenChange` çekmeceyi kontrol eder.\nÇekmece `Sidebar` komponentini olduğu gibi gösterir; bu nedenle daraltılmış bir\nsidebar orada da ray olarak kalır. Dar ekranlarda sidebar'ı genişletilmiş tutun\nveya `Sidebar.Trigger` öğesini gizleyin."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "ec0183561d48": {
+      "source": "- `AppShell.Main` is the page's `<main>` landmark. `Header` and `Sidebar` bring\n  the banner and navigation landmarks.\n- The first focusable element is a \"Skip to main content\" link. It stays hidden\n  until it gets focus, then jumps to `AppShell.Main` and moves focus there.\n- `AppShell.SidebarTrigger` is named \"Open navigation\" by default and reports\n  the drawer state with `aria-expanded`.\n- The drawer is a dialog named \"Navigation\".\n- `labels` (`skipToContent`, `navigation`, `openNavigation`) changes these\n  strings, per key, over provider `defaultProps.labels`.",
+      "translation": "- `AppShell.Main`, sayfanın `<main>` landmark'ıdır. `Header` ve `Sidebar` banner\n  ve navigation landmark'larını getirir.\n- İlk odaklanabilir eleman \"Skip to main content\" bağlantısıdır. Odak alana\n  kadar gizli kalır; ardından `AppShell.Main` öğesine atlar ve odağı oraya taşır.\n- `AppShell.SidebarTrigger` varsayılan olarak \"Open navigation\" adını taşır ve\n  çekmece durumunu `aria-expanded` ile bildirir.\n- Çekmece \"Navigation\" adlı bir dialog'dur.\n- `labels` (`skipToContent`, `navigation`, `openNavigation`) bu metinleri\n  anahtar bazında, sağlayıcının `defaultProps.labels` değerinin önüne geçerek değiştirir."
+    },
+    "e6adbdd7ecf9": {
+      "source": "| Key               | Action                                       |\n| ----------------- | -------------------------------------------- |\n| `Tab` (first)     | Shows the skip link                          |\n| `Enter`           | On the skip link, moves focus to the content |\n| `Enter` / `Space` | On the trigger, opens the drawer             |\n| `Escape`          | Closes the drawer and focuses the trigger    |",
+      "translation": "| Tuş               | Eylem                                       |\n| ----------------- | -------------------------------------------- |\n| `Tab` (ilk)     | Atlama bağlantısını gösterir                          |\n| `Enter`           | Atlama bağlantısında odağı içeriğe taşır |\n| `Enter` / `Space` | Tetikleyicide çekmeceyi açar             |\n| `Escape`          | Çekmeceyi kapatır ve tetikleyiciyi odaklar    |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

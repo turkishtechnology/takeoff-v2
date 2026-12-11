@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/pagination.mdx",
+  "segments": {
+    "100325b8d6de": {
+      "source": "Pagination",
+      "translation": "Pagination"
+    },
+    "d15dbf8d742f": {
+      "source": "Moves through pages of results with page reports, a page range with ellipses, first/previous/next/last controls, a page-size select, and a page-jump input.",
+      "translation": "يتنقل بين صفحات النتائج مع تقارير الصفحات، ونطاق صفحات بعلامات حذف، وعناصر تحكم الأولى/السابقة/التالية/الأخيرة، وقائمة لاختيار حجم الصفحة، وحقل إدخال للانتقال إلى صفحة."
+    },
+    "af0f81f6cb21": {
+      "source": "# Pagination {#pagination}",
+      "translation": "# Pagination {#pagination}"
+    },
+    "e3cbc37ce440": {
+      "source": "`Pagination` moves through pages of results. It reports the current page and\nitem range, shows a page range that keeps the same width while paging (an\nellipsis stands for the hidden pages), offers first/previous/next/last buttons,\nand lets the user change the page size or jump to a page by number. For a\n`Table`, use its built-in `pagination` prop instead; both share the same Spar\nprimitive.",
+      "translation": "يتنقل `Pagination` بين صفحات النتائج. فهو يعرض الصفحة الحالية ونطاق العناصر، ويُظهر نطاق صفحات يحافظ على العرض نفسه أثناء التنقل (وتمثّل علامة الحذف الصفحات المخفية)، ويوفر أزرار الأولى/السابقة/التالية/الأخيرة، ويتيح للمستخدم تغيير حجم الصفحة أو الانتقال إلى صفحة برقمها. بالنسبة إلى `Table`، استخدم بدلًا من ذلك الخاصية المدمجة `pagination`؛ إذ يشترك كلاهما في العنصر الأساسي نفسه من Spar."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "58e258d054aa": {
+      "source": "Without children, `Pagination` renders exactly this anatomy (or the compact one,\nsee below), so `<Pagination totalItems={240} />` is a complete control.",
+      "translation": "من دون عناصر أبناء، يعرض `Pagination` هذه البنية تمامًا (أو البنية المدمجة، انظر أدناه)، لذا فإن `<Pagination totalItems={240} />` عنصر تحكم مكتمل."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## النوع {#type}"
+    },
+    "77f5142cac3b": {
+      "source": "`type=\"outlined\"` (the default) borders every page cell, `type=\"text\"` leaves\nthem bare, and `type=\"grouped\"` draws one box around the control row with a\ndivider between each pair of edge buttons.",
+      "translation": "يضيف `type=\"outlined\"` (القيمة الافتراضية) حدًّا لكل خلية صفحة، ويتركها `type=\"text\"` دون حدود، ويرسم `type=\"grouped\"` إطارًا واحدًا حول صف عناصر التحكم مع فاصل بين كل زوج من أزرار الأطراف."
+    },
+    "e8c6f55b0f07": {
+      "source": "## Rounded {#rounded}",
+      "translation": "## الحواف الدائرية {#rounded}"
+    },
+    "2e01e1430c44": {
+      "source": "## Compact {#compact}",
+      "translation": "## الوضع المدمج {#compact}"
+    },
+    "cd9ee096ae34": {
+      "source": "`mode=\"compact\"` swaps the page range for a page input between the previous and\nnext buttons. The input applies the typed page on <kbd>Enter</kbd> or when it\nloses focus; the page size stays at the end.",
+      "translation": "يستبدل `mode=\"compact\"` نطاق الصفحات بحقل إدخال للصفحة بين زري السابقة والتالية. يطبّق حقل الإدخال الصفحة المكتوبة عند الضغط على <kbd>Enter</kbd> أو عند فقدانه التركيز؛ ويبقى حجم الصفحة في النهاية."
+    },
+    "11c281760391": {
+      "source": "## Composition {#composition}",
+      "translation": "## التركيب {#composition}"
+    },
+    "9a76208a0ea6": {
+      "source": "Compose the parts to drop or reorder pieces: here only the item report, the\nprevious/next buttons and the page range. `Pagination.Info`,\n`Pagination.Controls` and `Pagination.Actions` render their default children\nwhen left empty.",
+      "translation": "ركّب الأجزاء لحذف بعض القطع أو إعادة ترتيبها: هنا تقرير العناصر وزرا السابقة/التالية ونطاق الصفحات فقط. يعرض كل من `Pagination.Info` و`Pagination.Controls` و`Pagination.Actions` عناصره الأبناء الافتراضية عند تركه فارغًا."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## الوضع المتحكَّم به {#controlled}"
+    },
+    "ffed12196b72": {
+      "source": "`page` / `onPageChange` and `pageSize` / `onPageSizeChange` are controlled\npairs; `defaultPage` / `defaultPageSize` start an uncontrolled one. Pages are\n1-based. Changing the page size keeps the first visible item on screen, so it\ncan move the page as well: `onPageChange` fires first, then `onPageSizeChange`.",
+      "translation": "يمثّل `page` / `onPageChange` و`pageSize` / `onPageSizeChange` أزواجًا متحكَّمًا بها؛ بينما يبدأ `defaultPage` / `defaultPageSize` زوجًا غير متحكَّم به. ترقيم الصفحات يبدأ من 1. يحافظ تغيير حجم الصفحة على أول عنصر مرئي على الشاشة، لذا قد يؤدي أيضًا إلى تغيير الصفحة: يُطلَق `onPageChange` أولًا، ثم `onPageSizeChange`."
+    },
+    "e007bbdbdd71": {
+      "source": "## Page range {#page-range}",
+      "translation": "## نطاق الصفحات {#page-range}"
+    },
+    "b01db4c57139": {
+      "source": "The range always shows the first and last page (`boundaryCount`, default `1`)\nand the current page with `siblingCount` neighbours on each side (default `1`).\nThe number of items stays the same while paging, so the row never changes width.",
+      "translation": "يعرض النطاق دائمًا الصفحة الأولى والأخيرة (`boundaryCount`، والقيمة الافتراضية `1`) والصفحة الحالية مع `siblingCount` من الصفحات المجاورة على كل جانب (والقيمة الافتراضية `1`). يبقى عدد العناصر ثابتًا أثناء التنقل، لذا لا يتغير عرض الصف أبدًا."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## التسميات {#labels}"
+    },
+    "83e702dddef7": {
+      "source": "Every visible string and accessible name comes from `labels`, merged per key\nover provider `defaultProps.labels`. Templates use `{page}`, `{pageCount}`,\n`{start}`, `{end}` and `{total}`; an empty value falls back to the English\ndefault.",
+      "translation": "تأتي كل سلسلة نصية مرئية وكل اسم متاح لتقنيات الوصول من `labels`، وتُدمج لكل مفتاح فوق `defaultProps.labels` الخاصة بالموفّر. تستخدم القوالب `{page}` و`{pageCount}` و`{start}` و`{end}` و`{total}`؛ وعند ترك القيمة فارغة تُستخدم القيمة الافتراضية الإنجليزية."
+    },
+    "b473f3999658": {
+      "source": "## Disabled {#disabled}",
+      "translation": "## الحالة المعطّلة {#disabled}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "da8d4094dc8f": {
+      "source": "- The root is a `<nav>` landmark named by `labels.landmark` (`\"Pagination\"`); an\n  explicit `aria-label` wins.\n- Page buttons are named `\"Go to page {page}\"`, and the current one\n  `\"Page {page}, current page\"` with `aria-current=\"page\"`.\n- First/previous/next/last are icon buttons named by `labels`; they are natively\n  disabled when there is nowhere to go.\n- Ellipses are `aria-hidden`: the page buttons on either side already say where\n  the range jumps.\n- The page and item reports are `aria-live=\"polite\"`, so a page change is\n  announced.\n- The page-jump input keeps digits only. <kbd>Enter</kbd>, the submit button or,\n  unless `applyOnBlur={false}`, leaving the field applies the page; a page\n  outside the range is rejected and the field shows the current page again.\n- Below a 600px container the report column hides and the controls centre.",
+      "translation": "- العنصر الجذري معلم `<nav>` يُسمّى عبر `labels.landmark` (`\"Pagination\"`)؛ وتكون الأولوية لـ `aria-label` الصريحة.\n- تُسمّى أزرار الصفحات `\"Go to page {page}\"`، والزر الحالي `\"Page {page}, current page\"` مع `aria-current=\"page\"`.\n- أزرار الأولى/السابقة/التالية/الأخيرة أزرار أيقونات تُسمّى عبر `labels`؛ وتُعطَّل تعطيلًا أصليًا عندما لا يكون هناك مكان للانتقال إليه.\n- علامات الحذف تحمل `aria-hidden`: إذ تشير أزرار الصفحات على جانبيها أصلًا إلى موضع قفز النطاق.\n- تقريرا الصفحة والعناصر يحملان `aria-live=\"polite\"`، لذا يُعلَن عن تغيير الصفحة.\n- يقبل حقل الانتقال إلى صفحة الأرقام فقط. يطبّق <kbd>Enter</kbd>، أو زر الإرسال، أو مغادرة الحقل (ما لم يكن `applyOnBlur={false}`) الصفحة؛ وتُرفض الصفحة الواقعة خارج النطاق ويعرض الحقل الصفحة الحالية مجددًا.\n- عندما يقل عرض الحاوية عن 600px يختفي عمود التقرير وتتوسط عناصر التحكم."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

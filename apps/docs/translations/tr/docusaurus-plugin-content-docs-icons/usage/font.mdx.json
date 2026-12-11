@@ -1,0 +1,53 @@
+{
+  "source": "icons/usage/font.mdx",
+  "segments": {
+    "89c81de560ba": {
+      "source": "Icon font",
+      "translation": "İkon fontu"
+    },
+    "a2e9ae4d5dac": {
+      "source": "# Icon font {#icon-font}",
+      "translation": "# İkon fontu {#icon-font}"
+    },
+    "0472da7ae442": {
+      "source": "`@takeoff-icons/font` ships a webfont plus a stylesheet of utility classes. Use\nit when you want icons via CSS classes with zero JavaScript.",
+      "translation": "`@takeoff-icons/font`, bir webfont ile birlikte yardımcı sınıflardan oluşan bir stil dosyası sunar. İkonları\nhiç JavaScript kullanmadan CSS sınıflarıyla eklemek istediğinizde bunu kullanın."
+    },
+    "dd96cf38252c": {
+      "source": "## Setup {#setup}",
+      "translation": "## Kurulum {#setup}"
+    },
+    "835b11c7a175": {
+      "source": "Import the stylesheet once (it pulls in the `@font-face` rules and `woff2`\nfiles):",
+      "translation": "Stil dosyasını bir kez içe aktarın (`@font-face` kurallarını ve `woff2`\ndosyalarını beraberinde getirir):"
+    },
+    "9af51091e4af": {
+      "source": "## Using an icon {#using-an-icon}",
+      "translation": "## Bir ikonu kullanma {#using-an-icon}"
+    },
+    "c6333a90d947": {
+      "source": "Apply the base `.ti` class plus the per-icon class `.ti-<name>`:",
+      "translation": "Temel `.ti` sınıfını ve ikona özel `.ti-<name>` sınıfını uygulayın:"
+    },
+    "33daed7471a7": {
+      "source": "## Choosing a variant {#choosing-a-variant}",
+      "translation": "## Varyant seçme {#choosing-a-variant}"
+    },
+    "99539451e9a0": {
+      "source": "The default is `outlined/rounded`. Switch **type** with a modifier class and\n**style** with the `-filled` suffix on the icon class:",
+      "translation": "Varsayılan `outlined/rounded` değeridir. **Türü** bir değiştirici sınıfla,\n**stili** ise ikon sınıfındaki `-filled` sonekiyle değiştirin:"
+    },
+    "bbbe094677c0": {
+      "source": "## Sizing & color {#sizing--color}",
+      "translation": "## Boyut ve renk {#sizing--color}"
+    },
+    "8dbe50626dd2": {
+      "source": "Icons are glyphs, so they size with `font-size` and color with `color`:",
+      "translation": "İkonlar birer glif olduğundan boyutları `font-size`, renkleri ise `color` ile ayarlanır:"
+    },
+    "79573479ee5a": {
+      "source": "Browse every icon name in the [Gallery](../gallery).",
+      "translation": "Tüm ikon adlarına [Galeri](../gallery) sayfasından göz atın."
+    }
+  }
+}

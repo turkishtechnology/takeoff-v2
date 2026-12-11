@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/popover.mdx",
+  "segments": {
+    "6c858e4aec30": {
+      "source": "Popover",
+      "translation": "Popover"
+    },
+    "a921cb5efac2": {
+      "source": "A floating panel that appears on click to display additional content or actions. Built on Spar's headless Popover primitive.",
+      "translation": "Ek içerik veya eylemler göstermek için tıklandığında beliren yüzen bir panel. Spar'ın headless Popover primitifi üzerine kuruludur."
+    },
+    "792bc587814a": {
+      "source": "# Popover {#popover}",
+      "translation": "# Popover {#popover}"
+    },
+    "09337df6b7ad": {
+      "source": "`Popover` displays a floating panel on click or hover to surface additional\ncontent, forms, or actions. It wraps the Spar headless Popover primitive and\nadds Takeoff visual vocabulary — `variant`, close button, and arrow slots.",
+      "translation": "`Popover`, ek içerik, formlar veya eylemler sunmak için tıklandığında ya da üzerine\ngelindiğinde yüzen bir panel gösterir. Spar headless Popover primitifini sarar ve\nTakeoff görsel terimlerini ekler: `variant`, kapatma düğmesi ve ok yuvaları."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "d21226557c5a": {
+      "source": "## Header & Description {#header--description}",
+      "translation": "## Başlık ve Açıklama {#header--description}"
+    },
+    "2e34038a8376": {
+      "source": "Use `Popover.Header` and `Popover.Description` to structure the content with a\ntitle and supporting text. Both are styling slots — no behavior is attached.",
+      "translation": "İçeriği bir başlık ve destekleyici metinle yapılandırmak için `Popover.Header` ve\n`Popover.Description` kullanın. İkisi de stil yuvalarıdır; hiçbir davranış içermez."
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varyantlar {#variants}"
+    },
+    "08ea303f2b17": {
+      "source": "The `variant` prop controls the visual appearance of the popover content.",
+      "translation": "`variant` prop'u popover içeriğinin görsel görünümünü kontrol eder."
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Yerleşim {#placement}"
+    },
+    "be4ba985929d": {
+      "source": "## Arrow {#arrow}",
+      "translation": "## Ok {#arrow}"
+    },
+    "787f3b8d0a4d": {
+      "source": "Add `Popover.Arrow` as the last child of `Popover.Content` to point at the\ntrigger. The arrow is bordered by default — its two outer edges continue the\ncontent's outline in the variant's border color, and the neck stays open where\nit joins the bubble. This is matched automatically for every variant and\nplacement.",
+      "translation": "Tetikleyiciyi göstermek için `Popover.Arrow` öğesini `Popover.Content` öğesinin son child'ı\nolarak ekleyin. Ok varsayılan olarak kenarlıklıdır: iki dış kenarı, içeriğin çevre çizgisini\nvaryantın kenarlık rengiyle sürdürür ve balonla birleştiği boyun kısmı açık kalır. Bu, her\nvaryant ve yerleşim için otomatik olarak eşleştirilir."
+    },
+    "d4b5c20f2304": {
+      "source": "Pass your own `children` to `Popover.Arrow` to replace the default shape (and\nits border). The default draws its border with the `.tk-arrow-border` layer and\nits fill with `.tk-arrow-fill` — target those classes to restyle it.",
+      "translation": "Varsayılan şekli (ve kenarlığını) değiştirmek için `Popover.Arrow` öğesine kendi\n`children` değerinizi verin. Varsayılan şekil kenarlığını `.tk-arrow-border` katmanıyla,\ndolgusunu `.tk-arrow-fill` ile çizer; yeniden stil vermek için bu sınıfları hedefleyin."
+    },
+    "332294decbd8": {
+      "source": "## Scrollable content {#scrollable-content}",
+      "translation": "## Kaydırılabilir içerik {#scrollable-content}"
+    },
+    "3477e61fb12d": {
+      "source": "For long content, put `max-height` and `overflow` on an **inner wrapper** and\nkeep `Popover.Arrow` a direct child of `Popover.Content`. Applying `overflow` to\n`Popover.Content` itself would clip the arrow, because the arrow is positioned\njust outside the content box.",
+      "translation": "Uzun içerik için `max-height` ve `overflow` değerlerini bir **iç sarmalayıcıya** verin ve\n`Popover.Arrow` öğesini `Popover.Content` öğesinin doğrudan child'ı olarak tutun.\n`overflow` değerini doğrudan `Popover.Content` öğesine uygulamak oku kırpar, çünkü ok\niçerik kutusunun hemen dışına konumlandırılır."
+    },
+    "35273106189b": {
+      "source": "## Close Button {#close-button}",
+      "translation": "## Kapatma Düğmesi {#close-button}"
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrollü {#controlled}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "ddab75868f3d": {
+      "source": "- Trigger uses `aria-expanded`, `aria-controls` pointing to the content and\n  `aria-haspopup=\"dialog\"`.\n- Non-modal content is a plain focusable container with no `role`; label it\n  yourself (`aria-label` / `aria-labelledby`) when it needs a name. With\n  `modal`, the content gets `role=\"dialog\"` and `aria-modal=\"true\"`.\n- Focus is trapped inside the content when `modal` is `true` (or `trapFocus` is\n  set on `Popover.Content`). No backdrop is rendered.\n- Escape key dismisses the popover and returns focus to the trigger.\n- Pointer down outside the popover dismisses it in both modal and non-modal\n  mode. Moving focus outside dismisses it only when focus is not trapped.",
+      "translation": "- Tetikleyici `aria-expanded`, içeriğe işaret eden `aria-controls` ve\n  `aria-haspopup=\"dialog\"` kullanır.\n- Modal olmayan içerik, `role` içermeyen sade, odaklanabilir bir kapsayıcıdır; bir ada\n  ihtiyaç duyduğunda kendiniz etiketleyin (`aria-label` / `aria-labelledby`).\n  `modal` ile içerik `role=\"dialog\"` ve `aria-modal=\"true\"` alır.\n- `modal` değeri `true` olduğunda (veya `Popover.Content` üzerinde `trapFocus`\n  ayarlandığında) odak içeriğin içinde hapsedilir. Arka plan katmanı render edilmez.\n- Escape tuşu popover'ı kapatır ve odağı tetikleyiciye geri verir.\n- Popover'ın dışına işaretçiyle basmak, modal ve modal olmayan modda onu kapatır.\n  Odağı dışarı taşımak ise yalnızca odak hapsedilmemişse kapatır."
+    },
+    "42162319f480": {
+      "source": "| Key               | Behavior                         |\n| ----------------- | -------------------------------- |\n| <kbd>Escape</kbd> | Dismiss the popover.             |\n| <kbd>Tab</kbd>    | Navigate focusable content.      |\n| <kbd>Enter</kbd>  | Activate trigger / close button. |",
+      "translation": "| Tuş | Davranış |\n| ----------------- | -------------------------------- |\n| <kbd>Escape</kbd> | Popover'ı kapatır. |\n| <kbd>Tab</kbd> | Odaklanabilir içerikte gezinir. |\n| <kbd>Enter</kbd> | Tetikleyiciyi / kapatma düğmesini etkinleştirir. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "source": "docs/components/chip.mdx",
+  "segments": {
+    "f8fd9bc39f71": {
+      "source": "Chip",
+      "translation": "Chip"
+    },
+    "716e6a3a75a9": {
+      "source": "Compact inline labels for filters, selections, and user-entered values. Supports variants, sizes, and optional remove actions.",
+      "translation": "Étiquettes compactes en ligne pour les filtres, les sélections et les valeurs saisies par l'utilisateur. Prend en charge des variantes, des tailles et des actions de suppression facultatives."
+    },
+    "3203cf392067": {
+      "source": "# Chip {#chip}",
+      "translation": "# Chip {#chip}"
+    },
+    "02632c6bad4b": {
+      "source": "`Chip` is a compact inline label used for filters, entered values, and short\nmetadata. It can optionally expose a built-in remove action that dismisses the\nchip from the DOM.",
+      "translation": "`Chip` est une étiquette compacte en ligne utilisée pour les filtres, les valeurs saisies et de courtes\nmétadonnées. Elle peut éventuellement exposer une action de suppression intégrée qui retire la\nchip du DOM."
+    },
+    "b70087bfb2dd": {
+      "source": "Static chips are not keyboard-focusable. A clickable chip makes its root\nfocusable and button-like. A removable chip exposes its remove button as the tab\nstop. A chip that is both clickable and removable keeps its root as a plain\ncontainer and moves the click action onto the label, so the label and the remove\nbutton are two sibling controls in the tab sequence. Disabled chips are removed\nfrom the tab order.",
+      "translation": "Les chips statiques ne peuvent pas recevoir le focus au clavier. Une chip cliquable rend sa racine\nfocalisable et semblable à un bouton. Une chip supprimable expose son bouton de suppression comme arrêt\nde tabulation. Une chip à la fois cliquable et supprimable garde sa racine comme simple\nconteneur et déplace l'action de clic sur le libellé : le libellé et le bouton de suppression\nsont alors deux contrôles frères dans l'ordre de tabulation. Les chips désactivées sont retirées\nde l'ordre de tabulation."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Variantes {#variants}"
+    },
+    "ff01baf861b3": {
+      "source": "## Appearances {#appearances}",
+      "translation": "## Apparences {#appearances}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Tailles {#sizes}"
+    },
+    "a4230d027578": {
+      "source": "## Remove {#remove}",
+      "translation": "## Suppression {#remove}"
+    },
+    "b5bfa9dc8421": {
+      "source": "The remove button is a real, labeled `<button>` in the tab sequence, so keyboard\nand assistive-tech users can reach it directly and activate it with `Enter` or\n`Space`. Its click reports through `onRemove` only — it never doubles as the\nchip's `onClick`. A chip that is also `clickable` additionally accepts\n`Backspace` or `Delete` while its click action (the label, in that layout) is\nfocused to request removal; those keys do nothing on the remove button itself.",
+      "translation": "Le bouton de suppression est un vrai `<button>` étiqueté dans l'ordre de tabulation : les utilisateurs du clavier\net des technologies d'assistance peuvent donc l'atteindre directement et l'activer avec `Enter` ou\n`Space`. Son clic est signalé uniquement via `onRemove` ; il ne sert jamais de\n`onClick` à la chip. Une chip qui est aussi `clickable` accepte en outre\n`Backspace` ou `Delete` pour demander la suppression lorsque son action de clic (le libellé, dans cette disposition) a\nle focus ; ces touches n'ont aucun effet sur le bouton de suppression lui-même."
+    },
+    "a7195dc8eb21": {
+      "source": "Use `onRemove` to sync removal with application state. By default, a removable\nchip dismisses itself after a remove action. Set `autoDismiss={false}` when the\nparent owns the chip list — otherwise the chip's internal dismissed state and\nthe parent's list become two sources of truth.",
+      "translation": "Utilisez `onRemove` pour synchroniser la suppression avec l'état de l'application. Par défaut, une chip\nsupprimable se retire d'elle-même après une action de suppression. Définissez `autoDismiss={false}` lorsque le\nparent gère la liste des chips ; sinon, l'état interne de retrait de la chip et\nla liste du parent deviennent deux sources de vérité."
+    },
+    "008b7bd90e5d": {
+      "source": "## Clickable {#clickable}",
+      "translation": "## Cliquable {#clickable}"
+    },
+    "e2039f8f6c6d": {
+      "source": "Use `clickable` when the chip performs an action, such as selecting a filter.\nClickable chips are keyboard-focusable and trigger their `onClick` handler with\n`Enter` or `Space`. When a clickable chip is also `removable`, the label carries\nthe action (`role=\"button\"`) next to the remove button — a remove `<button>`\nnested inside a `role=\"button\"` root would be hidden from assistive tech.",
+      "translation": "Utilisez `clickable` lorsque la chip déclenche une action, comme la sélection d'un filtre.\nLes chips cliquables sont focalisables au clavier et déclenchent leur gestionnaire `onClick` avec\n`Enter` ou `Space`. Lorsqu'une chip cliquable est aussi `removable`, c'est le libellé qui porte\nl'action (`role=\"button\"`) à côté du bouton de suppression : un `<button>` de suppression\nimbriqué dans une racine `role=\"button\"` serait masqué aux technologies d'assistance."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "367e73cc1a08": {
+      "source": "- Static chip roots are not focusable.\n- Clickable chips use a button-like root and support `Enter` and `Space`.\n- The remove button is a labeled control in the tab sequence and is activated\n  with `Enter` or `Space`.\n- Clickable removable chips place the click action on the label, beside the\n  remove button, so both controls are reachable; they also support `Delete` and\n  `Backspace` while that action is focused.\n- Disabled chips do not receive focus (an explicit `tabIndex` resolves to `-1`)\n  and do not respond to remove actions.",
+      "translation": "- Les racines des chips statiques ne sont pas focalisables.\n- Les chips cliquables utilisent une racine semblable à un bouton et prennent en charge `Enter` et `Space`.\n- Le bouton de suppression est un contrôle étiqueté dans l'ordre de tabulation et s'active\n  avec `Enter` ou `Space`.\n- Les chips cliquables et supprimables placent l'action de clic sur le libellé, à côté du\n  bouton de suppression, afin que les deux contrôles soient accessibles ; elles prennent aussi en charge `Delete` et\n  `Backspace` lorsque cette action a le focus.\n- Les chips désactivées ne reçoivent pas le focus (un `tabIndex` explicite est résolu en `-1`)\n  et ne réagissent pas aux actions de suppression."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/popconfirm.mdx",
+  "segments": {
+    "bab962f99d8a": {
+      "source": "Popconfirm",
+      "translation": "Popconfirm"
+    },
+    "5d66c6a90269": {
+      "source": "A small confirmation bubble anchored to the control that triggers a risky action. Built on Spar's headless Popconfirm primitive.",
+      "translation": "Une petite bulle de confirmation ancrée au contrôle qui déclenche une action risquée. Construite sur la primitive headless Popconfirm de Spar."
+    },
+    "3236f18bb2ae": {
+      "source": "# Popconfirm {#popconfirm}",
+      "translation": "# Popconfirm {#popconfirm}"
+    },
+    "4f6024d54abf": {
+      "source": "`Popconfirm` asks the user to confirm an action in a small bubble next to the\ncontrol that started it, without the weight of a modal `Dialog`. It wraps the\nSpar headless Popconfirm primitive (a non-modal Popover with confirm / cancel\nactions) and adds the Takeoff look: `variant`, the status icon, and Takeoff\nButtons for the actions.",
+      "translation": "`Popconfirm` demande à l'utilisateur de confirmer une action dans une petite bulle à côté du\ncontrôle qui l'a lancée, sans la lourdeur d'un `Dialog` modal. Il enveloppe la\nprimitive headless Popconfirm de Spar (un Popover non modal avec des actions de confirmation / d'annulation)\net ajoute l'apparence Takeoff : `variant`, l'icône de statut et des Buttons\nTakeoff pour les actions."
+    },
+    "ec1bd7109535": {
+      "source": "Use it for reversible or low-impact actions the user started on purpose (delete\na row, discard a draft). For destructive actions that need more context, use a\n`Dialog`.",
+      "translation": "Utilisez-le pour des actions réversibles ou à faible impact que l'utilisateur a lancées volontairement (supprimer\nune ligne, abandonner un brouillon). Pour les actions destructrices qui nécessitent davantage de contexte, utilisez un\n`Dialog`."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Variantes {#variants}"
+    },
+    "39b488b3a648": {
+      "source": "`variant` on `Popconfirm.Content` sets the panel colour and the defaults of the\nicon and the buttons:",
+      "translation": "`variant` sur `Popconfirm.Content` définit la couleur du panneau et les valeurs par défaut de\nl'icône et des boutons :"
+    },
+    "c8af18d28a9a": {
+      "source": "| Variant                                   | Icon                        | Confirm button      | Cancel button |\n| ----------------------------------------- | --------------------------- | ------------------- | ------------- |\n| `white` (default)                         | warning circle, primary red | `primary`, filled   | `black`, text |\n| `dark`                                    | warning circle, light       | `white`, filled     | `white`, text |\n| `info` / `success` / `warning` / `danger` | status sign (bordered tile) | same status, filled | `black`, text |",
+      "translation": "| Variante                                  | Icône                                 | Bouton de confirmation | Bouton d'annulation |\n| ----------------------------------------- | ------------------------------------- | ---------------------- | ------------------- |\n| `white` (par défaut)                      | cercle d'avertissement, rouge primaire | `primary`, plein      | `black`, texte      |\n| `dark`                                    | cercle d'avertissement, clair         | `white`, plein         | `white`, texte      |\n| `info` / `success` / `warning` / `danger` | signe de statut (tuile bordée)        | même statut, plein     | `black`, texte      |"
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Placement {#placement}"
+    },
+    "6056b1720db6": {
+      "source": "`side` (default `bottom`) and `align` (default `center`) place the panel; it\nflips and shifts to stay on screen. `Popconfirm.Arrow` follows the trigger —\nFigma's pointer position (top / bottom / left / right) and pointer align (left /\nmiddle / right) are the result of `side` and `align`.",
+      "translation": "`side` (par défaut `bottom`) et `align` (par défaut `center`) positionnent le panneau ; il\nse retourne et se décale pour rester à l'écran. `Popconfirm.Arrow` suit le déclencheur —\nla position du pointeur dans Figma (haut / bas / gauche / droite) et son alignement (gauche /\nmilieu / droite) découlent de `side` et `align`."
+    },
+    "0d9077891591": {
+      "source": "## Async confirm {#async-confirm}",
+      "translation": "## Confirmation asynchrone {#async-confirm}"
+    },
+    "3068a0c47afa": {
+      "source": "When `onConfirm` returns a promise, the popconfirm stays open and\n`Popconfirm.Confirm` shows its loading state until the promise settles. It\ncloses when the promise resolves and stays open when it rejects (handle and show\nthe error inside `onConfirm`). Clicks while pending do not start a second\nconfirm. Function children receive `{ isPending }`.",
+      "translation": "Lorsque `onConfirm` renvoie une promesse, le popconfirm reste ouvert et\n`Popconfirm.Confirm` affiche son état de chargement jusqu'à ce que la promesse soit réglée. Il\nse ferme lorsque la promesse est résolue et reste ouvert lorsqu'elle est rejetée (gérez et affichez\nl'erreur dans `onConfirm`). Les clics pendant l'attente ne lancent pas de seconde\nconfirmation. Les enfants sous forme de fonction reçoivent `{ isPending }`."
+    },
+    "9e222684e2a6": {
+      "source": "## Custom labels and buttons {#custom-labels-and-buttons}",
+      "translation": "## Libellés et boutons personnalisés {#custom-labels-and-buttons}"
+    },
+    "4a4dcc2d8278": {
+      "source": "`Popconfirm.Cancel` and `Popconfirm.Confirm` default to `No` / `Yes`; pass\nchildren to change them (or set them once for the app through\n`TakeoffSparProvider` `components.PopconfirmConfirm.defaultProps.children`).\n`variant`, `appearance`, `startContent` and `endContent` override the button\nlook. Leave `Popconfirm.Icon` out for a text-only bubble, or give it children\nfor a custom glyph.",
+      "translation": "`Popconfirm.Cancel` et `Popconfirm.Confirm` valent par défaut `No` / `Yes` ; passez des\nenfants pour les modifier (ou définissez-les une fois pour toute l'application via\n`components.PopconfirmConfirm.defaultProps.children` de `TakeoffSparProvider`).\n`variant`, `appearance`, `startContent` et `endContent` remplacent l'apparence\ndu bouton. Omettez `Popconfirm.Icon` pour une bulle uniquement textuelle, ou donnez-lui des enfants\npour un glyphe personnalisé."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Mode contrôlé {#controlled}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Accessibilité et clavier {#accessibility--keyboard}"
+    },
+    "ebc376e37461": {
+      "source": "- The content is a non-modal `role=\"alertdialog\"`, named by `Popconfirm.Title`\n  (`aria-labelledby`) and described by `Popconfirm.Description`\n  (`aria-describedby`) when they are rendered. Without a title, give\n  `Popconfirm.Content` an `aria-label`.\n- The trigger has `aria-expanded`, `aria-controls` and `aria-haspopup=\"dialog\"`.\n- Opening moves focus to the first focusable element — the cancel button in the\n  standard anatomy, so Enter right after opening never confirms by accident.\n  Closing returns focus to the trigger.\n- Escape and a press outside close it and report `onOpenChange(false)`; they are\n  not a cancel, so `onCancel` is not called.\n- The icon is decorative (`aria-hidden`). While an async confirm is pending the\n  confirm button is `aria-busy` and inert.",
+      "translation": "- Le contenu est un `role=\"alertdialog\"` non modal, nommé par `Popconfirm.Title`\n  (`aria-labelledby`) et décrit par `Popconfirm.Description`\n  (`aria-describedby`) lorsqu'ils sont rendus. Sans titre, donnez à\n  `Popconfirm.Content` un `aria-label`.\n- Le déclencheur a `aria-expanded`, `aria-controls` et `aria-haspopup=\"dialog\"`.\n- L'ouverture déplace le focus vers le premier élément focalisable — le bouton d'annulation dans\n  l'anatomie standard, de sorte qu'Enter juste après l'ouverture ne confirme jamais par accident.\n  La fermeture rend le focus au déclencheur.\n- Escape et un appui à l'extérieur le ferment et signalent `onOpenChange(false)` ; ce ne sont\n  pas des annulations, donc `onCancel` n'est pas appelé.\n- L'icône est décorative (`aria-hidden`). Tant qu'une confirmation asynchrone est en attente, le\n  bouton de confirmation est `aria-busy` et inerte."
+    },
+    "08f53fd1855e": {
+      "source": "| Key                                 | Behavior                                     |\n| ----------------------------------- | -------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Open from the trigger; activate a button.    |\n| <kbd>Tab</kbd>                      | Move between the cancel and confirm buttons. |\n| <kbd>Escape</kbd>                   | Close and return focus to the trigger.       |",
+      "translation": "| Touche                              | Comportement                                                 |\n| ----------------------------------- | ------------------------------------------------------------ |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Ouvre depuis le déclencheur ; active un bouton.              |\n| <kbd>Tab</kbd>                      | Passe du bouton d'annulation au bouton de confirmation.      |\n| <kbd>Escape</kbd>                   | Ferme et rend le focus au déclencheur.                       |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

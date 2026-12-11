@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/rating.mdx",
+  "segments": {
+    "6437b7bf6558": {
+      "source": "Rating",
+      "translation": "Rating"
+    },
+    "3e2e291cf227": {
+      "source": "Lets people pick a score from a row of stars, hearts, dots or numbered boxes, with half-value display, read-only and disabled states.",
+      "translation": "Kullanıcıların bir dizi yıldız, kalp, nokta veya numaralı kutudan puan seçmesini sağlar; yarım değer gösterimi, salt okunur ve devre dışı durumlar sunar."
+    },
+    "df4cb97bac3b": {
+      "source": "# Rating {#rating}",
+      "translation": "# Rating {#rating}"
+    },
+    "76fc4b829cdb": {
+      "source": "`Rating` lets people pick a whole score from a row of stars, hearts, dots or\nnumbered boxes. It is a radio group underneath: the root is a\n`role=\"radiogroup\"` and every score is a `role=\"radio\"`, so keyboard, focus,\nform submission and `Field` wiring come from Spar's `Radio`.",
+      "translation": "`Rating`, kullanıcıların bir dizi yıldız, kalp, nokta veya numaralı kutudan tam\nbir puan seçmesini sağlar. Altında bir radio grubu vardır: kök bir\n`role=\"radiogroup\"`, her puan ise bir `role=\"radio\"` öğesidir; bu nedenle klavye,\nodak, form gönderimi ve `Field` bağlantısı Spar'ın `Radio` komponentinden gelir."
+    },
+    "42c08ae31c63": {
+      "source": "Without children the root renders `max` items on its own, so `<Rating />` is the\nwhole anatomy in most screens. Compose `Rating.Item`s when a score needs custom\ncontent.",
+      "translation": "Children verilmediğinde kök kendi başına `max` sayıda öğe oluşturur; bu nedenle\nçoğu ekranda anatominin tamamı `<Rating />` olur. Bir puan özel içerik\ngerektirdiğinde `Rating.Item` öğeleriyle oluşturun."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "158c390de567": {
+      "source": "## Types {#types}",
+      "translation": "## Türler {#types}"
+    },
+    "f3a634e52b85": {
+      "source": "`type` picks the glyph: `star` (default), `heart`, `dot`, or `number` for\nnumbered boxes that take a red-to-green colour as they are picked.",
+      "translation": "`type` simgeyi seçer: `star` (varsayılan), `heart`, `dot` veya seçildikçe\nkırmızıdan yeşile renk alan numaralı kutular için `number`."
+    },
+    "88569ac1f500": {
+      "source": "## Max and value text {#max-and-value-text}",
+      "translation": "## Maksimum ve değer metni {#max-and-value-text}"
+    },
+    "3335eb0be202": {
+      "source": "`max` sets how many items the root renders (default `5`). `showValue` prints the\nzero-padded score under each glyph; numbered boxes already show theirs.",
+      "translation": "`max`, kökün kaç öğe oluşturacağını ayarlar (varsayılan `5`). `showValue` her\nsimgenin altına başında sıfır olan puanı yazar; numaralı kutular puanlarını zaten gösterir."
+    },
+    "92b202a51979": {
+      "source": "## Half values {#half-values}",
+      "translation": "## Yarım değerler {#half-values}"
+    },
+    "9efb50050f0b": {
+      "source": "A fractional `value` (e.g. an average of `3.5`) draws a half fill on the next\nitem. Half values are display-only: no item reads as checked, nothing is\nsubmitted, and picking always yields a whole score — so pair them with\n`readOnly` and put the exact value in the accessible name.",
+      "translation": "Kesirli bir `value` (örneğin `3.5` ortalaması) sonraki öğede yarım dolgu çizer.\nYarım değerler yalnızca görüntüleme amaçlıdır: hiçbir öğe seçili olarak okunmaz,\nhiçbir şey gönderilmez ve seçim her zaman tam bir puan verir; bu nedenle onları\n`readOnly` ile birlikte kullanın ve kesin değeri erişilebilir ada yazın."
+    },
+    "82a7d0527dd1": {
+      "source": "## Read-only and disabled {#read-only-and-disabled}",
+      "translation": "## Salt okunur ve devre dışı {#read-only-and-disabled}"
+    },
+    "86d5926cbecc": {
+      "source": "`readOnly` keeps the rating focusable and its value announced, but blocks\nchanges and the hover preview. `disabled` greys every item out and takes the\ngroup out of the tab order. Both are inherited from a surrounding `Field`.",
+      "translation": "`readOnly`, rating'i odaklanabilir tutar ve değerinin duyurulmasını sağlar, ancak\ndeğişiklikleri ve üzerine gelme önizlemesini engeller. `disabled` tüm öğeleri\nsoluklaştırır ve grubu sekme sırasından çıkarır. Her ikisi de çevreleyen bir\n`Field` öğesinden devralınır."
+    },
+    "f4f3556d08fa": {
+      "source": "## Forms {#forms}",
+      "translation": "## Formlar {#forms}"
+    },
+    "c86aab2744e9": {
+      "source": "Give the rating a `name` and the picked score is submitted with the form as a\nstring (`\"4\"`). `required` (own or from a `Field`) uses native radio validation.",
+      "translation": "Rating'e bir `name` verin; seçilen puan formla birlikte bir dize (`\"4\"`) olarak\ngönderilir. `required` (kendisine ait veya bir `Field` öğesinden gelen) yerel radio doğrulamasını kullanır."
+    },
+    "a0382859d25a": {
+      "source": "## Custom items {#custom-items}",
+      "translation": "## Özel öğeler {#custom-items}"
+    },
+    "0fe1e6d69e5b": {
+      "source": "Children replace the default glyph. A function child receives the item's `fill`\n(`'full' | 'half' | 'empty'`), `isChecked` and `value`.",
+      "translation": "Children varsayılan simgenin yerini alır. Fonksiyon olarak verilen bir child,\nöğenin `fill` (`'full' | 'half' | 'empty'`), `isChecked` ve `value` değerlerini alır."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "19f9a3df3dab": {
+      "source": "- The root is a `role=\"radiogroup\"`; name it with `aria-label` or a\n  `Field.Label`. Each item is a `role=\"radio\"` named from `itemLabel` (default\n  `\"{value} of {max}\"`), so the glyphs themselves stay `aria-hidden`.\n- Arrow keys move and pick the score, Home and End jump to the first and last\n  item, and Tab leaves the group (roving tabindex).\n- `readOnly` exposes `aria-readonly` on the group; `disabled`, `required` and\n  `invalid` map to their ARIA counterparts and inherit from `Field`.\n- The hover preview is CSS only, so pointer movement never changes the value or\n  what assistive technology announces.",
+      "translation": "- Kök bir `role=\"radiogroup\"` öğesidir; ona `aria-label` veya bir `Field.Label`\n  ile ad verin. Her öğe, `itemLabel` değerinden (varsayılan `\"{value} of {max}\"`)\n  adlandırılan bir `role=\"radio\"` öğesidir; bu nedenle simgelerin kendisi `aria-hidden` kalır.\n- Ok tuşları puanı değiştirir ve seçer, Home ve End ilk ve son öğeye atlar, Tab\n  ise gruptan çıkar (gezinen tabindex).\n- `readOnly` grupta `aria-readonly` sunar; `disabled`, `required` ve `invalid`\n  ARIA karşılıklarına eşlenir ve `Field` öğesinden devralınır.\n- Üzerine gelme önizlemesi yalnızca CSS ile yapılır; bu nedenle işaretçi\n  hareketi değeri veya yardımcı teknolojilerin duyurduğu şeyi asla değiştirmez."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

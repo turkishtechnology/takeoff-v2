@@ -1,0 +1,61 @@
+{
+  "source": "icons/intro.md",
+  "segments": {
+    "45ae88805537": {
+      "source": "Takeoff Icons",
+      "translation": "Takeoff Icons"
+    },
+    "0efc2e6be4c2": {
+      "source": "Overview",
+      "translation": "Überblick"
+    },
+    "cd8f85f8ee81": {
+      "source": "# Takeoff Icons {#takeoff-icons}",
+      "translation": "# Takeoff Icons {#takeoff-icons}"
+    },
+    "655843e86b17": {
+      "source": "A framework-agnostic icon library shipped as the `@takeoff-icons/*` packages.\nPick the package that fits your stack — React, an icon font, raw SVG, or the\nframework-neutral core data.",
+      "translation": "Eine Framework-unabhängige Icon-Bibliothek, ausgeliefert als die Pakete `@takeoff-icons/*`.\nWählen Sie das Paket, das zu Ihrem Stack passt — React, eine Icon-Font, rohes SVG oder die\nFramework-neutralen Kerndaten."
+    },
+    "619fca7fc2ba": {
+      "source": "## Variant model {#variant-model}",
+      "translation": "## Variantenmodell {#variant-model}"
+    },
+    "775279c38166": {
+      "source": "Every icon is available across a matrix of **style × type**:",
+      "translation": "Jedes Icon ist in einer Matrix aus **Stil × Typ** verfügbar:"
+    },
+    "33de7c37cd19": {
+      "source": "- **Style** — `outlined` or `filled`\n- **Type** — `rounded`, `sharp`, `bevel`, or `tk`",
+      "translation": "- **Stil** — `outlined` oder `filled`\n- **Typ** — `rounded`, `sharp`, `bevel` oder `tk`"
+    },
+    "a9304846ffe4": {
+      "source": "A full variant is written `style/type`, e.g. `outlined/rounded`. Browse all\nicons and switch variants live in the [Gallery](./gallery).",
+      "translation": "Eine vollständige Variante wird als `style/type` geschrieben, z. B. `outlined/rounded`. Durchsuchen Sie alle\nIcons und wechseln Sie Varianten live in der [Galerie](./gallery)."
+    },
+    "bbbe094677c0": {
+      "source": "## Sizing & color {#sizing--color}",
+      "translation": "## Größe & Farbe {#sizing--color}"
+    },
+    "23f82f961581": {
+      "source": "Icons render at `1em` by default and inherit text color via `currentColor`, so\nthey scale with surrounding font size and take their color from CSS `color`:",
+      "translation": "Icons werden standardmäßig mit `1em` gerendert und übernehmen die Textfarbe über `currentColor`, sodass\nsie mit der umgebenden Schriftgröße skalieren und ihre Farbe aus der CSS-Eigenschaft `color` beziehen:"
+    },
+    "0164b259cf29": {
+      "source": "Override per-icon with standard SVG props (`width`, `height`, `color`, …) since\neach React component forwards `SVGProps<SVGSVGElement>`.",
+      "translation": "Überschreiben Sie dies pro Icon mit Standard-SVG-Props (`width`, `height`, `color`, …), da\njede React-Komponente `SVGProps<SVGSVGElement>` weiterreicht."
+    },
+    "9fe31dd8aa04": {
+      "source": "## Packages {#packages}",
+      "translation": "## Pakete {#packages}"
+    },
+    "78a63e6f92b3": {
+      "source": "| Package                | Use it for                             |\n| ---------------------- | -------------------------------------- |\n| `@takeoff-icons/react` | React components, one per icon variant |\n| `@takeoff-icons/font`  | Icon font (CSS classes / ligatures)    |\n| `@takeoff-icons/svg`   | Raw optimized SVG files                |\n| `@takeoff-icons/core`  | Metadata, search index, and SVG data   |",
+      "translation": "| Paket                  | Verwendung                             |\n| ---------------------- | -------------------------------------- |\n| `@takeoff-icons/react` | React-Komponenten, eine pro Icon-Variante |\n| `@takeoff-icons/font`  | Icon-Font (CSS-Klassen / Ligaturen)    |\n| `@takeoff-icons/svg`   | Rohe, optimierte SVG-Dateien           |\n| `@takeoff-icons/core`  | Metadaten, Suchindex und SVG-Daten     |"
+    },
+    "ae3e7b60885d": {
+      "source": "Head to [Installation](./installation) to add the package you need.",
+      "translation": "Unter [Installation](./installation) fügen Sie das benötigte Paket hinzu."
+    }
+  }
+}

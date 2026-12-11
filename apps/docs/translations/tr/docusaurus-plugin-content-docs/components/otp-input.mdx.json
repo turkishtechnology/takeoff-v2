@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/otp-input.mdx",
+  "segments": {
+    "646f8128c6b8": {
+      "source": "OtpInput",
+      "translation": "OtpInput"
+    },
+    "6ef110dc9ffc": {
+      "source": "A one-time-code field with one box per character, paste and SMS autofill, grouping, hidden characters and Field integration.",
+      "translation": "Her karakter için bir kutu, yapıştırma ve SMS otomatik doldurma, gruplama, gizli karakterler ve Field entegrasyonu sunan tek kullanımlık kod alanı."
+    },
+    "002e5afa6099": {
+      "source": "# OtpInput {#otpinput}",
+      "translation": "# OtpInput {#otpinput}"
+    },
+    "35c04494baa0": {
+      "source": "`OtpInput` collects a one-time code — an SMS or e-mail verification code, a PIN,\na booking reference — in one box per character. Each box is a real, labelled\n`<input>`, so screen readers, zoom and native selection work as they do in any\nfield. The value is one string with no gaps.",
+      "translation": "`OtpInput`, tek kullanımlık bir kodu (SMS veya e-posta doğrulama kodu, PIN,\nrezervasyon kodu) her karakter için bir kutuda toplar. Her kutu gerçek ve\netiketli bir `<input>` olduğundan ekran okuyucular, yakınlaştırma ve yerel seçim\nherhangi bir alanda olduğu gibi çalışır. Değer, boşluk içermeyen tek bir dizedir."
+    },
+    "8b86bef0b71c": {
+      "source": "Without children the root renders `length` boxes (default `6`) in one group, so\n`<OtpInput />` is the whole anatomy in most screens. Compose `OtpInput.Group`,\n`OtpInput.Slot` and `OtpInput.Separator` to split a code.",
+      "translation": "Children verilmediğinde kök, tek bir grupta `length` sayıda kutu (varsayılan `6`)\noluşturur; bu nedenle çoğu ekranda anatominin tamamı `<OtpInput />` olur. Bir\nkodu bölmek için `OtpInput.Group`, `OtpInput.Slot` ve `OtpInput.Separator` ile oluşturun."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "2e75423f5281": {
+      "source": "## Groups and separator {#groups-and-separator}",
+      "translation": "## Gruplar ve ayırıcı {#groups-and-separator}"
+    },
+    "112e90cd97fe": {
+      "source": "Place `OtpInput.Group`s with an `OtpInput.Separator` between them to split a\ncode. Each `OtpInput.Slot` takes its 0-based `index`; render every index from\n`0` to `length - 1` once. The separator is hidden from assistive technology;\nchildren replace its default dash.",
+      "translation": "Bir kodu bölmek için aralarında bir `OtpInput.Separator` bulunan `OtpInput.Group`\nöğeleri yerleştirin. Her `OtpInput.Slot` 0 tabanlı `index` değerini alır; `0`\nile `length - 1` arasındaki her indeksi bir kez oluşturun. Ayırıcı yardımcı\nteknolojilerden gizlenir; children varsayılan tireyi değiştirir."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "3ea932ebc797": {
+      "source": "`size` follows Input's scale — `small`, `base` (default) and `large` — so a code\nfield lines up with the inputs around it.",
+      "translation": "`size`, Input'un ölçeğini izler (`small`, `base` (varsayılan) ve `large`); böylece\nkod alanı çevresindeki input'larla hizalanır."
+    },
+    "a8a512dada78": {
+      "source": "## Characters and hiding {#characters-and-hiding}",
+      "translation": "## Karakterler ve gizleme {#characters-and-hiding}"
+    },
+    "45d8b17fc5cb": {
+      "source": "`type` sets what the boxes accept: `numeric` (default, with a numeric mobile\nkeyboard), `alphanumeric` or `alphabetic`. Anything else is dropped as it is\ntyped or pasted. `obscure` hides the characters; `placeholder` marks empty\nboxes.",
+      "translation": "`type` kutuların neyi kabul edeceğini ayarlar: `numeric` (varsayılan, sayısal\nmobil klavyeyle), `alphanumeric` veya `alphabetic`. Diğer her şey yazılırken\nveya yapıştırılırken atılır. `obscure` karakterleri gizler; `placeholder` boş\nkutuları işaretler."
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## Durumlar {#states}"
+    },
+    "27434cd50713": {
+      "source": "`invalid`, `readOnly` and `disabled` are inherited from a surrounding `Field`\n(or set directly). A read-only code stays focusable and selectable.",
+      "translation": "`invalid`, `readOnly` ve `disabled` çevreleyen bir `Field` öğesinden devralınır\n(veya doğrudan ayarlanır). Salt okunur bir kod odaklanabilir ve seçilebilir kalır."
+    },
+    "c5e98d45349c": {
+      "source": "## Forms and completion {#forms-and-completion}",
+      "translation": "## Formlar ve tamamlanma {#forms-and-completion}"
+    },
+    "5969be1c75be": {
+      "source": "`name` submits the code through a hidden input. `onValueComplete` fires once\neach time the last box fills — the place to verify the code or submit the form.",
+      "translation": "`name`, kodu gizli bir input aracılığıyla gönderir. `onValueComplete`, son kutu\nher dolduğunda bir kez tetiklenir; kodu doğrulamak veya formu göndermek için\ndoğru yer burasıdır."
+    },
+    "f394f97c502a": {
+      "source": "## Behavior {#behavior}",
+      "translation": "## Davranış {#behavior}"
+    },
+    "7d5562db9c5c": {
+      "source": "- Typing an accepted character fills the focused box and moves to the next.\n- Backspace removes the focused character, or the previous one when the box is\n  empty; later characters shift left. Delete removes the focused character\n  without moving.\n- Focus never rests past the first empty box, so the value has no gaps.\n- A paste fills from the focused box; a paste as long as the code replaces it\n  whole, wherever focus is. Spaces and dashes in a pasted code are dropped.\n- The first box carries `autocomplete=\"one-time-code\"`, so iOS and Android offer\n  the code from an SMS; the autofill spreads across the boxes like a paste.",
+      "translation": "- Kabul edilen bir karakter yazmak odaklanmış kutuyu doldurur ve bir sonrakine geçer.\n- Backspace odaklanmış karakteri veya kutu boşsa bir öncekini kaldırır; sonraki\n  karakterler sola kayar. Delete, yerinden kımıldamadan odaklanmış karakteri kaldırır.\n- Odak hiçbir zaman ilk boş kutunun ötesinde durmaz; böylece değerde boşluk olmaz.\n- Yapıştırma odaklanmış kutudan itibaren doldurur; kod uzunluğundaki bir\n  yapıştırma, odak nerede olursa olsun kodun tamamını değiştirir. Yapıştırılan\n  koddaki boşluklar ve tireler atılır.\n- İlk kutu `autocomplete=\"one-time-code\"` taşır; böylece iOS ve Android kodu bir\n  SMS'ten önerir; otomatik doldurma, yapıştırma gibi kutulara dağıtılır."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "6fb5a38ccab0": {
+      "source": "- The root is a `role=\"group\"`; name it with `aria-label` or a `Field.Label`\n  (which also focuses the first box when clicked).\n- Each box is named from `slotLabel` (default `\"Character {index} of {length}\"`)\n  and described by the `Field` description or error message.\n- ArrowLeft / ArrowRight move between boxes, Home and End jump to the first and\n  last reachable box, and every box is a tab stop.\n- `invalid`, `required`, `readOnly` and `disabled` map to their ARIA and native\n  counterparts on every box.",
+      "translation": "- Kök bir `role=\"group\"` öğesidir; ona `aria-label` veya bir `Field.Label` ile\n  ad verin (label tıklandığında ilk kutuyu da odaklar).\n- Her kutu `slotLabel` değerinden (varsayılan `\"Character {index} of {length}\"`)\n  adlandırılır ve `Field` açıklaması veya hata mesajıyla açıklanır.\n- ArrowLeft / ArrowRight kutular arasında gezinir, Home ve End ilk ve son\n  erişilebilir kutuya atlar ve her kutu bir sekme durağıdır.\n- `invalid`, `required`, `readOnly` ve `disabled` her kutuda ARIA ve yerel\n  karşılıklarına eşlenir."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

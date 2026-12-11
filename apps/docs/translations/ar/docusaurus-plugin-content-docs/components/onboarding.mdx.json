@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/onboarding.mdx",
+  "segments": {
+    "8d49e065a30e": {
+      "source": "Onboarding",
+      "translation": "Onboarding"
+    },
+    "391bcb5b30a9": {
+      "source": "A product tour built on Spar's headless Tour primitive. Point steps at parts of the page behind a dimmed spotlight, or show a centered welcome card when a step has no target.",
+      "translation": "جولة تعريفية بالمنتج مبنية على العنصر الأولي Tour عديم الواجهة من Spar. وجّه الخطوات إلى أجزاء من الصفحة خلف بقعة ضوء معتّمة، أو اعرض بطاقة ترحيب في المنتصف عندما لا يكون للخطوة هدف."
+    },
+    "2cd7fb385bec": {
+      "source": "# Onboarding {#onboarding}",
+      "translation": "# Onboarding {#onboarding}"
+    },
+    "bc642ba6ff84": {
+      "source": "`Onboarding` is a product tour: a series of step cards that point at parts of\nthe page behind a dimmed overlay with a spotlight cutout, or sit in the middle\nof the screen when a step has no target. Behavior — steps, positioning, the\noverlay, focus and keyboard — comes from the headless Spar `Tour` primitive; the\ncard follows the Takeoff design.",
+      "translation": "`Onboarding` جولة تعريفية بالمنتج: سلسلة من بطاقات الخطوات تشير إلى أجزاء من\nالصفحة خلف طبقة معتّمة فيها فتحة بقعة ضوء، أو تستقر في منتصف\nالشاشة عندما لا يكون للخطوة هدف. أما السلوك — الخطوات، والتموضع،\nوالطبقة، والتركيز، ولوحة المفاتيح — فيأتي من العنصر الأولي `Tour` عديم الواجهة في Spar؛ وتتبع\nالبطاقة تصميم Takeoff."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "d20a2a5adc6e": {
+      "source": "Each `Onboarding.Step` is one card. Steps run in the order they mount. A step's\n`target` is a CSS selector, an element, a ref or a function returning an\nelement; the card sits next to it and the overlay cuts a spotlight around it. A\nstep without a target, or one whose target is not on the page, is shown as a\ncentered card.",
+      "translation": "كل `Onboarding.Step` بطاقة واحدة. تُنفَّذ الخطوات بترتيب تركيبها (mount). و`target`\nالخاص بالخطوة هو محدد CSS، أو عنصر، أو مرجع (ref)، أو دالة تُعيد\nعنصرًا؛ وتقع البطاقة بجانبه وتقتطع الطبقة بقعة ضوء حوله. والخطوة\nالتي بلا هدف، أو التي لا يوجد هدفها في الصفحة، تُعرض على شكل\nبطاقة في المنتصف."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "f36185595fb2": {
+      "source": "## Centered steps {#centered-steps}",
+      "translation": "## الخطوات المتوسّطة {#centered-steps}"
+    },
+    "1afd80325d83": {
+      "source": "Leave out `target` for a welcome or \"what's new\" card in the middle of the\nscreen. Centered cards use the larger modal layout, and `Onboarding.Media` holds\nan image or illustration.",
+      "translation": "احذف `target` لبطاقة ترحيب أو بطاقة \"ما الجديد\" في منتصف\nالشاشة. تستخدم البطاقات المتوسّطة تخطيط النافذة المشروطة (modal) الأكبر، ويحتوي `Onboarding.Media`\nعلى صورة أو رسم توضيحي."
+    },
+    "8bc96532fb6a": {
+      "source": "## Type and band types {#type-and-band-types}",
+      "translation": "## النوع وأنواع الأشرطة {#type-and-band-types}"
+    },
+    "660863b8ec46": {
+      "source": "`type` on the root sets the card surface (`basic`, `light`, `dark`).\n`headerType` and `footerType` style the header and footer bands (`basic`,\n`divided`, `light`, `dark`, `primary`). The arrow takes the colour of the band\nit touches, and `Onboarding.Prev` / `Onboarding.Next` turn white on a dark or\nprimary footer unless you pass `variant`.",
+      "translation": "تضبط `type` على العنصر الجذر سطح البطاقة (`basic`، `light`، `dark`).\nوتنسّق `headerType` و`footerType` شريطَي الترويسة والتذييل (`basic`،\n`divided`، `light`، `dark`، `primary`). يأخذ السهم لون الشريط\nالذي يلامسه، ويتحول `Onboarding.Prev` / `Onboarding.Next` إلى اللون الأبيض على تذييل داكن أو\nأساسي ما لم تمرّر `variant`."
+    },
+    "6d237f1ee971": {
+      "source": "## Progress {#progress}",
+      "translation": "## التقدّم {#progress}"
+    },
+    "86df22372440": {
+      "source": "`Onboarding.Progress` shows where the user is: `text` (\"Step 2/5\"), `slider`\n(the default), `dot` or `stepper`. Screen readers hear it as one image named by\n`labels.progress`.",
+      "translation": "يُظهر `Onboarding.Progress` موضع المستخدم: `text` (\"Step 2/5\")، أو `slider`\n(الافتراضي)، أو `dot`، أو `stepper`. وتسمعه قارئات الشاشة على أنه صورة واحدة مسمّاة عبر\n`labels.progress`."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## التسميات {#labels}"
+    },
+    "b505aa01680a": {
+      "source": "Every built-in string comes from `labels`: pass a partial object on the root, or\nset `defaultProps.labels` for `Onboarding` in `TakeoffSparProvider` once for the\napp. `{current}` and `{total}` are filled in.",
+      "translation": "كل نص مدمج يأتي من `labels`: مرّر كائنًا جزئيًا على العنصر الجذر، أو\nاضبط `defaultProps.labels` لـ `Onboarding` في `TakeoffSparProvider` مرة واحدة\nللتطبيق. ويُملأ `{current}` و`{total}` تلقائيًا."
+    },
+    "433782bd59a4": {
+      "source": "## Overlay and spotlight {#overlay-and-spotlight}",
+      "translation": "## الطبقة وبقعة الضوء {#overlay-and-spotlight}"
+    },
+    "75bcd3c0089c": {
+      "source": "- `Onboarding.Overlay` dims the page and leaves a rounded hole around the\n  target. `padding` (4) and `radius` (8) set the hole.\n- Clicks on the dimmed area and on the target are blocked by default. Set\n  `allowTargetInteraction` to let the user use the highlighted element.\n- Leave out `Onboarding.Overlay` for a non-blocking tour, and set\n  `modal={false}` so focus can leave the card.",
+      "translation": "- يعتّم `Onboarding.Overlay` الصفحة ويترك فتحة مستديرة الزوايا حول\n  الهدف. تضبط `padding` (4) و`radius` (8) الفتحة.\n- النقرات على المنطقة المعتّمة وعلى الهدف محظورة افتراضيًا. اضبط\n  `allowTargetInteraction` للسماح للمستخدم باستخدام العنصر المُبرَز.\n- احذف `Onboarding.Overlay` للحصول على جولة لا تحجب التفاعل، واضبط\n  `modal={false}` ليتمكن التركيز من مغادرة البطاقة."
+    },
+    "f394f97c502a": {
+      "source": "## Behavior {#behavior}",
+      "translation": "## السلوك {#behavior}"
+    },
+    "f7bd92f77b7c": {
+      "source": "- `onOpenChange(open, reason)` reports why the tour closed: `'finish'`,\n  `'close'`, `'escape'` or `'programmatic'`. Use it to remember that the user\n  has seen the tour.\n- `onFinish` runs when Next is pressed on the last step.\n- `active` / `defaultActive` / `onActiveChange` control the step. An\n  uncontrolled tour starts again from `defaultActive` every time it opens.\n- The target scrolls into view when a step opens, unless it is already visible.\n  `scrollIntoView={false}` on a step turns that off.\n- The card flips to the other side and shifts to stay on screen.",
+      "translation": "- تُبلغ `onOpenChange(open, reason)` عن سبب إغلاق الجولة: `'finish'`،\n  أو `'close'`، أو `'escape'`، أو `'programmatic'`. استخدمها لتذكّر أن المستخدم\n  قد شاهد الجولة.\n- تُنفَّذ `onFinish` عند الضغط على Next في الخطوة الأخيرة.\n- تتحكم `active` / `defaultActive` / `onActiveChange` في الخطوة. والجولة\n  غير المتحكَّم بها تبدأ من جديد من `defaultActive` في كل مرة تُفتح فيها.\n- يُمرَّر الهدف إلى مجال الرؤية عند فتح خطوة، ما لم يكن ظاهرًا أصلًا.\n  ويُعطّل `scrollIntoView={false}` على خطوة ما ذلك.\n- تنقلب البطاقة إلى الجهة الأخرى وتنزاح لتبقى ضمن الشاشة."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "f8866eda775a": {
+      "source": "- The card is a `role=\"dialog\"` named by `Onboarding.Title` and described by\n  `Onboarding.Description`. Modal tours (the default) add `aria-modal` and keep\n  focus inside the card.\n- Each step takes focus when it opens. Focus returns to where it was when the\n  tour closes.\n- `Onboarding.Close` is icon-only and named by `labels.close`.\n- `Onboarding.Progress` is one image named by `labels.progress`.",
+      "translation": "- البطاقة `role=\"dialog\"` يُسمّيها `Onboarding.Title` ويصفها\n  `Onboarding.Description`. تضيف الجولات المشروطة (الافتراضية) `aria-modal` وتُبقي\n  التركيز داخل البطاقة.\n- تتلقى كل خطوة التركيز عند فتحها. ويعود التركيز إلى حيث كان عند\n  إغلاق الجولة.\n- `Onboarding.Close` أيقونة فقط ويُسمّى عبر `labels.close`.\n- `Onboarding.Progress` صورة واحدة تُسمّى عبر `labels.progress`."
+    },
+    "7d25c96b1fc8": {
+      "source": "| Key                                          | Behavior                                                         |\n| -------------------------------------------- | ---------------------------------------------------------------- |\n| <kbd>Escape</kbd>                            | Closes the tour unless `closeOnEscape={false}`.                  |\n| <kbd>ArrowRight</kbd> / <kbd>ArrowLeft</kbd> | Next / previous step (`keyboardNavigation`), not in text fields. |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd>        | Cycles focus within the card in a modal tour.                    |",
+      "translation": "| المفتاح                                          | السلوك                                                         |\n| -------------------------------------------- | ---------------------------------------------------------------- |\n| <kbd>Escape</kbd>                            | يُغلق الجولة ما لم يكن `closeOnEscape={false}`.                  |\n| <kbd>ArrowRight</kbd> / <kbd>ArrowLeft</kbd> | الخطوة التالية / السابقة (`keyboardNavigation`)، ولا يعمل داخل الحقول النصية. |\n| <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd>        | يدوّر التركيز داخل البطاقة في الجولة المشروطة.                    |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع واجهة البرمجة (API) {#api-reference}"
+    }
+  }
+}

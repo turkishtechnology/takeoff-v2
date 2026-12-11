@@ -1,0 +1,53 @@
+{
+  "source": "icons/usage/font.mdx",
+  "segments": {
+    "89c81de560ba": {
+      "source": "Icon font",
+      "translation": "Icon-Font"
+    },
+    "a2e9ae4d5dac": {
+      "source": "# Icon font {#icon-font}",
+      "translation": "# Icon-Font {#icon-font}"
+    },
+    "0472da7ae442": {
+      "source": "`@takeoff-icons/font` ships a webfont plus a stylesheet of utility classes. Use\nit when you want icons via CSS classes with zero JavaScript.",
+      "translation": "`@takeoff-icons/font` liefert einen Webfont sowie ein Stylesheet mit Utility-Klassen. Verwenden Sie\nihn, wenn Sie Icons über CSS-Klassen ganz ohne JavaScript einsetzen möchten."
+    },
+    "dd96cf38252c": {
+      "source": "## Setup {#setup}",
+      "translation": "## Einrichtung {#setup}"
+    },
+    "835b11c7a175": {
+      "source": "Import the stylesheet once (it pulls in the `@font-face` rules and `woff2`\nfiles):",
+      "translation": "Importieren Sie das Stylesheet einmal (es bindet die `@font-face`-Regeln und die `woff2`-Dateien ein):"
+    },
+    "9af51091e4af": {
+      "source": "## Using an icon {#using-an-icon}",
+      "translation": "## Ein Icon verwenden {#using-an-icon}"
+    },
+    "c6333a90d947": {
+      "source": "Apply the base `.ti` class plus the per-icon class `.ti-<name>`:",
+      "translation": "Setzen Sie die Basisklasse `.ti` sowie die Icon-spezifische Klasse `.ti-<name>`:"
+    },
+    "33daed7471a7": {
+      "source": "## Choosing a variant {#choosing-a-variant}",
+      "translation": "## Eine Variante wählen {#choosing-a-variant}"
+    },
+    "99539451e9a0": {
+      "source": "The default is `outlined/rounded`. Switch **type** with a modifier class and\n**style** with the `-filled` suffix on the icon class:",
+      "translation": "Der Standard ist `outlined/rounded`. Wechseln Sie den **Typ** mit einer Modifier-Klasse und den\n**Stil** mit dem Suffix `-filled` an der Icon-Klasse:"
+    },
+    "bbbe094677c0": {
+      "source": "## Sizing & color {#sizing--color}",
+      "translation": "## Größe & Farbe {#sizing--color}"
+    },
+    "8dbe50626dd2": {
+      "source": "Icons are glyphs, so they size with `font-size` and color with `color`:",
+      "translation": "Icons sind Glyphen, daher richtet sich ihre Größe nach `font-size` und ihre Farbe nach `color`:"
+    },
+    "79573479ee5a": {
+      "source": "Browse every icon name in the [Gallery](../gallery).",
+      "translation": "Alle Icon-Namen finden Sie in der [Galerie](../gallery)."
+    }
+  }
+}

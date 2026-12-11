@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/split-button.mdx",
+  "segments": {
+    "e616fdafd34a": {
+      "source": "SplitButton",
+      "translation": "SplitButton"
+    },
+    "caeccc30ee80": {
+      "source": "A main action joined to a menu toggle that opens related secondary actions, with Button's look and Dropdown's menu.",
+      "translation": "İlgili ikincil eylemleri açan bir menü düğmesine birleştirilmiş ana eylem; Button'ın görünümü ve Dropdown'ın menüsüyle."
+    },
+    "72c26762ddcc": {
+      "source": "# SplitButton {#splitbutton}",
+      "translation": "# SplitButton {#splitbutton}"
+    },
+    "c0a09855f8a2": {
+      "source": "`SplitButton` joins a main action to a menu toggle that opens related secondary\nactions, so the most common choice is one click away and the alternatives stay\nclose without crowding the layout. The halves are drawn by\n[Button](/docs/components/button) and the menu is\n[Dropdown](/docs/components/dropdown)'s: same items, keyboard model and look.\nBehavior comes from Spar's `Button` and `DropdownMenu` primitives.",
+      "translation": "`SplitButton`, ana eylemi ilgili ikincil eylemleri açan bir menü düğmesiyle birleştirir;\nböylece en sık yapılan seçim tek tık uzaklıkta olur, alternatifler ise düzeni kalabalıklaştırmadan\nyakında kalır. İki yarı [Button](/docs/components/button) tarafından çizilir, menü ise\n[Dropdown](/docs/components/dropdown) menüsüdür: aynı öğeler, klavye modeli ve görünüm.\nDavranış Spar'ın `Button` ve `DropdownMenu` primitiflerinden gelir."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "ff46ffa3d763": {
+      "source": "`SplitButton.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport` **are**\n`Dropdown.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport`: their props,\nclasses (`tk-dropdown-*`) and provider theme keys (`DropdownItem`, …) are\nshared, so see the [Dropdown API](/docs/components/dropdown#api-reference) for\nthem.",
+      "translation": "`SplitButton.Item`, `.Group`, `.Label`, `.Separator` ve `.Viewport` **aslında**\n`Dropdown.Item`, `.Group`, `.Label`, `.Separator` ve `.Viewport` öğeleridir: prop'ları,\nsınıfları (`tk-dropdown-*`) ve provider tema anahtarları (`DropdownItem`, …)\nortaktır; bunlar için [Dropdown API](/docs/components/dropdown#api-reference) sayfasına\nbakın."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "9320bb7d227a": {
+      "source": "## Combination types {#combination-types}",
+      "translation": "## Birleşim türleri {#combination-types}"
+    },
+    "31fc2385c8fe": {
+      "source": "`type` sets how the halves are combined: `basic` joins them with a divider line,\n`divided` joins them with a small gap, and `relaxed` keeps two separate buttons\nfor a lighter look and clearer targets.",
+      "translation": "`type` iki yarının nasıl birleştirileceğini belirler: `basic` onları bir ayırıcı çizgiyle,\n`divided` küçük bir boşlukla birleştirir; `relaxed` ise daha hafif bir görünüm ve daha net\nhedefler için iki ayrı düğme olarak bırakır."
+    },
+    "e3b39b56511e": {
+      "source": "## Variants and appearances {#variants-and-appearances}",
+      "translation": "## Varyantlar ve görünümler {#variants-and-appearances}"
+    },
+    "e2f2da6c85f8": {
+      "source": "Use `primary` for the most important action on the page, `secondary` for less\nprominent ones, and `neutral` for contextual actions. `appearance` is `filled`,\n`outlined` or `filledLight`.",
+      "translation": "Sayfadaki en önemli eylem için `primary`, daha az öne çıkan eylemler için `secondary`,\nbağlamsal eylemler için `neutral` kullanın. `appearance` değeri `filled`,\n`outlined` veya `filledLight` olur."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "00250fdfc090": {
+      "source": "## Disabled and loading {#disabled-and-loading}",
+      "translation": "## Devre dışı ve yükleniyor {#disabled-and-loading}"
+    },
+    "66d140fcd33a": {
+      "source": "`disabled` on the root disables both halves. `disabled` on `SplitButton.Action`\nor `SplitButton.Trigger` disables only that half. `loading` on the action shows\nButton's spinner and blocks it while the menu stays usable.",
+      "translation": "Kökteki `disabled` iki yarıyı da devre dışı bırakır. `SplitButton.Action` veya\n`SplitButton.Trigger` üzerindeki `disabled` yalnızca o yarıyı devre dışı bırakır. Eylem\nüzerindeki `loading`, Button'ın yükleme göstergesini gösterir ve eylemi engeller; menü ise\nkullanılabilir kalır."
+    },
+    "574c4d115953": {
+      "source": "## Remember the last choice {#remember-the-last-choice}",
+      "translation": "## Son seçimi hatırlama {#remember-the-last-choice}"
+    },
+    "14b029634a18": {
+      "source": "The action is your own content, so a menu can switch what it runs: pick a merge\nmethod from the menu, then run it from the main button.",
+      "translation": "Eylem sizin kendi içeriğinizdir; bu nedenle bir menü, eylemin ne çalıştıracağını değiştirebilir:\nmenüden bir birleştirme (merge) yöntemi seçin, ardından onu ana düğmeden çalıştırın."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrollü {#controlled}"
+    },
+    "18b75705d1ed": {
+      "source": "`open` / `onOpenChange` control the menu.",
+      "translation": "`open` / `onOpenChange` menüyü kontrol eder."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "2b8b57b5a420": {
+      "source": "- The root is `role=\"group\"`; name it with `aria-label` or `aria-labelledby`.\n- The action and the toggle are two tab stops. The toggle is icon-only and is\n  named by `triggerLabel` (default \"More options\"); translate it there or\n  through the provider's `SplitButton` `defaultProps`.\n- The toggle has `aria-haspopup=\"menu\"`, `aria-expanded` and `aria-controls`;\n  the panel is `role=\"menu\"`, labelled by the toggle.\n- Opening with a click focuses nothing inside the panel; opening with the\n  keyboard highlights the first (or last) item. Closing returns focus to the\n  toggle.",
+      "translation": "- Kök `role=\"group\"` öğesidir; `aria-label` veya `aria-labelledby` ile adlandırın.\n- Eylem ve menü düğmesi iki ayrı tab durağıdır. Menü düğmesi yalnızca ikon içerir ve\n  `triggerLabel` ile adlandırılır (varsayılan \"More options\"); bunu orada ya da\n  provider'ın `SplitButton` `defaultProps` değeri üzerinden çevirin.\n- Menü düğmesinde `aria-haspopup=\"menu\"`, `aria-expanded` ve `aria-controls` bulunur;\n  panel, menü düğmesiyle etiketlenen bir `role=\"menu\"` öğesidir.\n- Tıklamayla açmak panelin içinde hiçbir şeye odaklanmaz; klavyeyle açmak ilk (veya\n  son) öğeyi vurgular. Kapatmak odağı menü düğmesine\n  geri verir."
+    },
+    "249171b21f56": {
+      "source": "| Key                                 | Behavior                                                        |\n| ----------------------------------- | --------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | On the action: run it. On the toggle: open and highlight first. |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | On the toggle: open onto the first / last item.                 |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | In the menu: next / previous enabled item; wraps.               |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | First / last enabled item.                                      |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | In the menu: select the highlighted item.                       |\n| <kbd>Esc</kbd>                      | Close and return focus to the toggle.                           |\n| <kbd>Tab</kbd>                      | Kept inside a modal menu (the default); closes a non-modal one. |\n| Characters                          | Typeahead to the matching item.                                 |",
+      "translation": "| Tuş | Davranış |\n| ----------------------------------- | --------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Eylem üzerindeyken: çalıştırır. Menü düğmesindeyken: açar ve ilk öğeyi vurgular. |\n| <kbd>↓</kbd> / <kbd>↑</kbd> | Menü düğmesindeyken: ilk / son öğeye açar. |\n| <kbd>↓</kbd> / <kbd>↑</kbd> | Menüde: sonraki / önceki etkin öğe; başa sarar. |\n| <kbd>Home</kbd> / <kbd>End</kbd> | İlk / son etkin öğe. |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Menüde: vurgulanan öğeyi seçer. |\n| <kbd>Esc</kbd> | Kapatır ve odağı menü düğmesine geri verir. |\n| <kbd>Tab</kbd> | Modal bir menüde (varsayılan) içeride tutulur; modal olmayan menüyü kapatır. |\n| Karakterler | Eşleşen öğeye typeahead ile gider. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

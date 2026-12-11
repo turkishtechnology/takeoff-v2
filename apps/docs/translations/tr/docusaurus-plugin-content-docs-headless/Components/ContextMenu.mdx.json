@@ -1,0 +1,137 @@
+{
+  "source": "headless/Components/ContextMenu.mdx",
+  "segments": {
+    "dc67d5be6d23": {
+      "source": "ContextMenu",
+      "translation": "ContextMenu"
+    },
+    "616001baae14": {
+      "source": "Headless context menu opened by right-click, touch long-press or Shift+F10 on an area, placed at the pointer, with DropdownMenu's keyboard and items.",
+      "translation": "Bir alanda sağ tıklama, dokunarak uzun basma veya Shift+F10 ile açılan, işaretçinin konumuna yerleşen ve DropdownMenu'nün klavye davranışını ve öğelerini kullanan headless bağlam menüsü."
+    },
+    "7861770193a4": {
+      "source": "# ContextMenu {#contextmenu}",
+      "translation": "# ContextMenu {#contextmenu}"
+    },
+    "eb8f8a9c9975": {
+      "source": "A menu that opens where the user right-clicks, holds a touch, or presses\nShift+F10 / the ContextMenu key inside an area. Everything after opening — the\nroving highlight, typeahead, Escape, Tab, outside dismissal and modal focus — is\n[`DropdownMenu`](./DropdownMenu.mdx)'s: `ContextMenu` provides the same menu\ncontext, and its item parts are DropdownMenu's own.",
+      "translation": "Kullanıcının bir alanın içinde sağ tıkladığı, parmağıyla basılı tuttuğu veya\nShift+F10 / ContextMenu tuşuna bastığı yerde açılan bir menü. Açıldıktan sonraki\nher şey (gezinen vurgu, yazarak arama, Escape, Tab, dışarı tıklayınca kapanma ve\nmodal odak) [`DropdownMenu`](./DropdownMenu.mdx) komponentine aittir: `ContextMenu` aynı menü\ncontext'ini sağlar ve öğe parçaları DropdownMenu'nün kendi parçalarıdır."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "d1eb30f34e44": {
+      "source": "- ✅ Opens on right-click (`contextmenu`), a touch or pen press held still for\n  500 ms (iOS fires no `contextmenu`), and Shift+F10 / the ContextMenu key while\n  focus is inside the area\n- ✅ Placed at the pointer through a zero-size virtual anchor, flipped and\n  shifted to stay on screen; keyboard opening places it by the focused element\n- ✅ A right-click elsewhere in the area while open moves the menu there\n- ✅ Pointer opening focuses the panel with nothing highlighted; keyboard\n  opening highlights the first item\n- ✅ Focus returns to the element that had it before opening\n- ✅ The browser's own menu never covers the open panel; `disabled` leaves the\n  browser's menu in place\n- ✅ DropdownMenu's keyboard, typeahead, dismissal, modal focus and item parts",
+      "translation": "- ✅ Sağ tıklamayla (`contextmenu`), 500 ms boyunca hareketsiz basılı tutulan\n  dokunma veya kalem basışıyla (iOS `contextmenu` tetiklemez) ve odak alanın\n  içindeyken Shift+F10 / ContextMenu tuşuyla açılır\n- ✅ Sıfır boyutlu sanal bir çapa aracılığıyla işaretçinin konumuna yerleşir;\n  ekranda kalmak için ters çevrilir ve kaydırılır; klavyeyle açıldığında odaklanmış elemanın yanına yerleşir\n- ✅ Menü açıkken alanın başka bir yerine sağ tıklamak menüyü oraya taşır\n- ✅ İşaretçiyle açılış, hiçbir öğeyi vurgulamadan paneli odaklar; klavyeyle\n  açılış ilk öğeyi vurgular\n- ✅ Odak, açılıştan önce odağa sahip olan elemana geri döner\n- ✅ Tarayıcının kendi menüsü açık paneli hiçbir zaman örtmez; `disabled`\n  tarayıcının menüsünü yerinde bırakır\n- ✅ DropdownMenu'nün klavye davranışı, yazarak arama, kapanma, modal odak ve öğe parçaları"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "7779be758958": {
+      "source": "Render `ContextMenu.Content` beside the trigger, not inside it.\n`ContextMenu.Item`, `.Group`, `.Label`, `.Separator` and `.Viewport` are\n`DropdownMenuItem`, `DropdownMenuGroup`, `DropdownMenuLabel`,\n`DropdownMenuSeparator` and `DropdownMenuViewport`.",
+      "translation": "`ContextMenu.Content` öğesini tetikleyicinin içinde değil, yanında oluşturun.\n`ContextMenu.Item`, `.Group`, `.Label`, `.Separator` ve `.Viewport` sırasıyla\n`DropdownMenuItem`, `DropdownMenuGroup`, `DropdownMenuLabel`,\n`DropdownMenuSeparator` ve `DropdownMenuViewport` komponentleridir."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "e4c519b00305": {
+      "source": "### Controlled {#controlled}",
+      "translation": "### Kontrollü {#controlled}"
+    },
+    "204ff7658009": {
+      "source": "### A focusable area {#a-focusable-area}",
+      "translation": "### Odaklanabilir bir alan {#a-focusable-area}"
+    },
+    "b4af950b9fb3": {
+      "source": "Keyboard users reach the menu from any focused element inside the trigger. Make\nthe area itself focusable when it holds no control of its own:",
+      "translation": "Klavye kullanıcıları menüye tetikleyicinin içindeki odaklanmış herhangi bir elemandan ulaşır.\nAlan kendi kontrolünü barındırmıyorsa alanın kendisini odaklanabilir yapın:"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "3af8202d67bd": {
+      "source": "### ContextMenu / ContextMenu.Root {#contextmenu--contextmenuroot}",
+      "translation": "### ContextMenu / ContextMenu.Root {#contextmenu--contextmenuroot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Prop'lar {#props}"
+    },
+    "992c3e6e2033": {
+      "source": "| Name             | Type        | Default     | Description                                                        |\n| ---------------- | ----------- | ----------- | ------------------------------------------------------------------ |\n| `id?`            | `string`    | generated   | Base id; the panel gets `${id}-content`                            |\n| `open?`          | `boolean`   | `undefined` | Controlled open state                                              |\n| `defaultOpen?`   | `boolean`   | `false`     | Initial open state for uncontrolled usage                          |\n| `modal?`         | `boolean`   | `true`      | Keeps focus inside the open menu                                   |\n| `disabled?`      | `boolean`   | `false`     | Stops the area from opening the menu; the browser's own menu stays |\n| `closeOnSelect?` | `boolean`   | `true`      | Closes the menu after an item is selected                          |\n| `children?`      | `ReactNode` | —           | The trigger and the content                                        |",
+      "translation": "| Ad             | Tip        | Varsayılan     | Açıklama                                                        |\n| ---------------- | ----------- | ----------- | ------------------------------------------------------------------ |\n| `id?`            | `string`    | otomatik üretilir   | Temel id; panel `${id}-content` değerini alır                            |\n| `open?`          | `boolean`   | `undefined` | Kontrollü açık durumu                                              |\n| `defaultOpen?`   | `boolean`   | `false`     | Kontrolsüz kullanım için başlangıç açık durumu                          |\n| `modal?`         | `boolean`   | `true`      | Odağı açık menünün içinde tutar                                   |\n| `disabled?`      | `boolean`   | `false`     | Alanın menüyü açmasını engeller; tarayıcının kendi menüsü kalır |\n| `closeOnSelect?` | `boolean`   | `true`      | Bir öğe seçildikten sonra menüyü kapatır                          |\n| `children?`      | `ReactNode` | —           | Tetikleyici ve içerik                                        |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Olaylar {#events}"
+    },
+    "407bda6417e3": {
+      "source": "| Name            | Parameters      | Description                 | When Triggered                  |\n| --------------- | --------------- | --------------------------- | ------------------------------- |\n| `onOpenChange?` | `open: boolean` | Reports the next open state | The menu opens, moves or closes |",
+      "translation": "| Ad            | Parametreler      | Açıklama                 | Ne Zaman Tetiklenir                  |\n| --------------- | --------------- | --------------------------- | ------------------------------- |\n| `onOpenChange?` | `open: boolean` | Bir sonraki açık durumunu bildirir | Menü açıldığında, taşındığında veya kapandığında |"
+    },
+    "86ce1362d6a3": {
+      "source": "### ContextMenu.Trigger {#contextmenutrigger}",
+      "translation": "### ContextMenu.Trigger {#contextmenutrigger}"
+    },
+    "20ac1e07f1ae": {
+      "source": "The area that opens the menu. It gets no role: it is your content.",
+      "translation": "Menüyü açan alan. Herhangi bir rol almaz: bu sizin içeriğinizdir."
+    },
+    "e3a0acf442bd": {
+      "source": "#### Props {#props-1}",
+      "translation": "#### Prop'lar {#props-1}"
+    },
+    "98f99dca4d68": {
+      "source": "| Name       | Type                                                | Default | Description                                    |\n| ---------- | --------------------------------------------------- | ------- | ---------------------------------------------- |\n| `as?`      | `React.ElementType`                                 | `'div'` | Element type to render                         |\n| `...props` | `ComponentPropsWithRef<'div'>` + `as` element props | —       | Forwarded; your handlers run first (see below) |",
+      "translation": "| Ad       | Tip                                                | Varsayılan | Açıklama                                    |\n| ---------- | --------------------------------------------------- | ------- | ---------------------------------------------- |\n| `as?`      | `React.ElementType`                                 | `'div'` | Oluşturulacak eleman tipi                         |\n| `...props` | `ComponentPropsWithRef<'div'>` + `as` element props | —       | İletilir; sizin işleyicileriniz önce çalışır (aşağıya bakın) |"
+    },
+    "dd775da3fc3e": {
+      "source": "A consumer `onContextMenu`, `onPointerDown` or `onKeyDown` runs before the\nbuilt-in handler; `event.preventDefault()` in it cancels opening for that event.",
+      "translation": "Kullanıcı tarafından verilen `onContextMenu`, `onPointerDown` veya `onKeyDown` yerleşik\nişleyiciden önce çalışır; bunların içinde `event.preventDefault()` çağırmak o olay için açılmayı iptal eder."
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### HTML Nitelikleri {#html-attributes}"
+    },
+    "fda4cf1121f1": {
+      "source": "| Attribute       | Value                   | Purpose                                               |\n| --------------- | ----------------------- | ----------------------------------------------------- |\n| `data-state`    | `open \\| closed`        | Whether the menu is open                              |\n| `data-disabled` | present when `disabled` | Marks a disabled area                                 |\n| `style`         | `-webkit-touch-callout` | `none`, so iOS shows no callout during the long-press |",
+      "translation": "| Nitelik       | Değer                   | Amaç                                               |\n| --------------- | ----------------------- | ----------------------------------------------------- |\n| `data-state`    | `open \\| closed`        | Menünün açık olup olmadığı                              |\n| `data-disabled` | `disabled` olduğunda bulunur | Devre dışı bir alanı işaretler                                 |\n| `style`         | `-webkit-touch-callout` | `none`; böylece iOS uzun basma sırasında açılır balon göstermez |"
+    },
+    "aec1b87d8b20": {
+      "source": "### ContextMenu.Content {#contextmenucontent}",
+      "translation": "### ContextMenu.Content {#contextmenucontent}"
+    },
+    "644efe9650e4": {
+      "source": "`DropdownMenu.Content` with context-menu defaults. Name it with `aria-label`:\nthere is no trigger to label it, so it has no `aria-labelledby`.",
+      "translation": "Bağlam menüsü varsayılanlarıyla `DropdownMenu.Content`. Ona `aria-label` ile ad verin:\nonu etiketleyecek bir tetikleyici olmadığından `aria-labelledby` niteliği yoktur."
+    },
+    "8442e1317c08": {
+      "source": "| Name          | Type                                     | Default   | Description                                 |\n| ------------- | ---------------------------------------- | --------- | ------------------------------------------- |\n| `side?`       | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'right'` | Side of the anchor point the panel opens on |\n| `align?`      | `'start' \\| 'center' \\| 'end'`           | `'start'` | Alignment against the anchor point          |\n| `sideOffset?` | `number`                                 | `2`       | Distance in pixels from the anchor point    |",
+      "translation": "| Ad          | Tip                                     | Varsayılan   | Açıklama                                 |\n| ------------- | ---------------------------------------- | --------- | ------------------------------------------- |\n| `side?`       | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'right'` | Panelin çapa noktasının hangi tarafında açılacağı |\n| `align?`      | `'start' \\| 'center' \\| 'end'`           | `'start'` | Çapa noktasına göre hizalama          |\n| `sideOffset?` | `number`                                 | `2`       | Çapa noktasına piksel cinsinden uzaklık    |"
+    },
+    "9c2a29aeda0b": {
+      "source": "Every other prop, callback and attribute is\n[`DropdownMenu.Content`](./DropdownMenu.mdx)'s.",
+      "translation": "Diğer tüm prop'lar, callback'ler ve nitelikler\n[`DropdownMenu.Content`](./DropdownMenu.mdx) ile aynıdır."
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "a0affbcf4d8b": {
+      "source": "| Key                         | Action                                                         |\n| --------------------------- | -------------------------------------------------------------- |\n| `Shift+F10` / `ContextMenu` | Opens the menu from focus inside the area; highlights item one |\n| `ArrowDown` / `ArrowUp`     | Next / previous enabled item; wraps                            |\n| `Home` / `End`              | First / last enabled item                                      |\n| `Enter` / `Space`           | Selects the highlighted item                                   |\n| `Escape`                    | Closes and returns focus                                       |\n| `Tab`                       | Kept inside a modal menu; closes a non-modal one               |\n| Characters                  | Typeahead to the matching item                                 |",
+      "translation": "| Tuş                         | Eylem                                                         |\n| --------------------------- | -------------------------------------------------------------- |\n| `Shift+F10` / `ContextMenu` | Odak alanın içindeyken menüyü açar; ilk öğeyi vurgular |\n| `ArrowDown` / `ArrowUp`     | Sonraki / önceki etkin öğe; başa sarar                            |\n| `Home` / `End`              | İlk / son etkin öğe                                      |\n| `Enter` / `Space`           | Vurgulanan öğeyi seçer                                   |\n| `Escape`                    | Kapatır ve odağı geri döndürür                                       |\n| `Tab`                       | Modal menüde odak içeride tutulur; modal olmayan menüyü kapatır               |\n| Karakterler                  | Eşleşen öğeye yazarak arama                                 |"
+    }
+  }
+}

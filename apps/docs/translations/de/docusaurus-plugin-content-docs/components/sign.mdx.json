@@ -1,0 +1,81 @@
+{
+  "source": "docs/components/sign.mdx",
+  "segments": {
+    "8b3d8d665a76": {
+      "source": "Sign",
+      "translation": "Sign"
+    },
+    "fa370dbb7421": {
+      "source": "A compact status icon in a coloured box — four statuses with default icons, twelve palette colours for your own icon, five appearances, seven sizes.",
+      "translation": "Ein kompaktes Status-Icon in einer farbigen Box – vier Status mit Standard-Icons, zwölf Palettenfarben für Ihr eigenes Icon, fünf Erscheinungsbilder, sieben Größen."
+    },
+    "4801680964e3": {
+      "source": "# Sign {#sign}",
+      "translation": "# Sign {#sign}"
+    },
+    "7ee046c1326d": {
+      "source": "`Sign` is a compact icon in a coloured box. It marks a status or a category next\nto text — in a list row, a card header, an alert or a result screen. It is pure\nmarkup with no state or keyboard handling.",
+      "translation": "`Sign` ist ein kompaktes Icon in einer farbigen Box. Es kennzeichnet einen Status oder eine Kategorie neben\nText – in einer Listenzeile, einem Card-Header, einem Alert oder einem Ergebnisbildschirm. Es ist reines\nMarkup ohne Zustand oder Tastaturbehandlung."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "1b9c564d3a33": {
+      "source": "A status variant draws its own icon; for any other colour, pass the icon as\nchildren.",
+      "translation": "Eine Status-Variante zeichnet ihr eigenes Icon; für jede andere Farbe übergeben Sie das Icon als\nChildren."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "db55c2e16d60": {
+      "source": "## Statuses {#statuses}",
+      "translation": "## Status {#statuses}"
+    },
+    "7a52a9d5e8dd": {
+      "source": "`info` (the default), `success`, `warning` and `danger` draw a default icon:\ninfo, check circle, warning triangle and alert circle. Children replace it.",
+      "translation": "`info` (Standard), `success`, `warning` und `danger` zeichnen ein Standard-Icon:\nInfo, Häkchen im Kreis, Warndreieck und Alarmkreis. Children ersetzen es."
+    },
+    "d5ef4f2aaf54": {
+      "source": "`appearance` picks the box: `filled` (the default) is a solid box with a light\nicon; `filledLight` a tinted box with a matching border; `outlinedLight` a light\nbox with a coloured border; `light` a light box with no border; `outlined` a\ntransparent box with a neutral border.",
+      "translation": "`appearance` wählt die Box: `filled` (Standard) ist eine vollflächige Box mit hellem\nIcon; `filledLight` eine getönte Box mit passendem Rahmen; `outlinedLight` eine helle\nBox mit farbigem Rahmen; `light` eine helle Box ohne Rahmen; `outlined` eine\ntransparente Box mit neutralem Rahmen."
+    },
+    "511b8c8eacef": {
+      "source": "## Colours with your own icon {#colours-with-your-own-icon}",
+      "translation": "## Farben mit eigenem Icon {#colours-with-your-own-icon}"
+    },
+    "e2fa994e1add": {
+      "source": "`primary`, `secondary`, `neutral`, `verified`, `purple`, `cyan`, `business`,\n`teal` and `black` have no default icon — pass one as children. Any `svg`, icon\ncomponent or `img` works; the box sizes it.",
+      "translation": "`primary`, `secondary`, `neutral`, `verified`, `purple`, `cyan`, `business`,\n`teal` und `black` haben kein Standard-Icon – übergeben Sie eines als Children. Jedes `svg`, jede Icon-Komponente oder jedes `img` funktioniert; die Box bestimmt die Größe."
+    },
+    "f4dae753f1f1": {
+      "source": "## On dark surfaces {#on-dark-surfaces}",
+      "translation": "## Auf dunklen Flächen {#on-dark-surfaces}"
+    },
+    "a225a94c790a": {
+      "source": "`white` is made for dark backgrounds and supports every appearance.\n`whiteOverlay` and `darkOverlay` are translucent boxes for photos and coloured\nsurfaces; they have a single look and ignore `appearance`.",
+      "translation": "`white` ist für dunkle Hintergründe gedacht und unterstützt jedes Erscheinungsbild.\n`whiteOverlay` und `darkOverlay` sind durchscheinende Boxen für Fotos und farbige\nFlächen; sie haben nur ein Aussehen und ignorieren `appearance`."
+    },
+    "354c362c396f": {
+      "source": "## Sizes and shape {#sizes-and-shape}",
+      "translation": "## Größen und Form {#sizes-and-shape}"
+    },
+    "25a5e7c333c9": {
+      "source": "`size` runs from `xxsmall` (16px) through `xsmall` (20px), `small` (24px),\n`base` (32px, the default), `large` (40px) and `xlarge` (48px) to `xxlarge`\n(64px); the icon and the corner radius scale with it. `rounded` makes the box a\ncircle.",
+      "translation": "`size` reicht von `xxsmall` (16px) über `xsmall` (20px), `small` (24px),\n`base` (32px, Standard), `large` (40px) und `xlarge` (48px) bis `xxlarge`\n(64px); Icon und Eckenradius skalieren mit. `rounded` macht die Box zu einem\nKreis."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "d242724f2bea": {
+      "source": "- A sign is decorative by default: it renders `aria-hidden=\"true\"`, because the\n  text beside it carries the meaning (the first row below).\n- When the sign itself carries information, give it an `aria-label` (or\n  `aria-labelledby`). It then renders `role=\"img\"` and is announced once with\n  that name (the second row).\n- The icon inside is always `aria-hidden`, so an icon's own title is never read\n  twice.\n- Colour alone should not carry the meaning: pair a status sign with text or a\n  label.",
+      "translation": "- Ein Sign ist standardmäßig dekorativ: Es rendert `aria-hidden=\"true\"`, weil der\n  Text daneben die Bedeutung trägt (die erste Zeile unten).\n- Wenn das Sign selbst Information trägt, geben Sie ihm ein `aria-label` (oder\n  `aria-labelledby`). Es rendert dann `role=\"img\"` und wird einmal mit\n  diesem Namen angesagt (die zweite Zeile).\n- Das Icon darin ist immer `aria-hidden`, sodass der eigene Titel eines Icons nie doppelt\n  vorgelesen wird.\n- Farbe allein sollte nicht die Bedeutung tragen: Kombinieren Sie ein Status-Sign mit Text oder einer\n  Beschriftung."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

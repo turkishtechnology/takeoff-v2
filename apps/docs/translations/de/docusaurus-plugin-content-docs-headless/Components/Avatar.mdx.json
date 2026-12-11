@@ -1,0 +1,125 @@
+{
+  "source": "headless/Components/Avatar.mdx",
+  "segments": {
+    "7631b26ea80b": {
+      "source": "Avatar",
+      "translation": "Avatar"
+    },
+    "ee9b50d66db3": {
+      "source": "Headless avatar primitive that tracks an image's loading status and shows a fallback while the image is missing, loading, or broken.",
+      "translation": "Headless-Avatar-Primitive, die den Ladestatus eines Bildes verfolgt und einen Fallback anzeigt, solange das Bild fehlt, lädt oder defekt ist."
+    },
+    "4c6cdbfa7023": {
+      "source": "# Avatar {#avatar}",
+      "translation": "# Avatar {#avatar}"
+    },
+    "c6a44772f47b": {
+      "source": "A headless avatar: `Avatar.Image` preloads its picture off-DOM and mounts the\n`<img>` only once it has loaded, and `Avatar.Fallback` renders until then and\nwhenever the picture fails. No broken image ever flashes.",
+      "translation": "Ein Headless-Avatar: `Avatar.Image` lädt sein Bild außerhalb des DOM vor und bindet das\n`<img>` erst ein, wenn es geladen ist; `Avatar.Fallback` wird bis dahin gerendert und\njedes Mal, wenn das Bild nicht geladen werden kann. Es blitzt nie ein defektes Bild auf."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Live-Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Funktionen {#features}"
+    },
+    "488681fc606d": {
+      "source": "- ✅ **No broken-image flash**: the `<img>` mounts only after the picture loaded\n- ✅ **Loading status**: `idle` → `loading` → `loaded` / `error`, on the root's\n  `data-status` and through `onLoadingStatusChange`\n- ✅ **Delayed fallback**: `delayMs` keeps a fast-loading picture from showing\n  the fallback first\n- ✅ **Reconciles `src`**: a new `src` restarts loading; a stale preload is\n  ignored\n- ✅ **SSR-safe**: starts `idle`, so server and client render the same markup\n- ✅ **Polymorphic Rendering**: every part takes `as`, native props and `ref`",
+      "translation": "- ✅ **Kein Aufblitzen defekter Bilder**: das `<img>` wird erst eingebunden, nachdem das Bild geladen wurde\n- ✅ **Ladestatus**: `idle` → `loading` → `loaded` / `error`, am `data-status` des Roots\n  und über `onLoadingStatusChange`\n- ✅ **Verzögerter Fallback**: `delayMs` verhindert, dass bei einem schnell ladenden Bild\n  zuerst der Fallback erscheint\n- ✅ **Gleicht `src` ab**: eine neue `src` startet das Laden neu; ein veraltetes Vorladen wird\n  ignoriert\n- ✅ **SSR-sicher**: startet mit `idle`, sodass Server und Client dasselbe Markup rendern\n- ✅ **Polymorphes Rendering**: jeder Teil akzeptiert `as`, native Props und `ref`"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "e2f694e8e28d": {
+      "source": "## Structure {#structure}",
+      "translation": "## Struktur {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Datenfluss:**"
+    },
+    "0ec991cd1615": {
+      "source": "- `Avatar` holds the loading status in context and renders a `<span>`\n- `Avatar.Image` preloads with `new Image()` (forwarding `srcSet`, `sizes`,\n  `crossOrigin` and `referrerPolicy`) and reports each status to the root; an\n  empty `src` is an `error`\n- `Avatar.Fallback` renders while the status is anything but `loaded`\n- When `Avatar.Image` unmounts, the status returns to `idle`",
+      "translation": "- `Avatar` hält den Ladestatus im Context und rendert ein `<span>`\n- `Avatar.Image` lädt mit `new Image()` vor (und reicht `srcSet`, `sizes`,\n  `crossOrigin` und `referrerPolicy` weiter) und meldet jeden Status an den Root; eine\n  leere `src` ist ein `error`\n- `Avatar.Fallback` wird gerendert, solange der Status nicht `loaded` ist\n- Wenn `Avatar.Image` ausgehängt wird, kehrt der Status zu `idle` zurück"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Codebeispiele {#code-examples}"
+    },
+    "bbc3902e3248": {
+      "source": "### Delayed fallback {#delayed-fallback}",
+      "translation": "### Verzögerter Fallback {#delayed-fallback}"
+    },
+    "879e55b969be": {
+      "source": "### Following the status {#following-the-status}",
+      "translation": "### Den Status verfolgen {#following-the-status}"
+    },
+    "2192588a85ec": {
+      "source": "### Naming the avatar as a whole {#naming-the-avatar-as-a-whole}",
+      "translation": "### Den Avatar als Ganzes benennen {#naming-the-avatar-as-a-whole}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    },
+    "56e81d419fcb": {
+      "source": "### Avatar / Avatar.Root {#avatar--avatarroot}",
+      "translation": "### Avatar / Avatar.Root {#avatar--avatarroot}"
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Props**"
+    },
+    "067b016a5c4c": {
+      "source": "| Name        | Type                | Default  | Description                          |\n| ----------- | ------------------- | -------- | ------------------------------------ |\n| `as?`       | `React.ElementType` | `\"span\"` | Polymorphic component type           |\n| `children?` | `React.ReactNode`   | -        | `Avatar.Image` and `Avatar.Fallback` |",
+      "translation": "| Name        | Typ                 | Standard | Beschreibung                         |\n| ----------- | ------------------- | -------- | ------------------------------------ |\n| `as?`       | `React.ElementType` | `\"span\"` | Polymorpher Komponententyp           |\n| `children?` | `React.ReactNode`   | -        | `Avatar.Image` und `Avatar.Fallback` |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**HTML-Attribute**"
+    },
+    "a7a0bc4e26dc": {
+      "source": "| Attribute     | Value                                        | Purpose                    |\n| ------------- | -------------------------------------------- | -------------------------- |\n| `data-status` | `\"idle\" \\| \"loading\" \\| \"loaded\" \\| \"error\"` | The image's loading status |",
+      "translation": "| Attribut      | Wert                                         | Zweck                      |\n| ------------- | -------------------------------------------- | -------------------------- |\n| `data-status` | `\"idle\" \\| \"loading\" \\| \"loaded\" \\| \"error\"` | Der Ladestatus des Bildes  |"
+    },
+    "b8b60a85e749": {
+      "source": "### Avatar.Image {#avatarimage}",
+      "translation": "### Avatar.Image {#avatarimage}"
+    },
+    "c407d580a3fd": {
+      "source": "Renders an `<img>` once the picture has loaded, `null` before that. Takes every\nnative `img` attribute.",
+      "translation": "Rendert ein `<img>`, sobald das Bild geladen ist, davor `null`. Akzeptiert alle\nnativen `img`-Attribute."
+    },
+    "5afc71a9c02b": {
+      "source": "| Name                     | Type                                                 | Default | Description                                          |\n| ------------------------ | ---------------------------------------------------- | ------- | ---------------------------------------------------- |\n| `as?`                    | `React.ElementType`                                  | `\"img\"` | Polymorphic component type                           |\n| `onLoadingStatusChange?` | `(status: 'loading' \\| 'loaded' \\| 'error') => void` | -       | Called whenever the status changes (never with idle) |",
+      "translation": "| Name                     | Typ                                                  | Standard | Beschreibung                                         |\n| ------------------------ | ---------------------------------------------------- | ------- | ---------------------------------------------------- |\n| `as?`                    | `React.ElementType`                                  | `\"img\"` | Polymorpher Komponententyp                           |\n| `onLoadingStatusChange?` | `(status: 'loading' \\| 'loaded' \\| 'error') => void` | -       | Wird bei jeder Statusänderung aufgerufen (nie mit idle) |"
+    },
+    "890c79ad6276": {
+      "source": "### Avatar.Fallback {#avatarfallback}",
+      "translation": "### Avatar.Fallback {#avatarfallback}"
+    },
+    "a508e49c9370": {
+      "source": "| Name        | Type                | Default  | Description                           |\n| ----------- | ------------------- | -------- | ------------------------------------- |\n| `as?`       | `React.ElementType` | `\"span\"` | Polymorphic component type            |\n| `delayMs?`  | `number`            | -        | Milliseconds to wait before rendering |\n| `children?` | `React.ReactNode`   | -        | Content such as initials or an icon   |",
+      "translation": "| Name        | Typ                 | Standard | Beschreibung                          |\n| ----------- | ------------------- | -------- | ------------------------------------- |\n| `as?`       | `React.ElementType` | `\"span\"` | Polymorpher Komponententyp            |\n| `delayMs?`  | `number`            | -        | Millisekunden Wartezeit vor dem Rendern |\n| `children?` | `React.ReactNode`   | -        | Inhalt wie Initialen oder ein Icon    |"
+    },
+    "5d2fa11f98ac": {
+      "source": "### useAvatarContext {#useavatarcontext}",
+      "translation": "### useAvatarContext {#useavatarcontext}"
+    },
+    "42e4f5f1d909": {
+      "source": "Returns `{ imageLoadingStatus, setImageLoadingStatus }` inside an `Avatar`;\nthrows outside one.",
+      "translation": "Gibt innerhalb eines `Avatar` `{ imageLoadingStatus, setImageLoadingStatus }` zurück;\nwirft außerhalb davon einen Fehler."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "5e3766773174": {
+      "source": "- Give `Avatar.Image` an `alt`, or name the root (`role=\"img\"` + `aria-label`)\n  and hide its parts.\n- The fallback is plain content: initials are read as written.\n- Avatar has no keyboard interaction of its own.",
+      "translation": "- Geben Sie `Avatar.Image` ein `alt`, oder benennen Sie den Root (`role=\"img\"` + `aria-label`)\n  und blenden Sie seine Teile aus.\n- Der Fallback ist einfacher Inhalt: Initialen werden so vorgelesen, wie sie geschrieben sind.\n- Avatar hat keine eigene Tastaturinteraktion."
+    }
+  }
+}

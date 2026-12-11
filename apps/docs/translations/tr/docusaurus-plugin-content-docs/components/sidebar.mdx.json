@@ -1,0 +1,97 @@
+{
+  "source": "docs/components/sidebar.mdx",
+  "segments": {
+    "f5171c931c5c": {
+      "source": "Sidebar",
+      "translation": "Sidebar"
+    },
+    "f3922ab142d5": {
+      "source": "Side navigation for an application shell, with grouped items, nested submenus, a search row, header and footer bands, and a collapsible icon rail.",
+      "translation": "Gruplanmış öğeler, iç içe alt menüler, bir arama satırı, header ve footer bantları ve daraltılabilir bir ikon rayı içeren, uygulama çerçevesi için yan gezinme."
+    },
+    "ce880947b153": {
+      "source": "# Sidebar {#sidebar}",
+      "translation": "# Sidebar {#sidebar}"
+    },
+    "9e7fca8e040b": {
+      "source": "`Sidebar` is the side navigation of an application shell. It holds groups of\nitems, items that disclose nested submenus, an optional search row, and header\nand footer bands for a logo, a user or a support card. It collapses to an\nicon-only rail, either on its own (uncontrolled) or driven by the layout around\nit (controlled).",
+      "translation": "`Sidebar`, bir uygulama çerçevesinin yan gezinmesidir. Öğe gruplarını, iç içe\nalt menüleri açan öğeleri, isteğe bağlı bir arama satırını ve bir logo, kullanıcı\nveya destek kartı için header ve footer bantlarını barındırır. Kendi başına\n(kontrolsüz) veya çevresindeki yerleşim tarafından yönetilerek (kontrollü)\nyalnızca ikonlardan oluşan bir raya daraltılır."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "4ff7aa3762ec": {
+      "source": "`Sidebar.Item` renders a link (`<a>`) by default. Pass your router's link\ncomponent through `as` (for example `as={NextLink}`), or `as=\"button\"` for an\naction.",
+      "translation": "`Sidebar.Item` varsayılan olarak bir bağlantı (`<a>`) oluşturur. Router'ınızın\nbağlantı komponentini `as` aracılığıyla (örneğin `as={NextLink}`) veya bir eylem\niçin `as=\"button\"` iletin."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "1d417d5f0bf0": {
+      "source": "## Collapsed {#collapsed}",
+      "translation": "## Daraltılmış {#collapsed}"
+    },
+    "e0325ce0e251": {
+      "source": "`Sidebar.Trigger` collapses the sidebar to a rail that keeps only the\n`startContent` of each item. Labels stay in the accessibility tree, the search\nrow hides, and group labels give way to dividers. Pressing a submenu trigger on\nthe rail expands the sidebar and opens that submenu.",
+      "translation": "`Sidebar.Trigger`, sidebar'ı her öğenin yalnızca `startContent` değerini tutan\nbir raya daraltır. Etiketler erişilebilirlik ağacında kalır, arama satırı gizlenir\nve grup etiketlerinin yerini ayırıcılar alır. Ray üzerinde bir alt menü\ntetikleyicisine basmak sidebar'ı genişletir ve o alt menüyü açar."
+    },
+    "ebe7e2a75a74": {
+      "source": "`collapsed` / `onCollapsedChange` are a controlled pair, and `defaultCollapsed`\nstarts an uncontrolled sidebar collapsed. The root emits `data-state`\n(`expanded` | `collapsed`) and `data-collapsed`.",
+      "translation": "`collapsed` / `onCollapsedChange` kontrollü bir çifttir; `defaultCollapsed` ise\nkontrolsüz bir sidebar'ı daraltılmış olarak başlatır. Kök, `data-state`\n(`expanded` | `collapsed`) ve `data-collapsed` yayar."
+    },
+    "aa9ed015006c": {
+      "source": "### Width {#width}",
+      "translation": "### Genişlik {#width}"
+    },
+    "0a9a2fe2a842": {
+      "source": "The sidebar is `248px` wide and `80px` collapsed. A layout can read or change\nboth through the `--tk-sidebar-expanded-width` and\n`--tk-sidebar-collapsed-width` custom properties, set on the sidebar or any\nancestor. Give the sidebar a height (for example the full viewport) and its\ncontent scrolls between the header and the footer.",
+      "translation": "Sidebar `248px` genişliğindedir, daraltıldığında ise `80px` olur. Bir yerleşim,\nsidebar'a veya herhangi bir üst öğeye ayarlanan `--tk-sidebar-expanded-width` ve\n`--tk-sidebar-collapsed-width` özel özellikleri aracılığıyla her ikisini de\nokuyabilir veya değiştirebilir. Sidebar'a bir yükseklik verin (örneğin tüm\nviewport); içeriği header ile footer arasında kaydırılır."
+    },
+    "381a8b16f23a": {
+      "source": "## Size {#size}",
+      "translation": "## Boyut {#size}"
+    },
+    "64da3aee552a": {
+      "source": "`size` scales the padding and gap of every item: `small`, `base` (the default)\nor `large`.",
+      "translation": "`size` her öğenin iç boşluğunu ve aralığını ölçekler: `small`, `base`\n(varsayılan) veya `large`."
+    },
+    "ef27a682f634": {
+      "source": "## Header and footer bands {#header-and-footer-bands}",
+      "translation": "## Header ve footer bantları {#header-and-footer-bands}"
+    },
+    "bf296953dbba": {
+      "source": "`Sidebar.Header` and `Sidebar.Footer` take a `type`: `basic` (the default),\n`divided` (a border toward the content), `light` (a light band), `dark` or\n`primary` (a filled band with light content). Both accept a function of\n`{ collapsed }` as children, to show a smaller logo or only an avatar on the\nrail.",
+      "translation": "`Sidebar.Header` ve `Sidebar.Footer` bir `type` alır: `basic` (varsayılan),\n`divided` (içeriğe doğru bir kenarlık), `light` (açık renkli bir bant), `dark`\nveya `primary` (açık renkli içeriğe sahip dolgulu bir bant). Ray üzerinde daha\nküçük bir logo veya yalnızca bir avatar göstermek için her ikisi de children\nolarak `{ collapsed }` alan bir fonksiyon kabul eder."
+    },
+    "90dcc5fa5b2b": {
+      "source": "## Item states {#item-states}",
+      "translation": "## Öğe durumları {#item-states}"
+    },
+    "41b32e4da001": {
+      "source": "`current` marks the page the user is on (`aria-current=\"page\"`). `disabled`\ntakes a link out of the tab order and cancels its clicks; on a `button` it sets\nthe native `disabled` attribute. `endContent` holds a count or a badge and hides\non the rail.",
+      "translation": "`current`, kullanıcının bulunduğu sayfayı işaretler (`aria-current=\"page\"`).\n`disabled` bir bağlantıyı sekme sırasından çıkarır ve tıklamalarını iptal eder;\nbir `button` üzerinde ise yerel `disabled` niteliğini ayarlar. `endContent` bir\nsayı veya rozet barındırır ve ray üzerinde gizlenir."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## Etiketler {#labels}"
+    },
+    "b2e38a03107f": {
+      "source": "`labels` names the landmark and the trigger in both states, merged per key over\nprovider `defaultProps.labels`. An explicit `aria-label` on the root or the\ntrigger wins.",
+      "translation": "`labels`, landmark'ı ve tetikleyiciyi her iki durumda da adlandırır; sağlayıcının\n`defaultProps.labels` değeriyle anahtar bazında birleştirilir. Kökte veya\ntetikleyicide açıkça verilen bir `aria-label` önceliklidir."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "d5b4524e76a7": {
+      "source": "- The root is a `<nav>` landmark named by `labels.landmark` (`\"Sidebar\"`).\n- `Sidebar.Trigger` is a button with `aria-expanded` and `aria-controls`\n  pointing at the sidebar. Its name switches between `labels.collapse` and\n  `labels.expand`.\n- `Sidebar.Group` is a `role=\"group\"`, named by its `Sidebar.GroupLabel` when it\n  has one.\n- The current item carries `aria-current=\"page\"`.\n- `Sidebar.SubmenuTrigger` is a disclosure button with `aria-expanded`, and\n  `aria-controls` while open.\n- On the rail, item labels are visually hidden but still name each item.\n- <kbd>Tab</kbd> moves through the items in order. While focus is on an item,\n  <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> move to the next or previous item\n  and <kbd>Home</kbd> / <kbd>End</kbd> to the first or last, skipping disabled\n  ones. Focus does not wrap.\n- <kbd>Enter</kbd> follows a link; <kbd>Enter</kbd> or <kbd>Space</kbd> presses\n  a button item or a submenu trigger.",
+      "translation": "- Kök, `labels.landmark` (`\"Sidebar\"`) ile adlandırılan bir `<nav>` landmark'ıdır.\n- `Sidebar.Trigger`, sidebar'ı gösteren `aria-expanded` ve `aria-controls`\n  niteliklerine sahip bir düğmedir. Adı `labels.collapse` ile\n  `labels.expand` arasında değişir.\n- `Sidebar.Group` bir `role=\"group\"` öğesidir; varsa `Sidebar.GroupLabel` ile\n  adlandırılır.\n- Geçerli öğe `aria-current=\"page\"` taşır.\n- `Sidebar.SubmenuTrigger`, `aria-expanded` ve açıkken `aria-controls` içeren bir\n  açılır içerik düğmesidir.\n- Ray üzerinde öğe etiketleri görsel olarak gizlenir ancak her öğeyi adlandırmaya\n  devam eder.\n- <kbd>Tab</kbd> öğeler arasında sırayla gezinir. Odak bir öğedeyken\n  <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> sonraki veya önceki öğeye,\n  <kbd>Home</kbd> / <kbd>End</kbd> ise ilk veya son öğeye geçer; devre dışı\n  öğeler atlanır. Odak başa sarmaz.\n- <kbd>Enter</kbd> bir bağlantıyı izler; <kbd>Enter</kbd> veya <kbd>Space</kbd>\n  bir düğme öğesine veya alt menü tetikleyicisine basar."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

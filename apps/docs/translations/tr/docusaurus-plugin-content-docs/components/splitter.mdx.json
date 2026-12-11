@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/splitter.mdx",
+  "segments": {
+    "3c9a6d76f1ce": {
+      "source": "Splitter",
+      "translation": "Splitter"
+    },
+    "e2161c45c93f": {
+      "source": "Resizable panels separated by drag handles, side by side or stacked, with min / max sizes, collapsible panels and keyboard support.",
+      "translation": "Yan yana veya üst üste duran, sürükleme tutamaçlarıyla ayrılmış; min / max boyutları, daraltılabilir panelleri ve klavye desteği olan yeniden boyutlandırılabilir paneller."
+    },
+    "07326e777822": {
+      "source": "# Splitter {#splitter}",
+      "translation": "# Splitter {#splitter}"
+    },
+    "a33b85d6110a": {
+      "source": "`Splitter` lays out panels side by side or stacked, with a drag handle between\neach pair. Dragging a handle, or moving it with the keyboard, resizes the two\npanels next to it. Panels can have a minimum and a maximum size, and a\ncollapsible panel can be folded away entirely.",
+      "translation": "`Splitter`, panelleri yan yana veya üst üste, her çiftin arasında bir sürükleme\ntutamacıyla yerleştirir. Bir tutamacı sürüklemek veya klavyeyle hareket ettirmek\nyanındaki iki paneli yeniden boyutlandırır. Panellerin en küçük ve en büyük\nboyutu olabilir; daraltılabilir bir panel ise tamamen katlanabilir."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "066dd76d1c98": {
+      "source": "Sizes are percentages of the splitter, one per panel, summing to 100. Give the\nsplitter a size: it fills its container (`width` and `height` `100%`), so a\nvertical splitter needs a parent with a height.",
+      "translation": "Boyutlar, splitter'ın yüzdeleri olarak her panel için bir tane verilir ve\ntoplamları 100'dür. Splitter'a bir boyut verin: kapsayıcısını doldurur (`width`\nve `height` `100%`); bu nedenle dikey bir splitter'ın yüksekliği olan bir üst\nöğeye ihtiyacı vardır."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Yönelim {#orientation}"
+    },
+    "83752c5d590b": {
+      "source": "`orientation=\"horizontal\"` (the default) places the panels side by side with\nvertical handles; `orientation=\"vertical\"` stacks them with horizontal handles.\nIn the Figma library these are the _vertical_ and _horizontal_ splitters, named\nafter the line.",
+      "translation": "`orientation=\"horizontal\"` (varsayılan) panelleri dikey tutamaçlarla yan yana\nyerleştirir; `orientation=\"vertical\"` ise yatay tutamaçlarla üst üste dizer.\nFigma kütüphanesinde bunlar çizgiye göre adlandırılan _dikey_ ve _yatay_\nsplitter'lardır."
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## Tür {#type}"
+    },
+    "9e6c6d46109c": {
+      "source": "`type` sets the look of every handle: `basic` (the default) is a 2px line with a\nshort marker; `divided` is a 1px line with a pill that shows a grip on hover and\nwhile dragging. Hover a handle, and drag it, to see its states.",
+      "translation": "`type` tüm tutamaçların görünümünü ayarlar: `basic` (varsayılan) kısa bir\nişaretçiye sahip 2px'lik bir çizgidir; `divided` ise üzerine gelindiğinde ve\nsürüklenirken bir tutma yeri gösteren hap biçimli 1px'lik bir çizgidir.\nDurumlarını görmek için bir tutamacın üzerine gelin ve onu sürükleyin."
+    },
+    "f50e6f848603": {
+      "source": "## Sizes and limits {#sizes-and-limits}",
+      "translation": "## Boyutlar ve sınırlar {#sizes-and-limits}"
+    },
+    "e55c027fd037": {
+      "source": "`defaultSizes` sets the starting sizes; panels share the space equally without\nit. `minSize` and `maxSize` on a panel (percentages, default `0` and `100`) stop\na handle from moving past them. A list that does not have one valid size per\npanel is ignored, and the panels share the space equally.",
+      "translation": "`defaultSizes` başlangıç boyutlarını ayarlar; verilmezse paneller alanı eşit\npaylaşır. Bir paneldeki `minSize` ve `maxSize` (yüzde, varsayılan `0` ve `100`)\nbir tutamacın bu değerleri aşmasını engeller. Her panel için geçerli bir boyut\niçermeyen bir liste yok sayılır ve paneller alanı eşit paylaşır."
+    },
+    "d2593fb3f5de": {
+      "source": "## Collapsible panels {#collapsible-panels}",
+      "translation": "## Daraltılabilir paneller {#collapsible-panels}"
+    },
+    "0c4ac0e669ce": {
+      "source": "A `collapsible` panel can shrink to 0: drag the handle past half its `minSize`,\npress <kbd>Enter</kbd>, <kbd>Home</kbd> or <kbd>End</kbd> on the handle, or use\nthe chevron buttons that appear beside the line. Expanding brings the panel back\nto the size it had before. A collapsed panel carries `data-collapsed`.",
+      "translation": "`collapsible` bir panel 0'a kadar küçülebilir: tutamacı `minSize` değerinin\nyarısının ötesine sürükleyin, tutamaçta <kbd>Enter</kbd>, <kbd>Home</kbd> veya\n<kbd>End</kbd> tuşuna basın ya da çizginin yanında beliren chevron düğmelerini\nkullanın. Genişletmek paneli önceki boyutuna geri getirir. Daraltılmış bir panel\n`data-collapsed` taşır."
+    },
+    "3cab575aac7a": {
+      "source": "## Nested and disabled {#nested-and-disabled}",
+      "translation": "## İç içe ve devre dışı {#nested-and-disabled}"
+    },
+    "01127b96d10d": {
+      "source": "A splitter inside a panel splits it again along the other axis. `disabled` on a\n`Splitter.Handle` (or on the root, for every handle) keeps its panels at a fixed\nsize; here the stacked sections cannot be resized.",
+      "translation": "Bir panelin içindeki splitter, paneli diğer eksen boyunca yeniden böler. Bir\n`Splitter.Handle` üzerinde (veya tüm tutamaçlar için kökte) `disabled`, panellerini\nsabit boyutta tutar; burada üst üste duran bölümler yeniden boyutlandırılamaz."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrollü {#controlled}"
+    },
+    "4548cd97c199": {
+      "source": "`sizes` / `onSizesChange` are a controlled pair. `onSizesChange` fires on every\npointer move while dragging, on every key press and on every collapse button\npress, with one size per panel.",
+      "translation": "`sizes` / `onSizesChange` kontrollü bir çifttir. `onSizesChange`, sürükleme\nsırasında her işaretçi hareketinde, her tuşa basışta ve her daraltma düğmesi\nbasışında her panel için bir boyutla tetiklenir."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## Etiketler {#labels}"
+    },
+    "42ab13903c86": {
+      "source": "`labels` names every handle's separator and the collapse buttons, merged per key\nover provider `defaultProps.labels`. `aria-label` on a `Splitter.Handle` wins\nover `labels.handle`, for example to name the panel it resizes.",
+      "translation": "`labels`, her tutamacın ayırıcısını ve daraltma düğmelerini adlandırır;\nsağlayıcının `defaultProps.labels` değeriyle anahtar bazında birleştirilir. Bir\n`Splitter.Handle` üzerindeki `aria-label`, örneğin yeniden boyutlandırdığı paneli\nadlandırmak için, `labels.handle` değerine göre önceliklidir."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "4018d04c9556": {
+      "source": "- Each handle holds a focusable `role=\"separator\"` (the WAI-ARIA window splitter\n  pattern) named by `labels.handle` (`\"Resize panels\"`).\n- `aria-valuenow` is the previous panel's size in percent, `aria-valuemin` /\n  `aria-valuemax` how far the handle can move it (0 when the panel can\n  collapse), and `aria-controls` points at the previous panel.\n  `aria-orientation` is `vertical` for side-by-side panels.\n- <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> (side by side) or\n  <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd> (stacked) move the handle 10%; the\n  left and right keys flip in a right-to-left layout.\n- <kbd>Home</kbd> / <kbd>End</kbd> move it to its minimum / maximum, collapsing\n  a collapsible panel.\n- <kbd>Enter</kbd> collapses the previous panel, or restores it, when it is\n  collapsible (otherwise the next panel).\n- The collapse buttons are named by `labels` and stay out of the tab order,\n  since the keys above do the same.\n- A disabled handle is not focusable and carries `aria-disabled=\"true\"`.",
+      "translation": "- Her tutamaç, `labels.handle` (`\"Resize panels\"`) ile adlandırılan\n  odaklanabilir bir `role=\"separator\"` (WAI-ARIA pencere ayırıcı kalıbı) barındırır.\n- `aria-valuenow` önceki panelin yüzde cinsinden boyutudur, `aria-valuemin` /\n  `aria-valuemax` tutamacın onu ne kadar hareket ettirebileceğini gösterir (panel\n  daraltılabiliyorsa 0) ve `aria-controls` önceki paneli gösterir.\n  Yan yana paneller için `aria-orientation` `vertical` olur.\n- <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> (yan yana) veya\n  <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd> (üst üste) tutamacı %10 hareket\n  ettirir; sağdan sola (RTL) bir yerleşimde sol ve sağ tuşlar yer değiştirir.\n- <kbd>Home</kbd> / <kbd>End</kbd> tutamacı en küçük / en büyük değerine taşır ve\n  daraltılabilir bir paneli daraltır.\n- <kbd>Enter</kbd>, önceki panel daraltılabiliyorsa onu daraltır veya geri\n  yükler (aksi halde sonraki paneli).\n- Daraltma düğmeleri `labels` ile adlandırılır ve yukarıdaki tuşlar aynı işi\n  yaptığından sekme sırasının dışında kalır.\n- Devre dışı bir tutamaç odaklanabilir değildir ve `aria-disabled=\"true\"` taşır."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

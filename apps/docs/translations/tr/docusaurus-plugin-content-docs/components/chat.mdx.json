@@ -1,0 +1,133 @@
+{
+  "source": "docs/components/chat.mdx",
+  "segments": {
+    "2ced57f12591": {
+      "source": "Chat",
+      "translation": "Chat"
+    },
+    "9aa8721a2d41": {
+      "source": "Messaging between people — a conversation log with delivery and read receipts, editing and deleting within a time window, replies, file attachments, and an optional conversation list. Fits a Drawer, a Card or any region of a page.",
+      "translation": "Kişiler arası mesajlaşma: iletim ve okundu bilgisi içeren bir konuşma kaydı, belirli bir süre içinde düzenleme ve silme, yanıtlar, dosya ekleri ve isteğe bağlı bir konuşma listesi. Bir Drawer'a, bir Card'a veya sayfanın herhangi bir bölgesine sığar."
+    },
+    "9d4e5fbae4da": {
+      "source": "# Chat {#chat}",
+      "translation": "# Chat {#chat}"
+    },
+    "755fd002e2ac": {
+      "source": "`Chat` is a messaging surface between people: a conversation log, delivery and\nread receipts, editing and deleting a message within a time window, replies,\nfile attachments, and an optional conversation list. It is controlled — your app\nowns the messages and talks to the server; the component shows them and reports\nwhat the user does. It fills its container, so the same anatomy works inside a\n`Drawer`, a `Card`, or any sized region of a page.",
+      "translation": "`Chat`, kişiler arasında bir mesajlaşma yüzeyidir: konuşma kaydı, iletim ve\nokundu bilgileri, bir mesajı belirli bir süre içinde düzenleme ve silme, yanıtlar,\ndosya ekleri ve isteğe bağlı bir konuşma listesi. Kontrollüdür: mesajların sahibi\nuygulamanızdır ve sunucuyla o konuşur; komponent mesajları gösterir ve kullanıcının\nne yaptığını bildirir. Kapsayıcısını doldurur; böylece aynı anatomi bir `Drawer`,\nbir `Card` veya sayfanın boyutlandırılmış herhangi bir bölgesi içinde çalışır."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "dd28aa1b63a1": {
+      "source": "`Chat.ConversationList` and `Chat.Thread` are only needed for the split layout;\na single conversation uses the thread parts directly under `Chat`.",
+      "translation": "`Chat.ConversationList` ve `Chat.Thread` yalnızca bölünmüş yerleşim için gereklidir;\ntek bir konuşma, thread parçalarını doğrudan `Chat` altında kullanır."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "45f6b2fd08ec": {
+      "source": "Send a message to watch it go from _sending_ (clock) to _sent_ (one tick),\n_delivered_ (two ticks) and _read_ (two coloured ticks). Hover one of your\nmessages for **Edit** and **Delete**, or press <kbd>↑</kbd> in the empty field\nto edit your last message. Edits stay open for 15 minutes and deletes for an\nhour. Any message can be answered with **Reply**.",
+      "translation": "Bir mesaj gönderin ve _gönderiliyor_ (saat) durumundan _gönderildi_ (tek tik),\n_iletildi_ (iki tik) ve _okundu_ (iki renkli tik) durumuna geçişini izleyin. **Edit** ve\n**Delete** için kendi mesajlarınızdan birinin üzerine gelin veya son mesajınızı düzenlemek için\nboş alanda <kbd>↑</kbd> tuşuna basın. Düzenleme 15 dakika, silme ise bir saat boyunca\nmümkündür. Her mesaj **Reply** ile yanıtlanabilir."
+    },
+    "be98ad6466f2": {
+      "source": "## Data model {#data-model}",
+      "translation": "## Veri modeli {#data-model}"
+    },
+    "608771688643": {
+      "source": "A message is a plain object; update it immutably when the server answers.",
+      "translation": "Mesaj düz bir nesnedir; sunucu yanıt verdiğinde onu değişmez (immutable) biçimde güncelleyin."
+    },
+    "a4dfd04f531d": {
+      "source": "| You want to…                         | Do this                                                                                                                                                                                                                                           |\n| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Send a message                       | Handle `onSend(text)`: append it with `status: 'sending'`, then move it to `sent` / `delivered` / `read` as the server reports.                                                                                                                   |\n| Show whether the other side read it  | Set the `status` of the user's own messages. `read` draws the coloured double tick.                                                                                                                                                               |\n| Mark incoming messages read          | Handle `onRead(messages)`. It fires once per message when an unread incoming message is on screen while the page is visible. Tell the server, then set their `status` to `read`. It needs `IntersectionObserver`; without it nothing is reported. |\n| Let users edit or delete for a while | Pass `onEdit` / `onDelete` and `editWindow` / `deleteWindow` in milliseconds. The actions disappear when the window closes, and an edit in progress ends with it. Enforce the same limit on the server.                                           |\n| Let users take back a delete         | Deleted messages offer Undo for `undoWindow` (5 seconds by default) and `onDelete` runs only after it, or when the chat unmounts. Pass `undoWindow={0}` to delete at once.                                                                        |\n| Let users send files                 | Set `allowAttachments` on `Chat.Composer`. `onSend(text, attachments)` gets the files; put them on the message and update each one's `status` / `progress`, then its `url`, as it uploads.                                                        |\n| Let users answer a message           | Reply is on by default. `onSend` gets the answered message as `details.replyTo`; store `{ id, senderId, text }` of it on the new message's `replyTo`.                                                                                             |\n| Pin messages                         | Pass `pinnedIds` and `onPinChange`, and place `Chat.Pinned` under the header.                                                                                                                                                                     |\n| Show who is typing                   | Pass `typing` with the participant ids.                                                                                                                                                                                                           |\n| Load history                         | Set `hasOlder` and handle `onLoadOlder`; prepend the older messages. The reader stays on the same message.                                                                                                                                        |",
+      "translation": "| Yapmak istediğiniz… | Yapılacak |\n| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Mesaj göndermek | `onSend(text)` olayını işleyin: mesajı `status: 'sending'` ile ekleyin, ardından sunucu bildirdikçe `sent` / `delivered` / `read` durumuna taşıyın. |\n| Karşı tarafın okuyup okumadığını göstermek | Kullanıcının kendi mesajlarının `status` değerini ayarlayın. `read` renkli çift tiki çizer. |\n| Gelen mesajları okundu olarak işaretlemek | `onRead(messages)` olayını işleyin. Sayfa görünürken okunmamış gelen bir mesaj ekrandaysa her mesaj için bir kez tetiklenir. Sunucuya bildirin, ardından mesajların `status` değerini `read` yapın. `IntersectionObserver` gerektirir; o olmadan hiçbir şey bildirilmez. |\n| Kullanıcıların bir süre düzenleme veya silme yapabilmesi | `onEdit` / `onDelete` ile milisaniye cinsinden `editWindow` / `deleteWindow` verin. Süre dolduğunda eylemler kaybolur ve devam eden bir düzenleme de sona erer. Aynı sınırı sunucuda da uygulayın. |\n| Kullanıcıların bir silmeyi geri alabilmesi | Silinen mesajlar `undoWindow` süresince (varsayılan 5 saniye) Geri Al seçeneği sunar ve `onDelete` yalnızca bu süreden sonra ya da chat unmount edildiğinde çalışır. Hemen silmek için `undoWindow={0}` verin. |\n| Kullanıcıların dosya gönderebilmesi | `Chat.Composer` üzerinde `allowAttachments` ayarlayın. `onSend(text, attachments)` dosyaları alır; bunları mesaja ekleyin ve yüklendikçe her birinin `status` / `progress` değerini, ardından `url` değerini güncelleyin. |\n| Kullanıcıların bir mesajı yanıtlayabilmesi | Yanıtlama varsayılan olarak açıktır. `onSend`, yanıtlanan mesajı `details.replyTo` olarak alır; onun `{ id, senderId, text }` bilgisini yeni mesajın `replyTo` alanında saklayın. |\n| Mesajları sabitlemek | `pinnedIds` ve `onPinChange` verin ve `Chat.Pinned` öğesini header'ın altına yerleştirin. |\n| Kimin yazdığını göstermek | Katılımcı id'leriyle `typing` verin. |\n| Geçmişi yüklemek | `hasOlder` ayarlayın ve `onLoadOlder` olayını işleyin; eski mesajları başa ekleyin. Okuyucu aynı mesajda kalır. |"
+    },
+    "11627059f8d8": {
+      "source": "## Conversation list {#conversation-list}",
+      "translation": "## Konuşma listesi {#conversation-list}"
+    },
+    "3c5b53636965": {
+      "source": "With a `Chat.ConversationList` the chat shows the list beside the thread. When\nthe chat is narrower than 640px — a drawer, a phone — it shows one pane at a\ntime: the list until a conversation is opened, then the thread with a back\nbutton in its header. Drive the open conversation with `conversationId` and\n`onConversationChange`, and swap `messages` with it.",
+      "translation": "Bir `Chat.ConversationList` ile chat, listeyi thread'in yanında gösterir. Chat\n640px'ten dar olduğunda (bir drawer, bir telefon) aynı anda tek bir bölme\ngösterir: bir konuşma açılana kadar liste, ardından header'ında geri button'u olan\nthread. Açık konuşmayı `conversationId` ve `onConversationChange` ile yönetin ve\n`messages` değerini de onunla birlikte değiştirin."
+    },
+    "a582467bc6e0": {
+      "source": "## In a Drawer {#in-a-drawer}",
+      "translation": "## Drawer içinde {#in-a-drawer}"
+    },
+    "5ea2c9b91340": {
+      "source": "`Chat` takes the height of its container, so a `Drawer.Body` without padding is\nenough. Escape leaves message editing without closing the drawer.",
+      "translation": "`Chat` kapsayıcısının yüksekliğini alır, bu yüzden iç boşluğu olmayan bir `Drawer.Body`\nyeterlidir. Escape, drawer'ı kapatmadan mesaj düzenlemeden çıkar."
+    },
+    "654a608d843c": {
+      "source": "## Group chat {#group-chat}",
+      "translation": "## Grup sohbeti {#group-chat}"
+    },
+    "6b6df64c3e9b": {
+      "source": "With more than one other participant, incoming messages show their author's name\nand avatar. Consecutive messages from one person within five minutes are\ngrouped.",
+      "translation": "Birden fazla başka katılımcı olduğunda gelen mesajlar yazarlarının adını ve\navatarını gösterir. Bir kişinin beş dakika içinde gönderdiği ardışık mesajlar\ngruplanır."
+    },
+    "8446d2e9e1b6": {
+      "source": "## Replies {#replies}",
+      "translation": "## Yanıtlar {#replies}"
+    },
+    "f11458e4bcfd": {
+      "source": "**Reply** is in every message's menu while `onSend` is set\n(`allowReplies={false}` turns it off). The composer then shows the message being\nanswered above the field, with a button (or <kbd>Esc</kbd>) to stop.\n`onSend(text, attachments, { replyTo })` hands it over; put a reference to it on\nthe new message's `replyTo`.",
+      "translation": "`onSend` ayarlı olduğu sürece **Reply** her mesajın menüsündedir\n(`allowReplies={false}` bunu kapatır). Composer bu durumda yanıtlanan mesajı\nalanın üzerinde, yanıtlamayı bırakmak için bir button (veya <kbd>Esc</kbd>) ile gösterir.\n`onSend(text, attachments, { replyTo })` bu mesajı iletir; yeni mesajın `replyTo`\nalanına ona bir başvuru koyun."
+    },
+    "f22ccc3afbfe": {
+      "source": "A reply quotes the original at the top of its bubble. While the original is in\n`messages`, the quote shows it as it is now — edited or deleted — and pressing\nthe quote scrolls to it and highlights it for a moment. When it is not loaded,\nthe quote falls back to the `senderId` and `text` stored on `replyTo`.",
+      "translation": "Bir yanıt, balonunun üst kısmında orijinal mesajı alıntılar. Orijinal mesaj\n`messages` içinde olduğu sürece alıntı onu şu anki hâliyle (düzenlenmiş veya silinmiş) gösterir\nve alıntıya basmak onu kaydırarak gösterir ve bir an için vurgular. Yüklenmemişse\nalıntı `replyTo` üzerinde saklanan `senderId` ve `text` değerlerine geri döner."
+    },
+    "11965c8e09ea": {
+      "source": "## Attachments {#attachments}",
+      "translation": "## Ekler {#attachments}"
+    },
+    "c33f8871bdff": {
+      "source": "`allowAttachments` on `Chat.Composer` adds an attach button and takes files\ndropped on the composer or pasted into it. They wait above the field, each with\na remove button, and go to `onSend` with the text — or on their own. `accept`,\n`maxFileSize` and `maxFileCount` limit what the composer takes; `onFilesReject`\nreports what it turned down, so you can tell the user.",
+      "translation": "`Chat.Composer` üzerindeki `allowAttachments`, bir ekleme button'u ekler ve composer'a\nbırakılan veya yapıştırılan dosyaları kabul eder. Dosyalar alanın üzerinde, her biri bir\nkaldırma button'uyla bekler ve metinle birlikte (ya da tek başlarına) `onSend` olayına gider. `accept`,\n`maxFileSize` ve `maxFileCount` composer'ın kabul ettiklerini sınırlar; `onFilesReject`\nreddettiklerini bildirir, böylece kullanıcıyı bilgilendirebilirsiniz."
+    },
+    "b68a4e596abe": {
+      "source": "A file is a `ChatAttachment`, the same entry\n[Upload](/docs/components/upload#the-value) uses. On a message, uploaded images\nshow as previews and other files as rows with a download button. A file that is\nstill uploading shows its progress, and a failed one says so. Here the upload is\nsimulated.",
+      "translation": "Bir dosya, [Upload](/docs/components/upload#the-value) komponentinin kullandığı girdiyle\naynı olan bir `ChatAttachment` nesnesidir. Bir mesajda yüklenmiş görseller\nönizleme olarak, diğer dosyalar ise indirme button'u olan satırlar olarak gösterilir. Hâlâ\nyüklenmekte olan bir dosya ilerlemesini, başarısız olan bir dosya ise bu durumu gösterir.\nBurada yükleme simüle edilmiştir."
+    },
+    "2aa078b4d60c": {
+      "source": "## Message actions {#message-actions}",
+      "translation": "## Mesaj eylemleri {#message-actions}"
+    },
+    "08eb6d4bb579": {
+      "source": "A message's menu lists what applies to it, in this order:",
+      "translation": "Bir mesajın menüsü, o mesaj için geçerli olanları şu sırayla listeler:"
+    },
+    "6b92f5426ce7": {
+      "source": "- **Reply** — on by default while `onSend` is set; `allowReplies={false}` turns\n  it off.\n- **Copy** — on by default for messages with text; `allowCopy={false}` turns it\n  off.\n- **Pin** / **Unpin** — set `pinnedIds` and `onPinChange`. `Chat.Pinned` shows\n  the pinned messages in a bar: pressing it scrolls to the one shown and moves\n  on to the one pinned before it.\n- **Edit** and **Delete** — on the user's own messages, with `onEdit` /\n  `onDelete`, while their windows are open.",
+      "translation": "- **Reply**: `onSend` ayarlı olduğu sürece varsayılan olarak açıktır; `allowReplies={false}`\n  bunu kapatır.\n- **Copy**: metin içeren mesajlar için varsayılan olarak açıktır; `allowCopy={false}` bunu\n  kapatır.\n- **Pin** / **Unpin**: `pinnedIds` ve `onPinChange` ayarlayın. `Chat.Pinned`,\n  sabitlenmiş mesajları bir çubukta gösterir: çubuğa basmak gösterilen mesaja kaydırır ve\n  ondan önce sabitlenmiş mesaja geçer.\n- **Edit** ve **Delete**: kullanıcının kendi mesajlarında, `onEdit` /\n  `onDelete` ile, süreleri açık olduğu sürece."
+    },
+    "3cc1d51f661b": {
+      "source": "Compose `Chat.MessageActions` inside `Chat.Message` to add your own items after\nthem — here **Create task**. The edit and delete windows are 30 seconds, so\nthose two disappear shortly after a message is sent.",
+      "translation": "Bunlardan sonra kendi öğelerinizi eklemek için `Chat.MessageActions` öğesini `Chat.Message` içinde\nkullanın; burada **Create task**. Düzenleme ve silme süreleri 30 saniyedir, bu yüzden\nbu ikisi bir mesaj gönderildikten kısa süre sonra kaybolur."
+    },
+    "11e42884ccf8": {
+      "source": "## Localization {#localization}",
+      "translation": "## Yerelleştirme {#localization}"
+    },
+    "037ec1a12977": {
+      "source": "Every visible string and accessible name comes from `labels`; `locale` formats\ntimes and dates. `{names}`, `{name}` and `{count}` are placeholders. Set them\nonce for the whole app through `TakeoffSparProvider`'s\n`components.Chat.defaultProps.labels`.",
+      "translation": "Görünür her metin ve erişilebilir ad `labels` değerinden gelir; `locale` saatleri ve\ntarihleri biçimlendirir. `{names}`, `{name}` ve `{count}` yer tutuculardır. Bunları\ntüm uygulama için `TakeoffSparProvider` üzerindeki\n`components.Chat.defaultProps.labels` ile bir kez ayarlayın."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "e7bac376afb2": {
+      "source": "- The log is a `role=\"log\"` region, so screen readers announce new messages. It\n  is focusable for keyboard scrolling.\n- Delivery status icons carry a text alternative (\"Sent\", \"Read\", …).\n- <kbd>Enter</kbd> sends, <kbd>Shift</kbd>+<kbd>Enter</kbd> adds a line, and\n  <kbd>Enter</kbd> during an IME composition does not send.\n- <kbd>↑</kbd> in an empty field edits your last editable message;\n  <kbd>Esc</kbd> leaves editing. While editing, the field is named \"Editing\n  message\".\n- The message menu button sits next to the top of the bubble and appears on\n  hover and keyboard focus. A right click on the bubble opens the same menu\n  (unless text in it is selected, so it can still be copied), and on touch\n  screens a long press opens it.\n- **Copy** confirms with a \"Copied\" note under the message, which a polite\n  status region also reads out.\n- The pinned bar is a button named after the pinned message (\"Pinned message · 2\n  of 3 …\"); a pinned message's meta line carries a pin with the text \"Pinned\n  message\".\n- A quote is read as \"In reply to\" its author and text; when the original is\n  loaded it is a button that scrolls to it. While answering, the field is named\n  \"Replying to\" the author, and <kbd>Esc</kbd> stops answering.\n- The attach button is named \"Attach files\", and the files waiting to be sent\n  are a group named \"Files to send\", each with a remove button named after the\n  file (\"Remove report.pdf\"). Files can also be dropped on the composer or\n  pasted into the field.\n- After Delete, focus moves to the message's Undo button; once the undo window\n  ends, it moves on to the composer.",
+      "translation": "- Kayıt bir `role=\"log\"` bölgesidir, bu yüzden ekran okuyucular yeni mesajları duyurur.\n  Klavyeyle kaydırma için odaklanabilirdir.\n- İletim durumu ikonları bir metin alternatifi taşır (\"Sent\", \"Read\", …).\n- <kbd>Enter</kbd> gönderir, <kbd>Shift</kbd>+<kbd>Enter</kbd> satır ekler ve\n  IME yazımı sırasında <kbd>Enter</kbd> göndermez.\n- Boş alanda <kbd>↑</kbd> son düzenlenebilir mesajınızı düzenler;\n  <kbd>Esc</kbd> düzenlemeden çıkar. Düzenleme sırasında alanın adı \"Editing\n  message\" olur.\n- Mesaj menüsü button'u balonun üst kısmının yanında yer alır ve hover ile\n  klavye odağında görünür. Balona sağ tıklamak aynı menüyü açar\n  (içindeki metin seçili değilse; böylece metin yine kopyalanabilir) ve dokunmatik\n  ekranlarda uzun basmak menüyü açar.\n- **Copy**, mesajın altında bir \"Copied\" notuyla onay verir; bu not nazik bir\n  durum bölgesi tarafından da okunur.\n- Sabitlenmiş mesaj çubuğu, sabitlenmiş mesaja göre adlandırılan bir button'dur (\"Pinned message · 2\n  of 3 …\"); sabitlenmiş bir mesajın meta satırı \"Pinned\n  message\" metnine sahip bir raptiye taşır.\n- Bir alıntı, yazarı ve metniyle birlikte \"In reply to\" olarak okunur; orijinal mesaj\n  yüklendiğinde alıntı, ona kaydıran bir button'dur. Yanıtlama sırasında alanın adı\n  yazarla birlikte \"Replying to\" olur ve <kbd>Esc</kbd> yanıtlamayı bırakır.\n- Ekleme button'unun adı \"Attach files\"tır ve gönderilmeyi bekleyen dosyalar\n  \"Files to send\" adlı bir gruptur; her birinin dosyaya göre adlandırılmış bir kaldırma button'u\n  vardır (\"Remove report.pdf\"). Dosyalar composer'a bırakılabilir veya\n  alana yapıştırılabilir.\n- Delete sonrasında odak mesajın Undo button'una geçer; geri alma süresi\n  dolduğunda composer'a geçer."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

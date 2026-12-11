@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/mega-menu.mdx",
+  "segments": {
+    "16ff321bd4e8": {
+      "source": "MegaMenu",
+      "translation": "MegaMenu"
+    },
+    "b9cdc62f00ce": {
+      "source": "Site navigation whose top-level items open large panels of grouped links, categories, images and promo cards — on hover or click, inside a Header or on its own.",
+      "translation": "تنقّل في الموقع تفتح عناصره العليا لوحات كبيرة من الروابط المجمّعة والفئات والصور وبطاقات العروض — عند التمرير فوقها أو النقر، داخل Header أو بشكل مستقل."
+    },
+    "41ad4748a3ee": {
+      "source": "`MegaMenu` is site navigation whose top-level items open large panels: grouped\nlinks with icons and descriptions, a category list on the side, images and promo\ncards. Behavior — which panel is open, hover intent, the arrow keys, Escape and\nclosing on an outside press — comes from the headless Spar `MegaMenu` primitive\n(the WAI-ARIA disclosure navigation pattern); the look follows the Takeoff\ndesign.",
+      "translation": "`MegaMenu` تنقّل في الموقع تفتح عناصره العليا لوحات كبيرة: روابط\nمجمّعة مع أيقونات وأوصاف، وقائمة فئات على الجانب، وصور وبطاقات\nعروض. أما السلوك — أي لوحة مفتوحة، ونية التمرير فوق العنصر، ومفاتيح الأسهم، وEscape\nوالإغلاق عند الضغط في الخارج — فيأتي من العنصر الأساسي عديم الواجهة `MegaMenu` في Spar\n(نمط التنقل بالإفصاح في WAI-ARIA)؛ ويتبع المظهر تصميم\nTakeoff."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "586f60500b86": {
+      "source": "Every panel region is optional: a simple panel is `MegaMenu.Body` with a\n`MegaMenu.Grid` of links. A top-level item with no panel is a `MegaMenu.Link`.",
+      "translation": "كل منطقة في اللوحة اختيارية: اللوحة البسيطة هي `MegaMenu.Body` مع\n`MegaMenu.Grid` من الروابط. والعنصر العلوي الذي لا لوحة له هو `MegaMenu.Link`."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "82c28da510d4": {
+      "source": "Placed in `Header.Nav`, the menu takes the header's link look, its panels span\nthe header bar, and the header closes its collapsed menu when a panel link is\npressed. Hover a trigger to open its panel; hover a category to switch it.",
+      "translation": "عند وضعها في `Header.Nav`، تأخذ القائمة مظهر روابط الترويسة، وتمتد لوحاتها على\nشريط الترويسة، وتغلق الترويسة قائمتها المطوية عند الضغط على رابط في لوحة.\nمرّر المؤشر فوق أداة تشغيل لفتح لوحتها؛ ومرّره فوق فئة للتبديل إليها."
+    },
+    "6b021e079bfc": {
+      "source": "## On its own, opening on click {#on-its-own-opening-on-click}",
+      "translation": "## بشكل مستقل، مع الفتح بالنقر {#on-its-own-opening-on-click}"
+    },
+    "532165d881be": {
+      "source": "Outside a header the panel opens under the list. `openOn=\"click\"` opens panels\nonly by click or keyboard. `active` marks the current page link; `disabled`\ngreys a link out.",
+      "translation": "خارج الترويسة تُفتح اللوحة أسفل القائمة. يجعل `openOn=\"click\"` اللوحات تُفتح\nبالنقر أو بلوحة المفاتيح فقط. تميّز `active` رابط الصفحة الحالية؛ وتجعل `disabled`\nالرابط رماديًا."
+    },
+    "5869f84dcd7a": {
+      "source": "## Media and cards {#media-and-cards}",
+      "translation": "## الوسائط والبطاقات {#media-and-cards}"
+    },
+    "78350670a7b9": {
+      "source": "`MegaMenu.Media` holds an image or `MegaMenu.Card`s. `placement` puts it before\n(`start`) or after (`end`) the body, or as a full-width band above (`top`) or\nbelow (`bottom`) it. A card is a link with a background `image` behind a scrim;\n`MegaMenu.Title` and `MegaMenu.Description` inside it turn light.",
+      "translation": "يحمل `MegaMenu.Media` صورة أو عناصر `MegaMenu.Card`. تضعه `placement` قبل\n(`start`) الجسم أو بعده (`end`)، أو كشريط بعرض كامل فوقه (`top`) أو\nأسفله (`bottom`). البطاقة رابط ذو `image` خلفية خلف طبقة تعتيم؛\nويصبح `MegaMenu.Title` و`MegaMenu.Description` بداخلها فاتحين."
+    },
+    "261194e89b20": {
+      "source": "## Sidebar variants {#sidebar-variants}",
+      "translation": "## متغيرات الشريط الجانبي {#sidebar-variants}"
+    },
+    "b80959b43866": {
+      "source": "`MegaMenu.Sidebar` and `MegaMenu.GroupTitle` take a `variant`: `basic`,\n`divided`, `light`, `dark` or `primary`. Category tabs in the sidebar select on\nhover as well as on focus and click; the selected one shows a chevron.",
+      "translation": "يأخذ `MegaMenu.Sidebar` و`MegaMenu.GroupTitle` قيمة `variant`: `basic`، أو\n`divided`، أو `light`، أو `dark`، أو `primary`. تُختار علامات تبويب الفئات في الشريط الجانبي عند\nتمرير المؤشر فوقها وكذلك عند التركيز والنقر؛ وتعرض العلامة المختارة سهمًا."
+    },
+    "cc197ae77601": {
+      "source": "## Vertical {#vertical}",
+      "translation": "## عمودي {#vertical}"
+    },
+    "a5c90e33976e": {
+      "source": "`orientation=\"vertical\"` stacks the triggers (for a side navigation): the arrow\nkeys move with <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd>, <kbd>ArrowRight</kbd>\nopens a panel, and the panel opens beside the list.",
+      "translation": "يرصّ `orientation=\"vertical\"` أدوات التشغيل فوق بعضها (للتنقل الجانبي): تتحرك مفاتيح\nالأسهم باستخدام <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd>، ويفتح <kbd>ArrowRight</kbd>\nلوحة، وتُفتح اللوحة بجانب القائمة."
+    },
+    "8fc2d96474d0": {
+      "source": "## Responsive behavior {#responsive-behavior}",
+      "translation": "## السلوك المتجاوب {#responsive-behavior}"
+    },
+    "832d52aac754": {
+      "source": "Below 768px of viewport a panel stacks its regions (sidebar, media band, body)\nand the grid drops to one column. Inside a `Header` narrower than 1248px the\nmenu moves into the header's collapsed navigation panel: the triggers stack and\neach panel opens in place under its trigger, like an accordion. Hover never\nopens a panel on touch screens.",
+      "translation": "دون 768px من إطار العرض ترصّ اللوحة مناطقها فوق بعضها (الشريط الجانبي، شريط الوسائط، الجسم)\nوتنخفض الشبكة إلى عمود واحد. وداخل `Header` أضيق من 1248px تنتقل\nالقائمة إلى لوحة التنقل المطوية في الترويسة: تُرصّ أدوات التشغيل\nوتُفتح كل لوحة في مكانها أسفل أداة تشغيلها، مثل الأكورديون. لا يفتح تمرير المؤشر\nلوحةً أبدًا على شاشات اللمس."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility--keyboard}"
+    },
+    "6ddbe2feca2c": {
+      "source": "- The menu follows the WAI-ARIA disclosure navigation pattern: each\n  `MegaMenu.Trigger` is a `<button>` with `aria-expanded` and `aria-controls`\n  pointing at its panel, and the panel follows the trigger in the DOM, so\n  <kbd>Tab</kbd> goes from the trigger into the panel.\n- Outside a `Header`, render the root as a landmark with `as=\"nav\"` and an\n  `aria-label`; inside `Header.Nav` the header's `<nav>` is the landmark.\n- `active` on `MegaMenu.Link` sets `aria-current=\"page\"`.\n- Category tabs are a vertical `tablist`, named \"Categories\" by default\n  (`aria-label` on `MegaMenu.TabList`).\n- Icons in triggers, tabs and the link icon tile are hidden from assistive\n  technology; a card's `image` is decorative too, so its text carries the\n  meaning.\n- <kbd>Escape</kbd> closes the open panel and returns focus to its trigger. A\n  surrounding `Header` keeps its own menu open until a second Escape.",
+      "translation": "- تتبع القائمة نمط التنقل بالإفصاح في WAI-ARIA: كل\n  `MegaMenu.Trigger` هو `<button>` مع `aria-expanded` و`aria-controls`\n  يشيران إلى لوحته، وتلي اللوحةُ أداةَ التشغيل في DOM، لذا\n  ينتقل <kbd>Tab</kbd> من أداة التشغيل إلى داخل اللوحة.\n- خارج `Header`، اعرض الجذر كمعلم باستخدام `as=\"nav\"`\n  و`aria-label`؛ أما داخل `Header.Nav` فعنصر `<nav>` الخاص بالترويسة هو المعلم.\n- تضبط `active` على `MegaMenu.Link` القيمة `aria-current=\"page\"`.\n- علامات تبويب الفئات `tablist` عمودية، تُسمّى \"Categories\" افتراضيًا\n  (`aria-label` على `MegaMenu.TabList`).\n- الأيقونات في أدوات التشغيل وعلامات التبويب ومربع أيقونة الرابط مخفية عن التقنيات\n  المساعدة؛ و`image` الخاصة بالبطاقة زخرفية أيضًا، لذا يحمل نصها\n  المعنى.\n- يغلق <kbd>Escape</kbd> اللوحة المفتوحة ويعيد التركيز إلى أداة تشغيلها. ويُبقي\n  `Header` المحيط قائمته الخاصة مفتوحة حتى الضغط على Escape مرة ثانية."
+    },
+    "2ea691671841": {
+      "source": "| Key                                          | Action                                                                             |\n| -------------------------------------------- | ---------------------------------------------------------------------------------- |\n| `Tab`                                        | Moves through the triggers, then into an open panel                                |\n| `Enter` / `Space`                            | Opens or closes the focused trigger's panel; follows a link                        |\n| `ArrowLeft` / `ArrowRight`                   | Moves between top-level triggers and links (`ArrowUp` / `ArrowDown` when vertical) |\n| `ArrowDown` (`ArrowRight` when vertical)     | Opens the panel and focuses its first link or tab                                  |\n| `Home` / `End`                               | Moves to the first / last top-level trigger or link                                |\n| `ArrowUp` / `ArrowDown` in the category list | Selects the previous / next category                                               |\n| `Escape`                                     | Closes the open panel and focuses its trigger                                      |",
+      "translation": "| المفتاح | الإجراء |\n| -------------------------------------------- | ---------------------------------------------------------------------------------- |\n| `Tab` | ينتقل عبر أدوات التشغيل، ثم إلى داخل لوحة مفتوحة |\n| `Enter` / `Space` | يفتح لوحة أداة التشغيل التي عليها التركيز أو يغلقها؛ ويتبع الرابط |\n| `ArrowLeft` / `ArrowRight` | ينتقل بين أدوات التشغيل والروابط العليا (`ArrowUp` / `ArrowDown` في الوضع العمودي) |\n| `ArrowDown` (`ArrowRight` في الوضع العمودي) | يفتح اللوحة ويركّز على أول رابط أو علامة تبويب فيها |\n| `Home` / `End` | ينتقل إلى أول / آخر أداة تشغيل أو رابط في المستوى الأعلى |\n| `ArrowUp` / `ArrowDown` في قائمة الفئات | يختار الفئة السابقة / التالية |\n| `Escape` | يغلق اللوحة المفتوحة ويركّز على أداة تشغيلها |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

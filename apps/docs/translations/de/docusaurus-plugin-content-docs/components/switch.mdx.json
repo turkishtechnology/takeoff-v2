@@ -1,0 +1,85 @@
+{
+  "source": "docs/components/switch.mdx",
+  "segments": {
+    "3e44c920427e": {
+      "source": "Switch",
+      "translation": "Switch"
+    },
+    "64f2b626db73": {
+      "source": "Lets users turn a single setting on or off, especially for preferences, permissions, and form options.",
+      "translation": "Ermöglicht Benutzern, eine einzelne Einstellung ein- oder auszuschalten, insbesondere für Präferenzen, Berechtigungen und Formularoptionen."
+    },
+    "f8ff296d63ce": {
+      "source": "# Switch {#switch}",
+      "translation": "# Switch {#switch}"
+    },
+    "684e29b5515a": {
+      "source": "`Switch` lets users turn a single setting on or off, especially for preferences,\npermissions, and form options. The root owns visual state (`size`, `variant`,\nplus inherited `invalid` / `disabled` / `required` / `optional` / `readOnly`),\n`Switch.Indicator` is the track + sliding thumb. Wrap `Switch` in a `Field` to\nattach a label, description, or error message — the field-level state cascades\ninto the switch automatically.",
+      "translation": "Mit `Switch` können Benutzer eine einzelne Einstellung ein- oder ausschalten, insbesondere für Präferenzen,\nBerechtigungen und Formularoptionen. Der Root besitzt den visuellen Zustand (`size`, `variant`,\nsowie geerbtes `invalid` / `disabled` / `required` / `optional` / `readOnly`),\n`Switch.Indicator` ist die Spur samt verschiebbarem Thumb. Umschließen Sie `Switch` mit einem `Field`, um\neine Beschriftung, Beschreibung oder Fehlermeldung anzufügen – der Zustand auf Feldebene wird automatisch\nan den Switch weitergegeben."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "db7ae5694df9": {
+      "source": "## Using with `Field` {#using-with-field}",
+      "translation": "## Verwendung mit `Field` {#using-with-field}"
+    },
+    "fa3396735cbf": {
+      "source": "`Field` is the generic ARIA wrapper. Setting `invalid`, `disabled`, `required`,\n`optional`, or `readOnly` on `Field` cascades into the nested `Switch`, and\n`Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\nswitch through shared IDs.",
+      "translation": "`Field` ist der generische ARIA-Wrapper. Das Setzen von `invalid`, `disabled`, `required`,\n`optional` oder `readOnly` am `Field` wird an den verschachtelten `Switch` weitergegeben, und\n`Field.Label`, `Field.Description` und `Field.ErrorMessage` werden über gemeinsame IDs mit dem\nSwitch verbunden."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrolliert {#controlled}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varianten {#variants}"
+    },
+    "61e29b6a588c": {
+      "source": "## Custom Indicator {#custom-indicator}",
+      "translation": "## Eigener Indikator {#custom-indicator}"
+    },
+    "125856e71136": {
+      "source": "`Switch.Indicator` accepts function children that receive the current `checked`\n/ `disabled` / `readOnly` state, so you can render different content per state.\nPassing a `ReactNode` instead replaces the default `thumb` slot entirely — the\nconsumer becomes responsible for any `data-slot=\"thumb\"` wrapper they need for\ntheming.",
+      "translation": "`Switch.Indicator` akzeptiert Funktions-Children, die den aktuellen Zustand `checked`\n/ `disabled` / `readOnly` erhalten, sodass Sie je Zustand unterschiedliche Inhalte rendern können.\nWird stattdessen ein `ReactNode` übergeben, ersetzt dieser den Standard-Slot `thumb` vollständig – der\nVerwender ist dann selbst für einen eventuell benötigten `data-slot=\"thumb\"`-Wrapper für das\nTheming verantwortlich."
+    },
+    "8e8d5afe6978": {
+      "source": "## Render Prop {#render-prop}",
+      "translation": "## Render-Prop {#render-prop}"
+    },
+    "08c50ea5c5c5": {
+      "source": "## Form Submission {#form-submission}",
+      "translation": "## Formularübermittlung {#form-submission}"
+    },
+    "13cd385b04cb": {
+      "source": "When `name` is set, Spar renders a synchronized hidden checkbox input for native\nform submission.",
+      "translation": "Wenn `name` gesetzt ist, rendert Spar ein synchronisiertes verstecktes Checkbox-Input für die native\nFormularübermittlung."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "af4b238f5d1c": {
+      "source": "- `Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\n  control via stable IDs derived from the `Field` root (`aria-labelledby`,\n  `aria-describedby`, `aria-invalid`).\n- `Switch` renders a focusable control with `role=\"switch\"` and reflects its\n  value through `aria-checked`.\n- When the switch has no visible label (for example a size sampler), pass\n  `aria-label` directly on `<Switch>`.\n- Disabled switches are removed from the tab order. Read-only switches remain\n  focusable and do not change value.\n- When `name` is provided, Spar renders a synchronized hidden checkbox input for\n  native form submission. `name` is the form field name, not the accessible\n  label.",
+      "translation": "- `Field.Label`, `Field.Description` und `Field.ErrorMessage` werden über stabile IDs, die vom\n  `Field`-Root abgeleitet sind, mit dem Steuerelement verbunden (`aria-labelledby`,\n  `aria-describedby`, `aria-invalid`).\n- `Switch` rendert ein fokussierbares Steuerelement mit `role=\"switch\"` und spiegelt seinen\n  Wert über `aria-checked` wider.\n- Wenn der Switch keine sichtbare Beschriftung hat (zum Beispiel in einer Größenübersicht), übergeben Sie\n  `aria-label` direkt an `<Switch>`.\n- Deaktivierte Switches werden aus der Tab-Reihenfolge entfernt. Schreibgeschützte Switches bleiben\n  fokussierbar und ändern ihren Wert nicht.\n- Wenn `name` angegeben ist, rendert Spar ein synchronisiertes verstecktes Checkbox-Input für die\n  native Formularübermittlung. `name` ist der Name des Formularfelds, nicht die barrierefreie\n  Beschriftung."
+    },
+    "80b2d94f656d": {
+      "source": "| Key                                 | Behavior                            |\n| ----------------------------------- | ----------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Toggle the focused switch.          |\n| <kbd>Tab</kbd>                      | Move focus to the next tabbable UI. |",
+      "translation": "| Taste                               | Verhalten                           |\n| ----------------------------------- | ----------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Schaltet den fokussierten Switch um. |\n| <kbd>Tab</kbd>                      | Verschiebt den Fokus zum nächsten fokussierbaren UI-Element. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

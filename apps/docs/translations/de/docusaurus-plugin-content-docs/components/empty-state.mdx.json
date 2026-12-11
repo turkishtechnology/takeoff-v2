@@ -1,0 +1,85 @@
+{
+  "source": "docs/components/empty-state.mdx",
+  "segments": {
+    "e0a3825de3b7": {
+      "source": "EmptyState",
+      "translation": "EmptyState"
+    },
+    "98f51ab3ecda": {
+      "source": "The block shown where content is missing — an illustration, a title, a description and actions — in five surfaces and two sizes.",
+      "translation": "Der Block, der angezeigt wird, wenn Inhalte fehlen — eine Illustration, ein Titel, eine Beschreibung und Aktionen — in fünf Flächen und zwei Größen."
+    },
+    "28ff297378c9": {
+      "source": "# EmptyState {#emptystate}",
+      "translation": "# EmptyState {#emptystate}"
+    },
+    "bd0033b08942": {
+      "source": "`EmptyState` is the block shown where content is missing — a search with no\nresults, a list with nothing in it yet. It is pure markup with no state or\nkeyboard handling: a centred column with an illustration, a title, a description\nand actions.",
+      "translation": "`EmptyState` ist der Block, der angezeigt wird, wenn Inhalte fehlen — eine Suche ohne\nErgebnisse, eine Liste, die noch nichts enthält. Er besteht aus reinem Markup ohne Zustand oder\nTastaturbehandlung: eine zentrierte Spalte mit einer Illustration, einem Titel, einer Beschreibung\nund Aktionen."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "0990ff3440a5": {
+      "source": "Every part is optional, and the parts are laid out in that order whatever order\nyou write them in.",
+      "translation": "Jeder Teil ist optional, und die Teile werden in dieser Reihenfolge angeordnet, unabhängig davon, in welcher Reihenfolge\nSie sie schreiben."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "158c390de567": {
+      "source": "## Types {#types}",
+      "translation": "## Typen {#types}"
+    },
+    "49d810c66127": {
+      "source": "`type` picks the surface. `basic` (the default) has none and blends into the\npage; `light` and `divided` sit on a bordered card; `dark` and `primary` invert\nthe text. The recipe does not recolour the actions: on `dark` and `primary`, use\n`variant=\"white\"` Buttons.",
+      "translation": "`type` wählt die Fläche. `basic` (Standard) hat keine und fügt sich in die\nSeite ein; `light` und `divided` liegen auf einer umrandeten Karte; `dark` und `primary` invertieren\nden Text. Das Rezept färbt die Aktionen nicht um: Verwenden Sie auf `dark` und `primary`\nButtons mit `variant=\"white\"`."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "c409776c17da": {
+      "source": "`size` scales the illustration (128px or 96px), the typography and the spacing.\nUse `small` inside compact containers such as a table or a card; match the\nButtons' `size` to it.",
+      "translation": "`size` skaliert die Illustration (128px oder 96px), die Typografie und die Abstände.\nVerwenden Sie `small` in kompakten Containern wie einer Tabelle oder einer Karte; passen Sie die\n`size` der Buttons daran an."
+    },
+    "c3917dd904dc": {
+      "source": "## Illustration and icon {#illustration-and-icon}",
+      "translation": "## Illustration und Icon {#illustration-and-icon}"
+    },
+    "565c88cef6d7": {
+      "source": "`EmptyState.Icon` is a box sized for the Takeoff empty-state illustrations: an\n`svg` or `img` child fills it. The illustrations are not bundled — export them\nfrom the Takeoff Figma library and pass them in, picking the `gray`, `info` or\n`primary` style that suits the surface. A plain icon works too; give it its own\nsize.",
+      "translation": "`EmptyState.Icon` ist eine Box, die auf die Takeoff-Empty-State-Illustrationen zugeschnitten ist: Ein\n`svg`- oder `img`-Child füllt sie aus. Die Illustrationen sind nicht enthalten — exportieren Sie sie\naus der Takeoff-Figma-Bibliothek und übergeben Sie sie, wobei Sie den Stil `gray`, `info` oder\n`primary` wählen, der zur Fläche passt. Ein einfaches Icon funktioniert ebenfalls; geben Sie ihm eine eigene\nGröße."
+    },
+    "b6c2ef529929": {
+      "source": "## Actions {#actions}",
+      "translation": "## Aktionen {#actions}"
+    },
+    "bce706c6a60e": {
+      "source": "`EmptyState.Actions` centres its Buttons in a wrapping row. A Button with\n`appearance=\"text\"` takes its own line under the others, as the link in the\nplayground does.",
+      "translation": "`EmptyState.Actions` zentriert seine Buttons in einer umbrechenden Zeile. Ein Button mit\n`appearance=\"text\"` erhält eine eigene Zeile unter den anderen, wie der Link im\nPlayground."
+    },
+    "ec41f3b4fe7d": {
+      "source": "## Inside a table {#inside-a-table}",
+      "translation": "## Innerhalb einer Tabelle {#inside-a-table}"
+    },
+    "0be0b7c8c146": {
+      "source": "`Table` renders its `emptyState` node in a full-width cell, so a small\n`EmptyState` fits there.",
+      "translation": "`Table` rendert seinen `emptyState`-Knoten in einer Zelle mit voller Breite, sodass ein kleiner\n`EmptyState` dort hineinpasst."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "76296f485abd": {
+      "source": "- The root renders no role. When the block replaces results in place (after a\n  search, for example), add `role=\"status\"` so the change is announced.\n- `EmptyState.Title` renders a `div`. Pass `as=\"h2\"` (or the level that fits the\n  page) to put it in the heading outline.\n- `EmptyState.Icon` is `aria-hidden` because the title carries the message. For\n  an image that adds information, set `aria-hidden={false}` and give the image\n  its `alt` text.",
+      "translation": "- Die Root rendert keine Rolle. Wenn der Block Ergebnisse an Ort und Stelle ersetzt (zum Beispiel nach einer\n  Suche), fügen Sie `role=\"status\"` hinzu, damit die Änderung angesagt wird.\n- `EmptyState.Title` rendert ein `div`. Übergeben Sie `as=\"h2\"` (oder die Ebene, die zur\n  Seite passt), um ihn in die Überschriftenstruktur aufzunehmen.\n- `EmptyState.Icon` ist `aria-hidden`, weil der Titel die Botschaft trägt. Für\n  ein Bild, das Informationen ergänzt, setzen Sie `aria-hidden={false}` und geben dem Bild\n  seinen `alt`-Text."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "source": "docs/components/popover.mdx",
+  "segments": {
+    "6c858e4aec30": {
+      "source": "Popover",
+      "translation": "Popover"
+    },
+    "a921cb5efac2": {
+      "source": "A floating panel that appears on click to display additional content or actions. Built on Spar's headless Popover primitive.",
+      "translation": "Un panneau flottant qui apparaît au clic pour afficher du contenu ou des actions supplémentaires. Construit sur la primitive headless Popover de Spar."
+    },
+    "792bc587814a": {
+      "source": "# Popover {#popover}",
+      "translation": "# Popover {#popover}"
+    },
+    "09337df6b7ad": {
+      "source": "`Popover` displays a floating panel on click or hover to surface additional\ncontent, forms, or actions. It wraps the Spar headless Popover primitive and\nadds Takeoff visual vocabulary — `variant`, close button, and arrow slots.",
+      "translation": "`Popover` affiche un panneau flottant au clic ou au survol pour présenter du contenu,\ndes formulaires ou des actions supplémentaires. Il enveloppe la primitive headless Popover de Spar et\najoute le vocabulaire visuel de Takeoff — `variant`, bouton de fermeture et emplacements de flèche."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "d21226557c5a": {
+      "source": "## Header & Description {#header--description}",
+      "translation": "## En-tête et description {#header--description}"
+    },
+    "2e34038a8376": {
+      "source": "Use `Popover.Header` and `Popover.Description` to structure the content with a\ntitle and supporting text. Both are styling slots — no behavior is attached.",
+      "translation": "Utilisez `Popover.Header` et `Popover.Description` pour structurer le contenu avec un\ntitre et un texte d'accompagnement. Ce sont deux emplacements de style — aucun comportement n'y est associé."
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Variantes {#variants}"
+    },
+    "08ea303f2b17": {
+      "source": "The `variant` prop controls the visual appearance of the popover content.",
+      "translation": "La prop `variant` contrôle l'apparence visuelle du contenu du popover."
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Placement {#placement}"
+    },
+    "be4ba985929d": {
+      "source": "## Arrow {#arrow}",
+      "translation": "## Flèche {#arrow}"
+    },
+    "787f3b8d0a4d": {
+      "source": "Add `Popover.Arrow` as the last child of `Popover.Content` to point at the\ntrigger. The arrow is bordered by default — its two outer edges continue the\ncontent's outline in the variant's border color, and the neck stays open where\nit joins the bubble. This is matched automatically for every variant and\nplacement.",
+      "translation": "Ajoutez `Popover.Arrow` comme dernier enfant de `Popover.Content` pour pointer vers le\ndéclencheur. La flèche est bordée par défaut — ses deux bords extérieurs prolongent le\ncontour du contenu dans la couleur de bordure de la variante, et sa base reste ouverte là où\nelle rejoint la bulle. Cette correspondance est automatique pour chaque variante et\nchaque placement."
+    },
+    "d4b5c20f2304": {
+      "source": "Pass your own `children` to `Popover.Arrow` to replace the default shape (and\nits border). The default draws its border with the `.tk-arrow-border` layer and\nits fill with `.tk-arrow-fill` — target those classes to restyle it.",
+      "translation": "Passez vos propres `children` à `Popover.Arrow` pour remplacer la forme par défaut (et\nsa bordure). La forme par défaut dessine sa bordure avec la couche `.tk-arrow-border` et\nson remplissage avec `.tk-arrow-fill` — ciblez ces classes pour la restyler."
+    },
+    "332294decbd8": {
+      "source": "## Scrollable content {#scrollable-content}",
+      "translation": "## Contenu défilant {#scrollable-content}"
+    },
+    "3477e61fb12d": {
+      "source": "For long content, put `max-height` and `overflow` on an **inner wrapper** and\nkeep `Popover.Arrow` a direct child of `Popover.Content`. Applying `overflow` to\n`Popover.Content` itself would clip the arrow, because the arrow is positioned\njust outside the content box.",
+      "translation": "Pour un contenu long, placez `max-height` et `overflow` sur un **wrapper interne** et\ngardez `Popover.Arrow` comme enfant direct de `Popover.Content`. Appliquer `overflow` à\n`Popover.Content` lui-même rognerait la flèche, car celle-ci est positionnée\njuste à l'extérieur de la boîte de contenu."
+    },
+    "35273106189b": {
+      "source": "## Close Button {#close-button}",
+      "translation": "## Bouton de fermeture {#close-button}"
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Mode contrôlé {#controlled}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Accessibilité et clavier {#accessibility--keyboard}"
+    },
+    "ddab75868f3d": {
+      "source": "- Trigger uses `aria-expanded`, `aria-controls` pointing to the content and\n  `aria-haspopup=\"dialog\"`.\n- Non-modal content is a plain focusable container with no `role`; label it\n  yourself (`aria-label` / `aria-labelledby`) when it needs a name. With\n  `modal`, the content gets `role=\"dialog\"` and `aria-modal=\"true\"`.\n- Focus is trapped inside the content when `modal` is `true` (or `trapFocus` is\n  set on `Popover.Content`). No backdrop is rendered.\n- Escape key dismisses the popover and returns focus to the trigger.\n- Pointer down outside the popover dismisses it in both modal and non-modal\n  mode. Moving focus outside dismisses it only when focus is not trapped.",
+      "translation": "- Le déclencheur utilise `aria-expanded`, `aria-controls` pointant vers le contenu et\n  `aria-haspopup=\"dialog\"`.\n- Le contenu non modal est un simple conteneur focalisable sans `role` ; étiquetez-le\n  vous-même (`aria-label` / `aria-labelledby`) lorsqu'il a besoin d'un nom. Avec\n  `modal`, le contenu reçoit `role=\"dialog\"` et `aria-modal=\"true\"`.\n- Le focus est piégé dans le contenu lorsque `modal` vaut `true` (ou que `trapFocus` est\n  défini sur `Popover.Content`). Aucun arrière-plan n'est rendu.\n- La touche Escape ferme le popover et rend le focus au déclencheur.\n- Un appui du pointeur à l'extérieur du popover le ferme, en mode modal comme non modal.\n  Déplacer le focus à l'extérieur ne le ferme que si le focus n'est pas piégé."
+    },
+    "42162319f480": {
+      "source": "| Key               | Behavior                         |\n| ----------------- | -------------------------------- |\n| <kbd>Escape</kbd> | Dismiss the popover.             |\n| <kbd>Tab</kbd>    | Navigate focusable content.      |\n| <kbd>Enter</kbd>  | Activate trigger / close button. |",
+      "translation": "| Touche            | Comportement                                     |\n| ----------------- | ------------------------------------------------ |\n| <kbd>Escape</kbd> | Ferme le popover.                                |\n| <kbd>Tab</kbd>    | Parcourt le contenu focalisable.                 |\n| <kbd>Enter</kbd>  | Active le déclencheur / le bouton de fermeture.  |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

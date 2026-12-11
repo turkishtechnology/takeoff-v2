@@ -1,0 +1,81 @@
+{
+  "source": "docs/components/avatar.mdx",
+  "segments": {
+    "7631b26ea80b": {
+      "source": "Avatar",
+      "translation": "Avatar"
+    },
+    "6572d359f824": {
+      "source": "A person's or entity's picture with an initials or icon fallback, a status badge, sizes, shapes, and a group with an overflow count.",
+      "translation": "صورة شخص أو كيان مع بديل من الأحرف الأولى أو أيقونة، وشارة حالة، وأحجام، وأشكال، ومجموعة مع عدد للعناصر الفائضة."
+    },
+    "4c6cdbfa7023": {
+      "source": "# Avatar {#avatar}",
+      "translation": "# Avatar {#avatar}"
+    },
+    "0a8c71083015": {
+      "source": "`Avatar` shows a person's or entity's picture. While the picture is missing,\nloading or broken it shows a fallback instead — initials, or a person glyph — so\na broken image never flashes. The loading status comes from the Spar `Avatar`\nprimitive.",
+      "translation": "يعرض `Avatar` صورة شخص أو كيان. وما دامت الصورة مفقودة أو قيد التحميل أو معطوبة،\nفإنه يعرض بديلًا عنها، أي الأحرف الأولى أو رمز شخص، بحيث لا تومض صورة معطوبة أبدًا. وتأتي\nحالة التحميل من العنصر الأولي `Avatar` في Spar."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "343ef7f3a241": {
+      "source": "## Image and fallback {#image-and-fallback}",
+      "translation": "## الصورة والبديل {#image-and-fallback}"
+    },
+    "951ed0539370": {
+      "source": "`Avatar.Image` mounts its `<img>` only once the picture has loaded.\n`Avatar.Fallback` renders until then and whenever the picture fails; give it\ninitials, or no children for the default person glyph. Pass `delayMs` to the\nfallback to keep a fast-loading picture from flashing it first, and\n`onLoadingStatusChange` to the image to follow the status.",
+      "translation": "لا يُركِّب `Avatar.Image` عنصر `<img>` الخاص به إلا بعد تحميل الصورة.\nويُعرض `Avatar.Fallback` حتى ذلك الحين وكلما فشل تحميل الصورة؛ امنحه\nالأحرف الأولى، أو اتركه بلا عناصر فرعية لعرض رمز الشخص الافتراضي. مرّر `delayMs` إلى\nالبديل لمنع ظهوره بشكل خاطف قبل صورة سريعة التحميل، ومرّر\n`onLoadingStatusChange` إلى الصورة لتتبّع الحالة."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "dc1bb3f2fa26": {
+      "source": "Seven sizes, from `xxsmall` (20px) to `xxlarge` (160px). `base` is 48px. Each\nsize has its own corner radius; `rounded` makes a circle.",
+      "translation": "سبعة أحجام، من `xxsmall` (20px) إلى `xxlarge` (160px). الحجم `base` هو 48px. ولكل\nحجم نصف قطر زوايا خاص به؛ وتجعل `rounded` الشكل دائرة."
+    },
+    "61635aebcc45": {
+      "source": "## Variants and appearance {#variants-and-appearance}",
+      "translation": "## المتغيرات والمظهر {#variants-and-appearance}"
+    },
+    "68130adcac71": {
+      "source": "`variant` colors the fallback. `appearance=\"filled\"` (default) sets light text\non the brand color; `filledLight` sets dark text on a tint of the variant.",
+      "translation": "تحدد `variant` لون البديل. تضبط `appearance=\"filled\"` (الافتراضي) نصًا فاتحًا\nعلى لون العلامة التجارية؛ بينما تضبط `filledLight` نصًا داكنًا على درجة فاتحة من لون المتغير."
+    },
+    "5526162f5e27": {
+      "source": "## Badge {#badge}",
+      "translation": "## الشارة {#badge}"
+    },
+    "f3809ccdf3cb": {
+      "source": "`Avatar.Badge` pins a [Badge](/docs/components/badge) to the avatar's\nbottom-start corner, scaled to the avatar's size — a dot by default, or content\nsuch as a count. It is decorative unless you give it an `aria-label`.",
+      "translation": "يثبّت `Avatar.Badge` مكوّن [Badge](/docs/components/badge) في زاوية البداية السفلية\nللصورة الرمزية، بحجم يتناسب مع حجمها: نقطة افتراضيًا، أو محتوى\nمثل عدد. وهي زخرفية ما لم تمنحها `aria-label`."
+    },
+    "8dccb8a61b2b": {
+      "source": "## Group {#group}",
+      "translation": "## المجموعة {#group}"
+    },
+    "85d0ecb394d9": {
+      "source": "`Avatar.Group` overlaps its avatars and passes its `size` and `rounded` to them\n(an avatar's own prop wins). With `max`, the avatars past it collapse into one\n`+N` avatar; `compact` sets the group on a bordered pill and hides badges.",
+      "translation": "يجعل `Avatar.Group` الصور الرمزية متراكبة ويمرّر إليها `size` و`rounded`\n(وتكون الأولوية للخاصية المحددة على الصورة الرمزية نفسها). ومع `max`، تُطوى الصور الرمزية التي تتجاوزه في صورة رمزية واحدة\n`+N`؛ وتضع `compact` المجموعة داخل كبسولة ذات حدود وتخفي الشارات."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "6aebc645bb2e": {
+      "source": "- Give `Avatar` a `name`: the avatar becomes one `role=\"img\"` named by it, and\n  the picture and fallback are hidden from assistive technology, so the person\n  is announced once whichever of them shows.\n- Without `name`, give `Avatar.Image` an `alt`; fallback text is read as is.\n- `Avatar.Badge` is decorative by default. Give it an `aria-label` when it\n  carries information that is not said elsewhere.\n- `Avatar.Group` is a `role=\"group\"`; name it with `aria-label`. The overflow\n  avatar reads `overflowAriaLabel` (`'{count} more'` by default).",
+      "translation": "- امنح `Avatar` خاصية `name`: تصبح الصورة الرمزية عنصر `role=\"img\"` واحدًا يحمل هذا الاسم، وتُخفى الصورة والبديل عن التقنيات المساعدة، فيُعلَن عن الشخص مرة واحدة أيهما ظهر.\n- في غياب `name`، امنح `Avatar.Image` خاصية `alt`؛ ويُقرأ نص البديل كما هو.\n- يكون `Avatar.Badge` زخرفيًا افتراضيًا. امنحه `aria-label` عندما يحمل معلومات غير مذكورة في موضع آخر.\n- يكون `Avatar.Group` بدور `role=\"group\"`؛ سمّه باستخدام `aria-label`. وتقرأ الصورة الرمزية الفائضة `overflowAriaLabel` (`'{count} more'` افتراضيًا)."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

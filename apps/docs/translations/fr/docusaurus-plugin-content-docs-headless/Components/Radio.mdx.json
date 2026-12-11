@@ -1,0 +1,221 @@
+{
+  "source": "headless/Components/Radio.mdx",
+  "segments": {
+    "b11bf19e3f65": {
+      "source": "Radio",
+      "translation": "Radio"
+    },
+    "cf94c2bcdbe7": {
+      "source": "Headless radio-group primitives for mutually exclusive selections with accessible keyboard navigation, form support, and controlled or uncontrolled state.",
+      "translation": "Primitives headless de groupe de boutons radio pour des sélections mutuellement exclusives, avec navigation au clavier accessible, prise en charge des formulaires et état contrôlé ou non contrôlé."
+    },
+    "11c6bacf6bbd": {
+      "source": "# Radio {#radio}",
+      "translation": "# Radio {#radio}"
+    },
+    "5f1f0735935c": {
+      "source": "Headless radio component for creating mutually exclusive selections in forms and\ninteractive UIs.",
+      "translation": "Composant radio headless pour créer des sélections mutuellement exclusives dans les formulaires et\nles interfaces interactives."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Démo en direct {#live-demo}"
+    },
+    "35cdc34a0b44": {
+      "source": "This demo shows the recommended pattern: a `Field` wrapper supplies the group\nlabel, helper text, and error message — all wired to the radiogroup via\ncoordinated ARIA IDs — while each `Radio.Item` carries its own visible label.\nSetting `invalid` on `Field.Root` cascades to the radiogroup as `aria-invalid`\nand renders the `Field.ErrorMessage`.",
+      "translation": "Cette démo présente le modèle recommandé : un conteneur `Field` fournit le libellé du groupe,\nle texte d'aide et le message d'erreur — tous reliés au radiogroup via\ndes ID ARIA coordonnés — tandis que chaque `Radio.Item` porte son propre libellé visible.\nDéfinir `invalid` sur `Field.Root` se propage au radiogroup sous forme d'`aria-invalid`\net affiche le `Field.ErrorMessage`."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Fonctionnalités {#features}"
+    },
+    "cdc41e58000b": {
+      "source": "- ✅ Mutually exclusive selection within radio groups\n- ✅ Controlled and uncontrolled state management\n- ✅ Form integration through a visually hidden native radio input per item\n- ✅ Group-level and item-level disabled states\n- ✅ Configurable orientation (`vertical` / `horizontal`)\n- ✅ Configurable selection behavior with `selectOnFocus`\n- ✅ Polymorphic rendering with `as` prop",
+      "translation": "- ✅ Sélection mutuellement exclusive au sein des groupes radio\n- ✅ Gestion d'état contrôlée et non contrôlée\n- ✅ Intégration aux formulaires via un input radio natif visuellement masqué pour chaque élément\n- ✅ États désactivés au niveau du groupe et des éléments\n- ✅ Orientation configurable (`vertical` / `horizontal`)\n- ✅ Comportement de sélection configurable avec `selectOnFocus`\n- ✅ Rendu polymorphe avec la prop `as`"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Importation {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "4da420f37ddf": {
+      "source": "The Radio component is built as a compound component with two main parts:",
+      "translation": "Le composant Radio est un composant composé de deux parties principales :"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Structure {#structure}"
+    },
+    "adb936045720": {
+      "source": "**Alias Note:** `Radio` and `Radio.Root` are the same component — pick whichever\nimport style fits your project.",
+      "translation": "**Remarque sur l'alias :** `Radio` et `Radio.Root` sont le même composant — choisissez le\nstyle d'importation qui convient à votre projet."
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Flux de données :**"
+    },
+    "8eeed5eaba5e": {
+      "source": "- `Radio.Root` manages selected value and provides context\n- Each enabled `Radio.Item` registers itself for index-based focus navigation\n  (in DOM order)\n- `Radio.Item` renders a `<span role=\"radio\">` by default; its text content is\n  the radio's accessible name\n- Each `Radio.Item` renders its own visually hidden `input[type=\"radio\"]` for\n  form compatibility — the selected value reaches form data exactly once\n- Consumer `onKeyDown` / `onFocus` / `onBlur` (root) and `onClick` / `onKeyDown`\n  / `onFocus` (item) run before the built-in behavior; calling\n  `event.preventDefault()` in a consumer handler skips the built-in navigation\n  or selection for that event",
+      "translation": "- `Radio.Root` gère la valeur sélectionnée et fournit le contexte\n- Chaque `Radio.Item` activé s'enregistre pour la navigation du focus par index\n  (dans l'ordre du DOM)\n- `Radio.Item` rend par défaut un `<span role=\"radio\">` ; son contenu textuel est\n  le nom accessible du bouton radio\n- Chaque `Radio.Item` rend son propre `input[type=\"radio\"]` visuellement masqué pour\n  la compatibilité avec les formulaires — la valeur sélectionnée parvient aux données du formulaire exactement une fois\n- Les `onKeyDown` / `onFocus` / `onBlur` (racine) et `onClick` / `onKeyDown`\n  / `onFocus` (élément) du consommateur s'exécutent avant le comportement intégré ; appeler\n  `event.preventDefault()` dans un gestionnaire du consommateur ignore la navigation\n  ou la sélection intégrée pour cet événement"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Exemples de code {#code-examples}"
+    },
+    "9521fcfd51b0": {
+      "source": "### Basic Controlled Radio Group {#basic-controlled-radio-group}",
+      "translation": "### Groupe radio contrôlé de base {#basic-controlled-radio-group}"
+    },
+    "d2d75c140708": {
+      "source": "Control the selected value from parent state when the chosen option affects\nother parts of the UI.",
+      "translation": "Contrôlez la valeur sélectionnée depuis l'état du parent lorsque l'option choisie affecte\nd'autres parties de l'interface."
+    },
+    "6988cc34c65b": {
+      "source": "### Uncontrolled Radio Group with Default Value {#uncontrolled-radio-group-with-default-value}",
+      "translation": "### Groupe radio non contrôlé avec valeur par défaut {#uncontrolled-radio-group-with-default-value}"
+    },
+    "3c630f0de744": {
+      "source": "Use `defaultValue` when the group should start with a selection but does not\nneed ongoing external state management.",
+      "translation": "Utilisez `defaultValue` lorsque le groupe doit démarrer avec une sélection sans\nnécessiter de gestion d'état externe continue."
+    },
+    "c6c9e0315c2b": {
+      "source": "### Horizontal Orientation {#horizontal-orientation}",
+      "translation": "### Orientation horizontale {#horizontal-orientation}"
+    },
+    "0e583a82a9f5": {
+      "source": "Switch to horizontal orientation for toolbars, segmented controls, or compact\ninline choices.",
+      "translation": "Passez à l'orientation horizontale pour les barres d'outils, les contrôles segmentés ou des\nchoix compacts en ligne."
+    },
+    "ef2f1ed871ae": {
+      "source": "### Disabled Items and Groups {#disabled-items-and-groups}",
+      "translation": "### Éléments et groupes désactivés {#disabled-items-and-groups}"
+    },
+    "0c2c601466f4": {
+      "source": "Disable individual options when they are temporarily unavailable while keeping\nthe rest of the group interactive.",
+      "translation": "Désactivez des options individuelles lorsqu'elles sont temporairement indisponibles, tout en gardant\nle reste du groupe interactif."
+    },
+    "314099c1b96b": {
+      "source": "### Toolbar Radio Group {#toolbar-radio-group}",
+      "translation": "### Groupe radio de barre d'outils {#toolbar-radio-group}"
+    },
+    "dabb2b34144b": {
+      "source": "Set `selectOnFocus={false}` in toolbar patterns so arrow keys move focus without\nimmediately changing the current selection.",
+      "translation": "Définissez `selectOnFocus={false}` dans les modèles de barre d'outils pour que les touches fléchées déplacent le focus sans\nmodifier immédiatement la sélection actuelle."
+    },
+    "9bc653aa241a": {
+      "source": "### Form Integration {#form-integration}",
+      "translation": "### Intégration aux formulaires {#form-integration}"
+    },
+    "1b48c1e141fd": {
+      "source": "Add `name` when the selected value should be submitted through a native HTML\nform.",
+      "translation": "Ajoutez `name` lorsque la valeur sélectionnée doit être soumise via un formulaire HTML\nnatif."
+    },
+    "66ab8aea28f3": {
+      "source": "### Custom Elements with Polymorphic API {#custom-elements-with-polymorphic-api}",
+      "translation": "### Éléments personnalisés avec l'API polymorphe {#custom-elements-with-polymorphic-api}"
+    },
+    "0d8efb78d464": {
+      "source": "Use the polymorphic API when the group or items need to match an existing\nsemantic wrapper or layout structure.",
+      "translation": "Utilisez l'API polymorphe lorsque le groupe ou les éléments doivent correspondre à un conteneur\nsémantique ou à une structure de mise en page existants."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    },
+    "8f1ef1d2ee23": {
+      "source": "### Radio / Radio.Root {#radio--radioroot}",
+      "translation": "### Radio / Radio.Root {#radio--radioroot}"
+    },
+    "09f1f1116d5b": {
+      "source": "Root container that manages selection state, registration, and keyboard\nbehavior. `Radio` and `Radio.Root` are the same component - the difference is\nonly import/notation style.",
+      "translation": "Conteneur racine qui gère l'état de sélection, l'enregistrement et le comportement\nau clavier. `Radio` et `Radio.Root` sont le même composant - la différence tient\nuniquement au style d'importation/de notation."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Props**"
+    },
+    "535cdc050762": {
+      "source": "| Name                | Type                         | Default      | Description                                                                                          |\n| ------------------- | ---------------------------- | ------------ | ---------------------------------------------------------------------------------------------------- |\n| `id?`               | `string`                     | `undefined`  | Base id used when generating fallback form `name`                                                    |\n| `value?`            | `string`                     | `undefined`  | Controlled selected value                                                                            |\n| `defaultValue?`     | `string`                     | `undefined`  | Uncontrolled initial value                                                                           |\n| `onChange?`         | `(value: string) => void`    | `undefined`  | Selection change handler                                                                             |\n| `name?`             | `string`                     | `undefined`  | Form key for the items' native radio inputs (fallback: `${id}-radio-group` or `useId()-radio-group`) |\n| `disabled?`         | `boolean`                    | `false`      | Disables entire radio group                                                                          |\n| `readOnly?`         | `boolean`                    | `false`      | Read-only state. Group can be inspected but value cannot change; inherited from Field                |\n| `required?`         | `boolean`                    | `false`      | Marks group as required for forms                                                                    |\n| `invalid?`          | `boolean`                    | `false`      | Marks group as invalid (`aria-invalid`); inherited from Field                                        |\n| `orientation?`      | `'horizontal' \\| 'vertical'` | `'vertical'` | Layout direction for keyboard navigation                                                             |\n| `selectOnFocus?`    | `boolean`                    | `true`       | Whether arrow keys automatically select the focused item                                             |\n| `autoFocus?`        | `boolean`                    | `false`      | Whether to focus the first focusable item on mount                                                   |\n| `aria-label?`       | `string`                     | `undefined`  | Accessible name for the group                                                                        |\n| `aria-labelledby?`  | `string`                     | `undefined`  | References element that labels the group                                                             |\n| `aria-describedby?` | `string`                     | `undefined`  | References element that describes the group                                                          |\n| `as?`               | `React.ElementType`          | `'div'`      | Polymorphic root element                                                                             |\n| `children?`         | `React.ReactNode`            | `undefined`  | Radio.Item components                                                                                |",
+      "translation": "| Nom | Type | Défaut | Description |\n| ------------------- | ---------------------------- | ------------ | ---------------------------------------------------------------------------------------------------- |\n| `id?` | `string` | `undefined` | Id de base utilisé pour générer le `name` de formulaire de repli |\n| `value?` | `string` | `undefined` | Valeur sélectionnée contrôlée |\n| `defaultValue?` | `string` | `undefined` | Valeur initiale non contrôlée |\n| `onChange?` | `(value: string) => void` | `undefined` | Gestionnaire de changement de sélection |\n| `name?` | `string` | `undefined` | Clé de formulaire des inputs radio natifs des éléments (repli : `${id}-radio-group` ou `useId()-radio-group`) |\n| `disabled?` | `boolean` | `false` | Désactive tout le groupe radio |\n| `readOnly?` | `boolean` | `false` | État en lecture seule. Le groupe peut être consulté mais sa valeur ne peut pas changer ; hérité de Field |\n| `required?` | `boolean` | `false` | Marque le groupe comme obligatoire pour les formulaires |\n| `invalid?` | `boolean` | `false` | Marque le groupe comme invalide (`aria-invalid`) ; hérité de Field |\n| `orientation?` | `'horizontal' \\| 'vertical'` | `'vertical'` | Direction de mise en page pour la navigation au clavier |\n| `selectOnFocus?` | `boolean` | `true` | Indique si les touches fléchées sélectionnent automatiquement l'élément ciblé |\n| `autoFocus?` | `boolean` | `false` | Indique s'il faut donner le focus au premier élément focalisable au montage |\n| `aria-label?` | `string` | `undefined` | Nom accessible du groupe |\n| `aria-labelledby?` | `string` | `undefined` | Référence l'élément qui étiquette le groupe |\n| `aria-describedby?` | `string` | `undefined` | Référence l'élément qui décrit le groupe |\n| `as?` | `React.ElementType` | `'div'` | Élément racine polymorphe |\n| `children?` | `React.ReactNode` | `undefined` | Composants Radio.Item |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Événements**"
+    },
+    "5d85b4b6641c": {
+      "source": "| Name        | Parameters                     | Description                                                                                   | When Triggered                                                        |\n| ----------- | ------------------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |\n| `onChange`  | `(value: string)`              | Selection state changes (fires only when the value actually changes)                          | User selects a different radio item                                   |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Runs before the internal navigation handler; `preventDefault()` skips Arrow/Home/End handling | Key pressed inside the group                                          |\n| `onFocus`   | `(event: React.FocusEvent)`    | Runs before the internal focus sync                                                           | Root or an item receives focus (root then initializes `focusedValue`) |\n| `onBlur`    | `(event: React.FocusEvent)`    | Runs before the internal focus reset                                                          | Focus leaves the root or an item                                      |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ----------- | ------------------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |\n| `onChange` | `(value: string)` | L'état de sélection change (déclenché uniquement lorsque la valeur change réellement) | L'utilisateur sélectionne un autre élément radio |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | S'exécute avant le gestionnaire de navigation interne ; `preventDefault()` ignore la gestion des flèches/Home/End | Touche pressée dans le groupe |\n| `onFocus` | `(event: React.FocusEvent)` | S'exécute avant la synchronisation interne du focus | La racine ou un élément reçoit le focus (la racine initialise alors `focusedValue`) |\n| `onBlur` | `(event: React.FocusEvent)` | S'exécute avant la réinitialisation interne du focus | Le focus quitte la racine ou un élément |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**Attributs HTML**"
+    },
+    "67472e0e3c41": {
+      "source": "| Attribute              | Value                        | Purpose                                |\n| ---------------------- | ---------------------------- | -------------------------------------- |\n| `role`                 | `\"radiogroup\"`               | Identifies root as a radio group       |\n| `aria-required`        | `true`                       | Present when `required` is `true`      |\n| `aria-readonly`        | `true`                       | Present when `readOnly` is `true`      |\n| `aria-invalid`         | `true`                       | Present when `invalid` is `true`       |\n| `data-orientation`     | `\"horizontal\" \\| \"vertical\"` | Indicates layout direction             |\n| `data-disabled`        | `\"\"`                         | Present when group disabled            |\n| `data-readonly`        | `\"\"`                         | Present when group is read-only        |\n| `data-required`        | `\"\"`                         | Present when group is required         |\n| `data-invalid`         | `\"\"`                         | Present when group is invalid          |\n| `data-select-on-focus` | `\"\"`                         | Present when `selectOnFocus` is `true` |\n| `data-autofocus`       | `\"\"`                         | Present when `autoFocus` is `true`     |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ---------------------- | ---------------------------- | -------------------------------------- |\n| `role` | `\"radiogroup\"` | Identifie la racine comme un groupe radio |\n| `aria-required` | `true` | Présent lorsque `required` vaut `true` |\n| `aria-readonly` | `true` | Présent lorsque `readOnly` vaut `true` |\n| `aria-invalid` | `true` | Présent lorsque `invalid` vaut `true` |\n| `data-orientation` | `\"horizontal\" \\| \"vertical\"` | Indique la direction de mise en page |\n| `data-disabled` | `\"\"` | Présent lorsque le groupe est désactivé |\n| `data-readonly` | `\"\"` | Présent lorsque le groupe est en lecture seule |\n| `data-required` | `\"\"` | Présent lorsque le groupe est obligatoire |\n| `data-invalid` | `\"\"` | Présent lorsque le groupe est invalide |\n| `data-select-on-focus` | `\"\"` | Présent lorsque `selectOnFocus` vaut `true` |\n| `data-autofocus` | `\"\"` | Présent lorsque `autoFocus` vaut `true` |"
+    },
+    "015439b0354f": {
+      "source": "### Radio.Item {#radioitem}",
+      "translation": "### Radio.Item {#radioitem}"
+    },
+    "42fb42afa1d0": {
+      "source": "Individual option inside `Radio.Root`. Renders a `<span role=\"radio\">` by\ndefault whose text content is the radio's accessible name. Use `as` for another\nelement that may carry `role=\"radio\"` — not `<label>`, which allows no ARIA\nrole.",
+      "translation": "Option individuelle dans `Radio.Root`. Rend par défaut un `<span role=\"radio\">`\ndont le contenu textuel est le nom accessible du bouton radio. Utilisez `as` pour un autre\nélément pouvant porter `role=\"radio\"` — pas `<label>`, qui n'admet aucun rôle\nARIA."
+    },
+    "97c09e6e02c7": {
+      "source": "| Name                | Type                                                                    | Default     | Description                                 |\n| ------------------- | ----------------------------------------------------------------------- | ----------- | ------------------------------------------- |\n| `value`             | `string`                                                                | -           | Unique identifier for this radio option     |\n| `disabled?`         | `boolean`                                                               | `false`     | Disables this specific radio item           |\n| `aria-label?`       | `string`                                                                | `undefined` | Accessible name when children insufficient  |\n| `aria-describedby?` | `string`                                                                | `undefined` | References element that describes this item |\n| `as?`               | `React.ElementType`                                                     | `'span'`    | Polymorphic root element                    |\n| `children?`         | `React.ReactNode \\| ((state: RadioItemRenderProps) => React.ReactNode)` | `undefined` | Label content or render props function      |",
+      "translation": "| Nom | Type | Défaut | Description |\n| ------------------- | ----------------------------------------------------------------------- | ----------- | ------------------------------------------- |\n| `value` | `string` | - | Identifiant unique de cette option radio |\n| `disabled?` | `boolean` | `false` | Désactive cet élément radio précis |\n| `aria-label?` | `string` | `undefined` | Nom accessible lorsque les enfants ne suffisent pas |\n| `aria-describedby?` | `string` | `undefined` | Référence l'élément qui décrit cet élément |\n| `as?` | `React.ElementType` | `'span'` | Élément racine polymorphe |\n| `children?` | `React.ReactNode \\| ((state: RadioItemRenderProps) => React.ReactNode)` | `undefined` | Contenu du libellé ou fonction de render props |"
+    },
+    "fffc6d86b41e": {
+      "source": "**Render Props (RadioItemRenderProps)**",
+      "translation": "**Render props (RadioItemRenderProps)**"
+    },
+    "91edc207e625": {
+      "source": "| Property    | Type         | Description                                         |\n| ----------- | ------------ | --------------------------------------------------- |\n| `isChecked` | `boolean`    | Whether this radio item is currently selected       |\n| `disabled`  | `boolean`    | Whether this radio item is disabled                 |\n| `isFocused` | `boolean`    | Whether this radio item currently has focus         |\n| `select`    | `() => void` | Function to programmatically select this radio item |",
+      "translation": "| Propriété | Type | Description |\n| ----------- | ------------ | --------------------------------------------------- |\n| `isChecked` | `boolean` | Indique si cet élément radio est actuellement sélectionné |\n| `disabled` | `boolean` | Indique si cet élément radio est désactivé |\n| `isFocused` | `boolean` | Indique si cet élément radio a actuellement le focus |\n| `select` | `() => void` | Fonction pour sélectionner cet élément radio par programmation |"
+    },
+    "456e231bec86": {
+      "source": "| Name        | Parameters                     | Description                                                              | When Triggered                           |\n| ----------- | ------------------------------ | ------------------------------------------------------------------------ | ---------------------------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | Runs before the internal selection; `preventDefault()` skips selecting   | Item is clicked                          |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Runs before the internal key handler; `preventDefault()` skips selecting | Focused item receives `Space` or `Enter` |\n| `onFocus`   | `(event: React.FocusEvent)`    | Runs before the internal focus tracking                                  | Item receives focus                      |",
+      "translation": "| Nom | Paramètres | Description | Déclenchement |\n| ----------- | ------------------------------ | ------------------------------------------------------------------------ | ---------------------------------------- |\n| `onClick` | `(event: React.MouseEvent)` | S'exécute avant la sélection interne ; `preventDefault()` empêche la sélection | L'élément est cliqué |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | S'exécute avant le gestionnaire de touches interne ; `preventDefault()` empêche la sélection | L'élément ciblé reçoit `Space` ou `Enter` |\n| `onFocus` | `(event: React.FocusEvent)` | S'exécute avant le suivi interne du focus | L'élément reçoit le focus |"
+    },
+    "d52f2e77310c": {
+      "source": "| Attribute       | Value                      | Purpose                            |\n| --------------- | -------------------------- | ---------------------------------- |\n| `role`          | `\"radio\"`                  | Identifies interactive radio item  |\n| `aria-checked`  | `boolean`                  | Reflects checked state             |\n| `aria-disabled` | `true`                     | Present when item is disabled      |\n| `data-state`    | `\"checked\" \\| \"unchecked\"` | Indicates selection state          |\n| `data-disabled` | `\"\"`                       | Present when item disabled         |\n| `data-focus`    | `\"\"`                       | Present when item has focus        |\n| `data-readonly` | `\"\"`                       | Present when group is read-only    |\n| `tabIndex`      | `0 \\| -1`                  | Manages focus with roving tabindex |",
+      "translation": "| Attribut | Valeur | Rôle |\n| --------------- | -------------------------- | ---------------------------------- |\n| `role` | `\"radio\"` | Identifie l'élément radio interactif |\n| `aria-checked` | `boolean` | Reflète l'état coché |\n| `aria-disabled` | `true` | Présent lorsque l'élément est désactivé |\n| `data-state` | `\"checked\" \\| \"unchecked\"` | Indique l'état de sélection |\n| `data-disabled` | `\"\"` | Présent lorsque l'élément est désactivé |\n| `data-focus` | `\"\"` | Présent lorsque l'élément a le focus |\n| `data-readonly` | `\"\"` | Présent lorsque le groupe est en lecture seule |\n| `tabIndex` | `0 \\| -1` | Gère le focus avec un tabindex itinérant |"
+    },
+    "c3d22e620480": {
+      "source": "**Internal Hidden Input (`Radio.Item`)**",
+      "translation": "**Input masqué interne (`Radio.Item`)**"
+    },
+    "3886fd1aad4f": {
+      "source": "Each `Radio.Item` renders a sibling `<input type=\"radio\">` for form submission\nand native HTML5 validation. The element is hidden via inline\n`style={visuallyHidden}` (a 1px-clipped sr-only style), so consumers do not need\nto add CSS to suppress it.",
+      "translation": "Chaque `Radio.Item` rend un `<input type=\"radio\">` frère pour la soumission du formulaire\net la validation HTML5 native. L'élément est masqué via le style en ligne\n`style={visuallyHidden}` (un style sr-only rogné à 1px), de sorte que les consommateurs n'ont pas besoin\nd'ajouter de CSS pour le masquer."
+    },
+    "e277099d14ad": {
+      "source": "| Attribute     | Value            | Purpose                                                                                                              |\n| ------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------- |\n| `type`        | `\"radio\"`        | Native radio semantics for forms                                                                                     |\n| `name`        | `string`         | Comes from `Radio.Root` context                                                                                      |\n| `value`       | `string`         | Item value                                                                                                           |\n| `checked`     | `boolean`        | Mirrors item checked state                                                                                           |\n| `disabled`    | `boolean`        | True when root or item is disabled                                                                                   |\n| `required`    | `boolean`        | True when group/Field marks the selection as required (browsers treat `required` on radios as group-level by `name`) |\n| `tabIndex`    | `-1`             | Excludes hidden input from tab order                                                                                 |\n| `aria-hidden` | `\"true\"`         | Keeps the hidden input out of the AT tree — the visible `role=\"radio\"` element owns assistive semantics              |\n| `onChange`    | no-op            | Silences React's controlled-input warning; the visible `role=\"radio\"` element owns interaction                       |\n| `style`       | `visuallyHidden` | Inline 1px-clipped style applied by the headless package itself                                                      |",
+      "translation": "| Attribut | Valeur | Rôle |\n| ------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------- |\n| `type` | `\"radio\"` | Sémantique radio native pour les formulaires |\n| `name` | `string` | Provient du contexte de `Radio.Root` |\n| `value` | `string` | Valeur de l'élément |\n| `checked` | `boolean` | Reflète l'état coché de l'élément |\n| `disabled` | `boolean` | True lorsque la racine ou l'élément est désactivé |\n| `required` | `boolean` | True lorsque le groupe/Field marque la sélection comme obligatoire (les navigateurs appliquent `required` sur les boutons radio au niveau du groupe, par `name`) |\n| `tabIndex` | `-1` | Exclut l'input masqué de l'ordre de tabulation |\n| `aria-hidden` | `\"true\"` | Maintient l'input masqué hors de l'arbre des technologies d'assistance — l'élément visible `role=\"radio\"` porte la sémantique d'assistance |\n| `onChange` | sans effet | Fait taire l'avertissement de React sur les inputs contrôlés ; l'élément visible `role=\"radio\"` gère l'interaction |\n| `style` | `visuallyHidden` | Style en ligne rogné à 1px, appliqué par le package headless lui-même |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Interactions clavier {#keyboard-interactions}"
+    },
+    "4fe9f849a109": {
+      "source": "Keyboard behavior implemented by `Radio.Root` and `Radio.Item`:",
+      "translation": "Comportement clavier implémenté par `Radio.Root` et `Radio.Item` :"
+    },
+    "ce5f00ec55e3": {
+      "source": "| Key           | Action                                             | Context                    | Notes                                                         |\n| ------------- | -------------------------------------------------- | -------------------------- | ------------------------------------------------------------- |\n| `Tab`         | Moves focus into the current tab stop in the group | Tabbing into group         | Initial tab stop is driven by each item's computed `tabIndex` |\n| `Shift + Tab` | Moves focus out of the group                       | Tabbing backward           | Browser default behavior                                      |\n| `ArrowDown`   | Moves focus to next item (wraps)                   | `orientation=\"vertical\"`   | Also selects when `selectOnFocus={true}`                      |\n| `ArrowUp`     | Moves focus to previous item (wraps)               | `orientation=\"vertical\"`   | Also selects when `selectOnFocus={true}`                      |\n| `ArrowRight`  | Moves focus to next item (wraps)                   | `orientation=\"horizontal\"` | Also selects when `selectOnFocus={true}`                      |\n| `ArrowLeft`   | Moves focus to previous item (wraps)               | `orientation=\"horizontal\"` | Also selects when `selectOnFocus={true}`                      |\n| `Home`        | Moves focus to first item                          | Any orientation            | Also selects when `selectOnFocus={true}`                      |\n| `End`         | Moves focus to last item                           | Any orientation            | Also selects when `selectOnFocus={true}`                      |\n| `Space`       | Selects focused item                               | On `Radio.Item`            | Calls internal click/select logic                             |\n| `Enter`       | Selects focused item                               | On `Radio.Item`            | Calls internal click/select logic                             |",
+      "translation": "| Touche | Action | Contexte | Remarques |\n| ------------- | -------------------------------------------------- | -------------------------- | ------------------------------------------------------------- |\n| `Tab` | Déplace le focus vers l'arrêt de tabulation actuel du groupe | Entrée dans le groupe avec Tab | L'arrêt de tabulation initial dépend du `tabIndex` calculé de chaque élément |\n| `Shift + Tab` | Fait sortir le focus du groupe | Tabulation arrière | Comportement par défaut du navigateur |\n| `ArrowDown` | Déplace le focus vers l'élément suivant (en boucle) | `orientation=\"vertical\"` | Sélectionne aussi avec `selectOnFocus={true}` |\n| `ArrowUp` | Déplace le focus vers l'élément précédent (en boucle) | `orientation=\"vertical\"` | Sélectionne aussi avec `selectOnFocus={true}` |\n| `ArrowRight` | Déplace le focus vers l'élément suivant (en boucle) | `orientation=\"horizontal\"` | Sélectionne aussi avec `selectOnFocus={true}` |\n| `ArrowLeft` | Déplace le focus vers l'élément précédent (en boucle) | `orientation=\"horizontal\"` | Sélectionne aussi avec `selectOnFocus={true}` |\n| `Home` | Déplace le focus vers le premier élément | Toute orientation | Sélectionne aussi avec `selectOnFocus={true}` |\n| `End` | Déplace le focus vers le dernier élément | Toute orientation | Sélectionne aussi avec `selectOnFocus={true}` |\n| `Space` | Sélectionne l'élément ciblé | Sur `Radio.Item` | Appelle la logique interne de clic/sélection |\n| `Enter` | Sélectionne l'élément ciblé | Sur `Radio.Item` | Appelle la logique interne de clic/sélection |"
+    },
+    "9c3befe7e22c": {
+      "source": "Notes:",
+      "translation": "Remarques :"
+    },
+    "96e82831eca1": {
+      "source": "- `ArrowUp` / `ArrowDown` do not navigate in horizontal mode.\n- `ArrowLeft` / `ArrowRight` do not navigate in vertical mode.\n- Disabled items are skipped by arrow / Home / End navigation and keep their DOM\n  position when re-enabled.\n- In a `readOnly` group arrow keys and Home / End still move focus but never\n  change the value.",
+      "translation": "- `ArrowUp` / `ArrowDown` ne naviguent pas en mode horizontal.\n- `ArrowLeft` / `ArrowRight` ne naviguent pas en mode vertical.\n- Les éléments désactivés sont ignorés par la navigation avec les flèches / Home / End et conservent leur position\n  dans le DOM lorsqu'ils sont réactivés.\n- Dans un groupe `readOnly`, les touches fléchées et Home / End déplacent toujours le focus mais ne\n  modifient jamais la valeur."
+    }
+  }
+}

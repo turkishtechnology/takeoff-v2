@@ -1,0 +1,85 @@
+{
+  "source": "docs/components/switch.mdx",
+  "segments": {
+    "3e44c920427e": {
+      "source": "Switch",
+      "translation": "Switch"
+    },
+    "64f2b626db73": {
+      "source": "Lets users turn a single setting on or off, especially for preferences, permissions, and form options.",
+      "translation": "Permet aux utilisateurs d'activer ou de désactiver un paramètre, notamment pour les préférences, les autorisations et les options de formulaire."
+    },
+    "f8ff296d63ce": {
+      "source": "# Switch {#switch}",
+      "translation": "# Switch {#switch}"
+    },
+    "684e29b5515a": {
+      "source": "`Switch` lets users turn a single setting on or off, especially for preferences,\npermissions, and form options. The root owns visual state (`size`, `variant`,\nplus inherited `invalid` / `disabled` / `required` / `optional` / `readOnly`),\n`Switch.Indicator` is the track + sliding thumb. Wrap `Switch` in a `Field` to\nattach a label, description, or error message — the field-level state cascades\ninto the switch automatically.",
+      "translation": "`Switch` permet aux utilisateurs d'activer ou de désactiver un paramètre, notamment pour les préférences,\nles autorisations et les options de formulaire. La racine détient l'état visuel (`size`, `variant`,\nainsi que `invalid` / `disabled` / `required` / `optional` / `readOnly` hérités),\net `Switch.Indicator` correspond à la piste et au curseur coulissant. Enveloppez `Switch` dans un `Field` pour\ny associer un libellé, une description ou un message d'erreur : l'état défini au niveau du champ se propage\nautomatiquement à l'interrupteur."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "db7ae5694df9": {
+      "source": "## Using with `Field` {#using-with-field}",
+      "translation": "## Utilisation avec `Field` {#using-with-field}"
+    },
+    "fa3396735cbf": {
+      "source": "`Field` is the generic ARIA wrapper. Setting `invalid`, `disabled`, `required`,\n`optional`, or `readOnly` on `Field` cascades into the nested `Switch`, and\n`Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\nswitch through shared IDs.",
+      "translation": "`Field` est l'enveloppe ARIA générique. Définir `invalid`, `disabled`, `required`,\n`optional` ou `readOnly` sur `Field` se propage au `Switch` imbriqué, et\n`Field.Label`, `Field.Description` et `Field.ErrorMessage` sont reliés à\nl'interrupteur via des ID partagés."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Contrôlé {#controlled}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Tailles {#sizes}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Variantes {#variants}"
+    },
+    "61e29b6a588c": {
+      "source": "## Custom Indicator {#custom-indicator}",
+      "translation": "## Indicateur personnalisé {#custom-indicator}"
+    },
+    "125856e71136": {
+      "source": "`Switch.Indicator` accepts function children that receive the current `checked`\n/ `disabled` / `readOnly` state, so you can render different content per state.\nPassing a `ReactNode` instead replaces the default `thumb` slot entirely — the\nconsumer becomes responsible for any `data-slot=\"thumb\"` wrapper they need for\ntheming.",
+      "translation": "`Switch.Indicator` accepte comme enfants une fonction qui reçoit l'état actuel `checked`\n/ `disabled` / `readOnly`, ce qui vous permet de rendre un contenu différent selon l'état.\nPasser plutôt un `ReactNode` remplace entièrement l'emplacement `thumb` par défaut : il\nvous revient alors de fournir l'éventuelle enveloppe `data-slot=\"thumb\"` nécessaire à la\nthématisation."
+    },
+    "8e8d5afe6978": {
+      "source": "## Render Prop {#render-prop}",
+      "translation": "## Render prop {#render-prop}"
+    },
+    "08c50ea5c5c5": {
+      "source": "## Form Submission {#form-submission}",
+      "translation": "## Soumission de formulaire {#form-submission}"
+    },
+    "13cd385b04cb": {
+      "source": "When `name` is set, Spar renders a synchronized hidden checkbox input for native\nform submission.",
+      "translation": "Lorsque `name` est défini, Spar rend une case à cocher masquée synchronisée pour la\nsoumission native du formulaire."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "af4b238f5d1c": {
+      "source": "- `Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\n  control via stable IDs derived from the `Field` root (`aria-labelledby`,\n  `aria-describedby`, `aria-invalid`).\n- `Switch` renders a focusable control with `role=\"switch\"` and reflects its\n  value through `aria-checked`.\n- When the switch has no visible label (for example a size sampler), pass\n  `aria-label` directly on `<Switch>`.\n- Disabled switches are removed from the tab order. Read-only switches remain\n  focusable and do not change value.\n- When `name` is provided, Spar renders a synchronized hidden checkbox input for\n  native form submission. `name` is the form field name, not the accessible\n  label.",
+      "translation": "- `Field.Label`, `Field.Description` et `Field.ErrorMessage` sont reliés au contrôle via des ID stables dérivés de la racine `Field` (`aria-labelledby`, `aria-describedby`, `aria-invalid`).\n- `Switch` rend un contrôle focalisable avec `role=\"switch\"` et reflète sa valeur via `aria-checked`.\n- Lorsque l'interrupteur n'a pas de libellé visible (par exemple dans un échantillon de tailles), passez `aria-label` directement sur `<Switch>`.\n- Les interrupteurs désactivés sont retirés de l'ordre de tabulation. Les interrupteurs en lecture seule restent focalisables et ne changent pas de valeur.\n- Lorsque `name` est fourni, Spar rend une case à cocher masquée synchronisée pour la soumission native du formulaire. `name` est le nom du champ de formulaire, et non le libellé accessible."
+    },
+    "80b2d94f656d": {
+      "source": "| Key                                 | Behavior                            |\n| ----------------------------------- | ----------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Toggle the focused switch.          |\n| <kbd>Tab</kbd>                      | Move focus to the next tabbable UI. |",
+      "translation": "| Touche | Comportement |\n| ----------------------------------- | ----------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Bascule l'interrupteur ayant le focus. |\n| <kbd>Tab</kbd> | Déplace le focus vers l'élément d'interface tabulable suivant. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

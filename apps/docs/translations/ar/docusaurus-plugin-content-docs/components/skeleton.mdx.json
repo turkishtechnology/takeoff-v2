@@ -1,0 +1,69 @@
+{
+  "source": "docs/components/skeleton.mdx",
+  "segments": {
+    "4337ef337ecb": {
+      "source": "Skeleton",
+      "translation": "Skeleton"
+    },
+    "f191646c49e3": {
+      "source": "A decorative loading placeholder that reserves layout while content is being fetched. Supports rectangular and circular shapes with optional shimmer.",
+      "translation": "عنصر نائب زخرفي للتحميل يحجز مساحة التخطيط أثناء جلب المحتوى. يدعم الأشكال المستطيلة والدائرية مع تأثير لمعان اختياري."
+    },
+    "59c7c2b11716": {
+      "source": "# Skeleton {#skeleton}",
+      "translation": "# Skeleton {#skeleton}"
+    },
+    "d7ce8b172ebd": {
+      "source": "`Skeleton` renders a visual placeholder for content that is still loading. Use\nit when the final layout is known enough to reserve space and avoid a jumpy\ntransition when data arrives.",
+      "translation": "يعرض `Skeleton` عنصرًا نائبًا مرئيًا لمحتوى لا يزال قيد التحميل. استخدمه\nعندما يكون التخطيط النهائي معروفًا بما يكفي لحجز المساحة وتجنّب انتقال\nمتقطع عند وصول البيانات."
+    },
+    "8e4c1f429f05": {
+      "source": "The component is decorative by default and renders `aria-hidden=\"true\"`. Pair it\nwith surrounding loading text, a region state, or another status component when\nthe loading state needs to be announced.",
+      "translation": "المكوّن زخرفي افتراضيًا ويعرض `aria-hidden=\"true\"`. اقرنه\nبنص تحميل محيط أو حالة منطقة أو مكوّن حالة آخر\nعندما يلزم الإعلان عن حالة التحميل."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "02b30712c287": {
+      "source": "## Shapes {#shapes}",
+      "translation": "## الأشكال {#shapes}"
+    },
+    "f5af26092fcd": {
+      "source": "`shape=\"rectangle\"` renders a rounded bar. `shape=\"circle\"` turns the root into\na full-radius disc whose diameter follows `height`.",
+      "translation": "يعرض `shape=\"rectangle\"` شريطًا مستدير الحواف. أما `shape=\"circle\"` فيحوّل الجذر إلى\nقرص كامل الاستدارة يتبع قطره قيمة `height`."
+    },
+    "ab23c92c094b": {
+      "source": "## Sizing {#sizing}",
+      "translation": "## تحديد الحجم {#sizing}"
+    },
+    "733b5e9d31e7": {
+      "source": "`width` and `height` accept numbers in pixels or any CSS length string. Omitting\n`width` lets the placeholder fill its container.",
+      "translation": "تقبل `width` و`height` أرقامًا بالبكسل أو أي سلسلة طول في CSS. إغفال\n`width` يجعل العنصر النائب يملأ حاويته."
+    },
+    "69a1fe35b719": {
+      "source": "## Animation {#animation}",
+      "translation": "## الحركة {#animation}"
+    },
+    "a73d405abfb9": {
+      "source": "Use `animation=\"none\"` for static placeholders, especially inside surfaces where\nmotion would distract from other loading or status indicators.",
+      "translation": "استخدم `animation=\"none\"` للعناصر النائبة الثابتة، خاصةً داخل الأسطح التي قد تشتّت فيها\nالحركة الانتباه عن مؤشرات التحميل أو الحالة الأخرى."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "02981753e68d": {
+      "source": "- `Skeleton` is hidden from assistive technology by default because it does not\n  carry meaningful content on its own.\n- Announce loading through nearby copy, a labeled region with `aria-busy`, or a\n  [`Spinner`](/docs/components/spinner) when users need active status feedback.\n- Avoid replacing labels, headings, or controls with focusable placeholders.\n  Render the real interactive element only when it is ready.",
+      "translation": "- يكون `Skeleton` مخفيًا عن التقنيات المساعدة افتراضيًا لأنه لا يحمل\n  محتوى ذا معنى بمفرده.\n- أعلن عن التحميل عبر نص قريب، أو منطقة ذات تسمية مع `aria-busy`، أو\n  [`Spinner`](/docs/components/spinner) عندما يحتاج المستخدمون إلى ملاحظات فعلية عن الحالة.\n- تجنّب استبدال التسميات أو العناوين أو عناصر التحكم بعناصر نائبة قابلة للتركيز.\n  اعرض العنصر التفاعلي الحقيقي فقط عندما يكون جاهزًا."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

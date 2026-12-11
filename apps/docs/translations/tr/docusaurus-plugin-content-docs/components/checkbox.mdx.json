@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/checkbox.mdx",
+  "segments": {
+    "1d66c3d0758e": {
+      "source": "Checkbox",
+      "translation": "Checkbox"
+    },
+    "e165d2f18f18": {
+      "source": "Lets users select one or more options or toggle a single setting on or off, with support for an indeterminate mixed state.",
+      "translation": "Kullanıcıların bir veya daha fazla seçeneği seçmesini ya da tek bir ayarı açıp kapatmasını sağlar; belirsiz (mixed) karma durumu da destekler."
+    },
+    "7478040b1cb3": {
+      "source": "# Checkbox {#checkbox}",
+      "translation": "# Checkbox {#checkbox}"
+    },
+    "0bb1105f9f4e": {
+      "source": "`Checkbox` is a compound, accessible toggle control. The root owns visual state\n(`size`, plus inherited `invalid` / `disabled` / `required` / `optional` /\n`readOnly`), and `Checkbox.Indicator` is the bordered box that hosts the icon.\nWrap `Checkbox` in a `Field` to attach a form-level label, description, or error\nmessage — the field-level state cascades into the checkbox automatically.",
+      "translation": "`Checkbox`, birleşik ve erişilebilir bir açma/kapama kontrolüdür. Görsel durumu kök öğe\nyönetir (`size` ve devralınan `invalid` / `disabled` / `required` / `optional` /\n`readOnly`); `Checkbox.Indicator` ise ikonu barındıran kenarlıklı kutudur.\nForm düzeyinde bir etiket, açıklama veya hata mesajı eklemek için `Checkbox`'ı bir\n`Field` içine alın — alan düzeyindeki durum checkbox'a otomatik olarak aktarılır."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "db7ae5694df9": {
+      "source": "## Using with `Field` {#using-with-field}",
+      "translation": "## `Field` ile Kullanım {#using-with-field}"
+    },
+    "928cf33501c9": {
+      "source": "`Field` is the generic ARIA wrapper. Setting `invalid`, `disabled`, `required`,\n`optional`, or `readOnly` on `Field` cascades into the nested `Checkbox`, and\n`Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\nfield control through shared IDs.",
+      "translation": "`Field`, genel amaçlı ARIA sarmalayıcısıdır. `Field` üzerinde `invalid`, `disabled`, `required`,\n`optional` veya `readOnly` ayarlamak, iç içe geçmiş `Checkbox`'a aktarılır;\n`Field.Label`, `Field.Description` ve `Field.ErrorMessage` ise paylaşılan ID'ler aracılığıyla\nalan kontrolüne bağlanır."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrollü {#controlled}"
+    },
+    "7907c4a47246": {
+      "source": "## Indeterminate {#indeterminate}",
+      "translation": "## Belirsiz {#indeterminate}"
+    },
+    "0cfff26b54f9": {
+      "source": "`indeterminate` overrides `checked` and `defaultChecked` while set, and emits\n`aria-checked=\"mixed\"`. The first user toggle transitions out of the mixed state\n— `onChange` is always called with a plain `boolean`. In uncontrolled mode,\nclear `indeterminate` from your own state in response to `onChange`; the\ncheckbox then shows the toggled value from that single interaction.",
+      "translation": "`indeterminate` ayarlı olduğu sürece `checked` ve `defaultChecked` değerlerini geçersiz kılar\nve `aria-checked=\"mixed\"` üretir. Kullanıcının ilk değiştirme işlemi karma durumdan çıkar\n— `onChange` her zaman düz bir `boolean` ile çağrılır. Kontrolsüz modda,\n`onChange`'e yanıt olarak `indeterminate` değerini kendi state'inizden temizleyin;\ncheckbox bu tek etkileşimin ardından değiştirilmiş değeri gösterir."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "6977544dc0df": {
+      "source": "## Custom Icon {#custom-icon}",
+      "translation": "## Özel İkon {#custom-icon}"
+    },
+    "03212cf97e08": {
+      "source": "`Checkbox.Indicator` accepts function children that receive the current\n`checked` and `indeterminate` state, so you can render different glyphs per\nstate without mounting two icons. Passing a `ReactNode` instead replaces the\ndefault `icon` slot entirely.",
+      "translation": "`Checkbox.Indicator`, geçerli `checked` ve `indeterminate` durumunu alan fonksiyon\nçocukları kabul eder; böylece iki ikon bağlamadan her durum için farklı simgeler\noluşturabilirsiniz. Bunun yerine bir `ReactNode` geçirmek, varsayılan `icon` yuvasını\ntamamen değiştirir."
+    },
+    "a99092f8d667": {
+      "source": "## Disabled, Read-Only, and Invalid {#disabled-read-only-and-invalid}",
+      "translation": "## Devre Dışı, Salt Okunur ve Geçersiz {#disabled-read-only-and-invalid}"
+    },
+    "08c50ea5c5c5": {
+      "source": "## Form Submission {#form-submission}",
+      "translation": "## Form Gönderimi {#form-submission}"
+    },
+    "4ea425120660": {
+      "source": "When `name` is set, Spar renders a synchronized hidden checkbox input for native\nform submission. Multiple checkboxes sharing the same `name` produce an array\nvia `FormData.getAll`.",
+      "translation": "`name` ayarlandığında Spar, yerel form gönderimi için senkronize edilmiş gizli bir checkbox\ninput'u oluşturur. Aynı `name` değerini paylaşan birden çok checkbox,\n`FormData.getAll` ile bir dizi üretir."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "675c3011d6a9": {
+      "source": "- `Field.Label`, `Field.Description`, and `Field.ErrorMessage` are wired to the\n  control via stable IDs derived from the `Field` root (`aria-labelledby`,\n  `aria-describedby`, `aria-invalid`).\n- `Checkbox` renders a focusable control with `role=\"checkbox\"` and reflects its\n  value through `aria-checked` (including `\"mixed\"` for the indeterminate\n  state).\n- The asterisk inside `Field.Label` is decorative — `required` is also surfaced\n  to assistive tech via the input's native `required` / `aria-required`.\n- Disabled checkboxes are removed from the tab order. Read-only checkboxes\n  remain focusable and do not change value.",
+      "translation": "- `Field.Label`, `Field.Description` ve `Field.ErrorMessage`, `Field` kökünden türetilen\n  kararlı ID'ler aracılığıyla kontrole bağlanır (`aria-labelledby`,\n  `aria-describedby`, `aria-invalid`).\n- `Checkbox`, `role=\"checkbox\"` ile odaklanabilir bir kontrol oluşturur ve değerini\n  `aria-checked` aracılığıyla yansıtır (belirsiz durum için `\"mixed\"` dahil).\n- `Field.Label` içindeki yıldız işareti dekoratiftir — `required` ayrıca input'un yerel\n  `required` / `aria-required` nitelikleri aracılığıyla yardımcı teknolojilere iletilir.\n- Devre dışı checkbox'lar sekme sırasından çıkarılır. Salt okunur checkbox'lar\n  odaklanabilir kalır ve değer değiştirmez."
+    },
+    "9c8bc7eeee9e": {
+      "source": "| Key              | Behavior                            |\n| ---------------- | ----------------------------------- |\n| <kbd>Space</kbd> | Toggle the focused checkbox.        |\n| <kbd>Tab</kbd>   | Move focus to the next tabbable UI. |",
+      "translation": "| Tuş              | Davranış                            |\n| ---------------- | ----------------------------------- |\n| <kbd>Space</kbd> | Odaklanılan checkbox'ı değiştirir.  |\n| <kbd>Tab</kbd>   | Odağı sekmeyle erişilebilen bir sonraki öğeye taşır. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

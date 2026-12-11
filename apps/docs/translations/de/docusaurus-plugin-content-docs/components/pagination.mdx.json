@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/pagination.mdx",
+  "segments": {
+    "100325b8d6de": {
+      "source": "Pagination",
+      "translation": "Pagination"
+    },
+    "d15dbf8d742f": {
+      "source": "Moves through pages of results with page reports, a page range with ellipses, first/previous/next/last controls, a page-size select, and a page-jump input.",
+      "translation": "Blättert durch Ergebnisseiten mit Seitenangaben, einem Seitenbereich mit Auslassungspunkten, Steuerelementen für erste/vorherige/nächste/letzte Seite, einer Auswahl der Seitengröße und einem Eingabefeld zum Springen auf eine Seite."
+    },
+    "af0f81f6cb21": {
+      "source": "# Pagination {#pagination}",
+      "translation": "# Pagination {#pagination}"
+    },
+    "e3cbc37ce440": {
+      "source": "`Pagination` moves through pages of results. It reports the current page and\nitem range, shows a page range that keeps the same width while paging (an\nellipsis stands for the hidden pages), offers first/previous/next/last buttons,\nand lets the user change the page size or jump to a page by number. For a\n`Table`, use its built-in `pagination` prop instead; both share the same Spar\nprimitive.",
+      "translation": "`Pagination` blättert durch Ergebnisseiten. Sie zeigt die aktuelle Seite und den\nBereich der Einträge an, stellt einen Seitenbereich dar, der beim Blättern dieselbe Breite behält (ein\nAuslassungszeichen steht für die ausgeblendeten Seiten), bietet Buttons für erste/vorherige/nächste/letzte Seite\nund lässt den Benutzer die Seitengröße ändern oder per Nummer zu einer Seite springen. Verwenden Sie für eine\n`Table` stattdessen deren eingebaute Prop `pagination`; beide nutzen dasselbe\nSpar-Primitive."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "58e258d054aa": {
+      "source": "Without children, `Pagination` renders exactly this anatomy (or the compact one,\nsee below), so `<Pagination totalItems={240} />` is a complete control.",
+      "translation": "Ohne Kinder rendert `Pagination` genau diesen Aufbau (oder den kompakten,\nsiehe unten), sodass `<Pagination totalItems={240} />` ein vollständiges Steuerelement ist."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## Typ {#type}"
+    },
+    "77f5142cac3b": {
+      "source": "`type=\"outlined\"` (the default) borders every page cell, `type=\"text\"` leaves\nthem bare, and `type=\"grouped\"` draws one box around the control row with a\ndivider between each pair of edge buttons.",
+      "translation": "`type=\"outlined\"` (der Standard) umrandet jede Seitenzelle, `type=\"text\"` lässt\nsie ohne Rahmen, und `type=\"grouped\"` zeichnet einen Rahmen um die Zeile der Steuerelemente mit einer\nTrennlinie zwischen jedem Paar von Rand-Buttons."
+    },
+    "e8c6f55b0f07": {
+      "source": "## Rounded {#rounded}",
+      "translation": "## Abgerundet {#rounded}"
+    },
+    "2e01e1430c44": {
+      "source": "## Compact {#compact}",
+      "translation": "## Kompakt {#compact}"
+    },
+    "cd9ee096ae34": {
+      "source": "`mode=\"compact\"` swaps the page range for a page input between the previous and\nnext buttons. The input applies the typed page on <kbd>Enter</kbd> or when it\nloses focus; the page size stays at the end.",
+      "translation": "`mode=\"compact\"` ersetzt den Seitenbereich durch ein Seiten-Eingabefeld zwischen den Buttons für vorherige\nund nächste Seite. Das Eingabefeld übernimmt die eingegebene Seite bei <kbd>Enter</kbd> oder wenn es\nden Fokus verliert; die Seitengröße bleibt am Ende."
+    },
+    "11c281760391": {
+      "source": "## Composition {#composition}",
+      "translation": "## Komposition {#composition}"
+    },
+    "9a76208a0ea6": {
+      "source": "Compose the parts to drop or reorder pieces: here only the item report, the\nprevious/next buttons and the page range. `Pagination.Info`,\n`Pagination.Controls` and `Pagination.Actions` render their default children\nwhen left empty.",
+      "translation": "Setzen Sie die Teile zusammen, um Elemente wegzulassen oder umzuordnen: hier nur die Angabe der Einträge, die\nButtons für vorherige/nächste Seite und den Seitenbereich. `Pagination.Info`,\n`Pagination.Controls` und `Pagination.Actions` rendern ihre Standard-Kinder,\nwenn sie leer bleiben."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrolliert {#controlled}"
+    },
+    "ffed12196b72": {
+      "source": "`page` / `onPageChange` and `pageSize` / `onPageSizeChange` are controlled\npairs; `defaultPage` / `defaultPageSize` start an uncontrolled one. Pages are\n1-based. Changing the page size keeps the first visible item on screen, so it\ncan move the page as well: `onPageChange` fires first, then `onPageSizeChange`.",
+      "translation": "`page` / `onPageChange` und `pageSize` / `onPageSizeChange` sind kontrollierte\nPaare; `defaultPage` / `defaultPageSize` starten ein unkontrolliertes. Seiten beginnen\nbei 1. Beim Ändern der Seitengröße bleibt der erste sichtbare Eintrag auf dem Bildschirm, daher\nkann sich auch die Seite ändern: `onPageChange` wird zuerst ausgelöst, dann `onPageSizeChange`."
+    },
+    "e007bbdbdd71": {
+      "source": "## Page range {#page-range}",
+      "translation": "## Seitenbereich {#page-range}"
+    },
+    "b01db4c57139": {
+      "source": "The range always shows the first and last page (`boundaryCount`, default `1`)\nand the current page with `siblingCount` neighbours on each side (default `1`).\nThe number of items stays the same while paging, so the row never changes width.",
+      "translation": "Der Bereich zeigt immer die erste und letzte Seite (`boundaryCount`, Standard `1`)\nsowie die aktuelle Seite mit `siblingCount` Nachbarn auf jeder Seite (Standard `1`).\nDie Anzahl der Elemente bleibt beim Blättern gleich, sodass die Zeile ihre Breite nie ändert."
+    },
+    "915fe8e79c53": {
+      "source": "## Labels {#labels}",
+      "translation": "## Beschriftungen {#labels}"
+    },
+    "83e702dddef7": {
+      "source": "Every visible string and accessible name comes from `labels`, merged per key\nover provider `defaultProps.labels`. Templates use `{page}`, `{pageCount}`,\n`{start}`, `{end}` and `{total}`; an empty value falls back to the English\ndefault.",
+      "translation": "Jeder sichtbare Text und jeder barrierefreie Name stammt aus `labels`, das pro Schlüssel\nmit `defaultProps.labels` des Providers zusammengeführt wird. Vorlagen verwenden `{page}`, `{pageCount}`,\n`{start}`, `{end}` und `{total}`; ein leerer Wert fällt auf den englischen\nStandard zurück."
+    },
+    "b473f3999658": {
+      "source": "## Disabled {#disabled}",
+      "translation": "## Deaktiviert {#disabled}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Barrierefreiheit & Tastatur {#accessibility--keyboard}"
+    },
+    "da8d4094dc8f": {
+      "source": "- The root is a `<nav>` landmark named by `labels.landmark` (`\"Pagination\"`); an\n  explicit `aria-label` wins.\n- Page buttons are named `\"Go to page {page}\"`, and the current one\n  `\"Page {page}, current page\"` with `aria-current=\"page\"`.\n- First/previous/next/last are icon buttons named by `labels`; they are natively\n  disabled when there is nowhere to go.\n- Ellipses are `aria-hidden`: the page buttons on either side already say where\n  the range jumps.\n- The page and item reports are `aria-live=\"polite\"`, so a page change is\n  announced.\n- The page-jump input keeps digits only. <kbd>Enter</kbd>, the submit button or,\n  unless `applyOnBlur={false}`, leaving the field applies the page; a page\n  outside the range is rejected and the field shows the current page again.\n- Below a 600px container the report column hides and the controls centre.",
+      "translation": "- Die Wurzel ist ein `<nav>`-Landmark, benannt durch `labels.landmark` (`\"Pagination\"`); ein\n  explizites `aria-label` hat Vorrang.\n- Seiten-Buttons heißen `\"Go to page {page}\"`, der aktuelle\n  `\"Page {page}, current page\"` mit `aria-current=\"page\"`.\n- Erste/vorherige/nächste/letzte Seite sind Icon-Buttons, benannt durch `labels`; sie sind nativ\n  deaktiviert, wenn es kein Ziel gibt.\n- Auslassungszeichen sind `aria-hidden`: Die Seiten-Buttons zu beiden Seiten geben bereits an, wohin\n  der Bereich springt.\n- Die Angaben zu Seite und Einträgen sind `aria-live=\"polite\"`, sodass ein Seitenwechsel\n  angesagt wird.\n- Das Eingabefeld zum Springen auf eine Seite lässt nur Ziffern zu. <kbd>Enter</kbd>, der Bestätigungs-Button oder,\n  sofern nicht `applyOnBlur={false}`, das Verlassen des Felds übernimmt die Seite; eine Seite\n  außerhalb des Bereichs wird abgelehnt, und das Feld zeigt wieder die aktuelle Seite an.\n- Unterhalb einer Containerbreite von 600px wird die Spalte mit den Angaben ausgeblendet und die Steuerelemente werden zentriert."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

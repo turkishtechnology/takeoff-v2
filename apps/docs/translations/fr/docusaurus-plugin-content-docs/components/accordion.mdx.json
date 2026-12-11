@@ -1,0 +1,81 @@
+{
+  "source": "docs/components/accordion.mdx",
+  "segments": {
+    "21191a043a61": {
+      "source": "Accordion",
+      "translation": "Accordion"
+    },
+    "44bad98a555d": {
+      "source": "Organizes related content into collapsible sections so users can scan a page and reveal details as needed.",
+      "translation": "Organise le contenu connexe en sections repliables pour que les utilisateurs puissent parcourir une page et afficher les détails selon leurs besoins."
+    },
+    "a5c03b24c027": {
+      "source": "# Accordion {#accordion}",
+      "translation": "# Accordion {#accordion}"
+    },
+    "00db751610b9": {
+      "source": "`Accordion` organizes related content into collapsible sections so users can\nscan dense pages and open the details they need. Keep behavior props on the root\nso Spar owns the open/closed state model.",
+      "translation": "`Accordion` organise le contenu connexe en sections repliables pour que les utilisateurs puissent\nparcourir des pages denses et ouvrir les détails dont ils ont besoin. Gardez les props de comportement sur la racine\nafin que Spar gère le modèle d'état ouvert/fermé."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "cb138389c9af": {
+      "source": "## Type {#type}",
+      "translation": "## Type {#type}"
+    },
+    "6d3869d14436": {
+      "source": "`type` sets the visual grouping. `grouped` (default) renders each item as its\nown bordered card; `divided` joins the items into a single list separated by\nrules. The prop is set on the root and cascades to every item via `data-type`.",
+      "translation": "`type` définit le regroupement visuel. `grouped` (par défaut) affiche chaque élément comme\nune carte bordée distincte ; `divided` réunit les éléments en une seule liste séparée par des\nfilets. La prop est définie sur la racine et se propage à chaque élément via `data-type`."
+    },
+    "99660f08cfcd": {
+      "source": "## Multiple Panels {#multiple-panels}",
+      "translation": "## Plusieurs panneaux {#multiple-panels}"
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Contrôlé {#controlled}"
+    },
+    "61e29b6a588c": {
+      "source": "## Custom Indicator {#custom-indicator}",
+      "translation": "## Indicateur personnalisé {#custom-indicator}"
+    },
+    "76115549b469": {
+      "source": "## Disabled Item {#disabled-item}",
+      "translation": "## Élément désactivé {#disabled-item}"
+    },
+    "a42b869de82f": {
+      "source": "## Without Indicator {#without-indicator}",
+      "translation": "## Sans indicateur {#without-indicator}"
+    },
+    "3687b1c26602": {
+      "source": "## Force-Mounted Content {#force-mounted-content}",
+      "translation": "## Contenu à montage forcé {#force-mounted-content}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Accessibilité et clavier {#accessibility--keyboard}"
+    },
+    "13a9757345bb": {
+      "source": "- Each `Accordion.Trigger` renders a native `<button>` and exposes\n  `aria-expanded` plus `aria-controls` pointing at its panel.\n- Each `Accordion.Content` is a `role=\"region\"` labelled by the matching trigger\n  via `aria-labelledby`.\n- `Accordion.Header` renders an `h1`–`h6` heading; pick the level that fits the\n  surrounding document outline.\n- Stable trigger / panel ids (`${id}-trigger` / `${id}-content`) derive from the\n  `id` set on `Accordion.Item`; override there if you need deterministic markup.\n  The item element itself does not receive that `id`.",
+      "translation": "- Chaque `Accordion.Trigger` rend un `<button>` natif et expose `aria-expanded` ainsi que `aria-controls`, qui pointe vers son panneau.\n- Chaque `Accordion.Content` est une `role=\"region\"` libellée par le déclencheur correspondant via `aria-labelledby`.\n- `Accordion.Header` rend un titre `h1`–`h6` ; choisissez le niveau adapté à la structure du document environnant.\n- Les id stables du déclencheur et du panneau (`${id}-trigger` / `${id}-content`) dérivent de l'`id` défini sur `Accordion.Item` ; remplacez-le à cet endroit si vous avez besoin d'un balisage déterministe. L'élément lui-même ne reçoit pas cet `id`."
+    },
+    "819c1b483c6f": {
+      "source": "| Key                                 | Behavior                                                                |\n| ----------------------------------- | ----------------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Toggle the focused trigger.                                             |\n| <kbd>↓</kbd> / <kbd>↑</kbd>         | Move focus to the next / previous trigger (vertical orientation).       |\n| <kbd>→</kbd> / <kbd>←</kbd>         | Move focus to the next / previous trigger (`orientation=\"horizontal\"`). |\n| <kbd>Home</kbd> / <kbd>End</kbd>    | Move focus to the first / last trigger.                                 |",
+      "translation": "| Touche | Comportement |\n| ----------------------------------- | ----------------------------------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Ouvre ou ferme le déclencheur ayant le focus. |\n| <kbd>↓</kbd> / <kbd>↑</kbd> | Déplace le focus vers le déclencheur suivant / précédent (orientation verticale). |\n| <kbd>→</kbd> / <kbd>←</kbd> | Déplace le focus vers le déclencheur suivant / précédent (`orientation=\"horizontal\"`). |\n| <kbd>Home</kbd> / <kbd>End</kbd> | Déplace le focus vers le premier / dernier déclencheur. |"
+    },
+    "80a3dc8cbbb3": {
+      "source": "Disabled items skip both pointer and keyboard activation and surface\n`data-disabled` on the item root for theme recipes.",
+      "translation": "Les éléments désactivés ignorent l'activation au pointeur comme au clavier et exposent\n`data-disabled` sur la racine de l'élément pour les recettes de thème."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

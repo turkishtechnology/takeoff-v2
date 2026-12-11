@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/mega-menu.mdx",
+  "segments": {
+    "16ff321bd4e8": {
+      "source": "MegaMenu",
+      "translation": "MegaMenu"
+    },
+    "b9cdc62f00ce": {
+      "source": "Site navigation whose top-level items open large panels of grouped links, categories, images and promo cards — on hover or click, inside a Header or on its own.",
+      "translation": "Navigation de site dont les éléments de premier niveau ouvrent de grands panneaux de liens groupés, de catégories, d'images et de cartes promotionnelles, au survol ou au clic, dans un Header ou de manière autonome."
+    },
+    "41ad4748a3ee": {
+      "source": "`MegaMenu` is site navigation whose top-level items open large panels: grouped\nlinks with icons and descriptions, a category list on the side, images and promo\ncards. Behavior — which panel is open, hover intent, the arrow keys, Escape and\nclosing on an outside press — comes from the headless Spar `MegaMenu` primitive\n(the WAI-ARIA disclosure navigation pattern); the look follows the Takeoff\ndesign.",
+      "translation": "`MegaMenu` est une navigation de site dont les éléments de premier niveau ouvrent de grands panneaux : des liens\ngroupés avec icônes et descriptions, une liste de catégories sur le côté, des images et des cartes\npromotionnelles. Le comportement (quel panneau est ouvert, l'intention de survol, les touches fléchées, Escape et\nla fermeture lors d'un appui à l'extérieur) provient de la primitive headless `MegaMenu` de Spar\n(le modèle WAI-ARIA de navigation par divulgation) ; l'apparence suit le design de\nTakeoff."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "586f60500b86": {
+      "source": "Every panel region is optional: a simple panel is `MegaMenu.Body` with a\n`MegaMenu.Grid` of links. A top-level item with no panel is a `MegaMenu.Link`.",
+      "translation": "Chaque région du panneau est facultative : un panneau simple est un `MegaMenu.Body` avec une\n`MegaMenu.Grid` de liens. Un élément de premier niveau sans panneau est un `MegaMenu.Link`."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "82c28da510d4": {
+      "source": "Placed in `Header.Nav`, the menu takes the header's link look, its panels span\nthe header bar, and the header closes its collapsed menu when a panel link is\npressed. Hover a trigger to open its panel; hover a category to switch it.",
+      "translation": "Placé dans `Header.Nav`, le menu adopte l'apparence des liens de l'en-tête, ses panneaux couvrent\nla barre de l'en-tête, et l'en-tête ferme son menu replié lorsqu'un lien d'un panneau est\nactivé. Survolez un déclencheur pour ouvrir son panneau ; survolez une catégorie pour en changer."
+    },
+    "6b021e079bfc": {
+      "source": "## On its own, opening on click {#on-its-own-opening-on-click}",
+      "translation": "## Autonome, avec ouverture au clic {#on-its-own-opening-on-click}"
+    },
+    "532165d881be": {
+      "source": "Outside a header the panel opens under the list. `openOn=\"click\"` opens panels\nonly by click or keyboard. `active` marks the current page link; `disabled`\ngreys a link out.",
+      "translation": "En dehors d'un en-tête, le panneau s'ouvre sous la liste. `openOn=\"click\"` n'ouvre les panneaux\nqu'au clic ou au clavier. `active` signale le lien de la page courante ; `disabled`\ngrise un lien."
+    },
+    "5869f84dcd7a": {
+      "source": "## Media and cards {#media-and-cards}",
+      "translation": "## Médias et cartes {#media-and-cards}"
+    },
+    "78350670a7b9": {
+      "source": "`MegaMenu.Media` holds an image or `MegaMenu.Card`s. `placement` puts it before\n(`start`) or after (`end`) the body, or as a full-width band above (`top`) or\nbelow (`bottom`) it. A card is a link with a background `image` behind a scrim;\n`MegaMenu.Title` and `MegaMenu.Description` inside it turn light.",
+      "translation": "`MegaMenu.Media` contient une image ou des `MegaMenu.Card`. `placement` le place avant\n(`start`) ou après (`end`) le corps, ou sous forme de bande pleine largeur au-dessus (`top`) ou\nen dessous (`bottom`) de celui-ci. Une carte est un lien avec une `image` d'arrière-plan derrière un voile ;\n`MegaMenu.Title` et `MegaMenu.Description` qu'elle contient passent en clair."
+    },
+    "261194e89b20": {
+      "source": "## Sidebar variants {#sidebar-variants}",
+      "translation": "## Variantes de barre latérale {#sidebar-variants}"
+    },
+    "b80959b43866": {
+      "source": "`MegaMenu.Sidebar` and `MegaMenu.GroupTitle` take a `variant`: `basic`,\n`divided`, `light`, `dark` or `primary`. Category tabs in the sidebar select on\nhover as well as on focus and click; the selected one shows a chevron.",
+      "translation": "`MegaMenu.Sidebar` et `MegaMenu.GroupTitle` acceptent un `variant` : `basic`,\n`divided`, `light`, `dark` ou `primary`. Les onglets de catégorie de la barre latérale se sélectionnent au\nsurvol ainsi qu'au focus et au clic ; celui qui est sélectionné affiche un chevron."
+    },
+    "cc197ae77601": {
+      "source": "## Vertical {#vertical}",
+      "translation": "## Vertical {#vertical}"
+    },
+    "a5c90e33976e": {
+      "source": "`orientation=\"vertical\"` stacks the triggers (for a side navigation): the arrow\nkeys move with <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd>, <kbd>ArrowRight</kbd>\nopens a panel, and the panel opens beside the list.",
+      "translation": "`orientation=\"vertical\"` empile les déclencheurs (pour une navigation latérale) : les touches\nfléchées se déplacent avec <kbd>ArrowUp</kbd> / <kbd>ArrowDown</kbd>, <kbd>ArrowRight</kbd>\nouvre un panneau, et le panneau s'ouvre à côté de la liste."
+    },
+    "8fc2d96474d0": {
+      "source": "## Responsive behavior {#responsive-behavior}",
+      "translation": "## Comportement responsive {#responsive-behavior}"
+    },
+    "832d52aac754": {
+      "source": "Below 768px of viewport a panel stacks its regions (sidebar, media band, body)\nand the grid drops to one column. Inside a `Header` narrower than 1248px the\nmenu moves into the header's collapsed navigation panel: the triggers stack and\neach panel opens in place under its trigger, like an accordion. Hover never\nopens a panel on touch screens.",
+      "translation": "En dessous de 768px de largeur de fenêtre, un panneau empile ses régions (barre latérale, bande média, corps)\net la grille passe à une seule colonne. Dans un `Header` de moins de 1248px de large, le\nmenu passe dans le panneau de navigation replié de l'en-tête : les déclencheurs s'empilent et\nchaque panneau s'ouvre sur place sous son déclencheur, comme un accordéon. Le survol n'ouvre\njamais de panneau sur les écrans tactiles."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Accessibilité et clavier {#accessibility--keyboard}"
+    },
+    "6ddbe2feca2c": {
+      "source": "- The menu follows the WAI-ARIA disclosure navigation pattern: each\n  `MegaMenu.Trigger` is a `<button>` with `aria-expanded` and `aria-controls`\n  pointing at its panel, and the panel follows the trigger in the DOM, so\n  <kbd>Tab</kbd> goes from the trigger into the panel.\n- Outside a `Header`, render the root as a landmark with `as=\"nav\"` and an\n  `aria-label`; inside `Header.Nav` the header's `<nav>` is the landmark.\n- `active` on `MegaMenu.Link` sets `aria-current=\"page\"`.\n- Category tabs are a vertical `tablist`, named \"Categories\" by default\n  (`aria-label` on `MegaMenu.TabList`).\n- Icons in triggers, tabs and the link icon tile are hidden from assistive\n  technology; a card's `image` is decorative too, so its text carries the\n  meaning.\n- <kbd>Escape</kbd> closes the open panel and returns focus to its trigger. A\n  surrounding `Header` keeps its own menu open until a second Escape.",
+      "translation": "- Le menu suit le modèle WAI-ARIA de navigation par divulgation : chaque `MegaMenu.Trigger` est un `<button>` doté de `aria-expanded` et de `aria-controls` pointant vers son panneau, et le panneau suit le déclencheur dans le DOM, de sorte que <kbd>Tab</kbd> passe du déclencheur au panneau.\n- En dehors d'un `Header`, rendez la racine comme un point de repère avec `as=\"nav\"` et un `aria-label` ; dans `Header.Nav`, c'est le `<nav>` de l'en-tête qui sert de point de repère.\n- `active` sur `MegaMenu.Link` définit `aria-current=\"page\"`.\n- Les onglets de catégorie forment une `tablist` verticale, nommée « Categories » par défaut (`aria-label` sur `MegaMenu.TabList`).\n- Les icônes des déclencheurs, des onglets et de la vignette d'icône des liens sont masquées pour les technologies d'assistance ; l'`image` d'une carte est elle aussi décorative, c'est donc son texte qui porte le sens.\n- <kbd>Escape</kbd> ferme le panneau ouvert et redonne le focus à son déclencheur. Un `Header` englobant garde son propre menu ouvert jusqu'à un second appui sur Escape."
+    },
+    "2ea691671841": {
+      "source": "| Key                                          | Action                                                                             |\n| -------------------------------------------- | ---------------------------------------------------------------------------------- |\n| `Tab`                                        | Moves through the triggers, then into an open panel                                |\n| `Enter` / `Space`                            | Opens or closes the focused trigger's panel; follows a link                        |\n| `ArrowLeft` / `ArrowRight`                   | Moves between top-level triggers and links (`ArrowUp` / `ArrowDown` when vertical) |\n| `ArrowDown` (`ArrowRight` when vertical)     | Opens the panel and focuses its first link or tab                                  |\n| `Home` / `End`                               | Moves to the first / last top-level trigger or link                                |\n| `ArrowUp` / `ArrowDown` in the category list | Selects the previous / next category                                               |\n| `Escape`                                     | Closes the open panel and focuses its trigger                                      |",
+      "translation": "| Touche | Action |\n| -------------------------------------------- | ---------------------------------------------------------------------------------- |\n| `Tab` | Parcourt les déclencheurs, puis entre dans un panneau ouvert |\n| `Enter` / `Space` | Ouvre ou ferme le panneau du déclencheur ayant le focus ; suit un lien |\n| `ArrowLeft` / `ArrowRight` | Passe d'un déclencheur ou lien de premier niveau à l'autre (`ArrowUp` / `ArrowDown` en vertical) |\n| `ArrowDown` (`ArrowRight` en vertical) | Ouvre le panneau et donne le focus à son premier lien ou onglet |\n| `Home` / `End` | Va au premier / dernier déclencheur ou lien de premier niveau |\n| `ArrowUp` / `ArrowDown` dans la liste des catégories | Sélectionne la catégorie précédente / suivante |\n| `Escape` | Ferme le panneau ouvert et donne le focus à son déclencheur |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

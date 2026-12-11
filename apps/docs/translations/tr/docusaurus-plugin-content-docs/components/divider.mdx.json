@@ -1,0 +1,61 @@
+{
+  "source": "docs/components/divider.mdx",
+  "segments": {
+    "912fc14508ef": {
+      "source": "Divider",
+      "translation": "Divider"
+    },
+    "f554d59da460": {
+      "source": "A separator between content sections. Supports horizontal and vertical orientation, line styles, and an optional aligned label.",
+      "translation": "İçerik bölümleri arasında bir ayırıcı. Yatay ve dikey yönelimi, çizgi stillerini ve isteğe bağlı hizalanmış bir etiketi destekler."
+    },
+    "caa35fea3871": {
+      "source": "# Divider {#divider}",
+      "translation": "# Divider {#divider}"
+    },
+    "5aeaa699dfd3": {
+      "source": "`Divider` separates sections of content or groups of items. It is a standalone\ncomponent (no upstream Spar primitive) that renders a semantic\n`role=\"separator\"` by default and draws its line entirely in CSS, so optional\nlabel content can sit anywhere along the line.",
+      "translation": "`Divider`, içerik bölümlerini veya öğe gruplarını birbirinden ayırır. Bağımsız bir\nkomponenttir (üst katmanda bir Spar primitive'i yoktur); varsayılan olarak semantik bir\n`role=\"separator\"` oluşturur ve çizgisini tamamen CSS ile çizer, böylece isteğe bağlı\netiket içeriği çizgi boyunca herhangi bir yere yerleşebilir."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Yönelim {#orientation}"
+    },
+    "bd175607248d": {
+      "source": "Vertical dividers stretch to the height of their flex container.",
+      "translation": "Dikey ayırıcılar, flex kapsayıcılarının yüksekliği boyunca uzanır."
+    },
+    "ff01baf861b3": {
+      "source": "## Appearances {#appearances}",
+      "translation": "## Görünümler {#appearances}"
+    },
+    "8fa8f507a94d": {
+      "source": "## Customization {#customization}",
+      "translation": "## Özelleştirme {#customization}"
+    },
+    "704ff16a433b": {
+      "source": "- **Line color** — the line follows `currentColor`; set `color` on the root via\n  `style` or your own CSS. Dashed and dotted lines pick the color up too.\n- **Spacing** — outer margins default to `16px` (`margin-block` for horizontal,\n  `margin-inline` for vertical). Override them with inline `style` (e.g.\n  `marginBlock`), which always wins over the recipe.\n- **Label** — target the label slot with `classNames={{ label: … }}` for extra\n  classes or `slotProps={{ label: { style: … } }}` for inline styles. The gap\n  between the line and the label is the label's `paddingInline` (`paddingBlock`\n  on vertical dividers), `8px` by default.",
+      "translation": "- **Çizgi rengi** — çizgi `currentColor` değerini izler; kök öğede `color` değerini\n  `style` veya kendi CSS'iniz aracılığıyla ayarlayın. Kesikli ve noktalı çizgiler de bu rengi alır.\n- **Boşluk** — dış kenar boşlukları varsayılan olarak `16px` değerindedir (yatayda `margin-block`,\n  dikeyde `margin-inline`). Bunları her zaman tarifin (recipe) önüne geçen satır içi `style`\n  ile (örn. `marginBlock`) geçersiz kılın.\n- **Etiket** — ek sınıflar için etiket yuvasını `classNames={{ label: … }}` ile, satır içi\n  stiller için `slotProps={{ label: { style: … } }}` ile hedefleyin. Çizgi ile etiket\n  arasındaki boşluk, etiketin `paddingInline` değeridir (dikey ayırıcılarda `paddingBlock`),\n  varsayılan olarak `8px`."
+    },
+    "6bcbf60c7c8e": {
+      "source": "## Align {#align}",
+      "translation": "## Hizalama {#align}"
+    },
+    "a09234204d08": {
+      "source": "Use `align` to position the label along the line: `start`, `center` (the\ndefault), or `end`.",
+      "translation": "Etiketi çizgi boyunca konumlandırmak için `align` kullanın: `start`, `center` (varsayılan)\nveya `end`."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

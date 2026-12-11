@@ -1,0 +1,73 @@
+{
+  "source": "docs/components/globe-spinner.mdx",
+  "segments": {
+    "df2a963edeb7": {
+      "source": "GlobeSpinner",
+      "translation": "GlobeSpinner"
+    },
+    "f8e183a6fecb": {
+      "source": "A branded circular loader. An accent arc orbits a rotating globe, a plane leads it and a short line of text rides inside the arc.",
+      "translation": "Ein gebrandeter kreisförmiger Ladeindikator. Ein Akzentbogen umkreist einen sich drehenden Globus, ein Flugzeug fliegt voran und eine kurze Textzeile läuft innerhalb des Bogens mit."
+    },
+    "8ef10a8fd572": {
+      "source": "# GlobeSpinner {#globespinner}",
+      "translation": "# GlobeSpinner {#globespinner}"
+    },
+    "9c7457f04f10": {
+      "source": "A branded circular loader for full-page or panel loading states. The accent arc,\nthe plane and the label orbit a globe that turns on its own axis.",
+      "translation": "Ein gebrandeter kreisförmiger Ladeindikator für Ladezustände ganzer Seiten oder Panels. Der Akzentbogen,\ndas Flugzeug und die Beschriftung umkreisen einen Globus, der sich um seine eigene Achse dreht."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "d209e64af049": {
+      "source": "## Label {#label}",
+      "translation": "## Beschriftung {#label}"
+    },
+    "7196ac4d3ff9": {
+      "source": "`GlobeSpinner.Label` is stretched along the arc, so short and long texts both\nfill it evenly. Keep it to about 20 characters; it is rendered in upper case.\nThe label is decorative — the status is named by `aria-label` (default\n`Loading`) or `aria-labelledby`.",
+      "translation": "`GlobeSpinner.Label` wird entlang des Bogens gestreckt, sodass kurze und lange Texte ihn\ngleichmäßig füllen. Beschränken Sie sie auf etwa 20 Zeichen; sie wird in Großbuchstaben dargestellt.\nDie Beschriftung ist dekorativ – der Status wird über `aria-label` (Standard\n`Loading`) oder `aria-labelledby` benannt."
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varianten {#variants}"
+    },
+    "f0334687db85": {
+      "source": "`variant` sets the arc color from the Takeoff palette.",
+      "translation": "`variant` legt die Farbe des Bogens aus der Takeoff-Palette fest."
+    },
+    "2abc48b363af": {
+      "source": "## Custom color {#custom-color}",
+      "translation": "## Eigene Farbe {#custom-color}"
+    },
+    "d21e6539c1e8": {
+      "source": "For a color outside the palette, set `--tk-globe-spinner-accent` on the root.\n`--tk-globe-spinner-track`, `--tk-globe-spinner-ocean`,\n`--tk-globe-spinner-land`, `--tk-globe-spinner-plane` and\n`--tk-globe-spinner-label-color` work the same way.",
+      "translation": "Für eine Farbe außerhalb der Palette setzen Sie `--tk-globe-spinner-accent` am Root.\n`--tk-globe-spinner-track`, `--tk-globe-spinner-ocean`,\n`--tk-globe-spinner-land`, `--tk-globe-spinner-plane` und\n`--tk-globe-spinner-label-color` funktionieren auf die gleiche Weise."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "dc53fbd0306a": {
+      "source": "The label is not legible below `base` (128px). Use `Spinner` for inline loading.",
+      "translation": "Unterhalb von `base` (128px) ist die Beschriftung nicht lesbar. Verwenden Sie `Spinner` für Ladeanzeigen im Fließtext."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "dcaa87b474ef": {
+      "source": "`GlobeSpinner` renders a polite `status` named `Loading` by default, like\n`Spinner`. The whole SVG — label included — is hidden from assistive technology.\nUnder `prefers-reduced-motion: reduce` the motion slows down rather than\nstopping, so the loader does not look frozen.",
+      "translation": "`GlobeSpinner` rendert standardmäßig einen höflichen (polite) `status` mit dem Namen `Loading`, wie\n`Spinner`. Das gesamte SVG – einschließlich der Beschriftung – ist vor assistiven Technologien verborgen.\nBei `prefers-reduced-motion: reduce` verlangsamt sich die Animation, statt anzuhalten,\nsodass der Ladeindikator nicht eingefroren wirkt."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "source": "docs/installation.mdx",
+  "segments": {
+    "c81b79df3c64": {
+      "source": "Installation",
+      "translation": "Installation"
+    },
+    "c72537ea5af1": {
+      "source": "Install the packages, import the token stylesheet, wrap the provider.",
+      "translation": "Installieren Sie die Pakete, importieren Sie das Token-Stylesheet und umschließen Sie die App mit dem Provider."
+    },
+    "8e7ffd34f883": {
+      "source": "# Installation {#installation}",
+      "translation": "# Installation {#installation}"
+    },
+    "cdc5542c2c92": {
+      "source": "Three steps. No config file. No build tool wiring beyond a CSS import.",
+      "translation": "Drei Schritte. Keine Konfigurationsdatei. Keine Anbindung an das Build-Tool außer einem CSS-Import."
+    },
+    "66a872125dc9": {
+      "source": "## 1. Install the packages {#1-install-the-packages}",
+      "translation": "## 1. Pakete installieren {#1-install-the-packages}"
+    },
+    "a8bf11dc4d73": {
+      "source": "`@takeoff-design/tokens` is a **peer dependency** of `@takeoff-ui/react-spar`,\nso you install both side by side. This keeps a single tokens copy in your tree\nand lets you upgrade tokens independently of the React wrapper.",
+      "translation": "`@takeoff-design/tokens` ist eine **Peer-Abhängigkeit** von `@takeoff-ui/react-spar`,\ndaher installieren Sie beide nebeneinander. So bleibt nur eine Kopie der Tokens in Ihrem Baum,\nund Sie können die Tokens unabhängig vom React-Wrapper aktualisieren."
+    },
+    "0ed6666f8d21": {
+      "source": "`@turkish-technology/spar` is still a regular dependency of\n`@takeoff-ui/react-spar` and is installed automatically. Add it to your own\n`package.json` only if your app imports from it directly (for example, when\nusing Spar primitives that `react-spar` does not re-export).",
+      "translation": "`@turkish-technology/spar` ist weiterhin eine reguläre Abhängigkeit von\n`@takeoff-ui/react-spar` und wird automatisch installiert. Fügen Sie es nur dann Ihrer eigenen\n`package.json` hinzu, wenn Ihre App direkt daraus importiert (zum Beispiel bei\nVerwendung von Spar-Primitives, die `react-spar` nicht erneut exportiert)."
+    },
+    "993b9ccff9c1": {
+      "source": "**React version:** `@takeoff-ui/react-spar` targets React 19 only. If your app\nis on React 18, you'll get a runtime error; pin React 19 before installing.",
+      "translation": "**React-Version:** `@takeoff-ui/react-spar` unterstützt ausschließlich React 19. Läuft Ihre App\nnoch mit React 18, erhalten Sie einen Laufzeitfehler; legen Sie vor der Installation React 19 fest."
+    },
+    "be23dffa3c59": {
+      "source": "## 2. Import the token stylesheet {#2-import-the-token-stylesheet}",
+      "translation": "## 2. Token-Stylesheet importieren {#2-import-the-token-stylesheet}"
+    },
+    "8c30119b3426": {
+      "source": "Add this once to your app entry — `main.tsx`, `app/layout.tsx`, wherever your\nglobal CSS lives.",
+      "translation": "Fügen Sie dies einmal im Einstiegspunkt Ihrer App hinzu – `main.tsx`, `app/layout.tsx`, wo auch immer Ihr\nglobales CSS liegt."
+    },
+    "f909d0c8d333": {
+      "source": "The tokens file is ~20KB gzipped and provides every CSS custom property the\ncomponents read (`--primary-base`, `--radius-m-base`, `--effect-1-default-base`,\nand so on).",
+      "translation": "Die Token-Datei ist gzip-komprimiert ca. 20KB groß und stellt jede CSS Custom Property bereit, die die\nKomponenten auslesen (`--primary-base`, `--radius-m-base`, `--effect-1-default-base`\nusw.)."
+    },
+    "b3273096ad64": {
+      "source": "## 3. Wrap your tree in the provider {#3-wrap-your-tree-in-the-provider}",
+      "translation": "## 3. Den Baum mit dem Provider umschließen {#3-wrap-your-tree-in-the-provider}"
+    },
+    "deb7099d1c47": {
+      "source": "The provider renders no DOM element. It writes `data-theme` and the optional\n`lang` value to `document.documentElement`, then distributes theme-level\ncomponent defaults through React context.",
+      "translation": "Der Provider rendert kein DOM-Element. Er schreibt `data-theme` und den optionalen\nWert `lang` in `document.documentElement` und verteilt dann Komponenten-Standardwerte auf Theme-Ebene\nüber den React-Kontext."
+    },
+    "c5dd75677088": {
+      "source": "## That's it {#thats-it}",
+      "translation": "## Das war’s {#thats-it}"
+    },
+    "b115124568eb": {
+      "source": "Import any component and it just works:",
+      "translation": "Importieren Sie eine beliebige Komponente, und sie funktioniert einfach:"
+    },
+    "874cb64897ba": {
+      "source": "No Tailwind preset, no Sass config, no Webpack loader. Tokens are plain CSS;\ncomponents are plain React.",
+      "translation": "Kein Tailwind-Preset, keine Sass-Konfiguration, kein Webpack-Loader. Tokens sind reines CSS;\nKomponenten sind reines React."
+    },
+    "d8a6abf321e8": {
+      "source": "## Framework-specific notes {#framework-specific-notes}",
+      "translation": "## Hinweise zu einzelnen Frameworks {#framework-specific-notes}"
+    },
+    "709e25a489a6": {
+      "source": "- **Next.js App Router** — put `TakeoffSparProvider` in your root\n  `app/layout.tsx`. The token CSS can import from `app/globals.css`.\n- **Vite** — import the token CSS anywhere in your entry; Vite handles CSS\n  ordering.\n- **Remix** — wrap `root.tsx`'s `<App />` in `TakeoffSparProvider`; link the\n  token CSS via `links()`.",
+      "translation": "- **Next.js App Router** – platzieren Sie `TakeoffSparProvider` in Ihrem\n  Root-`app/layout.tsx`. Das Token-CSS kann aus `app/globals.css` importiert werden.\n- **Vite** – importieren Sie das Token-CSS an beliebiger Stelle in Ihrem Einstiegspunkt; Vite kümmert sich um die\n  Reihenfolge des CSS.\n- **Remix** – umschließen Sie `<App />` in `root.tsx` mit `TakeoffSparProvider`; binden Sie das\n  Token-CSS über `links()` ein."
+    },
+    "789dc7f85b83": {
+      "source": "Visual customization is handled entirely through the Takeoff design tokens\nimported above — override CSS custom properties at the app root to rebrand.",
+      "translation": "Die visuelle Anpassung erfolgt vollständig über die oben importierten Takeoff-Design-Tokens\n– überschreiben Sie CSS Custom Properties an der Wurzel der App, um das Branding zu ändern."
+    },
+    "e720fc435950": {
+      "source": "## One more step, if you use an AI assistant {#one-more-step-if-you-use-an-ai-assistant}",
+      "translation": "## Ein weiterer Schritt, wenn Sie einen KI-Assistenten verwenden {#one-more-step-if-you-use-an-ai-assistant}"
+    },
+    "0e69feba185f": {
+      "source": "Copilot, Cursor, and Claude do not know this library's component contracts by\ndefault. Add the generated guidance to the location used by your tool. For\nCursor or Claude, copy it to the consumer repository root:",
+      "translation": "Copilot, Cursor und Claude kennen die Komponentenverträge dieser Bibliothek standardmäßig\nnicht. Fügen Sie die generierten Anleitungen an dem Ort hinzu, den Ihr Tool verwendet. Kopieren Sie sie für\nCursor oder Claude in das Stammverzeichnis des verwendenden Repositorys:"
+    },
+    "6b9433d93f97": {
+      "source": "For GitHub Copilot, use `.github/copilot-instructions.md` instead:",
+      "translation": "Verwenden Sie für GitHub Copilot stattdessen `.github/copilot-instructions.md`:"
+    },
+    "1c8c79290078": {
+      "source": "If either destination already exists, merge the generated sections instead of\noverwriting the project's existing instructions.",
+      "translation": "Wenn eines der Ziele bereits existiert, führen Sie die generierten Abschnitte zusammen, statt\ndie vorhandenen Anweisungen des Projekts zu überschreiben."
+    },
+    "bc501bd3857b": {
+      "source": "See [Using AI assistants](./ai-assistants) for tool-specific paths and how to\ngive an assistant the full component API.",
+      "translation": "Unter [KI-Assistenten verwenden](./ai-assistants) finden Sie toolspezifische Pfade und erfahren, wie Sie\neinem Assistenten die vollständige Komponenten-API zur Verfügung stellen."
+    },
+    "445c2cb31367": {
+      "source": "Continue with [Theming & tokens](./foundations/theming) for color mode, branded\ntheme bundles, and shared component defaults.",
+      "translation": "Fahren Sie mit [Theming & Tokens](./foundations/theming) fort, um mehr über Farbmodus, gebrandete\nTheme-Bundles und gemeinsame Komponenten-Standardwerte zu erfahren."
+    }
+  }
+}

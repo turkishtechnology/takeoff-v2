@@ -1,0 +1,433 @@
+{
+  "source": "headless/Components/Select.mdx",
+  "segments": {
+    "8598222918d3": {
+      "source": "Select",
+      "translation": "Select"
+    },
+    "e336dcf379cb": {
+      "source": "Fully accessible, headless select component for single-value selection with complete keyboard navigation and ARIA listbox support.",
+      "translation": "Tam klavye gezinmesi ve ARIA listbox desteğiyle tek değer seçimi için tamamen erişilebilir, headless bir select komponenti."
+    },
+    "0ce38e94efb7": {
+      "source": "# Select {#select}",
+      "translation": "# Select {#select}"
+    },
+    "8e34856b9845": {
+      "source": "A headless, fully accessible dropdown component that allows users to choose a\nsingle value from a list of options with complete WAI-ARIA Listbox pattern\nimplementation.",
+      "translation": "Kullanıcıların bir seçenek listesinden tek bir değer seçmesine olanak tanıyan, WAI-ARIA\nListbox desenini eksiksiz uygulayan headless ve tamamen erişilebilir bir açılır menü\nkomponenti."
+    },
+    "c46e1365d03c": {
+      "source": "`Select` does not include dedicated trigger-icon or selected-indicator\nprimitives. Add any chevron, caret, or selected marker directly inside\n`Select.Trigger` and `Select.Item` so the visual layer stays fully\napplication-owned.",
+      "translation": "`Select`, ayrı bir tetikleyici ikonu veya seçili öğe göstergesi primitive'i içermez. Görsel\nkatmanın tamamen uygulamaya ait kalması için herhangi bir köşeli ok, şapka ok veya seçim\nişaretini doğrudan `Select.Trigger` ve `Select.Item` içine ekleyin."
+    },
+    "485ae3077cc5": {
+      "source": "Pair it with the [Field](./Field.mdx) primitive to get label, description, and\nerror-message wiring with coordinated ARIA IDs — `Select` reads the enclosing\n`Field`'s `invalid`, `disabled`, `required`, and `readOnly` state automatically.",
+      "translation": "Koordineli ARIA ID'leriyle etiket, açıklama ve hata mesajı bağlantılarını elde etmek için\nonu [Field](./Field.mdx) primitive'iyle birlikte kullanın — `Select`, çevreleyen `Field`'ın\n`invalid`, `disabled`, `required` ve `readOnly` durumunu otomatik olarak okur."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "2756d2987a3d": {
+      "source": "The live demo shows the recommended pattern: a `Field` wrapper supplying label,\nhelper text, and error message wiring around the `Select` primitive — with a\ncustom chevron in the trigger and a checkmark inside each item to illustrate how\nvisual indicators are composed manually.",
+      "translation": "Canlı demo önerilen deseni gösterir: `Select` primitive'inin etrafında etiket, yardımcı metin\nve hata mesajı bağlantılarını sağlayan bir `Field` sarmalayıcısı — görsel göstergelerin elle\nnasıl birleştirildiğini göstermek için tetikleyicide özel bir köşeli ok ve her öğenin içinde\nbir onay işareti."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "e60c33faff34": {
+      "source": "- ✅ Single-value selection (`value: string`)\n- ✅ Controlled and uncontrolled usage (`value/defaultValue`,\n  `open/defaultOpen`)\n- ✅ Reads validation, disabled, required, and read-only state from a parent\n  `Field` automatically (direct props still override)\n- ✅ Built-in typeahead search (default 700ms buffer)\n- ✅ Positioning with `useFloating` (offset, flip, shift, hide)\n- ✅ Form integration (generates a hidden input when `name` is provided)\n- ✅ Portal-based content rendering (`container` or `document.body`)\n- ✅ Grouping lists with groups, labels, and separators\n- ✅ Optional scrollable `Select.Viewport` that keeps the highlighted option in\n  view\n- ✅ Optional `Select.Search` filter field (APG combobox with an\n  `aria-activedescendant` listbox); you filter the items\n- ✅ Disabling at the Root or Item level\n- ✅ Compound structure built around Root/Trigger/Content/Item",
+      "translation": "- ✅ Tek değer seçimi (`value: string`)\n- ✅ Kontrollü ve kontrolsüz kullanım (`value/defaultValue`,\n  `open/defaultOpen`)\n- ✅ Doğrulama, devre dışı, zorunlu ve salt okunur durumunu üstteki bir `Field`'dan otomatik\n  olarak okur (doğrudan prop'lar yine de geçersiz kılar)\n- ✅ Yerleşik typeahead araması (varsayılan 700ms tampon)\n- ✅ `useFloating` ile konumlandırma (offset, flip, shift, hide)\n- ✅ Form entegrasyonu (`name` verildiğinde gizli bir input oluşturur)\n- ✅ Portal tabanlı içerik oluşturma (`container` veya `document.body`)\n- ✅ Gruplar, etiketler ve ayırıcılarla liste gruplama\n- ✅ Vurgulanan seçeneği görünür tutan isteğe bağlı, kaydırılabilir `Select.Viewport`\n- ✅ İsteğe bağlı `Select.Search` filtre alanı (`aria-activedescendant` listbox'lı APG\n  combobox); öğeleri siz filtrelersiniz\n- ✅ Root veya Item düzeyinde devre dışı bırakma\n- ✅ Root/Trigger/Content/Item etrafında kurulan birleşik yapı"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "8be525183351": {
+      "source": "`Select` and `Select.Root` refer to the same component — the difference is only\nnotation style. Label, description, and error message are owned by the\n[`Field`](./Field.mdx) primitive when you need them:",
+      "translation": "`Select` ve `Select.Root` aynı komponenti ifade eder — fark yalnızca gösterim biçimindedir.\nİhtiyaç duyduğunuzda etiket, açıklama ve hata mesajı [`Field`](./Field.mdx) primitive'ine\naittir:"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "4869ca6e784b": {
+      "source": "`Select` is built as a compound component:",
+      "translation": "`Select` birleşik bir komponent olarak oluşturulmuştur:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Yapı {#structure}"
+    },
+    "a4744b8b3244": {
+      "source": "> `Select.Viewport` is optional — omit it for short lists. Wrap the items in a\n> viewport when the list can grow long enough to need a bounded, scrollable\n> area. Keep the `Select.Arrow` outside the viewport so it stays pinned while\n> the options scroll.",
+      "translation": "> `Select.Viewport` isteğe bağlıdır — kısa listelerde onu atlayın. Liste sınırlı ve\n> kaydırılabilir bir alan gerektirecek kadar uzayabiliyorsa öğeleri bir viewport ile sarın.\n> Seçenekler kayarken sabit kalması için `Select.Arrow`'u viewport'un dışında tutun."
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Veri Akışı:**"
+    },
+    "33a7cc0be381": {
+      "source": "- `Select.Root` manages open/closed state and the selected value, and provides\n  context.\n- `Select.Trigger` toggles the Root state, displays the selected item's `label`\n  or the `placeholder`, and sets the focus strategy for Content on arrow-key\n  input.\n- `Select.Content` renders into a portal when open and manages highlight state\n  and keyboard navigation.\n- `Select.Viewport` is an optional scrollable wrapper around the options; it\n  only bounds the height and provides the scroll region. Keeping the highlighted\n  item in view during keyboard navigation and typeahead is handled by\n  `Select.Item`, which scrolls itself into the nearest scrollable region (the\n  viewport when present), so it works with or without a viewport.\n- `Select.Item` updates the selection and changes the Root value through click\n  or keyboard interaction. The `label` prop registers the text used for\n  typeahead and for display in the Trigger.\n- `Select.Group` + `Select.Label` establish the semantic group structure.\n- `Select.Separator` is a purely visual divider. It renders\n  `role=\"presentation\"` + `aria-hidden=\"true\"` by default, because a `listbox`\n  may only own `option`/`group` children (`aria-required-children`); pass\n  `role='separator'` to expose it when the divider carries meaning.\n- `Select.Arrow` is an optional arrow positioned relative to the Content\n  placement.",
+      "translation": "- `Select.Root` açık/kapalı durumunu ve seçili değeri yönetir ve context sağlar.\n- `Select.Trigger` Root durumunu değiştirir, seçili öğenin `label` değerini veya\n  `placeholder`'ı gösterir ve ok tuşu girişinde Content için odak stratejisini ayarlar.\n- `Select.Content` açıkken bir portala oluşturulur; vurgu durumunu ve klavye gezinmesini\n  yönetir.\n- `Select.Viewport`, seçeneklerin etrafındaki isteğe bağlı, kaydırılabilir bir\n  sarmalayıcıdır; yalnızca yüksekliği sınırlar ve kaydırma bölgesini sağlar. Klavye\n  gezinmesi ve typeahead sırasında vurgulanan öğeyi görünür tutmak, kendisini en yakın\n  kaydırılabilir bölgeye (varsa viewport'a) kaydıran `Select.Item` tarafından yapılır;\n  bu nedenle viewport olsa da olmasa da çalışır.\n- `Select.Item`, tıklama veya klavye etkileşimiyle seçimi günceller ve Root değerini\n  değiştirir. `label` prop'u, typeahead ve Trigger'da görüntüleme için kullanılan metni\n  kaydeder.\n- `Select.Group` + `Select.Label` semantik grup yapısını oluşturur.\n- `Select.Separator` tamamen görsel bir ayırıcıdır. Varsayılan olarak\n  `role=\"presentation\"` + `aria-hidden=\"true\"` oluşturur, çünkü bir `listbox` yalnızca\n  `option`/`group` çocuklarına sahip olabilir (`aria-required-children`); ayırıcı bir anlam\n  taşıyorsa onu sunmak için `role='separator'` geçirin.\n- `Select.Arrow`, Content yerleşimine göre konumlandırılan isteğe bağlı bir oktur."
+    },
+    "b638b3ac82a5": {
+      "source": "**Alternative: Tree-shakeable named imports**",
+      "translation": "**Alternatif: Tree-shake edilebilir adlandırılmış içe aktarmalar**"
+    },
+    "85a9c55f9367": {
+      "source": "### Custom Visual Composition {#custom-visual-composition}",
+      "translation": "### Özel Görsel Kompozisyon {#custom-visual-composition}"
+    },
+    "51399e841016": {
+      "source": "`Select` does not include a separate icon/indicator primitive. The trigger arrow\nor selected marker is added as a normal React element inside the existing parts.",
+      "translation": "`Select` ayrı bir ikon/gösterge primitive'i içermez. Tetikleyici oku veya seçim işareti,\nmevcut parçaların içine normal bir React öğesi olarak eklenir."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "91ecde0b5508": {
+      "source": "### Basic Controlled Select {#basic-controlled-select}",
+      "translation": "### Temel Kontrollü Select {#basic-controlled-select}"
+    },
+    "2cd96b5d179f": {
+      "source": "Basic example where the open state and selected value are controlled by the\nparent component:",
+      "translation": "Açık durumun ve seçili değerin üst komponent tarafından kontrol edildiği temel örnek:"
+    },
+    "f80b0950b2f3": {
+      "source": "### Grouped Items with Labels {#grouped-items-with-labels}",
+      "translation": "### Etiketli Gruplanmış Öğeler {#grouped-items-with-labels}"
+    },
+    "f1e04aed46fa": {
+      "source": "You can section options with `Group` + `Label` + `Separator`:",
+      "translation": "Seçenekleri `Group` + `Label` + `Separator` ile bölümlere ayırabilirsiniz:"
+    },
+    "9e5def0d8aa7": {
+      "source": "### Scrollable Select {#scrollable-select}",
+      "translation": "### Kaydırılabilir Select {#scrollable-select}"
+    },
+    "5382fa16c447": {
+      "source": "Wrap the options in `Select.Viewport` to keep a long list within a bounded,\nscrollable area. The Viewport is headless — set a `max-height` and `overflow`\nvia CSS to enable scrolling. Keyboard navigation and typeahead automatically\nkeep the highlighted option in view. Keep `Select.Arrow` outside the viewport so\nit stays pinned while the options scroll.",
+      "translation": "Uzun bir listeyi sınırlı ve kaydırılabilir bir alanda tutmak için seçenekleri\n`Select.Viewport` ile sarın. Viewport headless'tır — kaydırmayı etkinleştirmek için CSS ile\nbir `max-height` ve `overflow` ayarlayın. Klavye gezinmesi ve typeahead vurgulanan seçeneği\notomatik olarak görünür tutar. Seçenekler kayarken sabit kalması için `Select.Arrow`'u\nviewport'un dışında tutun."
+    },
+    "af3f62c70fe9": {
+      "source": "### Searchable Select {#searchable-select}",
+      "translation": "### Aranabilir Select {#searchable-select}"
+    },
+    "ab1ec20fd1e9": {
+      "source": "`Select.Search` adds a filter field above the options. It takes focus when the\nlist opens; characters, <kbd>Space</kbd>, <kbd>Home</kbd> and <kbd>End</kbd>\nedit the query, while arrows, <kbd>PageUp</kbd> / <kbd>PageDown</kbd>,\n<kbd>Enter</kbd> and <kbd>Esc</kbd> still drive the list. The search does not\nfilter — render only the `Select.Item`s that match its `value`. When the\nhighlighted option is filtered out, the highlight moves to the first one left;\nthe query resets to `''` while the list is closed.",
+      "translation": "`Select.Search`, seçeneklerin üstüne bir filtre alanı ekler. Liste açıldığında odağı alır; karakterler, <kbd>Space</kbd>, <kbd>Home</kbd> ve <kbd>End</kbd> sorguyu düzenlerken oklar, <kbd>PageUp</kbd> / <kbd>PageDown</kbd>, <kbd>Enter</kbd> ve <kbd>Esc</kbd> listeyi yönetmeye devam eder. Arama kendisi filtrelemez; yalnızca `value` değeriyle eşleşen `Select.Item`'ları render edin. Vurgulanan seçenek filtrelenip kaybolursa vurgu kalan ilk seçeneğe geçer; liste kapalıyken sorgu `''` değerine sıfırlanır."
+    },
+    "570304c01361": {
+      "source": "With a search present, `Select.Viewport` becomes the `listbox` (a listbox may\nown only options and groups, never a text field) and the search becomes the\n`combobox`, so the items must sit inside a `Select.Viewport`.",
+      "translation": "Bir arama mevcut olduğunda `Select.Viewport` `listbox` olur (bir listbox yalnızca\nseçeneklere ve gruplara sahip olabilir, asla bir metin alanına değil) ve arama `combobox`\nolur; bu nedenle öğeler bir `Select.Viewport` içinde bulunmalıdır."
+    },
+    "013d4fbf2483": {
+      "source": "### With Field (label, description, error) {#with-field-label-description-error}",
+      "translation": "### Field ile (etiket, açıklama, hata) {#with-field-label-description-error}"
+    },
+    "13e8397ae8ee": {
+      "source": "Wrap `Select` with `Field` to attach a label, helper text, and an error message.\nThe trigger's `aria-labelledby` and `aria-describedby` are wired automatically\nthrough Field context, and `invalid` / `disabled` / `required` / `readOnly`\npropagate down to the trigger and the hidden form input.",
+      "translation": "Bir etiket, yardımcı metin ve hata mesajı eklemek için `Select`'i `Field` ile sarın.\nTetikleyicinin `aria-labelledby` ve `aria-describedby` değerleri Field context'i aracılığıyla\notomatik olarak bağlanır; `invalid` / `disabled` / `required` / `readOnly` ise tetikleyiciye\nve gizli form input'una aktarılır."
+    },
+    "4487237958c0": {
+      "source": "When the enclosing `Field` is `invalid`, the trigger receives\n`aria-invalid=\"true\"` and its `aria-describedby` points to the rendered\n`Field.ErrorMessage` instead of `Field.Description`.",
+      "translation": "Çevreleyen `Field` `invalid` olduğunda tetikleyici `aria-invalid=\"true\"` alır ve\n`aria-describedby` değeri `Field.Description` yerine oluşturulan `Field.ErrorMessage`'ı\nişaret eder."
+    },
+    "500c99c2baae": {
+      "source": "### Disabled and Read-only via Field {#disabled-and-read-only-via-field}",
+      "translation": "### Field aracılığıyla Devre Dışı ve Salt Okunur {#disabled-and-read-only-via-field}"
+    },
+    "b68f41f62a53": {
+      "source": "`disabled` and `readOnly` propagate from Field. A read-only Select can still be\nopened and inspected, but its value cannot change.",
+      "translation": "`disabled` ve `readOnly` Field'dan aktarılır. Salt okunur bir Select yine de açılıp\nincelenebilir, ancak değeri değiştirilemez."
+    },
+    "9bc653aa241a": {
+      "source": "### Form Integration {#form-integration}",
+      "translation": "### Form Entegrasyonu {#form-integration}"
+    },
+    "0bbadc1f6d77": {
+      "source": "When `name` is provided, Root generates a hidden input for the selected value.",
+      "translation": "`name` verildiğinde Root, seçili değer için gizli bir input oluşturur."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "7615ebb74227": {
+      "source": "### Select / Select.Root {#select--selectroot}",
+      "translation": "### Select / Select.Root {#select--selectroot}"
+    },
+    "2f438baf33a7": {
+      "source": "Provides the root state and context. `Select` and `Select.Root` are the same\ncomponent - the difference is only import/notation style.",
+      "translation": "Kök durumu ve context'i sağlar. `Select` ve `Select.Root` aynı komponenttir - fark yalnızca\niçe aktarma/gösterim biçimindedir."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Prop'lar**"
+    },
+    "d30a510fdbd5": {
+      "source": "| Name            | Type                      | Default     | Description                                                       |\n| --------------- | ------------------------- | ----------- | ----------------------------------------------------------------- |\n| `id?`           | `string`                  | `undefined` | Base id for ARIA relationship ids                                 |\n| `value?`        | `string`                  | `undefined` | Controlled selected value                                         |\n| `defaultValue?` | `string`                  | `undefined` | Initial uncontrolled value                                        |\n| `onChange?`     | `(value: string) => void` | `undefined` | Value change callback                                             |\n| `open?`         | `boolean`                 | `undefined` | Controlled open/closed state                                      |\n| `defaultOpen?`  | `boolean`                 | `false`     | Initial uncontrolled open state                                   |\n| `onOpenChange?` | `(open: boolean) => void` | `undefined` | Open/closed change callback                                       |\n| `invalid?`      | `boolean`                 | `false`     | Validation state; inherited from a parent `Field` when present    |\n| `disabled?`     | `boolean`                 | `false`     | Disables the entire Select; inherited from `Field` when present   |\n| `required?`     | `boolean`                 | `false`     | Marks the field as required; inherited from `Field` when present  |\n| `readOnly?`     | `boolean`                 | `false`     | Read-only state; inherited from `Field` when present              |\n| `name?`         | `string`                  | `undefined` | Form field name; generates a hidden input when `value` is defined |\n| `dir?`          | `'ltr' \\| 'rtl'`          | `'ltr'`     | Writing direction                                                 |\n| `autoFocus?`    | `boolean`                 | `false`     | Focuses the trigger on mount                                      |\n| `as?`           | `React.ElementType`       | `'div'`     | Polymorphic element for Root                                      |\n| `children?`     | `React.ReactNode`         | `undefined` | Root content                                                      |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| --------------- | ------------------------- | ----------- | ----------------------------------------------------------------- |\n| `id?` | `string` | `undefined` | ARIA ilişki id'leri için temel id |\n| `value?` | `string` | `undefined` | Kontrollü seçili değer |\n| `defaultValue?` | `string` | `undefined` | Kontrolsüz başlangıç değeri |\n| `onChange?` | `(value: string) => void` | `undefined` | Değer değişikliği callback'i |\n| `open?` | `boolean` | `undefined` | Kontrollü açık/kapalı durum |\n| `defaultOpen?` | `boolean` | `false` | Kontrolsüz başlangıç açık durumu |\n| `onOpenChange?` | `(open: boolean) => void` | `undefined` | Açık/kapalı değişikliği callback'i |\n| `invalid?` | `boolean` | `false` | Doğrulama durumu; varsa üstteki bir `Field`'dan devralınır |\n| `disabled?` | `boolean` | `false` | Tüm Select'i devre dışı bırakır; varsa üstteki `Field`'dan devralınır |\n| `required?` | `boolean` | `false` | Alanı zorunlu olarak işaretler; varsa üstteki `Field`'dan devralınır |\n| `readOnly?` | `boolean` | `false` | Salt okunur durumu; varsa üstteki `Field`'dan devralınır |\n| `name?` | `string` | `undefined` | Form alanı adı; `value` tanımlıysa gizli bir input oluşturur |\n| `dir?` | `'ltr' \\| 'rtl'` | `'ltr'` | Yazı yönü |\n| `autoFocus?` | `boolean` | `false` | Bağlandığında tetikleyiciye odaklanır |\n| `as?` | `React.ElementType` | `'div'` | Root için polimorfik öğe |\n| `children?` | `React.ReactNode` | `undefined` | Root içeriği |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Olaylar**"
+    },
+    "5c3837efe704": {
+      "source": "| Name           | Parameters        | Description               | When Triggered                                          |\n| -------------- | ----------------- | ------------------------- | ------------------------------------------------------- |\n| `onChange`     | `(value: string)` | Selected value changes    | When an item is selected or controlled state is updated |\n| `onOpenChange` | `(open: boolean)` | Open/closed state changes | On trigger interaction or programmatic open/close calls |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| -------------- | ----------------- | ------------------------- | ------------------------------------------------------- |\n| `onChange` | `(value: string)` | Seçili değer değişir | Bir öğe seçildiğinde veya kontrollü durum güncellendiğinde |\n| `onOpenChange` | `(open: boolean)` | Açık/kapalı durumu değişir | Tetikleyici etkileşiminde veya programatik açma/kapama çağrılarında |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**HTML Nitelikleri**"
+    },
+    "40be35c133ee": {
+      "source": "| Attribute        | Value | Purpose                                                         |\n| ---------------- | ----- | --------------------------------------------------------------- |\n| `data-invalid`   | `\"\"`  | Added when Root (or the enclosing Field) is in an invalid state |\n| `data-disabled`  | `\"\"`  | Added when Root (or the enclosing Field) is disabled            |\n| `data-required`  | `\"\"`  | Added when Root (or the enclosing Field) is required            |\n| `data-readonly`  | `\"\"`  | Added when Root (or the enclosing Field) is read-only           |\n| `data-autofocus` | `\"\"`  | Added when `autoFocus` is true                                  |",
+      "translation": "| Nitelik | Değer | Amaç |\n| ---------------- | ----- | --------------------------------------------------------------- |\n| `data-invalid` | `\"\"` | Root (veya çevreleyen Field) geçersiz durumdayken eklenir |\n| `data-disabled` | `\"\"` | Root (veya çevreleyen Field) devre dışıyken eklenir |\n| `data-required` | `\"\"` | Root (veya çevreleyen Field) zorunluyken eklenir |\n| `data-readonly` | `\"\"` | Root (veya çevreleyen Field) salt okunurken eklenir |\n| `data-autofocus` | `\"\"` | `autoFocus` true olduğunda eklenir |"
+    },
+    "03892ff31371": {
+      "source": "### Select.Trigger {#selecttrigger}",
+      "translation": "### Select.Trigger {#selecttrigger}"
+    },
+    "bbb941b27c3f": {
+      "source": "Trigger part that opens and closes the root state.",
+      "translation": "Root durumunu açıp kapatan tetikleyici parçası."
+    },
+    "9878f404d16f": {
+      "source": "| Name               | Type                                                                        | Default                | Description                                           |\n| ------------------ | --------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------- |\n| `placeholder?`     | `string`                                                                    | `undefined`            | Text shown when no value is selected                  |\n| `children?`        | `React.ReactNode \\| ((state: SelectTriggerRenderProps) => React.ReactNode)` | `undefined`            | Normal content or a render-props function             |\n| `as?`              | `React.ElementType`                                                         | `'button'`             | Polymorphic element for Trigger                       |\n| `disabled?`        | `boolean`                                                                   | Root `disabled` value  | Trigger disabled value; falls back to Root if omitted |\n| `autoFocus?`       | `boolean`                                                                   | Root `autoFocus` value | Autofocus at the button level                         |\n| `isLoading?`       | `boolean`                                                                   | `false`                | Button loading state (`ButtonOwnProps`)               |\n| `isPressed?`       | `boolean`                                                                   | `undefined`            | Button toggle state (`ButtonOwnProps`)                |\n| `onPressedChange?` | `(pressed: boolean) => void`                                                | `undefined`            | Button toggle change callback                         |\n| `ref?`             | `React.Ref<HTMLElement>`                                                    | `undefined`            | Forwarded ref                                         |\n| `...props`         | `ButtonProps`                                                               | -                      | Other HTML/ARIA props inherited from Button           |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------------------ | --------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------- |\n| `placeholder?` | `string` | `undefined` | Hiçbir değer seçilmediğinde gösterilen metin |\n| `children?` | `React.ReactNode \\| ((state: SelectTriggerRenderProps) => React.ReactNode)` | `undefined` | Normal içerik veya bir render-props fonksiyonu |\n| `as?` | `React.ElementType` | `'button'` | Trigger için polimorfik öğe |\n| `disabled?` | `boolean` | Root `disabled` değeri | Trigger disabled değeri; verilmezse Root'a geri döner |\n| `autoFocus?` | `boolean` | Root `autoFocus` değeri | Buton düzeyinde otomatik odak |\n| `isLoading?` | `boolean` | `false` | Buton yükleme durumu (`ButtonOwnProps`) |\n| `isPressed?` | `boolean` | `undefined` | Buton toggle durumu (`ButtonOwnProps`) |\n| `onPressedChange?` | `(pressed: boolean) => void` | `undefined` | Buton toggle değişikliği callback'i |\n| `ref?` | `React.Ref<HTMLElement>` | `undefined` | İletilen ref |\n| `...props` | `ButtonProps` | - | Button'dan devralınan diğer HTML/ARIA prop'ları |"
+    },
+    "ce4d946840f0": {
+      "source": "**Render Props (SelectTriggerRenderProps)**",
+      "translation": "**Render Prop'ları (SelectTriggerRenderProps)**"
+    },
+    "e051eaa84b2f": {
+      "source": "| Property   | Type                  | Description                                      |\n| ---------- | --------------------- | ------------------------------------------------ |\n| `isOpen`   | `boolean`             | Whether the dropdown is currently visible        |\n| `value`    | `string \\| undefined` | The currently selected value                     |\n| `label`    | `string \\| undefined` | The label of the currently selected item         |\n| `disabled` | `boolean`             | Whether the trigger is disabled                  |\n| `open`     | `() => void`          | Function to programmatically open the dropdown   |\n| `close`    | `() => void`          | Function to programmatically close the dropdown  |\n| `toggle`   | `() => void`          | Function to programmatically toggle the dropdown |",
+      "translation": "| Özellik | Tür | Açıklama |\n| ---------- | --------------------- | ------------------------------------------------ |\n| `isOpen` | `boolean` | Açılır menünün şu anda görünür olup olmadığı |\n| `value` | `string \\| undefined` | Şu anda seçili değer |\n| `label` | `string \\| undefined` | Şu anda seçili öğenin etiketi |\n| `disabled` | `boolean` | Tetikleyicinin devre dışı olup olmadığı |\n| `open` | `() => void` | Açılır menüyü programatik olarak açan fonksiyon |\n| `close` | `() => void` | Açılır menüyü programatik olarak kapatan fonksiyon |\n| `toggle` | `() => void` | Açılır menüyü programatik olarak açıp kapatan fonksiyon |"
+    },
+    "2239c78f8181": {
+      "source": "| Name        | Parameters                                  | Description                       | When Triggered                                   |\n| ----------- | ------------------------------------------- | --------------------------------- | ------------------------------------------------ |\n| `onClick`   | `(event: React.MouseEvent<HTMLElement>)`    | Trigger click/activation callback | After mouse click or Button activation           |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLElement>)` | Trigger keydown callback          | On every keydown event, before internal handling |\n| `onFocus`   | `(event: React.FocusEvent<HTMLElement>)`    | Button focus callback             | When the trigger receives focus                  |\n| `onBlur`    | `(event: React.FocusEvent<HTMLElement>)`    | Button blur callback              | When the trigger loses focus                     |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| ----------- | ------------------------------------------- | --------------------------------- | ------------------------------------------------ |\n| `onClick` | `(event: React.MouseEvent<HTMLElement>)` | Tetikleyici tıklama/etkinleştirme callback'i | Fare tıklamasından veya Button etkinleştirmesinden sonra |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLElement>)` | Tetikleyici keydown callback'i | Her keydown olayında, dahili işlemeden önce |\n| `onFocus` | `(event: React.FocusEvent<HTMLElement>)` | Buton focus callback'i | Tetikleyici odak aldığında |\n| `onBlur` | `(event: React.FocusEvent<HTMLElement>)` | Buton blur callback'i | Tetikleyici odağı kaybettiğinde |"
+    },
+    "01f4bb3d3385": {
+      "source": "| Attribute          | Value                | Purpose                                                                                                 |\n| ------------------ | -------------------- | ------------------------------------------------------------------------------------------------------- |\n| `role`             | `\"combobox\"`         | Trigger semantic role                                                                                   |\n| `aria-haspopup`    | `\"listbox\"`          | Type of panel that opens                                                                                |\n| `aria-expanded`    | `boolean`            | Open/closed state                                                                                       |\n| `aria-controls`    | `string`             | Id of the content element                                                                               |\n| `aria-labelledby`  | `string`             | References the Field label id when inside Field; omitted standalone (use `aria-label`)                  |\n| `aria-describedby` | `string`             | Points to `Field.Description`, or `Field.ErrorMessage` while `invalid` is true                          |\n| `aria-required`    | `true`               | Added when Root `required` is true                                                                      |\n| `aria-invalid`     | `true`               | Added when Root (or the enclosing Field) is in an invalid state                                         |\n| `aria-readonly`    | `true`               | Added when Root (or the enclosing Field) is read-only                                                   |\n| `id`               | `string`             | Equals the Field's `fieldId` when wrapped in a `Field`, so `Field.Label` `htmlFor` lands on the trigger |\n| `data-state`       | `\"open\" \\| \"closed\"` | Open/closed state                                                                                       |\n| `data-invalid`     | `\"\"`                 | Added when invalid (own prop or inherited from Field)                                                   |\n| `data-required`    | `\"\"`                 | Added when required (own prop or inherited from Field)                                                  |\n| `data-readonly`    | `\"\"`                 | Added when read-only (own prop or inherited from Field)                                                 |\n| `data-placeholder` | `\"\"`                 | Added when there is no selected value                                                                   |\n| `data-disabled`    | `\"\"`                 | Button disabled state                                                                                   |\n| `data-loading`     | `\"\"`                 | Button loading state                                                                                    |\n| `data-pressed`     | `\"\"`                 | Button toggle pressed state                                                                             |\n| `data-autofocus`   | `\"\"`                 | Button autofocus state                                                                                  |",
+      "translation": "| Nitelik | Değer | Amaç |\n| ------------------ | -------------------- | ------------------------------------------------------------------------------------------------------- |\n| `role` | `\"combobox\"` | Tetikleyicinin semantik rolü |\n| `aria-haspopup` | `\"listbox\"` | Açılan panelin türü |\n| `aria-expanded` | `boolean` | Açık/kapalı durum |\n| `aria-controls` | `string` | İçerik öğesinin id'si |\n| `aria-labelledby` | `string` | Field içindeyken Field etiketinin id'sine başvurur; bağımsız kullanımda atlanır (`aria-label` kullanın) |\n| `aria-describedby` | `string` | `Field.Description`'ı veya `invalid` true iken `Field.ErrorMessage`'ı işaret eder |\n| `aria-required` | `true` | Root `required` true olduğunda eklenir |\n| `aria-invalid` | `true` | Root (veya çevreleyen Field) geçersiz durumdayken eklenir |\n| `aria-readonly` | `true` | Root (veya çevreleyen Field) salt okunurken eklenir |\n| `id` | `string` | Bir `Field` ile sarıldığında Field'ın `fieldId` değerine eşittir; böylece `Field.Label` `htmlFor` tetikleyiciyi hedefler |\n| `data-state` | `\"open\" \\| \"closed\"` | Açık/kapalı durum |\n| `data-invalid` | `\"\"` | Geçersizken eklenir (kendi prop'u veya Field'dan devralınan) |\n| `data-required` | `\"\"` | Zorunluyken eklenir (kendi prop'u veya Field'dan devralınan) |\n| `data-readonly` | `\"\"` | Salt okunurken eklenir (kendi prop'u veya Field'dan devralınan) |\n| `data-placeholder` | `\"\"` | Seçili değer olmadığında eklenir |\n| `data-disabled` | `\"\"` | Buton devre dışı durumu |\n| `data-loading` | `\"\"` | Buton yükleme durumu |\n| `data-pressed` | `\"\"` | Buton toggle basılı durumu |\n| `data-autofocus` | `\"\"` | Buton otomatik odak durumu |"
+    },
+    "a513b0ff6e91": {
+      "source": "### Select.Content {#selectcontent}",
+      "translation": "### Select.Content {#selectcontent}"
+    },
+    "3ef8546341fa": {
+      "source": "Popup content layer. It does not render when closed.",
+      "translation": "Açılır içerik katmanı. Kapalıyken oluşturulmaz."
+    },
+    "f3250567f19c": {
+      "source": "| Name                    | Type                                     | Default         | Description                                                                   |\n| ----------------------- | ---------------------------------------- | --------------- | ----------------------------------------------------------------------------- |\n| `side?`                 | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'bottom'`      | Preferred placement side                                                      |\n| `align?`                | `'start' \\| 'center' \\| 'end'`           | `'center'`      | Alignment relative to the Trigger                                             |\n| `container?`            | `HTMLElement \\| null`                    | `document.body` | Portal target                                                                 |\n| `onEscapeKeyDown?`      | `(event: KeyboardEvent) => void`         | `undefined`     | Escape key callback (`preventDefault` can stop closing)                       |\n| `onPointerDownOutside?` | `(event: PointerEvent) => void`          | `undefined`     | Outside click callback (`preventDefault` can stop closing)                    |\n| `onCloseAutoFocus?`     | `(event: FocusEvent) => void`            | `undefined`     | Called before focus returns to the Trigger (`preventDefault` keeps focus put) |\n| `as?`                   | `React.ElementType`                      | `'div'`         | Polymorphic element for Content                                               |\n| `ref?`                  | `React.Ref<HTMLElement>`                 | `undefined`     | Forwarded ref                                                                 |\n| `children?`             | `React.ReactNode`                        | `undefined`     | Content children                                                              |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------------------- | ---------------------------------------- | --------------- | ----------------------------------------------------------------------------- |\n| `side?` | `'top' \\| 'right' \\| 'bottom' \\| 'left'` | `'bottom'` | Tercih edilen yerleşim tarafı |\n| `align?` | `'start' \\| 'center' \\| 'end'` | `'center'` | Trigger'a göre hizalama |\n| `container?` | `HTMLElement \\| null` | `document.body` | Portal hedefi |\n| `onEscapeKeyDown?` | `(event: KeyboardEvent) => void` | `undefined` | Escape tuşu callback'i (`preventDefault` kapanmayı durdurabilir) |\n| `onPointerDownOutside?` | `(event: PointerEvent) => void` | `undefined` | Dışarı tıklama callback'i (`preventDefault` kapanmayı durdurabilir) |\n| `onCloseAutoFocus?` | `(event: FocusEvent) => void` | `undefined` | Odak Trigger'a dönmeden önce çağrılır (`preventDefault` odağı yerinde tutar) |\n| `as?` | `React.ElementType` | `'div'` | Content için polimorfik öğe |\n| `ref?` | `React.Ref<HTMLElement>` | `undefined` | İletilen ref |\n| `children?` | `React.ReactNode` | `undefined` | Content çocukları |"
+    },
+    "5c7b4560263a": {
+      "source": "| Name                   | Parameters                                     | Description              | When Triggered                                                                                                                                                                    |\n| ---------------------- | ---------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `onKeyDown`            | `(event: React.KeyboardEvent<HTMLDivElement>)` | Content keydown callback | When keydown occurs while Content is focused                                                                                                                                      |\n| `onEscapeKeyDown`      | `(event: KeyboardEvent)`                       | Escape callback          | When `Escape` is pressed while Content is focused                                                                                                                                 |\n| `onPointerDownOutside` | `(event: PointerEvent)`                        | Outside click callback   | When pointer down happens outside Trigger/Content                                                                                                                                 |\n| `onCloseAutoFocus`     | `(event: FocusEvent)`                          | Focus-return callback    | When Content closes from inside (Escape, Enter/Space, Tab, item click), right before focus returns to the Trigger. Not called for outside-pointer dismissal, which moves no focus |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| ---------------------- | ---------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `onKeyDown` | `(event: React.KeyboardEvent<HTMLDivElement>)` | Content keydown callback'i | Content odaktayken keydown gerçekleştiğinde |\n| `onEscapeKeyDown` | `(event: KeyboardEvent)` | Escape callback'i | Content odaktayken `Escape` tuşuna basıldığında |\n| `onPointerDownOutside` | `(event: PointerEvent)` | Dışarı tıklama callback'i | İşaretçi Trigger/Content dışında basıldığında |\n| `onCloseAutoFocus` | `(event: FocusEvent)` | Odak dönüşü callback'i | Content içeriden kapandığında (Escape, Enter/Space, Tab, öğe tıklaması), odak Trigger'a dönmeden hemen önce. Odağı taşımayan dışarıdan işaretçiyle kapatmada çağrılmaz |"
+    },
+    "fb99de18e377": {
+      "source": "| Attribute         | Value                                    | Purpose                                |\n| ----------------- | ---------------------------------------- | -------------------------------------- |\n| `id`              | `string`                                 | ARIA connection to the Trigger         |\n| `role`            | `\"listbox\"`                              | Listbox semantics                      |\n| `aria-labelledby` | `string`                                 | Reference to the Trigger id            |\n| `tabIndex`        | `-1`                                     | Programmatic focus for the popup panel |\n| `data-state`      | `\"open\"`                                 | Content renders only while open        |\n| `data-side`       | `\"top\" \\| \"right\" \\| \"bottom\" \\| \"left\"` | Computed floating side                 |\n| `data-align`      | `\"start\" \\| \"center\" \\| \"end\"`           | Computed floating alignment            |",
+      "translation": "| Nitelik | Değer | Amaç |\n| ----------------- | ---------------------------------------- | -------------------------------------- |\n| `id` | `string` | Trigger ile ARIA bağlantısı |\n| `role` | `\"listbox\"` | Listbox semantiği |\n| `aria-labelledby` | `string` | Trigger id'sine başvuru |\n| `tabIndex` | `-1` | Açılır panel için programatik odak |\n| `data-state` | `\"open\"` | Content yalnızca açıkken oluşturulur |\n| `data-side` | `\"top\" \\| \"right\" \\| \"bottom\" \\| \"left\"` | Hesaplanan kayan taraf |\n| `data-align` | `\"start\" \\| \"center\" \\| \"end\"` | Hesaplanan kayan hizalama |"
+    },
+    "76a1f4ae2cd2": {
+      "source": "**Positioning Notes**",
+      "translation": "**Konumlandırma Notları**"
+    },
+    "7f2dc19263ba": {
+      "source": "- `useFloating` middleware: `offset(8)`, `flip()`, `shift({ padding: 8 })`,\n  `hide()`\n- `minWidth` is matched to the trigger width\n- `Select.Arrow` is positioned automatically through context when rendered\n  inside Content",
+      "translation": "- `useFloating` ara katmanı: `offset(8)`, `flip()`, `shift({ padding: 8 })`,\n  `hide()`\n- `minWidth` tetikleyici genişliğiyle eşleştirilir\n- `Select.Arrow`, Content içinde oluşturulduğunda context aracılığıyla otomatik olarak\n  konumlandırılır"
+    },
+    "677b24075376": {
+      "source": "### Select.Search {#selectsearch}",
+      "translation": "### Select.Search {#selectsearch}"
+    },
+    "6173e3316511": {
+      "source": "A filter field inside `Select.Content`. With one mounted it is the APG combobox:\n`role=\"combobox\"`, `aria-expanded`, `aria-autocomplete=\"list\"`, `aria-controls`\npointing at `Select.Viewport` (now the listbox), and `aria-activedescendant`\npointing at the highlighted option. Give it an accessible name with\n`aria-label`.",
+      "translation": "`Select.Content` içindeki bir filtre alanı. Bağlı olduğunda APG combobox'ıdır:\n`role=\"combobox\"`, `aria-expanded`, `aria-autocomplete=\"list\"`, `Select.Viewport`'u (artık\nlistbox) işaret eden `aria-controls` ve vurgulanan seçeneği işaret eden\n`aria-activedescendant`. Ona `aria-label` ile erişilebilir bir ad verin."
+    },
+    "753fc9ba5534": {
+      "source": "| Name             | Type                                  | Default     | Description                                                       |\n| ---------------- | ------------------------------------- | ----------- | ----------------------------------------------------------------- |\n| `as?`            | `React.ElementType`                   | `'input'`   | Polymorphic element type to render                                |\n| `value?`         | `string`                              | `undefined` | Controlled query                                                  |\n| `defaultValue?`  | `string`                              | `''`        | Initial query for uncontrolled usage                              |\n| `onValueChange?` | `(value: string) => void`             | `undefined` | Called on every edit, and with `''` once the list is closed       |\n| `ref?`           | `React.Ref<HTMLInputElement \\| null>` | `undefined` | Forwarded ref to the input                                        |\n| `...props`       | `InputHTMLAttributes`                 | -           | All standard input attributes (`aria-label`, `placeholder`, etc.) |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ---------------- | ------------------------------------- | ----------- | ----------------------------------------------------------------- |\n| `as?` | `React.ElementType` | `'input'` | Oluşturulacak polimorfik öğe türü |\n| `value?` | `string` | `undefined` | Kontrollü sorgu |\n| `defaultValue?` | `string` | `''` | Kontrolsüz kullanım için başlangıç sorgusu |\n| `onValueChange?` | `(value: string) => void` | `undefined` | Her düzenlemede ve liste kapandığında bir kez `''` ile çağrılır |\n| `ref?` | `React.Ref<HTMLInputElement \\| null>` | `undefined` | Input'a iletilen ref |\n| `...props` | `InputHTMLAttributes` | - | Tüm standart input nitelikleri (`aria-label`, `placeholder` vb.) |"
+    },
+    "e1afdcf4b9f0": {
+      "source": "| Name            | Parameters      | Description          | When Triggered                                           |\n| --------------- | --------------- | -------------------- | -------------------------------------------------------- |\n| `onValueChange` | `value: string` | The query changed    | On every edit; with `''` while closed                    |\n| `onChange`      | `ChangeEvent`   | Native change, first | Before `onValueChange`; `preventDefault` vetoes the edit |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| --------------- | --------------- | -------------------- | -------------------------------------------------------- |\n| `onValueChange` | `value: string` | Sorgu değişti | Her düzenlemede; kapalıyken `''` ile |\n| `onChange` | `ChangeEvent` | Yerel change, önce | `onValueChange`'den önce; `preventDefault` düzenlemeyi engeller |"
+    },
+    "e85a38afd749": {
+      "source": "### Select.Viewport {#selectviewport}",
+      "translation": "### Select.Viewport {#selectviewport}"
+    },
+    "39f284688040": {
+      "source": "An optional scrollable region that wraps the options. Use it when the list can\ngrow long enough to need a bounded, scrollable area. Headless: renders a plain\nelement with no visual opinions — apply a `max-height` and `overflow` (e.g.\n`overflow-y: auto`) via `className`/`style` to enable scrolling.",
+      "translation": "Seçenekleri saran isteğe bağlı, kaydırılabilir bir bölge. Liste sınırlı ve kaydırılabilir\nbir alan gerektirecek kadar uzayabiliyorsa kullanın. Headless'tır: hiçbir görsel tercihi\nolmayan düz bir öğe oluşturur — kaydırmayı etkinleştirmek için `className`/`style` ile bir\n`max-height` ve `overflow` (örn. `overflow-y: auto`) uygulayın."
+    },
+    "5f7f6838a812": {
+      "source": "The Viewport is purely presentational — it just provides the bounded, scrollable\nbox. Keeping the highlighted option visible during keyboard navigation and\ntypeahead is handled by `Select.Item`, which scrolls itself into its nearest\nscrollable ancestor (this Viewport when present). It works the same whether or\nnot a Viewport is used. Keep `Select.Arrow` as a sibling _outside_ the Viewport\nso it stays pinned while the options scroll.",
+      "translation": "Viewport yalnızca sunum amaçlıdır — yalnızca sınırlı, kaydırılabilir kutuyu sağlar. Klavye\ngezinmesi ve typeahead sırasında vurgulanan seçeneği görünür tutmak, kendisini en yakın\nkaydırılabilir üst öğesine (varsa bu Viewport'a) kaydıran `Select.Item` tarafından yapılır.\nViewport kullanılsa da kullanılmasa da aynı şekilde çalışır. Seçenekler kayarken sabit\nkalması için `Select.Arrow`'u Viewport'un _dışında_ bir kardeş olarak tutun."
+    },
+    "320c5a85c102": {
+      "source": "Defaults to `role=\"presentation\"` so it stays transparent in the accessibility\ntree, preserving the `listbox` → `option` structure. Override `role` if you need\ndifferent semantics. With a `Select.Search` in the content it becomes the\n`listbox` itself (and takes an `id` and `aria-labelledby`), overriding `role`.",
+      "translation": "Erişilebilirlik ağacında şeffaf kalması ve `listbox` → `option` yapısını koruması için\nvarsayılan olarak `role=\"presentation\"` kullanır. Farklı bir semantiğe ihtiyacınız varsa\n`role` değerini geçersiz kılın. İçerikte bir `Select.Search` olduğunda `role` değerini\ngeçersiz kılarak `listbox`'ın kendisi olur (ve bir `id` ile `aria-labelledby` alır)."
+    },
+    "ad8d16ff691e": {
+      "source": "| Name        | Type                             | Default          | Description                                                  |\n| ----------- | -------------------------------- | ---------------- | ------------------------------------------------------------ |\n| `as?`       | `React.ElementType`              | `'div'`          | Polymorphic element type to render                           |\n| `role?`     | `string`                         | `'presentation'` | ARIA role for the viewport element                           |\n| `ref?`      | `React.Ref<HTMLElement \\| null>` | `undefined`      | Forwarded ref to the viewport element                        |\n| `children?` | `React.ReactNode`                | `undefined`      | Options, groups, labels, and separators                      |\n| `...props`  | `HTMLAttributes`                 | -                | All standard element attributes (`className`, `style`, etc.) |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | -------------------------------- | ---------------- | ------------------------------------------------------------ |\n| `as?` | `React.ElementType` | `'div'` | Oluşturulacak polimorfik öğe türü |\n| `role?` | `string` | `'presentation'` | Viewport öğesi için ARIA rolü |\n| `ref?` | `React.Ref<HTMLElement \\| null>` | `undefined` | Viewport öğesine iletilen ref |\n| `children?` | `React.ReactNode` | `undefined` | Seçenekler, gruplar, etiketler ve ayırıcılar |\n| `...props` | `HTMLAttributes` | - | Tüm standart öğe nitelikleri (`className`, `style` vb.) |"
+    },
+    "ce9e4988d1ab": {
+      "source": "| Name | Parameters | Description           | When Triggered                        |\n| ---- | ---------- | --------------------- | ------------------------------------- |\n| -    | -          | No interactive events | Viewport is a non-interactive wrapper |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| ---- | ---------- | --------------------- | ------------------------------------- |\n| - | - | Etkileşimli olay yok | Viewport etkileşimsiz bir sarmalayıcıdır |"
+    },
+    "1bcee7979f69": {
+      "source": "| Attribute | Value            | Purpose                                         |\n| --------- | ---------------- | ----------------------------------------------- |\n| `role`    | `'presentation'` | Keeps the viewport transparent in the a11y tree |",
+      "translation": "| Nitelik | Değer | Amaç |\n| --------- | ---------------- | ----------------------------------------------- |\n| `role` | `'presentation'` | Viewport'u a11y ağacında şeffaf tutar |"
+    },
+    "37a6b3685cab": {
+      "source": "### Select.Item {#selectitem}",
+      "translation": "### Select.Item {#selectitem}"
+    },
+    "8e91a81fe83c": {
+      "source": "Selectable option part.",
+      "translation": "Seçilebilir seçenek parçası."
+    },
+    "81f0687d93ed": {
+      "source": "| Name        | Type                                                                     | Default     | Description                                                             |\n| ----------- | ------------------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------- |\n| `value`     | `string`                                                                 | -           | Item value (required)                                                   |\n| `disabled?` | `boolean`                                                                | `false`     | Disables the item                                                       |\n| `label?`    | `string`                                                                 | `undefined` | Text label — shown in the Trigger when selected, and used for typeahead |\n| `children?` | `React.ReactNode \\| ((state: SelectItemRenderProps) => React.ReactNode)` | `undefined` | Normal content or render-props                                          |\n| `as?`       | `React.ElementType`                                                      | `'div'`     | Polymorphic element for Item                                            |\n| `ref?`      | `React.Ref<HTMLElement>`                                                 | `undefined` | Forwarded ref                                                           |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | ------------------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------- |\n| `value` | `string` | - | Öğe değeri (zorunlu) |\n| `disabled?` | `boolean` | `false` | Öğeyi devre dışı bırakır |\n| `label?` | `string` | `undefined` | Metin etiketi — seçildiğinde Trigger'da gösterilir ve typeahead için kullanılır |\n| `children?` | `React.ReactNode \\| ((state: SelectItemRenderProps) => React.ReactNode)` | `undefined` | Normal içerik veya render-props |\n| `as?` | `React.ElementType` | `'div'` | Item için polimorfik öğe |\n| `ref?` | `React.Ref<HTMLElement>` | `undefined` | İletilen ref |"
+    },
+    "405fb7532896": {
+      "source": "**Render Props (SelectItemRenderProps)**",
+      "translation": "**Render Prop'ları (SelectItemRenderProps)**"
+    },
+    "64e18268f8a4": {
+      "source": "| Property        | Type         | Description                                   |\n| --------------- | ------------ | --------------------------------------------- |\n| `isSelected`    | `boolean`    | Whether this item is currently selected       |\n| `isHighlighted` | `boolean`    | Whether this item is currently highlighted    |\n| `disabled`      | `boolean`    | Whether this item is disabled                 |\n| `select`        | `() => void` | Function to programmatically select this item |",
+      "translation": "| Özellik | Tür | Açıklama |\n| --------------- | ------------ | --------------------------------------------- |\n| `isSelected` | `boolean` | Bu öğenin şu anda seçili olup olmadığı |\n| `isHighlighted` | `boolean` | Bu öğenin şu anda vurgulanıp vurgulanmadığı |\n| `disabled` | `boolean` | Bu öğenin devre dışı olup olmadığı |\n| `select` | `() => void` | Bu öğeyi programatik olarak seçen fonksiyon |"
+    },
+    "11b1e668b23c": {
+      "source": "| Name            | Parameters                                    | Description           | When Triggered                                                              |\n| --------------- | --------------------------------------------- | --------------------- | --------------------------------------------------------------------------- |\n| `onClick`       | `(event: React.MouseEvent<HTMLDivElement>)`   | Item click callback   | When the item is clicked (selection occurs unless `preventDefault` is used) |\n| `onPointerMove` | `(event: React.PointerEvent<HTMLDivElement>)` | Pointer move callback | When the pointer moves over the item (updates highlight state)              |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| --------------- | --------------------------------------------- | --------------------- | --------------------------------------------------------------------------- |\n| `onClick` | `(event: React.MouseEvent<HTMLDivElement>)` | Öğe tıklama callback'i | Öğeye tıklandığında (`preventDefault` kullanılmadıkça seçim gerçekleşir) |\n| `onPointerMove` | `(event: React.PointerEvent<HTMLDivElement>)` | İşaretçi hareketi callback'i | İşaretçi öğenin üzerinde hareket ettiğinde (vurgu durumunu günceller) |"
+    },
+    "e0b2077795f5": {
+      "source": "| Attribute          | Value                      | Purpose                            |\n| ------------------ | -------------------------- | ---------------------------------- |\n| `role`             | `\"option\"`                 | Option semantics                   |\n| `aria-selected`    | `boolean`                  | Selected item state                |\n| `aria-disabled`    | `true`                     | Added when the item is disabled    |\n| `data-state`       | `\"checked\" \\| \"unchecked\"` | Selected/unselected state          |\n| `data-disabled`    | `\"\"`                       | Added when the item is disabled    |\n| `data-highlighted` | `\"\"`                       | Added when the item is highlighted |",
+      "translation": "| Nitelik | Değer | Amaç |\n| ------------------ | -------------------------- | ---------------------------------- |\n| `role` | `\"option\"` | Option semantiği |\n| `aria-selected` | `boolean` | Seçili öğe durumu |\n| `aria-disabled` | `true` | Öğe devre dışıyken eklenir |\n| `data-state` | `\"checked\" \\| \"unchecked\"` | Seçili/seçili değil durumu |\n| `data-disabled` | `\"\"` | Öğe devre dışıyken eklenir |\n| `data-highlighted` | `\"\"` | Öğe vurgulandığında eklenir |"
+    },
+    "ec89b1b994a7": {
+      "source": "### Select.Group {#selectgroup}",
+      "translation": "### Select.Group {#selectgroup}"
+    },
+    "372c1a61f3fe": {
+      "source": "Item grouping part.",
+      "translation": "Öğe gruplama parçası."
+    },
+    "f14f18ba2a6b": {
+      "source": "| Name        | Type                | Default     | Description                   |\n| ----------- | ------------------- | ----------- | ----------------------------- |\n| `as?`       | `React.ElementType` | `'div'`     | Polymorphic element for Group |\n| `children?` | `React.ReactNode`   | `undefined` | Group content                 |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | ------------------- | ----------- | ----------------------------- |\n| `as?` | `React.ElementType` | `'div'` | Group için polimorfik öğe |\n| `children?` | `React.ReactNode` | `undefined` | Grup içeriği |"
+    },
+    "b8d05b6e6aed": {
+      "source": "| Name | Parameters | Description                                    | When Triggered |\n| ---- | ---------- | ---------------------------------------------- | -------------- |\n| -    | -          | No component-specific events on the Group part | -              |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| ---- | ---------- | ---------------------------------------------- | -------------- |\n| - | - | Group parçasında komponente özgü olay yok | - |"
+    },
+    "7ab9704c1006": {
+      "source": "| Attribute         | Value     | Purpose                         |\n| ----------------- | --------- | ------------------------------- |\n| `role`            | `\"group\"` | Group semantics                 |\n| `aria-labelledby` | `string`  | Reference to the group label id |",
+      "translation": "| Nitelik | Değer | Amaç |\n| ----------------- | --------- | ------------------------------- |\n| `role` | `\"group\"` | Grup semantiği |\n| `aria-labelledby` | `string` | Grup etiketi id'sine başvuru |"
+    },
+    "427ba4670a4a": {
+      "source": "### Select.Label {#selectlabel}",
+      "translation": "### Select.Label {#selectlabel}"
+    },
+    "9333cd8e5d61": {
+      "source": "Group label part.",
+      "translation": "Grup etiketi parçası."
+    },
+    "a974973babe5": {
+      "source": "| Name        | Type                | Default     | Description                   |\n| ----------- | ------------------- | ----------- | ----------------------------- |\n| `as?`       | `React.ElementType` | `'label'`   | Polymorphic element for Label |\n| `children?` | `React.ReactNode`   | `undefined` | Label content                 |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | ------------------- | ----------- | ----------------------------- |\n| `as?` | `React.ElementType` | `'label'` | Label için polimorfik öğe |\n| `children?` | `React.ReactNode` | `undefined` | Etiket içeriği |"
+    },
+    "70b68d4053d7": {
+      "source": "| Name | Parameters | Description                                    | When Triggered |\n| ---- | ---------- | ---------------------------------------------- | -------------- |\n| -    | -          | No component-specific events on the Label part | -              |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| ---- | ---------- | ---------------------------------------------- | -------------- |\n| - | - | Label parçasında komponente özgü olay yok | - |"
+    },
+    "a9f88d20f562": {
+      "source": "| Attribute | Value    | Purpose                                   |\n| --------- | -------- | ----------------------------------------- |\n| `id`      | `string` | Receives the `labelId` generated by Group |",
+      "translation": "| Nitelik | Değer | Amaç |\n| --------- | -------- | ----------------------------------------- |\n| `id` | `string` | Group tarafından oluşturulan `labelId` değerini alır |"
+    },
+    "275ceeb16475": {
+      "source": "### Select.Separator {#selectseparator}",
+      "translation": "### Select.Separator {#selectseparator}"
+    },
+    "b5adc6f2fb4c": {
+      "source": "Visual divider between groups or items. It is presentational by default: a\n`listbox` may only own `option`/`group` children, so exposing `role=\"separator\"`\ninside Content would fail `aria-required-children`.",
+      "translation": "Gruplar veya öğeler arasında görsel ayırıcı. Varsayılan olarak yalnızca sunum amaçlıdır: bir\n`listbox` yalnızca `option`/`group` çocuklarına sahip olabilir, bu nedenle Content içinde\n`role=\"separator\"` sunmak `aria-required-children` denetiminde başarısız olur."
+    },
+    "bbec6455a1c0": {
+      "source": "| Name           | Type                | Default          | Description                                                                          |\n| -------------- | ------------------- | ---------------- | ------------------------------------------------------------------------------------ |\n| `as?`          | `React.ElementType` | `'div'`          | Polymorphic element for Separator                                                    |\n| `role?`        | `string`            | `'presentation'` | Pass `'separator'` (plus `aria-orientation` if needed) to expose the divider to AT   |\n| `aria-hidden?` | `boolean`           | `true`           | Defaults to `true` only while `role` is `'presentation'`; omitted for any other role |\n| `children?`    | `React.ReactNode`   | `undefined`      | Optional content                                                                     |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| -------------- | ------------------- | ---------------- | ------------------------------------------------------------------------------------ |\n| `as?` | `React.ElementType` | `'div'` | Separator için polimorfik öğe |\n| `role?` | `string` | `'presentation'` | Ayırıcıyı yardımcı teknolojilere sunmak için `'separator'` geçirin (gerekirse `aria-orientation` ile) |\n| `aria-hidden?` | `boolean` | `true` | Yalnızca `role` `'presentation'` iken varsayılan olarak `true`'dur; diğer rollerde atlanır |\n| `children?` | `React.ReactNode` | `undefined` | İsteğe bağlı içerik |"
+    },
+    "e39283994e3b": {
+      "source": "| Name | Parameters | Description                                        | When Triggered |\n| ---- | ---------- | -------------------------------------------------- | -------------- |\n| -    | -          | No component-specific events on the Separator part | -              |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| ---- | ---------- | -------------------------------------------------- | -------------- |\n| - | - | Separator parçasında komponente özgü olay yok | - |"
+    },
+    "1ea86183e7d2": {
+      "source": "| Attribute     | Value            | Purpose                                                  |\n| ------------- | ---------------- | -------------------------------------------------------- |\n| `role`        | `\"presentation\"` | Keeps the divider out of the listbox's owned children    |\n| `aria-hidden` | `\"true\"`         | Hides the divider from assistive technology (by default) |",
+      "translation": "| Nitelik | Değer | Amaç |\n| ------------- | ---------------- | -------------------------------------------------------- |\n| `role` | `\"presentation\"` | Ayırıcıyı listbox'ın sahip olduğu çocukların dışında tutar |\n| `aria-hidden` | `\"true\"` | Ayırıcıyı yardımcı teknolojilerden gizler (varsayılan olarak) |"
+    },
+    "a75ae08d32ec": {
+      "source": "### Select.Arrow {#selectarrow}",
+      "translation": "### Select.Arrow {#selectarrow}"
+    },
+    "9253ae32630d": {
+      "source": "Optional arrow part positioned according to the Content/Trigger placement.",
+      "translation": "Content/Trigger yerleşimine göre konumlandırılan isteğe bağlı ok parçası."
+    },
+    "4245926c4888": {
+      "source": "| Name         | Type                  | Default     | Description                                                    |\n| ------------ | --------------------- | ----------- | -------------------------------------------------------------- |\n| `as?`        | `React.ElementType`   | `'svg'`     | Polymorphic element for Arrow                                  |\n| `ref?`       | `React.Ref<Element>`  | `undefined` | Forwarded ref                                                  |\n| `children?`  | `React.ReactNode`     | `undefined` | Custom content instead of the default polygon when using `svg` |\n| `className?` | `string`              | `undefined` | Class name                                                     |\n| `style?`     | `React.CSSProperties` | `undefined` | Style override                                                 |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------------ | --------------------- | ----------- | -------------------------------------------------------------- |\n| `as?` | `React.ElementType` | `'svg'` | Arrow için polimorfik öğe |\n| `ref?` | `React.Ref<Element>` | `undefined` | İletilen ref |\n| `children?` | `React.ReactNode` | `undefined` | `svg` kullanırken varsayılan çokgen yerine özel içerik |\n| `className?` | `string` | `undefined` | Sınıf adı |\n| `style?` | `React.CSSProperties` | `undefined` | Stil geçersiz kılma |"
+    },
+    "c5b70a89db9e": {
+      "source": "| Name | Parameters | Description                                    | When Triggered |\n| ---- | ---------- | ---------------------------------------------- | -------------- |\n| -    | -          | No component-specific events on the Arrow part | -              |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| ---- | ---------- | ---------------------------------------------- | -------------- |\n| - | - | Arrow parçasında komponente özgü olay yok | - |"
+    },
+    "8706f0d4711e": {
+      "source": "| Attribute        | Value                                       | Purpose                                 |\n| ---------------- | ------------------------------------------- | --------------------------------------- |\n| `aria-hidden`    | `\"true\"`                                    | Hides it from assistive technologies    |\n| `data-placement` | `\"top\" \\| \"top-start\" \\| ... \\| \"left-end\"` | Provides computed placement information |\n| `width`          | `10`                                        | Only for the default `svg`              |\n| `height`         | `5`                                         | Only for the default `svg`              |\n| `viewBox`        | `\"0 0 10 5\"`                                | Only for the default `svg`              |",
+      "translation": "| Nitelik | Değer | Amaç |\n| ---------------- | ------------------------------------------- | --------------------------------------- |\n| `aria-hidden` | `\"true\"` | Onu yardımcı teknolojilerden gizler |\n| `data-placement` | `\"top\" \\| \"top-start\" \\| ... \\| \"left-end\"` | Hesaplanan yerleşim bilgisini sağlar |\n| `width` | `10` | Yalnızca varsayılan `svg` için |\n| `height` | `5` | Yalnızca varsayılan `svg` için |\n| `viewBox` | `\"0 0 10 5\"` | Yalnızca varsayılan `svg` için |"
+    },
+    "354c7ad14313": {
+      "source": "**Note:** For arrow positioning, `Select.Arrow` should be used inside\n`Select.Content`.",
+      "translation": "**Not:** Ok konumlandırması için `Select.Arrow`, `Select.Content` içinde kullanılmalıdır."
+    },
+    "0d946d4decca": {
+      "source": "### SelectTriggerRenderProps {#selecttriggerrenderprops}",
+      "translation": "### SelectTriggerRenderProps {#selecttriggerrenderprops}"
+    },
+    "4a7725118191": {
+      "source": "| Name       | Type                  | Description             |\n| ---------- | --------------------- | ----------------------- |\n| `isOpen`   | `boolean`             | Root open/closed state  |\n| `value`    | `string \\| undefined` | Selected value          |\n| `label`    | `string \\| undefined` | Selected item label     |\n| `disabled` | `boolean`             | Trigger disabled state  |\n| `open`     | `() => void`          | Open programmatically   |\n| `close`    | `() => void`          | Close programmatically  |\n| `toggle`   | `() => void`          | Toggle programmatically |",
+      "translation": "| Ad | Tür | Açıklama |\n| ---------- | --------------------- | ----------------------- |\n| `isOpen` | `boolean` | Root açık/kapalı durumu |\n| `value` | `string \\| undefined` | Seçili değer |\n| `label` | `string \\| undefined` | Seçili öğe etiketi |\n| `disabled` | `boolean` | Trigger devre dışı durumu |\n| `open` | `() => void` | Programatik olarak açar |\n| `close` | `() => void` | Programatik olarak kapatır |\n| `toggle` | `() => void` | Programatik olarak açıp kapatır |"
+    },
+    "2ed3fb11acf0": {
+      "source": "### SelectItemRenderProps {#selectitemrenderprops}",
+      "translation": "### SelectItemRenderProps {#selectitemrenderprops}"
+    },
+    "01b6ef87c451": {
+      "source": "| Name            | Type         | Description                         |\n| --------------- | ------------ | ----------------------------------- |\n| `isSelected`    | `boolean`    | Whether the item is selected        |\n| `isHighlighted` | `boolean`    | Whether the item is highlighted     |\n| `disabled`      | `boolean`    | Whether the item is disabled        |\n| `select`        | `() => void` | Function to select programmatically |",
+      "translation": "| Ad | Tür | Açıklama |\n| --------------- | ------------ | ----------------------------------- |\n| `isSelected` | `boolean` | Öğenin seçili olup olmadığı |\n| `isHighlighted` | `boolean` | Öğenin vurgulanıp vurgulanmadığı |\n| `disabled` | `boolean` | Öğenin devre dışı olup olmadığı |\n| `select` | `() => void` | Programatik olarak seçen fonksiyon |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "bb4fdbc6b0a3": {
+      "source": "Keyboard behavior in the current implementation:",
+      "translation": "Mevcut uygulamadaki klavye davranışı:"
+    },
+    "d50b142c3fc0": {
+      "source": "| Key                | Action                                                 | Context         | Notes                                                                                              |\n| ------------------ | ------------------------------------------------------ | --------------- | -------------------------------------------------------------------------------------------------- |\n| `Enter` / `Space`  | Toggle open/close                                      | Trigger focused | Works through the `Button` activation flow                                                         |\n| `ArrowDown`        | Open and set focus strategy to the selected/first item | Trigger focused | Only opens when currently closed                                                                   |\n| `ArrowUp`          | Open and set focus strategy to the selected/first item | Trigger focused | Only opens when currently closed                                                                   |\n| `Escape`           | Close and return focus to Trigger                      | Content focused | Unless `preventDefault` is used in `onEscapeKeyDown`; `onCloseAutoFocus` can veto the focus return |\n| `Enter` / `Space`  | Select the highlighted item, close, and focus Trigger  | Content focused | No selection happens if nothing is highlighted                                                     |\n| `ArrowDown`        | Highlight the next enabled item                        | Content focused | Wraps from the end of the list to the start                                                        |\n| `ArrowUp`          | Highlight the previous enabled item                    | Content focused | Wraps from the start of the list to the end                                                        |\n| `Home` / `PageUp`  | Highlight the first enabled item                       | Content focused | -                                                                                                  |\n| `End` / `PageDown` | Highlight the last enabled item                        | Content focused | -                                                                                                  |\n| `Tab`              | Close the Content                                      | Content focused | Calls `event.preventDefault()`                                                                     |\n| `A-Z` / `a-z`      | Highlight the matching enabled item via typeahead      | Content focused | Default timeout is `700ms`                                                                         |",
+      "translation": "| Tuş | Eylem | Bağlam | Notlar |\n| ------------------ | ------------------------------------------------------ | --------------- | -------------------------------------------------------------------------------------------------- |\n| `Enter` / `Space` | Açar/kapatır | Tetikleyici odakta | `Button` etkinleştirme akışı üzerinden çalışır |\n| `ArrowDown` | Açar ve odak stratejisini seçili/ilk öğeye ayarlar | Tetikleyici odakta | Yalnızca şu anda kapalıysa açar |\n| `ArrowUp` | Açar ve odak stratejisini seçili/ilk öğeye ayarlar | Tetikleyici odakta | Yalnızca şu anda kapalıysa açar |\n| `Escape` | Kapatır ve odağı Trigger'a döndürür | Content odakta | `onEscapeKeyDown` içinde `preventDefault` kullanılmadıkça; `onCloseAutoFocus` odak dönüşünü engelleyebilir |\n| `Enter` / `Space` | Vurgulanan öğeyi seçer, kapatır ve Trigger'a odaklanır | Content odakta | Hiçbir şey vurgulanmamışsa seçim yapılmaz |\n| `ArrowDown` | Sonraki etkin öğeyi vurgular | Content odakta | Listenin sonundan başına sarar |\n| `ArrowUp` | Önceki etkin öğeyi vurgular | Content odakta | Listenin başından sonuna sarar |\n| `Home` / `PageUp` | İlk etkin öğeyi vurgular | Content odakta | - |\n| `End` / `PageDown` | Son etkin öğeyi vurgular | Content odakta | - |\n| `Tab` | Content'i kapatır | Content odakta | `event.preventDefault()` çağırır |\n| `A-Z` / `a-z` | Typeahead ile eşleşen etkin öğeyi vurgular | Content odakta | Varsayılan zaman aşımı `700ms`'dir |"
+    }
+  }
+}

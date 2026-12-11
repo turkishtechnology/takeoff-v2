@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/stepper.mdx",
+  "segments": {
+    "b6694adff489": {
+      "source": "Stepper",
+      "translation": "Stepper"
+    },
+    "cd62f2845d30": {
+      "source": "Guides users through a multi-step flow with indicators, connecting rails, and per-step status. Supports linear progression, compact mode, orientations, and sizes.",
+      "translation": "Göstergeler, bağlantı rayları ve adım bazında durum ile kullanıcılara çok adımlı bir akışta rehberlik eder. Doğrusal ilerlemeyi, kompakt modu, yönelimleri ve boyutları destekler."
+    },
+    "ccd5b1588377": {
+      "source": "# Stepper {#stepper}",
+      "translation": "# Stepper {#stepper}"
+    },
+    "682a29884545": {
+      "source": "`Stepper` guides users through a multi-step flow. Each step renders an indicator\n(status dot, status glyph, or custom content), an optional connecting rail, and\na title with an optional description. The active step is index-based and can be\ncontrolled or uncontrolled.",
+      "translation": "`Stepper`, kullanıcılara çok adımlı bir akışta rehberlik eder. Her adım bir gösterge (durum\nnoktası, durum simgesi veya özel içerik), isteğe bağlı bir bağlantı rayı ve isteğe bağlı\nbir açıklamayla birlikte bir başlık oluşturur. Etkin adım dizin tabanlıdır ve kontrollü\nveya kontrolsüz olabilir."
+    },
+    "d1169ac27eb3": {
+      "source": "Steps are real `<button>` elements: keyboard users activate them with `Enter` or\n`Space`, arrow keys (plus `Home`/`End`) move focus along the list, and the\nactive step is announced through `aria-current=\"step\"`.",
+      "translation": "Adımlar gerçek `<button>` öğeleridir: klavye kullanıcıları onları `Enter` veya `Space` ile\netkinleştirir, ok tuşları (ve `Home`/`End`) odağı liste boyunca taşır ve etkin adım\n`aria-current=\"step\"` aracılığıyla duyurulur."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "5a36d3693593": {
+      "source": "## Step status {#step-status}",
+      "translation": "## Adım durumu {#step-status}"
+    },
+    "60ac8ad232be": {
+      "source": "Steps before the active index show the completed treatment. Mark a step with\n`error` or `disabled`; both apply as modifiers without replacing the derived\nprogress status. Disabled steps are natively disabled buttons — they are\nunfocusable and unselectable.",
+      "translation": "Etkin dizinden önceki adımlar tamamlanmış görünümü gösterir. Bir adımı `error` veya\n`disabled` ile işaretleyin; ikisi de türetilen ilerleme durumunun yerini almadan\nniteleyici olarak uygulanır. Devre dışı adımlar yerel olarak devre dışı butonlardır —\nodaklanamaz ve seçilemezler."
+    },
+    "57b42c4b7db5": {
+      "source": "## Numbered indicators {#numbered-indicators}",
+      "translation": "## Numaralı göstergeler {#numbered-indicators}"
+    },
+    "da247466e4bb": {
+      "source": "Pass a number through `Stepper.Item`'s `indicator` prop when the indicator\nshould show step numbers instead of the default status glyphs. `indicator` also\naccepts a render function receiving the step's `status` and `index` — returning\n`undefined` falls back to the built-in glyphs, so completed steps regain the\ncheck.",
+      "translation": "Gösterge varsayılan durum simgeleri yerine adım numaralarını göstermesi gerektiğinde,\n`Stepper.Item`'ın `indicator` prop'u aracılığıyla bir sayı geçirin. `indicator` ayrıca\nadımın `status` ve `index` değerlerini alan bir render fonksiyonu da kabul eder —\n`undefined` döndürmek yerleşik simgelere geri döner, böylece tamamlanan adımlar onay\nişaretini yeniden kazanır."
+    },
+    "3308c33b0883": {
+      "source": "## Linear progression {#linear-progression}",
+      "translation": "## Doğrusal ilerleme {#linear-progression}"
+    },
+    "4dc8add3f85f": {
+      "source": "With `linear`, users can revisit any previous step but only advance to the\nimmediate next step — and only while the current step is neither errored nor\ndisabled.",
+      "translation": "`linear` ile kullanıcılar önceki herhangi bir adıma geri dönebilir, ancak yalnızca hemen\nsonraki adıma ilerleyebilir — ve bu yalnızca geçerli adım hatalı veya devre dışı\ndeğilken mümkündür."
+    },
+    "1ed407ad2c02": {
+      "source": "## Clickability {#clickability}",
+      "translation": "## Tıklanabilirlik {#clickability}"
+    },
+    "47d0818662dc": {
+      "source": "Use `isClickable={false}` when a step should stay in the visual flow but not\nchange the active step on press.",
+      "translation": "Bir adımın görsel akışta kalması ancak basıldığında etkin adımı değiştirmemesi gerektiğinde\n`isClickable={false}` kullanın."
+    },
+    "cddbdecd5239": {
+      "source": "## Reverse {#reverse}",
+      "translation": "## Ters Çevirme {#reverse}"
+    },
+    "a6d8a64fffe2": {
+      "source": "Use `reverse` to flip indicators and content along the cross axis without\nchanging the step order.",
+      "translation": "Adım sırasını değiştirmeden göstergeleri ve içeriği çapraz eksen boyunca ters çevirmek için\n`reverse` kullanın."
+    },
+    "cc197ae77601": {
+      "source": "## Vertical {#vertical}",
+      "translation": "## Dikey {#vertical}"
+    },
+    "2e01e1430c44": {
+      "source": "## Compact {#compact}",
+      "translation": "## Kompakt {#compact}"
+    },
+    "60ff3a163eec": {
+      "source": "`mode=\"compact\"` drops the rails: each step carries a progress border that\nrecolors with its status.",
+      "translation": "`mode=\"compact\"` rayları kaldırır: her adım, durumuna göre yeniden renklenen bir ilerleme\nkenarlığı taşır."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Boyutlar {#sizes}"
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "28659a9079f6": {
+      "source": "- The root is an ordered list; each step is a list item wrapping a real\n  `<button>` trigger, so steps are focusable and keyboard-activatable by\n  default.\n- The active step's trigger carries `aria-current=\"step\"`.\n- Steps that cannot change the active step (non-clickable or blocked by\n  `linear`) expose `aria-disabled` and stay silent on press; `disabled` steps\n  are natively disabled and removed from the tab order.\n- Indicators and rails are decorative and hidden from assistive technology; a\n  step's accessible name comes from its title text, extended with a visually\n  hidden status suffix on completed/errored steps — localize it through the\n  root's `completedLabel`/`errorLabel` props.\n- `Stepper.Description` is linked to the trigger through `aria-describedby`\n  instead of inflating the accessible name.\n- Arrow keys along the stepper's orientation move focus between step triggers;\n  `Home` and `End` jump to the first and last focusable step.",
+      "translation": "- Kök öğe sıralı bir listedir; her adım gerçek bir `<button>` tetikleyicisini saran bir\n  liste öğesidir, bu nedenle adımlar varsayılan olarak odaklanabilir ve klavyeyle\n  etkinleştirilebilir.\n- Etkin adımın tetikleyicisi `aria-current=\"step\"` taşır.\n- Etkin adımı değiştiremeyen adımlar (tıklanamayan veya `linear` tarafından engellenen)\n  `aria-disabled` sunar ve basıldığında tepki vermez; `disabled` adımlar yerel olarak\n  devre dışıdır ve sekme sırasından çıkarılır.\n- Göstergeler ve raylar dekoratiftir ve yardımcı teknolojilerden gizlenir; bir adımın\n  erişilebilir adı başlık metninden gelir ve tamamlanan/hatalı adımlarda görsel olarak\n  gizli bir durum ekiyle genişletilir — bunu kök öğenin `completedLabel`/`errorLabel`\n  prop'ları aracılığıyla yerelleştirin.\n- `Stepper.Description`, erişilebilir adı şişirmek yerine `aria-describedby` aracılığıyla\n  tetikleyiciye bağlanır.\n- Stepper'ın yönelimi boyunca ok tuşları odağı adım tetikleyicileri arasında taşır;\n  `Home` ve `End` ilk ve son odaklanabilir adıma atlar."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "source": "headless/Components/ToggleGroup.mdx",
+  "segments": {
+    "f612a84958d1": {
+      "source": "ToggleGroup",
+      "translation": "ToggleGroup"
+    },
+    "5a2e46f053c0": {
+      "source": "Headless toggle-button group with single or multiple selection, a roving tab stop and arrow-key navigation.",
+      "translation": "Tekli veya çoklu seçim, gezici (roving) tab durağı ve ok tuşlarıyla gezinme sunan headless geçiş düğmesi grubu."
+    },
+    "424ac046e17f": {
+      "source": "# ToggleGroup {#togglegroup}",
+      "translation": "# ToggleGroup {#togglegroup}"
+    },
+    "0d4da67db46e": {
+      "source": "A headless group of toggle buttons. In single mode one item is pressed at a\ntime; with `multiple` any number can be. The group is one tab stop and the arrow\nkeys move focus between its items. Each item is a Spar [`Button`](./Button.mdx)\ntoggle, so `aria-pressed`, `data-pressed` and Space/Enter activation are the\nButton's.",
+      "translation": "Headless bir geçiş (toggle) düğmeleri grubu. Tekli modda aynı anda bir öğe basılı\nolur; `multiple` ile istenen sayıda öğe basılı olabilir. Grup tek bir tab durağıdır ve ok\ntuşları odağı öğeleri arasında taşır. Her öğe bir Spar [`Button`](./Button.mdx)\ngeçiş düğmesidir; bu nedenle `aria-pressed`, `data-pressed` ve Space/Enter ile etkinleştirme\nButton'a aittir."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "f814763eebd3": {
+      "source": "- ✅ Single (`string`) or `multiple` (`string[]`) selection, controlled or\n  uncontrolled\n- ✅ Single mode releases the pressed item on a second press (reports `''`);\n  `deselectable={false}` keeps one pressed\n- ✅ Roving tabindex: one tab stop — the focused item, else the first pressed\n  enabled item, else the first enabled item\n- ✅ Arrow keys along `orientation`, Home / End, wrapping, disabled items\n  skipped; moving focus never changes the value\n- ✅ `role=\"group\"` with `aria-pressed` items (WAI-ARIA toggle buttons)\n- ✅ Polymorphic root and items via `as`",
+      "translation": "- ✅ Tekli (`string`) veya `multiple` (`string[]`) seçim, kontrollü veya\n  kontrolsüz\n- ✅ Tekli mod, basılı öğeye ikinci kez basıldığında onu bırakır (`''` bildirir);\n  `deselectable={false}` bir öğeyi basılı tutar\n- ✅ Gezici tabindex: tek tab durağı; odaktaki öğe, yoksa ilk basılı etkin öğe,\n  o da yoksa ilk etkin öğe\n- ✅ `orientation` boyunca ok tuşları, Home / End, başa sarma, devre dışı öğeler\n  atlanır; odağı taşımak değeri asla değiştirmez\n- ✅ `aria-pressed` öğeli `role=\"group\"` (WAI-ARIA geçiş düğmeleri)\n- ✅ `as` ile polimorfik kök ve öğeler"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "1471985498a3": {
+      "source": "`ToggleGroup` and `ToggleGroup.Root` are the same component; `ToggleGroupItem`\nis also exported on its own.",
+      "translation": "`ToggleGroup` ve `ToggleGroup.Root` aynı komponenttir; `ToggleGroupItem`\nayrıca tek başına da dışa aktarılır."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "382210e16cfb": {
+      "source": "### Multiple selection {#multiple-selection}",
+      "translation": "### Çoklu seçim {#multiple-selection}"
+    },
+    "a247078f3661": {
+      "source": "### Controlled, one item always pressed {#controlled-one-item-always-pressed}",
+      "translation": "### Kontrollü, bir öğe her zaman basılı {#controlled-one-item-always-pressed}"
+    },
+    "32656bac5be1": {
+      "source": "### Vertical {#vertical}",
+      "translation": "### Dikey {#vertical}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "a9c9ed7d5ca7": {
+      "source": "### ToggleGroup / ToggleGroup.Root {#togglegroup--togglegrouproot}",
+      "translation": "### ToggleGroup / ToggleGroup.Root {#togglegroup--togglegrouproot}"
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Prop'lar {#props}"
+    },
+    "53eb203b25b0": {
+      "source": "| Name            | Type                                                | Default        | Description                                                               |\n| --------------- | --------------------------------------------------- | -------------- | ------------------------------------------------------------------------- |\n| `multiple?`     | `boolean`                                           | `false`        | Any number of items can be pressed                                        |\n| `value?`        | `string \\| string[]`                                | `undefined`    | Controlled pressed value(s)                                               |\n| `defaultValue?` | `string \\| string[]`                                | `undefined`    | Initial pressed value(s) for uncontrolled usage                           |\n| `deselectable?` | `boolean`                                           | `true`         | Single mode: a second press releases the item. Ignored with `multiple`    |\n| `disabled?`     | `boolean`                                           | `false`        | Disables every item                                                       |\n| `orientation?`  | `'horizontal' \\| 'vertical'`                        | `'horizontal'` | Arrow-key axis: Left/Right or Up/Down                                     |\n| `as?`           | `React.ElementType`                                 | `'div'`        | Element type to render                                                    |\n| `...props`      | `ComponentPropsWithRef<'div'>` + `as` element props | —              | Forwards supported HTML attributes/events to the root (name it with ARIA) |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| --------------- | --------------------------------------------------- | -------------- | ------------------------------------------------------------------------- |\n| `multiple?` | `boolean` | `false` | İstenen sayıda öğe basılı olabilir |\n| `value?` | `string \\| string[]` | `undefined` | Kontrollü basılı değer(ler) |\n| `defaultValue?` | `string \\| string[]` | `undefined` | Kontrolsüz kullanım için başlangıç basılı değer(ler)i |\n| `deselectable?` | `boolean` | `true` | Tekli mod: ikinci basış öğeyi bırakır. `multiple` ile yok sayılır |\n| `disabled?` | `boolean` | `false` | Tüm öğeleri devre dışı bırakır |\n| `orientation?` | `'horizontal' \\| 'vertical'` | `'horizontal'` | Ok tuşu ekseni: Left/Right veya Up/Down |\n| `as?` | `React.ElementType` | `'div'` | Render edilecek öğe türü |\n| `...props` | `ComponentPropsWithRef<'div'>` + `as` öğesinin prop'ları | — | Desteklenen HTML özniteliklerini/olaylarını köke iletir (ARIA ile adlandırın) |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Olaylar {#events}"
+    },
+    "6a5fe91eb76c": {
+      "source": "| Name             | Parameters                                   | Description                    | When Triggered                                                         |\n| ---------------- | -------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------- |\n| `onValueChange?` | `value: string \\| string[]`                  | Reports the next pressed value | An item is pressed or released; `string` in single mode, else an array |\n| `onKeyDown?`     | `event: React.KeyboardEvent<HTMLDivElement>` | Custom key handler (composed)  | Runs first; `preventDefault()` vetoes the built-in navigation          |",
+      "translation": "| Ad | Parametreler | Açıklama | Ne Zaman Tetiklenir |\n| ---------------- | -------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------- |\n| `onValueChange?` | `value: string \\| string[]` | Sonraki basılı değeri bildirir | Bir öğeye basılır veya bırakılır; tekli modda `string`, aksi halde dizi |\n| `onKeyDown?` | `event: React.KeyboardEvent<HTMLDivElement>` | Özel tuş işleyicisi (birleştirilmiş) | Önce çalışır; `preventDefault()` yerleşik gezinmeyi engeller |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### HTML Öznitelikleri {#html-attributes}"
+    },
+    "5b119d6af9ea": {
+      "source": "| Attribute          | Value                    | Purpose                     |\n| ------------------ | ------------------------ | --------------------------- |\n| `role`             | `group`                  | Groups the toggle buttons   |\n| `data-orientation` | `horizontal \\| vertical` | Exposes the navigation axis |\n| `data-multiple`    | present when `multiple`  | Marks multiple selection    |\n| `data-disabled`    | present when `disabled`  | Marks a disabled group      |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| ------------------ | ------------------------ | --------------------------- |\n| `role` | `group` | Geçiş düğmelerini gruplar |\n| `data-orientation` | `horizontal \\| vertical` | Gezinme eksenini sunar |\n| `data-multiple` | `multiple` olduğunda bulunur | Çoklu seçimi işaretler |\n| `data-disabled` | `disabled` olduğunda bulunur | Devre dışı grubu işaretler |"
+    },
+    "b30858dee491": {
+      "source": "### ToggleGroup.Item {#togglegroupitem}",
+      "translation": "### ToggleGroup.Item {#togglegroupitem}"
+    },
+    "455f8babf068": {
+      "source": "Accepts every [`Button`](./Button.mdx) prop except `isPressed`, `defaultPressed`\nand `onPressedChange`, which the group owns.",
+      "translation": "Grubun yönettiği `isPressed`, `defaultPressed` ve `onPressedChange` dışındaki tüm\n[`Button`](./Button.mdx) prop'larını kabul eder."
+    },
+    "e3a0acf442bd": {
+      "source": "#### Props {#props-1}",
+      "translation": "#### Prop'lar {#props-1}"
+    },
+    "590db072d210": {
+      "source": "| Name        | Type                | Default    | Description                              |\n| ----------- | ------------------- | ---------- | ---------------------------------------- |\n| `value`     | `string`            | —          | Value this item contributes when pressed |\n| `disabled?` | `boolean`           | `false`    | Disables the item; navigation skips it   |\n| `as?`       | `React.ElementType` | `'button'` | Element type to render                   |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------- | ------------------- | ---------- | ---------------------------------------- |\n| `value` | `string` | — | Bu öğenin basılıyken kattığı değer |\n| `disabled?` | `boolean` | `false` | Öğeyi devre dışı bırakır; gezinme onu atlar |\n| `as?` | `React.ElementType` | `'button'` | Render edilecek öğe türü |"
+    },
+    "bf1ebe3e4545": {
+      "source": "#### HTML Attributes {#html-attributes-1}",
+      "translation": "#### HTML Öznitelikleri {#html-attributes-1}"
+    },
+    "c21d4df9859e": {
+      "source": "| Attribute      | Value                          | Purpose                     |\n| -------------- | ------------------------------ | --------------------------- |\n| `aria-pressed` | `true \\| false`                | Pressed state (Spar Button) |\n| `data-pressed` | present when pressed           | Styling hook (Spar Button)  |\n| `data-value`   | the item `value`               | Identifies the item         |\n| `tabindex`     | `0` on the tab stop, else `-1` | Roving tabindex             |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| -------------- | ------------------------------ | --------------------------- |\n| `aria-pressed` | `true \\| false` | Basılı durum (Spar Button) |\n| `data-pressed` | basılıyken bulunur | Stil kancası (Spar Button) |\n| `data-value` | öğenin `value` değeri | Öğeyi tanımlar |\n| `tabindex` | tab durağında `0`, aksi halde `-1` | Gezici tabindex |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "dfac159238fc": {
+      "source": "| Key               | Action                                                |\n| ----------------- | ----------------------------------------------------- |\n| `Tab`             | Moves focus into the group (one stop), then out of it |\n| `ArrowRight/Left` | Next / previous item when horizontal; wraps           |\n| `ArrowDown/Up`    | Next / previous item when vertical; wraps             |\n| `Home` / `End`    | First / last enabled item                             |\n| `Space` / `Enter` | Presses or releases the focused item                  |",
+      "translation": "| Tuş | Eylem |\n| ----------------- | ----------------------------------------------------- |\n| `Tab` | Odağı gruba (tek durak) ve ardından gruptan dışarı taşır |\n| `ArrowRight/Left` | Yatayken sonraki / önceki öğe; başa sarar |\n| `ArrowDown/Up` | Dikeyken sonraki / önceki öğe; başa sarar |\n| `Home` / `End` | İlk / son etkin öğe |\n| `Space` / `Enter` | Odaktaki öğeye basar veya onu bırakır |"
+    }
+  }
+}

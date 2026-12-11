@@ -1,0 +1,245 @@
+{
+  "source": "headless/Components/Tabs.mdx",
+  "segments": {
+    "2a4d562b1d9a": {
+      "source": "Tabs",
+      "translation": "Tabs"
+    },
+    "3a913a9e85ab": {
+      "source": "Headless tabs primitives for organizing related content into labeled panels with accessible keyboard navigation and controlled or uncontrolled selection.",
+      "translation": "Headless-Tabs-Primitives, um zusammengehörige Inhalte in beschriftete Panels zu gliedern, mit barrierefreier Tastaturnavigation und kontrollierter oder unkontrollierter Auswahl."
+    },
+    "4f2d2f85d12c": {
+      "source": "# Tabs {#tabs}",
+      "translation": "# Tabs {#tabs}"
+    },
+    "386a8bf5f792": {
+      "source": "A headless, accessible tabs component that provides complete keyboard\nnavigation, orientation support, and ARIA compliance for tabbed interfaces.",
+      "translation": "Eine barrierefreie Headless-Tabs-Komponente mit vollständiger Tastaturnavigation,\nUnterstützung für Ausrichtungen und ARIA-Konformität für Oberflächen mit Tabs."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Live-Demo {#live-demo}"
+    },
+    "fb8dfbc758e4": {
+      "source": "This demo starts with the `Trend` tab selected and highlights the active trigger\nwith an underline treatment.",
+      "translation": "Diese Demo startet mit ausgewähltem Tab `Trend` und hebt den aktiven Trigger\nmit einer Unterstreichung hervor."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Funktionen {#features}"
+    },
+    "eba41098abc2": {
+      "source": "- ✅ Controlled and uncontrolled state management\n- ✅ Automatic first-tab selection in uncontrolled mode when no `value` /\n  `defaultValue` is provided (without calling `onValueChange`)\n- ✅ Horizontal and vertical orientation configuration\n- ✅ Automatic and manual activation behavior\n- ✅ Lazy content rendering for performance\n- ✅ Force mount option for always-rendered content\n- ✅ Polymorphic rendering with `as` prop\n- ✅ Render props pattern for Tabs.Trigger customization\n- ✅ Disabled tab support",
+      "translation": "- ✅ Kontrollierte und unkontrollierte Zustandsverwaltung\n- ✅ Automatische Auswahl des ersten Tabs im unkontrollierten Modus, wenn weder `value` noch\n  `defaultValue` angegeben ist (ohne Aufruf von `onValueChange`)\n- ✅ Konfigurierbare horizontale und vertikale Ausrichtung\n- ✅ Automatisches und manuelles Aktivierungsverhalten\n- ✅ Lazy Rendering der Inhalte für bessere Performance\n- ✅ Option Force Mount für immer gerenderte Inhalte\n- ✅ Polymorphes Rendering mit der Prop `as`\n- ✅ Render-Props-Muster zur Anpassung von Tabs.Trigger\n- ✅ Unterstützung für deaktivierte Tabs"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Aufbau {#anatomy}"
+    },
+    "74bdc3f84bae": {
+      "source": "The Tabs component consists of compound parts that work together:",
+      "translation": "Die Tabs-Komponente besteht aus zusammengesetzten Teilen, die zusammenarbeiten:"
+    },
+    "63c8d38df920": {
+      "source": "### Data Flow {#data-flow}",
+      "translation": "### Datenfluss {#data-flow}"
+    },
+    "41c49ad62975": {
+      "source": "1. **Tabs.Root** manages selected value state and provides context to\n   descendants\n2. **Tabs.List** handles roving focus and keyboard-driven tab traversal\n3. **Tabs.Trigger** registers itself in the tab registry and updates selection\n4. **Tabs.Content** renders the matching panel and reflects active/inactive\n   state",
+      "translation": "1. **Tabs.Root** verwaltet den Zustand des ausgewählten Werts und stellt den Nachfahren\n   den Context bereit\n2. **Tabs.List** übernimmt den Roving Focus und das Durchlaufen der Tabs per Tastatur\n3. **Tabs.Trigger** registriert sich in der Tab-Registry und aktualisiert die Auswahl\n4. **Tabs.Content** rendert das passende Panel und spiegelt den Zustand aktiv/inaktiv\n   wider"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Codebeispiele {#code-examples}"
+    },
+    "51c14c4366b8": {
+      "source": "### Controlled Tabs {#controlled-tabs}",
+      "translation": "### Kontrollierte Tabs {#controlled-tabs}"
+    },
+    "8e4ea39b5060": {
+      "source": "Use controlled tabs when the active panel needs to stay synced with routing,\nsaved preferences, or external UI state.",
+      "translation": "Verwenden Sie kontrollierte Tabs, wenn das aktive Panel mit dem Routing,\ngespeicherten Einstellungen oder externem UI-Zustand synchron bleiben muss."
+    },
+    "83018e48d3a1": {
+      "source": "### Vertical Orientation {#vertical-orientation}",
+      "translation": "### Vertikale Ausrichtung {#vertical-orientation}"
+    },
+    "ee50ce3c4e0f": {
+      "source": "Vertical tabs work well for settings pages and other layouts where labels need\nmore room.",
+      "translation": "Vertikale Tabs eignen sich gut für Einstellungsseiten und andere Layouts, in denen Beschriftungen\nmehr Platz brauchen."
+    },
+    "a58689bc3c0f": {
+      "source": "### Manual Activation Mode {#manual-activation-mode}",
+      "translation": "### Manueller Aktivierungsmodus {#manual-activation-mode}"
+    },
+    "4bb242d4247b": {
+      "source": "Manual activation separates focus from selection so users can explore tab labels\nwith the keyboard before committing.",
+      "translation": "Die manuelle Aktivierung trennt Fokus und Auswahl, sodass Benutzer die Tab-Beschriftungen\nmit der Tastatur erkunden können, bevor sie eine Auswahl treffen."
+    },
+    "6944a9ce28c9": {
+      "source": "### Render Props Pattern {#render-props-pattern}",
+      "translation": "### Render-Props-Muster {#render-props-pattern}"
+    },
+    "5146caa7c0fa": {
+      "source": "Render props let you build richer trigger content while still reading tab\nselection and focus state from the component.",
+      "translation": "Mit Render-Props können Sie reichhaltigere Trigger-Inhalte erstellen und dabei weiterhin den\nAuswahl- und Fokuszustand des Tabs aus der Komponente auslesen."
+    },
+    "d37ebc86ffad": {
+      "source": "### Force Mount Content {#force-mount-content}",
+      "translation": "### Inhalte mit Force Mount {#force-mount-content}"
+    },
+    "bb281e0a98ed": {
+      "source": "Use `forceMount` for panels that should stay in the DOM, such as forms, media\nplayers, or stateful widgets.",
+      "translation": "Verwenden Sie `forceMount` für Panels, die im DOM bleiben sollen, etwa Formulare, Media-Player oder Widgets mit Zustand."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    },
+    "b37cc9a1a9c7": {
+      "source": "### Tabs / Tabs.Root {#tabs--tabsroot}",
+      "translation": "### Tabs / Tabs.Root {#tabs--tabsroot}"
+    },
+    "b07143778a8f": {
+      "source": "The root state container for the tabs system. `Tabs` and `Tabs.Root` are the\nsame component - the difference is only import/notation style.",
+      "translation": "Der Root-Zustandscontainer des Tabs-Systems. `Tabs` und `Tabs.Root` sind dieselbe\nKomponente – der Unterschied liegt nur im Import- bzw. Schreibstil."
+    },
+    "6e8cd44d464c": {
+      "source": "#### Props {#props}",
+      "translation": "#### Props {#props}"
+    },
+    "9339aaf48691": {
+      "source": "| Name              | Type                                                | Default        | Description                                                            |\n| ----------------- | --------------------------------------------------- | -------------- | ---------------------------------------------------------------------- |\n| `id?`             | `string`                                            | `undefined`    | Base id used to derive trigger/panel ids (`{id}-trigger-{value}` etc.) |\n| `value?`          | `string`                                            | `undefined`    | Controlled selected tab value                                          |\n| `defaultValue?`   | `string`                                            | `undefined`    | Initial selected tab value for uncontrolled usage                      |\n| `onValueChange?`  | `(value: string) => void`                           | `undefined`    | Called when the user changes the selected tab; never on mount          |\n| `orientation?`    | `'horizontal' \\| 'vertical'`                        | `'horizontal'` | Orientation used by list/panels and keyboard rules                     |\n| `dir?`            | `'ltr' \\| 'rtl'`                                    | `'ltr'`        | Direction used by horizontal arrow navigation                          |\n| `activationMode?` | `'automatic' \\| 'manual'`                           | `'automatic'`  | `automatic`: focus activates, `manual`: Enter/Space activates          |\n| `as?`             | `React.ElementType`                                 | `'div'`        | Element type to render                                                 |\n| `...props`        | `ComponentPropsWithRef<'div'>` + `as` element props | —              | Forwards supported HTML attributes/events to the rendered root element |",
+      "translation": "| Name              | Typ                                                 | Standard       | Beschreibung                                                           |\n| ----------------- | --------------------------------------------------- | -------------- | ---------------------------------------------------------------------- |\n| `id?`             | `string`                                            | `undefined`    | Basis-ID, aus der die IDs von Triggern/Panels abgeleitet werden (`{id}-trigger-{value}` usw.) |\n| `value?`          | `string`                                            | `undefined`    | Kontrollierter Wert des ausgewählten Tabs                              |\n| `defaultValue?`   | `string`                                            | `undefined`    | Anfänglicher Wert des ausgewählten Tabs bei unkontrollierter Verwendung |\n| `onValueChange?`  | `(value: string) => void`                           | `undefined`    | Wird aufgerufen, wenn der Benutzer den ausgewählten Tab ändert; nie beim Mounten |\n| `orientation?`    | `'horizontal' \\| 'vertical'`                        | `'horizontal'` | Ausrichtung für Liste/Panels und Tastaturregeln                        |\n| `dir?`            | `'ltr' \\| 'rtl'`                                    | `'ltr'`        | Richtung für die horizontale Pfeilnavigation                           |\n| `activationMode?` | `'automatic' \\| 'manual'`                           | `'automatic'`  | `automatic`: Fokus aktiviert, `manual`: Enter/Space aktiviert          |\n| `as?`             | `React.ElementType`                                 | `'div'`        | Zu rendernder Elementtyp                                               |\n| `...props`        | `ComponentPropsWithRef<'div'>` + `as` element props | —              | Leitet unterstützte HTML-Attribute/Events an das gerenderte Root-Element weiter |"
+    },
+    "96b4d078952b": {
+      "source": "#### Events {#events}",
+      "translation": "#### Events {#events}"
+    },
+    "76aedefaed69": {
+      "source": "| Name             | Parameters      | Description                 | When Triggered                                                                                                             |\n| ---------------- | --------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------- |\n| `onValueChange?` | `value: string` | Reports next selected value | The value changes via click, keyboard activation, or `select()`; not fired on mount or when re-activating the selected tab |",
+      "translation": "| Name             | Parameter       | Beschreibung                | Auslöser                                                                                                                   |\n| ---------------- | --------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------- |\n| `onValueChange?` | `value: string` | Meldet den nächsten ausgewählten Wert | Der Wert ändert sich per Klick, Tastaturaktivierung oder `select()`; wird nicht beim Mounten oder beim erneuten Aktivieren des ausgewählten Tabs ausgelöst |"
+    },
+    "cbb35fcb17c8": {
+      "source": "#### HTML Attributes {#html-attributes}",
+      "translation": "#### HTML-Attribute {#html-attributes}"
+    },
+    "c3ab709b95e6": {
+      "source": "| Attribute          | Value                    | Purpose                           |\n| ------------------ | ------------------------ | --------------------------------- |\n| `data-orientation` | `horizontal \\| vertical` | Exposes configured orientation    |\n| `data-dir`         | `ltr \\| rtl`             | Exposes configured text direction |",
+      "translation": "| Attribut           | Wert                     | Zweck                             |\n| ------------------ | ------------------------ | --------------------------------- |\n| `data-orientation` | `horizontal \\| vertical` | Gibt die konfigurierte Ausrichtung an |\n| `data-dir`         | `ltr \\| rtl`             | Gibt die konfigurierte Textrichtung an |"
+    },
+    "d3f549fbad6e": {
+      "source": "### Tabs.List {#tabslist}",
+      "translation": "### Tabs.List {#tabslist}"
+    },
+    "e3a0acf442bd": {
+      "source": "#### Props {#props-1}",
+      "translation": "#### Props {#props-1}"
+    },
+    "d3cc0cd4cc74": {
+      "source": "| Name       | Type                                                | Default | Description                                           |\n| ---------- | --------------------------------------------------- | ------- | ----------------------------------------------------- |\n| `as?`      | `React.ElementType`                                 | `'div'` | Element type to render                                |\n| `...props` | `ComponentPropsWithRef<'div'>` + `as` element props | —       | Forwards supported HTML attributes/events to the list |",
+      "translation": "| Name       | Typ                                                 | Standard | Beschreibung                                          |\n| ---------- | --------------------------------------------------- | ------- | ----------------------------------------------------- |\n| `as?`      | `React.ElementType`                                 | `'div'` | Zu rendernder Elementtyp                              |\n| `...props` | `ComponentPropsWithRef<'div'>` + `as` element props | —       | Leitet unterstützte HTML-Attribute/Events an die Liste weiter |"
+    },
+    "67bd1da75dde": {
+      "source": "#### Events {#events-1}",
+      "translation": "#### Events {#events-1}"
+    },
+    "8fa478c60220": {
+      "source": "| Name         | Parameters                                   | Description                   | When Triggered                                  |\n| ------------ | -------------------------------------------- | ----------------------------- | ----------------------------------------------- |\n| `onKeyDown?` | `event: React.KeyboardEvent<HTMLDivElement>` | Custom key handler (composed) | Called after built-in keyboard navigation logic |",
+      "translation": "| Name         | Parameter                                    | Beschreibung                  | Auslöser                                        |\n| ------------ | -------------------------------------------- | ----------------------------- | ----------------------------------------------- |\n| `onKeyDown?` | `event: React.KeyboardEvent<HTMLDivElement>` | Eigener Tasten-Handler (kombiniert) | Wird nach der eingebauten Logik für die Tastaturnavigation aufgerufen |"
+    },
+    "bf1ebe3e4545": {
+      "source": "#### HTML Attributes {#html-attributes-1}",
+      "translation": "#### HTML-Attribute {#html-attributes-1}"
+    },
+    "fa184450eca8": {
+      "source": "| Attribute          | Value                    | Purpose                              |\n| ------------------ | ------------------------ | ------------------------------------ |\n| `role`             | `tablist`                | Identifies the element as a tab list |\n| `aria-orientation` | `horizontal \\| vertical` | Indicates tab list orientation       |\n| `data-orientation` | `horizontal \\| vertical` | Indicates tab list orientation       |",
+      "translation": "| Attribut           | Wert                     | Zweck                                |\n| ------------------ | ------------------------ | ------------------------------------ |\n| `role`             | `tablist`                | Kennzeichnet das Element als Tab-Liste |\n| `aria-orientation` | `horizontal \\| vertical` | Gibt die Ausrichtung der Tab-Liste an |\n| `data-orientation` | `horizontal \\| vertical` | Gibt die Ausrichtung der Tab-Liste an |"
+    },
+    "7994e4700a81": {
+      "source": "### Tabs.Trigger {#tabstrigger}",
+      "translation": "### Tabs.Trigger {#tabstrigger}"
+    },
+    "4602497125e6": {
+      "source": "Extends all `Button` component props including polymorphic rendering via the\n`as` prop.",
+      "translation": "Übernimmt alle Props der `Button`-Komponente, einschließlich polymorphem Rendering über die\nProp `as`."
+    },
+    "a40e32885069": {
+      "source": "#### Props {#props-2}",
+      "translation": "#### Props {#props-2}"
+    },
+    "c35e2ac4687c": {
+      "source": "| Name               | Type                                                                      | Default     | Description                                             |\n| ------------------ | ------------------------------------------------------------------------- | ----------- | ------------------------------------------------------- |\n| `value`            | `string`                                                                  | —           | Unique identifier for this tab                          |\n| `children?`        | `React.ReactNode \\| ((state: TabsTriggerRenderProps) => React.ReactNode)` | `undefined` | Trigger content or render-prop function                 |\n| `as?`              | `React.ElementType`                                                       | `'button'`  | Element type to render                                  |\n| `disabled?`        | `boolean`                                                                 | `false`     | Disables trigger selection and interaction              |\n| `autoFocus?`       | `boolean`                                                                 | `false`     | Focuses trigger on mount                                |\n| `isLoading?`       | `boolean`                                                                 | `false`     | Inherited from `Button`; exposes loading semantics      |\n| `isPressed?`       | `boolean`                                                                 | `undefined` | Inherited from `Button`; enables toggle-button behavior |\n| `onPressedChange?` | `(pressed: boolean) => void`                                              | `undefined` | Inherited callback for toggle state changes             |\n| `...props`         | `Button` HTML/button props + `as` element props                           | —           | Forwards supported attributes/events to the trigger     |",
+      "translation": "| Name               | Typ                                                                       | Standard    | Beschreibung                                            |\n| ------------------ | ------------------------------------------------------------------------- | ----------- | ------------------------------------------------------- |\n| `value`            | `string`                                                                  | —           | Eindeutiger Bezeichner für diesen Tab                   |\n| `children?`        | `React.ReactNode \\| ((state: TabsTriggerRenderProps) => React.ReactNode)` | `undefined` | Trigger-Inhalt oder Render-Prop-Funktion                |\n| `as?`              | `React.ElementType`                                                       | `'button'`  | Zu rendernder Elementtyp                                |\n| `disabled?`        | `boolean`                                                                 | `false`     | Deaktiviert Auswahl und Interaktion des Triggers        |\n| `autoFocus?`       | `boolean`                                                                 | `false`     | Fokussiert den Trigger beim Mounten                     |\n| `isLoading?`       | `boolean`                                                                 | `false`     | Von `Button` geerbt; stellt Lade-Semantik bereit        |\n| `isPressed?`       | `boolean`                                                                 | `undefined` | Von `Button` geerbt; aktiviert Toggle-Button-Verhalten  |\n| `onPressedChange?` | `(pressed: boolean) => void`                                              | `undefined` | Geerbter Callback für Änderungen des Toggle-Zustands    |\n| `...props`         | `Button` HTML/button props + `as` element props                           | —           | Leitet unterstützte Attribute/Events an den Trigger weiter |"
+    },
+    "7fdb3284c2f9": {
+      "source": "#### TabsTriggerRenderProps {#tabstriggerrenderprops}",
+      "translation": "#### TabsTriggerRenderProps {#tabstriggerrenderprops}"
+    },
+    "1b888f8691cc": {
+      "source": "| Property      | Type          | Description                                  |\n| ------------- | ------------- | -------------------------------------------- |\n| `isSelected`  | `boolean`     | Whether this tab is currently selected       |\n| `select`      | `() => void`  | Function to select this tab programmatically |\n| `disabled`    | `boolean`     | Whether this tab is disabled                 |\n| `isFocused`   | `boolean`     | Whether this tab is currently focused        |\n| `orientation` | `Orientation` | The tab's orientation                        |",
+      "translation": "| Eigenschaft   | Typ           | Beschreibung                                 |\n| ------------- | ------------- | -------------------------------------------- |\n| `isSelected`  | `boolean`     | Ob dieser Tab gerade ausgewählt ist          |\n| `select`      | `() => void`  | Funktion, um diesen Tab programmatisch auszuwählen |\n| `disabled`    | `boolean`     | Ob dieser Tab deaktiviert ist                |\n| `isFocused`   | `boolean`     | Ob dieser Tab gerade fokussiert ist          |\n| `orientation` | `Orientation` | Die Ausrichtung des Tabs                     |"
+    },
+    "b19551478c1e": {
+      "source": "#### Events {#events-2}",
+      "translation": "#### Events {#events-2}"
+    },
+    "233c1e69afb5": {
+      "source": "| Name       | Parameters                                   | Description | When Triggered                           |\n| ---------- | -------------------------------------------- | ----------- | ---------------------------------------- |\n| `onClick?` | `event: React.MouseEvent<HTMLButtonElement>` | Tab clicked | User clicks the tab trigger              |\n| `onFocus?` | `event: React.FocusEvent<HTMLButtonElement>` | Tab focused | Tab receives focus via keyboard or mouse |\n| `onBlur?`  | `event: React.FocusEvent<HTMLButtonElement>` | Tab blurred | Tab loses focus                          |",
+      "translation": "| Name       | Parameter                                    | Beschreibung | Auslöser                                 |\n| ---------- | -------------------------------------------- | ----------- | ---------------------------------------- |\n| `onClick?` | `event: React.MouseEvent<HTMLButtonElement>` | Tab angeklickt | Benutzer klickt auf den Tab-Trigger   |\n| `onFocus?` | `event: React.FocusEvent<HTMLButtonElement>` | Tab fokussiert | Tab erhält den Fokus per Tastatur oder Maus |\n| `onBlur?`  | `event: React.FocusEvent<HTMLButtonElement>` | Tab verliert Fokus | Tab verliert den Fokus            |"
+    },
+    "315ce313198f": {
+      "source": "#### HTML Attributes {#html-attributes-2}",
+      "translation": "#### HTML-Attribute {#html-attributes-2}"
+    },
+    "2314bf78cd1d": {
+      "source": "| Attribute          | Value                          | Purpose                                                        |\n| ------------------ | ------------------------------ | -------------------------------------------------------------- |\n| `id`               | `\\${baseId}-trigger-\\${value}` | Stable trigger id used by panel relationship                   |\n| `role`             | `tab`                          | Identifies the element as a tab                                |\n| `aria-selected`    | `true \\| false`                | Indicates whether this tab is selected                         |\n| `aria-controls`    | `\\${baseId}-panel-\\${value}`   | References controlled tab panel                                |\n| `tabIndex`         | `0 \\| -1`                      | Implements roving tabindex behavior                            |\n| `disabled`         | `boolean`                      | Native disabled attribute when rendered as `button`            |\n| `aria-disabled`    | `true` (conditional)           | Added by `Button` when disabled and rendered as non-`button`   |\n| `data-state`       | `active \\| inactive`           | Exposes selected state                                         |\n| `data-orientation` | `horizontal \\| vertical`       | Exposes current orientation                                    |\n| `data-value`       | `string`                       | Stores trigger value for keyboard navigation                   |\n| `data-disabled`    | `'' \\| undefined`              | Inherited from `Button` when disabled                          |\n| `data-loading`     | `'' \\| undefined`              | Inherited from `Button` when `isLoading` is true               |\n| `data-pressed`     | `'' \\| undefined`              | Inherited from `Button` when toggle mode is active and pressed |\n| `data-autofocus`   | `'' \\| undefined`              | Inherited from `Button` when `autoFocus` is true               |",
+      "translation": "| Attribut           | Wert                           | Zweck                                                          |\n| ------------------ | ------------------------------ | -------------------------------------------------------------- |\n| `id`               | `\\${baseId}-trigger-\\${value}` | Stabile Trigger-ID für die Beziehung zum Panel                 |\n| `role`             | `tab`                          | Kennzeichnet das Element als Tab                               |\n| `aria-selected`    | `true \\| false`                | Gibt an, ob dieser Tab ausgewählt ist                          |\n| `aria-controls`    | `\\${baseId}-panel-\\${value}`   | Verweist auf das gesteuerte Tab-Panel                          |\n| `tabIndex`         | `0 \\| -1`                      | Implementiert das Roving-Tabindex-Verhalten                    |\n| `disabled`         | `boolean`                      | Natives disabled-Attribut beim Rendern als `button`            |\n| `aria-disabled`    | `true` (bedingt)               | Von `Button` gesetzt, wenn deaktiviert und nicht als `button` gerendert |\n| `data-state`       | `active \\| inactive`           | Gibt den Auswahlzustand an                                     |\n| `data-orientation` | `horizontal \\| vertical`       | Gibt die aktuelle Ausrichtung an                               |\n| `data-value`       | `string`                       | Speichert den Trigger-Wert für die Tastaturnavigation          |\n| `data-disabled`    | `'' \\| undefined`              | Von `Button` geerbt, wenn deaktiviert                          |\n| `data-loading`     | `'' \\| undefined`              | Von `Button` geerbt, wenn `isLoading` true ist                 |\n| `data-pressed`     | `'' \\| undefined`              | Von `Button` geerbt, wenn der Toggle-Modus aktiv und gedrückt ist |\n| `data-autofocus`   | `'' \\| undefined`              | Von `Button` geerbt, wenn `autoFocus` true ist                 |"
+    },
+    "f77e5cb74b5c": {
+      "source": "### Tabs.Content {#tabscontent}",
+      "translation": "### Tabs.Content {#tabscontent}"
+    },
+    "9a92ba336c8e": {
+      "source": "#### Props {#props-3}",
+      "translation": "#### Props {#props-3}"
+    },
+    "03ab29e61ec6": {
+      "source": "| Name          | Type                                                | Default | Description                                 |\n| ------------- | --------------------------------------------------- | ------- | ------------------------------------------- |\n| `value`       | `string`                                            | —       | Unique identifier matching a `Tabs.Trigger` |\n| `forceMount?` | `boolean`                                           | `false` | Keeps panel mounted even when inactive      |\n| `as?`         | `React.ElementType`                                 | `'div'` | Element type to render                      |\n| `...props`    | `ComponentPropsWithRef<'div'>` + `as` element props | —       | Forwards supported HTML attributes/events   |",
+      "translation": "| Name          | Typ                                                 | Standard | Beschreibung                                |\n| ------------- | --------------------------------------------------- | ------- | ------------------------------------------- |\n| `value`       | `string`                                            | —       | Eindeutiger Bezeichner passend zu einem `Tabs.Trigger` |\n| `forceMount?` | `boolean`                                           | `false` | Hält das Panel auch im inaktiven Zustand gemountet |\n| `as?`         | `React.ElementType`                                 | `'div'` | Zu rendernder Elementtyp                    |\n| `...props`    | `ComponentPropsWithRef<'div'>` + `as` element props | —       | Leitet unterstützte HTML-Attribute/Events weiter |"
+    },
+    "baf96a851998": {
+      "source": "#### Events {#events-3}",
+      "translation": "#### Events {#events-3}"
+    },
+    "84a8efff627a": {
+      "source": "No component-specific events are defined. Standard forwarded DOM events can be\npassed via `...props`.",
+      "translation": "Es sind keine komponentenspezifischen Events definiert. Standard-DOM-Events können\nüber `...props` weitergereicht werden."
+    },
+    "73dfd3b2100c": {
+      "source": "#### HTML Attributes {#html-attributes-3}",
+      "translation": "#### HTML-Attribute {#html-attributes-3}"
+    },
+    "d578a4aa689f": {
+      "source": "| Attribute          | Value                          | Purpose                                         |\n| ------------------ | ------------------------------ | ----------------------------------------------- |\n| `id`               | `\\${baseId}-panel-\\${value}`   | Stable panel id for trigger relationship        |\n| `role`             | `tabpanel`                     | Identifies the element as a tab panel           |\n| `aria-labelledby`  | `\\${baseId}-trigger-\\${value}` | References controlling trigger                  |\n| `tabIndex`         | `0`                            | Makes rendered panel programmatically focusable |\n| `hidden`           | `true \\| false`                | Marks mounted but inactive panel as hidden      |\n| `data-state`       | `active \\| inactive`           | Exposes panel active state                      |\n| `data-orientation` | `horizontal \\| vertical`       | Exposes current orientation                     |",
+      "translation": "| Attribut           | Wert                           | Zweck                                           |\n| ------------------ | ------------------------------ | ----------------------------------------------- |\n| `id`               | `\\${baseId}-panel-\\${value}`   | Stabile Panel-ID für die Beziehung zum Trigger  |\n| `role`             | `tabpanel`                     | Kennzeichnet das Element als Tab-Panel          |\n| `aria-labelledby`  | `\\${baseId}-trigger-\\${value}` | Verweist auf den steuernden Trigger             |\n| `tabIndex`         | `0`                            | Macht das gerenderte Panel programmatisch fokussierbar |\n| `hidden`           | `true \\| false`                | Markiert ein gemountetes, aber inaktives Panel als verborgen |\n| `data-state`       | `active \\| inactive`           | Gibt den Aktivzustand des Panels an             |\n| `data-orientation` | `horizontal \\| vertical`       | Gibt die aktuelle Ausrichtung an                |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Tastaturinteraktionen {#keyboard-interactions}"
+    },
+    "d685b84c1a77": {
+      "source": "| Key                | Action                            | Context         | Notes                                                                |\n| ------------------ | --------------------------------- | --------------- | -------------------------------------------------------------------- |\n| `Tab`              | Moves focus in document tab order | Global          | Browser-native behavior; not intercepted by `Tabs`                   |\n| `ArrowRight`       | Focuses next enabled tab          | Horizontal list | Uses `dir`; wraps when end is reached; skips disabled tabs           |\n| `ArrowLeft`        | Focuses previous enabled tab      | Horizontal list | Uses `dir`; wraps when start is reached; skips disabled tabs         |\n| `ArrowDown`        | Focuses next enabled tab          | Vertical list   | Wraps when end is reached; skips disabled tabs                       |\n| `ArrowUp`          | Focuses previous enabled tab      | Vertical list   | Wraps when start is reached; skips disabled tabs                     |\n| `Home`             | Focuses first enabled tab         | List focused    | Selects it in `automatic` mode                                       |\n| `End`              | Focuses last enabled tab          | List focused    | Selects it in `automatic` mode                                       |\n| `Enter` or `Space` | Activates focused trigger         | Trigger focused | Commits the focused tab in manual mode; ignored on disabled triggers |",
+      "translation": "| Taste              | Aktion                            | Kontext         | Hinweise                                                             |\n| ------------------ | --------------------------------- | --------------- | -------------------------------------------------------------------- |\n| `Tab`              | Verschiebt den Fokus in der Tab-Reihenfolge des Dokuments | Global | Natives Browserverhalten; wird von `Tabs` nicht abgefangen |\n| `ArrowRight`       | Fokussiert den nächsten aktivierten Tab | Horizontale Liste | Berücksichtigt `dir`; springt am Ende an den Anfang; überspringt deaktivierte Tabs |\n| `ArrowLeft`        | Fokussiert den vorherigen aktivierten Tab | Horizontale Liste | Berücksichtigt `dir`; springt am Anfang ans Ende; überspringt deaktivierte Tabs |\n| `ArrowDown`        | Fokussiert den nächsten aktivierten Tab | Vertikale Liste | Springt am Ende an den Anfang; überspringt deaktivierte Tabs  |\n| `ArrowUp`          | Fokussiert den vorherigen aktivierten Tab | Vertikale Liste | Springt am Anfang ans Ende; überspringt deaktivierte Tabs   |\n| `Home`             | Fokussiert den ersten aktivierten Tab | Liste fokussiert | Wählt ihn im Modus `automatic` aus                            |\n| `End`              | Fokussiert den letzten aktivierten Tab | Liste fokussiert | Wählt ihn im Modus `automatic` aus                           |\n| `Enter` or `Space` | Aktiviert den fokussierten Trigger | Trigger fokussiert | Übernimmt im manuellen Modus den fokussierten Tab; wird bei deaktivierten Triggern ignoriert |"
+    },
+    "1dc9c9d739d6": {
+      "source": "**Note:** In `automatic` mode, arrow/home/end navigation both focuses and\nselects. In `manual` mode, those keys only move focus; use `Enter` or `Space` to\ncommit selection after moving focus.",
+      "translation": "**Hinweis:** Im Modus `automatic` fokussiert und wählt die Navigation mit Pfeiltasten/Home/End\nzugleich aus. Im Modus `manual` verschieben diese Tasten nur den Fokus; verwenden Sie `Enter` oder `Space`, um\nnach dem Verschieben des Fokus die Auswahl zu übernehmen."
+    }
+  }
+}

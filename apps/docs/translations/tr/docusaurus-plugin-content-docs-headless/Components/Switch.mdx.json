@@ -1,0 +1,165 @@
+{
+  "source": "headless/Components/Switch.mdx",
+  "segments": {
+    "3e44c920427e": {
+      "source": "Switch",
+      "translation": "Switch"
+    },
+    "cd86bf2fef60": {
+      "source": "Headless switch primitive for on/off settings with accessible ARIA semantics, form integration, Field context awareness, and controlled or uncontrolled state.",
+      "translation": "Erişilebilir ARIA semantiği, form entegrasyonu, Field context farkındalığı ve kontrollü ya da kontrolsüz state ile açık/kapalı ayarlar için headless switch primitive'i."
+    },
+    "f8ff296d63ce": {
+      "source": "# Switch {#switch}",
+      "translation": "# Switch {#switch}"
+    },
+    "4a1aeebec336": {
+      "source": "Headless switch primitive for creating accessible on/off settings. Renders a\nsingle focusable element with `role=\"switch\"`; you compose the visual\ntrack/thumb in your own DOM and combine it with `<Field>` for labels,\ndescriptions, and validation wiring.",
+      "translation": "Erişilebilir açık/kapalı ayarlar oluşturmak için headless switch primitive'i.\n`role=\"switch\"` içeren tek bir odaklanabilir öğe oluşturur; görsel track/thumb'ı kendi\nDOM'unuzda birleştirir ve etiketler, açıklamalar ve doğrulama bağlantıları için `<Field>`\nile kullanırsınız."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "28a2bd4dfa0c": {
+      "source": "`Switch` is a single polymorphic element (default `<button>`) that emits\n`data-state=\"checked|unchecked\"`. The visual track/thumb live in your DOM as\nordinary children, and `<Field>` provides the label/description wiring.",
+      "translation": "`Switch`, `data-state=\"checked|unchecked\"` üreten tek bir polimorfik öğedir (varsayılan\n`<button>`). Görsel track/thumb, DOM'unuzda sıradan çocuklar olarak bulunur; etiket/açıklama\nbağlantılarını ise `<Field>` sağlar."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "b59c130bd3c4": {
+      "source": "- ✅ Single accessible control with `role=\"switch\"` and full ARIA wiring\n- ✅ Controlled (`checked`) and uncontrolled (`defaultChecked`) modes\n- ✅ Native form submission via hidden `input[type=\"checkbox\"]` (`name`,\n  `value`, `form`, `required`)\n- ✅ Inherits `disabled`, `readOnly`, `required`, and `invalid` from an ancestor\n  `<Field>`; direct props win\n- ✅ Render-prop children expose state for derived UI\n- ✅ Polymorphic via the `as` prop",
+      "translation": "- ✅ `role=\"switch\"` ve eksiksiz ARIA bağlantılarıyla tek bir erişilebilir kontrol\n- ✅ Kontrollü (`checked`) ve kontrolsüz (`defaultChecked`) modlar\n- ✅ Gizli `input[type=\"checkbox\"]` aracılığıyla yerel form gönderimi (`name`,\n  `value`, `form`, `required`)\n- ✅ `disabled`, `readOnly`, `required` ve `invalid` değerlerini üst öğedeki bir\n  `<Field>`'dan devralır; doğrudan verilen prop'lar önceliklidir\n- ✅ Render-prop çocukları, türetilmiş UI için durumu sunar\n- ✅ `as` prop'u aracılığıyla polimorfik"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "5a27ce42fd19": {
+      "source": "The Switch is a single interactive element. Compose surrounding layout, label,\nand description with `<Field>`; place the visual track and thumb inside the\nswitch as plain children so they can be styled freely.",
+      "translation": "Switch tek bir etkileşimli öğedir. Çevresindeki yerleşimi, etiketi ve açıklamayı `<Field>`\nile birleştirin; görsel track ve thumb'ı serbestçe stillendirilebilmeleri için switch'in\niçine düz çocuklar olarak yerleştirin."
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Yapı {#structure}"
+    },
+    "4b58b921320c": {
+      "source": "**Data flow:**",
+      "translation": "**Veri akışı:**"
+    },
+    "f54a079213b6": {
+      "source": "- `Switch` owns the controlled/uncontrolled checked state and toggles on click,\n  `Space`, and `Enter`.\n- When nested inside `<Field>`, `disabled`, `readOnly`, `required`, and\n  `invalid` are inherited automatically; props on `<Switch>` always take\n  precedence.\n- `aria-labelledby` and `aria-describedby` are wired to `Field.Label` and\n  `Field.Description` / `Field.ErrorMessage` when a Field ancestor is present.\n- When `name` is set, `Switch` renders a synchronized hidden\n  `input[type=\"checkbox\"]` for native form submission.",
+      "translation": "- `Switch`, kontrollü/kontrolsüz checked durumunu yönetir ve tıklama, `Space` ve `Enter`\n  ile değişir.\n- `<Field>` içine yerleştirildiğinde `disabled`, `readOnly`, `required` ve `invalid`\n  otomatik olarak devralınır; `<Switch>` üzerindeki prop'lar her zaman önceliklidir.\n- Bir Field üst öğesi mevcut olduğunda `aria-labelledby` ve `aria-describedby`,\n  `Field.Label` ve `Field.Description` / `Field.ErrorMessage`'a bağlanır.\n- `name` ayarlandığında `Switch`, yerel form gönderimi için senkronize edilmiş gizli bir\n  `input[type=\"checkbox\"]` oluşturur."
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "36ce4cb5c57a": {
+      "source": "### Basic Usage {#basic-usage}",
+      "translation": "### Temel Kullanım {#basic-usage}"
+    },
+    "a63a340e037a": {
+      "source": "### Controlled Switch {#controlled-switch}",
+      "translation": "### Kontrollü Switch {#controlled-switch}"
+    },
+    "d925f9042f0e": {
+      "source": "### Uncontrolled Switch {#uncontrolled-switch}",
+      "translation": "### Kontrolsüz Switch {#uncontrolled-switch}"
+    },
+    "9bc653aa241a": {
+      "source": "### Form Integration {#form-integration}",
+      "translation": "### Form Entegrasyonu {#form-integration}"
+    },
+    "e3bf4df38a62": {
+      "source": "Provide `name` and optional `value`. The hidden `input[type=\"checkbox\"]` is\nrendered automatically and submits alongside the rest of the form.",
+      "translation": "`name` ve isteğe bağlı `value` verin. Gizli `input[type=\"checkbox\"]` otomatik olarak\noluşturulur ve formun geri kalanıyla birlikte gönderilir."
+    },
+    "b4d18628781c": {
+      "source": "### Inheriting Field State {#inheriting-field-state}",
+      "translation": "### Field Durumunu Devralma {#inheriting-field-state}"
+    },
+    "579dd400ea15": {
+      "source": "When wrapped in `<Field>`, the Switch picks up `disabled`, `readOnly`,\n`required`, and `invalid` automatically.",
+      "translation": "`<Field>` ile sarıldığında Switch, `disabled`, `readOnly`, `required` ve `invalid`\ndeğerlerini otomatik olarak alır."
+    },
+    "82f0e145f1a7": {
+      "source": "### Render-prop Children {#render-prop-children}",
+      "translation": "### Render-prop Çocukları {#render-prop-children}"
+    },
+    "c55eb11547ba": {
+      "source": "Pass a function as children to derive UI from current state without subscribing\nexternally.",
+      "translation": "Harici olarak abone olmadan geçerli durumdan UI türetmek için çocuk olarak bir fonksiyon\ngeçirin."
+    },
+    "b77dc8df27a8": {
+      "source": "### Custom Element {#custom-element}",
+      "translation": "### Özel Öğe {#custom-element}"
+    },
+    "859903365918": {
+      "source": "When `as` is not a native button, `aria-disabled` is emitted instead of the\n`disabled` HTML attribute.",
+      "translation": "`as` yerel bir buton olmadığında `disabled` HTML niteliği yerine `aria-disabled` üretilir."
+    },
+    "8a6976a38782": {
+      "source": "### Fully Custom Anatomy with `useSwitch` {#fully-custom-anatomy-with-useswitch}",
+      "translation": "### `useSwitch` ile Tamamen Özel Anatomi {#fully-custom-anatomy-with-useswitch}"
+    },
+    "56328c1a6a16": {
+      "source": "When you need a totally different DOM shape, use the low-level hook instead of\n`<Switch>`.",
+      "translation": "Tamamen farklı bir DOM yapısına ihtiyaç duyduğunuzda `<Switch>` yerine alt düzey hook'u\nkullanın."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "957402c4217a": {
+      "source": "### Switch {#switch-1}",
+      "translation": "### Switch {#switch-1}"
+    },
+    "b32e44eb857f": {
+      "source": "| Name              | Type                                                                 | Default     | Description                                                                      |\n| ----------------- | -------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------- |\n| `as?`             | `React.ElementType`                                                  | `\"button\"`  | Element or component to render as                                                |\n| `checked?`        | `boolean`                                                            | `undefined` | Controlled checked state                                                         |\n| `defaultChecked?` | `boolean`                                                            | `false`     | Initial checked state in uncontrolled mode                                       |\n| `onChange?`       | `(checked: boolean) => void`                                         | `undefined` | Called when checked state changes                                                |\n| `disabled?`       | `boolean`                                                            | inherited   | Prevents interaction; inherited from `<Field>` when omitted                      |\n| `readOnly?`       | `boolean`                                                            | inherited   | Keeps focus, blocks state changes; inherited from `<Field>`                      |\n| `required?`       | `boolean`                                                            | inherited   | Sets `aria-required` and hidden-input `required`; inherited from `<Field>`       |\n| `invalid?`        | `boolean`                                                            | inherited   | Sets `aria-invalid` and `data-invalid`; inherited from `<Field>`                 |\n| `name?`           | `string`                                                             | `undefined` | Hidden input name. When set, the hidden form input is rendered                   |\n| `value?`          | `string`                                                             | `\"on\"`      | Hidden input value when checked                                                  |\n| `form?`           | `string`                                                             | `undefined` | Associates the hidden input with an external form id                             |\n| `autoFocus?`      | `boolean`                                                            | `false`     | Focuses the control on mount                                                     |\n| `id?`             | `string`                                                             | generated   | Overrides the control id; ignored when inside `<Field>` (the field's id is used) |\n| `children?`       | `React.ReactNode \\| ((state: SwitchRenderProps) => React.ReactNode)` | `undefined` | Visual content (track/thumb) or render-prop function                             |\n| `...props`        | `ComponentPropsWithRef<\"button\">`                                    | `-`         | Other native props for the polymorphic element                                   |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ----------------- | -------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------- |\n| `as?` | `React.ElementType` | `\"button\"` | Hangi öğe veya komponent olarak oluşturulacağı |\n| `checked?` | `boolean` | `undefined` | Kontrollü checked durumu |\n| `defaultChecked?` | `boolean` | `false` | Kontrolsüz modda başlangıç checked durumu |\n| `onChange?` | `(checked: boolean) => void` | `undefined` | Checked durumu değiştiğinde çağrılır |\n| `disabled?` | `boolean` | devralınır | Etkileşimi engeller; verilmezse `<Field>`'dan devralınır |\n| `readOnly?` | `boolean` | devralınır | Odağı korur, durum değişikliklerini engeller; `<Field>`'dan devralınır |\n| `required?` | `boolean` | devralınır | `aria-required` ve gizli input'un `required` değerini ayarlar; `<Field>`'dan devralınır |\n| `invalid?` | `boolean` | devralınır | `aria-invalid` ve `data-invalid` ayarlar; `<Field>`'dan devralınır |\n| `name?` | `string` | `undefined` | Gizli input adı. Ayarlandığında gizli form input'u oluşturulur |\n| `value?` | `string` | `\"on\"` | İşaretliyken gizli input değeri |\n| `form?` | `string` | `undefined` | Gizli input'u harici bir form id'siyle ilişkilendirir |\n| `autoFocus?` | `boolean` | `false` | Bağlandığında kontrole odaklanır |\n| `id?` | `string` | oluşturulur | Kontrol id'sini geçersiz kılar; `<Field>` içindeyken yok sayılır (alanın id'si kullanılır) |\n| `children?` | `React.ReactNode \\| ((state: SwitchRenderProps) => React.ReactNode)` | `undefined` | Görsel içerik (track/thumb) veya render-prop fonksiyonu |\n| `...props` | `ComponentPropsWithRef<\"button\">` | `-` | Polimorfik öğe için diğer yerel prop'lar |"
+    },
+    "2786dd99e64a": {
+      "source": "### SwitchRenderProps {#switchrenderprops}",
+      "translation": "### SwitchRenderProps {#switchrenderprops}"
+    },
+    "917a617390c0": {
+      "source": "| Property     | Type                         | Description                                        |\n| ------------ | ---------------------------- | -------------------------------------------------- |\n| `checked`    | `boolean`                    | Whether the switch is currently checked            |\n| `setChecked` | `(checked: boolean) => void` | Function to programmatically set the checked state |\n| `disabled`   | `boolean`                    | Resolved disabled state                            |\n| `readOnly`   | `boolean`                    | Resolved read-only state                           |\n| `required`   | `boolean`                    | Resolved required state                            |\n| `invalid`    | `boolean`                    | Resolved invalid state                             |\n| `isFocused`  | `boolean`                    | Whether the switch currently has focus             |\n| `isHovered`  | `boolean`                    | Whether the switch is being hovered                |\n| `isPressed`  | `boolean`                    | Whether the switch is being pressed                |",
+      "translation": "| Özellik | Tür | Açıklama |\n| ------------ | ---------------------------- | -------------------------------------------------- |\n| `checked` | `boolean` | Switch'in şu anda işaretli olup olmadığı |\n| `setChecked` | `(checked: boolean) => void` | Checked durumunu programatik olarak ayarlayan fonksiyon |\n| `disabled` | `boolean` | Çözümlenmiş devre dışı durumu |\n| `readOnly` | `boolean` | Çözümlenmiş salt okunur durumu |\n| `required` | `boolean` | Çözümlenmiş zorunlu durumu |\n| `invalid` | `boolean` | Çözümlenmiş geçersiz durumu |\n| `isFocused` | `boolean` | Switch'in şu anda odakta olup olmadığı |\n| `isHovered` | `boolean` | Switch'in üzerine gelinip gelinmediği |\n| `isPressed` | `boolean` | Switch'e basılıp basılmadığı |"
+    },
+    "e0e90be92ca9": {
+      "source": "## HTML Attributes {#html-attributes}",
+      "translation": "## HTML Nitelikleri {#html-attributes}"
+    },
+    "d9dd14c396cc": {
+      "source": "| Attribute          | Value                      | Purpose                                       |\n| ------------------ | -------------------------- | --------------------------------------------- |\n| `role`             | `\"switch\"`                 | Applies switch semantics                      |\n| `aria-checked`     | `boolean`                  | Reflects checked state                        |\n| `aria-labelledby`  | `string`                   | Wired to `Field.Label` when inside `<Field>`  |\n| `aria-describedby` | `string`                   | Wired to `Field.Description` / `ErrorMessage` |\n| `aria-readonly`    | `true`                     | Present when read-only                        |\n| `aria-required`    | `true`                     | Present when required                         |\n| `aria-invalid`     | `true`                     | Present when invalid                          |\n| `data-switch`      | `\"\"`                       | Marker attribute                              |\n| `data-state`       | `\"checked\" \\| \"unchecked\"` | Checked state token                           |\n| `data-checked`     | `\"\"`                       | Present when checked                          |\n| `data-disabled`    | `\"\"`                       | Present when disabled                         |\n| `data-readonly`    | `\"\"`                       | Present when read-only                        |\n| `data-required`    | `\"\"`                       | Present when required                         |\n| `data-invalid`     | `\"\"`                       | Present when invalid                          |\n| `data-focus`       | `\"\"`                       | Present while focused                         |\n| `data-hover`       | `\"\"`                       | Present while hovered                         |\n| `data-active`      | `\"\"`                       | Present while pressed                         |",
+      "translation": "| Nitelik | Değer | Amaç |\n| ------------------ | -------------------------- | --------------------------------------------- |\n| `role` | `\"switch\"` | Switch semantiğini uygular |\n| `aria-checked` | `boolean` | Checked durumunu yansıtır |\n| `aria-labelledby` | `string` | `<Field>` içindeyken `Field.Label`'a bağlanır |\n| `aria-describedby` | `string` | `Field.Description` / `ErrorMessage`'a bağlanır |\n| `aria-readonly` | `true` | Salt okunurken mevcut |\n| `aria-required` | `true` | Zorunluyken mevcut |\n| `aria-invalid` | `true` | Geçersizken mevcut |\n| `data-switch` | `\"\"` | İşaretçi nitelik |\n| `data-state` | `\"checked\" \\| \"unchecked\"` | Checked durum token'ı |\n| `data-checked` | `\"\"` | İşaretliyken mevcut |\n| `data-disabled` | `\"\"` | Devre dışıyken mevcut |\n| `data-readonly` | `\"\"` | Salt okunurken mevcut |\n| `data-required` | `\"\"` | Zorunluyken mevcut |\n| `data-invalid` | `\"\"` | Geçersizken mevcut |\n| `data-focus` | `\"\"` | Odaktayken mevcut |\n| `data-hover` | `\"\"` | Üzerine gelindiğinde mevcut |\n| `data-active` | `\"\"` | Basılıyken mevcut |"
+    },
+    "ce14e44b1ba3": {
+      "source": "## Hidden Input {#hidden-input}",
+      "translation": "## Gizli Input {#hidden-input}"
+    },
+    "424eebdac59a": {
+      "source": "`Switch` renders a hidden `input[type=\"checkbox\"]` only when `name` is provided.",
+      "translation": "`Switch` yalnızca `name` verildiğinde gizli bir `input[type=\"checkbox\"]` oluşturur."
+    },
+    "e04c0df4bae9": {
+      "source": "| Attribute     | Value        | Purpose                                  |\n| ------------- | ------------ | ---------------------------------------- |\n| `type`        | `\"checkbox\"` | Enables native form submission semantics |\n| `name`        | `string`     | Form field name                          |\n| `value`       | `string`     | Submitted value when checked             |\n| `form`        | `string`     | Associates input to external form id     |\n| `required`    | `boolean`    | Participates in native form validation   |\n| `checked`     | `boolean`    | Mirrors switch checked state             |\n| `disabled`    | `boolean`    | Mirrors disabled state                   |\n| `tabIndex`    | `-1`         | Keeps hidden input out of tab sequence   |\n| `aria-hidden` | `true`       | Hides input from assistive tech tree     |",
+      "translation": "| Nitelik | Değer | Amaç |\n| ------------- | ------------ | ---------------------------------------- |\n| `type` | `\"checkbox\"` | Yerel form gönderimi semantiğini etkinleştirir |\n| `name` | `string` | Form alanı adı |\n| `value` | `string` | İşaretliyken gönderilen değer |\n| `form` | `string` | Input'u harici form id'siyle ilişkilendirir |\n| `required` | `boolean` | Yerel form doğrulamasına katılır |\n| `checked` | `boolean` | Switch'in checked durumunu yansıtır |\n| `disabled` | `boolean` | Devre dışı durumunu yansıtır |\n| `tabIndex` | `-1` | Gizli input'u sekme sırasının dışında tutar |\n| `aria-hidden` | `true` | Input'u yardımcı teknoloji ağacından gizler |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "2e7b08cbddb5": {
+      "source": "| Key           | Action                | Notes                                                   |\n| ------------- | --------------------- | ------------------------------------------------------- |\n| `Tab`         | Moves focus to switch | Skipped when `disabled` is `true`                       |\n| `Shift + Tab` | Moves focus backward  | Standard reverse tab navigation                         |\n| `Space`       | Toggles checked state | No state change when `disabled` or `readOnly` is `true` |\n| `Enter`       | Toggles checked state | No state change when `disabled` or `readOnly` is `true` |",
+      "translation": "| Tuş | Eylem | Notlar |\n| ------------- | --------------------- | ------------------------------------------------------- |\n| `Tab` | Odağı switch'e taşır | `disabled` `true` olduğunda atlanır |\n| `Shift + Tab` | Odağı geriye taşır | Standart geri sekme gezinmesi |\n| `Space` | Checked durumunu değiştirir | `disabled` veya `readOnly` `true` olduğunda durum değişmez |\n| `Enter` | Checked durumunu değiştirir | `disabled` veya `readOnly` `true` olduğunda durum değişmez |"
+    }
+  }
+}

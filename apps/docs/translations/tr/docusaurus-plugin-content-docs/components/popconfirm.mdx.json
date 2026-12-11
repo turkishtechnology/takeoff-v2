@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/popconfirm.mdx",
+  "segments": {
+    "bab962f99d8a": {
+      "source": "Popconfirm",
+      "translation": "Popconfirm"
+    },
+    "5d66c6a90269": {
+      "source": "A small confirmation bubble anchored to the control that triggers a risky action. Built on Spar's headless Popconfirm primitive.",
+      "translation": "Riskli bir eylemi tetikleyen kontrole bağlı küçük bir onay balonu. Spar'ın headless Popconfirm primitifi üzerine kuruludur."
+    },
+    "3236f18bb2ae": {
+      "source": "# Popconfirm {#popconfirm}",
+      "translation": "# Popconfirm {#popconfirm}"
+    },
+    "4f6024d54abf": {
+      "source": "`Popconfirm` asks the user to confirm an action in a small bubble next to the\ncontrol that started it, without the weight of a modal `Dialog`. It wraps the\nSpar headless Popconfirm primitive (a non-modal Popover with confirm / cancel\nactions) and adds the Takeoff look: `variant`, the status icon, and Takeoff\nButtons for the actions.",
+      "translation": "`Popconfirm`, kullanıcıdan bir eylemi, modal bir `Dialog` kadar ağır olmadan, eylemi başlatan\nkontrolün yanındaki küçük bir balonda onaylamasını ister. Spar headless Popconfirm\nprimitifini (onay / iptal eylemleri olan modal olmayan bir Popover) sarar ve Takeoff\ngörünümünü ekler: `variant`, durum ikonu ve eylemler için Takeoff Button'ları."
+    },
+    "ec1bd7109535": {
+      "source": "Use it for reversible or low-impact actions the user started on purpose (delete\na row, discard a draft). For destructive actions that need more context, use a\n`Dialog`.",
+      "translation": "Kullanıcının bilerek başlattığı, geri alınabilir veya etkisi düşük eylemler için kullanın (bir\nsatırı silmek, bir taslağı atmak). Daha fazla bağlam gerektiren yıkıcı eylemler için bir\n`Dialog` kullanın."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Deneme Alanı {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varyantlar {#variants}"
+    },
+    "39b488b3a648": {
+      "source": "`variant` on `Popconfirm.Content` sets the panel colour and the defaults of the\nicon and the buttons:",
+      "translation": "`Popconfirm.Content` üzerindeki `variant`, panel rengini ve ikon ile düğmelerin\nvarsayılanlarını belirler:"
+    },
+    "c8af18d28a9a": {
+      "source": "| Variant                                   | Icon                        | Confirm button      | Cancel button |\n| ----------------------------------------- | --------------------------- | ------------------- | ------------- |\n| `white` (default)                         | warning circle, primary red | `primary`, filled   | `black`, text |\n| `dark`                                    | warning circle, light       | `white`, filled     | `white`, text |\n| `info` / `success` / `warning` / `danger` | status sign (bordered tile) | same status, filled | `black`, text |",
+      "translation": "| Varyant | İkon | Onay düğmesi | İptal düğmesi |\n| ----------------------------------------- | --------------------------- | ------------------- | ------------- |\n| `white` (varsayılan) | uyarı dairesi, birincil kırmızı | `primary`, dolu | `black`, metin |\n| `dark` | uyarı dairesi, açık | `white`, dolu | `white`, metin |\n| `info` / `success` / `warning` / `danger` | durum işareti (kenarlıklı kutucuk) | aynı durum, dolu | `black`, metin |"
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Yerleşim {#placement}"
+    },
+    "6056b1720db6": {
+      "source": "`side` (default `bottom`) and `align` (default `center`) place the panel; it\nflips and shifts to stay on screen. `Popconfirm.Arrow` follows the trigger —\nFigma's pointer position (top / bottom / left / right) and pointer align (left /\nmiddle / right) are the result of `side` and `align`.",
+      "translation": "`side` (varsayılan `bottom`) ve `align` (varsayılan `center`) paneli konumlandırır; panel\nekranda kalmak için ters çevrilir ve kaydırılır. `Popconfirm.Arrow` tetikleyiciyi izler;\nFigma'daki işaretçi konumu (üst / alt / sol / sağ) ve işaretçi hizalaması (sol /\norta / sağ), `side` ve `align` değerlerinin sonucudur."
+    },
+    "0d9077891591": {
+      "source": "## Async confirm {#async-confirm}",
+      "translation": "## Asenkron onay {#async-confirm}"
+    },
+    "3068a0c47afa": {
+      "source": "When `onConfirm` returns a promise, the popconfirm stays open and\n`Popconfirm.Confirm` shows its loading state until the promise settles. It\ncloses when the promise resolves and stays open when it rejects (handle and show\nthe error inside `onConfirm`). Clicks while pending do not start a second\nconfirm. Function children receive `{ isPending }`.",
+      "translation": "`onConfirm` bir promise döndürdüğünde popconfirm açık kalır ve promise sonuçlanana kadar\n`Popconfirm.Confirm` yükleniyor durumunu gösterir. Promise resolve olduğunda kapanır,\nreject olduğunda açık kalır (hatayı `onConfirm` içinde işleyip gösterin). Beklemedeyken\nyapılan tıklamalar ikinci bir onay başlatmaz. Fonksiyon children `{ isPending }` alır."
+    },
+    "9e222684e2a6": {
+      "source": "## Custom labels and buttons {#custom-labels-and-buttons}",
+      "translation": "## Özel etiketler ve düğmeler {#custom-labels-and-buttons}"
+    },
+    "4a4dcc2d8278": {
+      "source": "`Popconfirm.Cancel` and `Popconfirm.Confirm` default to `No` / `Yes`; pass\nchildren to change them (or set them once for the app through\n`TakeoffSparProvider` `components.PopconfirmConfirm.defaultProps.children`).\n`variant`, `appearance`, `startContent` and `endContent` override the button\nlook. Leave `Popconfirm.Icon` out for a text-only bubble, or give it children\nfor a custom glyph.",
+      "translation": "`Popconfirm.Cancel` ve `Popconfirm.Confirm` varsayılan olarak `No` / `Yes` gösterir;\ndeğiştirmek için children verin (ya da bunları uygulama genelinde bir kez\n`TakeoffSparProvider` `components.PopconfirmConfirm.defaultProps.children` ile ayarlayın).\n`variant`, `appearance`, `startContent` ve `endContent` düğme görünümünü geçersiz kılar.\nYalnızca metin içeren bir balon için `Popconfirm.Icon` kullanmayın ya da özel bir simge için\nona children verin."
+    },
+    "5d85b611f3ed": {
+      "source": "## Controlled {#controlled}",
+      "translation": "## Kontrollü {#controlled}"
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Erişilebilirlik ve Klavye {#accessibility--keyboard}"
+    },
+    "ebc376e37461": {
+      "source": "- The content is a non-modal `role=\"alertdialog\"`, named by `Popconfirm.Title`\n  (`aria-labelledby`) and described by `Popconfirm.Description`\n  (`aria-describedby`) when they are rendered. Without a title, give\n  `Popconfirm.Content` an `aria-label`.\n- The trigger has `aria-expanded`, `aria-controls` and `aria-haspopup=\"dialog\"`.\n- Opening moves focus to the first focusable element — the cancel button in the\n  standard anatomy, so Enter right after opening never confirms by accident.\n  Closing returns focus to the trigger.\n- Escape and a press outside close it and report `onOpenChange(false)`; they are\n  not a cancel, so `onCancel` is not called.\n- The icon is decorative (`aria-hidden`). While an async confirm is pending the\n  confirm button is `aria-busy` and inert.",
+      "translation": "- İçerik, modal olmayan bir `role=\"alertdialog\"` öğesidir; render edildiklerinde\n  `Popconfirm.Title` (`aria-labelledby`) ile adlandırılır ve `Popconfirm.Description`\n  (`aria-describedby`) ile tanımlanır. Başlık yoksa\n  `Popconfirm.Content` öğesine bir `aria-label` verin.\n- Tetikleyicide `aria-expanded`, `aria-controls` ve `aria-haspopup=\"dialog\"` bulunur.\n- Açılış, odağı ilk odaklanabilir öğeye taşır; standart anatomide bu iptal düğmesidir,\n  böylece açıldıktan hemen sonra basılan Enter asla yanlışlıkla onaylamaz.\n  Kapanış odağı tetikleyiciye geri verir.\n- Escape ve dışarıya basma onu kapatır ve `onOpenChange(false)` bildirir; bunlar\n  bir iptal değildir, bu nedenle `onCancel` çağrılmaz.\n- İkon dekoratiftir (`aria-hidden`). Asenkron bir onay beklemedeyken onay\n  düğmesi `aria-busy` ve etkisizdir (inert)."
+    },
+    "08f53fd1855e": {
+      "source": "| Key                                 | Behavior                                     |\n| ----------------------------------- | -------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Open from the trigger; activate a button.    |\n| <kbd>Tab</kbd>                      | Move between the cancel and confirm buttons. |\n| <kbd>Escape</kbd>                   | Close and return focus to the trigger.       |",
+      "translation": "| Tuş | Davranış |\n| ----------------------------------- | -------------------------------------------- |\n| <kbd>Enter</kbd> / <kbd>Space</kbd> | Tetikleyiciden açar; bir düğmeyi etkinleştirir. |\n| <kbd>Tab</kbd> | İptal ve onay düğmeleri arasında geçiş yapar. |\n| <kbd>Escape</kbd> | Kapatır ve odağı tetikleyiciye geri verir. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

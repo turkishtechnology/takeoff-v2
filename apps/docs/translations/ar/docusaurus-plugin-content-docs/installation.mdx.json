@@ -1,0 +1,105 @@
+{
+  "source": "docs/installation.mdx",
+  "segments": {
+    "c81b79df3c64": {
+      "source": "Installation",
+      "translation": "التثبيت"
+    },
+    "c72537ea5af1": {
+      "source": "Install the packages, import the token stylesheet, wrap the provider.",
+      "translation": "ثبّت الحزم، واستورد ورقة أنماط الرموز المميزة (tokens)، وغلّف التطبيق بالموفّر."
+    },
+    "8e7ffd34f883": {
+      "source": "# Installation {#installation}",
+      "translation": "# التثبيت {#installation}"
+    },
+    "cdc5542c2c92": {
+      "source": "Three steps. No config file. No build tool wiring beyond a CSS import.",
+      "translation": "ثلاث خطوات. لا ملف إعدادات. ولا أي ربط بأدوات البناء سوى استيراد CSS."
+    },
+    "66a872125dc9": {
+      "source": "## 1. Install the packages {#1-install-the-packages}",
+      "translation": "## 1. ثبّت الحزم {#1-install-the-packages}"
+    },
+    "a8bf11dc4d73": {
+      "source": "`@takeoff-design/tokens` is a **peer dependency** of `@takeoff-ui/react-spar`,\nso you install both side by side. This keeps a single tokens copy in your tree\nand lets you upgrade tokens independently of the React wrapper.",
+      "translation": "`@takeoff-design/tokens` **تبعية نظيرة (peer dependency)** لـ `@takeoff-ui/react-spar`، لذا تثبّت الاثنتين جنبًا إلى جنب. يحافظ ذلك على نسخة واحدة من الرموز المميزة في شجرة التبعيات ويتيح لك ترقية الرموز المميزة بشكل مستقل عن غلاف React."
+    },
+    "0ed6666f8d21": {
+      "source": "`@turkish-technology/spar` is still a regular dependency of\n`@takeoff-ui/react-spar` and is installed automatically. Add it to your own\n`package.json` only if your app imports from it directly (for example, when\nusing Spar primitives that `react-spar` does not re-export).",
+      "translation": "لا تزال `@turkish-technology/spar` تبعية عادية لـ `@takeoff-ui/react-spar` وتُثبَّت تلقائيًا. أضفها إلى `package.json` الخاص بك فقط إذا كان تطبيقك يستورد منها مباشرةً (مثلًا عند استخدام عناصر Spar الأساسية التي لا تعيد `react-spar` تصديرها)."
+    },
+    "993b9ccff9c1": {
+      "source": "**React version:** `@takeoff-ui/react-spar` targets React 19 only. If your app\nis on React 18, you'll get a runtime error; pin React 19 before installing.",
+      "translation": "**إصدار React:** تستهدف `@takeoff-ui/react-spar` الإصدار React 19 فقط. إذا كان تطبيقك يعمل على React 18، فستحصل على خطأ وقت التشغيل؛ ثبّت React 19 قبل التثبيت."
+    },
+    "be23dffa3c59": {
+      "source": "## 2. Import the token stylesheet {#2-import-the-token-stylesheet}",
+      "translation": "## 2. استورد ورقة أنماط الرموز المميزة {#2-import-the-token-stylesheet}"
+    },
+    "8c30119b3426": {
+      "source": "Add this once to your app entry — `main.tsx`, `app/layout.tsx`, wherever your\nglobal CSS lives.",
+      "translation": "أضف هذا مرة واحدة إلى نقطة دخول تطبيقك — `main.tsx` أو `app/layout.tsx` أو أينما يوجد CSS العام لديك."
+    },
+    "f909d0c8d333": {
+      "source": "The tokens file is ~20KB gzipped and provides every CSS custom property the\ncomponents read (`--primary-base`, `--radius-m-base`, `--effect-1-default-base`,\nand so on).",
+      "translation": "يبلغ حجم ملف الرموز المميزة نحو 20KB بعد ضغط gzip، ويوفر كل خاصية CSS مخصصة تقرؤها المكوّنات (`--primary-base` و`--radius-m-base` و`--effect-1-default-base` وغيرها)."
+    },
+    "b3273096ad64": {
+      "source": "## 3. Wrap your tree in the provider {#3-wrap-your-tree-in-the-provider}",
+      "translation": "## 3. غلّف شجرة المكوّنات بالموفّر {#3-wrap-your-tree-in-the-provider}"
+    },
+    "deb7099d1c47": {
+      "source": "The provider renders no DOM element. It writes `data-theme` and the optional\n`lang` value to `document.documentElement`, then distributes theme-level\ncomponent defaults through React context.",
+      "translation": "لا يعرض الموفّر أي عنصر DOM. فهو يكتب `data-theme` وقيمة `lang` الاختيارية في `document.documentElement`، ثم يوزّع الإعدادات الافتراضية للمكوّنات على مستوى السمة عبر سياق React."
+    },
+    "c5dd75677088": {
+      "source": "## That's it {#thats-it}",
+      "translation": "## هذا كل شيء {#thats-it}"
+    },
+    "b115124568eb": {
+      "source": "Import any component and it just works:",
+      "translation": "استورد أي مكوّن وسيعمل مباشرةً:"
+    },
+    "874cb64897ba": {
+      "source": "No Tailwind preset, no Sass config, no Webpack loader. Tokens are plain CSS;\ncomponents are plain React.",
+      "translation": "لا إعداد مسبق لـ Tailwind، ولا إعدادات Sass، ولا محمّل Webpack. الرموز المميزة CSS عادي؛ والمكوّنات React عادية."
+    },
+    "d8a6abf321e8": {
+      "source": "## Framework-specific notes {#framework-specific-notes}",
+      "translation": "## ملاحظات خاصة بأطر العمل {#framework-specific-notes}"
+    },
+    "709e25a489a6": {
+      "source": "- **Next.js App Router** — put `TakeoffSparProvider` in your root\n  `app/layout.tsx`. The token CSS can import from `app/globals.css`.\n- **Vite** — import the token CSS anywhere in your entry; Vite handles CSS\n  ordering.\n- **Remix** — wrap `root.tsx`'s `<App />` in `TakeoffSparProvider`; link the\n  token CSS via `links()`.",
+      "translation": "- **Next.js App Router** — ضع `TakeoffSparProvider` في `app/layout.tsx` الجذري. ويمكن استيراد CSS الرموز المميزة من `app/globals.css`.\n- **Vite** — استورد CSS الرموز المميزة في أي مكان داخل نقطة الدخول؛ إذ يتولى Vite ترتيب CSS.\n- **Remix** — غلّف `<App />` في `root.tsx` داخل `TakeoffSparProvider`؛ واربط CSS الرموز المميزة عبر `links()`."
+    },
+    "789dc7f85b83": {
+      "source": "Visual customization is handled entirely through the Takeoff design tokens\nimported above — override CSS custom properties at the app root to rebrand.",
+      "translation": "يتم التخصيص المرئي بالكامل عبر الرموز المميزة لتصميم Takeoff المستوردة أعلاه — تجاوز خصائص CSS المخصصة في جذر التطبيق لتغيير الهوية البصرية."
+    },
+    "e720fc435950": {
+      "source": "## One more step, if you use an AI assistant {#one-more-step-if-you-use-an-ai-assistant}",
+      "translation": "## خطوة إضافية إذا كنت تستخدم مساعدًا بالذكاء الاصطناعي {#one-more-step-if-you-use-an-ai-assistant}"
+    },
+    "0e69feba185f": {
+      "source": "Copilot, Cursor, and Claude do not know this library's component contracts by\ndefault. Add the generated guidance to the location used by your tool. For\nCursor or Claude, copy it to the consumer repository root:",
+      "translation": "لا يعرف Copilot وCursor وClaude عقود المكوّنات في هذه المكتبة افتراضيًا. أضف الإرشادات المُولَّدة إلى الموقع الذي تستخدمه أداتك. بالنسبة إلى Cursor أو Claude، انسخها إلى جذر المستودع المستهلك:"
+    },
+    "6b9433d93f97": {
+      "source": "For GitHub Copilot, use `.github/copilot-instructions.md` instead:",
+      "translation": "بالنسبة إلى GitHub Copilot، استخدم `.github/copilot-instructions.md` بدلًا من ذلك:"
+    },
+    "1c8c79290078": {
+      "source": "If either destination already exists, merge the generated sections instead of\noverwriting the project's existing instructions.",
+      "translation": "إذا كانت أيٌّ من الوجهتين موجودة مسبقًا، فادمج الأقسام المُولَّدة بدلًا من الكتابة فوق التعليمات الموجودة في المشروع."
+    },
+    "bc501bd3857b": {
+      "source": "See [Using AI assistants](./ai-assistants) for tool-specific paths and how to\ngive an assistant the full component API.",
+      "translation": "راجع [استخدام مساعدي الذكاء الاصطناعي](./ai-assistants) لمعرفة المسارات الخاصة بكل أداة وكيفية تزويد المساعد بواجهة API الكاملة للمكوّنات."
+    },
+    "445c2cb31367": {
+      "source": "Continue with [Theming & tokens](./foundations/theming) for color mode, branded\ntheme bundles, and shared component defaults.",
+      "translation": "تابع إلى [السمات والرموز المميزة](./foundations/theming) لمعرفة وضع الألوان، وحزم السمات ذات الهوية البصرية، والإعدادات الافتراضية المشتركة للمكوّنات."
+    }
+  }
+}

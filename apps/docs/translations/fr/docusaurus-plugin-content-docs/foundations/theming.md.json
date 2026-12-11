@@ -1,0 +1,101 @@
+{
+  "source": "docs/foundations/theming.md",
+  "segments": {
+    "d5017be14e0a": {
+      "source": "Theming & Tokens",
+      "translation": "Thèmes et tokens"
+    },
+    "644a51ed203f": {
+      "source": "Configure Takeoff design tokens, color mode, locale, and shared component defaults.",
+      "translation": "Configurez les tokens de design Takeoff, le mode de couleur, la locale et les valeurs par défaut partagées des composants."
+    },
+    "5190047c935c": {
+      "source": "Theming & tokens",
+      "translation": "Thèmes et tokens"
+    },
+    "65efe756cf18": {
+      "source": "# Theming & Tokens {#theming--tokens}",
+      "translation": "# Thèmes et tokens {#theming--tokens}"
+    },
+    "d02d411ec0f5": {
+      "source": "Takeoff Spar separates component behavior from visual tokens. React components\ncome from `@takeoff-ui/react-spar`; colors, typography, spacing, radii, and\ncomponent recipes come from `@takeoff-design/tokens`.",
+      "translation": "Takeoff Spar sépare le comportement des composants des tokens visuels. Les composants React\nproviennent de `@takeoff-ui/react-spar` ; les couleurs, la typographie, les espacements, les rayons et\nles recettes de composants proviennent de `@takeoff-design/tokens`."
+    },
+    "de3eb7446697": {
+      "source": "## Choose a token theme {#choose-a-token-theme}",
+      "translation": "## Choisir un thème de tokens {#choose-a-token-theme}"
+    },
+    "823a575ddc28": {
+      "source": "Import one theme stylesheet once, near your application entry. The default theme\nis the safest starting point:",
+      "translation": "Importez une feuille de style de thème une seule fois, près du point d'entrée de votre application. Le thème\npar défaut est le point de départ le plus sûr :"
+    },
+    "6f612a933e2a": {
+      "source": "The token package also publishes branded themes:",
+      "translation": "Le paquet de tokens publie également des thèmes de marque :"
+    },
+    "9df82740a357": {
+      "source": "Use one complete theme bundle at a time. Each bundle defines the CSS custom\nproperties and component recipes consumed by the React wrappers.",
+      "translation": "Utilisez un seul bundle de thème complet à la fois. Chaque bundle définit les propriétés\npersonnalisées CSS et les recettes de composants utilisées par les wrappers React."
+    },
+    "c8cc1cafecde": {
+      "source": "## Set color mode {#set-color-mode}",
+      "translation": "## Définir le mode de couleur {#set-color-mode}"
+    },
+    "fd13e62dcdc7": {
+      "source": "`TakeoffSparProvider` accepts `colorMode=\"light\"` or `colorMode=\"dark\"`. It\nrenders no DOM element. Instead, it writes `data-theme` to\n`document.documentElement` so normal components and portal content share the\nsame theme.",
+      "translation": "`TakeoffSparProvider` accepte `colorMode=\"light\"` ou `colorMode=\"dark\"`. Il\nne rend aucun élément DOM. Il écrit plutôt `data-theme` sur\n`document.documentElement`, afin que les composants ordinaires et le contenu en portail partagent le\nmême thème."
+    },
+    "4ab7b9ca94d5": {
+      "source": "The provider also writes `lang` to the document element when `locale` is set:",
+      "translation": "Le provider écrit aussi `lang` sur l'élément document lorsque `locale` est défini :"
+    },
+    "1e6cdad92672": {
+      "source": "Set `dir` to write the text direction to the document element. Portalled content\n(Dialog, Popover, Select) lives under `<html>`, so it inherits the direction\nfrom there. Leave `dir` out and the document's own direction is left alone. See\n[Right-to-left](./right-to-left.md) for what follows the direction.",
+      "translation": "Définissez `dir` pour écrire la direction du texte sur l'élément document. Le contenu en portail\n(Dialog, Popover, Select) se trouve sous `<html>` et en hérite donc la direction.\nSi vous omettez `dir`, la direction propre au document reste inchangée. Consultez\n[De droite à gauche (RTL)](./right-to-left.md) pour savoir ce qui suit la direction."
+    },
+    "a3f62b28b2db": {
+      "source": "For server-rendered applications, set the initial `data-theme`, `lang` and `dir`\non `<html>` before hydration. This avoids a light-theme flash while the provider\neffect starts.",
+      "translation": "Pour les applications rendues côté serveur, définissez les valeurs initiales de `data-theme`, `lang` et `dir`\nsur `<html>` avant l'hydratation. Cela évite un flash de thème clair pendant le démarrage de\nl'effet du provider."
+    },
+    "dff4b8b08b37": {
+      "source": "Only a provider with no provider ancestor writes to `<html>`. A nested\n`TakeoffSparProvider` scopes `colorMode`, `locale` and `components` for its own\nsubtree through context (what `useTheme` and `useComponentTheme` report), but\nthe document keeps the outer provider's attributes — so content portalled out of\na nested provider paints with the outer theme. The original attributes are\nrestored once every top-level provider has unmounted.",
+      "translation": "Seul un provider sans provider ancêtre écrit sur `<html>`. Un\n`TakeoffSparProvider` imbriqué limite `colorMode`, `locale` et `components` à son propre\nsous-arbre via le contexte (ce que rapportent `useTheme` et `useComponentTheme`), mais\nle document conserve les attributs du provider extérieur — le contenu sorti en portail\nd'un provider imbriqué s'affiche donc avec le thème extérieur. Les attributs d'origine sont\nrestaurés une fois que tous les providers de premier niveau ont été démontés."
+    },
+    "2f5e2dac5454": {
+      "source": "## Override design tokens {#override-design-tokens}",
+      "translation": "## Surcharger les tokens de design {#override-design-tokens}"
+    },
+    "8df2187f1be9": {
+      "source": "Token values are CSS custom properties, so product-level overrides belong in\nglobal CSS. Keep overrides narrow and prefer semantic tokens over component\ninternals.",
+      "translation": "Les valeurs des tokens sont des propriétés personnalisées CSS ; les surcharges au niveau du produit relèvent donc\ndu CSS global. Gardez des surcharges ciblées et privilégiez les tokens sémantiques plutôt que les\ndétails internes des composants."
+    },
+    "4c5af845d03a": {
+      "source": "Inspect the selected theme's `variables.css` file when you need the complete\ntoken inventory. Component pages document the state and slot hooks that are\nstable for targeted styling.",
+      "translation": "Consultez le fichier `variables.css` du thème choisi lorsque vous avez besoin de l'inventaire complet\ndes tokens. Les pages des composants documentent les points d'accroche d'état et d'emplacement qui sont\nstables pour un style ciblé."
+    },
+    "56be543ed982": {
+      "source": "## Set shared component defaults {#set-shared-component-defaults}",
+      "translation": "## Définir des valeurs par défaut partagées pour les composants {#set-shared-component-defaults}"
+    },
+    "9937354ef81d": {
+      "source": "Use the provider's `components` map for application-wide defaults. Keys and\nprops are typed from the public component registry.",
+      "translation": "Utilisez la table `components` du provider pour les valeurs par défaut à l'échelle de l'application. Les clés et\nles props sont typées à partir du registre public des composants."
+    },
+    "0d9c7f8603b9": {
+      "source": "Instance props override provider defaults. Canonical `tk-*` classes,\n`data-slot`, and component-owned state attributes remain in place.",
+      "translation": "Les props d'instance remplacent les valeurs par défaut du provider. Les classes canoniques `tk-*`,\n`data-slot` et les attributs d'état propres aux composants restent en place."
+    },
+    "1acef6f76e30": {
+      "source": "## When the provider is optional {#when-the-provider-is-optional}",
+      "translation": "## Quand le provider est facultatif {#when-the-provider-is-optional}"
+    },
+    "3d1177e66bf7": {
+      "source": "Components can render without `TakeoffSparProvider` and use their authored\ndefaults. Add the provider when the app needs coordinated color mode, locale, or\nshared component configuration.",
+      "translation": "Les composants peuvent s'afficher sans `TakeoffSparProvider` et utiliser leurs valeurs par défaut\nd'origine. Ajoutez le provider lorsque l'application a besoin d'un mode de couleur, d'une locale ou\nd'une configuration de composants partagée et coordonnée."
+    },
+    "10f7bd42ea1d": {
+      "source": "Next: learn how compound parts and styling layers work in\n[Composition & styling](./composition-styling).",
+      "translation": "Étape suivante : découvrez le fonctionnement des parties composées et des couches de style dans\n[Composition et style](./composition-styling)."
+    }
+  }
+}

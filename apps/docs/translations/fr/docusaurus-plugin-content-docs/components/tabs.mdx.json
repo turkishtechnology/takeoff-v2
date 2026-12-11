@@ -1,0 +1,101 @@
+{
+  "source": "docs/components/tabs.mdx",
+  "segments": {
+    "2a4d562b1d9a": {
+      "source": "Tabs",
+      "translation": "Tabs"
+    },
+    "a15a317e60e7": {
+      "source": "Organizes related content into switchable panels while keeping the current task in place.",
+      "translation": "Organise du contenu associé en panneaux interchangeables tout en gardant la tâche en cours à sa place."
+    },
+    "4f2d2f85d12c": {
+      "source": "# Tabs {#tabs}",
+      "translation": "# Tabs {#tabs}"
+    },
+    "afa2cfcff061": {
+      "source": "Tabs are built on top of Spar primitives. Use `Tabs.List` for the tablist,\n`Tabs.Trigger` for each selectable tab, and `Tabs.Content` for each matching\npanel.",
+      "translation": "Les onglets reposent sur des primitives Spar. Utilisez `Tabs.List` pour la liste d'onglets,\n`Tabs.Trigger` pour chaque onglet sélectionnable et `Tabs.Content` pour chaque panneau\ncorrespondant."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Tailles {#sizes}"
+    },
+    "9aa3c30179f7": {
+      "source": "Use `size` on the root to scale all triggers in the set.",
+      "translation": "Utilisez `size` sur la racine pour ajuster la taille de tous les déclencheurs de l'ensemble."
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Orientation {#orientation}"
+    },
+    "f6e583e5f4d1": {
+      "source": "Use `orientation=\"vertical\"` for side navigation or settings panels where the\nlabels need more room.",
+      "translation": "Utilisez `orientation=\"vertical\"` pour une navigation latérale ou des panneaux de réglages où les\nlibellés ont besoin de plus d'espace."
+    },
+    "37328439f9f8": {
+      "source": "## Controlled State {#controlled-state}",
+      "translation": "## État contrôlé {#controlled-state}"
+    },
+    "3f8c6de54c6b": {
+      "source": "Use `value` and `onValueChange` when another part of the interface needs to\nreact to the current tab.",
+      "translation": "Utilisez `value` et `onValueChange` lorsqu'une autre partie de l'interface doit\nréagir à l'onglet courant."
+    },
+    "3400fccc5f66": {
+      "source": "## Appearance {#appearance}",
+      "translation": "## Apparence {#appearance}"
+    },
+    "7e6fbc555e8f": {
+      "source": "Use `appearance` to switch between `basic`, `compact`, `divided`, and\n`expanded`.",
+      "translation": "Utilisez `appearance` pour basculer entre `basic`, `compact`, `divided` et\n`expanded`."
+    },
+    "c9f573d95498": {
+      "source": "## Variant {#variant}",
+      "translation": "## Variante {#variant}"
+    },
+    "d88eefe8be9c": {
+      "source": "Use `variant` to change the active tab color treatment between `primary`,\n`info`, and `neutral`.",
+      "translation": "Utilisez `variant` pour changer le traitement de couleur de l'onglet actif entre `primary`,\n`info` et `neutral`."
+    },
+    "b5c58aceb5d1": {
+      "source": "## Render Props {#render-props}",
+      "translation": "## Render props {#render-props}"
+    },
+    "328e5c5f9bf8": {
+      "source": "`Tabs.Trigger` children can be a function receiving `isSelected`, `disabled`,\n`isFocused`, `orientation`, and `select`.",
+      "translation": "Les enfants de `Tabs.Trigger` peuvent être une fonction recevant `isSelected`, `disabled`,\n`isFocused`, `orientation` et `select`."
+    },
+    "1db62d9922c6": {
+      "source": "## Closable Triggers {#closable-triggers}",
+      "translation": "## Déclencheurs fermables {#closable-triggers}"
+    },
+    "ea4d183c1869": {
+      "source": "Render the close affordance inside `Tabs.Trigger` children and stop the click\nfrom bubbling when you remove the tab from your own state.",
+      "translation": "Affichez le contrôle de fermeture dans les enfants de `Tabs.Trigger` et empêchez le clic\nde se propager lorsque vous retirez l'onglet de votre propre état."
+    },
+    "40281b8e4194": {
+      "source": "## Accessibility & Keyboard {#accessibility--keyboard}",
+      "translation": "## Accessibilité et clavier {#accessibility--keyboard}"
+    },
+    "8c6f767e5788": {
+      "source": "- `Tabs.List` renders `role=\"tablist\"` and wires `aria-orientation`.\n- `Tabs.Trigger` renders a `role=\"tab\"` button with `aria-selected` and\n  `aria-controls` connected to its matching panel.\n- `Tabs.Content` renders `role=\"tabpanel\"` and lazy-mounts by default. Use\n  `forceMount` when inactive panels must stay in the DOM.",
+      "translation": "- `Tabs.List` affiche `role=\"tablist\"` et câble `aria-orientation`.\n- `Tabs.Trigger` affiche un bouton `role=\"tab\"` avec `aria-selected` et\n  `aria-controls` relié à son panneau correspondant.\n- `Tabs.Content` affiche `role=\"tabpanel\"` et est monté à la demande par défaut. Utilisez\n  `forceMount` lorsque les panneaux inactifs doivent rester dans le DOM."
+    },
+    "b76866df41a5": {
+      "source": "| Key                               | Behavior                                                    |\n| --------------------------------- | ----------------------------------------------------------- |\n| <kbd>Tab</kbd>                    | Move focus into the active tab, then into the active panel. |\n| <kbd>↓</kbd> / <kbd>→</kbd>       | Move to the next tab for matching orientation.              |\n| <kbd>↑</kbd> / <kbd>←</kbd>       | Move to the previous tab for matching orientation.          |\n| <kbd>Home</kbd>                   | Move to the first enabled tab.                              |\n| <kbd>End</kbd>                    | Move to the last enabled tab.                               |\n| <kbd>Enter</kbd>/<kbd>Space</kbd> | Activate the focused tab when `activationMode=\"manual\"`.    |",
+      "translation": "| Touche | Comportement |\n| --------------------------------- | ----------------------------------------------------------- |\n| <kbd>Tab</kbd> | Déplace le focus sur l'onglet actif, puis dans le panneau actif. |\n| <kbd>↓</kbd> / <kbd>→</kbd> | Passe à l'onglet suivant selon l'orientation correspondante. |\n| <kbd>↑</kbd> / <kbd>←</kbd> | Passe à l'onglet précédent selon l'orientation correspondante. |\n| <kbd>Home</kbd> | Va au premier onglet activé. |\n| <kbd>End</kbd> | Va au dernier onglet activé. |\n| <kbd>Enter</kbd>/<kbd>Space</kbd> | Active l'onglet focalisé lorsque `activationMode=\"manual\"`. |"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

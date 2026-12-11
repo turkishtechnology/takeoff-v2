@@ -1,0 +1,61 @@
+{
+  "source": "docs/components/spinner.mdx",
+  "segments": {
+    "04b125de01eb": {
+      "source": "Spinner",
+      "translation": "Spinner"
+    },
+    "3605b0d2093f": {
+      "source": "A compact loading indicator for indeterminate work. Supports size and color variants while keeping accessibility defaults built in.",
+      "translation": "Ein kompakter Ladeindikator für Vorgänge unbestimmter Dauer. Unterstützt Größen- und Farbvarianten und bringt Standards für Barrierefreiheit bereits mit."
+    },
+    "6f31bb91b76d": {
+      "source": "# Spinner {#spinner}",
+      "translation": "# Spinner {#spinner}"
+    },
+    "456d37086ba5": {
+      "source": "A compact indeterminate loading indicator with built-in status semantics.",
+      "translation": "Ein kompakter, unbestimmter Ladeindikator mit eingebauter Status-Semantik."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Varianten {#variants}"
+    },
+    "ff01baf861b3": {
+      "source": "## Appearances {#appearances}",
+      "translation": "## Erscheinungsbilder {#appearances}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## Größen {#sizes}"
+    },
+    "d209e64af049": {
+      "source": "## Label {#label}",
+      "translation": "## Label {#label}"
+    },
+    "2a277f72b4f0": {
+      "source": "`Spinner` does not provide label layout. When visible loading text is needed,\ncompose it with `Label` and connect the text with `aria-labelledby`.",
+      "translation": "`Spinner` bietet kein Label-Layout. Wenn ein sichtbarer Ladetext benötigt wird,\nkombinieren Sie ihn mit `Label` und verknüpfen Sie den Text über `aria-labelledby`."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Barrierefreiheit {#accessibility}"
+    },
+    "5537f7044b05": {
+      "source": "`Spinner` renders a polite status by default. Use `aria-label` or\n`aria-labelledby` for a domain-specific name; use native `aria-hidden` only when\nthe spinner is purely decorative next to another loading message. When\n`aria-hidden` is true, `Spinner` does not apply the status role or default\naccessible name.",
+      "translation": "`Spinner` rendert standardmäßig einen höflichen Status (polite). Verwenden Sie `aria-label` oder\n`aria-labelledby` für einen fachspezifischen Namen; verwenden Sie natives `aria-hidden` nur, wenn\nder Spinner neben einer anderen Lademeldung rein dekorativ ist. Wenn\n`aria-hidden` true ist, wendet `Spinner` weder die Statusrolle noch den standardmäßigen\nbarrierefreien Namen an."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

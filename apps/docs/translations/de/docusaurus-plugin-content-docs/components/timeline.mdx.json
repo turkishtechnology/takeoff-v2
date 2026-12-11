@@ -1,0 +1,69 @@
+{
+  "source": "docs/components/timeline.mdx",
+  "segments": {
+    "018514a3d58a": {
+      "source": "Timeline",
+      "translation": "Timeline"
+    },
+    "acda791227a9": {
+      "source": "A read-only sequence of events along a line. Supports horizontal and vertical orientation, alternating or one-sided content, and custom indicators.",
+      "translation": "Eine schreibgeschützte Abfolge von Ereignissen entlang einer Linie. Unterstützt horizontale und vertikale Ausrichtung, abwechselnden oder einseitigen Inhalt sowie eigene Indikatoren."
+    },
+    "48211cffaa56": {
+      "source": "# Timeline {#timeline}",
+      "translation": "# Timeline {#timeline}"
+    },
+    "809a0a49d4e1": {
+      "source": "`Timeline` shows a sequence of events along a line. It is a standalone component\n(no upstream Spar primitive) that renders a semantic ordered list — `<ol>` with\none `<li>` per event — and lays everything out in CSS: there is no state,\nkeyboard handling, or item registration. The line, the dots and the connectors\nare decorative and hidden from assistive technology.",
+      "translation": "`Timeline` zeigt eine Abfolge von Ereignissen entlang einer Linie. Sie ist eine eigenständige Komponente\n(ohne zugrunde liegendes Spar-Primitive), die eine semantische geordnete Liste rendert — `<ol>` mit\neinem `<li>` pro Ereignis — und alles per CSS anordnet: Es gibt keinen Zustand, keine\nTastaturbehandlung und keine Item-Registrierung. Linie, Punkte und Verbinder\nsind dekorativ und vor assistiven Technologien verborgen."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Verwendung {#usage}"
+    },
+    "0f88440e45a1": {
+      "source": "Give the list an accessible name with `aria-label` or `aria-labelledby`. To\nrender from data, map an array to `Timeline.Item`s.",
+      "translation": "Geben Sie der Liste mit `aria-label` oder `aria-labelledby` einen zugänglichen Namen. Um\naus Daten zu rendern, mappen Sie ein Array auf `Timeline.Item`s."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "423213f88ae9": {
+      "source": "## Orientation {#orientation}",
+      "translation": "## Ausrichtung {#orientation}"
+    },
+    "cba4b3e88d5f": {
+      "source": "Timelines are horizontal by default. Set `orientation=\"vertical\"` to stack the\nevents; the line then runs down the middle.",
+      "translation": "Timelines sind standardmäßig horizontal. Setzen Sie `orientation=\"vertical\"`, um die\nEreignisse untereinander zu stapeln; die Linie verläuft dann mittig nach unten."
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## Platzierung {#placement}"
+    },
+    "6128751e3032": {
+      "source": "`placement` decides which side of the line the content sits on. `alternate` (the\ndefault) puts the first event after the line and switches sides from there;\n`start` and `end` keep every event on one side. In a vertical timeline `start`\nis the inline start (left in LTR); in a horizontal one it is above the line.",
+      "translation": "`placement` bestimmt, auf welcher Seite der Linie der Inhalt steht. `alternate` (der\nStandard) setzt das erste Ereignis hinter die Linie und wechselt von dort aus die Seiten;\n`start` und `end` halten jedes Ereignis auf einer Seite. In einer vertikalen Timeline ist `start`\nder Inline-Start (links bei LTR); in einer horizontalen liegt es oberhalb der Linie."
+    },
+    "f3152bb9c287": {
+      "source": "## Indicator {#indicator}",
+      "translation": "## Indikator {#indicator}"
+    },
+    "7daff6fc8498": {
+      "source": "Pass `indicator` to an item to replace the dot, typically with an icon. It is\ndrawn in the primary color and stays decorative.",
+      "translation": "Übergeben Sie `indicator` an ein Item, um den Punkt zu ersetzen, typischerweise durch ein Icon. Er wird\nin der Primärfarbe gezeichnet und bleibt dekorativ."
+    },
+    "8ceb58a40ff2": {
+      "source": "## Custom content {#custom-content}",
+      "translation": "## Eigener Inhalt {#custom-content}"
+    },
+    "93b9b0a893b6": {
+      "source": "An item renders any children. `Timeline.Title`, `Timeline.Description` and\n`Timeline.Time` carry the Takeoff typography; use `as` to make a title a\nheading, and place other nodes such as buttons beside them.",
+      "translation": "Ein Item rendert beliebige Children. `Timeline.Title`, `Timeline.Description` und\n`Timeline.Time` tragen die Takeoff-Typografie; verwenden Sie `as`, um einen Titel zu einer\nÜberschrift zu machen, und platzieren Sie andere Knoten wie Buttons daneben."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    }
+  }
+}

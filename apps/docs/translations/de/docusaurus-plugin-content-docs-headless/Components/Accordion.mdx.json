@@ -1,0 +1,225 @@
+{
+  "source": "headless/Components/Accordion.mdx",
+  "segments": {
+    "21191a043a61": {
+      "source": "Accordion",
+      "translation": "Accordion"
+    },
+    "b43931ebb2a5": {
+      "source": "A headless accordion component that supports single and multiple panel expansion with full keyboard navigation and accessibility.",
+      "translation": "Eine Headless-Accordion-Komponente, die das Aufklappen einzelner und mehrerer Panels mit vollständiger Tastaturnavigation und Barrierefreiheit unterstützt."
+    },
+    "a5c03b24c027": {
+      "source": "# Accordion {#accordion}",
+      "translation": "# Accordion {#accordion}"
+    },
+    "f06f53b19ead": {
+      "source": "A collapsible content component that supports single or multiple panel expansion\nwith keyboard navigation and full accessibility support.",
+      "translation": "Eine Komponente für einklappbare Inhalte, die das Aufklappen einzelner oder mehrerer Panels\nmit Tastaturnavigation und vollständiger Unterstützung der Barrierefreiheit ermöglicht."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Live-Demo {#live-demo}"
+    },
+    "68d3fb65f491": {
+      "source": "The live demo shows a single-expand accordion with custom trigger content, an\ninline icon, and rotating chevron feedback.",
+      "translation": "Die Live-Demo zeigt ein Accordion mit Einzelaufklappung, eigenem Trigger-Inhalt, einem\nInline-Icon und einem rotierenden Chevron als Rückmeldung."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Funktionen {#features}"
+    },
+    "fb8250822120": {
+      "source": "- ✅ Single or multiple panel expansion modes\n- ✅ Controlled and uncontrolled state management\n- ✅ Optional collapsible behavior for single mode\n- ✅ Disabled state support for individual items or entire accordion\n- ✅ Semantic heading structure with configurable heading levels\n- ✅ Horizontal and vertical orientation support\n- ✅ Polymorphic component support with `as` prop\n- ✅ Force mount option for content preservation",
+      "translation": "- ✅ Modi zum Aufklappen einzelner oder mehrerer Panels\n- ✅ Gesteuerte und ungesteuerte Zustandsverwaltung\n- ✅ Optionales Einklappverhalten im Einzelmodus\n- ✅ Deaktivierter Zustand für einzelne Einträge oder das gesamte Accordion\n- ✅ Semantische Überschriftenstruktur mit konfigurierbaren Überschriftenebenen\n- ✅ Unterstützung horizontaler und vertikaler Ausrichtung\n- ✅ Polymorphe Komponenten über die Prop `as`\n- ✅ Option Force Mount zum Erhalt von Inhalten"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## Import {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Aufbau {#anatomy}"
+    },
+    "1b2ad7389934": {
+      "source": "The Accordion component is built as a compound component with multiple parts:",
+      "translation": "Die Komponente Accordion ist als zusammengesetzte Komponente mit mehreren Teilen aufgebaut:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Struktur {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Datenfluss:**"
+    },
+    "e7baf384597e": {
+      "source": "- `Accordion`: Root context provider that manages state\n- `Accordion.Item`: Represents a single collapsible section\n- `Accordion.Header`: Semantic heading wrapper for proper document structure\n- `Accordion.Trigger`: Button to toggle the item\n- `Accordion.Content`: Panel revealed when open",
+      "translation": "- `Accordion`: Root-Kontext-Provider, der den Zustand verwaltet\n- `Accordion.Item`: Stellt einen einzelnen einklappbaren Abschnitt dar\n- `Accordion.Header`: Semantischer Überschriften-Wrapper für eine korrekte Dokumentstruktur\n- `Accordion.Trigger`: Button zum Umschalten des Eintrags\n- `Accordion.Content`: Panel, das im geöffneten Zustand sichtbar wird"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Codebeispiele {#code-examples}"
+    },
+    "724bbf94a81e": {
+      "source": "### Basic Single Panel Accordion {#basic-single-panel-accordion}",
+      "translation": "### Einfaches Accordion mit einem Panel {#basic-single-panel-accordion}"
+    },
+    "0ca521f3ae9c": {
+      "source": "Basic accordion that allows only one panel to be expanded at a time:",
+      "translation": "Einfaches Accordion, bei dem jeweils nur ein Panel aufgeklappt sein kann:"
+    },
+    "ff548dce1158": {
+      "source": "### Multiple Panel Expansion {#multiple-panel-expansion}",
+      "translation": "### Aufklappen mehrerer Panels {#multiple-panel-expansion}"
+    },
+    "80a633f96c75": {
+      "source": "Accordion that allows multiple panels to be expanded simultaneously:",
+      "translation": "Accordion, bei dem mehrere Panels gleichzeitig aufgeklappt sein können:"
+    },
+    "f5f41aa64ea4": {
+      "source": "### Controlled State Management {#controlled-state-management}",
+      "translation": "### Gesteuerte Zustandsverwaltung {#controlled-state-management}"
+    },
+    "65c85f98ab55": {
+      "source": "Accordion with external state control and change handling:",
+      "translation": "Accordion mit externer Zustandssteuerung und Behandlung von Änderungen:"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API-Referenz {#api-reference}"
+    },
+    "539c6fb09e03": {
+      "source": "### Accordion / Accordion.Root {#accordion--accordionroot}",
+      "translation": "### Accordion / Accordion.Root {#accordion--accordionroot}"
+    },
+    "79f59cea0ad1": {
+      "source": "The root container that provides context and manages the state for all accordion\nitems within it. `Accordion` and `Accordion.Root` are the same component - the\ndifference is only import/notation style.",
+      "translation": "Der Root-Container, der den Kontext bereitstellt und den Zustand aller darin enthaltenen\nAccordion-Einträge verwaltet. `Accordion` und `Accordion.Root` sind dieselbe Komponente – der\nUnterschied liegt nur in der Import- bzw. Schreibweise."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Props**"
+    },
+    "8941b657d443": {
+      "source": "| Name             | Type                                                        | Default      | Description                                              |\n| ---------------- | ----------------------------------------------------------- | ------------ | -------------------------------------------------------- |\n| `multiple?`      | `boolean`                                                   | `false`      | Whether multiple panels can be expanded simultaneously   |\n| `collapsible?`   | `boolean`                                                   | `true`       | Whether panels can be collapsed (only for `single` mode) |\n| `value?`         | `string \\| number \\| (string \\| number)[]`                  | `undefined`  | Controlled state - single value or array for multiple    |\n| `defaultValue?`  | `string \\| number \\| (string \\| number)[]`                  | `undefined`  | Uncontrolled initial state                               |\n| `onValueChange?` | `(value: string \\| number \\| (string \\| number)[]) => void` | `undefined`  | Callback when state changes                              |\n| `disabled?`      | `boolean`                                                   | `false`      | Disables all accordion items                             |\n| `orientation?`   | `\"vertical\" \\| \"horizontal\"`                                | `\"vertical\"` | Orientation for keyboard navigation                      |\n| `as?`            | `React.ElementType`                                         | `\"div\"`      | Polymorphic component type                               |\n| `children`       | `React.ReactNode`                                           | -            | Accordion.Item components                                |",
+      "translation": "| Name             | Typ                                                        | Standard      | Beschreibung                                              |\n| ---------------- | ----------------------------------------------------------- | ------------ | -------------------------------------------------------- |\n| `multiple?`      | `boolean`                                                   | `false`      | Ob mehrere Panels gleichzeitig aufgeklappt sein können   |\n| `collapsible?`   | `boolean`                                                   | `true`       | Ob Panels eingeklappt werden können (nur im Modus `single`) |\n| `value?`         | `string \\| number \\| (string \\| number)[]`                  | `undefined`  | Gesteuerter Zustand – einzelner Wert oder Array bei mehreren    |\n| `defaultValue?`  | `string \\| number \\| (string \\| number)[]`                  | `undefined`  | Ungesteuerter Anfangszustand                               |\n| `onValueChange?` | `(value: string \\| number \\| (string \\| number)[]) => void` | `undefined`  | Callback bei Zustandsänderungen                              |\n| `disabled?`      | `boolean`                                                   | `false`      | Deaktiviert alle Accordion-Einträge                             |\n| `orientation?`   | `\"vertical\" \\| \"horizontal\"`                                | `\"vertical\"` | Ausrichtung für die Tastaturnavigation                      |\n| `as?`            | `React.ElementType`                                         | `\"div\"`      | Polymorpher Komponententyp                               |\n| `children`       | `React.ReactNode`                                           | -            | Accordion.Item-Komponenten                                |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Events**"
+    },
+    "d51ac9304432": {
+      "source": "| Name            | Parameters                    | Description                               | When Triggered                          |\n| --------------- | ----------------------------- | ----------------------------------------- | --------------------------------------- |\n| `onValueChange` | `(value: string \\| string[])` | State changes when panels expand/collapse | User interaction or programmatic change |",
+      "translation": "| Name            | Parameter                    | Beschreibung                               | Auslöser                          |\n| --------------- | ----------------------------- | ----------------------------------------- | --------------------------------------- |\n| `onValueChange` | `(value: string \\| string[])` | Zustandsänderung beim Auf-/Einklappen von Panels | Benutzerinteraktion oder programmatische Änderung |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**HTML-Attribute**"
+    },
+    "962cc1181c11": {
+      "source": "| Attribute             | Value                        | Purpose                          |\n| --------------------- | ---------------------------- | -------------------------------- |\n| `data-orientation`    | `\"vertical\" \\| \"horizontal\"` | Indicates navigation orientation |\n| `data-selection-mode` | `\"single\" \\| \"multiple\"`     | Indicates the expansion mode     |",
+      "translation": "| Attribut             | Wert                        | Zweck                          |\n| --------------------- | ---------------------------- | -------------------------------- |\n| `data-orientation`    | `\"vertical\" \\| \"horizontal\"` | Gibt die Navigationsausrichtung an |\n| `data-selection-mode` | `\"single\" \\| \"multiple\"`     | Gibt den Aufklappmodus an     |"
+    },
+    "d0fecf7bdbce": {
+      "source": "### Accordion.Item {#accordionitem}",
+      "translation": "### Accordion.Item {#accordionitem}"
+    },
+    "51cbef84df3f": {
+      "source": "Individual accordion item that contains a header and content panel.",
+      "translation": "Einzelner Accordion-Eintrag, der eine Kopfzeile und ein Inhaltspanel enthält."
+    },
+    "a418d6cf9e07": {
+      "source": "| Name        | Type                | Default     | Description                                                            |\n| ----------- | ------------------- | ----------- | ---------------------------------------------------------------------- |\n| `value`     | `string`            | -           | Unique identifier for the item                                         |\n| `id?`       | `string`            | `undefined` | Custom base ID for ARIA relationships; derives trigger and content IDs |\n| `disabled?` | `boolean`           | `false`     | Disables this specific item                                            |\n| `as?`       | `React.ElementType` | `\"div\"`     | Polymorphic component type                                             |\n| `children`  | `React.ReactNode`   | -           | Accordion.Header and Accordion.Content components                      |",
+      "translation": "| Name        | Typ                | Standard     | Beschreibung                                                            |\n| ----------- | ------------------- | ----------- | ---------------------------------------------------------------------- |\n| `value`     | `string`            | -           | Eindeutiger Bezeichner des Eintrags                                         |\n| `id?`       | `string`            | `undefined` | Eigene Basis-ID für ARIA-Beziehungen; daraus werden die IDs von Trigger und Inhalt abgeleitet |\n| `disabled?` | `boolean`           | `false`     | Deaktiviert diesen bestimmten Eintrag                                            |\n| `as?`       | `React.ElementType` | `\"div\"`     | Polymorpher Komponententyp                                             |\n| `children`  | `React.ReactNode`   | -           | Komponenten Accordion.Header und Accordion.Content                      |"
+    },
+    "edd5e8105ba8": {
+      "source": "| Name | Parameters | Description                                 | When Triggered |\n| ---- | ---------- | ------------------------------------------- | -------------- |\n| None | -          | Item manages internal state through context | -              |",
+      "translation": "| Name | Parameter | Beschreibung                                 | Auslöser |\n| ---- | ---------- | ------------------------------------------- | -------------- |\n| Keine | -          | Der Eintrag verwaltet seinen internen Zustand über den Kontext | -              |"
+    },
+    "6d370fe04a34": {
+      "source": "| Attribute       | Value                | Purpose                                  |\n| --------------- | -------------------- | ---------------------------------------- |\n| `data-state`    | `\"open\" \\| \"closed\"` | Reflects the expansion state of the item |\n| `data-disabled` | `\"\"`                 | Present when the item is disabled        |",
+      "translation": "| Attribut       | Wert                | Zweck                                  |\n| --------------- | -------------------- | ---------------------------------------- |\n| `data-state`    | `\"open\" \\| \"closed\"` | Spiegelt den Aufklappzustand des Eintrags wider |\n| `data-disabled` | `\"\"`                 | Vorhanden, wenn der Eintrag deaktiviert ist        |"
+    },
+    "207fd8917005": {
+      "source": "### Accordion.Header {#accordionheader}",
+      "translation": "### Accordion.Header {#accordionheader}"
+    },
+    "bfb4a33ea052": {
+      "source": "Semantic heading wrapper for the accordion trigger button.",
+      "translation": "Semantischer Überschriften-Wrapper für den Trigger-Button des Accordions."
+    },
+    "46bd3ef1559a": {
+      "source": "| Name       | Type                | Default | Description                                  |\n| ---------- | ------------------- | ------- | -------------------------------------------- |\n| `level?`   | `number`            | `3`     | Heading level (1-6) for document hierarchy   |\n| `as?`      | `React.ElementType` | `\"h3\"`  | Polymorphic component type (heading element) |\n| `children` | `React.ReactNode`   | -       | Accordion.Trigger component                  |",
+      "translation": "| Name       | Typ                | Standard | Beschreibung                                  |\n| ---------- | ------------------- | ------- | -------------------------------------------- |\n| `level?`   | `number`            | `3`     | Überschriftenebene (1-6) für die Dokumenthierarchie   |\n| `as?`      | `React.ElementType` | `\"h3\"`  | Polymorpher Komponententyp (Überschriftenelement) |\n| `children` | `React.ReactNode`   | -       | Komponente Accordion.Trigger                  |"
+    },
+    "7c976536e2d0": {
+      "source": "| Name | Parameters | Description               | When Triggered |\n| ---- | ---------- | ------------------------- | -------------- |\n| None | -          | Header is purely semantic | -              |",
+      "translation": "| Name | Parameter | Beschreibung               | Auslöser |\n| ---- | ---------- | ------------------------- | -------------- |\n| Keine | -          | Header ist rein semantisch | -              |"
+    },
+    "e6a53d58c338": {
+      "source": "| Attribute       | Value                | Purpose                                  |\n| --------------- | -------------------- | ---------------------------------------- |\n| `data-state`    | `\"open\" \\| \"closed\"` | Reflects the expansion state of the item |\n| `data-level`    | `number`             | Reflects the rendered heading level      |\n| `data-disabled` | `\"\"`                 | Present when the item is disabled        |",
+      "translation": "| Attribut       | Wert                | Zweck                                  |\n| --------------- | -------------------- | ---------------------------------------- |\n| `data-state`    | `\"open\" \\| \"closed\"` | Spiegelt den Aufklappzustand des Eintrags wider |\n| `data-level`    | `number`             | Spiegelt die gerenderte Überschriftenebene wider      |\n| `data-disabled` | `\"\"`                 | Vorhanden, wenn der Eintrag deaktiviert ist        |"
+    },
+    "2a8647cb4f65": {
+      "source": "### Accordion.Trigger {#accordiontrigger}",
+      "translation": "### Accordion.Trigger {#accordiontrigger}"
+    },
+    "1f8622e36ca9": {
+      "source": "Button that toggles the visibility of the associated content panel.",
+      "translation": "Button, der die Sichtbarkeit des zugehörigen Inhaltspanels umschaltet."
+    },
+    "9995e5df91cd": {
+      "source": "| Name         | Type                                                                           | Default     | Description                              |\n| ------------ | ------------------------------------------------------------------------------ | ----------- | ---------------------------------------- |\n| `as?`        | `React.ElementType`                                                            | `\"button\"`  | Polymorphic component type               |\n| `children`   | `React.ReactNode \\| ((state: AccordionTriggerRenderProps) => React.ReactNode)` | -           | Trigger content or render props function |\n| `onClick?`   | `(event: React.MouseEvent) => void`                                            | `undefined` | Custom click handler                     |\n| `onKeyDown?` | `(event: React.KeyboardEvent) => void`                                         | `undefined` | Custom keydown handler                   |",
+      "translation": "| Name         | Typ                                                                           | Standard     | Beschreibung                              |\n| ------------ | ------------------------------------------------------------------------------ | ----------- | ---------------------------------------- |\n| `as?`        | `React.ElementType`                                                            | `\"button\"`  | Polymorpher Komponententyp               |\n| `children`   | `React.ReactNode \\| ((state: AccordionTriggerRenderProps) => React.ReactNode)` | -           | Trigger-Inhalt oder Render-Props-Funktion |\n| `onClick?`   | `(event: React.MouseEvent) => void`                                            | `undefined` | Eigener Klick-Handler                     |\n| `onKeyDown?` | `(event: React.KeyboardEvent) => void`                                         | `undefined` | Eigener Keydown-Handler                   |"
+    },
+    "c26d2a7ca557": {
+      "source": "**Render Props (AccordionTriggerRenderProps)**",
+      "translation": "**Render-Props (AccordionTriggerRenderProps)**"
+    },
+    "ac913fb587a7": {
+      "source": "| Property   | Type         | Description                                            |\n| ---------- | ------------ | ------------------------------------------------------ |\n| `isOpen`   | `boolean`    | Whether the accordion item is currently expanded       |\n| `disabled` | `boolean`    | Whether the trigger is disabled                        |\n| `open`     | `() => void` | Function to programmatically open the accordion item   |\n| `close`    | `() => void` | Function to programmatically close the accordion item  |\n| `toggle`   | `() => void` | Function to programmatically toggle the accordion item |",
+      "translation": "| Eigenschaft   | Typ         | Beschreibung                                            |\n| ---------- | ------------ | ------------------------------------------------------ |\n| `isOpen`   | `boolean`    | Ob der Accordion-Eintrag aktuell aufgeklappt ist       |\n| `disabled` | `boolean`    | Ob der Trigger deaktiviert ist                        |\n| `open`     | `() => void` | Funktion zum programmatischen Öffnen des Accordion-Eintrags   |\n| `close`    | `() => void` | Funktion zum programmatischen Schließen des Accordion-Eintrags  |\n| `toggle`   | `() => void` | Funktion zum programmatischen Umschalten des Accordion-Eintrags |"
+    },
+    "d98f27a9cc85": {
+      "source": "| Name        | Parameters                     | Description            | When Triggered         |\n| ----------- | ------------------------------ | ---------------------- | ---------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | Trigger clicked        | Mouse click on trigger |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Key pressed on trigger | Keyboard interaction   |",
+      "translation": "| Name        | Parameter                     | Beschreibung            | Auslöser         |\n| ----------- | ------------------------------ | ---------------------- | ---------------------- |\n| `onClick`   | `(event: React.MouseEvent)`    | Trigger angeklickt        | Mausklick auf den Trigger |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Taste auf dem Trigger gedrückt | Tastaturinteraktion   |"
+    },
+    "0f18aba89b39": {
+      "source": "| Attribute                | Value                | Purpose                                                        |\n| ------------------------ | -------------------- | -------------------------------------------------------------- |\n| `id`                     | `string`             | Unique identifier matching the trigger element ARIA ID         |\n| `aria-expanded`          | `boolean`            | Indicates whether the associated panel is expanded             |\n| `aria-controls`          | `string`             | References the content panel element ID                        |\n| `data-state`             | `\"open\" \\| \"closed\"` | Reflects the expansion state of the item                       |\n| `data-disabled`          | `\"\"`                 | Present when the trigger is disabled                           |\n| `data-accordion-trigger` | `\"\"`                 | Always present; identifies the element as an accordion trigger |\n| `data-value`             | `string`             | The value of the accordion item this trigger belongs to        |",
+      "translation": "| Attribut                | Wert                | Zweck                                                        |\n| ------------------------ | -------------------- | -------------------------------------------------------------- |\n| `id`                     | `string`             | Eindeutiger Bezeichner, der der ARIA-ID des Trigger-Elements entspricht         |\n| `aria-expanded`          | `boolean`            | Gibt an, ob das zugehörige Panel aufgeklappt ist             |\n| `aria-controls`          | `string`             | Verweist auf die ID des Inhaltspanels                        |\n| `data-state`             | `\"open\" \\| \"closed\"` | Spiegelt den Aufklappzustand des Eintrags wider                       |\n| `data-disabled`          | `\"\"`                 | Vorhanden, wenn der Trigger deaktiviert ist                           |\n| `data-accordion-trigger` | `\"\"`                 | Immer vorhanden; kennzeichnet das Element als Accordion-Trigger |\n| `data-value`             | `string`             | Der Wert des Accordion-Eintrags, zu dem dieser Trigger gehört        |"
+    },
+    "b9fae6cb9d5d": {
+      "source": "### Accordion.Content {#accordioncontent}",
+      "translation": "### Accordion.Content {#accordioncontent}"
+    },
+    "9e733efcb305": {
+      "source": "Collapsible panel containing the accordion item content.",
+      "translation": "Einklappbares Panel, das den Inhalt des Accordion-Eintrags enthält."
+    },
+    "cd378223f300": {
+      "source": "| Name             | Type                     | Default     | Description                                                   |\n| ---------------- | ------------------------ | ----------- | ------------------------------------------------------------- |\n| `forceMount?`    | `boolean`                | `false`     | Force content to remain mounted when collapsed                |\n| `onBeforeMatch?` | `(event: Event) => void` | `undefined` | Callback fired when content is found via browser Find command |\n| `as?`            | `React.ElementType`      | `\"div\"`     | Polymorphic component type                                    |\n| `children`       | `React.ReactNode`        | -           | Panel content                                                 |",
+      "translation": "| Name             | Typ                     | Standard     | Beschreibung                                                   |\n| ---------------- | ------------------------ | ----------- | ------------------------------------------------------------- |\n| `forceMount?`    | `boolean`                | `false`     | Inhalt bleibt im eingeklappten Zustand gemountet                |\n| `onBeforeMatch?` | `(event: Event) => void` | `undefined` | Callback, wenn Inhalt über die Suchfunktion des Browsers gefunden wird |\n| `as?`            | `React.ElementType`      | `\"div\"`     | Polymorpher Komponententyp                                    |\n| `children`       | `React.ReactNode`        | -           | Panel-Inhalt                                                 |"
+    },
+    "06caead9c6d9": {
+      "source": "| Name            | Parameters       | Description                                                   | When Triggered                                                                        |\n| --------------- | ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------- |\n| `onBeforeMatch` | `(event: Event)` | Fired when hidden content is matched via browser Find command | Browser Find (`Ctrl+F`/`Cmd+F`) matches content inside a closed, `forceMount`ed panel |",
+      "translation": "| Name            | Parameter       | Beschreibung                                                   | Auslöser                                                                        |\n| --------------- | ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------- |\n| `onBeforeMatch` | `(event: Event)` | Wird ausgelöst, wenn verborgener Inhalt über die Suchfunktion des Browsers gefunden wird | Die Browsersuche (`Ctrl+F`/`Cmd+F`) findet Inhalt in einem geschlossenen, per `forceMount` gemounteten Panel |"
+    },
+    "7e2bfa68cc74": {
+      "source": "| Attribute         | Value                   | Purpose                                                                                                |\n| ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------ |\n| `id`              | `string`                | Unique identifier matching the content element ARIA ID                                                 |\n| `role`            | `\"region\"`              | Always present; marks the panel as a landmark region                                                   |\n| `aria-labelledby` | `string`                | References the trigger element that labels this panel                                                  |\n| `data-state`      | `\"open\" \\| \"closed\"`    | Reflects the visibility state of the panel                                                             |\n| `data-disabled`   | `\"\"`                    | Present when the item is disabled                                                                      |\n| `hidden`          | `true \\| \"until-found\"` | Present when closed and `forceMount` is `true`; `\"until-found\"` in modern browsers, `true` as fallback |",
+      "translation": "| Attribut         | Wert                   | Zweck                                                                                                |\n| ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------ |\n| `id`              | `string`                | Eindeutiger Bezeichner, der der ARIA-ID des Inhaltselements entspricht                                                 |\n| `role`            | `\"region\"`              | Immer vorhanden; kennzeichnet das Panel als Landmark-Region                                                   |\n| `aria-labelledby` | `string`                | Verweist auf das Trigger-Element, das dieses Panel beschriftet                                                  |\n| `data-state`      | `\"open\" \\| \"closed\"`    | Spiegelt den Sichtbarkeitszustand des Panels wider                                                             |\n| `data-disabled`   | `\"\"`                    | Vorhanden, wenn der Eintrag deaktiviert ist                                                                      |\n| `hidden`          | `true \\| \"until-found\"` | Vorhanden im geschlossenen Zustand, wenn `forceMount` `true` ist; `\"until-found\"` in modernen Browsern, `true` als Fallback |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Tastaturinteraktionen {#keyboard-interactions}"
+    },
+    "0df0fa5b5e2d": {
+      "source": "Complete keyboard behavior for the accordion component:",
+      "translation": "Vollständiges Tastaturverhalten der Accordion-Komponente:"
+    },
+    "b67934bc5edf": {
+      "source": "| Key           | Action            | Context                      | Notes                                                                                    |\n| ------------- | ----------------- | ---------------------------- | ---------------------------------------------------------------------------------------- |\n| `Tab`         | Navigate          | Always                       | Moves focus to next focusable element in DOM order                                       |\n| `Shift + Tab` | Navigate backward | Always                       | Moves focus to previous focusable element                                                |\n| `Enter`       | Toggle panel      | Focused trigger              | Expands/collapses the associated panel                                                   |\n| `Space`       | Toggle panel      | Focused trigger              | Alternative activation method for triggers                                               |\n| `ArrowDown`   | Next trigger      | Focused trigger (vertical)   | Moves focus to the next enabled trigger in DOM order; wraps and skips disabled items     |\n| `ArrowUp`     | Previous trigger  | Focused trigger (vertical)   | Moves focus to the previous enabled trigger in DOM order; wraps and skips disabled items |\n| `ArrowRight`  | Next trigger      | Focused trigger (horizontal) | Moves focus to the next enabled trigger in DOM order; wraps and skips disabled items     |\n| `ArrowLeft`   | Previous trigger  | Focused trigger (horizontal) | Moves focus to the previous enabled trigger in DOM order; wraps and skips disabled items |\n| `Home`        | First trigger     | Focused trigger              | Moves focus to the first enabled trigger                                                 |\n| `End`         | Last trigger      | Focused trigger              | Moves focus to the last enabled trigger                                                  |",
+      "translation": "| Taste           | Aktion            | Kontext                      | Hinweise                                                                                    |\n| ------------- | ----------------- | ---------------------------- | ---------------------------------------------------------------------------------------- |\n| `Tab`         | Navigieren          | Immer                       | Verschiebt den Fokus zum nächsten fokussierbaren Element in DOM-Reihenfolge                                       |\n| `Shift + Tab` | Rückwärts navigieren | Immer                       | Verschiebt den Fokus zum vorherigen fokussierbaren Element                                                |\n| `Enter`       | Panel umschalten      | Fokussierter Trigger              | Klappt das zugehörige Panel auf bzw. ein                                                   |\n| `Space`       | Panel umschalten      | Fokussierter Trigger              | Alternative Aktivierungsmethode für Trigger                                               |\n| `ArrowDown`   | Nächster Trigger      | Fokussierter Trigger (vertikal)   | Verschiebt den Fokus zum nächsten aktivierten Trigger in DOM-Reihenfolge; springt am Ende zum Anfang und überspringt deaktivierte Einträge     |\n| `ArrowUp`     | Vorheriger Trigger  | Fokussierter Trigger (vertikal)   | Verschiebt den Fokus zum vorherigen aktivierten Trigger in DOM-Reihenfolge; springt am Anfang zum Ende und überspringt deaktivierte Einträge |\n| `ArrowRight`  | Nächster Trigger      | Fokussierter Trigger (horizontal) | Verschiebt den Fokus zum nächsten aktivierten Trigger in DOM-Reihenfolge; springt am Ende zum Anfang und überspringt deaktivierte Einträge     |\n| `ArrowLeft`   | Vorheriger Trigger  | Fokussierter Trigger (horizontal) | Verschiebt den Fokus zum vorherigen aktivierten Trigger in DOM-Reihenfolge; springt am Anfang zum Ende und überspringt deaktivierte Einträge |\n| `Home`        | Erster Trigger     | Fokussierter Trigger              | Verschiebt den Fokus zum ersten aktivierten Trigger                                                 |\n| `End`         | Letzter Trigger      | Fokussierter Trigger              | Verschiebt den Fokus zum letzten aktivierten Trigger                                                  |"
+    }
+  }
+}

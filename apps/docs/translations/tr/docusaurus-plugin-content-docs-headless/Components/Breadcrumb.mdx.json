@@ -1,0 +1,245 @@
+{
+  "source": "headless/Components/Breadcrumb.mdx",
+  "segments": {
+    "c766e665183d": {
+      "source": "Breadcrumb",
+      "translation": "Breadcrumb"
+    },
+    "d2c4904e4b34": {
+      "source": "Accessible headless breadcrumb navigation component for hierarchical page structures",
+      "translation": "Hiyerarşik sayfa yapıları için erişilebilir headless breadcrumb navigasyon komponenti"
+    },
+    "18ca05ec4a40": {
+      "source": "# Breadcrumb {#breadcrumb}",
+      "translation": "# Breadcrumb {#breadcrumb}"
+    },
+    "639e83eb33d9": {
+      "source": "A fully accessible headless breadcrumb component for displaying hierarchical\nnavigation paths with complete keyboard support and screen reader compatibility.",
+      "translation": "Hiyerarşik navigasyon yollarını eksiksiz klavye desteği ve ekran okuyucu uyumluluğuyla\ngöstermek için tamamen erişilebilir, headless bir breadcrumb komponenti."
+    },
+    "f1f05acb0b02": {
+      "source": "## Live Demo {#live-demo}",
+      "translation": "## Canlı Demo {#live-demo}"
+    },
+    "c4e023be6368": {
+      "source": "This example shows a minimal breadcrumb trail with one navigable step and one\ncurrent-page indicator.",
+      "translation": "Bu örnek, gidilebilir bir adım ve geçerli sayfayı gösteren bir öğe içeren\nminimal bir breadcrumb yolunu gösterir."
+    },
+    "33d338728d99": {
+      "source": "## Features {#features}",
+      "translation": "## Özellikler {#features}"
+    },
+    "c24fcc81d04c": {
+      "source": "- ✅ Automatic position detection for styling hooks\n- ✅ External link security (rel=\"noopener noreferrer\")\n- ✅ Polymorphic components with 'as' prop support\n- ✅ Navigation integration with custom routing\n- ✅ Individual and global disabled states\n- ✅ Render props support for conditional rendering based on item state\n- ✅ Full support for icons and custom content in links",
+      "translation": "- ✅ Stil kancaları için otomatik konum algılama\n- ✅ Harici bağlantı güvenliği (rel=\"noopener noreferrer\")\n- ✅ 'as' prop desteğiyle polimorfik komponentler\n- ✅ Özel yönlendirme ile navigasyon entegrasyonu\n- ✅ Tekil ve genel devre dışı durumları\n- ✅ Öğe durumuna göre koşullu render için render prop desteği\n- ✅ Bağlantılarda ikonlar ve özel içerik için tam destek"
+    },
+    "db8c2512f1b1": {
+      "source": "## Import {#import}",
+      "translation": "## İçe Aktarma {#import}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "80a993b7508f": {
+      "source": "The Breadcrumb component is built as a compound component with multiple parts:",
+      "translation": "Breadcrumb komponenti, birden çok parçadan oluşan bileşik bir komponent olarak oluşturulmuştur:"
+    },
+    "7627d78fe0bf": {
+      "source": "### Structure {#structure}",
+      "translation": "### Yapı {#structure}"
+    },
+    "1d5d2b9812f0": {
+      "source": "**Data Flow:**",
+      "translation": "**Veri Akışı:**"
+    },
+    "644a8543a2ac": {
+      "source": "- `Breadcrumb.Root` provides navigation context and manages shared state\n- `Breadcrumb.List` calculates position data (first, middle, last) for items\n- `Breadcrumb.Item` receives position information for styling hooks\n- `Breadcrumb.Link` handles navigation and routing integration\n- `Breadcrumb.Page` marks the current page with proper ARIA attributes\n- `Breadcrumb.Separator` provides visual separation (hidden from screen readers)",
+      "translation": "- `Breadcrumb.Root` navigasyon context'ini sağlar ve paylaşılan durumu yönetir\n- `Breadcrumb.List` öğeler için konum verisini (first, middle, last) hesaplar\n- `Breadcrumb.Item` stil kancaları için konum bilgisini alır\n- `Breadcrumb.Link` navigasyonu ve yönlendirme entegrasyonunu yönetir\n- `Breadcrumb.Page` geçerli sayfayı uygun ARIA öznitelikleriyle işaretler\n- `Breadcrumb.Separator` görsel ayrım sağlar (ekran okuyuculardan gizlenir)"
+    },
+    "1dbe237a672a": {
+      "source": "## Code Examples {#code-examples}",
+      "translation": "## Kod Örnekleri {#code-examples}"
+    },
+    "b1968df63b4f": {
+      "source": "### Basic Navigation {#basic-navigation}",
+      "translation": "### Temel Navigasyon {#basic-navigation}"
+    },
+    "2220bfa6a0a3": {
+      "source": "### Router Integration {#router-integration}",
+      "translation": "### Router Entegrasyonu {#router-integration}"
+    },
+    "76f1d9eb85d8": {
+      "source": "### External Links with Security {#external-links-with-security}",
+      "translation": "### Güvenli Harici Bağlantılar {#external-links-with-security}"
+    },
+    "93559baa3199": {
+      "source": "### Disabled States {#disabled-states}",
+      "translation": "### Devre Dışı Durumlar {#disabled-states}"
+    },
+    "322c337b3909": {
+      "source": "### With Icons {#with-icons}",
+      "translation": "### İkonlarla {#with-icons}"
+    },
+    "f531658d98c8": {
+      "source": "### Custom Event Handling {#custom-event-handling}",
+      "translation": "### Özel Olay İşleme {#custom-event-handling}"
+    },
+    "ec01958ce46a": {
+      "source": "### Render Props {#render-props}",
+      "translation": "### Render Prop'ları {#render-props}"
+    },
+    "81652cce5c93": {
+      "source": "`Breadcrumb.Item` accepts a render function as children, providing access to\n`position`, `isCurrent`, and `isDisabled` state. This is useful for\nconditionally rendering custom components like Next.js `Link` or React Router\n`Link` based on item state.",
+      "translation": "`Breadcrumb.Item`, children olarak bir render fonksiyonu kabul eder ve\n`position`, `isCurrent` ve `isDisabled` durumlarına erişim sağlar. Bu, öğe durumuna göre\nNext.js `Link` veya React Router `Link` gibi özel komponentleri\nkoşullu olarak render etmek için kullanışlıdır."
+    },
+    "afe43a48a490": {
+      "source": "The render function receives the following properties:",
+      "translation": "Render fonksiyonu aşağıdaki özellikleri alır:"
+    },
+    "507f16a3b04b": {
+      "source": "| Property     | Type                            | Description                                         |\n| ------------ | ------------------------------- | --------------------------------------------------- |\n| `position`   | `'first' \\| 'middle' \\| 'last'` | Position of the item in the breadcrumb trail        |\n| `isCurrent`  | `boolean`                       | Whether this item is the current (last) page        |\n| `isDisabled` | `boolean`                       | Whether breadcrumb navigation is disabled from root |",
+      "translation": "| Özellik | Tür | Açıklama |\n| ------------ | ------------------------------- | --------------------------------------------------- |\n| `position` | `'first' \\| 'middle' \\| 'last'` | Öğenin breadcrumb yolundaki konumu |\n| `isCurrent` | `boolean` | Bu öğenin geçerli (son) sayfa olup olmadığı |\n| `isDisabled` | `boolean` | Breadcrumb navigasyonunun kökten devre dışı bırakılıp bırakılmadığı |"
+    },
+    "e226ed5282ec": {
+      "source": "### Polymorphic Usage {#polymorphic-usage}",
+      "translation": "### Polimorfik Kullanım {#polymorphic-usage}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    },
+    "528ff593f82e": {
+      "source": "### Breadcrumb / Breadcrumb.Root {#breadcrumb--breadcrumbroot}",
+      "translation": "### Breadcrumb / Breadcrumb.Root {#breadcrumb--breadcrumbroot}"
+    },
+    "62c41aa630d4": {
+      "source": "Navigation landmark container that provides context and manages shared state for\nall breadcrumb components. `Breadcrumb` and `Breadcrumb.Root` are the same\ncomponent - the difference is only import/notation style.",
+      "translation": "Tüm breadcrumb komponentleri için context sağlayan ve paylaşılan durumu yöneten\nnavigasyon landmark kapsayıcısı. `Breadcrumb` ve `Breadcrumb.Root` aynı\nkomponenttir; fark yalnızca içe aktarma/yazım biçimindedir."
+    },
+    "f7ffd5c2f4fd": {
+      "source": "**Props**",
+      "translation": "**Prop'lar**"
+    },
+    "7a5bdd3b2853": {
+      "source": "| Name          | Type                | Default        | Description                                      |\n| ------------- | ------------------- | -------------- | ------------------------------------------------ |\n| `children`    | `React.ReactNode`   | -              | Breadcrumb content                               |\n| `as?`         | `React.ElementType` | `'nav'`        | Polymorphic element type                         |\n| `aria-label?` | `string`            | `'Breadcrumb'` | Accessible name for navigation landmark          |\n| `onNavigate?` | `NavigationHandler` | `undefined`    | Navigation event handler for routing integration |\n| `disabled?`   | `boolean`           | `false`        | Disable all breadcrumb navigation                |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------------- | ------------------- | -------------- | ------------------------------------------------ |\n| `children` | `React.ReactNode` | - | Breadcrumb içeriği |\n| `as?` | `React.ElementType` | `'nav'` | Polimorfik öğe türü |\n| `aria-label?` | `string` | `'Breadcrumb'` | Navigasyon landmark'ı için erişilebilir ad |\n| `onNavigate?` | `NavigationHandler` | `undefined` | Yönlendirme entegrasyonu için navigasyon olay işleyicisi |\n| `disabled?` | `boolean` | `false` | Tüm breadcrumb navigasyonunu devre dışı bırakır |"
+    },
+    "0312f36190f6": {
+      "source": "**Events**",
+      "translation": "**Olaylar**"
+    },
+    "24f56f557a90": {
+      "source": "| Name         | Parameters                          | Description                                        | When Triggered                    |\n| ------------ | ----------------------------------- | -------------------------------------------------- | --------------------------------- |\n| `onNavigate` | `(href: string, event: PressEvent)` | Navigation handler called when links are activated | Link click or keyboard activation |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ------------ | ----------------------------------- | -------------------------------------------------- | --------------------------------- |\n| `onNavigate` | `(href: string, event: PressEvent)` | Bağlantılar etkinleştirildiğinde çağrılan navigasyon işleyicisi | Bağlantı tıklaması veya klavyeyle etkinleştirme |"
+    },
+    "da826c28f0e1": {
+      "source": "**HTML Attributes**",
+      "translation": "**HTML Öznitelikleri**"
+    },
+    "0389d6e8d105": {
+      "source": "| Attribute       | Value    | Purpose                           |\n| --------------- | -------- | --------------------------------- |\n| `aria-label`    | `string` | Value from `aria-label` prop      |\n| `aria-disabled` | `\"true\"` | Present when `disabled` is `true` |\n| `data-disabled` | `\"\"`     | Present when `disabled` is `true` |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| --------------- | -------- | --------------------------------- |\n| `aria-label` | `string` | `aria-label` prop'undan gelen değer |\n| `aria-disabled` | `\"true\"` | `disabled` `true` olduğunda bulunur |\n| `data-disabled` | `\"\"` | `disabled` `true` olduğunda bulunur |"
+    },
+    "9d76178eaaca": {
+      "source": "### Breadcrumb.List {#breadcrumblist}",
+      "translation": "### Breadcrumb.List {#breadcrumblist}"
+    },
+    "0c4406a5654b": {
+      "source": "Ordered list container that provides semantic structure and automatically\ncalculates position data for child items.",
+      "translation": "Anlamsal yapı sağlayan ve alt öğeler için konum verisini otomatik olarak\nhesaplayan sıralı liste kapsayıcısı."
+    },
+    "b195880ba2b6": {
+      "source": "| Name       | Type                | Default | Description              |\n| ---------- | ------------------- | ------- | ------------------------ |\n| `children` | `React.ReactNode`   | -       | List items content       |\n| `as?`      | `React.ElementType` | `'ol'`  | Polymorphic element type |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ---------- | ------------------- | ------- | ------------------------ |\n| `children` | `React.ReactNode` | - | Liste öğelerinin içeriği |\n| `as?` | `React.ElementType` | `'ol'` | Polimorfik öğe türü |"
+    },
+    "18253ac1d349": {
+      "source": "| Name                   | Parameters | Description                   | When Triggered            |\n| ---------------------- | ---------- | ----------------------------- | ------------------------- |\n| _(No specific events)_ | -          | Inherits standard HTML events | Standard DOM interactions |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ---------------------- | ---------- | ----------------------------- | ------------------------- |\n| _(Özel olay yok)_ | - | Standart HTML olaylarını devralır | Standart DOM etkileşimleri |"
+    },
+    "e88957e4b427": {
+      "source": "### Breadcrumb.Item {#breadcrumbitem}",
+      "translation": "### Breadcrumb.Item {#breadcrumbitem}"
+    },
+    "4fc1e462f2b0": {
+      "source": "List item wrapper that receives position and current state from parent\nBreadcrumb.List for styling hooks and accessibility.",
+      "translation": "Stil kancaları ve erişilebilirlik için üst Breadcrumb.List'ten konum ve\ngeçerli durum bilgisini alan liste öğesi sarmalayıcısı."
+    },
+    "4696e9b917f8": {
+      "source": "| Name       | Type                                                                         | Default | Description                                          |\n| ---------- | ---------------------------------------------------------------------------- | ------- | ---------------------------------------------------- |\n| `children` | `React.ReactNode \\| ((props: BreadcrumbItemRenderProps) => React.ReactNode)` | -       | Item content or render function receiving item state |\n| `as?`      | `React.ElementType`                                                          | `'li'`  | Polymorphic element type                             |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ---------- | ---------------------------------------------------------------------------- | ------- | ---------------------------------------------------- |\n| `children` | `React.ReactNode \\| ((props: BreadcrumbItemRenderProps) => React.ReactNode)` | - | Öğe içeriği veya öğe durumunu alan render fonksiyonu |\n| `as?` | `React.ElementType` | `'li'` | Polimorfik öğe türü |"
+    },
+    "1ea7d7eae225": {
+      "source": "`position` and `isCurrent` are not props: each item registers with its\n`Breadcrumb.List` and derives them automatically from DOM order. Read them\nthrough the render-function children or the `data-position` / `data-current`\nattributes.",
+      "translation": "`position` ve `isCurrent` prop değildir: her öğe kendi\n`Breadcrumb.List` öğesine kaydolur ve bunları DOM sırasından otomatik olarak türetir. Bunları\nrender fonksiyonu olarak verilen children ya da `data-position` / `data-current`\nöznitelikleri üzerinden okuyun."
+    },
+    "dbca21ef0b39": {
+      "source": "| Attribute       | Value                           | Purpose                               |\n| --------------- | ------------------------------- | ------------------------------------- |\n| `data-position` | `\"first\" \\| \"middle\" \\| \"last\"` | Indicates position in breadcrumb      |\n| `data-current`  | `\"\"`                            | Present when this is the current page |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| --------------- | ------------------------------- | ------------------------------------- |\n| `data-position` | `\"first\" \\| \"middle\" \\| \"last\"` | Breadcrumb içindeki konumu belirtir |\n| `data-current` | `\"\"` | Geçerli sayfa olduğunda bulunur |"
+    },
+    "3d2fb3b00b11": {
+      "source": "### Breadcrumb.Link {#breadcrumblink}",
+      "translation": "### Breadcrumb.Link {#breadcrumblink}"
+    },
+    "0e0fe0f99264": {
+      "source": "Interactive link component with accessibility features, routing integration, and\nsecurity for external links.",
+      "translation": "Erişilebilirlik özellikleri, yönlendirme entegrasyonu ve harici bağlantılar için\ngüvenlik sunan etkileşimli bağlantı komponenti."
+    },
+    "0f6418974c39": {
+      "source": "| Name          | Type                          | Default     | Description                                                        |\n| ------------- | ----------------------------- | ----------- | ------------------------------------------------------------------ |\n| `children`    | `React.ReactNode`             | -           | Link text content                                                  |\n| `as?`         | `React.ElementType`           | `'a'`       | Polymorphic element type                                           |\n| `href?`       | `string`                      | `undefined` | Link destination                                                   |\n| `disabled?`   | `boolean`                     | `false`     | Disable this specific link                                         |\n| `isExternal?` | `boolean`                     | `false`     | Indicates external link (adds security attributes)                 |\n| `onPress?`    | `(event: PressEvent) => void` | `undefined` | Press handler for click/Enter/Space; replaces `onNavigate`         |\n| `target?`     | `string`                      | `undefined` | Link target (auto-set to '\\_blank' for external links)             |\n| `rel?`        | `string`                      | `undefined` | Link relationship (auto-set to 'noopener noreferrer' for external) |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ------------- | ----------------------------- | ----------- | ------------------------------------------------------------------ |\n| `children` | `React.ReactNode` | - | Bağlantı metni içeriği |\n| `as?` | `React.ElementType` | `'a'` | Polimorfik öğe türü |\n| `href?` | `string` | `undefined` | Bağlantı hedefi |\n| `disabled?` | `boolean` | `false` | Yalnızca bu bağlantıyı devre dışı bırakır |\n| `isExternal?` | `boolean` | `false` | Harici bağlantı olduğunu belirtir (güvenlik öznitelikleri ekler) |\n| `onPress?` | `(event: PressEvent) => void` | `undefined` | Click/Enter/Space için basma işleyicisi; `onNavigate` yerine geçer |\n| `target?` | `string` | `undefined` | Bağlantı hedefi (harici bağlantılarda otomatik olarak '\\_blank' yapılır) |\n| `rel?` | `string` | `undefined` | Bağlantı ilişkisi (harici bağlantılarda otomatik olarak 'noopener noreferrer' yapılır) |"
+    },
+    "274f0c2ccce4": {
+      "source": "| Name        | Parameters                     | Description                                     | When Triggered                                                                                                                                                          |\n| ----------- | ------------------------------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `onPress`   | `(event: PressEvent)`          | Custom press handler that replaces `onNavigate` | Click, Enter, or Space key, after `onClick`/`onKeyDown` and unless they called `preventDefault()`. Not called while disabled                                            |\n| `onClick`   | `(event: React.MouseEvent)`    | Standard click handler, runs first              | Every click on an enabled link; `preventDefault()` skips `onPress`/`onNavigate`. Not called while disabled                                                              |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Standard keyboard handler, runs first           | Every key on an enabled link; on Enter/Space `preventDefault()` skips `onPress`/`onNavigate`. While disabled, Enter/Space are blocked and every other key still arrives |",
+      "translation": "| Ad | Parametreler | Açıklama | Tetiklendiği Durum |\n| ----------- | ------------------------------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `onPress` | `(event: PressEvent)` | `onNavigate` yerine geçen özel basma işleyicisi | Click, Enter veya Space tuşu; `onClick`/`onKeyDown` sonrasında ve bunlar `preventDefault()` çağırmadıysa. Devre dışıyken çağrılmaz |\n| `onClick` | `(event: React.MouseEvent)` | Standart tıklama işleyicisi, ilk çalışır | Etkin bir bağlantıdaki her tıklama; `preventDefault()`, `onPress`/`onNavigate` adımını atlar. Devre dışıyken çağrılmaz |\n| `onKeyDown` | `(event: React.KeyboardEvent)` | Standart klavye işleyicisi, ilk çalışır | Etkin bir bağlantıdaki her tuş; Enter/Space üzerinde `preventDefault()`, `onPress`/`onNavigate` adımını atlar. Devre dışıyken Enter/Space engellenir, diğer tüm tuşlar yine iletilir |"
+    },
+    "2fb9d218f694": {
+      "source": "| Attribute       | Value    | Purpose                       |\n| --------------- | -------- | ----------------------------- |\n| `aria-disabled` | `\"true\"` | Present when link is disabled |\n| `data-disabled` | `\"\"`     | Present when link is disabled |\n| `data-external` | `\"\"`     | Present when link is external |\n| `tabIndex`      | `-1`     | Set to `-1` when disabled     |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| --------------- | -------- | ----------------------------- |\n| `aria-disabled` | `\"true\"` | Bağlantı devre dışıyken bulunur |\n| `data-disabled` | `\"\"` | Bağlantı devre dışıyken bulunur |\n| `data-external` | `\"\"` | Bağlantı harici olduğunda bulunur |\n| `tabIndex` | `-1` | Devre dışıyken `-1` olarak ayarlanır |"
+    },
+    "212a4199cdf4": {
+      "source": "### Breadcrumb.Page {#breadcrumbpage}",
+      "translation": "### Breadcrumb.Page {#breadcrumbpage}"
+    },
+    "c54f01f894c7": {
+      "source": "Non-interactive current page indicator with proper semantic marking for screen\nreaders.",
+      "translation": "Ekran okuyucular için uygun anlamsal işaretlemeye sahip, etkileşimsiz\ngeçerli sayfa göstergesi."
+    },
+    "62fc1e682f29": {
+      "source": "| Name       | Type                | Default  | Description              |\n| ---------- | ------------------- | -------- | ------------------------ |\n| `children` | `React.ReactNode`   | -        | Current page name        |\n| `as?`      | `React.ElementType` | `'span'` | Polymorphic element type |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| ---------- | ------------------- | -------- | ------------------------ |\n| `children` | `React.ReactNode` | - | Geçerli sayfanın adı |\n| `as?` | `React.ElementType` | `'span'` | Polimorfik öğe türü |"
+    },
+    "f66a7f0764e2": {
+      "source": "| Attribute      | Value    | Purpose                                    |\n| -------------- | -------- | ------------------------------------------ |\n| `aria-current` | `\"page\"` | Always present; marks the current page     |\n| `data-current` | `\"\"`     | Always present on the current page element |",
+      "translation": "| Öznitelik | Değer | Amaç |\n| -------------- | -------- | ------------------------------------------ |\n| `aria-current` | `\"page\"` | Her zaman bulunur; geçerli sayfayı işaretler |\n| `data-current` | `\"\"` | Geçerli sayfa öğesinde her zaman bulunur |"
+    },
+    "063db37377e7": {
+      "source": "### Breadcrumb.Separator {#breadcrumbseparator}",
+      "translation": "### Breadcrumb.Separator {#breadcrumbseparator}"
+    },
+    "198f856559e1": {
+      "source": "Visual separator between breadcrumb items, hidden from screen readers to prevent\nverbose announcements.",
+      "translation": "Breadcrumb öğeleri arasındaki görsel ayırıcı; gereksiz uzun duyuruları önlemek için\nekran okuyuculardan gizlenir."
+    },
+    "0a38fc038e7a": {
+      "source": "| Name           | Type                | Default     | Description              |\n| -------------- | ------------------- | ----------- | ------------------------ |\n| `children?`    | `React.ReactNode`   | `undefined` | Custom separator content |\n| `as?`          | `React.ElementType` | `'li'`      | Polymorphic element type |\n| `aria-hidden?` | `boolean`           | `true`      | Hide from screen readers |",
+      "translation": "| Ad | Tür | Varsayılan | Açıklama |\n| -------------- | ------------------- | ----------- | ------------------------ |\n| `children?` | `React.ReactNode` | `undefined` | Özel ayırıcı içeriği |\n| `as?` | `React.ElementType` | `'li'` | Polimorfik öğe türü |\n| `aria-hidden?` | `boolean` | `true` | Ekran okuyuculardan gizler |"
+    },
+    "feea1ec3efa6": {
+      "source": "## Keyboard Interactions {#keyboard-interactions}",
+      "translation": "## Klavye Etkileşimleri {#keyboard-interactions}"
+    },
+    "47295cfb858d": {
+      "source": "Complete keyboard behavior for the entire breadcrumb component:",
+      "translation": "Breadcrumb komponentinin tamamı için eksiksiz klavye davranışı:"
+    },
+    "91b51f647a89": {
+      "source": "| Key           | Action            | Context      | Notes                                                    |\n| ------------- | ----------------- | ------------ | -------------------------------------------------------- |\n| `Tab`         | Navigate forward  | Always       | Moves focus to next focusable breadcrumb link            |\n| `Shift + Tab` | Navigate backward | Always       | Moves focus to previous focusable breadcrumb link        |\n| `Enter`       | Activate link     | Focused link | Triggers navigation or onPress handler                   |\n| `Space`       | Activate link     | Focused link | Alternative activation method for links                  |\n| `Escape`      | No action         | Breadcrumb   | Breadcrumbs don't trap focus or need escape behavior     |\n| `Arrow Keys`  | No action         | Breadcrumb   | Not applicable - breadcrumbs use standard tab navigation |\n| `Home`        | No action         | Breadcrumb   | Not applicable - use Tab to navigate to first link       |\n| `End`         | No action         | Breadcrumb   | Not applicable - use Tab to navigate to last link        |",
+      "translation": "| Tuş | Eylem | Bağlam | Notlar |\n| ------------- | ----------------- | ------------ | -------------------------------------------------------- |\n| `Tab` | İleri git | Her zaman | Odağı bir sonraki odaklanabilir breadcrumb bağlantısına taşır |\n| `Shift + Tab` | Geri git | Her zaman | Odağı bir önceki odaklanabilir breadcrumb bağlantısına taşır |\n| `Enter` | Bağlantıyı etkinleştir | Odaklanmış bağlantı | Navigasyonu veya onPress işleyicisini tetikler |\n| `Space` | Bağlantıyı etkinleştir | Odaklanmış bağlantı | Bağlantılar için alternatif etkinleştirme yöntemi |\n| `Escape` | Eylem yok | Breadcrumb | Breadcrumb'lar odağı hapsetmez ve kaçış davranışına ihtiyaç duymaz |\n| `Arrow Keys` | Eylem yok | Breadcrumb | Uygulanmaz; breadcrumb'lar standart Tab navigasyonunu kullanır |\n| `Home` | Eylem yok | Breadcrumb | Uygulanmaz; ilk bağlantıya gitmek için Tab kullanın |\n| `End` | Eylem yok | Breadcrumb | Uygulanmaz; son bağlantıya gitmek için Tab kullanın |"
+    },
+    "395bd874caba": {
+      "source": "**Note**: Disabled links are automatically skipped in the tab order and do not\nrespond to keyboard activation. The current page element (Breadcrumb.Page) is\nnot focusable as it represents static content.",
+      "translation": "**Not**: Devre dışı bağlantılar sekme sırasında otomatik olarak atlanır ve\nklavyeyle etkinleştirmeye yanıt vermez. Geçerli sayfa öğesi (Breadcrumb.Page)\nstatik içeriği temsil ettiği için odaklanabilir değildir."
+    }
+  }
+}

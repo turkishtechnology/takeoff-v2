@@ -1,0 +1,65 @@
+{
+  "source": "docs/components/flight-loader.mdx",
+  "segments": {
+    "9f18c2e43eba": {
+      "source": "FlightLoader",
+      "translation": "FlightLoader"
+    },
+    "aa398959e132": {
+      "source": "A branded loading card. A plane takes off from a runway between a logo and a tagline, above an indeterminate bar and a status line.",
+      "translation": "Une carte de chargement aux couleurs de la marque. Un avion décolle d'une piste entre un logo et un slogan, au-dessus d'une barre indéterminée et d'une ligne de statut."
+    },
+    "6187acec5f50": {
+      "source": "# FlightLoader {#flightloader}",
+      "translation": "# FlightLoader {#flightloader}"
+    },
+    "a3146481f647": {
+      "source": "A branded loading card for page and panel loads in admin and back-office\nscreens. Every text and the logo are supplied by the consumer.",
+      "translation": "Une carte de chargement aux couleurs de la marque, pour le chargement de pages et de panneaux dans les écrans\nd'administration et de back-office. Tous les textes et le logo sont fournis par le consommateur."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "7f4c7046b423": {
+      "source": "The plane, runway and progress bar are always rendered by the root.\n`FlightLoader.Logo`, `FlightLoader.Tagline` and `FlightLoader.Status` are\noptional and may be written in any order — the recipe places them as logo,\nscene, tagline, progress, status.",
+      "translation": "L'avion, la piste et la barre de progression sont toujours rendus par la racine.\n`FlightLoader.Logo`, `FlightLoader.Tagline` et `FlightLoader.Status` sont\nfacultatifs et peuvent être écrits dans n'importe quel ordre — la recette les place ainsi : logo,\nscène, slogan, progression, statut."
+    },
+    "bc449b63d69d": {
+      "source": "## Color {#color}",
+      "translation": "## Couleur {#color}"
+    },
+    "80294edee3ea": {
+      "source": "`variant` sets the accent (plane tail and progress bar). For a color outside the\npalette, set `--tk-flight-loader-accent` on the root;\n`--tk-flight-loader-plane`, `--tk-flight-loader-detail` and\n`--tk-flight-loader-runway` work the same way.",
+      "translation": "`variant` définit la couleur d'accent (queue de l'avion et barre de progression). Pour une couleur hors de la\npalette, définissez `--tk-flight-loader-accent` sur la racine ;\n`--tk-flight-loader-plane`, `--tk-flight-loader-detail` et\n`--tk-flight-loader-runway` fonctionnent de la même manière."
+    },
+    "2e98f46f12a4": {
+      "source": "## Full-screen overlay {#full-screen-overlay}",
+      "translation": "## Overlay plein écran {#full-screen-overlay}"
+    },
+    "4d0da2a33a21": {
+      "source": "`FlightLoader` is only the card. Center it in your own overlay, or render it\ninside a `Dialog` when the page behind must be blocked.",
+      "translation": "`FlightLoader` n'est que la carte. Centrez-la dans votre propre overlay, ou affichez-la\ndans un `Dialog` lorsque la page en arrière-plan doit être bloquée."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "8a875a5ee1f4": {
+      "source": "`FlightLoader` renders a polite `status` named `Loading` by default. Point\n`aria-labelledby` at `FlightLoader.Status` to name it from the visible text. The\nscene and the progress bar are hidden from assistive technology. Under\n`prefers-reduced-motion: reduce` the motion slows down rather than stopping.",
+      "translation": "`FlightLoader` rend par défaut un `status` poli nommé `Loading`. Faites pointer\n`aria-labelledby` vers `FlightLoader.Status` pour le nommer à partir du texte visible. La\nscène et la barre de progression sont masquées des technologies d'assistance. Avec\n`prefers-reduced-motion: reduce`, l'animation ralentit au lieu de s'arrêter."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

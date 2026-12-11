@@ -1,0 +1,173 @@
+{
+  "source": "headless/introduction.md",
+  "segments": {
+    "2473e96bc614": {
+      "source": "Introduction",
+      "translation": "Giriş"
+    },
+    "6e0ac8727850": {
+      "source": "Spar is a headless React component library built with TypeScript. Unstyled, accessible, and composable primitives for building your own design system.",
+      "translation": "Spar, TypeScript ile geliştirilmiş headless bir React komponent kütüphanesidir. Kendi tasarım sisteminizi oluşturmak için stilsiz, erişilebilir ve birleştirilebilir primitifler sunar."
+    },
+    "1121e3c71121": {
+      "source": "**Spar is a headless UI component library. Zero styling opinions, maximum\nflexibility.**",
+      "translation": "**Spar headless bir arayüz komponent kütüphanesidir. Sıfır stil dayatması,\nmaksimum esneklik.**"
+    },
+    "90fbe2d2add9": {
+      "source": "Traditional component libraries come with predefined styles and visual designs.\nWhile this works for quick prototyping, it becomes limiting when you need\ncomponents that match your unique design system.",
+      "translation": "Geleneksel komponent kütüphaneleri önceden tanımlanmış stiller ve görsel\ntasarımlarla gelir. Bu hızlı prototipleme için işe yarasa da, kendinize özgü\ntasarım sisteminize uyan komponentlere ihtiyaç duyduğunuzda kısıtlayıcı hale gelir."
+    },
+    "6e90e0aa46bb": {
+      "source": "Spar takes a different approach: **behavior is built in, styling stays fully\ncustomizable.** Each component is a fully accessible, keyboard-navigable\nprimitive with zero predefined styling.",
+      "translation": "Spar farklı bir yaklaşım benimser: **davranış yerleşiktir, stil tamamen\nözelleştirilebilir kalır.** Her komponent, önceden tanımlanmış hiçbir stili\nolmayan, tamamen erişilebilir ve klavyeyle gezinilebilir bir primitiftir."
+    },
+    "7751c9331dd1": {
+      "source": "## Quick Start {#quick-start}",
+      "translation": "## Hızlı Başlangıç {#quick-start}"
+    },
+    "b51fb0222029": {
+      "source": "Install Spar with npm, yarn, pnpm, or bun:",
+      "translation": "Spar'ı npm, yarn, pnpm veya bun ile kurun:"
+    },
+    "8f2bae6b8fcd": {
+      "source": "See the [Installation Guide](/headless/docs/installation) for requirements,\nframework setup, and more detailed instructions.",
+      "translation": "Gereksinimler, framework kurulumu ve daha ayrıntılı talimatlar için\n[Kurulum Kılavuzu](/headless/docs/installation) sayfasına bakın."
+    },
+    "fb3a93b9bd91": {
+      "source": "After installation, import a component and start building:",
+      "translation": "Kurulumdan sonra bir komponenti içe aktarın ve geliştirmeye başlayın:"
+    },
+    "74d7c1ff088f": {
+      "source": "## Core Principles {#core-principles}",
+      "translation": "## Temel İlkeler {#core-principles}"
+    },
+    "03683ab4e335": {
+      "source": "Spar is built around the following principles:",
+      "translation": "Spar şu ilkeler etrafında oluşturulmuştur:"
+    },
+    "5783d0666fe7": {
+      "source": "- **Headless Architecture:** Components handle logic and accessibility, not\n  visuals.\n- **Composition First:** Granular component parts that work together seamlessly.\n- **Accessibility by Default:** WCAG 2.2 AA compliant with full keyboard\n  support.\n- **TypeScript Strict:** Fully typed with explicit interfaces.\n- **Tree-Shakeable:** Import only what you need with named exports.",
+      "translation": "- **Headless Mimari:** Komponentler görselliği değil, mantığı ve erişilebilirliği\n  üstlenir.\n- **Önce Kompozisyon:** Birlikte sorunsuz çalışan ayrıntılı komponent parçaları.\n- **Varsayılan Olarak Erişilebilirlik:** Tam klavye desteğiyle WCAG 2.2 AA\n  uyumlu.\n- **Katı TypeScript:** Açık arayüzlerle tamamen tiplenmiş.\n- **Tree-Shaking Uyumlu:** Adlandırılmış dışa aktarmalarla yalnızca ihtiyacınız olanı içe aktarın."
+    },
+    "8be01b0f4591": {
+      "source": "## Headless Architecture {#headless-architecture}",
+      "translation": "## Headless Mimari {#headless-architecture}"
+    },
+    "114550360225": {
+      "source": "Spar components are completely unstyled. They provide:",
+      "translation": "Spar komponentleri tamamen stilsizdir. Şunları sağlarlar:"
+    },
+    "bbd6fa3f7b46": {
+      "source": "- **Behavior Logic:** State management, event handling, and user interactions.\n- **Accessibility Features:** ARIA attributes, keyboard navigation, and screen\n  reader support.\n- **Component API:** A clean, predictable interface for each component.",
+      "translation": "- **Davranış Mantığı:** Durum yönetimi, olay işleme ve kullanıcı etkileşimleri.\n- **Erişilebilirlik Özellikleri:** ARIA nitelikleri, klavye gezintisi ve ekran\n  okuyucu desteği.\n- **Komponent API'si:** Her komponent için temiz ve öngörülebilir bir arayüz."
+    },
+    "11c281760391": {
+      "source": "## Composition {#composition}",
+      "translation": "## Kompozisyon {#composition}"
+    },
+    "c43a2106d5e2": {
+      "source": "Every component in Spar uses a compound component pattern with granular parts:",
+      "translation": "Spar'daki her komponent, ayrıntılı parçalara sahip bileşik komponent kalıbını kullanır:"
+    },
+    "c246b6894549": {
+      "source": "This pattern provides:",
+      "translation": "Bu kalıp şunları sağlar:"
+    },
+    "3a5f98bc11ee": {
+      "source": "- **Flexibility:** Use only the parts you need.\n- **Consistency:** All components follow the same pattern.\n- **Predictability:** Easy to learn and use across different components.",
+      "translation": "- **Esneklik:** Yalnızca ihtiyacınız olan parçaları kullanın.\n- **Tutarlılık:** Tüm komponentler aynı kalıbı izler.\n- **Öngörülebilirlik:** Farklı komponentlerde öğrenmesi ve kullanması kolaydır."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "debed7bbb721": {
+      "source": "All Spar components are built with accessibility as a core requirement:",
+      "translation": "Tüm Spar komponentleri, erişilebilirlik temel bir gereksinim olarak ele alınarak oluşturulmuştur:"
+    },
+    "65741e0df4f5": {
+      "source": "- **WCAG 2.2 AA Compliant:** Meets modern accessibility standards.\n- **Keyboard Navigation:** Full keyboard support for all interactive elements.\n- **Screen Reader Support:** Proper ARIA labels, roles, and live regions.\n- **Focus Management:** Intelligent focus trapping and restoration.\n- **Automated Testing:** Every component tested with jest-axe for zero\n  accessibility violations.",
+      "translation": "- **WCAG 2.2 AA Uyumlu:** Modern erişilebilirlik standartlarını karşılar.\n- **Klavye Gezintisi:** Tüm etkileşimli elemanlar için tam klavye desteği.\n- **Ekran Okuyucu Desteği:** Doğru ARIA etiketleri, rolleri ve canlı bölgeler.\n- **Odak Yönetimi:** Akıllı odak hapsetme ve geri yükleme.\n- **Otomatik Testler:** Sıfır erişilebilirlik ihlali için her komponent\n  jest-axe ile test edilir."
+    },
+    "a6fe63f2dc76": {
+      "source": "Accessible components work out of the box with no extra setup.",
+      "translation": "Erişilebilir komponentler ek bir kurulum gerektirmeden kutudan çıktığı gibi çalışır."
+    },
+    "96362b184560": {
+      "source": "## TypeScript First {#typescript-first}",
+      "translation": "## Önce TypeScript {#typescript-first}"
+    },
+    "6f7978759186": {
+      "source": "Spar is written in TypeScript with strict mode enabled:",
+      "translation": "Spar, strict modu etkin TypeScript ile yazılmıştır:"
+    },
+    "fd2c94fbc3fd": {
+      "source": "- **Full Type Safety:** Every prop, state, and callback is explicitly typed.\n- **No `any` Types:** Strict typing throughout the codebase.\n- **Generic Components:** Type-safe components that work with application data\n  models.",
+      "translation": "- **Tam Tip Güvenliği:** Her prop, durum ve callback açıkça tiplenmiştir.\n- **`any` Tipi Yok:** Kod tabanının tamamında katı tipleme.\n- **Generic Komponentler:** Uygulama veri modelleriyle çalışan tip güvenli\n  komponentler."
+    },
+    "55b5a8c991da": {
+      "source": "## Tree-Shakeable {#tree-shakeable}",
+      "translation": "## Tree-Shaking Uyumlu {#tree-shakeable}"
+    },
+    "aaf221b9c3f3": {
+      "source": "Spar is designed for optimal bundle size:",
+      "translation": "Spar, en uygun paket boyutu için tasarlanmıştır:"
+    },
+    "b83fc82bce90": {
+      "source": "- **Named Exports:** Import only what you use.\n- **Zero Side Effects:** No global styles or automatic registration.\n- **Modular Architecture:** Each component is independent.",
+      "translation": "- **Adlandırılmış Dışa Aktarmalar:** Yalnızca kullandığınızı içe aktarın.\n- **Sıfır Yan Etki:** Global stil veya otomatik kayıt yoktur.\n- **Modüler Mimari:** Her komponent bağımsızdır."
+    },
+    "5364e74773d2": {
+      "source": "## What's Included {#whats-included}",
+      "translation": "## Neler Dahil {#whats-included}"
+    },
+    "47bf8496e101": {
+      "source": "Spar provides **15 production-ready headless components**:",
+      "translation": "Spar, **üretime hazır 15 headless komponent** sunar:"
+    },
+    "9bfb1bb5c071": {
+      "source": "- **Layout & Navigation:** Accordion, Breadcrumb, Tabs\n- **Form Controls:** Button, Checkbox, Input, Label, Radio, Select, Switch\n- **Overlays:** Dialog, DropdownMenu, Popover, Tooltip\n- **Utilities:** Collapsible",
+      "translation": "- **Yerleşim ve Gezinme:** Accordion, Breadcrumb, Tabs\n- **Form Kontrolleri:** Button, Checkbox, Input, Label, Radio, Select, Switch\n- **Katmanlar:** Dialog, DropdownMenu, Popover, Tooltip\n- **Yardımcılar:** Collapsible"
+    },
+    "92deee003fa9": {
+      "source": "Plus utility hooks and TypeScript types. See all components in the\n[Components](/headless/docs/overview) section.",
+      "translation": "Ayrıca yardımcı hook'lar ve TypeScript tipleri de içerir. Tüm komponentleri\n[Komponentler](/headless/docs/overview) bölümünde görebilirsiniz."
+    },
+    "bac610b43d6c": {
+      "source": "## Why Headless? {#why-headless}",
+      "translation": "## Neden Headless? {#why-headless}"
+    },
+    "08cb0730e4cc": {
+      "source": "Headless components separate behavior from presentation. This provides:",
+      "translation": "Headless komponentler davranışı sunumdan ayırır. Bu şunları sağlar:"
+    },
+    "c81baf48b2ae": {
+      "source": "1. **Design Freedom:** Style components to match any design system.\n2. **Consistency:** Use the same components across different projects with\n   different designs.\n3. **Maintainability:** Update behavior without touching styles, and vice versa.\n4. **Flexibility:** Works with any CSS framework or styling solution.\n5. **Performance:** Include only the JavaScript needed; styling stays\n   application-defined.",
+      "translation": "1. **Tasarım Özgürlüğü:** Komponentlere herhangi bir tasarım sistemine uyacak şekilde stil verin.\n2. **Tutarlılık:** Farklı tasarımlara sahip farklı projelerde aynı komponentleri\n   kullanın.\n3. **Bakım Kolaylığı:** Stillere dokunmadan davranışı güncelleyin; tersi de geçerlidir.\n4. **Esneklik:** Herhangi bir CSS framework'ü veya stil çözümüyle çalışır.\n5. **Performans:** Yalnızca gereken JavaScript dahil edilir; stil uygulama\n   tarafından tanımlanır."
+    },
+    "142829edcb69": {
+      "source": "_Spar handles the hard parts-state management, accessibility, keyboard\nnavigation-so implementation effort stays focused on presentation and\nproduct-specific UI._",
+      "translation": "_Spar zor kısımları (durum yönetimi, erişilebilirlik, klavye gezintisi)\nüstlenir; böylece geliştirme çabası sunuma ve ürüne özgü arayüze odaklanır._"
+    },
+    "a77b205a0503": {
+      "source": "## Next Steps {#next-steps}",
+      "translation": "## Sonraki Adımlar {#next-steps}"
+    },
+    "ef37e179d72a": {
+      "source": "Ready to get started?",
+      "translation": "Başlamaya hazır mısınız?"
+    },
+    "7506e4db699e": {
+      "source": "1. **[Install Spar](/headless/docs/installation)** - Set up the library in a\n   React app\n2. **[Browse Components](/headless/docs/overview)** - Explore all 15 available\n   components",
+      "translation": "1. **[Spar'ı Kurun](/headless/docs/installation)** - Kütüphaneyi bir React\n   uygulamasında kurun\n2. **[Komponentlere Göz Atın](/headless/docs/overview)** - Mevcut 15 komponentin\n   tümünü keşfedin"
+    },
+    "4efd83c3fcc3": {
+      "source": "## Community & Support {#community--support}",
+      "translation": "## Topluluk ve Destek {#community--support}"
+    },
+    "b2daebb7e2bc": {
+      "source": "- **GitHub:**\n  [turkishtechnology/takeoff-v2 · packages/spar](https://github.com/turkishtechnology/takeoff-v2/tree/develop/packages/spar)\n- **Issues:**\n  [Report bugs or request features](https://github.com/turkishtechnology/takeoff-v2/issues)",
+      "translation": "- **GitHub:**\n  [turkishtechnology/takeoff-v2 · packages/spar](https://github.com/turkishtechnology/takeoff-v2/tree/develop/packages/spar)\n- **Sorunlar:**\n  [Hata bildirin veya özellik isteyin](https://github.com/turkishtechnology/takeoff-v2/issues)"
+    }
+  }
+}

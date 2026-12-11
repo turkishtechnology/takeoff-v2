@@ -1,0 +1,61 @@
+{
+  "source": "docs/components/badge.mdx",
+  "segments": {
+    "6d12c8adbefe": {
+      "source": "Badge",
+      "translation": "Badge"
+    },
+    "a8835e4b036a": {
+      "source": "A small visual indicator for status, count, or category labeling. Supports variants, sizes, appearances, and icon slots.",
+      "translation": "مؤشر مرئي صغير لعرض الحالة أو العدد أو تصنيف الفئة. يدعم المتغيرات والأحجام والمظاهر وفتحات الأيقونات."
+    },
+    "4ec2fa2e9de2": {
+      "source": "# Badge {#badge}",
+      "translation": "# Badge {#badge}"
+    },
+    "4ab9d5c12e7c": {
+      "source": "`Badge` is a small visual label used to highlight status, count, or category. It\nis a standalone component (no upstream Spar primitive) that follows Takeoff\nvisual vocabulary.",
+      "translation": "`Badge` تسمية مرئية صغيرة تُستخدم لإبراز الحالة أو العدد أو الفئة. وهو مكوّن مستقل (دون عنصر أساسي مقابل في Spar) يتبع المفردات المرئية لـ Takeoff."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## المتغيرات {#variants}"
+    },
+    "ff01baf861b3": {
+      "source": "## Appearances {#appearances}",
+      "translation": "## المظاهر {#appearances}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "e8c6f55b0f07": {
+      "source": "## Rounded {#rounded}",
+      "translation": "## الحواف الدائرية {#rounded}"
+    },
+    "dc62be0f487a": {
+      "source": "## Icons {#icons}",
+      "translation": "## الأيقونات {#icons}"
+    },
+    "b21186954729": {
+      "source": "## Dot {#dot}",
+      "translation": "## النقطة {#dot}"
+    },
+    "c0b99c957c4b": {
+      "source": "## Float {#float}",
+      "translation": "## التعويم {#float}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

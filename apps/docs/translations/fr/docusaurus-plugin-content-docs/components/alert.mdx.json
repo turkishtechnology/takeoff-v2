@@ -1,0 +1,49 @@
+{
+  "source": "docs/components/alert.mdx",
+  "segments": {
+    "b969680a4943": {
+      "source": "Alert",
+      "translation": "Alert"
+    },
+    "f97e8ece0563": {
+      "source": "A contextual feedback surface for success, warning, informational, danger, and neutral messages.",
+      "translation": "Une surface de retour contextuel pour les messages de succès, d'avertissement, d'information, de danger et neutres."
+    },
+    "5ee61a9d8797": {
+      "source": "# Alert {#alert}",
+      "translation": "# Alert {#alert}"
+    },
+    "cccb8ea799b8": {
+      "source": "`Alert` displays contextual feedback inside the page layout. Leading status\nicons are intentionally omitted in this version; only `Alert.Close` ships a\nbuilt-in icon. Status-icon anatomy can be added later without changing the root\ncontract.",
+      "translation": "`Alert` affiche un retour contextuel au sein de la mise en page. Les icônes de statut\nen tête sont volontairement omises dans cette version ; seul `Alert.Close` embarque une\nicône intégrée. L'anatomie des icônes de statut pourra être ajoutée plus tard sans modifier\nle contrat de la racine."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Utilisation {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Bac à sable {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## Variantes {#variants}"
+    },
+    "ff01baf861b3": {
+      "source": "## Appearances {#appearances}",
+      "translation": "## Apparences {#appearances}"
+    },
+    "b6c2ef529929": {
+      "source": "## Actions {#actions}",
+      "translation": "## Actions {#actions}"
+    },
+    "d6987033a738": {
+      "source": "## Close {#close}",
+      "translation": "## Fermeture {#close}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## Référence de l'API {#api-reference}"
+    }
+  }
+}

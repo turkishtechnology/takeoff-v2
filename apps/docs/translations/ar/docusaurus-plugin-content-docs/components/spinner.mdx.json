@@ -1,0 +1,61 @@
+{
+  "source": "docs/components/spinner.mdx",
+  "segments": {
+    "04b125de01eb": {
+      "source": "Spinner",
+      "translation": "Spinner"
+    },
+    "3605b0d2093f": {
+      "source": "A compact loading indicator for indeterminate work. Supports size and color variants while keeping accessibility defaults built in.",
+      "translation": "مؤشر تحميل مدمج للأعمال غير محددة المدة. يدعم متغيرات الحجم واللون مع الإبقاء على إعدادات إمكانية الوصول الافتراضية مدمجة."
+    },
+    "6f31bb91b76d": {
+      "source": "# Spinner {#spinner}",
+      "translation": "# Spinner {#spinner}"
+    },
+    "456d37086ba5": {
+      "source": "A compact indeterminate loading indicator with built-in status semantics.",
+      "translation": "مؤشر تحميل مدمج غير محدد المدة مع دلالات حالة مدمجة."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## المتغيرات {#variants}"
+    },
+    "ff01baf861b3": {
+      "source": "## Appearances {#appearances}",
+      "translation": "## المظاهر {#appearances}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "d209e64af049": {
+      "source": "## Label {#label}",
+      "translation": "## التسمية {#label}"
+    },
+    "2a277f72b4f0": {
+      "source": "`Spinner` does not provide label layout. When visible loading text is needed,\ncompose it with `Label` and connect the text with `aria-labelledby`.",
+      "translation": "لا يوفر `Spinner` تخطيطًا للتسمية. عند الحاجة إلى نص تحميل مرئي، ركّبه مع `Label` واربط النص باستخدام `aria-labelledby`."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "5537f7044b05": {
+      "source": "`Spinner` renders a polite status by default. Use `aria-label` or\n`aria-labelledby` for a domain-specific name; use native `aria-hidden` only when\nthe spinner is purely decorative next to another loading message. When\n`aria-hidden` is true, `Spinner` does not apply the status role or default\naccessible name.",
+      "translation": "يعرض `Spinner` حالة مهذّبة (polite status) افتراضيًا. استخدم `aria-label` أو `aria-labelledby` لتعيين اسم خاص بالمجال؛ ولا تستخدم `aria-hidden` الأصلية إلا عندما يكون المؤشر زخرفيًا بحتًا بجوار رسالة تحميل أخرى. عندما تكون قيمة `aria-hidden` هي true، لا يطبّق `Spinner` دور الحالة (status) ولا الاسم الافتراضي المتاح لتقنيات الوصول."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

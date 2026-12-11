@@ -1,0 +1,41 @@
+{
+  "source": "icons/installation.mdx",
+  "segments": {
+    "c81b79df3c64": {
+      "source": "Installation",
+      "translation": "Kurulum"
+    },
+    "8e7ffd34f883": {
+      "source": "# Installation {#installation}",
+      "translation": "# Kurulum {#installation}"
+    },
+    "f2597725a345": {
+      "source": "Install the package that matches your stack. All packages are published under\nthe `@takeoff-icons/*` scope.",
+      "translation": "Kullandığınız teknoloji yığınına uyan paketi kurun. Tüm paketler\n`@takeoff-icons/*` kapsamı altında yayımlanır."
+    },
+    "0eef729f15d0": {
+      "source": "## React {#react}",
+      "translation": "## React {#react}"
+    },
+    "51ce0fa09f61": {
+      "source": "Each icon variant is a named export under a per-icon subpath:",
+      "translation": "Her ikon varyantı, ikona özgü bir alt yol altında adlandırılmış bir dışa aktarmadır:"
+    },
+    "618078862ed2": {
+      "source": "React `>=18` is the only peer dependency.",
+      "translation": "Tek peer bağımlılık React `>=18` sürümüdür."
+    },
+    "17655540c92d": {
+      "source": "## Icon font {#icon-font}",
+      "translation": "## İkon fontu {#icon-font}"
+    },
+    "848719cd6474": {
+      "source": "## Raw SVG / core data {#raw-svg--core-data}",
+      "translation": "## Ham SVG / çekirdek veri {#raw-svg--core-data}"
+    },
+    "7f4ab5909fba": {
+      "source": "Once installed, browse everything available in the [Gallery](./gallery).",
+      "translation": "Kurulumdan sonra mevcut her şeye [Galeri](./gallery) sayfasından göz atın."
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "source": "docs/components/anchor.mdx",
+  "segments": {
+    "8f8c77e7404c": {
+      "source": "Anchor",
+      "translation": "Anchor"
+    },
+    "e01e84162bd0": {
+      "source": "In-page navigation that follows the scroll position. Highlights the section in view, scrolls smoothly to a section on press and supports nested links, sizes and both sides.",
+      "translation": "تنقّل داخل الصفحة يتتبّع موضع التمرير. يُبرز القسم الظاهر، ويمرّر بسلاسة إلى القسم عند الضغط، ويدعم الروابط المتداخلة والأحجام وكلا الجانبين."
+    },
+    "f65c72afa60e": {
+      "source": "# Anchor {#anchor}",
+      "translation": "# Anchor {#anchor}"
+    },
+    "4ffc6c8c78de": {
+      "source": "`Anchor` is an in-page table of contents. It renders a `<nav>` landmark with a\nlist of links to sections of the page and follows the scroll position (scroll\nspy): the link of the section in view is highlighted and carries\n`aria-current=\"location\"`. Pressing a link scrolls its section smoothly into\nplace, moves focus to it and writes the hash into the URL.",
+      "translation": "`Anchor` جدول محتويات داخل الصفحة. يعرض معلمًا `<nav>` يحتوي على\nقائمة روابط إلى أقسام الصفحة ويتتبّع موضع التمرير (scroll\nspy): إذ يُبرَز رابط القسم الظاهر ويحمل\n`aria-current=\"location\"`. يؤدي الضغط على رابط إلى تمرير قسمه بسلاسة إلى\nموضعه، ونقل التركيز إليه، وكتابة الـ hash في عنوان URL."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "5e106c633345": {
+      "source": "Each `Anchor.Link` points at a section with a fragment `href` (`#install`); the\nsection is the element with that `id`. The landmark is named \"On this page\" by\ndefault; pass `aria-label` to change it.",
+      "translation": "يشير كل `Anchor.Link` إلى قسم عبر `href` من نوع fragment (`#install`)؛ والقسم\nهو العنصر الذي يحمل ذلك `id`. يُسمّى المعلم \"On this page\"\nافتراضيًا؛ مرّر `aria-label` لتغييره."
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "08e0b5882f42": {
+      "source": "When the sections scroll inside an element rather than the page, pass\n`getContainer` returning that element. Keep the function stable (`useCallback`)\nso the anchor does not re-subscribe on every render.",
+      "translation": "عندما تُمرَّر الأقسام داخل عنصر بدلًا من الصفحة، مرّر\n`getContainer` بحيث تُرجع ذلك العنصر. حافظ على ثبات الدالة (`useCallback`)\nكي لا يعيد الـ anchor الاشتراك عند كل عملية عرض."
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "8b086e3ba860": {
+      "source": "`size` sets the padding and the type scale: `large` (16px text), `base` (14px,\nthe default) and `small` (12px). Links in a group are one step smaller.",
+      "translation": "تحدد `size` الحشو ومقياس الخط: `large` (نص 16px)، و`base` (14px،\nالافتراضي)، و`small` (12px). الروابط داخل المجموعة أصغر بدرجة واحدة."
+    },
+    "3065600462e0": {
+      "source": "## Placement {#placement}",
+      "translation": "## الموضع {#placement}"
+    },
+    "2d8bc16e7d00": {
+      "source": "`placement=\"end\"` moves the track and the indicator after the links and aligns\nthe links to that side, for a table of contents on the right of the content.",
+      "translation": "ينقل `placement=\"end\"` المسار والمؤشر إلى ما بعد الروابط ويحاذي\nالروابط إلى ذلك الجانب، لجدول محتويات على يمين المحتوى."
+    },
+    "6069d47cbb6b": {
+      "source": "## Nested links {#nested-links}",
+      "translation": "## الروابط المتداخلة {#nested-links}"
+    },
+    "bc69d1408b80": {
+      "source": "Put the links of sub-sections in an `Anchor.Group` right after the link of their\nparent section. Groups are indented, use the smaller nested type scale, and can\nnest further. The indicator of a nested link still sits on the root track.",
+      "translation": "ضع روابط الأقسام الفرعية في `Anchor.Group` مباشرةً بعد رابط\nقسمها الأب. تكون المجموعات بإزاحة بادئة، وتستخدم مقياس الخط المتداخل الأصغر، ويمكن\nأن تتداخل أكثر. يبقى مؤشر الرابط المتداخل على المسار الجذري."
+    },
+    "d71dc3b6b992": {
+      "source": "## Content and disabled links {#content-and-disabled-links}",
+      "translation": "## المحتوى والروابط المعطّلة {#content-and-disabled-links}"
+    },
+    "25c98c1c1419": {
+      "source": "`startContent` and `endContent` place an icon or a count beside the label. They\nare hidden from assistive technology, so put anything they mean into the label.\nA `disabled` link keeps its place but cannot be focused or pressed.",
+      "translation": "تضع `startContent` و`endContent` أيقونة أو عدّادًا بجوار التسمية. وهما\nمخفيتان عن التقنيات المساعدة، لذا ضع أي معنى تحملانه في التسمية.\nيحتفظ الرابط `disabled` بمكانه لكن لا يمكن التركيز عليه أو الضغط عليه."
+    },
+    "863ba2c17661": {
+      "source": "## Scroll behavior {#scroll-behavior}",
+      "translation": "## سلوك التمرير {#scroll-behavior}"
+    },
+    "86448ff56335": {
+      "source": "- **Activation line.** A section becomes current once its top reaches `offset`\n  px below the top of the container (plus a `bounds` tolerance, 5px by default).\n  Set `offset` to the height of a sticky header; a link press scrolls its\n  section to the same line.\n- **End of the page.** When the container cannot scroll further, the last\n  section on screen becomes current even if it never reaches the line.\n- **Link press.** The pressed section stays current until the scroll settles, so\n  the highlight does not run through the sections in between. Scrolling is\n  instant when the user prefers reduced motion, or with `scrollBehavior=\"auto\"`.\n- **History.** `hashMode` decides how the hash is written: `push` (the default,\n  Back returns to the previous section), `replace` or `none`.\n- **Controlled.** `value` decides which link is current; the spy keeps reporting\n  through `onValueChange`, so storing the reported value gives the default\n  behavior and ignoring it pins a link. `''` means no section is current.",
+      "translation": "- **خط التفعيل.** يصبح القسم هو الحالي بمجرد أن يصل أعلاه إلى `offset`\n  بكسل أسفل أعلى الحاوية (إضافةً إلى هامش تسامح `bounds`، وهو 5px افتراضيًا).\n  اضبط `offset` على ارتفاع الترويسة الثابتة (sticky)؛ إذ يؤدي الضغط على رابط إلى تمرير\n  قسمه إلى الخط نفسه.\n- **نهاية الصفحة.** عندما يتعذر على الحاوية التمرير أكثر، يصبح آخر\n  قسم ظاهر على الشاشة هو الحالي حتى لو لم يصل إلى الخط مطلقًا.\n- **الضغط على رابط.** يبقى القسم المضغوط هو الحالي حتى يستقر التمرير، بحيث\n  لا يمر الإبراز عبر الأقسام الواقعة بينهما. يكون التمرير\n  فوريًا عندما يفضّل المستخدم تقليل الحركة، أو مع `scrollBehavior=\"auto\"`.\n- **السجل.** تحدد `hashMode` كيفية كتابة الـ hash: `push` (الافتراضي،\n  إذ يعود زر الرجوع إلى القسم السابق)، أو `replace` أو `none`.\n- **الوضع المتحكَّم به.** تحدد `value` الرابط الحالي؛ ويستمر المتتبّع في الإبلاغ\n  عبر `onValueChange`، لذا فإن تخزين القيمة المُبلَّغ عنها يعطي السلوك\n  الافتراضي، وتجاهلها يثبّت رابطًا. وتعني `''` أنه لا يوجد قسم حالي."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "e77535ffaa7c": {
+      "source": "- The root is a `<nav>` landmark (default name \"On this page\") holding a list;\n  groups are nested lists.\n- The current link carries `aria-current=\"location\"`.\n- A link press moves focus to the section (adding `tabindex=\"-1\"` when it is not\n  focusable), so the next Tab continues from there as with a native jump.\n- Modified clicks (open in a new tab or window) keep the browser's behavior.",
+      "translation": "- الجذر معلم `<nav>` (اسمه الافتراضي \"On this page\") يحتوي على قائمة؛\n  والمجموعات قوائم متداخلة.\n- يحمل الرابط الحالي `aria-current=\"location\"`.\n- يؤدي الضغط على رابط إلى نقل التركيز إلى القسم (مع إضافة `tabindex=\"-1\"` عندما لا يكون\n  قابلًا للتركيز)، بحيث يتابع الضغط التالي على Tab من هناك كما في القفز الأصلي.\n- تحتفظ النقرات المعدَّلة (الفتح في علامة تبويب أو نافذة جديدة) بسلوك المتصفح."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}

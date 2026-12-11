@@ -1,0 +1,77 @@
+{
+  "source": "docs/components/chip.mdx",
+  "segments": {
+    "f8fd9bc39f71": {
+      "source": "Chip",
+      "translation": "Chip"
+    },
+    "716e6a3a75a9": {
+      "source": "Compact inline labels for filters, selections, and user-entered values. Supports variants, sizes, and optional remove actions.",
+      "translation": "تسميات مدمجة ضمن السطر للمرشحات والاختيارات والقيم التي يدخلها المستخدم. تدعم المتغيرات والأحجام وإجراءات الإزالة الاختيارية."
+    },
+    "3203cf392067": {
+      "source": "# Chip {#chip}",
+      "translation": "# Chip {#chip}"
+    },
+    "02632c6bad4b": {
+      "source": "`Chip` is a compact inline label used for filters, entered values, and short\nmetadata. It can optionally expose a built-in remove action that dismisses the\nchip from the DOM.",
+      "translation": "`Chip` تسمية مدمجة ضمن السطر تُستخدم للمرشحات والقيم المُدخلة والبيانات الوصفية القصيرة. ويمكنها اختياريًا إتاحة إجراء إزالة مدمج يُخفي الشريحة من DOM."
+    },
+    "b70087bfb2dd": {
+      "source": "Static chips are not keyboard-focusable. A clickable chip makes its root\nfocusable and button-like. A removable chip exposes its remove button as the tab\nstop. A chip that is both clickable and removable keeps its root as a plain\ncontainer and moves the click action onto the label, so the label and the remove\nbutton are two sibling controls in the tab sequence. Disabled chips are removed\nfrom the tab order.",
+      "translation": "الشرائح الثابتة غير قابلة للتركيز بلوحة المفاتيح. أما الشريحة القابلة للنقر فيصبح عنصرها الجذري قابلًا للتركيز ويتصرف كزر. والشريحة القابلة للإزالة تجعل زر الإزالة فيها محطة التوقف عند التنقل بمفتاح Tab. والشريحة القابلة للنقر والإزالة معًا تُبقي عنصرها الجذري حاويةً عادية وتنقل إجراء النقر إلى التسمية، فتصبح التسمية وزر الإزالة عنصري تحكم متجاورين في تسلسل التنقل. وتُزال الشرائح المعطّلة من ترتيب التنقل."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## الاستخدام {#usage}"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## ساحة التجربة {#playground}"
+    },
+    "c398e3b67b7e": {
+      "source": "## Variants {#variants}",
+      "translation": "## المتغيرات {#variants}"
+    },
+    "ff01baf861b3": {
+      "source": "## Appearances {#appearances}",
+      "translation": "## المظاهر {#appearances}"
+    },
+    "807f1d77938b": {
+      "source": "## Sizes {#sizes}",
+      "translation": "## الأحجام {#sizes}"
+    },
+    "a4230d027578": {
+      "source": "## Remove {#remove}",
+      "translation": "## الإزالة {#remove}"
+    },
+    "b5bfa9dc8421": {
+      "source": "The remove button is a real, labeled `<button>` in the tab sequence, so keyboard\nand assistive-tech users can reach it directly and activate it with `Enter` or\n`Space`. Its click reports through `onRemove` only — it never doubles as the\nchip's `onClick`. A chip that is also `clickable` additionally accepts\n`Backspace` or `Delete` while its click action (the label, in that layout) is\nfocused to request removal; those keys do nothing on the remove button itself.",
+      "translation": "زر الإزالة عنصر `<button>` حقيقي ذو تسمية ضمن تسلسل التنقل، بحيث يستطيع مستخدمو لوحة المفاتيح والتقنيات المساعدة الوصول إليه مباشرةً وتفعيله بالمفتاح `Enter` أو `Space`. ولا يُبلَّغ عن النقر عليه إلا عبر `onRemove` — ولا يؤدي أبدًا وظيفة `onClick` الخاصة بالشريحة. كما تقبل الشريحة التي تكون `clickable` أيضًا المفتاح `Backspace` أو `Delete` لطلب الإزالة ما دام التركيز على إجراء النقر فيها (التسمية في هذا التخطيط)؛ ولا يكون لهذين المفتاحين أي أثر على زر الإزالة نفسه."
+    },
+    "a7195dc8eb21": {
+      "source": "Use `onRemove` to sync removal with application state. By default, a removable\nchip dismisses itself after a remove action. Set `autoDismiss={false}` when the\nparent owns the chip list — otherwise the chip's internal dismissed state and\nthe parent's list become two sources of truth.",
+      "translation": "استخدم `onRemove` لمزامنة الإزالة مع حالة التطبيق. افتراضيًا، تُخفي الشريحة القابلة للإزالة نفسها بعد إجراء الإزالة. عيّن `autoDismiss={false}` عندما يكون المكوّن الأب هو المالك لقائمة الشرائح — وإلا فستصبح حالة الإخفاء الداخلية للشريحة وقائمة المكوّن الأب مصدرين للحقيقة."
+    },
+    "008b7bd90e5d": {
+      "source": "## Clickable {#clickable}",
+      "translation": "## القابلية للنقر {#clickable}"
+    },
+    "e2039f8f6c6d": {
+      "source": "Use `clickable` when the chip performs an action, such as selecting a filter.\nClickable chips are keyboard-focusable and trigger their `onClick` handler with\n`Enter` or `Space`. When a clickable chip is also `removable`, the label carries\nthe action (`role=\"button\"`) next to the remove button — a remove `<button>`\nnested inside a `role=\"button\"` root would be hidden from assistive tech.",
+      "translation": "استخدم `clickable` عندما تؤدي الشريحة إجراءً ما، مثل تحديد مرشح. الشرائح القابلة للنقر قابلة للتركيز بلوحة المفاتيح وتُطلق معالج `onClick` الخاص بها بالمفتاح `Enter` أو `Space`. وعندما تكون الشريحة القابلة للنقر `removable` أيضًا، تحمل التسمية الإجراء (`role=\"button\"`) بجوار زر الإزالة — لأن عنصر `<button>` للإزالة المتداخل داخل عنصر جذري بالدور `role=\"button\"` سيكون مخفيًا عن التقنيات المساعدة."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## إمكانية الوصول {#accessibility}"
+    },
+    "367e73cc1a08": {
+      "source": "- Static chip roots are not focusable.\n- Clickable chips use a button-like root and support `Enter` and `Space`.\n- The remove button is a labeled control in the tab sequence and is activated\n  with `Enter` or `Space`.\n- Clickable removable chips place the click action on the label, beside the\n  remove button, so both controls are reachable; they also support `Delete` and\n  `Backspace` while that action is focused.\n- Disabled chips do not receive focus (an explicit `tabIndex` resolves to `-1`)\n  and do not respond to remove actions.",
+      "translation": "- العناصر الجذرية للشرائح الثابتة غير قابلة للتركيز.\n- تستخدم الشرائح القابلة للنقر عنصرًا جذريًا يتصرف كزر وتدعم `Enter` و`Space`.\n- زر الإزالة عنصر تحكم ذو تسمية ضمن تسلسل التنقل ويُفعَّل بالمفتاح `Enter` أو `Space`.\n- تضع الشرائح القابلة للنقر والإزالة إجراء النقر على التسمية، بجوار زر الإزالة، بحيث يمكن الوصول إلى عنصري التحكم كليهما؛ كما تدعم `Delete` و`Backspace` ما دام التركيز على ذلك الإجراء.\n- لا تتلقى الشرائح المعطّلة التركيز (إذ تُحسم قيمة `tabIndex` الصريحة إلى `-1`) ولا تستجيب لإجراءات الإزالة."
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## مرجع API {#api-reference}"
+    }
+  }
+}
