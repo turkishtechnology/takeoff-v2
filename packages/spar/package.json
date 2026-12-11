@@ -1,6 +1,6 @@
 {
   "name": "@turkish-technology/spar",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "A modern headless React component library providing unstyled, accessible UI primitives",
   "type": "module",
   "main": "./dist/index.cjs",

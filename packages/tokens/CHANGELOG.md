@@ -1,5 +1,29 @@
 # @takeoff-design/tokens
 
+## 0.10.0
+
+### Minor Changes
+
+- [#379](https://github.com/turkishtechnology/takeoff-v2/pull/379)
+  [`82a35d6`](https://github.com/turkishtechnology/takeoff-v2/commit/82a35d611c2efee9d56d4f99d3e5b7b0639bbe4b)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Component styles
+  follow the text direction. In a right-to-left page start and end edges swap
+  sides (Switch thumb, Slider and Stepper rails, Tabs indicator, Table, Toast
+  `*-start` / `*-end`, Chat, Sidebar), the built-in "next", "previous", "back"
+  and "expand" icons mirror, and Dialog, Carousel controls and the Chat jump
+  button stay centred. Times, one-time codes and phone dial codes keep their
+  left-to-right order. Left-to-right output is unchanged. Drawer
+  `placement="right"` is now physical in both directions; use the new `end`
+  value for a drawer that follows the direction.
+
+- [#372](https://github.com/turkishtechnology/takeoff-v2/pull/372)
+  [`0383a4d`](https://github.com/turkishtechnology/takeoff-v2/commit/0383a4d70e848ddf0cfe30ec3e3022878ddfc11a)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add one CSS file per
+  component recipe at `css/components/<name>.css`, plus `css/base.css` with the
+  global custom properties the recipes read. Purely additive: `theme.css`,
+  `variables.css`, the SCSS outputs, the package exports and import paths are
+  unchanged. See the README ("Per-recipe CSS") for load order.
+
 ## 0.9.0
 
 ### Minor Changes

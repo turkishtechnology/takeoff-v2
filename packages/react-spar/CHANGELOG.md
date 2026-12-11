@@ -1,5 +1,91 @@
 # @takeoff-ui/react-spar
 
+## 0.10.0
+
+### Minor Changes
+
+- [#380](https://github.com/turkishtechnology/takeoff-v2/pull/380)
+  [`d12f570`](https://github.com/turkishtechnology/takeoff-v2/commit/d12f570ac359739de34ad4e92cadf0e552c6f698)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add an optional `dir`
+  prop (`'ltr' | 'rtl'`) to `TakeoffSparProvider`. When set, the top-level
+  provider writes it to `<html dir>` (restored on unmount, like `lang`), so
+  portalled content inherits the direction. Without the prop nothing changes:
+  the document's direction is left untouched.
+
+- [#380](https://github.com/turkishtechnology/takeoff-v2/pull/380)
+  [`d12f570`](https://github.com/turkishtechnology/takeoff-v2/commit/d12f570ac359739de34ad4e92cadf0e552c6f698)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Right-to-left
+  support. Components follow the page direction for layout, keyboard and
+  directional icons. Drawer `placement` and Table `sticky` accept `start` and
+  `end`, which follow the direction; `left` and `right` keep naming a physical
+  side. Calendar falls back to the provider's `dir`, then to the direction it
+  inherits, when its own `dir` is not set.
+
+### Patch Changes
+
+- [#364](https://github.com/turkishtechnology/takeoff-v2/pull/364)
+  [`a9e568c`](https://github.com/turkishtechnology/takeoff-v2/commit/a9e568c0b9c3dc6cc93c41cc9e6130bcd18d17ea)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Spar now exports
+  `useControllableState`, the controlled/uncontrolled hook whose mode is fixed
+  on the first render. Spar's Stepper and Slider use it, and React Spar re-uses
+  it instead of keeping its own copy. Spar's existing `useControlledState` is
+  unchanged; React Spar behavior is unchanged.
+
+- [#362](https://github.com/turkishtechnology/takeoff-v2/pull/362)
+  [`64ea2fb`](https://github.com/turkishtechnology/takeoff-v2/commit/64ea2fb7cdd64d936751beb549cfd8eab3199f69)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Spar: add a headless
+  `Slider` primitive (`Slider.Root`, `Slider.Track`, `Slider.Thumb`,
+  `useSliderContext`, and the `@turkish-technology/spar/slider` subpath). It
+  owns the value (single or range), step snapping, the keyboard and pointer
+  models, thumb crossing, `Field` wiring and the hidden form inputs.
+
+  React Spar: `Slider` now renders on the Spar primitive. Props, exports,
+  events, DOM, `data-*` attributes, ARIA and class names are unchanged.
+
+- [#351](https://github.com/turkishtechnology/takeoff-v2/pull/351)
+  [`77a1251`](https://github.com/turkishtechnology/takeoff-v2/commit/77a1251f90d19a1c00df321c89e0437a37b7267b)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Spar: add a headless
+  `Stepper` primitive (`Stepper.Root`, `Stepper.Item`, `Stepper.Trigger`,
+  `Stepper.Description`, `useStepperContext`, `useStepperItemContext`,
+  `useStepperItemIndex`, and the `@turkish-technology/spar/stepper` subpath). It
+  owns the active step, linear progression gating, step presses, `aria-current`
+  / `aria-disabled` / `aria-describedby`, and arrow-key focus movement between
+  steps.
+
+  React Spar: `Stepper` now renders on the Spar primitive. Props, exports,
+  events, DOM, `data-*` attributes, ARIA and class names are unchanged.
+
+- [#378](https://github.com/turkishtechnology/takeoff-v2/pull/378)
+  [`e1ebd1b`](https://github.com/turkishtechnology/takeoff-v2/commit/e1ebd1bc39e7f03751f1e97534981689c56a1993)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Fix `Table` throwing
+  "Missing getServerSnapshot" when rendered on the server (`renderToString`, SSR
+  frameworks). The table now renders its HTML on the server and hydrates as
+  before.
+
+- [#370](https://github.com/turkishtechnology/takeoff-v2/pull/370)
+  [`fadcb40`](https://github.com/turkishtechnology/takeoff-v2/commit/fadcb40ec1d7f6c18b6e16ad082049bd9350843a)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Ship the ESM build as
+  one file per source module so bundlers can tree-shake it. Importing only
+  `Button` now adds about 2 kB (gzip) instead of about 180 kB. The package
+  entry, exports, CommonJS build and type declarations are unchanged.
+
+- [#344](https://github.com/turkishtechnology/takeoff-v2/pull/344)
+  [`80fb2aa`](https://github.com/turkishtechnology/takeoff-v2/commit/80fb2aab9ab2728ea0cbcbc1dd7cda190dd1100e)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Internal refactor:
+  wrappers compose their slot attrs through a shared `useSlots` hook instead of
+  repeating `buildSlotAttrs` with the same theme/instance layers. Rendered DOM,
+  data attributes, slot names and the public API are unchanged.
+- Updated dependencies
+  [[`eb8920e`](https://github.com/turkishtechnology/takeoff-v2/commit/eb8920e9d0e7f78b4f3b3f3f52147efa7ee5c2ea),
+  [`69dfb17`](https://github.com/turkishtechnology/takeoff-v2/commit/69dfb17c5ad52cefe3a453991947de62223dc347),
+  [`a9e568c`](https://github.com/turkishtechnology/takeoff-v2/commit/a9e568c0b9c3dc6cc93c41cc9e6130bcd18d17ea),
+  [`7b7be71`](https://github.com/turkishtechnology/takeoff-v2/commit/7b7be71cc556c8f92399344d29220f6c1454aecf),
+  [`64ea2fb`](https://github.com/turkishtechnology/takeoff-v2/commit/64ea2fb7cdd64d936751beb549cfd8eab3199f69),
+  [`77a1251`](https://github.com/turkishtechnology/takeoff-v2/commit/77a1251f90d19a1c00df321c89e0437a37b7267b),
+  [`ae9c200`](https://github.com/turkishtechnology/takeoff-v2/commit/ae9c200b8d7e0bd8ddfab783573f5d670b0b53ec),
+  [`fadcb40`](https://github.com/turkishtechnology/takeoff-v2/commit/fadcb40ec1d7f6c18b6e16ad082049bd9350843a)]:
+  - @turkish-technology/spar@0.6.0
+
 ## 0.9.0
 
 ### Minor Changes

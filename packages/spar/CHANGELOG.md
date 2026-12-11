@@ -1,5 +1,80 @@
 # @turkish-technology/spar
 
+## 0.6.0
+
+### Minor Changes
+
+- [#380](https://github.com/turkishtechnology/takeoff-v2/pull/380)
+  [`eb8920e`](https://github.com/turkishtechnology/takeoff-v2/commit/eb8920e9d0e7f78b4f3b3f3f52147efa7ee5c2ea)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Follow the text
+  direction. Horizontal arrow keys swap in a right-to-left context (Tabs, Radio,
+  ToggleGroup, Stepper, Tree, Accordion, OtpInput, MegaMenu, Tour), a horizontal
+  Slider runs from the right for pointer and keyboard, and floating content
+  portalled out of a local `dir` container takes its anchor's direction. Adds
+  `isRtl` and `toLtrArrowKey` to `utils`.
+
+- [#364](https://github.com/turkishtechnology/takeoff-v2/pull/364)
+  [`a9e568c`](https://github.com/turkishtechnology/takeoff-v2/commit/a9e568c0b9c3dc6cc93c41cc9e6130bcd18d17ea)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Spar now exports
+  `useControllableState`, the controlled/uncontrolled hook whose mode is fixed
+  on the first render. Spar's Stepper and Slider use it, and React Spar re-uses
+  it instead of keeping its own copy. Spar's existing `useControlledState` is
+  unchanged; React Spar behavior is unchanged.
+
+- [#362](https://github.com/turkishtechnology/takeoff-v2/pull/362)
+  [`64ea2fb`](https://github.com/turkishtechnology/takeoff-v2/commit/64ea2fb7cdd64d936751beb549cfd8eab3199f69)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Spar: add a headless
+  `Slider` primitive (`Slider.Root`, `Slider.Track`, `Slider.Thumb`,
+  `useSliderContext`, and the `@turkish-technology/spar/slider` subpath). It
+  owns the value (single or range), step snapping, the keyboard and pointer
+  models, thumb crossing, `Field` wiring and the hidden form inputs.
+
+  React Spar: `Slider` now renders on the Spar primitive. Props, exports,
+  events, DOM, `data-*` attributes, ARIA and class names are unchanged.
+
+- [#351](https://github.com/turkishtechnology/takeoff-v2/pull/351)
+  [`77a1251`](https://github.com/turkishtechnology/takeoff-v2/commit/77a1251f90d19a1c00df321c89e0437a37b7267b)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Spar: add a headless
+  `Stepper` primitive (`Stepper.Root`, `Stepper.Item`, `Stepper.Trigger`,
+  `Stepper.Description`, `useStepperContext`, `useStepperItemContext`,
+  `useStepperItemIndex`, and the `@turkish-technology/spar/stepper` subpath). It
+  owns the active step, linear progression gating, step presses, `aria-current`
+  / `aria-disabled` / `aria-describedby`, and arrow-key focus movement between
+  steps.
+
+  React Spar: `Stepper` now renders on the Spar primitive. Props, exports,
+  events, DOM, `data-*` attributes, ARIA and class names are unchanged.
+
+### Patch Changes
+
+- [#342](https://github.com/turkishtechnology/takeoff-v2/pull/342)
+  [`69dfb17`](https://github.com/turkishtechnology/takeoff-v2/commit/69dfb17c5ad52cefe3a453991947de62223dc347)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add the missing
+  `@turkish-technology/spar/avatar` sub-path export. The build already emitted
+  `dist/avatar.*`, but `package.json` did not list it, so
+  `import { Avatar } from '@turkish-technology/spar/avatar'` failed. Existing
+  sub-paths are unchanged; the `exports` and `typesVersions` maps are now
+  generated from the component folders.
+
+- [#366](https://github.com/turkishtechnology/takeoff-v2/pull/366)
+  [`7b7be71`](https://github.com/turkishtechnology/takeoff-v2/commit/7b7be71cc556c8f92399344d29220f6c1454aecf)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Share one internal
+  `useIsomorphicLayoutEffect` hook between Breadcrumb, Sidebar, Select and
+  Listbox. No public API or behavior change.
+
+- [#363](https://github.com/turkishtechnology/takeoff-v2/pull/363)
+  [`ae9c200`](https://github.com/turkishtechnology/takeoff-v2/commit/ae9c200b8d7e0bd8ddfab783573f5d670b0b53ec)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Build the package
+  with tsup instead of rspack. Entry points, file names and exports are
+  unchanged.
+
+- [#370](https://github.com/turkishtechnology/takeoff-v2/pull/370)
+  [`fadcb40`](https://github.com/turkishtechnology/takeoff-v2/commit/fadcb40ec1d7f6c18b6e16ad082049bd9350843a)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Ship the ESM build as
+  one file per source module so bundlers can tree-shake it. Importing only
+  `Button` now adds about 2 kB (gzip) instead of about 180 kB. The package
+  entry, exports, CommonJS build and type declarations are unchanged.
+
 ## 0.5.0
 
 ### Minor Changes
