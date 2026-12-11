@@ -165,6 +165,11 @@ const config: Config = {
           type: 'search',
           position: 'right',
         },
+        // Right-to-left switch for the whole site, defined in src/components/PreviewDirection.
+        {
+          type: 'custom-directionToggle',
+          position: 'right',
+        },
         // GitHub link and "Get started" button of the product being read.
         {
           type: 'custom-productActions',

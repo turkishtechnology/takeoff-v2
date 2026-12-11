@@ -13,8 +13,8 @@ Takeoff components lay out along the text direction of the page. In a
 right-to-left page (Arabic is the language this was built for) the layout, the
 directional icons and the keyboard all mirror, with no per-component prop.
 
-Every live example on this site has an **RTL** switch in its code header. It
-flips the whole site, so you can check any component in both directions.
+The **RTL** switch in the top bar of this site flips the whole site, so you can
+check any component in both directions.
 
 ## Turn it on
 

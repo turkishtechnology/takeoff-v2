@@ -397,6 +397,51 @@
   box-sizing: border-box;
 }
 
+/* Site-wide right-to-left switch: a pressed-state pill next to the GitHub link. */
+.navbar__direction-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--border-light, #e1e4ea);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-base, #717784);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.navbar__direction-toggle:hover {
+  background: var(--background-lightest, #f9fafc);
+  color: var(--text-darkest, #222530);
+  border-color: var(--border-base, #cdd0d5);
+}
+
+.navbar__direction-toggle[aria-pressed='true'] {
+  background: var(--primary-base, #c90019);
+  border-color: var(--primary-base, #c90019);
+  color: #fff;
+}
+
+[data-theme='dark'] .navbar__direction-toggle:not([aria-pressed='true']) {
+  color: #b8b8c2;
+  border-color: #2d2d38;
+}
+
+[data-theme='dark'] .navbar__direction-toggle:not([aria-pressed='true']):hover {
+  background: #1c1c24;
+  color: #fff;
+}
+
+.menu__link.navbar__direction-toggle {
+  width: auto;
+  margin: 8px 12px;
+}
+
 .navbar__github-link {
   display: inline-flex !important;
   align-items: center;
