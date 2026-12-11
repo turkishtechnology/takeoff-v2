@@ -12,7 +12,6 @@ import './LiveCode.css';
 import { CodeErrorBanner } from './CodeErrorBanner';
 import { CollapsibleCodeBlock } from './CollapsibleCodeBlock';
 import { SnapshotPreview } from './SnapshotPreview';
-import { setPreviewDirection, usePreviewDirection } from '../PreviewDirection';
 
 interface LiveCodeProps {
   code?: string;
@@ -40,7 +39,6 @@ interface LiveCodeProps {
 
 export const LiveCode = ({ code, previewMinHeight = 220, previewWrapper, scope = {}, noInline = false, editable = true }: LiveCodeProps) => {
   const { colorMode } = useColorMode();
-  const previewDirection = usePreviewDirection();
   const selectedTheme = colorMode === 'dark' ? themes.vsDark : themes.github;
   const [isCopied, setIsCopied] = useState(false);
   const [formattedCode, setFormattedCode] = useState(code || '');
@@ -178,18 +176,6 @@ export const LiveCode = ({ code, previewMinHeight = 220, previewWrapper, scope =
           onToggle={handleToggleCode}
           headerActions={
             <>
-              {/* One switch for the whole site: it flips the document, so every
-                  preview (and anything it portals) renders right-to-left. */}
-              <button
-                className="live-code-action-button live-code-direction-toggle"
-                type="button"
-                onClick={() => setPreviewDirection(previewDirection === 'rtl' ? 'ltr' : 'rtl')}
-                aria-pressed={previewDirection === 'rtl'}
-                aria-label="Right-to-left preview"
-                title="Preview every example right-to-left"
-              >
-                RTL
-              </button>
               <button
                 className="live-code-action-button"
                 type="button"
