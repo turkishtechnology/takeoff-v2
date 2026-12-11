@@ -328,6 +328,7 @@ section. Start a new one from an existing file (e.g.
 - [CurrencyInput](contracts/currency-input.md)
 - [Description](contracts/description.md)
 - [Divider](contracts/divider.md)
+- [Editor](contracts/editor.md)
 - [EmptyState](contracts/empty-state.md)
 - [FlightLoader](contracts/flight-loader.md)
 - [GlobeSpinner](contracts/globe-spinner.md)

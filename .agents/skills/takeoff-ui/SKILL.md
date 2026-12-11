@@ -166,6 +166,7 @@ props, a11y, and a verbatim Copy-page doc in its `references/`.
 - `takeoff-dialog`
 - `takeoff-divider`
 - `takeoff-drawer`
+- `takeoff-editor`
 - `takeoff-onboarding` (product tour: spotlight steps over a dimmed page, or centered cards)
 - `takeoff-popconfirm` (confirm bubble with async confirm)
 - `takeoff-popover`

@@ -88,6 +88,7 @@ import {
   DropdownTriggerBase,
   DropdownViewportBase,
 } from './components/dropdown/base';
+import { EditorBase } from './components/editor/base';
 import { EmptyStateBase, EmptyStateActionsBase, EmptyStateDescriptionBase, EmptyStateIconBase, EmptyStateTitleBase } from './components/empty-state/base';
 import { FieldBase, FieldDescriptionBase, FieldErrorMessageBase, FieldLabelBase } from './components/field/base';
 import { FlightLoaderBase, FlightLoaderLogoBase, FlightLoaderStatusBase, FlightLoaderTaglineBase } from './components/flight-loader/base';
@@ -388,6 +389,7 @@ export const slotClassRegistry = {
   dropdownSeparator: { slots: DropdownSeparatorBase.classes },
   dropdownTrigger: { slots: DropdownTriggerBase.classes },
   dropdownViewport: { slots: DropdownViewportBase.classes },
+  editor: { slots: EditorBase.classes },
   emptyState: { slots: EmptyStateBase.classes },
   emptyStateActions: { slots: EmptyStateActionsBase.classes },
   emptyStateDescription: { slots: EmptyStateDescriptionBase.classes },

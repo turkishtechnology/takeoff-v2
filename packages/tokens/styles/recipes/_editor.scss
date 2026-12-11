@@ -1,0 +1,227 @@
+// ---------------------------------------------------------------------------
+// Editor recipe — apply to `.tk-editor` root.
+//
+// Slots produced by the wrapper:
+//
+//   .tk-editor                root
+//   .tk-editor-toolbar        formatting toolbar
+//   .tk-editor-toolbar-group  button group inside the toolbar
+//   .tk-editor-toolbar-button toolbar button (a Button)
+//   .tk-editor-url-bar        link / image URL form
+//   .tk-editor-url-input      URL field
+//   .tk-editor-content        editing area wrapper (ProseMirror inside)
+//   .tk-editor-source         HTML source textarea
+//
+// State attributes on root: data-readonly (read-only editor, no toolbar).
+// Logical properties only, so the layout mirrors under dir="rtl".
+// ---------------------------------------------------------------------------
+
+@mixin editor {
+  font-family: var(--family-body, 'tk-text', sans-serif);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-m-base, 0.5rem);
+  background-color: var(--static-light);
+  color: var(--text-darkest);
+
+  &:focus-within {
+    border-color: var(--states-info-base);
+  }
+
+  &[data-readonly] {
+    border-color: transparent;
+    background-color: transparent;
+  }
+}
+
+@mixin editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  border-block-end: 1px solid var(--border-light);
+}
+
+@mixin editor-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-inline-end: var(--spacing-xs);
+  border-inline-end: 1px solid var(--border-light);
+
+  &:last-child {
+    padding-inline-end: 0;
+    border-inline-end: 0;
+  }
+}
+
+@mixin editor-url-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  border-block-end: 1px solid var(--border-light);
+  background-color: var(--background-lightest);
+}
+
+@mixin editor-url-input {
+  flex: 1;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  padding: var(--spacing-xs) var(--spacing-s, 0.5rem);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-m-base, 0.5rem);
+  background-color: var(--static-light);
+  font: inherit;
+  color: inherit;
+
+  &:focus {
+    outline: none;
+    border-color: var(--states-info-base);
+  }
+}
+
+@mixin editor-content {
+  min-block-size: 8rem;
+  padding: var(--spacing-s, 0.5rem) var(--spacing-m, 0.75rem);
+  font-size: var(--desktop-body-s-size);
+  line-height: var(--desktop-body-s-line-height);
+
+  .ProseMirror {
+    min-block-size: inherit;
+    outline: none;
+
+    > :first-child {
+      margin-block-start: 0;
+    }
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin-block: 0.75em 0.4em;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: 1.75em;
+    }
+
+    h2 {
+      font-size: 1.4em;
+    }
+
+    h3 {
+      font-size: 1.15em;
+    }
+
+    ul,
+    ol {
+      padding-inline-start: 1.5em;
+    }
+
+    a {
+      color: var(--primary-base);
+      text-decoration: underline;
+    }
+
+    img {
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    pre {
+      padding: var(--spacing-s, 0.5rem);
+      border-radius: var(--radius-m-base, 0.5rem);
+      background-color: var(--background-lightest);
+      font-family: ui-monospace, monospace;
+      direction: ltr;
+      text-align: start;
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      inline-size: 100%;
+      table-layout: fixed;
+    }
+
+    th,
+    td {
+      padding: var(--spacing-xs);
+      border: 1px solid var(--border-light);
+      text-align: start;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--background-lightest);
+      font-weight: 600;
+    }
+
+    p.is-editor-empty:first-child::before {
+      content: attr(data-placeholder);
+      float: inline-start;
+      block-size: 0;
+      color: var(--text-sub-base);
+      pointer-events: none;
+    }
+  }
+}
+
+@mixin editor-source {
+  min-block-size: 8rem;
+  box-sizing: border-box;
+  padding: var(--spacing-s, 0.5rem) var(--spacing-m, 0.75rem);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: ui-monospace, monospace;
+  font-size: var(--desktop-body-xs-size);
+  line-height: var(--desktop-body-xs-line-height);
+  resize: vertical;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+/// Emits every class this recipe styles. Included once, from the generated
+/// `styles/_recipes.scss`. A new recipe leaves out a "Cascade position" line:
+/// it lands after every existing recipe. See tools/registry/generate-registry.mjs.
+@mixin styles {
+  .tk-editor {
+    @include editor;
+  }
+
+  .tk-editor-toolbar {
+    @include editor-toolbar;
+  }
+
+  .tk-editor-toolbar-group {
+    @include editor-toolbar-group;
+  }
+
+  .tk-editor-url-bar {
+    @include editor-url-bar;
+  }
+
+  .tk-editor-url-input {
+    @include editor-url-input;
+  }
+
+  .tk-editor-content {
+    @include editor-content;
+  }
+
+  .tk-editor-source {
+    @include editor-source;
+  }
+}

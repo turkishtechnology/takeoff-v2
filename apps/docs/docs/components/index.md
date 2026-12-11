@@ -91,6 +91,7 @@ and accessibility guidance where the component owns interaction behavior.
 | [Dialog](/docs/components/dialog) | Handling focused forms, confirmations, and blocking decisions. | 0.2.0 |
 | [Divider](/docs/components/divider) | Separating content sections with an optional aligned label. | 0.3.0 |
 | [Drawer](/docs/components/drawer) | Showing navigation, filters, or details over the current page. | 0.1.0 |
+| [Editor](/docs/components/editor) | Rich text editor with a toolbar and an HTML source mode. | — |
 | [Onboarding](/docs/components/onboarding) | Walking users through a page with spotlight steps or centered cards. | 0.9.0 |
 | [Popconfirm](/docs/components/popconfirm) | Confirming an action in a small bubble next to its trigger. | 0.9.0 |
 | [Popover](/docs/components/popover) | Displaying additional content or actions in a floating panel. | 0.1.0 |
