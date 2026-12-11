@@ -5,6 +5,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import { Alert, Avatar, Badge, Button, Calendar, Field, Input, Progress, Rating, Select, Slider, Stepper, Switch, Table, Tabs } from '@takeoff-ui/react-spar';
 import { ReactSparDemoRoot } from '@site/src/components/ReactSparDocs';
+import { arSA, de, enUS, fr, tr } from 'react-day-picker/locale';
 import { ArrowRightIconOutlinedRounded } from '@takeoff-icons/react/arrow-right';
 import { ShoppingBagIconOutlinedRounded } from '@takeoff-icons/react/shopping-bag';
 import { TakeoffRocketIconOutlinedRounded } from '@takeoff-icons/react/takeoff-rocket';
@@ -21,7 +22,12 @@ function Tile({ area, children, center = true }: { area: string; children: React
   return <div className={`${styles.tile} ${styles[area]} ${center ? styles.center : ''}`}>{children}</div>;
 }
 
+// Month and weekday names in the language being read.
+const CALENDAR_LOCALES = { en: enUS, tr, de, fr, ar: arSA } as const;
+
 function Collage(): JSX.Element {
+  const { i18n } = useDocusaurusContext();
+  const calendarLocale = CALENDAR_LOCALES[i18n.currentLocale as keyof typeof CALENDAR_LOCALES] ?? enUS;
   // Built here rather than at module level, so translate() runs at render.
   const onTime = translate({
     id: 'landing.grid.demo.status.onTime',
@@ -82,7 +88,7 @@ function Collage(): JSX.Element {
   return (
     <div className={styles.bento}>
       <Tile area="calendar">
-        <Calendar />
+        <Calendar locale={calendarLocale} />
       </Tile>
 
       <Tile area="table">
