@@ -1355,5 +1355,21 @@
   "landing.value.body": {
     "message": "La promesse n’est pas « tout pour tout le monde ». C’est une garantie plus étroite et plus durable : React 19 uniquement, composition par composants composés, style piloté par les tokens, RTL intégré et une personnalisation qui reste additive dans le temps.",
     "description": "Intro paragraph of the value section on the landing page"
+  },
+  "changelog.group.major": {
+    "message": "Changements majeurs",
+    "description": "Heading of the breaking changes of a package release in the changelog"
+  },
+  "changelog.group.minor": {
+    "message": "Nouveautés",
+    "description": "Heading of the new features of a package release in the changelog"
+  },
+  "changelog.group.patch": {
+    "message": "Correctifs",
+    "description": "Heading of the fixes of a package release in the changelog"
+  },
+  "changelog.githubRelease": {
+    "message": "Version GitHub",
+    "description": "Link to the GitHub Release of a package version in the changelog"
   }
 }

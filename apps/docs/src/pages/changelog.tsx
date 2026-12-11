@@ -8,6 +8,7 @@ import { usePluginData } from '@docusaurus/useGlobalData';
 import { useRunwaySurface } from '@site/src/hooks/useRunwaySurface';
 import { CHANGELOG_ENTRIES, type ChangelogEntry, type ChangelogItem, type ChangelogMedia, type ChangelogSection } from '@site/src/data/changelog';
 import type { PackageChangelogsData } from '@site/src/data/package-changelogs-types';
+import { parseChangelogBody, parseItemMeta, tokenizeInline, type ChangelogBodyItem } from '@site/src/utils/changelog-body';
 import { ChevronBottomIconOutlinedRounded } from '@takeoff-icons/react/chevron-bottom';
 import styles from './changelog.module.css';
 
@@ -27,20 +28,30 @@ function Chevron(): JSX.Element {
   return <ChevronBottomIconOutlinedRounded className={styles.collapsibleChevron} aria-hidden="true" />;
 }
 
-// Render plain text with inline backtick spans (`code`) as <code>. Keeps the
-// data shape simple — authors don't need to escape angle brackets, they just
-// wrap identifiers/JSX in backticks.
+// Render plain text with inline Markdown: backtick spans (`code`) as <code>,
+// [text](url) links and **bold**. Keeps the curated data shape simple — authors
+// don't need to escape angle brackets, they just wrap identifiers/JSX in
+// backticks — and lets Changesets bodies render as written.
 function renderInlineCode(text: string): Array<JSX.Element | string> {
-  const parts = text.split(/(`[^`]+`)/g);
-  return parts.map((part, i) => {
-    if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
-      return (
-        <code key={i} className={styles.inlineCode}>
-          {part.slice(1, -1)}
-        </code>
-      );
+  return tokenizeInline(text).map((token, i) => {
+    switch (token.type) {
+      case 'code':
+        return (
+          <code key={i} className={styles.inlineCode}>
+            {token.text}
+          </code>
+        );
+      case 'bold':
+        return <strong key={i}>{token.text}</strong>;
+      case 'link':
+        return (
+          <Link key={i} to={token.href} className={styles.inlineLink}>
+            {token.text}
+          </Link>
+        );
+      default:
+        return token.text;
     }
-    return part;
   });
 }
 
@@ -125,63 +136,106 @@ function EntryMedia({ media }: { media: ChangelogMedia }): JSX.Element {
   );
 }
 
-// Renders one line of a parsed Changesets body. Supports the small subset
-// Changesets actually emits: `### Heading`, `- bullet`, blank lines, and
-// inline `code` spans. Anything else falls through as a paragraph.
-function renderPackageBodyLine(line: string, key: number): JSX.Element | null {
-  const trimmed = line.trim();
-  if (trimmed === '') return null;
-  const headingMatch = /^(#{2,4})\s+(.+)$/u.exec(trimmed);
-  if (headingMatch) {
-    return (
-      <h5 key={key} className={styles.packageBodyHeading}>
-        {renderInlineCode(headingMatch[2])}
-      </h5>
-    );
-  }
-  // Bullets are grouped into <ul> by the caller; here we just render the text.
-  if (trimmed.startsWith('- ')) {
-    return (
-      <li key={key} className={styles.packageBodyItem}>
-        {renderInlineCode(trimmed.slice(2))}
-      </li>
-    );
-  }
+/** Group headings Changesets writes; anything else (e.g. a hand-written `### Select`) is shown as is. */
+function useGroupHeading(): (text: string) => string {
+  return (text: string): string => {
+    switch (text) {
+      case 'Major Changes':
+        return translate({ id: 'changelog.group.major', message: 'Major changes', description: 'Heading of the breaking changes of a package release in the changelog' });
+      case 'Minor Changes':
+        return translate({ id: 'changelog.group.minor', message: 'Minor changes', description: 'Heading of the new features of a package release in the changelog' });
+      case 'Patch Changes':
+        return translate({ id: 'changelog.group.patch', message: 'Patch changes', description: 'Heading of the fixes of a package release in the changelog' });
+      default:
+        return text;
+    }
+  };
+}
+
+function BodyItem({ item }: { item: ChangelogBodyItem }): JSX.Element {
+  const meta = parseItemMeta(item.text);
   return (
-    <p key={key} className={styles.packageBodyParagraph}>
-      {renderInlineCode(trimmed)}
-    </p>
+    <li className={styles.packageBodyItem}>
+      {renderInlineCode(meta.text)}
+      {meta.pr || meta.author ? (
+        <span className={styles.packageBodyMeta}>
+          {meta.pr ? (
+            <Link to={meta.pr.url} className={styles.inlineLink}>
+              #{meta.pr.number}
+            </Link>
+          ) : null}
+          {meta.author ? (
+            <Link to={meta.author.url} className={styles.inlineLink}>
+              @{meta.author.name}
+            </Link>
+          ) : null}
+        </span>
+      ) : null}
+      {item.code.map((code, i) => (
+        <pre key={i} className={styles.itemCodePre}>
+          <code>{code}</code>
+        </pre>
+      ))}
+      {item.sub.length > 0 ? (
+        <ul className={styles.packageBodyList}>
+          {item.sub.map((sub, i) => (
+            <li key={i} className={styles.packageBodyItem}>
+              {renderInlineCode(sub)}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </li>
   );
 }
 
+// Renders a Changesets version body (see utils/changelog-body.ts for the
+// supported subset). Everything but code and names comes from the English
+// changelog; only the group headings are translated.
 function PackageBody({ body }: { body: string }): JSX.Element {
-  // Group consecutive bullets into a single <ul>; everything else stays inline.
-  const blocks: JSX.Element[] = [];
-  const lines = body.split(/\r?\n/u);
-  let bulletBuffer: JSX.Element[] = [];
-  const flushBullets = (): void => {
-    if (bulletBuffer.length > 0) {
-      blocks.push(
-        <ul key={`ul-${blocks.length}`} className={styles.packageBodyList}>
-          {bulletBuffer}
-        </ul>,
-      );
-      bulletBuffer = [];
-    }
-  };
-  for (let i = 0; i < lines.length; i++) {
-    const trimmed = lines[i].trim();
-    if (trimmed.startsWith('- ')) {
-      const node = renderPackageBodyLine(lines[i], i);
-      if (node) bulletBuffer.push(node);
-      continue;
-    }
-    flushBullets();
-    const node = renderPackageBodyLine(lines[i], i);
-    if (node) blocks.push(node);
-  }
-  flushBullets();
-  return <div className={styles.packageBody}>{blocks}</div>;
+  const groupHeading = useGroupHeading();
+  return (
+    <div className={styles.packageBody}>
+      {parseChangelogBody(body).map((block, i) => {
+        switch (block.type) {
+          case 'heading':
+            return (
+              <h5 key={i} className={styles.packageBodyHeading}>
+                {renderInlineCode(groupHeading(block.text))}
+              </h5>
+            );
+          case 'code':
+            return (
+              <pre key={i} className={styles.itemCodePre}>
+                <code>{block.code}</code>
+              </pre>
+            );
+          case 'list':
+            return (
+              <ul key={i} className={styles.packageBodyList}>
+                {block.items.map((item, j) => (
+                  <BodyItem key={j} item={item} />
+                ))}
+              </ul>
+            );
+          default:
+            return (
+              <p key={i} className={styles.packageBodyParagraph}>
+                {renderInlineCode(block.text)}
+              </p>
+            );
+        }
+      })}
+    </div>
+  );
+}
+
+function ReleaseLink({ url }: { url: string }): JSX.Element {
+  return (
+    <Link to={url} className={styles.linkItem}>
+      {translate({ id: 'changelog.githubRelease', message: 'GitHub Release', description: 'Link to the GitHub Release of a package version in the changelog' })} ↗
+    </Link>
+  );
 }
 
 function PackageChanges({ entry }: { entry: ChangelogEntry }): JSX.Element | null {
@@ -196,9 +250,9 @@ function PackageChanges({ entry }: { entry: ChangelogEntry }): JSX.Element | nul
       if (!pkg) return null;
       const match = pkg.versions.find(v => v.version === version);
       if (!match) return null;
-      return { key, name: pkg.name, version, body: match.body };
+      return { key, name: pkg.name, version, body: match.body, releaseUrl: match.releaseUrl };
     })
-    .filter((x): x is { key: string; name: string; version: string; body: string } => x !== null);
+    .filter((x): x is { key: string; name: string; version: string; body: string; releaseUrl: string } => x !== null);
 
   if (resolved.length === 0) return null;
 
@@ -232,6 +286,9 @@ function PackageChanges({ entry }: { entry: ChangelogEntry }): JSX.Element | nul
               <span className={styles.packageVersion}>{pkg.version}</span>
             </header>
             <PackageBody body={pkg.body} />
+            <div className={styles.links}>
+              <ReleaseLink url={pkg.releaseUrl} />
+            </div>
           </section>
         ))}
       </div>
@@ -287,8 +344,81 @@ function Entry({ entry }: { entry: ChangelogEntry }): JSX.Element {
   );
 }
 
+type AutoRelease = {
+  id: string;
+  key: string;
+  name: string;
+  version: string;
+  date?: string;
+  body: string;
+  releaseUrl: string;
+};
+
+type TimelineItem = { kind: 'curated'; entry: ChangelogEntry } | { kind: 'auto'; release: AutoRelease };
+
+/** `<package key>@<version>` pairs a curated entry already covers, from `packageVersions` or its `version` label. */
+function coveredReleases(entry: ChangelogEntry): string[] {
+  const covered = Object.entries(entry.packageVersions ?? {}).flatMap(([key, version]) => (version ? [`${key}@${version}`] : []));
+  if (entry.version) {
+    const labelled = /^(?:(tokens|tailwind)\s+)?(\S+)$/u.exec(entry.version);
+    if (labelled) covered.push(`${labelled[1] ?? 'react-spar'}@${labelled[2]}`);
+  }
+  return covered;
+}
+
+/**
+ * Every package release found in the CHANGELOG.md files, newest first, with the
+ * hand-written entries (CHANGELOG_ENTRIES) merged in as optional highlights: a
+ * release a highlight already covers is shown only through the highlight.
+ */
+function useTimeline(): TimelineItem[] {
+  const data = usePluginData('package-changelogs', undefined, { failfast: false }) as PackageChangelogsData | undefined;
+  const covered = new Set(CHANGELOG_ENTRIES.flatMap(coveredReleases));
+  const auto: AutoRelease[] = (data?.packages ?? []).flatMap(pkg =>
+    pkg.versions
+      .filter(v => !covered.has(`${pkg.key}@${v.version}`))
+      .map(v => ({ id: `${pkg.key}@${v.version}`, key: pkg.key, name: pkg.name, version: v.version, date: v.date, body: v.body, releaseUrl: v.releaseUrl })),
+  );
+  const items: TimelineItem[] = [
+    ...CHANGELOG_ENTRIES.map((entry): TimelineItem => ({ kind: 'curated', entry })),
+    ...auto.map((release): TimelineItem => ({ kind: 'auto', release })),
+  ];
+  const dateOf = (item: TimelineItem): string => (item.kind === 'curated' ? item.entry.date : (item.release.date ?? ''));
+  // Array.prototype.sort is stable: on the same day highlights stay above automatic entries.
+  return items.sort((a, b) => dateOf(b).localeCompare(dateOf(a)));
+}
+
+function AutoEntry({ release }: { release: AutoRelease }): JSX.Element {
+  const dateFormatter = useDateFormatter();
+  return (
+    <article className={styles.entry}>
+      <aside
+        className={styles.meta}
+        aria-label={translate({ id: 'changelog.releaseMeta', message: 'Release meta', description: 'Accessible name of the version and date column of a changelog entry' })}
+      >
+        <span className={styles.version}>{release.key === 'react-spar' ? release.version : `${release.key} ${release.version}`}</span>
+        {release.date ? (
+          <time className={styles.date} dateTime={release.date}>
+            {formatDate(dateFormatter, release.date)}
+          </time>
+        ) : null}
+      </aside>
+      <div className={styles.body}>
+        <h2 className={styles.entryTitle}>
+          <code className={styles.packageName}>{release.name}</code> {release.version}
+        </h2>
+        <PackageBody body={release.body} />
+        <div className={styles.links}>
+          <ReleaseLink url={release.releaseUrl} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function Changelog(): JSX.Element {
   useRunwaySurface();
+  const timeline = useTimeline();
   return (
     <Layout
       title={translate({ id: 'changelog.meta.title', message: 'Changelog', description: 'Page title of the Takeoff React changelog' })}
@@ -312,9 +442,7 @@ export default function Changelog(): JSX.Element {
             </p>
           </header>
           <div className={styles.feed}>
-            {CHANGELOG_ENTRIES.map(entry => (
-              <Entry key={entry.id} entry={entry} />
-            ))}
+            {timeline.map(item => (item.kind === 'curated' ? <Entry key={item.entry.id} entry={item.entry} /> : <AutoEntry key={item.release.id} release={item.release} />))}
           </div>
         </div>
       </main>
