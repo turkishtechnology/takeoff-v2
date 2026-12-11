@@ -19,6 +19,23 @@ The role rotates; nothing in tooling enforces it. The expectation is that
 exactly one person drives each release end-to-end so the docs entry has a
 consistent voice and nothing slips through.
 
+## Release cadence: Thursday
+
+**Thursday is version day.** Releases are cut weekly on Thursday, not ad hoc.
+
+- Changesets accumulate on `develop` Monday to Wednesday.
+- Every Thursday 06:00 UTC (09:00 Istanbul) the
+  [Release day reminder](../.github/workflows/release-day-reminder.yml) workflow
+  opens a `Release day YYYY-MM-DD` issue if any changeset is pending. It links
+  the open Version Packages PR. No pending changesets, no issue.
+- The release manager then runs the checklist below the same day. Close the
+  issue once the release is shipped.
+- Merging the Version Packages PR publishes to npm and deploys docs, so it is
+  never auto-merged. A person reviews and merges it.
+- Urgent fixes can still ship off-cycle; say so in the PR.
+- To trigger the reminder by hand: Actions → Release day reminder → Run
+  workflow.
+
 ## Two changelogs, recap
 
 A release produces output in two places. Both must be in sync before the release
