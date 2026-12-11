@@ -213,7 +213,7 @@ jobs:
         id: pw
         run: echo "version=$(pnpm --filter @takeoff-ui/react-spar exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: pw-cache
         with:
           path: ~/.cache/ms-playwright
@@ -232,7 +232,7 @@ jobs:
 
       - name: Upload failure screenshots
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-test-screenshots
           path: packages/react-spar/src/**/__screenshots__/
