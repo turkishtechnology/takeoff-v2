@@ -105,6 +105,23 @@ function-as-children:
 
 ### Component, file, and type names
 
+### Package and directory names
+
+The package is `@takeoff-ui/react-spar`; call the wrapper layer **react-spar**
+in prose, docs, and skills (the old name "takeoff-spar" is retired — the package
+name, public API, and import paths are unchanged). Directory casing by location:
+
+| Location                                    | Casing       | Example                                          |
+| ------------------------------------------- | ------------ | ------------------------------------------------ |
+| `packages/react-spar/src/components/<name>` | `kebab-case` | `otp-input`, `mega-menu`                         |
+| `packages/spar/src/components/<Name>`       | `PascalCase` | `OtpInput`, `MegaMenu` (matches the Spar export) |
+| `docs/contracts/<name>.md`                  | `kebab-case` | `docs/contracts/tree-view.md`                    |
+| `.agents/skills/takeoff-<name>/`            | `kebab-case` | `takeoff-tree-view`                              |
+| Component files and exports                 | `PascalCase` | `TreeView.tsx`, `TreeViewItem`                   |
+
+When a name crosses locations, convert the casing only; never invent a second
+spelling.
+
 - Public root components use `PascalCase`: `Button`, `Accordion`, `Input`.
 - Subcomponents are attached to the root via `Object.assign` and exported as
   part of the root's compound surface: `Button.Label`, `Accordion.Item`,

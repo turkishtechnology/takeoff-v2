@@ -16,7 +16,7 @@ export const Checkbox = <T extends ElementType = 'span'>(props: CheckboxProps<T>
   // `data-focus`, `data-hover`, `data-active`, `data-required`, `data-invalid`
   // are NOT layered here — Spar's Checkbox already emits them on this element
   // with the same semantics, and duplication is exactly what
-  // `data-attribute-vocabulary.md` rule 7 forbids. takeoff-spar owns the
+  // `data-attribute-vocabulary.md` rule 7 forbids. react-spar owns the
   // Takeoff visual vocabulary only.
   const { rootAttrs, rest } = composeRootAttrs<CheckboxProps, CheckboxSlot>(CheckboxBase, props as CheckboxProps<'span'>, theme, {
     stateAttrs: ({ size = DEFAULT_SIZE }) => ({
@@ -33,7 +33,7 @@ export const Checkbox = <T extends ElementType = 'span'>(props: CheckboxProps<T>
     // Visual props are consumed via `stateAttrs`; destructured to keep them
     // off the rendered DOM where they would leak as raw HTML attributes.
     size: _size,
-    // takeoff-spar narrows `checked` / `defaultChecked` to `boolean` and
+    // react-spar narrows `checked` / `defaultChecked` to `boolean` and
     // flattens `onChange`; `indeterminate` is Spar's own prop and passes through.
     checked,
     defaultChecked,

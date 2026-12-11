@@ -150,7 +150,7 @@ export const createEngineComponents = (
   Root.displayName = 'Calendar.root';
 
   // exemption (@bypass Chevron): the engine's Chevron draws its own inline
-  // polygons, which is icon rendering — a takeoff-spar responsibility. Every
+  // polygons, which is icon rendering — a react-spar responsibility. Every
   // other part defers upstream; this one is replaced so the glyph comes from
   // `@takeoff-icons`.
   const Chevron = ({ orientation = 'left', size, ...engineProps }: DayPickerChevronProps) => {
