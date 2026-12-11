@@ -397,21 +397,6 @@
   color: var(--docs-ink-strong);
 }
 
-.collapsible-code-block .live-code-direction-toggle {
-  width: auto;
-  padding: 0 8px;
-  font-family: var(--docs-mono-family);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.collapsible-code-block .live-code-direction-toggle[aria-pressed='true'] {
-  background: var(--docs-surface-1);
-  border-color: var(--docs-border-subtle);
-  color: var(--docs-ink-strong);
-}
-
 .collapsible-code-block .live-code-action-button[data-copied] {
   color: var(--states-success-base, #188a42);
 }

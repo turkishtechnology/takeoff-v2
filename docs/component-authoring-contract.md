@@ -549,10 +549,9 @@ For naming, slot vocabulary, callback conventions, and the `composeRootAttrs` /
 ## Text direction (RTL)
 
 Components follow the text direction of the page. Arabic is the language this
-was built and reviewed for; every live demo on the docs site has an RTL switch,
-and the consumer-facing rules are in
-`apps/docs/docs/foundations/right-to-left.md`. Number systems and calendars for
-Persian and Urdu have not been reviewed.
+was built and reviewed for; the docs site has an RTL switch in its top bar, and
+the consumer-facing rules are in `apps/docs/docs/foundations/right-to-left.md`.
+Number systems and calendars for Persian and Urdu have not been reviewed.
 
 How direction is supplied:
 
