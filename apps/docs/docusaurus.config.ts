@@ -104,7 +104,6 @@ const config: Config = {
   customFields: {
     // Counted from the per-component registry sources so the landing page never goes stale.
     componentCount: registryComponents.length,
-    componentRegistry: registryComponents,
     // Shown next to the product name in the navbar switcher.
     productVersions: {
       react: reactSparPackage.version,
