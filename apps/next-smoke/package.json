@@ -1,0 +1,22 @@
+{
+  "name": "next-smoke",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Next.js App Router fixture: `next build` must compile and prerender react-spar. CI only, never published.",
+  "scripts": {
+    "smoke": "next build && node scripts/verify.mjs && next build --webpack && node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@takeoff-design/tokens": "workspace:*",
+    "@takeoff-ui/react-spar": "workspace:*",
+    "next": "16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}

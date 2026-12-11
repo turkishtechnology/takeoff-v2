@@ -9,12 +9,15 @@ name: Release
 #   merged), it publishes the bumped packages to npm under the `latest`
 #   dist-tag.
 #
-# Snapshot publishing under the `next` dist-tag was intentionally removed
-# after a config issue caused `changeset version --snapshot` to bump real
-# stable versions (0.1.1 instead of 0.1.1-next-<sha>), which blocked the
-# subsequent stable publish because the version "was already published."
-# Re-introduce snapshot publishing once we've validated a correct
-# prereleaseTemplate config in a sandbox.
+# Snapshot (pre-release) channel: run this workflow by hand (Actions -> Release
+# -> Run workflow, pick a branch). The `snapshot` job versions pending
+# changesets as <next-version>-next-<sha> in the runner only (nothing is
+# committed), builds, and publishes ONLY under the `next` dist-tag. It never
+# touches `latest` and never changes real version numbers. It lives in this
+# file because npm trusted publishing is bound to the workflow file name.
+# (The channel was removed once after `changeset version --snapshot` produced
+# a real 0.1.1; the `snapshot` config in .changeset/config.json plus the guard
+# step below prevent that: the job aborts unless every version is `-next-`.)
 #
 # Authentication uses npm Trusted Publishing (OIDC) — no NPM_TOKEN secret.
 # Configure each package at https://www.npmjs.com/package/<name>/settings as a
@@ -23,6 +26,8 @@ name: Release
 on:
   push:
     branches: [develop]
+  # Manual only: snapshot publish to the `next` dist-tag (see `snapshot` job).
+  workflow_dispatch:
 
 # Avoid two concurrent releases (e.g. rapid merges to develop) racing the npm
 # registry or each other on the Version Packages PR.
@@ -32,6 +37,7 @@ concurrency:
 
 jobs:
   release:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
 
     # contents:    let the Changesets action commit Version Packages updates
@@ -46,13 +52,13 @@ jobs:
       published: ${{ steps.changesets.outputs.published }}
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # Pinned via .nvmrc (currently 24). Node 24 bundles npm 11.x, which
           # supports OIDC trusted publishing natively (needs npm >= 11.5.1; the
@@ -109,3 +115,67 @@ jobs:
       id-token: write # GitHub OIDC → AWS deploy role
     uses: ./.github/workflows/deploy-docs.yml
     secrets: inherit
+
+  # Manual pre-release to the `next` dist-tag. Needs pending changesets on the
+  # chosen branch; without any, versions don't change and nothing is published.
+  snapshot:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm OIDC trusted publishing + provenance
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: pnpm
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Check npm supports OIDC trusted publishing
+        # Same guard as the release job (see the note there).
+        run: |
+          v="$(npm --version)"
+          echo "npm $v"
+          if [ "$(printf '%s\n' 11.5.1 "$v" | sort -V | head -n1)" != "11.5.1" ]; then
+            echo "::error::npm $v is older than 11.5.1 (required for OIDC trusted publishing)"
+            exit 1
+          fi
+
+      - run: pnpm install --frozen-lockfile
+
+      # Rewrites package.json versions in the runner only (no commit/push).
+      - name: Version as snapshot
+        run: pnpm changeset version --snapshot next
+
+      # Hard guard: every package whose version changed must be a `-next-`
+      # pre-release. Aborts before any publish if a real version slipped in,
+      # and when nothing changed (no pending changesets).
+      - name: Verify snapshot versions
+        run: |
+          changed=$(git diff --name-only -- 'packages/*/package.json')
+          if [ -z "$changed" ]; then
+            echo "::error::No pending changesets: nothing to snapshot."
+            exit 1
+          fi
+          for f in $changed; do
+            v=$(node -p "require('./$f').version")
+            echo "$f -> $v"
+            case "$v" in
+              *-next-*) ;;
+              *) echo "::error::$f has non-snapshot version $v; refusing to publish."; exit 1 ;;
+            esac
+          done
+
+      - run: pnpm turbo run build --filter="./packages/*"
+
+      # --tag next is explicit, so `latest` is never moved. --no-git-tag: the
+      # snapshot versions are not committed, so no tags.
+      - name: Publish to next
+        run: pnpm changeset publish --tag next --no-git-tag

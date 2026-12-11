@@ -9,6 +9,8 @@
     "dev:figma": "node tools/figma-token-exporter/server.mjs",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
+    "verify": "node ./tools/verify.mjs",
+    "verify:full": "node ./tools/verify.mjs --full",
     "lint:skills": "node ./tools/check-skill-coverage.mjs",
     "lint:skill-props": "node ./tools/check-skill-props.mjs",
     "gen:migration-map": "node ./tools/generate-migration-component-map.mjs",

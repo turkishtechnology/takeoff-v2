@@ -1,0 +1,67 @@
+name: Release day reminder
+
+# Thursday is version day. Every Thursday 06:00 UTC (09:00 Istanbul) this
+# opens a "Release day" issue when changesets are pending on develop, linking
+# the Version Packages PR. It never merges anything: the release PR is
+# reviewed and merged by a person (see docs/release-runbook.md).
+
+on:
+  schedule:
+    - cron: "0 6 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+
+      - name: Open release day issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          pending=$(find .changeset -maxdepth 1 -name '*.md' ! -name 'README.md' | wc -l)
+          if [ "$pending" -eq 0 ]; then
+            echo "No pending changesets; nothing to release."
+            exit 0
+          fi
+
+          pr=$(gh pr list --repo "$REPO" --head changeset-release/develop --state open \
+            --json number,url --jq '.[0].url // empty')
+          today=$(date -u +%F)
+          title="Release day $today"
+
+          existing=$(gh issue list --repo "$REPO" --state open --search "\"$title\" in:title" \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            echo "Issue #$existing already open."
+            exit 0
+          fi
+
+          if [ -n "$pr" ]; then
+            prline="Version Packages PR: $pr"
+          else
+            prline="Version Packages PR not found. Check the Release workflow on develop."
+          fi
+
+          gh issue create --repo "$REPO" --title "$title" --body "$(cat <<BODY
+          Thursday is version day. $pending pending changeset(s) on develop.
+
+          $prline
+
+          Checklist: [docs/release-runbook.md](https://github.com/$REPO/blob/develop/docs/release-runbook.md)
+
+          Merging the Version Packages PR publishes to npm and deploys docs. Only the release manager merges it, never auto-merge. Close this issue after the release.
+
+          cc @harun-demir
+          BODY
+          )"
