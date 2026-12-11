@@ -23,10 +23,9 @@ their behaviour. Add them when a visual bug there is worth a baseline.
 
 ## Why it does not flake
 
-- Fonts: the tokens name the families `TK Text` / `TK Display`, but their
-  `@font-face` rules use other names, so the shipped files do not apply.
-  `setup.ts` registers the shipped woff2 files under the names the tokens use,
-  so no baseline depends on fonts installed on the machine.
+- Fonts: `theme.css` bundles the shipped TK Text / TK Display files, so the text
+  never depends on fonts installed on the machine. `setup.ts` waits for
+  `document.fonts.ready` before the screenshot.
 - Motion: animations and transitions are switched off, and Playwright also waits
   for a stable frame.
 - Rendering: fixed viewport, `--font-render-hinting=none`, no LCD text, no GPU.
