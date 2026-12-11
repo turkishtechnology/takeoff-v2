@@ -103,6 +103,12 @@
       margin-block-end: 0;
     }
 
+    li > p,
+    th > p,
+    td > p {
+      margin: 0;
+    }
+
     h1,
     h2,
     h3 {

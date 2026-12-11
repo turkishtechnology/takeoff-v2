@@ -173,13 +173,12 @@ export const Editor = (props: EditorProps) => {
     setIsSource(false);
   };
 
-  const c = editor?.chain().focus();
   const toolbar =
     readOnly || !editor || !state ? null : (
       <div role="toolbar" aria-label={text.toolbar} {...slotAttrsOf('toolbar')}>
         {group('history', [
-          toolbarButton('undo', text.undo, '↶', () => c?.undo().run(), undefined, !state.canUndo),
-          toolbarButton('redo', text.redo, '↷', () => c?.redo().run(), undefined, !state.canRedo),
+          toolbarButton('undo', text.undo, '↶', () => editor.chain().focus().undo().run(), undefined, !state.canUndo),
+          toolbarButton('redo', text.redo, '↷', () => editor.chain().focus().redo().run(), undefined, !state.canRedo),
         ])}
         {group('text', [
           toolbarButton('bold', text.bold, <strong>B</strong>, () => editor.chain().focus().toggleBold().run(), state.bold),

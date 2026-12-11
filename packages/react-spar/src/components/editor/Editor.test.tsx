@@ -32,6 +32,12 @@ describe('Editor', () => {
     expect(ref.current).toHaveClass('tk-editor');
   });
 
+  it('does not steal focus on mount', async () => {
+    render(<Editor defaultValue="<p>a</p>" />);
+    await screen.findByRole('textbox');
+    expect(document.body).toHaveFocus();
+  });
+
   it('exposes a labelled textbox and a toolbar', async () => {
     render(<Editor defaultValue="<p>a</p>" />);
     expect(await screen.findByRole('textbox', { name: 'Rich text editor' })).toBeInTheDocument();
