@@ -102,4 +102,10 @@ pnpm --filter @takeoff-ui/react-spar test:coverage
 The full merge checklist lives in
 [`packages/react-spar/docs/coding-standards.md`](./packages/react-spar/docs/coding-standards.md#merge-checklist).
 
+Before opening a PR, run `pnpm verify` (everything CI runs; `pnpm verify:full`
+adds browser tests and bundle size).
+
 If Spar was changed, also run Spar package tests/typecheck.
+
+Keep PRs small: ship Spar changes and the react-spar wrapper as separate PRs,
+Spar first (see CONTRIBUTING.md → "Keep PRs small").
