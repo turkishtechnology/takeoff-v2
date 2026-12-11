@@ -3,8 +3,7 @@ name: takeoff-component-workflow
 description:
   Source-backed workflow for designing, implementing, reviewing, and verifying
   components in @takeoff-ui/react-spar. Enforces upstream-first thinking — Spar
-  fixes precede thin takeoff-spar wrappers — and rejects adapter hooks by
-  default.
+  fixes precede thin react-spar wrappers — and rejects adapter hooks by default.
 ---
 
 # Takeoff Component Workflow Skill
@@ -24,25 +23,27 @@ final verify
 ## Required reading
 
 Before producing any output in any mode, you MUST read the following files in
-full using the Read tool. Do not rely on memory, summaries, or prior context —
-re-read them on every invocation.
+full using the Read tool. Do not rely on memory or summaries; a file already
+read in full earlier in this session (and unchanged since) does not need a
+re-read.
 
-Always required:
+Always required (general rules):
 
 ```txt
 docs/component-authoring-contract.md
 packages/react-spar/docs/coding-standards.md
 ```
 
-Conditionally required:
+Component-specific (read only what the work touches):
 
 ```txt
-packages/react-spar/docs/data-attribute-vocabulary.md
-  → required whenever the work emits, consumes, or styles any `data-*`
-    attribute, slot anchor, or compound part.
 docs/contracts/<component>.md
-  → required whenever it exists for the component being worked on, and for
-    any component it composes.
+  → the contract of the component being worked on (kebab-case name), when it
+    exists. Read the contract of a composed component only if you change how
+    they interact.
+packages/react-spar/docs/data-attribute-vocabulary.md
+  → only when the work emits, consumes, or styles a `data-*` attribute, slot
+    anchor, or compound part.
 ```
 
 If you cannot read any required file (missing, moved, permission error), stop
@@ -56,7 +57,7 @@ produced without this section is invalid and must be rejected.
 
 ## Core rule
 
-Do not solve upstream Spar behavior/API problems in takeoff-spar with adapter
+Do not solve upstream Spar behavior/API problems in react-spar with adapter
 hooks.
 
 If behavior belongs to Spar, stop and create an upstream Spar task first.
@@ -74,7 +75,7 @@ Inspect actual source code, not only docs:
 ```txt
 takeoff-ui Core component
 spar primitive component
-existing takeoff-spar component
+existing react-spar component
 existing tests
 styling/token recipe if relevant
 ```
@@ -104,7 +105,7 @@ styling/token recipe if relevant
 | Required? | Change | Reason |
 | --------- | ------ | ------ |
 
-## Public takeoff-spar API
+## Public react-spar API
 
 | API | Kind | Decision | Reason |
 | --- | ---- | -------- | ------ |
@@ -123,8 +124,8 @@ styling/token recipe if relevant
 
 1. Spar change, if required.
 2. Spar tests.
-3. takeoff-spar thin wrapper.
-4. takeoff-spar tests.
+3. react-spar thin wrapper.
+4. react-spar tests.
 
 ## Blockers before implementation
 
@@ -165,9 +166,9 @@ If Spar needs changes:
 1. Update Spar primitive API.
 2. Update Spar primitive behavior.
 3. Add Spar tests.
-4. Then update takeoff-spar wrapper.
+4. Then update react-spar wrapper.
 
-For takeoff-spar:
+For react-spar:
 
 1. Update public types.
 2. Implement wrapper directly.
@@ -207,7 +208,7 @@ large ADR/doc generation
 | File | Change |
 | ---- | ------ |
 
-## takeoff-spar changes
+## react-spar changes
 
 | File | Change |
 | ---- | ------ |
@@ -242,7 +243,7 @@ Purpose: strict review.
 ### Required checks
 
 1. Did the code fix Spar first when behavior belongs to Spar?
-2. Did takeoff-spar stay thin?
+2. Did react-spar stay thin?
 3. Was any adapter hook introduced?
 4. Are decorative parts public without reason?
 5. Are public types explicit?
@@ -283,7 +284,7 @@ Decision: APPROVE | REQUEST_CHANGES | COMMENT
 Use `REQUEST_CHANGES` if:
 
 - adapter hook was introduced without explicit approval
-- Spar behavior issue is hidden in takeoff-spar
+- Spar behavior issue is hidden in react-spar
 - unwanted Spar props leak into public wrapper types
 - decorative subcomponents are public without justification
 - tests do not cover core behavior
@@ -336,7 +337,7 @@ Check:
 
 1. Contract followed.
 2. Spar aligned first if needed.
-3. takeoff-spar thin.
+3. react-spar thin.
 4. No adapter hooks.
 5. Public API clean.
 6. Decorative parts internal.

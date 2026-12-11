@@ -12,6 +12,7 @@
  *   test       react-spar (coverage), spar, tokens, infra
  *   build      turbo build (packages + docs site)
  *   visual     (--full) screenshot tests, Linux only
+ *   next-smoke Next.js App Router build of apps/next-smoke
  *
  * Usage:
  *   pnpm verify                 all steps above, keeps going after a failure
@@ -59,6 +60,12 @@ const steps = [
   { group: 'test', name: 'tokens', cmd: 'pnpm --filter @takeoff-design/tokens test' },
   { group: 'test', name: 'infra', cmd: 'pnpm --filter infra test' },
   { group: 'build', name: 'Build (packages + docs site)', cmd: 'pnpm turbo build' },
+  {
+    group: 'next-smoke',
+    name: 'Next.js App Router smoke test (builds react-spar first)',
+    cmd: 'pnpm --filter next-smoke smoke',
+    pre: `pnpm turbo build --filter=${REACT_SPAR}`,
+  },
   {
     group: 'browser',
     full: true,
@@ -143,7 +150,7 @@ const results = [];
 for (const s of selected) {
   console.log(`\n▶ [${s.group}] ${s.name}${s.cmd ? `\n  $ ${s.cmd}` : ''}`);
   const t0 = Date.now();
-  const code = s.run ? s.run() : sh(s.cmd);
+  const code = s.run ? s.run() : (s.pre && sh(s.pre)) || sh(s.cmd);
   results.push({ ...s, code, secs: Math.round((Date.now() - t0) / 1000) });
   if (code !== 0 && flag('--bail')) break;
 }

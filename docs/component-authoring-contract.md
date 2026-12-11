@@ -51,9 +51,9 @@ one, take either side and re-run `pnpm gen`.
 
 ## Layer responsibilities
 
-Four layers, in dependency order: Takeoff Core → Spar → takeoff-spar → React.
-Each layer owns a disjoint slice of the contract. A wrapper that reaches into
-another layer's slice is a contract violation.
+Four layers, in dependency order: Takeoff Core → Spar → react-spar → React. Each
+layer owns a disjoint slice of the contract. A wrapper that reaches into another
+layer's slice is a contract violation.
 
 ### Takeoff Core owns product vocabulary
 
@@ -109,7 +109,7 @@ Spar owns:
 - disabled/readOnly semantics
 
 If Spar behavior or API is wrong, **fix Spar first**. Do not hide the problem
-inside a takeoff-spar adapter hook.
+inside a react-spar adapter hook.
 
 ### When the wrapper may own behavior
 
@@ -141,9 +141,9 @@ Rules:
 - Wrapper-owned behavior still uses Spar building blocks where they exist (Field
   context, `Popover`, `InputField`, hidden form inputs).
 
-### takeoff-spar owns visual wrapping
+### react-spar owns visual wrapping
 
-takeoff-spar owns:
+react-spar owns:
 
 - `tk-*` class names
 - `data-*` styling hooks
@@ -152,7 +152,7 @@ takeoff-spar owns:
 - icon rendering
 - public React component anatomy
 
-takeoff-spar should be thin. Visual chrome only — never behavior
+react-spar should be thin. Visual chrome only — never behavior
 re-implementation.
 
 ### React owns framework ergonomics
@@ -181,12 +181,12 @@ for renaming alone.
 
 ## Upstream-first rule
 
-When takeoff-spar would need to translate behavior-heavy props, follow this
+When react-spar would need to translate behavior-heavy props, follow this
 decision order:
 
 1. Can **Spar** expose the correct primitive API directly?
 2. Can **Spar** support the Takeoff-compatible name as the primary or alias API?
-3. Can **takeoff-spar** pass the prop through directly?
+3. Can **react-spar** pass the prop through directly?
 4. Only then consider a **tiny pure helper**.
 5. Adapter hooks are forbidden by default — see No adapter hook rule below.
 
@@ -214,7 +214,7 @@ The following are explicitly **not** reasons to introduce an adapter hook:
 
 If a wrapper appears to need a large adapter hook, first ask whether **Spar
 should be fixed instead**. The preferred outcome is always: fix Spar → keep
-takeoff-spar thin.
+react-spar thin.
 
 Example:
 
@@ -609,7 +609,7 @@ A component is not ready to merge unless:
 
 - [ ] Spar behavior is correct upstream — no behavior re-implemented in the
       wrapper
-- [ ] takeoff-spar does not hide a Spar behavior problem inside an adapter or
+- [ ] react-spar does not hide a Spar behavior problem inside an adapter or
       helper
 - [ ] No adapter hook was introduced, or the React lifecycle/state/ref/effect
       reason is documented and approved

@@ -42,7 +42,7 @@ import type { CalendarProps, CalendarSlot } from './types';
  * arrows step a year, which walks off the end of a twelve-year page on its own.
  *
  * @bypass Chevron — the engine draws inline polygons; icon rendering is a
- * takeoff-spar responsibility, so the glyph comes from `@takeoff-icons`.
+ * react-spar responsibility, so the glyph comes from `@takeoff-icons`.
  *
  * @bypass MonthGrid — `react-day-picker` has no month or year view, so the
  * `view` boards are wrapper-rendered: `MonthGrid` swaps the body while a board

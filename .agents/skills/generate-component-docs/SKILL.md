@@ -102,7 +102,7 @@ The generator (`apps/docs/scripts/generate-api-mdx.mjs`) is the source of truth
 for what appears in the `### <Part>` API blocks. The rules below are baked into
 the generator — author the `*.api.config.mjs` to match.
 
-- **Do not document Spar-owned props in takeoff-spar tables.** Behavior props
+- **Do not document Spar-owned props in react-spar tables.** Behavior props
   forwarded verbatim to the Spar primitive (state, controlled props, keyboard
   hooks, heading level, `forceMount`, `disabled`, etc.) live in Spar's docs. Add
   them to `sparBehaviorProps` in the part's config; the generator drops them
@@ -112,10 +112,10 @@ the generator — author the `*.api.config.mjs` to match.
   is Spar-owned when the wrapper only passes it through to a Spar primitive,
   including required identity props like item `value`. Put those props in
   `sparBehaviorProps` even when they have no default. Keep a prop in the table
-  only when takeoff-spar consumes it for wrapper-owned behavior or visuals, such
+  only when react-spar consumes it for wrapper-owned behavior or visuals, such
   as context values, data attributes, classes, icons, or Takeoff vocabulary.
-- **Defaults in the table are only takeoff-spar defaults.** Do not copy or infer
-  Spar primitive defaults into takeoff-spar docs. If a default belongs to Spar,
+- **Defaults in the table are only react-spar defaults.** Do not copy or infer
+  Spar primitive defaults into react-spar docs. If a default belongs to Spar,
   the Spar docs link covers it.
 - **Drop the props table when only canonical wrapper plumbing remains.** If,
   after removing Spar-owned props, the only props left are in the plumbing set
@@ -129,9 +129,9 @@ the generator — author the `*.api.config.mjs` to match.
 - The Spar docs link is required on every part — set `sparDocsUrl` (and an
   optional `sparDocsLabel`) so the rendered "See [Spar docs] for primitive
   behavior." note appears even when the props table is dropped.
-- `dataAttributes` are takeoff-spar's own surface (Spar does not emit
-  `data-slot` / `tk-*` hooks) — keep documenting them, including the
-  `data-slot="root"` baseline.
+- `dataAttributes` are react-spar's own surface (Spar does not emit `data-slot`
+  / `tk-*` hooks) — keep documenting them, including the `data-slot="root"`
+  baseline.
 
 ## Workflow
 
@@ -142,7 +142,7 @@ the generator — author the `*.api.config.mjs` to match.
    demos or API text.
 4. If API tables are generated, update the sibling `*.api.config.mjs` rather
    than hand-editing generated table rows. Classify each declared prop as
-   takeoff-spar-owned (keep, document) or Spar-owned (list under
+   react-spar-owned (keep, document) or Spar-owned (list under
    `sparBehaviorProps`); the generator handles dropping the props table when
    nothing but plumbing is left.
 5. Run the repo's docs/component validation scripts that are relevant to the

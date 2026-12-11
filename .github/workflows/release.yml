@@ -60,30 +60,31 @@ jobs:
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          # Pinned via .nvmrc (currently 24). Node 24 ships with npm 11.x which
-          # supports OIDC trusted publishing natively; CI uses the same .nvmrc so
-          # a green CI can't hide a publish-time Node mismatch. We still run an
-          # explicit npm upgrade below as a safety floor in case the bundled npm
-          # minor doesn't meet 11.5.1.
+          # Pinned via .nvmrc (currently 24). Node 24 bundles npm 11.x, which
+          # supports OIDC trusted publishing natively (needs npm >= 11.5.1; the
+          # step below fails the job early if that ever stops being true). CI
+          # uses the same .nvmrc so a green CI can't hide a publish-time Node
+          # mismatch.
           #
           # NOTE: if you lower .nvmrc below 24, restore an explicit node-version
-          # here — OIDC trusted publishing needs npm >= 11.5.1.
+          # here and re-check the bundled npm.
           node-version-file: ".nvmrc"
           cache: pnpm
           registry-url: "https://registry.npmjs.org"
 
-      - name: Ensure npm CLI floor for OIDC trusted publishing
-        # Pinned to 11.5.1 (the first npm to support OIDC trusted publishing)
-        # rather than @latest. `pnpm changeset publish` routes through npm for
-        # OIDC but still passes pnpm's `--no-git-checks`; newer npm hard-rejects
-        # unknown flags (EUNKNOWNCONFIG "--git-checks"), which broke the release.
-        # 11.5.1 supports OIDC and tolerates the stray flag. Bump only after
-        # verifying the newer npm no longer errors on it.
-        #
-        # --force bypasses the "Cannot find module 'promise-retry'" bug that
-        # can surface when the bundled npm tries to update itself from a
-        # half-resolved global tree.
-        run: npm install -g npm@11.5.1 --force
+      - name: Check npm supports OIDC trusted publishing
+        # Replaces the old `npm install -g npm@11.5.1 --force` pin. That pin
+        # existed because pnpm 9 passed `--git-checks` through to npm, and newer
+        # npm rejects unknown flags (EUNKNOWNCONFIG). Changesets 3 + pnpm 10
+        # publish a packed tarball with `--no-git-checks`, which current npm
+        # (verified up to 12.x) accepts, so the bundled npm is used as is.
+        run: |
+          v="$(npm --version)"
+          echo "npm $v"
+          if [ "$(printf '%s\n' 11.5.1 "$v" | sort -V | head -n1)" != "11.5.1" ]; then
+            echo "::error::npm $v is older than 11.5.1 (required for OIDC trusted publishing)"
+            exit 1
+          fi
 
       - run: pnpm install --frozen-lockfile
 
@@ -94,15 +95,15 @@ jobs:
       # builds it.
       # Either opens the Version Packages PR or publishes when that PR merges.
       - id: changesets
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        # changesets/action v2 is the release line for Changesets 3 (v1 is for
+        # Changesets 2). It has no floating `v2` tag, so pin the release commit.
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          publish: pnpm release:publish
-          version: pnpm changeset version
-          commit: "chore: version packages"
-          title: "chore: version packages"
-          createGithubReleases: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          publish-script: pnpm release:publish
+          version-script: pnpm changeset version
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
+          create-github-releases: true
 
   # Ship the docs for the release that was just published, so the site never
   # documents something npm does not have (and never lags behind it).
@@ -125,20 +126,27 @@ jobs:
       id-token: write # npm OIDC trusted publishing + provenance
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: ".nvmrc"
           cache: pnpm
           registry-url: "https://registry.npmjs.org"
 
-      - name: Ensure npm CLI floor for OIDC trusted publishing
-        run: npm install -g npm@11.5.1 --force
+      - name: Check npm supports OIDC trusted publishing
+        # Same guard as the release job (see the note there).
+        run: |
+          v="$(npm --version)"
+          echo "npm $v"
+          if [ "$(printf '%s\n' 11.5.1 "$v" | sort -V | head -n1)" != "11.5.1" ]; then
+            echo "::error::npm $v is older than 11.5.1 (required for OIDC trusted publishing)"
+            exit 1
+          fi
 
       - run: pnpm install --frozen-lockfile
 
