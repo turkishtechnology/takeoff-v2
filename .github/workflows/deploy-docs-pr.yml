@@ -44,7 +44,7 @@ jobs:
       && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/setup
         with:
@@ -57,7 +57,7 @@ jobs:
           DOCS_SITE_URL: ${{ vars.DOCS_NEXT_URL }}
           DOCS_NOINDEX: "true"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: docs-pr-build
           path: apps/docs/build
@@ -75,15 +75,15 @@ jobs:
     steps:
       # Only for infra/scripts/publish-pr-preview.sh: nothing from the pull request is
       # installed or built in this job.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: docs-pr-build
           path: apps/docs/build
 
       - name: AWS credentials (PrPreviewRole, OIDC)
-        uses: aws-actions/configure-aws-credentials@v6
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           aws-region: ${{ vars.AWS_REGION }}
           role-to-assume: ${{ vars.DOCS_PR_PREVIEW_ROLE_ARN }}
