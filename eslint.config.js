@@ -59,6 +59,7 @@ export default tseslint.config(
       'apps/*/dist/**',
       'packages/*/dist/**',
       'tools/**',
+      'apps/next-smoke/**',
     ],
   },
 );
