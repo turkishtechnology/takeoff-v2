@@ -114,7 +114,19 @@ const config: Config = {
   },
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    // English stays at the root, so every existing URL keeps working; the other
+    // languages live under /tr/, /de/, /fr/ and /ar/. A page with no translation
+    // shows its English content inside the translated site chrome.
+    // DOCS_LOCALES (comma-separated) builds a subset, e.g. `DOCS_LOCALES=en` for a quick local build.
+    locales: process.env.DOCS_LOCALES ? process.env.DOCS_LOCALES.split(',').map(locale => locale.trim()) : ['en', 'tr', 'de', 'fr', 'ar'],
+    localeConfigs: {
+      en: { label: 'English', htmlLang: 'en' },
+      tr: { label: 'Türkçe', htmlLang: 'tr' },
+      de: { label: 'Deutsch', htmlLang: 'de' },
+      fr: { label: 'Français', htmlLang: 'fr' },
+      // Arabic sets <html dir="rtl">: the whole site and every live example render right-to-left.
+      ar: { label: 'العربية', htmlLang: 'ar', direction: 'rtl' },
+    },
   },
   markdown: {
     hooks: {
@@ -200,6 +212,12 @@ const config: Config = {
         {
           type: 'search',
           position: 'right',
+        },
+        // Language menu; Docusaurus keeps the reader on the same page in the other language.
+        {
+          type: 'localeDropdown',
+          position: 'right',
+          className: 'navbar__locale-dropdown',
         },
         // Right-to-left switch for the whole site, defined in src/components/PreviewDirection.
         {

@@ -1,0 +1,14 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.headlessSidebar.category.Components": {
+    "message": "Komponenten",
+    "description": "The label for category 'Components' in sidebar 'headlessSidebar'"
+  },
+  "sidebar.headlessSidebar.link.Accessibility Tests": {
+    "message": "Barrierefreiheitstests",
+    "description": "The label for link 'Accessibility Tests' in sidebar 'headlessSidebar', linking to '/headless/accessibility'"
+  }
+}

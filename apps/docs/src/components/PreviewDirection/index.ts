@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 export type PreviewDirection = 'ltr' | 'rtl';
 
@@ -43,3 +44,12 @@ const subscribe = (listener: () => void) => {
 const readOnServer = (): PreviewDirection => 'ltr';
 
 export const usePreviewDirection = (): PreviewDirection => useSyncExternalStore(subscribe, read, readOnServer);
+
+/**
+ * True on a right-to-left language (Arabic). Docusaurus then writes `<html dir="rtl">`
+ * itself, so the RTL switch is hidden and the document syncer stays out of the way.
+ */
+export const useRtlLocale = (): boolean => {
+  const { i18n } = useDocusaurusContext();
+  return i18n.localeConfigs[i18n.currentLocale]?.direction === 'rtl';
+};

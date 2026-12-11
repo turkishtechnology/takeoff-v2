@@ -1,0 +1,587 @@
+{
+  "liveCode.copied": {
+    "message": "Copié"
+  },
+  "liveCode.copy": {
+    "message": "Copier"
+  },
+  "liveCode.codeToggle": {
+    "message": "Code"
+  },
+  "navbar.directionToggle.ariaLabel": {
+    "message": "Mise en page de droite à gauche",
+    "description": "Accessible name of the navbar RTL switch"
+  },
+  "navbar.directionToggle.title": {
+    "message": "Afficher le site et tous les exemples de droite à gauche",
+    "description": "Tooltip of the navbar RTL switch"
+  },
+  "navbar.product.docs": {
+    "message": "Documentation",
+    "description": "Navbar link to the docs of the product being read"
+  },
+  "navbar.product.changelog": {
+    "message": "Journal des modifications",
+    "description": "Navbar link to the changelog of the product being read"
+  },
+  "navbar.product.aiAssistants": {
+    "message": "Assistants IA",
+    "description": "Navbar link to the AI assistants page"
+  },
+  "navbar.product.accessibility": {
+    "message": "Accessibilité",
+    "description": "Navbar link to the Takeoff Headless accessibility page"
+  },
+  "navbar.github.ariaLabel": {
+    "message": "Dépôt GitHub",
+    "description": "Accessible name of the navbar GitHub link"
+  },
+  "navbar.getStarted": {
+    "message": "Commencer",
+    "description": "Navbar call-to-action button"
+  },
+  "aidriven.features": {
+    "message": "PROPULSÉ PAR L'IA",
+    "description": "FEATURES"
+  },
+  "aidriven.ai.driven": {
+    "message": "Développement",
+    "description": "Ai Driven"
+  },
+  "aidriven.development": {
+    "message": "prêt pour Copilot",
+    "description": "Development"
+  },
+  "aidriven.description": {
+    "message": "Des instructions et prompts GitHub Copilot préconfigurés dans le dossier .github assurent une assistance IA cohérente et alignée sur l'équipe tout au long du développement.",
+    "description": "Support for error-free and rapid development processes with artificial intelligence assistance"
+  },
+  "aidriven.explore": {
+    "message": "En savoir plus",
+    "description": "Explore"
+  },
+  "ending.ready.to.use": {
+    "message": "Prêt à construire avec",
+    "description": "Are you ready to use the"
+  },
+  "ending.headless.library": {
+    "message": "Spar headless ?",
+    "description": "headless Takeoff UI library?"
+  },
+  "features.wai.aria.ready": {
+    "message": "Conforme WAI-ARIA",
+    "description": "WAI-ARIA Ready"
+  },
+  "features.wai.aria.description": {
+    "message": "Construit sur les standards WAI-ARIA dès le premier jour. Spar garantit la justesse sémantique et le bon comportement avec les technologies d'assistance.",
+    "description": "Takeoff follows WAI-ARIA best practices description"
+  },
+  "features.keyboard.support": {
+    "message": "Navigation clavier complète",
+    "description": "Full Keyboard Support"
+  },
+  "features.keyboard.description": {
+    "message": "Prise en charge complète du clavier avec Tab, les flèches, Entrée et Échap : toutes les interactions fonctionnent comme les utilisateurs l'attendent, dès le départ.",
+    "description": "All Takeoff components support full keyboard interaction description"
+  },
+  "features.focus.handling": {
+    "message": "Gestion intelligente du focus",
+    "description": "Smart Focus Handling"
+  },
+  "features.focus.description": {
+    "message": "Une gestion du focus prévisible par défaut, entièrement personnalisable pour les parcours UI complexes et les interactions modales.",
+    "description": "Focus management works as expected by default description"
+  },
+  "features.screen.reader": {
+    "message": "Optimisé pour les lecteurs d'écran",
+    "description": "Screen Reader Friendly"
+  },
+  "features.screen.reader.description": {
+    "message": "Testé rigoureusement avec NVDA, VoiceOver et JAWS pour éviter les pièges d'accessibilité courants et garantir un comportement cohérent.",
+    "description": "Tested across major screen readers description"
+  },
+  "landing.whats.new": {
+    "message": "DISPONIBLE",
+    "description": "WHAT'S NEW"
+  },
+  "landing.insights": {
+    "message": "Composants headless prêts pour la production",
+    "description": "Faster insights with five new features"
+  },
+  "landing.hero.accessible": {
+    "message": "Accessibles",
+    "description": "Accessible"
+  },
+  "landing.hero.separator.comma": {
+    "message": ", ",
+    "description": "comma"
+  },
+  "landing.hero.unstyled": {
+    "message": "headless",
+    "description": "unstyled"
+  },
+  "landing.hero.separator.and": {
+    "message": " et ",
+    "description": "and"
+  },
+  "landing.hero.flexible": {
+    "message": "composables",
+    "description": "flexible"
+  },
+  "landing.hero.tagline": {
+    "message": "Des composants React qui fonctionnent, tout simplement.",
+    "description": "the UI components at the core of your design system"
+  },
+  "landing.description": {
+    "message": "Une bibliothèque UI React open source de primitives sans style, centrées sur le comportement. Aucun parti pris de style, accessibilité complète intégrée. Installez-la via npm et construisez votre design system.",
+    "description": "Open-source library with unstyled, primitive components description"
+  },
+  "landing.get.started": {
+    "message": "Commencer à construire",
+    "description": "Get Started"
+  },
+  "landing.why.takeoff.headless": {
+    "message": "POURQUOI SPAR",
+    "description": "WHY TAKEOFF HEADLESS"
+  },
+  "landing.build.subheader": {
+    "message": "Construisez",
+    "description": "Build (subheader)"
+  },
+  "landing.smarter": {
+    "message": "plus intelligemment",
+    "description": "Smarter"
+  },
+  "landing.not.harder": {
+    "message": ", pas plus durement",
+    "description": ", not Harder"
+  },
+  "landing.speed.up.workflow": {
+    "message": "Livrez plus vite avec moins de code",
+    "description": "Speed up your workflow"
+  },
+  "landing.workflow.description": {
+    "message": "Ne réinventez pas la roue. Spar gère l'état, l'accessibilité et les interactions clavier dès le départ, pour que vous vous concentriez sur ce qui rend votre produit unique.",
+    "description": "Managing logic-heavy UI components description"
+  },
+  "landing.your.ui.rules": {
+    "message": "Votre design, sans compromis",
+    "description": "Your UI, your rules"
+  },
+  "landing.styling.description": {
+    "message": "Fini les combats contre des styles imposés. Nos composants headless vous laissent une liberté de design totale tout en gérant le comportement complexe et l'accessibilité en coulisses.",
+    "description": "Skip the styling limitations description"
+  },
+  "theming.themes": {
+    "message": "STYLE",
+    "description": "THEMES"
+  },
+  "theming.simple": {
+    "message": "Personnalisation",
+    "description": "Simple"
+  },
+  "theming.development": {
+    "message": "sans effort",
+    "description": "Development"
+  },
+  "theming.description": {
+    "message": "Conçu pour les design systems modernes. Apportez vos styles, vos tokens ou votre framework CSS ; Spar ne vous gêne pas.",
+    "description": "Built for the modern user interfaces to engage users"
+  },
+  "theming.try.it.now": {
+    "message": "Explorer les composants",
+    "description": "Try It Now"
+  },
+  "liveCode.showInCode": {
+    "message": "Afficher dans le code"
+  },
+  "liveCode.reset": {
+    "message": "Réinitialiser"
+  },
+  "liveCode.previewFailed": {
+    "message": "Échec de l'aperçu"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Cette page a planté.",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Retour au début de la page",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "Archive",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "Archive",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Pagination de la liste des articles du blog",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Nouvelles entrées",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Anciennes entrées",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Pagination des articles du blog",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Article plus récent",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Article plus ancien",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Voir tous les tags",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "mode système",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "mode clair",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "mode sombre",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Basculer entre le mode sombre et clair (actuellement {mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Fil d'Ariane",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Pages de documentation",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Précédent",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Suivant",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Un document tagué|{count} documents tagués",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} avec \"{tagName}\"",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Version: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Ceci est la documentation de la prochaine version {versionLabel} de {siteTitle}.",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Ceci est la documentation de {siteTitle} {versionLabel}, qui n'est plus activement maintenue.",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Pour une documentation à jour, consultez la {latestVersionLink} ({versionLabel}).",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "dernière version",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "Éditer cette page",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Lien direct vers {heading}",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " le {date}",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " par {user}",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Dernière mise à jour{atDate}{byUser}",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Versions",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.NotFound.title": {
+    "message": "Page introuvable",
+    "description": "The title of the 404 page"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Tags :",
+    "description": "The label alongside a tag list"
+  },
+  "theme.admonition.caution": {
+    "message": "attention",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "danger",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "info",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "remarque",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "astuce",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "attention",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Fermer",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Navigation article de blog récent",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Développer la catégorie '{label}' de la barre latérale",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Réduire la catégorie '{label}' de la barre latérale",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(s'ouvre dans un nouvel onglet)",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Main",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Langues",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.NotFound.p1": {
+    "message": "Nous n'avons pas trouvé ce que vous recherchez.",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "Veuillez contacter le propriétaire du site qui vous a lié à l'URL d'origine et leur faire savoir que leur lien est cassé.",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Sur cette page",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readMore": {
+    "message": "Lire plus",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "En savoir plus sur {title}",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Une minute de lecture|{readingTime} minutes de lecture",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Copier",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Copié",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Copier le code",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Activer/désactiver le retour à la ligne",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Page d'accueil",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Réduire le menu latéral",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Réduire le menu latéral",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Docs sidebar",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Fermer la barre de navigation",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Retour au menu principal",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Ouvrir/fermer la barre de navigation",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Déplier le menu",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Replier le menu",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Déplier le menu latéral",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Déplier le menu latéral",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.blog.post.plurals": {
+    "message": "Un article|{count} articles",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} tagués avec « {tagName} »",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Authors",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "View All Authors",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "This author has not written any posts yet.",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Page non répertoriée",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Cette page n'est pas répertoriée. Les moteurs de recherche ne l'indexeront pas, et seuls les utilisateurs ayant un lien direct peuvent y accéder.",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Draft page",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "This page is a draft. It will only be visible in dev and be excluded from the production build.",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 élément|{count} éléments",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Réessayer",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Aller au contenu principal",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Tags",
+    "description": "The title of the tag list page"
+  },
+  "liveCode.copiedToClipboard": {
+    "message": "Copié dans le presse-papiers",
+    "description": "Accessible name of the code copy button after copying"
+  },
+  "liveCode.copyCode": {
+    "message": "Copier le code",
+    "description": "Accessible name of the code copy button"
+  },
+  "liveCode.showLess": {
+    "message": "Afficher moins",
+    "description": "Collapses a long code example"
+  },
+  "liveCode.showMore": {
+    "message": "Afficher plus",
+    "description": "Expands a long code example"
+  },
+  "markdownActions.copied": {
+    "message": "Copié !",
+    "description": "Copy page button after a successful copy"
+  },
+  "markdownActions.copyFailed": {
+    "message": "Échec de la copie",
+    "description": "Copy page button after a failed copy"
+  },
+  "markdownActions.copyPage": {
+    "message": "Copier la page",
+    "description": "Button that copies the page as Markdown"
+  },
+  "markdownActions.copyAsMarkdown": {
+    "message": "Copier en Markdown",
+    "description": "Menu item that copies the page as Markdown"
+  },
+  "markdownActions.viewAsMarkdown": {
+    "message": "Afficher en Markdown",
+    "description": "Menu item that opens the page as Markdown"
+  },
+  "markdownActions.openInClaude": {
+    "message": "Ouvrir dans Claude",
+    "description": "Menu item that opens the page in Claude"
+  },
+  "markdownActions.openInChatGpt": {
+    "message": "Ouvrir dans ChatGPT",
+    "description": "Menu item that opens the page in ChatGPT"
+  },
+  "markdownActions.copyPage.title": {
+    "message": "Copier cette page en Markdown pour un LLM",
+    "description": "Tooltip of the copy page button"
+  },
+  "markdownActions.status.copied": {
+    "message": "Page copiée en Markdown",
+    "description": "Screen reader announcement after a successful copy"
+  },
+  "markdownActions.status.failed": {
+    "message": "Échec de la copie. Utilisez plutôt « Afficher en Markdown ».",
+    "description": "Screen reader announcement after a failed copy"
+  }
+}

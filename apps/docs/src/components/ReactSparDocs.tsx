@@ -2,7 +2,7 @@ import { useColorMode } from '@docusaurus/theme-common';
 import { type PropsWithChildren } from 'react';
 import { TakeoffSparProvider } from '@takeoff-ui/react-spar';
 
-import { usePreviewDirection } from './PreviewDirection';
+import { usePreviewDirection, useRtlLocale } from './PreviewDirection';
 
 // Re-export the whole package so a new component is usable in MDX without
 // editing this file. The aggregate `export * from` form keeps the names visible
@@ -16,10 +16,13 @@ export function ReactSparDemoRoot({ children }: PropsWithChildren) {
   const { colorMode } = useColorMode();
   // Only passed while the previews are switched to right-to-left: left out,
   // the provider leaves the document's direction alone.
+  // On a right-to-left language the switch is hidden and the document is already
+  // right-to-left, so a choice stored earlier in the tab must not apply.
   const direction = usePreviewDirection();
+  const rtlLocale = useRtlLocale();
 
   return (
-    <TakeoffSparProvider colorMode={colorMode === 'dark' ? 'dark' : 'light'} dir={direction === 'rtl' ? 'rtl' : undefined}>
+    <TakeoffSparProvider colorMode={colorMode === 'dark' ? 'dark' : 'light'} dir={direction === 'rtl' && !rtlLocale ? 'rtl' : undefined}>
       {children}
     </TakeoffSparProvider>
   );
