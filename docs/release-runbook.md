@@ -19,6 +19,23 @@ The role rotates; nothing in tooling enforces it. The expectation is that
 exactly one person drives each release end-to-end so the docs entry has a
 consistent voice and nothing slips through.
 
+## Release cadence: Thursday
+
+**Thursday is version day.** Releases are cut weekly on Thursday, not ad hoc.
+
+- Changesets accumulate on `develop` Monday to Wednesday.
+- Every Thursday 06:00 UTC (09:00 Istanbul) the
+  [Release day reminder](../.github/workflows/release-day-reminder.yml) workflow
+  opens a `Release day YYYY-MM-DD` issue if any changeset is pending. It links
+  the open Version Packages PR. No pending changesets, no issue.
+- The release manager then runs the checklist below the same day. Close the
+  issue once the release is shipped.
+- Merging the Version Packages PR publishes to npm and deploys docs, so it is
+  never auto-merged. A person reviews and merges it.
+- Urgent fixes can still ship off-cycle; say so in the PR.
+- To trigger the reminder by hand: Actions → Release day reminder → Run
+  workflow.
+
 ## Two changelogs, recap
 
 A release produces output in two places. Both must be in sync before the release
@@ -199,6 +216,13 @@ first), so put the later release at the top.
 Snapshot publishes to the `next` dist-tag don't get a docs entry. They are for
 internal validation only. The narrative entry is written when the stable
 `latest` publish lands.
+
+To publish one: Actions → **Release** → _Run workflow_, choose the branch. The
+`snapshot` job needs pending changesets on that branch. It versions them as
+`<version>-next-<sha>` in the runner only (nothing is committed), builds, and
+runs `changeset publish --tag next`. A guard step aborts if any changed version
+is not `-next-`, so a real version number can never be published this way.
+Install with `pnpm add @takeoff-ui/react-spar@next`.
 
 ### The release goes wrong
 

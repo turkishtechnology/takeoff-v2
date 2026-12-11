@@ -27,9 +27,10 @@ versioning and publishing.
    Packages PR** that aggregates all pending changesets. Merging that PR
    triggers the real `latest` publish to npm.
 
-   (Auto-snapshot publishing to a `next` dist-tag was removed after a config bug
-   caused snapshot versions to overwrite stable ones. We'll bring it back once
-   the prereleaseTemplate config is verified.)
+   (Pre-release builds: run the **Release** workflow by hand from the Actions
+   tab on a branch with pending changesets. It publishes `<version>-next-<sha>`
+   under the `next` dist-tag only; `latest` and real version numbers are never
+   touched. See the release runbook.)
 
 ## Bump level guide
 
