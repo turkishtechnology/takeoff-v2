@@ -3,8 +3,11 @@
   "version": "0.10.0",
   "description": "Design tokens, CSS variables, SCSS, JS exports, and component recipe styles for Takeoff Design.",
   "type": "module",
+  "bugs": {
+    "url": "https://github.com/turkishtechnology/takeoff-v2/issues"
+  },
   "author": "Turkish Technology Frontend Infrastructure Team <takeoffui@thy.com>",
-  "homepage": "https://takeoffui.com",
+  "homepage": "https://v2.takeoffui.com",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
