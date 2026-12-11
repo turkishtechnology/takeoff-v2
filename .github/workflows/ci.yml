@@ -252,6 +252,28 @@ jobs:
       - name: Build (packages + docs site)
         run: pnpm turbo build
 
+  # Next.js App Router smoke test: a small fixture app (apps/next-smoke) imports
+  # react-spar from the workspace and must `next build` with both Turbopack and
+  # webpack, then its prerendered HTML is checked. Guards the "use client" entry
+  # and the per-file ESM output, which only a real Next.js build can verify.
+  next-smoke:
+    name: Next.js smoke test
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+        with:
+          turbo-cache-key: next-smoke
+
+      - name: Build react-spar (the fixture reads its dist)
+        run: pnpm turbo build --filter=@takeoff-ui/react-spar
+
+      - name: next build (Turbopack and webpack) and check the output
+        run: pnpm --filter next-smoke smoke
+
   # Bundle size: spar and react-spar are measured with size-limit (gzip,
   # bundled with dependencies). A size over the limit in `.size-limit.json`
   # fails the job; the diff against the PR's base is only reported — as a PR
@@ -357,7 +379,7 @@ jobs:
   # which a required check would treat as passing.
   ci:
     name: ci
-    needs: [lint, links, typecheck, test, browser, build, size]
+    needs: [lint, links, typecheck, test, browser, build, next-smoke, size]
     if: always()
     runs-on: ubuntu-latest
     steps:
