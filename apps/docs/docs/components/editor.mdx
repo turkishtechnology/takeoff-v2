@@ -61,13 +61,30 @@ Alignment uses start, center and end, so it mirrors with the text direction.
 The editing area mounts on the client. A server render outputs the empty frame,
 so there is no hydration mismatch.
 
+## Installation
+
+`Editor` ships from its own entry, `@takeoff-ui/react-spar/editor`, and is not
+exported from the root. Its engine, Tiptap, is an optional peer dependency, so
+apps that never use the editor do not install it. Install the peers once:
+
+```bash
+npm install @tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/extensions \
+  @tiptap/extension-table @tiptap/extension-image @tiptap/extension-text-align
+```
+
+Without them the build fails with `Cannot find package '@tiptap/react'`. The
+reasoning, and the rule for future heavy components such as charts, is in
+[ADR 0005](https://github.com/turkishtechnology/takeoff-v2/blob/develop/docs/adr/0005-heavy-components-ship-from-sub-paths.md).
+
 ## Usage
 
 ```tsx
-import { Editor } from '@takeoff-ui/react-spar';
+import { Editor } from '@takeoff-ui/react-spar/editor';
 ```
 
 ```tsx
+import { Editor } from '@takeoff-ui/react-spar/editor';
+
 const [html, setHtml] = useState('<p>Hello</p>');
 
 <Editor value={html} onValueChange={setHtml} />;

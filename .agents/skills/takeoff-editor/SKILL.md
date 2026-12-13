@@ -12,6 +12,10 @@ Rich text editor built on Tiptap. HTML in (`value`), HTML out (`onValueChange`).
 Toolbar: undo/redo, bold, italic, underline, strike, H1–H3, lists, code block,
 alignment, link, image URL, table, and an **HTML** source toggle.
 
+**Install:** `Editor` is exported from `@takeoff-ui/react-spar/editor`, not the
+root. Tiptap is an optional peer:
+`npm install @tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/extensions @tiptap/extension-table @tiptap/extension-image @tiptap/extension-text-align`.
+
 **When to use:** long-form formatted content. For plain text use `Input` with
 `as="textarea"`. Do not import `@tiptap/*` yourself; the Tiptap API is not part
 of the public surface.
@@ -19,7 +23,7 @@ of the public surface.
 ## Quick start
 
 ```tsx
-import { Editor } from '@takeoff-ui/react-spar';
+import { Editor } from '@takeoff-ui/react-spar/editor';
 
 const [html, setHtml] = useState('<p>Hello</p>');
 

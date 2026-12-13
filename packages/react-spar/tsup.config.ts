@@ -15,7 +15,8 @@ const srcDir = resolve('src');
 const rename = { index: '_barrel' };
 
 const shared: Options = {
-  external: ['react', 'react-dom', '@turkish-technology/spar', '@takeoff-design/tokens', '@tanstack/react-table', '@takeoff-icons/react'],
+  // `@tiptap/*` is the Editor sub-path's optional peer dependency: never bundled.
+  external: ['react', 'react-dom', '@turkish-technology/spar', '@takeoff-design/tokens', '@tanstack/react-table', '@takeoff-icons/react', /^@tiptap\//],
   esbuildOptions(options) {
     options.jsx = 'automatic';
   },
@@ -32,7 +33,7 @@ export default defineConfig([
     entry: sourceEntries(srcDir, rename),
     format: ['esm'],
     outExtension: () => ({ js: '.mjs' }),
-    dts: { entry: { index: 'src/index.ts' } },
+    dts: { entry: { index: 'src/index.ts', editor: 'src/entries/editor.ts' } },
     splitting: false,
     treeshake: false,
     clean: ['**/*.mjs', '**/*.d.ts'],
@@ -40,12 +41,14 @@ export default defineConfig([
     async onSuccess() {
       verifyOutput(resolve('dist'), '.mjs', { directive: 'use client' });
       writeClientEntry(resolve('dist/index.mjs'), resolve('dist/_barrel.mjs'));
+      // Sub-path entries (see src/entries): same single client boundary as index.mjs.
+      writeClientEntry(resolve('dist/editor.mjs'), resolve('dist/entries/editor.mjs'));
     },
   },
   // CJS: unchanged single bundle (require() consumers can't tree-shake anyway).
   {
     ...shared,
-    entry: ['src/index.ts'],
+    entry: { index: 'src/index.ts', editor: 'src/entries/editor.ts' },
     format: ['cjs'],
     outExtension: () => ({ js: '.cjs' }),
     dts: true,
@@ -53,10 +56,11 @@ export default defineConfig([
     treeshake: true,
     clean: ['**/*.cjs', '**/*.d.cts'],
     async onSuccess() {
-      const file = 'dist/index.cjs';
-      const content = await readFile(file, 'utf-8');
-      if (!content.startsWith('"use client"')) {
-        await writeFile(file, USE_CLIENT + content);
+      for (const file of ['dist/index.cjs', 'dist/editor.cjs']) {
+        const content = await readFile(file, 'utf-8');
+        if (!content.startsWith('"use client"')) {
+          await writeFile(file, USE_CLIENT + content);
+        }
       }
     },
   },

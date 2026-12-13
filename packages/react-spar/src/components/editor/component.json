@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../../tools/registry/component.schema.json",
   "category": "content",
-  "summary": "Rich text editor with a toolbar and an HTML source mode."
+  "summary": "Rich text editor with a toolbar and an HTML source mode.",
+  "entry": "editor"
 }

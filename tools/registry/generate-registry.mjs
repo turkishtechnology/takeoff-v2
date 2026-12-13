@@ -15,7 +15,7 @@
  *   packages/tokens/styles/recipes/_<name>.scss                `@mixin styles` + optional "Cascade position: <n>"
  *
  * Generated (whole file, or the block between BEGIN/END GENERATED markers):
- *   packages/react-spar/src/components/index.ts                barrel
+ *   packages/react-spar/src/components/index.ts                barrel (components with an `entry` in component.json are left out: they ship from `src/entries/<entry>.ts`)
  *   packages/react-spar/src/slot-registry.ts                   slot-class inventory
  *   packages/spar/src/components/index.ts                      barrel
  *   packages/spar/package.json                                 `exports` + `typesVersions` sub-paths
@@ -45,6 +45,7 @@ const checkMode = process.argv.includes('--check');
 
 const paths = {
   reactComponents: join(repoRoot, 'packages/react-spar/src/components'),
+  reactEntries: join(repoRoot, 'packages/react-spar/src/entries'),
   slotRegistry: join(repoRoot, 'packages/react-spar/src/slot-registry.ts'),
   sparComponents: join(repoRoot, 'packages/spar/src/components'),
   sparPackageJson: join(repoRoot, 'packages/spar/package.json'),
@@ -69,7 +70,7 @@ const CATEGORIES = [
   { id: 'content', title: 'Content & overlays' },
 ];
 const CATEGORY_IDS = new Set(CATEGORIES.map(c => c.id));
-const MANIFEST_KEYS = new Set(['$schema', 'category', 'summary', 'since', 'skillHint']);
+const MANIFEST_KEYS = new Set(['$schema', 'category', 'summary', 'since', 'skillHint', 'entry']);
 
 const pascalCase = value => value.replace(/(^|-)([a-z0-9])/gu, (_, __, c) => c.toUpperCase());
 const camelCase = value => value[0].toLowerCase() + value.slice(1);
@@ -106,6 +107,13 @@ function readManifest(dir) {
   }
   if (data.since !== undefined && (typeof data.since !== 'string' || !/^\d+\.\d+\.\d+$/u.test(data.since))) {
     errors.push(`${rel(path)}: "since" must be the @takeoff-ui/react-spar version that first exported the component (e.g. "0.9.0")`);
+  }
+  if (data.entry !== undefined) {
+    if (typeof data.entry !== 'string' || !/^[a-z][a-z0-9-]*$/u.test(data.entry)) {
+      errors.push(`${rel(path)}: "entry" must be a lower-case sub-path name (e.g. "editor")`);
+    } else if (!existsSync(join(paths.reactEntries, `${data.entry}.ts`))) {
+      errors.push(`${rel(path)}: "entry" is "${data.entry}" but ${rel(join(paths.reactEntries, `${data.entry}.ts`))} is missing`);
+    }
   }
   if (data.skillHint !== undefined && (typeof data.skillHint !== 'string' || !/^[^A-Z].*[^.]$/u.test(data.skillHint))) {
     errors.push(`${rel(path)}: "skillHint" must be a lower-case fragment without a trailing period`);
@@ -180,7 +188,7 @@ const contracts = readdirSync(paths.contracts)
 // --- render ------------------------------------------------------------------
 
 function reactBarrel() {
-  return [TS_NOTE, '', ...components.map(c => `export * from './${c.dir}';`), ''].join('\n');
+  return [TS_NOTE, '', ...components.filter(c => !c.manifest.entry).map(c => `export * from './${c.dir}';`), ''].join('\n');
 }
 
 function slotRegistry() {
@@ -245,7 +253,10 @@ function componentTables() {
   return CATEGORIES.map(category => {
     const rows = components
       .filter(c => c.manifest.category === category.id)
-      .map(c => `| [${c.name}](/docs/components/${c.dir}) | ${c.manifest.summary} | ${c.manifest.since ?? '—'} |`);
+      .map(
+        c =>
+          `| [${c.name}](/docs/components/${c.dir}) | ${c.manifest.summary}${c.manifest.entry ? ` Import from \`@takeoff-ui/react-spar/${c.manifest.entry}\`.` : ''} | ${c.manifest.since ?? '—'} |`,
+      );
     return [`## ${category.title}`, '', '| Component | Use it for | Since |', '| --- | --- | --- |', ...rows].join('\n');
   }).join('\n\n');
 }

@@ -23,6 +23,11 @@ Data-attribute rules:
 
 Archetype: `react-enhancement`. No Spar change is required.
 
+**Entry.** Editor ships from `@takeoff-ui/react-spar/editor` (manifest
+`"entry": "editor"`), not the root entry, and Tiptap is an optional peer
+dependency. Reasons and the threshold for future heavy components are in
+[ADR 0005](../adr/0005-heavy-components-ship-from-sub-paths.md).
+
 ## Public API
 
 | API                                     | Kind | Decision        | Reason                                                                                                            |
