@@ -52,7 +52,7 @@ export const createExtensions = (placeholder: string, limit: LengthLimit) => [
   // StarterKit v3 already includes Link and Underline.
   StarterKit.configure({
     heading: { levels: [1, 2, 3] },
-    link: { openOnClick: false, autolink: false },
+    link: { openOnClick: false, autolink: false, HTMLAttributes: { target: null, rel: 'noopener noreferrer' } },
   }),
   TextStyle,
   FontFamily,

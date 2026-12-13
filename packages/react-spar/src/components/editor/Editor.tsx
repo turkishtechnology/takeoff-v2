@@ -1,6 +1,6 @@
 import { useOptionalFieldContext } from '@turkish-technology/spar';
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
-import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject, type ReactNode } from 'react';
 
 import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
@@ -10,6 +10,7 @@ import { Button } from '../button';
 import { EditorBase } from './base';
 import { DEFAULT_COLORS, DEFAULT_EMOJIS, DEFAULT_FONT_FAMILIES, DEFAULT_FONT_SIZE, DEFAULT_FONT_SIZES, DEFAULT_HEADER_TYPE, DEFAULT_LABELS, DEFAULT_PLACEHOLDER } from './defaults';
 import { createExtensions, type LengthLimit } from './extensions';
+import { prepareHtml } from './sanitize';
 import {
   AlignCenterIcon,
   AlignEndIcon,
@@ -19,14 +20,21 @@ import {
   BulletListIcon,
   ChevronDownIcon,
   CodeBlockIcon,
+  ColumnAfterIcon,
+  ColumnBeforeIcon,
+  ColumnDeleteIcon,
   EmojiIcon,
   ImageIcon,
   ItalicIcon,
   LinkIcon,
   NumberedListIcon,
   RedoIcon,
+  RowAfterIcon,
+  RowBeforeIcon,
+  RowDeleteIcon,
   SourceIcon,
   StrikeIcon,
+  TableDeleteIcon,
   TableIcon,
   TextColorIcon,
   UnderlineIcon,
@@ -99,6 +107,8 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     colors = DEFAULT_COLORS,
     emojis = DEFAULT_EMOJIS,
     labels,
+    name,
+    isImageSourceAllowed,
     classNames: _classNames,
     slotProps: _slotProps,
     dir,
@@ -120,6 +130,10 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
   });
 
   const text = { ...DEFAULT_LABELS, ...labels };
+  const colorNames = { ...DEFAULT_LABELS.colorNames, ...labels?.colorNames };
+  const allowImage = useRef(isImageSourceAllowed);
+  allowImage.current = isImageSourceAllowed;
+  const clean = (html: string) => prepareHtml(html, allowImage.current);
   const effectiveDir = dir ?? providerDir;
   // `maxLength` lives in a mutable holder read by the limit plugin. The placeholder decoration is
   // cached by Tiptap, so a new `placeholder` rebuilds the editor from the current HTML instead.
@@ -138,6 +152,8 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
   const [source, setSource] = useState('');
   const [panel, setPanel] = useState<Panel | null>(null);
   const [url, setUrl] = useState('');
+  const [alt, setAlt] = useState('');
+  const [htmlState, setHtmlState] = useState(currentHtml.current);
 
   const contentAttributes = {
     'role': 'textbox',
@@ -151,28 +167,27 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     'dir': effectiveDir ?? 'auto',
   };
 
-  const editor = useEditor(
-    {
-      extensions,
-      content: currentHtml.current,
-      editable: !readOnly && !disabled,
-      // Server render shows nothing for the editing area; the editor mounts on the client.
-      immediatelyRender: false,
-      editorProps: { attributes: contentAttributes },
-      onUpdate: ({ editor: instance }) => {
-        if (quiet.current) return;
-        const html = instance.isEmpty ? '' : instance.getHTML();
-        lastEmitted.current = html;
-        currentHtml.current = html;
-        onValueChangeRef.current?.(html);
-      },
+  const pasteFilter = (html: string) => prepareHtml(html, allowImage.current);
+  const editor = useEditor({
+    extensions,
+    content: clean(currentHtml.current),
+    editable: !readOnly && !disabled,
+    // Server render shows nothing for the editing area; the editor mounts on the client.
+    immediatelyRender: false,
+    editorProps: { attributes: contentAttributes, transformPastedHTML: pasteFilter },
+    onUpdate: ({ editor: instance }) => {
+      if (quiet.current) return;
+      const html = instance.isEmpty ? '' : instance.getHTML();
+      lastEmitted.current = html;
+      currentHtml.current = html;
+      setHtmlState(html);
+      onValueChangeRef.current?.(html);
     },
-    [extensions],
-  );
+  });
 
   const attributesKey = JSON.stringify(contentAttributes);
   useEffect(() => {
-    editor?.setOptions({ editorProps: { attributes: JSON.parse(attributesKey) as Record<string, string> } });
+    editor?.setOptions({ editorProps: { attributes: JSON.parse(attributesKey) as Record<string, string>, transformPastedHTML: pasteFilter } });
   }, [editor, attributesKey]);
 
   // setEditable emits `update` (which also wakes the toolbar state). It is not a user edit, so
@@ -193,7 +208,9 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
   useEffect(() => {
     if (!editor || value === undefined || value === lastEmitted.current) return;
     currentHtml.current = value;
-    if (value !== (editor.isEmpty ? '' : editor.getHTML())) setContentUnlimited(editor, limit, value, false);
+    setHtmlState(value);
+    const next = clean(value);
+    if (next !== (editor.isEmpty ? '' : editor.getHTML())) setContentUnlimited(editor, limit, next, false);
   }, [editor, value]);
 
   const state = useEditorState({
@@ -214,6 +231,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
             alignEnd: e.isActive({ textAlign: 'end' }),
             alignJustify: e.isActive({ textAlign: 'justify' }),
             link: e.isActive('link'),
+            table: e.isActive('table'),
             code: e.isActive('codeBlock'),
             family: unquote(e.getAttributes('textStyle').fontFamily),
             size: parseInt(String(e.getAttributes('textStyle').fontSize ?? ''), 10) || undefined,
@@ -223,6 +241,32 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
             count: e.storage.characterCount?.characters?.() ?? 0,
           }
         : null,
+  });
+
+  // One tab stop for the whole toolbar; arrow keys, Home and End move between the controls.
+  const toolbarRef = useRef<HTMLDivElement>(null);
+  const toolbarControls = () =>
+    Array.from(toolbarRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), select:not(:disabled)') ?? []).sort((x, y) =>
+      x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+    );
+  const onToolbarKeyDown = (event: KeyboardEvent) => {
+    const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+    if (!keys.includes(event.key)) return;
+    const controls = toolbarControls();
+    const index = controls.indexOf(event.target as HTMLElement);
+    if (index < 0) return;
+    const rtl = (toolbarRef.current && getComputedStyle(toolbarRef.current).direction === 'rtl') || false;
+    const step = event.key === 'ArrowRight' ? (rtl ? -1 : 1) : event.key === 'ArrowLeft' ? (rtl ? 1 : -1) : 0;
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? controls.length - 1 : (index + step + controls.length) % controls.length;
+    event.preventDefault();
+    controls[next]?.focus();
+  };
+  // The control that was focused last (else the first) is the tab stop; the rest are tabindex -1.
+  const rovingTarget = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const controls = toolbarControls();
+    const current = controls.find(control => control === rovingTarget.current) ?? controls[0];
+    for (const control of controls) control.tabIndex = control === current ? 0 : -1;
   });
 
   const toolbarLocked = disabled || isSource;
@@ -239,6 +283,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
       onMouseDown={event => event.preventDefault()}
       onClick={onClick}
       {...slotAttrsOf('segment')}
+      data-tool={key}
       // Direction-bearing glyphs (alignment, undo/redo) flip in RTL.
       data-mirror={mirror ? '' : undefined}
     >
@@ -246,8 +291,8 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     </button>
   );
 
-  const group = (key: string, children: ReactNode) => (
-    <div key={key} role="group" {...slotAttrsOf('group')}>
+  const group = (key: string, children: ReactNode, label?: string) => (
+    <div key={key} role="group" aria-label={label} {...slotAttrsOf('group')}>
       {children}
     </div>
   );
@@ -255,7 +300,10 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
   const openPanel = (next: Panel) => {
     if (!editor) return;
     if (next === 'link') setUrl((editor.getAttributes('link').href as string | undefined) ?? '');
-    if (next === 'image') setUrl('');
+    if (next === 'image') {
+      setUrl('');
+      setAlt('');
+    }
     setPanel(current => (current === next ? null : next));
   };
 
@@ -265,8 +313,8 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     if (panel === 'link') {
       if (href) editor.chain().focus().extendMarkRange('link').setLink({ href }).run();
       else editor.chain().focus().extendMarkRange('link').unsetLink().run();
-    } else if (href) {
-      editor.chain().focus().setImage({ src: href }).run();
+    } else if (href && (allowImage.current?.(href) ?? true)) {
+      editor.chain().focus().setImage({ src: href, alt: alt.trim() }).run();
     }
     setPanel(null);
   };
@@ -288,7 +336,16 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
 
   const toolbar =
     readOnly || !editor || !state ? null : (
-      <div role="toolbar" aria-label={text.toolbar} {...slotAttrsOf('toolbar')}>
+      <div
+        role="toolbar"
+        aria-label={text.toolbar}
+        ref={toolbarRef}
+        onKeyDown={onToolbarKeyDown}
+        onFocus={event => {
+          rovingTarget.current = event.target as HTMLElement;
+        }}
+        {...slotAttrsOf('toolbar')}
+      >
         <div {...slotAttrsOf('typography')}>
           <label {...slotAttrsOf('select')} data-width="family">
             <select
@@ -367,6 +424,21 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
             segment('code', text.codeBlock, <CodeBlockIcon />, () => editor.chain().focus().toggleCodeBlock().run(), state.code),
             segment('table', text.table, <TableIcon />, () => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()),
           ])}
+          {state.table
+            ? group(
+                'tableTools',
+                [
+                  segment('tableAddRowBefore', text.tableAddRowBefore, <RowBeforeIcon />, () => editor.chain().focus().addRowBefore().run()),
+                  segment('tableAddRowAfter', text.tableAddRowAfter, <RowAfterIcon />, () => editor.chain().focus().addRowAfter().run()),
+                  segment('tableDeleteRow', text.tableDeleteRow, <RowDeleteIcon />, () => editor.chain().focus().deleteRow().run()),
+                  segment('tableAddColumnBefore', text.tableAddColumnBefore, <ColumnBeforeIcon />, () => editor.chain().focus().addColumnBefore().run(), undefined, false, true),
+                  segment('tableAddColumnAfter', text.tableAddColumnAfter, <ColumnAfterIcon />, () => editor.chain().focus().addColumnAfter().run(), undefined, false, true),
+                  segment('tableDeleteColumn', text.tableDeleteColumn, <ColumnDeleteIcon />, () => editor.chain().focus().deleteColumn().run()),
+                  segment('tableDelete', text.tableDelete, <TableDeleteIcon />, () => editor.chain().focus().deleteTable().run()),
+                ],
+                text.tableTools,
+              )
+            : null}
           {group('history', [
             segment('undo', text.undo, <UndoIcon />, () => editor.chain().focus().undo().run(), undefined, !state.canUndo, true),
             segment('redo', text.redo, <RedoIcon />, () => editor.chain().focus().redo().run(), undefined, !state.canRedo, true),
@@ -391,21 +463,22 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
       </div>
     );
 
+  // Escape closes the open panel and puts focus back on the button that opened it.
+  const closeOnEscape = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape') return;
+    event.stopPropagation();
+    const opener = panel ? toolbarRef.current?.querySelector<HTMLElement>(`[data-tool="${panel}"]`) : null;
+    setPanel(null);
+    if (opener) opener.focus();
+    else editor?.commands.focus();
+  };
+
   const panelNode = (() => {
     if (!editor || isSource || !panel || readOnly) return null;
     if (panel === 'link' || panel === 'image') {
       return (
         // A <div>, not a <form>: the editor may sit inside the app's own form, and forms cannot nest.
-        <div
-          {...slotAttrsOf('urlBar')}
-          onKeyDown={event => {
-            if (event.key === 'Escape') {
-              event.stopPropagation();
-              setPanel(null);
-              editor.commands.focus();
-            }
-          }}
-        >
+        <div {...slotAttrsOf('urlBar')} onKeyDown={closeOnEscape}>
           <input
             type="url"
             autoFocus
@@ -421,6 +494,22 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
             placeholder="https://"
             {...slotAttrsOf('urlInput')}
           />
+          {panel === 'image' ? (
+            <input
+              type="text"
+              value={alt}
+              onChange={event => setAlt(event.target.value)}
+              onKeyDown={event => {
+                if (event.key === 'Enter') {
+                  event.preventDefault();
+                  submitUrl();
+                }
+              }}
+              aria-label={text.imageAlt}
+              placeholder={text.imageAlt}
+              {...slotAttrsOf('urlInput')}
+            />
+          ) : null}
           <Button type="button" size="small" onClick={submitUrl}>
             {text.apply}
           </Button>
@@ -447,12 +536,12 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     }
     if (panel === 'color') {
       return (
-        <div role="group" aria-label={text.colors} {...slotAttrsOf('panel')}>
+        <div role="group" aria-label={text.colors} onKeyDown={closeOnEscape} {...slotAttrsOf('panel')}>
           {colors.map(color => (
             <button
               key={color}
               type="button"
-              aria-label={color}
+              aria-label={colorNames[color] ?? colorNames[color.toUpperCase()] ?? color}
               aria-pressed={state?.color?.toLowerCase() === color.toLowerCase()}
               data-kind="color"
               style={{ backgroundColor: color }}
@@ -480,7 +569,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
       );
     }
     return (
-      <div role="group" aria-label={text.emojis} {...slotAttrsOf('panel')}>
+      <div role="group" aria-label={text.emojis} onKeyDown={closeOnEscape} {...slotAttrsOf('panel')}>
         {emojis.map(emoji => (
           <button
             key={emoji}
@@ -504,6 +593,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     <div {...nativeProps} {...rootAttrs} ref={ref} dir={effectiveDir}>
       {toolbar}
       {panelNode}
+      {name ? <input type="hidden" name={name} value={htmlState} disabled={disabled} /> : null}
       <div {...slotAttrsOf('body')}>
         {isSource ? (
           <textarea
@@ -512,7 +602,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
               setSource(event.target.value);
               // Keep the document (and `onValueChange`) in step while typing, through the schema,
               // so a form submitted from source mode never loses the edit.
-              if (editor) setContentUnlimited(editor, limit, event.target.value, true);
+              if (editor) setContentUnlimited(editor, limit, clean(event.target.value), true);
             }}
             aria-label={text.sourceInput}
             spellCheck={false}

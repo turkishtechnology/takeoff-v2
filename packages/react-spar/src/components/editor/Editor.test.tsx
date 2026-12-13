@@ -146,7 +146,7 @@ describe('Editor', () => {
       document.getSelection()?.selectAllChildren(box);
     });
     await user.click(screen.getByRole('button', { name: 'Text color' }));
-    await user.click(screen.getByRole('button', { name: '#C8001E' }));
+    await user.click(screen.getByRole('button', { name: 'Takeoff red' }));
     await waitFor(() => expect(onValueChange).toHaveBeenCalled());
     expect(onValueChange.mock.lastCall?.[0]).toMatch(/color: ?(#C8001E|rgb\(200, ?0, ?30\))/i);
   });
@@ -279,5 +279,111 @@ describe('Editor', () => {
     render(<Editor defaultValue="<p>a</p>" dir="rtl" />);
     await screen.findByRole('textbox');
     expect(screen.getByRole('button', { name: 'Bulleted list' }).hasAttribute('data-mirror')).toBe(true);
+  });
+
+  it('has a single tab stop in the toolbar and moves with the arrow keys', async () => {
+    const user = userEvent.setup();
+    render(<Editor defaultValue="<p>a</p>" />);
+    await screen.findByRole('textbox');
+    const toolbar = screen.getByRole('toolbar');
+    const stops = () => Array.from(toolbar.querySelectorAll<HTMLElement>('button:not(:disabled), select:not(:disabled)')).filter(el => el.tabIndex === 0);
+    expect(stops()).toHaveLength(1);
+    stops()[0]?.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(document.activeElement).not.toBe(stops()[0]);
+    await user.keyboard('{End}');
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('HTML source');
+    await user.keyboard('{Home}');
+    expect(document.activeElement).toBe(toolbar.querySelector('select'));
+    expect(stops()).toHaveLength(1);
+  });
+
+  it('Escape closes the colour and emoji panels and returns focus to their button', async () => {
+    const user = userEvent.setup();
+    render(<Editor defaultValue="<p>a</p>" />);
+    await screen.findByRole('textbox');
+    for (const name of ['Text color', 'Emoji']) {
+      await user.click(screen.getByRole('button', { name }));
+      screen
+        .getAllByRole('group')
+        .find(group => group.getAttribute('data-slot') === 'panel')
+        ?.querySelector('button')
+        ?.focus();
+      await user.keyboard('{Escape}');
+      expect(document.querySelector('[data-slot="panel"]')).toBeNull();
+      expect(document.activeElement).toBe(screen.getByRole('button', { name }));
+    }
+  });
+
+  it('stores an image description', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Editor defaultValue="<p>a</p>" onValueChange={onValueChange} />);
+    await screen.findByRole('textbox');
+    await user.click(screen.getByRole('button', { name: 'Image' }));
+    await user.type(screen.getByLabelText('URL'), 'https://example.com/a.png');
+    await user.type(screen.getByLabelText('Image description'), 'A plane{Enter}');
+    await waitFor(() => expect(onValueChange.mock.lastCall?.[0]).toContain('alt="A plane"'));
+  });
+
+  it('refuses image sources that isImageSourceAllowed rejects (panel, value and pasted HTML)', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const allow = (src: string) => src.startsWith('https://cdn.example.com/');
+    const { container } = render(
+      <Editor defaultValue='<p>a</p><img src="https://evil.example/x.png"><img src="https://cdn.example.com/ok.png">' isImageSourceAllowed={allow} onValueChange={onValueChange} />,
+    );
+    await screen.findByRole('textbox');
+    const sources = () => Array.from(content(container).querySelectorAll('img')).map(img => img.getAttribute('src'));
+    expect(sources()).toEqual(['https://cdn.example.com/ok.png']);
+    await user.click(screen.getByRole('button', { name: 'Image' }));
+    await user.type(screen.getByLabelText('URL'), 'https://other.example/y.png{Enter}');
+    expect(sources()).toEqual(['https://cdn.example.com/ok.png']);
+  });
+
+  it('forces rel=noopener noreferrer on links and keeps only target=_blank', async () => {
+    const { container } = render(<Editor defaultValue='<p><a href="https://a.example" rel="opener" target="_self">a</a> <a href="https://b.example" target="_blank">b</a></p>' />);
+    await screen.findByRole('textbox');
+    const links = Array.from(content(container).querySelectorAll('a'));
+    expect(links.map(a => a.getAttribute('rel'))).toEqual(['noopener noreferrer', 'noopener noreferrer']);
+    expect(links.map(a => a.getAttribute('target'))).toEqual([null, '_blank']);
+  });
+
+  it('takes part in a form through a hidden input', async () => {
+    const { container, rerender } = render(
+      <form>
+        <Editor name="body" value="<p>x</p>" />
+      </form>,
+    );
+    await screen.findByRole('textbox');
+    const input = container.querySelector<HTMLInputElement>('input[type="hidden"][name="body"]');
+    expect(input?.value).toBe('<p>x</p>');
+    rerender(
+      <form>
+        <Editor name="body" value="<p>y</p>" disabled />
+      </form>,
+    );
+    await waitFor(() => expect(container.querySelector<HTMLInputElement>('input[name="body"]')?.value).toBe('<p>y</p>'));
+    expect(container.querySelector<HTMLInputElement>('input[name="body"]')?.disabled).toBe(true);
+  });
+
+  it('shows table tools inside a table and removes rows, columns and the table', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const { container } = render(
+      <Editor defaultValue="<table><tbody><tr><td><p>a</p></td><td><p>b</p></td></tr><tr><td><p>c</p></td><td><p>d</p></td></tr></tbody></table>" onValueChange={onValueChange} />,
+    );
+    const box = await screen.findByRole('textbox');
+    await act(async () => {
+      box.focus();
+      const cell = content(container).querySelector('td p') as HTMLElement;
+      document.getSelection()?.setBaseAndExtent(cell, 0, cell, 0);
+    });
+    await user.click(await screen.findByRole('button', { name: 'Add row below' }));
+    await waitFor(() => expect(content(container).querySelectorAll('tr')).toHaveLength(3));
+    await user.click(screen.getByRole('button', { name: 'Delete column' }));
+    await waitFor(() => expect(content(container).querySelectorAll('tr:first-child td')).toHaveLength(1));
+    await user.click(screen.getByRole('button', { name: 'Delete table' }));
+    await waitFor(() => expect(content(container).querySelector('table')).toBeNull());
   });
 });

@@ -38,6 +38,27 @@ export const DEFAULT_LABELS: Required<EditorLabels> = {
   cancel: 'Cancel',
   colors: 'Text colors',
   emojis: 'Emoji',
+  imageAlt: 'Image description',
+  tableTools: 'Table',
+  tableAddRowBefore: 'Add row above',
+  tableAddRowAfter: 'Add row below',
+  tableDeleteRow: 'Delete row',
+  tableAddColumnBefore: 'Add column before',
+  tableAddColumnAfter: 'Add column after',
+  tableDeleteColumn: 'Delete column',
+  tableDelete: 'Delete table',
+  colorNames: {
+    '#222530': 'Black',
+    '#717784': 'Gray',
+    '#C8001E': 'Takeoff red',
+    '#E5484D': 'Red',
+    '#F76B15': 'Orange',
+    '#F5D90A': 'Yellow',
+    '#30A46C': 'Green',
+    '#0091FF': 'Sky blue',
+    '#3B82F6': 'Blue',
+    '#8E4EC6': 'Purple',
+  },
 };
 
 export const DEFAULT_PLACEHOLDER = '';

@@ -50,6 +50,22 @@ export interface EditorLabels {
   /** Accessible name of the colour and emoji pickers. */
   colors?: string;
   emojis?: string;
+  /** Accessible name of the image description field. */
+  imageAlt?: string;
+  /** Accessible name of the table tools group, and its buttons. */
+  tableTools?: string;
+  tableAddRowBefore?: string;
+  tableAddRowAfter?: string;
+  tableDeleteRow?: string;
+  tableAddColumnBefore?: string;
+  tableAddColumnAfter?: string;
+  tableDeleteColumn?: string;
+  tableDelete?: string;
+  /**
+   * Readable names for the colour swatches, keyed by the colour value (e.g. `{ '#C8001E': 'Red' }`).
+   * A swatch without an entry is announced by its value.
+   */
+  colorNames?: Record<string, string>;
 }
 
 export interface EditorProps extends Omit<TakeoffHTMLProps<'div'>, 'defaultValue' | 'onChange' | 'children'> {
@@ -77,6 +93,16 @@ export interface EditorProps extends Omit<TakeoffHTMLProps<'div'>, 'defaultValue
   disabled?: boolean;
   /** Marks the editor invalid (error border). Falls back to the surrounding `Field`'s `invalid`. */
   invalid?: boolean;
+  /**
+   * Name of the form field. Renders a hidden input that carries the current HTML, so the editor takes
+   * part in native form submission.
+   */
+  name?: string;
+  /**
+   * Decides which image sources are allowed, for the image panel, pasted HTML, `value` and the source
+   * view. Disallowed images are dropped. By default every source the editor supports is allowed.
+   */
+  isImageSourceAllowed?: (src: string) => boolean;
   /** Maximum number of characters. Typing and pasting stop at the limit. */
   maxLength?: number;
   /**

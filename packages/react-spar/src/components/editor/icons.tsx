@@ -171,3 +171,63 @@ export const SourceIcon = () => (
     <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
   </Svg>
 );
+
+// Table tools: a 3x3 grid with the touched row/column drawn heavier and a +/- sign.
+const Grid = () => (
+  <>
+    <rect x="3" y="3" width="18" height="18" rx="2" strokeWidth="1.5" />
+    <path d="M3 9h18M3 15h18M9 3v18M15 3v18" strokeWidth="1" />
+  </>
+);
+const Sign = ({ plus }: { plus: boolean }) => (
+  <g transform="translate(14 14)">
+    <circle cx="4" cy="4" r="4.5" fill="var(--editor-sign-bg, #fff)" stroke="none" />
+    <path d={plus ? 'M1.5 4h5M4 1.5v5' : 'M1.5 4h5'} strokeWidth="1.75" />
+  </g>
+);
+export const RowBeforeIcon = () => (
+  <Svg>
+    <Grid />
+    <path d="M3 9h18" strokeWidth="3" />
+    <Sign plus />
+  </Svg>
+);
+export const RowAfterIcon = () => (
+  <Svg>
+    <Grid />
+    <path d="M3 15h18" strokeWidth="3" />
+    <Sign plus />
+  </Svg>
+);
+export const RowDeleteIcon = () => (
+  <Svg>
+    <Grid />
+    <path d="M3 12h18" strokeWidth="0" />
+    <Sign plus={false} />
+  </Svg>
+);
+export const ColumnBeforeIcon = () => (
+  <Svg>
+    <Grid />
+    <path d="M9 3v18" strokeWidth="3" />
+    <Sign plus />
+  </Svg>
+);
+export const ColumnAfterIcon = () => (
+  <Svg>
+    <Grid />
+    <path d="M15 3v18" strokeWidth="3" />
+    <Sign plus />
+  </Svg>
+);
+export const ColumnDeleteIcon = () => (
+  <Svg>
+    <Grid />
+    <Sign plus={false} />
+  </Svg>
+);
+export const TableDeleteIcon = () => (
+  <Svg>
+    <path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />
+  </Svg>
+);
