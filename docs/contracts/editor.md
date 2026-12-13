@@ -7,12 +7,12 @@ Data-attribute rules:
 
 ## Sources inspected
 
-| Layer              | File                                                                                                       | Symbols                                        |
-| ------------------ | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| takeoff-ui Core    | v1 `TkEditor` (migration gap list only; source not in repo)                                                | `TkEditor`                                     |
-| Spar primitive     | none (react-enhancement)                                                                                   | -                                              |
-| react-spar wrapper | `packages/react-spar/src/components/editor/Editor.tsx`                                                     | `Editor`                                       |
-| Third-party engine | `@tiptap/react`, `@tiptap/starter-kit`, `@tiptap/extension-{table,image,text-align}`, `@tiptap/extensions` | `useEditor`, `EditorContent`, `useEditorState` |
+| Layer              | File                                                                                                                  | Symbols                                        |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| takeoff-ui Core    | v1 `TkEditor` (migration gap list only; source not in repo)                                                           | `TkEditor`                                     |
+| Spar primitive     | none (react-enhancement)                                                                                              | -                                              |
+| react-spar wrapper | `packages/react-spar/src/components/editor/Editor.tsx`                                                                | `Editor`                                       |
+| Third-party engine | `@tiptap/react`, `@tiptap/starter-kit`, `@tiptap/extension-{table,image,text-align,text-style}`, `@tiptap/extensions` | `useEditor`, `EditorContent`, `useEditorState` |
 
 ## Behavior ownership
 
@@ -30,14 +30,17 @@ dependency. Reasons and the threshold for future heavy components are in
 
 ## Public API
 
-| API                                     | Kind | Decision        | Reason                                                                                                            |
-| --------------------------------------- | ---- | --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `value` / `defaultValue`                | prop | HTML string     | Engine types stay internal; HTML is the interchange format.                                                       |
-| `onValueChange(html)`                   | prop | Public          | Spar naming (`onValueChange`). Empty document reports `''`.                                                       |
-| `placeholder`, `readOnly`, `hideSource` | prop | Public          | `readOnly` hides the toolbar. `hideSource` removes the HTML source button.                                        |
-| `labels`                                | prop | Public          | Every visible and accessible string, English defaults in `defaults.ts`.                                           |
-| `classNames`, `slotProps`, `ref`        | prop | Public          | Standard slot model. Slots: root, toolbar, toolbarGroup, toolbarButton, urlBar, urlInput, content, source.        |
-| Tiptap `Editor`, extensions, commands   | -    | **Not exposed** | A Tiptap major upgrade must not be a react-spar breaking change. Extension points can be added later, additively. |
+| API                                                                | Kind | Decision        | Reason                                                                                                                                                                                                                                      |
+| ------------------------------------------------------------------ | ---- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value` / `defaultValue`                                           | prop | HTML string     | Engine types stay internal; HTML is the interchange format.                                                                                                                                                                                 |
+| `onValueChange(html)`                                              | prop | Public          | Spar naming (`onValueChange`). Empty document reports `''`.                                                                                                                                                                                 |
+| `placeholder`, `readOnly`, `disabled`, `invalid`, `hideSource`     | prop | Public          | `readOnly` hides the toolbar; `hideSource` removes the HTML source button. `disabled`, `invalid` and `readOnly` fall back to the surrounding `Field` (`useOptionalFieldContext`), which also supplies the label, description and error ids. |
+| `maxLength`, `showCounter`                                         | prop | Public          | Character limit (CharacterCount) and the counter; the counter defaults to on when `maxLength` is set.                                                                                                                                       |
+| `headerType`                                                       | prop | Public          | Toolbar surface from the Figma text-editor-header: basic, light, dark, primary.                                                                                                                                                             |
+| `fontFamilies`, `fontSizes`, `defaultFontSize`, `colors`, `emojis` | prop | Public          | Toolbar choices. The first family and `defaultFontSize` leave the text unstyled.                                                                                                                                                            |
+| `labels`                                                           | prop | Public          | Every visible and accessible string, English defaults in `defaults.ts`.                                                                                                                                                                     |
+| `classNames`, `slotProps`, `ref`                                   | prop | Public          | Standard slot model. Slots: root, toolbar, toolbarGroup, toolbarButton, urlBar, urlInput, content, source.                                                                                                                                  |
+| Tiptap `Editor`, extensions, commands                              | -    | **Not exposed** | A Tiptap major upgrade must not be a react-spar breaking change. Extension points can be added later, additively.                                                                                                                           |
 
 ## HTML source mode
 
@@ -65,8 +68,13 @@ mismatch.
 ## Data attributes
 
 - `data-slot` on every slot.
-- `data-readonly` (presence, root): read-only editor. Existing vocabulary
-  (Slider).
+- `data-readonly`, `data-disabled`, `data-invalid` (presence, root): existing
+  vocabulary (Slider, Input).
+- `data-header-type` (`basic` | `light` | `dark` | `primary`, root, always
+  present): toolbar surface, from Figma `text-editor-header`.
+- `data-mirror` (presence, segment): direction-bearing glyphs that flip in RTL.
+- `data-kind` (`color` | `emoji` | `reset`, panel item) and `data-width`
+  (`family` | `size`, select): wrapper-owned hooks for sizing and look.
 - Tiptap/ProseMirror owns the attributes inside the content area
   (`.ProseMirror`, `data-placeholder`); they are not mirrored (rule 7).
 - Toolbar toggle state is `data-pressed` from `Button`.

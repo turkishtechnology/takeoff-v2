@@ -2,30 +2,40 @@ import type { Ref } from 'react';
 
 import type { ClassNamesMap, SlotPropsMap, TakeoffHTMLProps } from '../../core';
 
-export type EditorSlot = 'root' | 'toolbar' | 'toolbarGroup' | 'toolbarButton' | 'urlBar' | 'urlInput' | 'content' | 'source';
+export type EditorSlot =
+  'root' | 'toolbar' | 'typography' | 'select' | 'operation' | 'group' | 'segment' | 'panel' | 'panelItem' | 'urlBar' | 'urlInput' | 'body' | 'content' | 'counter' | 'source';
+
+/** Colour of the toolbar surface. */
+export type EditorHeaderType = 'basic' | 'light' | 'dark' | 'primary';
 
 /** Every user-facing string of the Editor (visible text and accessible names). */
 export interface EditorLabels {
   /** Accessible name of the toolbar. */
   toolbar?: string;
-  /** Accessible name of the editing area. */
+  /** Accessible name of the editing area (used when no Field label is present). */
   content?: string;
+  fontFamily?: string;
+  fontSize?: string;
+  textColor?: string;
+  resetColor?: string;
   bold?: string;
   italic?: string;
   underline?: string;
   strike?: string;
-  heading1?: string;
-  heading2?: string;
-  heading3?: string;
   bulletList?: string;
   orderedList?: string;
   alignStart?: string;
   alignCenter?: string;
   alignEnd?: string;
-  link?: string;
+  alignJustify?: string;
+  emoji?: string;
   image?: string;
-  table?: string;
+  link?: string;
+  heading1?: string;
+  heading2?: string;
+  heading3?: string;
   codeBlock?: string;
+  table?: string;
   undo?: string;
   redo?: string;
   /** Toolbar button that switches between the visual editor and the HTML source. */
@@ -37,6 +47,9 @@ export interface EditorLabels {
   apply?: string;
   remove?: string;
   cancel?: string;
+  /** Accessible name of the colour and emoji pickers. */
+  colors?: string;
+  emojis?: string;
 }
 
 export interface EditorProps extends Omit<TakeoffHTMLProps<'div'>, 'defaultValue' | 'onChange' | 'children'> {
@@ -55,12 +68,43 @@ export interface EditorProps extends Omit<TakeoffHTMLProps<'div'>, 'defaultValue
   /** Placeholder shown while the document is empty. */
   placeholder?: string;
   /**
-   * Prevents editing. The toolbar is hidden.
+   * Prevents editing. The toolbar is hidden. Falls back to the surrounding
+   * `Field`'s `readOnly`.
    * @defaultValue false
    */
   readOnly?: boolean;
+  /** Disables the editor and its toolbar. Falls back to the surrounding `Field`'s `disabled`. */
+  disabled?: boolean;
+  /** Marks the editor invalid (error border). Falls back to the surrounding `Field`'s `invalid`. */
+  invalid?: boolean;
+  /** Maximum number of characters. Typing and pasting stop at the limit. */
+  maxLength?: number;
+  /**
+   * Shows the character counter under the text. Defaults to on when `maxLength` is set.
+   */
+  showCounter?: boolean;
+  /**
+   * Colour of the toolbar surface.
+   * @defaultValue 'basic'
+   */
+  headerType?: EditorHeaderType;
   /** Hides the HTML source button. */
   hideSource?: boolean;
+  /**
+   * Font families offered in the toolbar. The first entry is the default and
+   * leaves the text unstyled.
+   */
+  fontFamilies?: string[];
+  /**
+   * Font sizes in px offered in the toolbar. `defaultFontSize` leaves the text unstyled.
+   */
+  fontSizes?: number[];
+  /** Size in px that is the editor's body size (unstyled). @defaultValue 14 */
+  defaultFontSize?: number;
+  /** Text colours (any CSS colour) offered by the colour button. */
+  colors?: string[];
+  /** Emoji offered by the emoji button. */
+  emojis?: string[];
   /** Overrides for the built-in English strings. */
   labels?: EditorLabels;
   /** Per-slot extra classes. */

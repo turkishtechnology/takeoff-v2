@@ -8,10 +8,14 @@ slug: /components/editor
 ---
 
 import LiveCode from '@site/src/components/LiveCode';
-import { Editor, ReactSparDemoRoot } from '@site/src/components/ReactSparDocs';
+import {
+  Editor,
+  Field,
+  ReactSparDemoRoot,
+} from '@site/src/components/ReactSparDocs';
 import { ApiBadge } from '@site/src/components/ApiBadge';
 
-export const editorScope = { Editor };
+export const editorScope = { Editor, Field };
 
 {/* prettier-ignore-start */}
 
@@ -21,7 +25,11 @@ function PlaygroundDemo() {
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <Editor value={html} onValueChange={setHtml} placeholder="Start writing…" />
+      <Field>
+        <Field.Label>Release notes</Field.Label>
+        <Editor value={html} onValueChange={setHtml} placeholder="Start writing…" maxLength={400} />
+        <Field.Description>Supports headings, lists, links, images and tables.</Field.Description>
+      </Field>
       <pre className="text-xs whitespace-pre-wrap">{html}</pre>
     </div>
   );
@@ -41,6 +49,22 @@ content such as articles, descriptions and notes; use `Input` with
 
 It is built on [Tiptap](https://tiptap.dev) (ProseMirror, MIT). Tiptap types are
 not part of the public API.
+
+## Toolbar, label and states
+
+The toolbar follows the Figma design: font family and size, text colour, bold,
+italic, underline, strikethrough, lists, four alignments (start, center, end,
+justify), emoji, image (URL) and link. Headings, code block, table, undo/redo
+and the HTML source button sit in additional groups. `headerType` sets the
+toolbar surface (`basic`, `light`, `dark`, `primary`).
+
+Label, supporting text and error message come from the surrounding `Field`;
+`Editor` reads `invalid`, `disabled`, `readOnly` and the label and description
+ids from it (props override). `maxLength` stops typing at the limit and shows
+the counter; `showCounter` controls it separately.
+
+The toolbar icons are local stand-ins until the Takeoff icon set ships the
+text-editing glyphs.
 
 ## HTML source mode
 
@@ -69,7 +93,8 @@ apps that never use the editor do not install it. Install the peers once:
 
 ```bash
 npm install @tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/extensions \
-  @tiptap/extension-table @tiptap/extension-image @tiptap/extension-text-align
+  @tiptap/extension-table @tiptap/extension-image @tiptap/extension-text-align \
+  @tiptap/extension-text-style
 ```
 
 Without them the build fails with `Cannot find package '@tiptap/react'`. The
@@ -114,17 +139,27 @@ Every string, including toolbar names, is overridable through `labels`:
 
 #### Props {#editor-props}
 
-| Name                              | Type                                                                                                                              | Default | Description                                       |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------- |
-| <ApiBadge label="value" />        | <code>string</code>                                                                                                               | -       | Controlled HTML content.                          |
-| <ApiBadge label="defaultValue" /> | <code>string</code>                                                                                                               | -       | Initial HTML content for the uncontrolled editor. |
-| <ApiBadge label="placeholder" />  | <code>string</code>                                                                                                               | -       | Placeholder shown while the document is empty.    |
-| <ApiBadge label="readOnly" />     | <code>boolean</code>                                                                                                              | false   | Prevents editing. The toolbar is hidden.          |
-| <ApiBadge label="hideSource" />   | <code>boolean</code>                                                                                                              | -       | Hides the HTML source button.                     |
-| <ApiBadge label="labels" />       | <code><a href="#editor-td-editorlabels">EditorLabels</a></code>                                                                   | -       | Overrides for the built-in English strings.       |
-| <ApiBadge label="classNames" />   | <code>Partial&lt;Record&lt;<a href="#editor-td-editorslot">EditorSlot</a>, string&gt;&gt;</code>                                  | -       | Per-slot extra classes.                           |
-| <ApiBadge label="slotProps" />    | <code>Partial&lt;Record&lt;<a href="#editor-td-editorslot">EditorSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML-attribute overrides.                |
-| <ApiBadge label="className" />    | <code>string</code>                                                                                                               | -       | Appends custom classes to the root slot.          |
+| Name                                 | Type                                                                                                                              | Default | Description                                                                                        |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="value" />           | <code>string</code>                                                                                                               | -       | Controlled HTML content.                                                                           |
+| <ApiBadge label="defaultValue" />    | <code>string</code>                                                                                                               | -       | Initial HTML content for the uncontrolled editor.                                                  |
+| <ApiBadge label="placeholder" />     | <code>string</code>                                                                                                               | -       | Placeholder shown while the document is empty.                                                     |
+| <ApiBadge label="readOnly" />        | <code>boolean</code>                                                                                                              | false   | Prevents editing. The toolbar is hidden. Falls back to the surrounding `Field`'s `readOnly`.       |
+| <ApiBadge label="disabled" />        | <code>boolean</code>                                                                                                              | -       | Disables the editor and its toolbar. Falls back to the surrounding `Field`'s `disabled`.           |
+| <ApiBadge label="invalid" />         | <code>boolean</code>                                                                                                              | -       | Marks the editor invalid (error border). Falls back to the surrounding `Field`'s `invalid`.        |
+| <ApiBadge label="maxLength" />       | <code>number</code>                                                                                                               | -       | Maximum number of characters. Typing and pasting stop at the limit.                                |
+| <ApiBadge label="showCounter" />     | <code>boolean</code>                                                                                                              | -       | Shows the character counter under the text. Defaults to on when `maxLength` is set.                |
+| <ApiBadge label="headerType" />      | <code><a href="#editor-td-editorheadertype">EditorHeaderType</a></code>                                                           | 'basic' | Colour of the toolbar surface.                                                                     |
+| <ApiBadge label="hideSource" />      | <code>boolean</code>                                                                                                              | -       | Hides the HTML source button.                                                                      |
+| <ApiBadge label="fontFamilies" />    | <code>string[]</code>                                                                                                             | -       | Font families offered in the toolbar. The first entry is the default and leaves the text unstyled. |
+| <ApiBadge label="fontSizes" />       | <code>number[]</code>                                                                                                             | -       | Font sizes in px offered in the toolbar. `defaultFontSize` leaves the text unstyled.               |
+| <ApiBadge label="defaultFontSize" /> | <code>number</code>                                                                                                               | 14      | Size in px that is the editor's body size (unstyled).                                              |
+| <ApiBadge label="colors" />          | <code>string[]</code>                                                                                                             | -       | Text colours (any CSS colour) offered by the colour button.                                        |
+| <ApiBadge label="emojis" />          | <code>string[]</code>                                                                                                             | -       | Emoji offered by the emoji button.                                                                 |
+| <ApiBadge label="labels" />          | <code><a href="#editor-td-editorlabels">EditorLabels</a></code>                                                                   | -       | Overrides for the built-in English strings.                                                        |
+| <ApiBadge label="classNames" />      | <code>Partial&lt;Record&lt;<a href="#editor-td-editorslot">EditorSlot</a>, string&gt;&gt;</code>                                  | -       | Per-slot extra classes.                                                                            |
+| <ApiBadge label="slotProps" />       | <code>Partial&lt;Record&lt;<a href="#editor-td-editorslot">EditorSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML-attribute overrides.                                                                 |
+| <ApiBadge label="className" />       | <code>string</code>                                                                                                               | -       | Appends custom classes to the root slot.                                                           |
 
 #### Events {#editor-events}
 
@@ -134,23 +169,34 @@ Every string, including toolbar names, is overridable through `labels`:
 
 #### Data attributes {#editor-data-attributes}
 
-| Attribute                                                | Applied when    | Purpose                                     |
-| -------------------------------------------------------- | --------------- | ------------------------------------------- |
-| <ApiBadge label="data-slot=&quot;root&quot;" />          | Always          | Stable selector for the root slot.          |
-| <ApiBadge label="data-readonly" />                       | readOnly is set | Marks a read-only editor (toolbar hidden).  |
-| <ApiBadge label="data-slot=&quot;toolbar&quot;" />       | Always          | Stable selector for the toolbar slot.       |
-| <ApiBadge label="data-slot=&quot;toolbarGroup&quot;" />  | Always          | Stable selector for the toolbarGroup slot.  |
-| <ApiBadge label="data-slot=&quot;toolbarButton&quot;" /> | Always          | Stable selector for the toolbarButton slot. |
-| <ApiBadge label="data-slot=&quot;urlBar&quot;" />        | Always          | Stable selector for the urlBar slot.        |
-| <ApiBadge label="data-slot=&quot;urlInput&quot;" />      | Always          | Stable selector for the urlInput slot.      |
-| <ApiBadge label="data-slot=&quot;content&quot;" />       | Always          | Stable selector for the content slot.       |
-| <ApiBadge label="data-slot=&quot;source&quot;" />        | Always          | Stable selector for the source slot.        |
+| Attribute                                             | Applied when    | Purpose                                         |
+| ----------------------------------------------------- | --------------- | ----------------------------------------------- |
+| <ApiBadge label="data-slot=&quot;root&quot;" />       | Always          | Stable selector for the root slot.              |
+| <ApiBadge label="data-readonly" />                    | readOnly is set | Marks a read-only editor (toolbar hidden).      |
+| <ApiBadge label="data-disabled" />                    | disabled is set | Marks a disabled editor.                        |
+| <ApiBadge label="data-invalid" />                     | invalid is set  | Marks an invalid editor (error border).         |
+| <ApiBadge label="data-header-type" />                 | Always          | Toolbar surface: basic, light, dark or primary. |
+| <ApiBadge label="data-slot=&quot;toolbar&quot;" />    | Always          | Stable selector for the toolbar slot.           |
+| <ApiBadge label="data-slot=&quot;typography&quot;" /> | Always          | Stable selector for the typography slot.        |
+| <ApiBadge label="data-slot=&quot;select&quot;" />     | Always          | Stable selector for the select slot.            |
+| <ApiBadge label="data-slot=&quot;operation&quot;" />  | Always          | Stable selector for the operation slot.         |
+| <ApiBadge label="data-slot=&quot;group&quot;" />      | Always          | Stable selector for the group slot.             |
+| <ApiBadge label="data-slot=&quot;segment&quot;" />    | Always          | Stable selector for the segment slot.           |
+| <ApiBadge label="data-slot=&quot;panel&quot;" />      | Always          | Stable selector for the panel slot.             |
+| <ApiBadge label="data-slot=&quot;panelItem&quot;" />  | Always          | Stable selector for the panelItem slot.         |
+| <ApiBadge label="data-slot=&quot;urlBar&quot;" />     | Always          | Stable selector for the urlBar slot.            |
+| <ApiBadge label="data-slot=&quot;urlInput&quot;" />   | Always          | Stable selector for the urlInput slot.          |
+| <ApiBadge label="data-slot=&quot;body&quot;" />       | Always          | Stable selector for the body slot.              |
+| <ApiBadge label="data-slot=&quot;content&quot;" />    | Always          | Stable selector for the content slot.           |
+| <ApiBadge label="data-slot=&quot;counter&quot;" />    | Always          | Stable selector for the counter slot.           |
+| <ApiBadge label="data-slot=&quot;source&quot;" />     | Always          | Stable selector for the source slot.            |
 
 ### Type Definitions {#editor-type-definitions}
 
-| Name                                                                       | Definition                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <span id="editor-td-editorlabels"><ApiBadge label="EditorLabels" /></span> | <code>&#123; toolbar?: string; content?: string; bold?: string; italic?: string; underline?: string; strike?: string; heading1?: string; heading2?: string; heading3?: string; bulletList?: string; orderedList?: string; alignStart?: string; alignCenter?: string; alignEnd?: string; link?: string; image?: string; table?: string; codeBlock?: string; undo?: string; redo?: string; source?: string; sourceInput?: string; urlInput?: string; apply?: string; remove?: string; cancel?: string &#125;</code> |
-| <span id="editor-td-editorslot"><ApiBadge label="EditorSlot" /></span>     | <code>'root' &#124; 'toolbar' &#124; 'toolbarGroup' &#124; 'toolbarButton' &#124; 'urlBar' &#124; 'urlInput' &#124; 'content' &#124; 'source'</code>                                                                                                                                                                                                                                                                                                                                                              |
+| Name                                                                               | Definition                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <span id="editor-td-editorheadertype"><ApiBadge label="EditorHeaderType" /></span> | <code>'basic' &#124; 'light' &#124; 'dark' &#124; 'primary'</code>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| <span id="editor-td-editorlabels"><ApiBadge label="EditorLabels" /></span>         | <code>&#123; toolbar?: string; content?: string; fontFamily?: string; fontSize?: string; textColor?: string; resetColor?: string; bold?: string; italic?: string; underline?: string; strike?: string; bulletList?: string; orderedList?: string; alignStart?: string; alignCenter?: string; alignEnd?: string; alignJustify?: string; emoji?: string; image?: string; link?: string; heading1?: string; heading2?: string; heading3?: string; codeBlock?: string; table?: string; undo?: string; redo?: string; source?: string; sourceInput?: string; urlInput?: string; apply?: string; remove?: string; cancel?: string; colors?: string; emojis?: string &#125;</code> |
+| <span id="editor-td-editorslot"><ApiBadge label="EditorSlot" /></span>             | <code>'root' &#124; 'toolbar' &#124; 'typography' &#124; 'select' &#124; 'operation' &#124; 'group' &#124; 'segment' &#124; 'panel' &#124; 'panelItem' &#124; 'urlBar' &#124; 'urlInput' &#124; 'body' &#124; 'content' &#124; 'counter' &#124; 'source'</code>                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 {/* api-tables:end */}

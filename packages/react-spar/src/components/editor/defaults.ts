@@ -1,27 +1,33 @@
 // Defaults and user-facing strings for Editor. Every visible or accessible
 // string belongs here so consumers can override it (see "User-facing strings"
 // in docs/component-authoring-contract.md).
-import type { EditorLabels } from './types';
+import type { EditorHeaderType, EditorLabels } from './types';
 
 export const DEFAULT_LABELS: Required<EditorLabels> = {
   toolbar: 'Formatting',
   content: 'Rich text editor',
+  fontFamily: 'Font family',
+  fontSize: 'Font size',
+  textColor: 'Text color',
+  resetColor: 'Default color',
   bold: 'Bold',
   italic: 'Italic',
   underline: 'Underline',
   strike: 'Strikethrough',
-  heading1: 'Heading 1',
-  heading2: 'Heading 2',
-  heading3: 'Heading 3',
   bulletList: 'Bulleted list',
   orderedList: 'Numbered list',
   alignStart: 'Align start',
   alignCenter: 'Align center',
   alignEnd: 'Align end',
-  link: 'Link',
+  alignJustify: 'Justify',
+  emoji: 'Emoji',
   image: 'Image',
-  table: 'Insert table',
+  link: 'Link',
+  heading1: 'Heading 1',
+  heading2: 'Heading 2',
+  heading3: 'Heading 3',
   codeBlock: 'Code block',
+  table: 'Insert table',
   undo: 'Undo',
   redo: 'Redo',
   source: 'HTML source',
@@ -30,6 +36,14 @@ export const DEFAULT_LABELS: Required<EditorLabels> = {
   apply: 'Apply',
   remove: 'Remove',
   cancel: 'Cancel',
+  colors: 'Text colors',
+  emojis: 'Emoji',
 };
 
 export const DEFAULT_PLACEHOLDER = '';
+export const DEFAULT_HEADER_TYPE: EditorHeaderType = 'basic';
+export const DEFAULT_FONT_FAMILIES = ['Geologica', 'Arial', 'Georgia', 'Times New Roman', 'Courier New'];
+export const DEFAULT_FONT_SIZES = [10, 12, 14, 16, 18, 20, 24, 32];
+export const DEFAULT_FONT_SIZE = 14;
+export const DEFAULT_COLORS = ['#222530', '#717784', '#C8001E', '#E5484D', '#F76B15', '#F5D90A', '#30A46C', '#0091FF', '#3B82F6', '#8E4EC6'];
+export const DEFAULT_EMOJIS = ['😀', '😂', '😊', '😍', '😎', '🤔', '👍', '👏', '🙏', '🎉', '🔥', '✨', '❤️', '✅', '⚠️', '❌', '✈️', '🌍', '📌', '💡'];

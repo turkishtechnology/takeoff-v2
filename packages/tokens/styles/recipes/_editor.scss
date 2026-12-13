@@ -3,17 +3,26 @@
 //
 // Slots produced by the wrapper:
 //
-//   .tk-editor                root
-//   .tk-editor-toolbar        formatting toolbar
-//   .tk-editor-toolbar-group  button group inside the toolbar
-//   .tk-editor-toolbar-button toolbar button (a Button)
+//   .tk-editor                root (bordered surface)
+//   .tk-editor-toolbar        toolbar (typography row + operation row)
+//   .tk-editor-typography     row with the font family / size selects
+//   .tk-editor-select         label wrapping a native <select> and its chevron
+//   .tk-editor-operation      row of segmented groups
+//   .tk-editor-group          segmented group (bordered, rounded)
+//   .tk-editor-segment        one segment (icon button)
+//   .tk-editor-panel          colour / emoji picker row
+//   .tk-editor-panel-item     one swatch / emoji / reset button
 //   .tk-editor-url-bar        link / image URL form
 //   .tk-editor-url-input      URL field
+//   .tk-editor-body           scrolling area + counter
 //   .tk-editor-content        editing area wrapper (ProseMirror inside)
+//   .tk-editor-counter        character counter
 //   .tk-editor-source         HTML source textarea
 //
-// State attributes on root: data-readonly (read-only editor, no toolbar).
+// State attributes on root: data-header-type (basic | light | dark | primary),
+// data-invalid, data-disabled, data-readonly.
 // Logical properties only, so the layout mirrors under dir="rtl".
+// Design: Figma "Rich text editor" (rich-text-editor, text-editor-header).
 // ---------------------------------------------------------------------------
 
 @mixin editor {
@@ -22,40 +31,227 @@
   flex-direction: column;
   box-sizing: border-box;
   inline-size: 100%;
+  overflow: clip;
   border: 1px solid var(--border-light);
   border-radius: var(--radius-m-base, 0.5rem);
   background-color: var(--static-light);
   color: var(--text-darkest);
+  box-shadow:
+    0 2px 2px -1px var(--shadow-black-alpha-light),
+    0 6px 12px -2px var(--shadow-black-alpha-light),
+    0 8px 20px 0 var(--shadow-black-alpha-light);
 
   &:focus-within {
     border-color: var(--states-info-base);
   }
 
+  &[data-invalid] {
+    border-color: var(--states-danger-base);
+  }
+
+  &[data-disabled] {
+    background-color: var(--background-light);
+    color: var(--text-sub-base);
+    box-shadow: none;
+  }
+
   &[data-readonly] {
     border-color: transparent;
     background-color: transparent;
+    box-shadow: none;
   }
 }
 
 @mixin editor-toolbar {
   display: flex;
+  flex-direction: column;
+  gap: var(--editor-header-compact-gap, 12px);
+  padding: var(--editor-header-compact-v-padding, 12px) var(--editor-header-compact-h-padding, 16px);
+  border-block-end: 1px solid var(--border-light);
+  background-color: var(--background-lightest);
+
+  .tk-editor[data-header-type='light'] & {
+    background-color: var(--static-light);
+  }
+
+  .tk-editor[data-header-type='dark'] & {
+    background-color: var(--background-darkest);
+  }
+
+  .tk-editor[data-header-type='primary'] & {
+    background-color: var(--primary-base);
+  }
+}
+
+@mixin editor-typography {
+  display: flex;
+  align-items: center;
+  gap: var(--editor-header-compact-operation-gap, 8px);
+}
+
+@mixin editor-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-m-base, 0.5rem);
+  background-color: var(--static-light);
+  color: var(--text-darkest);
+
+  &[data-width='family'] {
+    inline-size: 8rem;
+  }
+
+  &[data-width='size'] {
+    inline-size: 4rem;
+  }
+
+  select {
+    appearance: none;
+    inline-size: 100%;
+    box-sizing: border-box;
+    padding: 6px 28px 6px 8px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--desktop-body-xs-size);
+    line-height: var(--desktop-body-xs-line-height);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--states-info-base);
+      outline-offset: 1px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  svg {
+    position: absolute;
+    inset-inline-end: 6px;
+    pointer-events: none;
+  }
+
+  [dir='rtl'] & select,
+  &:dir(rtl) select {
+    padding: 6px 8px 6px 28px;
+  }
+}
+
+@mixin editor-operation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--editor-header-compact-operation-gap, 8px);
+}
+
+@mixin editor-group {
+  display: flex;
+  align-items: center;
+  overflow: clip;
+  border: 1px solid var(--border-sub-base);
+  border-radius: var(--segmented-button-sizes-small-radius, 8px);
+  background-color: var(--static-light);
+}
+
+@mixin editor-segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 2rem;
+  block-size: 2rem;
+  padding: var(--segmented-button-sizes-small-full-padding, 4px);
+  border: 0;
+  border-inline-end: 1px solid var(--border-sub-base);
+  background: transparent;
+  color: var(--icon-base);
+  font: inherit;
+  font-size: var(--desktop-body-xs-size);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:last-child {
+    border-inline-end: 0;
+  }
+
+  svg {
+    inline-size: var(--segmented-button-sizes-small-icon-size, 24px);
+    block-size: var(--segmented-button-sizes-small-icon-size, 24px);
+  }
+
+  &:hover:not(:disabled) {
+    background-color: var(--background-light);
+  }
+
+  &[aria-pressed='true'] {
+    background-color: var(--background-light);
+    color: var(--primary-base);
+  }
+
+  &[data-mirror]:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--states-info-base);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+}
+
+@mixin editor-panel {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-xs);
-  padding: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--editor-header-compact-h-padding, 16px);
   border-block-end: 1px solid var(--border-light);
+  background-color: var(--background-lightest);
 }
 
-@mixin editor-toolbar-group {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding-inline-end: var(--spacing-xs);
-  border-inline-end: 1px solid var(--border-light);
+@mixin editor-panel-item {
+  box-sizing: border-box;
+  min-inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0 var(--spacing-xs);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-m-base, 0.5rem);
+  background-color: var(--static-light);
+  color: inherit;
+  font: inherit;
+  font-size: var(--desktop-body-xs-size);
+  cursor: pointer;
 
-  &:last-child {
-    padding-inline-end: 0;
-    border-inline-end: 0;
+  &[data-kind='color'] {
+    inline-size: 1.75rem;
+    padding: 0;
+    border-color: var(--border-sub-base);
+  }
+
+  &[data-kind='emoji'] {
+    font-size: 1.125rem;
+    line-height: 1;
+  }
+
+  &[aria-pressed='true'] {
+    outline: 2px solid var(--states-info-base);
+    outline-offset: 1px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--states-info-base);
+    outline-offset: 1px;
   }
 }
 
@@ -63,7 +259,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-xs);
-  padding: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--editor-header-compact-h-padding, 16px);
   border-block-end: 1px solid var(--border-light);
   background-color: var(--background-lightest);
 }
@@ -85,11 +281,34 @@
   }
 }
 
+@mixin editor-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--editor-body-gap, 4px);
+  padding: var(--editor-body-v-padding, 16px) var(--editor-body-h-padding, 16px);
+}
+
 @mixin editor-content {
   min-block-size: 8rem;
-  padding: var(--spacing-s, 0.5rem) var(--spacing-m, 0.75rem);
+  max-block-size: 16.25rem;
+  overflow-y: auto;
   font-size: var(--desktop-body-s-size);
   line-height: var(--desktop-body-s-line-height);
+  scrollbar-width: thin;
+  scrollbar-color: var(--secondary-sub-base) var(--background-lightest);
+
+  &::-webkit-scrollbar {
+    inline-size: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background-color: var(--secondary-sub-base);
+  }
+
+  .tk-editor[data-disabled] & {
+    pointer-events: none;
+  }
 
   .ProseMirror {
     min-block-size: inherit;
@@ -182,10 +401,18 @@
   }
 }
 
+@mixin editor-counter {
+  align-self: flex-end;
+  color: var(--text-sub-base);
+  font-size: var(--desktop-subheading-2xs-size, 0.6875rem);
+  line-height: var(--desktop-subheading-2xs-line-height, 1rem);
+  text-transform: uppercase;
+}
+
 @mixin editor-source {
   min-block-size: 8rem;
   box-sizing: border-box;
-  padding: var(--spacing-s, 0.5rem) var(--spacing-m, 0.75rem);
+  padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
@@ -211,8 +438,32 @@
     @include editor-toolbar;
   }
 
-  .tk-editor-toolbar-group {
-    @include editor-toolbar-group;
+  .tk-editor-typography {
+    @include editor-typography;
+  }
+
+  .tk-editor-select {
+    @include editor-select;
+  }
+
+  .tk-editor-operation {
+    @include editor-operation;
+  }
+
+  .tk-editor-group {
+    @include editor-group;
+  }
+
+  .tk-editor-segment {
+    @include editor-segment;
+  }
+
+  .tk-editor-panel {
+    @include editor-panel;
+  }
+
+  .tk-editor-panel-item {
+    @include editor-panel-item;
   }
 
   .tk-editor-url-bar {
@@ -223,8 +474,16 @@
     @include editor-url-input;
   }
 
+  .tk-editor-body {
+    @include editor-body;
+  }
+
   .tk-editor-content {
     @include editor-content;
+  }
+
+  .tk-editor-counter {
+    @include editor-counter;
   }
 
   .tk-editor-source {

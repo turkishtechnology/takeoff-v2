@@ -4,6 +4,8 @@ import { createRef } from 'react';
 import { axe } from 'vitest-axe';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { Field } from '../field';
+
 import { Editor } from './Editor';
 
 const content = (container: HTMLElement) => container.querySelector('.tk-editor-content .ProseMirror') as HTMLElement;
@@ -103,5 +105,73 @@ describe('Editor', () => {
     render(<Editor hideSource defaultValue="<p>a</p>" />);
     await screen.findByRole('toolbar');
     expect(screen.queryByRole('button', { name: 'HTML source' })).toBeNull();
+  });
+  it('shows a character counter with maxLength and stops at the limit', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Editor defaultValue="<p>abc</p>" maxLength={5} />);
+    const box = await screen.findByRole('textbox');
+    expect(container.querySelector('.tk-editor-counter')).toHaveTextContent('3/5');
+    await act(async () => {
+      box.focus();
+      document.getSelection()?.selectAllChildren(box);
+      document.getSelection()?.collapseToEnd();
+    });
+    await user.keyboard('defgh');
+    await waitFor(() => expect(content(container).textContent).toHaveLength(5));
+    expect(container.querySelector('.tk-editor-counter')).toHaveTextContent('5/5');
+  });
+
+  it('reads invalid, disabled and the label from a surrounding Field', async () => {
+    const { container } = render(
+      <Field invalid disabled>
+        <Field.Label>Notes</Field.Label>
+        <Editor defaultValue="<p>a</p>" />
+      </Field>,
+    );
+    const box = await screen.findByRole('textbox', { name: 'Notes' });
+    expect(box).toHaveAttribute('aria-invalid', 'true');
+    expect(box).toHaveAttribute('contenteditable', 'false');
+    expect(container.querySelector('.tk-editor')).toHaveAttribute('data-invalid');
+    expect(container.querySelector('.tk-editor')).toHaveAttribute('data-disabled');
+    expect(screen.getByRole('button', { name: 'Bold' })).toBeDisabled();
+  });
+
+  it('applies a text colour from the colour panel', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Editor defaultValue="<p>text</p>" colors={['#C8001E']} onValueChange={onValueChange} />);
+    const box = await screen.findByRole('textbox');
+    await act(async () => {
+      box.focus();
+      document.getSelection()?.selectAllChildren(box);
+    });
+    await user.click(screen.getByRole('button', { name: 'Text color' }));
+    await user.click(screen.getByRole('button', { name: '#C8001E' }));
+    await waitFor(() => expect(onValueChange).toHaveBeenCalled());
+    expect(onValueChange.mock.lastCall?.[0]).toMatch(/color: ?(#C8001E|rgb\(200, ?0, ?30\))/i);
+  });
+
+  it('inserts an emoji from the emoji panel', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Editor defaultValue="<p>hi</p>" emojis={['🎉']} onValueChange={onValueChange} />);
+    await screen.findByRole('textbox');
+    await user.click(screen.getByRole('button', { name: 'Emoji' }));
+    await user.click(screen.getByRole('button', { name: '🎉' }));
+    await waitFor(() => expect(onValueChange.mock.lastCall?.[0]).toContain('🎉'));
+  });
+
+  it('sets a font size from the size select', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Editor defaultValue="<p>text</p>" onValueChange={onValueChange} />);
+    const box = await screen.findByRole('textbox');
+    await act(async () => {
+      box.focus();
+      document.getSelection()?.selectAllChildren(box);
+    });
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Font size' }), '20');
+    await waitFor(() => expect(onValueChange).toHaveBeenCalled());
+    expect(onValueChange.mock.lastCall?.[0]).toContain('font-size: 20px');
   });
 });

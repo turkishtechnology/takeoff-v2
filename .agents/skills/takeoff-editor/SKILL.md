@@ -9,12 +9,14 @@ description:
 # Editor — @takeoff-ui/react-spar
 
 Rich text editor built on Tiptap. HTML in (`value`), HTML out (`onValueChange`).
-Toolbar: undo/redo, bold, italic, underline, strike, H1–H3, lists, code block,
-alignment, link, image URL, table, and an **HTML** source toggle.
+Toolbar (Figma text-editor-header): font family and size, text colour, bold,
+italic, underline, strike, lists, start/center/end/justify, emoji, image URL,
+link; extra groups for H1–H3, code block, table, undo/redo and an **HTML**
+source toggle. Put it inside `Field` for label, supporting text and error.
 
 **Install:** `Editor` is exported from `@takeoff-ui/react-spar/editor`, not the
 root. Tiptap is an optional peer:
-`npm install @tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/extensions @tiptap/extension-table @tiptap/extension-image @tiptap/extension-text-align`.
+`npm install @tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/extensions @tiptap/extension-table @tiptap/extension-image @tiptap/extension-text-align @tiptap/extension-text-style`.
 
 **When to use:** long-form formatted content. For plain text use `Input` with
 `as="textarea"`. Do not import `@tiptap/*` yourself; the Tiptap API is not part
@@ -32,18 +34,23 @@ const [html, setHtml] = useState('<p>Hello</p>');
 
 ## Key props
 
-| Prop            | Type                                  | Default  | Notes                                                                                 |
-| --------------- | ------------------------------------- | -------- | ------------------------------------------------------------------------------------- |
-| `value`         | `string`                              | —        | Controlled HTML.                                                                      |
-| `defaultValue`  | `string`                              | —        | Uncontrolled initial HTML.                                                            |
-| `onValueChange` | `(html: string) => void`              | —        | Normalised HTML; `''` when empty.                                                     |
-| `placeholder`   | `string`                              | `''`     | Shown while empty.                                                                    |
-| `readOnly`      | `boolean`                             | `false`  | Hides the toolbar, blocks editing.                                                    |
-| `hideSource`    | `boolean`                             | `false`  | Removes the HTML source button.                                                       |
-| `labels`        | `EditorLabels`                        | English  | Override every visible/accessible string (bold, toolbar, apply, …).                   |
-| `dir`           | `'ltr' \| 'rtl'`                      | provider | Text direction; alignment mirrors.                                                    |
-| `classNames`    | `Partial<Record<EditorSlot, string>>` | —        | Slots: root, toolbar, toolbarGroup, toolbarButton, urlBar, urlInput, content, source. |
-| `slotProps`     | `SlotPropsMap<EditorSlot>`            | —        | Per-slot HTML attributes and styles.                                                  |
+| Prop            | Type                                        | Default   | Notes                                                                                                                                    |
+| --------------- | ------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`         | `string`                                    | —         | Controlled HTML.                                                                                                                         |
+| `defaultValue`  | `string`                                    | —         | Uncontrolled initial HTML.                                                                                                               |
+| `onValueChange` | `(html: string) => void`                    | —         | Normalised HTML; `''` when empty.                                                                                                        |
+| `placeholder`   | `string`                                    | `''`      | Shown while empty.                                                                                                                       |
+| `readOnly`      | `boolean`                                   | `false`   | Hides the toolbar, blocks editing. Falls back to `Field`.                                                                                |
+| `disabled`      | `boolean`                                   | `false`   | Disables editor and toolbar. Falls back to `Field`.                                                                                      |
+| `invalid`       | `boolean`                                   | `false`   | Error border. Falls back to `Field`.                                                                                                     |
+| `maxLength`     | `number`                                    | —         | Character limit; shows the counter (`showCounter` overrides).                                                                            |
+| `headerType`    | `'basic' \| 'light' \| 'dark' \| 'primary'` | `'basic'` | Toolbar surface.                                                                                                                         |
+| `fontFamilies`  | `string[]`                                  | 5 fonts   | First entry is the default (unstyled). `fontSizes`, `defaultFontSize`, `colors`, `emojis` likewise.                                      |
+| `hideSource`    | `boolean`                                   | `false`   | Removes the HTML source button.                                                                                                          |
+| `labels`        | `EditorLabels`                              | English   | Override every visible/accessible string (bold, toolbar, apply, …).                                                                      |
+| `dir`           | `'ltr' \| 'rtl'`                            | provider  | Text direction; alignment mirrors.                                                                                                       |
+| `classNames`    | `Partial<Record<EditorSlot, string>>`       | —         | Slots: root, toolbar, typography, select, operation, group, segment, panel, panelItem, urlBar, urlInput, body, content, counter, source. |
+| `slotProps`     | `SlotPropsMap<EditorSlot>`                  | —         | Per-slot HTML attributes and styles.                                                                                                     |
 
 ## Gotchas
 

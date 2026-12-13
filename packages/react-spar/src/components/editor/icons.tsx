@@ -1,0 +1,173 @@
+// Takeoff icons ship none of the text-editing glyphs yet (format, list, align, insert, undo/redo).
+// These are local stand-ins drawn on the same 24px grid, rendered in `currentColor`. When the icon
+// package gains them, swap the imports here: nothing else in the editor depends on these files.
+import type { ReactNode } from 'react';
+
+const Svg = ({ children }: { children: ReactNode }) => (
+  <svg
+    viewBox="0 0 24 24"
+    width="24"
+    height="24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {children}
+  </svg>
+);
+
+const Lines = ({ rows }: { rows: [number, number, number][] }) => (
+  <>
+    {rows.map(([y, x1, x2]) => (
+      <path key={y} d={`M${x1} ${y}H${x2}`} />
+    ))}
+  </>
+);
+
+export const ChevronDownIcon = () => (
+  <svg
+    viewBox="0 0 20 20"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="m6 8 4 4 4-4" />
+  </svg>
+);
+export const TextColorIcon = () => (
+  <Svg>
+    <path d="m7.5 15 4.5-10 4.5 10M9 11.5h6" />
+    <path d="M5 20h14" strokeWidth="3" />
+  </Svg>
+);
+export const BoldIcon = () => (
+  <Svg>
+    <path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z" />
+  </Svg>
+);
+export const ItalicIcon = () => (
+  <Svg>
+    <path d="M10 5h7M7 19h7M14 5l-4 14" />
+  </Svg>
+);
+export const UnderlineIcon = () => (
+  <Svg>
+    <path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14" />
+  </Svg>
+);
+export const StrikeIcon = () => (
+  <Svg>
+    <path d="M4 12h16M16.5 7.5C16 6 14.5 5 12 5c-2.6 0-4.5 1.2-4.5 3.2 0 1.6 1.3 2.4 4.5 3.8M8 16.5c.5 1.5 2 2.5 4.2 2.5 2.7 0 4.3-1.2 4.3-3 0-.7-.2-1.2-.6-1.6" />
+  </Svg>
+);
+export const BulletListIcon = () => (
+  <Svg>
+    <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />
+  </Svg>
+);
+export const NumberedListIcon = () => (
+  <Svg>
+    <path d="M10 6h10M10 12h10M10 18h10M4 5l1.5-1v4M4 13.5c0-1 1.2-1.5 1.8-1 .6.5 0 1.3-.9 2L4 15.5h2.5M4 18.5h2l-1 1.2c.9 0 1.5.5 1.5 1.1s-.7 1.2-1.7 1" strokeWidth="1.5" />
+  </Svg>
+);
+export const AlignStartIcon = () => (
+  <Svg>
+    <Lines
+      rows={[
+        [6, 4, 20],
+        [10, 4, 14],
+        [14, 4, 20],
+        [18, 4, 14],
+      ]}
+    />
+  </Svg>
+);
+export const AlignCenterIcon = () => (
+  <Svg>
+    <Lines
+      rows={[
+        [6, 4, 20],
+        [10, 7, 17],
+        [14, 4, 20],
+        [18, 7, 17],
+      ]}
+    />
+  </Svg>
+);
+export const AlignEndIcon = () => (
+  <Svg>
+    <Lines
+      rows={[
+        [6, 4, 20],
+        [10, 10, 20],
+        [14, 4, 20],
+        [18, 10, 20],
+      ]}
+    />
+  </Svg>
+);
+export const AlignJustifyIcon = () => (
+  <Svg>
+    <Lines
+      rows={[
+        [6, 4, 20],
+        [10, 4, 20],
+        [14, 4, 20],
+        [18, 4, 20],
+      ]}
+    />
+  </Svg>
+);
+export const EmojiIcon = () => (
+  <Svg>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M8.5 14c.8 1.2 1.9 1.8 3.5 1.8s2.7-.6 3.5-1.8M9 9.5h.01M15 9.5h.01" />
+  </Svg>
+);
+export const ImageIcon = () => (
+  <Svg>
+    <rect x="4" y="5" width="16" height="14" rx="2" />
+    <path d="m5 17 4.5-5 3.5 4 2.5-2.5L19 17M9 9h.01" />
+  </Svg>
+);
+export const LinkIcon = () => (
+  <Svg>
+    <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+  </Svg>
+);
+export const UndoIcon = () => (
+  <Svg>
+    <path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" />
+  </Svg>
+);
+export const RedoIcon = () => (
+  <Svg>
+    <path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" />
+  </Svg>
+);
+export const TableIcon = () => (
+  <Svg>
+    <rect x="4" y="5" width="16" height="14" rx="2" />
+    <path d="M4 10h16M4 14.5h16M10 5v14" />
+  </Svg>
+);
+export const CodeBlockIcon = () => (
+  <Svg>
+    <path d="m9 8-4 4 4 4M15 8l4 4-4 4" />
+  </Svg>
+);
+export const SourceIcon = () => (
+  <Svg>
+    <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
+  </Svg>
+);
