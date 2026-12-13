@@ -111,7 +111,8 @@
     appearance: none;
     inline-size: 100%;
     box-sizing: border-box;
-    padding: 6px 28px 6px 8px;
+    padding-block: 6px;
+    padding-inline: 8px 28px;
     border: 0;
     border-radius: inherit;
     background: transparent;
@@ -136,11 +137,6 @@
     position: absolute;
     inset-inline-end: 6px;
     pointer-events: none;
-  }
-
-  [dir='rtl'] & select,
-  &:dir(rtl) select {
-    padding: 6px 8px 6px 28px;
   }
 }
 

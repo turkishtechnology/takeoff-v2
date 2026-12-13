@@ -174,4 +174,110 @@ describe('Editor', () => {
     await waitFor(() => expect(onValueChange).toHaveBeenCalled());
     expect(onValueChange.mock.lastCall?.[0]).toContain('font-size: 20px');
   });
+
+  it('does not call onValueChange on mount', async () => {
+    const onValueChange = vi.fn();
+    render(<Editor defaultValue="<p>a</p>" onValueChange={onValueChange} />);
+    await screen.findByRole('textbox');
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it('link panel is not a form: Enter applies without submitting an outer form', async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const onValueChange = vi.fn();
+    const { container } = render(
+      <form onSubmit={onSubmit}>
+        <Editor defaultValue="<p>hello</p>" onValueChange={onValueChange} />
+      </form>,
+    );
+    const box = await screen.findByRole('textbox');
+    await act(async () => {
+      box.focus();
+      document.getSelection()?.selectAllChildren(box);
+    });
+    await user.click(screen.getByRole('button', { name: 'Link' }));
+    expect(container.querySelectorAll('form')).toHaveLength(1);
+    await user.type(screen.getByLabelText('URL'), 'https://example.com{Enter}');
+    await waitFor(() => expect(onValueChange.mock.lastCall?.[0]).toContain('href="https://example.com"'));
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(error.mock.calls.flat().join(' ')).not.toContain('validateDOMNesting');
+    error.mockRestore();
+  });
+
+  it('Escape closes the URL panel', async () => {
+    const user = userEvent.setup();
+    render(<Editor defaultValue="<p>hello</p>" />);
+    await screen.findByRole('textbox');
+    await user.click(screen.getByRole('button', { name: 'Link' }));
+    await user.keyboard('{Escape}');
+    expect(screen.queryByLabelText('URL')).toBeNull();
+  });
+
+  it('inserts an image from the image panel', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Editor defaultValue="<p>hello</p>" onValueChange={onValueChange} />);
+    await screen.findByRole('textbox');
+    await user.click(screen.getByRole('button', { name: 'Image' }));
+    await user.type(screen.getByLabelText('URL'), 'https://example.com/a.png{Enter}');
+    await waitFor(() => expect(onValueChange.mock.lastCall?.[0]).toContain('<img'));
+  });
+
+  it('shows over-limit external value instead of dropping it', async () => {
+    const { container, rerender } = render(<Editor value="<p>abc</p>" maxLength={5} />);
+    await screen.findByRole('textbox');
+    rerender(<Editor value="<p>abcdefghij</p>" maxLength={5} />);
+    await waitFor(() => expect(content(container).textContent).toBe('abcdefghij'));
+    expect(container.querySelector('.tk-editor-counter')?.textContent).toBe('10/5');
+  });
+
+  it('applies maxLength and placeholder that change after mount', async () => {
+    const user = userEvent.setup();
+    const { container, rerender } = render(<Editor defaultValue="" placeholder="Old" />);
+    await screen.findByRole('textbox');
+    rerender(<Editor defaultValue="" placeholder="Yeni" maxLength={3} showCounter />);
+    await waitFor(() => expect(content(container).querySelector('[data-placeholder]')?.getAttribute('data-placeholder')).toBe('Yeni'));
+    await act(async () => {
+      content(container).focus();
+    });
+    await user.keyboard('abcdef');
+    await waitFor(() => expect(container.querySelector('.tk-editor-counter')?.textContent).toMatch(/^[0-3]\/3$/));
+  });
+
+  it('keeps reporting changes while in source mode', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Editor defaultValue="<p>a</p>" onValueChange={onValueChange} />);
+    await screen.findByRole('textbox');
+    await user.click(screen.getByRole('button', { name: 'HTML source' }));
+    const area = screen.getByLabelText('HTML source code');
+    await user.clear(area);
+    await user.type(area, '<p>b<script>x</script></p>');
+    await waitFor(() => expect(onValueChange.mock.lastCall?.[0]).toContain('b'));
+    expect(onValueChange.mock.lastCall?.[0]).not.toContain('script');
+  });
+
+  it('leaves source mode when it becomes read-only', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Editor defaultValue="<p>a</p>" />);
+    await screen.findByRole('textbox');
+    await user.click(screen.getByRole('button', { name: 'HTML source' }));
+    rerender(<Editor defaultValue="<p>a</p>" readOnly />);
+    await waitFor(() => expect(screen.queryByLabelText('HTML source code')).toBeNull());
+  });
+
+  it('keeps text-align left/right from incoming HTML', async () => {
+    const onValueChange = vi.fn();
+    const { container } = render(<Editor defaultValue='<p style="text-align: right">a</p>' onValueChange={onValueChange} />);
+    await screen.findByRole('textbox');
+    expect(content(container).innerHTML).toContain('text-align: right');
+  });
+
+  it('marks list icons to mirror in RTL', async () => {
+    render(<Editor defaultValue="<p>a</p>" dir="rtl" />);
+    await screen.findByRole('textbox');
+    expect(screen.getByRole('button', { name: 'Bulleted list' }).hasAttribute('data-mirror')).toBe(true);
+  });
 });

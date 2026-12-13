@@ -1,6 +1,6 @@
 import { useOptionalFieldContext } from '@turkish-technology/spar';
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 
 import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
@@ -9,7 +9,7 @@ import { Button } from '../button';
 
 import { EditorBase } from './base';
 import { DEFAULT_COLORS, DEFAULT_EMOJIS, DEFAULT_FONT_FAMILIES, DEFAULT_FONT_SIZE, DEFAULT_FONT_SIZES, DEFAULT_HEADER_TYPE, DEFAULT_LABELS, DEFAULT_PLACEHOLDER } from './defaults';
-import { createExtensions } from './extensions';
+import { createExtensions, type LengthLimit } from './extensions';
 import {
   AlignCenterIcon,
   AlignEndIcon,
@@ -45,6 +45,19 @@ const unquote = (value: unknown) =>
         .replace(/^["']|["']$/g, '')
     : undefined;
 
+type TiptapEditor = NonNullable<ReturnType<typeof useEditor>>;
+
+/**
+ * Apply HTML from outside the typing path (`value`, the source view). `maxLength` only guards
+ * typing and pasting, so over-limit content is shown (counter `10/5`) and can be trimmed, never
+ * silently dropped.
+ */
+const setContentUnlimited = (editor: TiptapEditor, limit: LengthLimit, html: string, emitUpdate: boolean) => {
+  limit.lifted = true;
+  editor.commands.setContent(html, { emitUpdate });
+  limit.lifted = false;
+};
+
 /**
  * Editor — a rich text editor with a toolbar and an HTML source view, built on
  * Tiptap (ProseMirror).
@@ -60,16 +73,17 @@ const unquote = (value: unknown) =>
  * <Editor value={html} onValueChange={setHtml} />
  * ```
  */
-export const Editor = (props: EditorProps) => {
+const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) => {
   const theme = useComponentTheme('Editor');
   const slotAttrsOf = useSlots(EditorBase, theme, props);
   const providerDir = useProviderDirection();
   const field = useOptionalFieldContext();
 
   const {
+    htmlRef: currentHtml,
     ref,
     value,
-    defaultValue,
+    defaultValue: _defaultValue,
     onValueChange,
     placeholder = DEFAULT_PLACEHOLDER,
     readOnly: readOnlyProp,
@@ -107,10 +121,16 @@ export const Editor = (props: EditorProps) => {
 
   const text = { ...DEFAULT_LABELS, ...labels };
   const effectiveDir = dir ?? providerDir;
-  const extensions = useMemo(() => createExtensions(placeholder, maxLength), [placeholder, maxLength]);
+  // `maxLength` lives in a mutable holder read by the limit plugin. The placeholder decoration is
+  // cached by Tiptap, so a new `placeholder` rebuilds the editor from the current HTML instead.
+  const limit = useRef<LengthLimit>({ max: maxLength, lifted: false }).current;
+  limit.max = maxLength;
+  const extensions = useMemo(() => createExtensions(placeholder, limit), [placeholder, limit]);
 
   // Last HTML this editor reported, so a controlled `value` echo is not re-applied.
   const lastEmitted = useRef<string | undefined>(undefined);
+  const quiet = useRef(false);
+  // Latest HTML, used as the initial content when the editor is rebuilt.
   const onValueChangeRef = useRef(onValueChange);
   onValueChangeRef.current = onValueChange;
 
@@ -131,33 +151,49 @@ export const Editor = (props: EditorProps) => {
     'dir': effectiveDir ?? 'auto',
   };
 
-  const editor = useEditor({
-    extensions,
-    content: value ?? defaultValue ?? '',
-    editable: !readOnly && !disabled,
-    // Server render shows nothing for the editing area; the editor mounts on the client.
-    immediatelyRender: false,
-    editorProps: { attributes: contentAttributes },
-    onUpdate: ({ editor: instance }) => {
-      const html = instance.isEmpty ? '' : instance.getHTML();
-      lastEmitted.current = html;
-      onValueChangeRef.current?.(html);
+  const editor = useEditor(
+    {
+      extensions,
+      content: currentHtml.current,
+      editable: !readOnly && !disabled,
+      // Server render shows nothing for the editing area; the editor mounts on the client.
+      immediatelyRender: false,
+      editorProps: { attributes: contentAttributes },
+      onUpdate: ({ editor: instance }) => {
+        if (quiet.current) return;
+        const html = instance.isEmpty ? '' : instance.getHTML();
+        lastEmitted.current = html;
+        currentHtml.current = html;
+        onValueChangeRef.current?.(html);
+      },
     },
-  });
+    [extensions],
+  );
 
   const attributesKey = JSON.stringify(contentAttributes);
   useEffect(() => {
     editor?.setOptions({ editorProps: { attributes: JSON.parse(attributesKey) as Record<string, string> } });
   }, [editor, attributesKey]);
 
+  // setEditable emits `update` (which also wakes the toolbar state). It is not a user edit, so
+  // it must not reach `onValueChange`, or a form turns dirty on mount.
   useEffect(() => {
-    editor?.setEditable(!readOnly && !disabled);
+    if (!editor) return;
+    quiet.current = true;
+    editor.setEditable(!readOnly && !disabled);
+    quiet.current = false;
   }, [editor, readOnly, disabled]);
+
+  // Read-only has no toolbar, so it cannot stay in source mode (the textarea would stay writable).
+  useEffect(() => {
+    if (readOnly) setIsSource(false);
+  }, [readOnly]);
 
   // Controlled value: apply external changes only.
   useEffect(() => {
     if (!editor || value === undefined || value === lastEmitted.current) return;
-    if (value !== (editor.isEmpty ? '' : editor.getHTML())) editor.commands.setContent(value, { emitUpdate: false });
+    currentHtml.current = value;
+    if (value !== (editor.isEmpty ? '' : editor.getHTML())) setContentUnlimited(editor, limit, value, false);
   }, [editor, value]);
 
   const state = useEditorState({
@@ -223,8 +259,7 @@ export const Editor = (props: EditorProps) => {
     setPanel(current => (current === next ? null : next));
   };
 
-  const submitUrl = (event: FormEvent) => {
-    event.preventDefault();
+  const submitUrl = () => {
     if (!editor || (panel !== 'link' && panel !== 'image')) return;
     const href = url.trim();
     if (panel === 'link') {
@@ -244,7 +279,6 @@ export const Editor = (props: EditorProps) => {
       return;
     }
     // Back to visual: parse the HTML through the schema (normalises and drops unsupported markup).
-    editor.commands.setContent(source, { emitUpdate: true });
     setIsSource(false);
   };
 
@@ -304,8 +338,8 @@ export const Editor = (props: EditorProps) => {
             segment('strike', text.strike, <StrikeIcon />, () => editor.chain().focus().toggleStrike().run(), state.strike),
           ])}
           {group('lists', [
-            segment('bullet', text.bulletList, <BulletListIcon />, () => editor.chain().focus().toggleBulletList().run(), state.bullet),
-            segment('ordered', text.orderedList, <NumberedListIcon />, () => editor.chain().focus().toggleOrderedList().run(), state.ordered),
+            segment('bullet', text.bulletList, <BulletListIcon />, () => editor.chain().focus().toggleBulletList().run(), state.bullet, false, true),
+            segment('ordered', text.orderedList, <NumberedListIcon />, () => editor.chain().focus().toggleOrderedList().run(), state.ordered, false, true),
           ])}
           {group('align', [
             segment(
@@ -361,9 +395,33 @@ export const Editor = (props: EditorProps) => {
     if (!editor || isSource || !panel || readOnly) return null;
     if (panel === 'link' || panel === 'image') {
       return (
-        <form onSubmit={submitUrl} {...slotAttrsOf('urlBar')}>
-          <input type="url" autoFocus value={url} onChange={event => setUrl(event.target.value)} aria-label={text.urlInput} placeholder="https://" {...slotAttrsOf('urlInput')} />
-          <Button type="submit" size="small">
+        // A <div>, not a <form>: the editor may sit inside the app's own form, and forms cannot nest.
+        <div
+          {...slotAttrsOf('urlBar')}
+          onKeyDown={event => {
+            if (event.key === 'Escape') {
+              event.stopPropagation();
+              setPanel(null);
+              editor.commands.focus();
+            }
+          }}
+        >
+          <input
+            type="url"
+            autoFocus
+            value={url}
+            onChange={event => setUrl(event.target.value)}
+            onKeyDown={event => {
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                submitUrl();
+              }
+            }}
+            aria-label={text.urlInput}
+            placeholder="https://"
+            {...slotAttrsOf('urlInput')}
+          />
+          <Button type="button" size="small" onClick={submitUrl}>
             {text.apply}
           </Button>
           {panel === 'link' && state?.link ? (
@@ -384,7 +442,7 @@ export const Editor = (props: EditorProps) => {
           <Button type="button" size="small" appearance="text" variant="neutral" onClick={() => setPanel(null)}>
             {text.cancel}
           </Button>
-        </form>
+        </div>
       );
     }
     if (panel === 'color') {
@@ -450,11 +508,17 @@ export const Editor = (props: EditorProps) => {
         {isSource ? (
           <textarea
             value={source}
-            onChange={event => setSource(event.target.value)}
+            onChange={event => {
+              setSource(event.target.value);
+              // Keep the document (and `onValueChange`) in step while typing, through the schema,
+              // so a form submitted from source mode never loses the edit.
+              if (editor) setContentUnlimited(editor, limit, event.target.value, true);
+            }}
             aria-label={text.sourceInput}
             spellCheck={false}
             dir="ltr"
             disabled={disabled}
+            readOnly={readOnly}
             {...slotAttrsOf('source')}
           />
         ) : (
@@ -469,6 +533,15 @@ export const Editor = (props: EditorProps) => {
       </div>
     </div>
   );
+};
+
+/**
+ * The placeholder decoration is cached inside Tiptap, so a new `placeholder` rebuilds the editing
+ * surface (keyed) from the latest HTML held in `htmlRef`.
+ */
+export const Editor = (props: EditorProps) => {
+  const htmlRef = useRef<string>(props.value ?? props.defaultValue ?? '');
+  return <EditorImpl key={props.placeholder ?? DEFAULT_PLACEHOLDER} {...props} htmlRef={htmlRef} />;
 };
 
 Editor.displayName = 'Editor';

@@ -69,11 +69,20 @@ text-editing glyphs.
 ## HTML source mode
 
 The **HTML** toolbar button switches to a plain textarea with the document's
-HTML. Switching back parses the text through the editor's schema, so unsupported
-tags and attributes (scripts, inline event handlers, unknown elements) are
-removed. The HTML returned by `onValueChange` is therefore normalised and safe
-to store, but not byte-identical to what was typed. Hide the button with
-`hideSource`.
+HTML. The text is parsed through the editor's schema as you type, so
+`onValueChange` keeps firing in source mode and a form submitted from there does
+not lose the edit. Unsupported tags and attributes (scripts, inline event
+handlers, unknown elements) are removed, so the HTML is normalised, but not
+byte-identical to what was typed. Hide the button with `hideSource`.
+
+:::warning Sanitise on the server too The schema filter protects the editor, not
+the place you render the stored HTML later. Sanitise the HTML on the server (or
+with a sanitiser such as DOMPurify) before you print it anywhere outside this
+editor, because anyone can send arbitrary HTML to your API. :::
+
+`maxLength` limits typing and pasting. HTML that arrives through `value` or the
+source view is never dropped: if it is longer than the limit the counter shows
+`10/5` and the text can be trimmed.
 
 ## Text direction
 
