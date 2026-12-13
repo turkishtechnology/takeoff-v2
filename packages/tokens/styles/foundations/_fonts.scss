@@ -14,25 +14,27 @@ $tk-font-family-base:
   'Segoe UI',
   sans-serif !default;
 
-@font-face {
-  font-family: 'tk-text';
-  src:
-    url('../../assets/fonts/tk-font/tk-text/tk-text.woff2') format('woff2'),
-    url('../../assets/fonts/tk-font/tk-text/tk-text.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+// Each file is declared under its CSS name (`tk-text`) and under the family name
+// the Figma-synced tokens use (`TK Text` / `TK DISPLAY`, see
+// tokens/primitives/*/typography/family.json). `--family-*` in variables.css
+// carries the Figma names, and this file's own `:root` block only wins when it
+// loads after variables.css: with the aliases, the font applies in either order.
+@mixin tk-font-face($family, $name) {
+  @font-face {
+    font-family: $family;
+    src:
+      url('../../assets/fonts/tk-font/#{$name}/#{$name}.woff2') format('woff2'),
+      url('../../assets/fonts/tk-font/#{$name}/#{$name}.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
 }
 
-@font-face {
-  font-family: 'tk-display';
-  src:
-    url('../../assets/fonts/tk-font/tk-display/tk-display.woff2') format('woff2'),
-    url('../../assets/fonts/tk-font/tk-display/tk-display.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+@include tk-font-face('tk-text', 'tk-text');
+@include tk-font-face('tk-display', 'tk-display');
+@include tk-font-face('TK Text', 'tk-text');
+@include tk-font-face('TK DISPLAY', 'tk-display');
 
 .tk-text,
 .tk-font {

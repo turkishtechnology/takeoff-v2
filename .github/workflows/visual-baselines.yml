@@ -1,0 +1,53 @@
+name: Update visual baselines
+
+# Screenshot baselines must be rendered on the same OS and browser build that CI
+# compares them with, so they are never made on a laptop: run this workflow on
+# the branch (Actions → Update visual baselines → Run workflow → pick the branch)
+# after an intended visual change. It rewrites the baselines, commits them to the
+# branch and starts CI on the new head. Review the changed PNGs in the PR diff.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: visual-baselines-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update baselines
+    runs-on: ubuntu-latest
+    # Never on the long-lived branches: baselines change through reviewed PRs.
+    if: github.ref_name != 'develop' && github.ref_name != 'main'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup
+
+      - name: Build spar and tokens
+        run: pnpm turbo build --filter=@turkish-technology/spar --filter=@takeoff-design/tokens
+
+      - name: Install Chromium
+        run: pnpm --filter @takeoff-ui/react-spar exec playwright install --with-deps chromium
+
+      - name: Rewrite baselines
+        run: pnpm --filter @takeoff-ui/react-spar test:visual:update
+
+      - name: Commit changed baselines and start CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add packages/react-spar/src/visual/__baselines__
+          if git diff --cached --quiet; then
+            echo "Baselines already match: nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "test(react-spar): update visual baselines"
+          git push
+          gh workflow run ci.yml --ref "$GITHUB_REF_NAME"

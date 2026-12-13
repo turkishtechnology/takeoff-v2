@@ -18,7 +18,7 @@ export default defineConfig({
     setupFiles: ['./src/test-setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
     // Real-browser tests run through vitest.browser.config.ts (`pnpm test:browser`).
-    exclude: ['**/node_modules/**', 'src/**/*.browser.test.{ts,tsx}'],
+    exclude: ['**/node_modules/**', 'src/**/*.browser.test.{ts,tsx}', 'src/**/*.visual.test.{ts,tsx}'],
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],

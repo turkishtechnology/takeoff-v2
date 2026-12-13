@@ -133,6 +133,16 @@ describe('build-tokens.mjs integration', () => {
     expect(readDist('css/components/button.css')).toContain('@keyframes tk-button-spin');
   });
 
+  it('declares an @font-face for every font family the tokens reference', () => {
+    const fonts = readDist('css/fonts.css').toLowerCase();
+    const faces = new Set([...fonts.matchAll(/font-family:\s*["']([^"']+)["']\s*;\s*src/g)].map(m => m[1]));
+    for (const file of ['css/default/variables.css', 'css/default/theme.css']) {
+      const families = [...readDist(file).matchAll(/--family-(?:title|subheading|label|body):\s*'([^']+)'/g)].map(m => m[1].toLowerCase());
+      expect(families.length, `${file} sets font families`).toBeGreaterThan(0);
+      for (const family of families) expect(faces, `${family} in ${file}`).toContain(family);
+    }
+  });
+
   it('copies font assets to package dist outputs', () => {
     const fontPaths = [
       ['css/fonts.css'],

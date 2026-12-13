@@ -10,6 +10,10 @@ on:
   # report on that temporary branch (gh-readonly-queue/...). Without this
   # trigger the queued PR waits for a check that never runs.
   merge_group:
+  # Started by `visual-baselines.yml` after it commits new screenshot baselines:
+  # a push made with the workflow token triggers no `pull_request` run, so the
+  # PR would keep a stale result. The run's checks attach to the branch head.
+  workflow_dispatch:
 
 # Least privilege: the default token is read-only. A job that must write
 # (the `size` job comments on PRs) opens its own permissions.
@@ -243,6 +247,54 @@ jobs:
           path: packages/react-spar/src/**/__screenshots__/
           if-no-files-found: ignore
 
+  # Visual regression: every `*.visual.test.tsx` renders components with the real
+  # token CSS (light, dark, RTL) and compares screenshots with the committed
+  # baselines. Baselines are Linux-only and come from the `Update visual
+  # baselines` workflow; see packages/react-spar/docs/visual-regression.md.
+  visual:
+    name: Visual regression
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup
+        with:
+          turbo-cache-key: visual
+
+      # The stories read spar's dist and the tokens' compiled CSS and fonts.
+      - name: Build spar and tokens
+        run: pnpm turbo build --filter=@turkish-technology/spar --filter=@takeoff-design/tokens
+
+      - name: Resolve Playwright version
+        id: pw
+        run: echo "version=$(pnpm --filter @takeoff-ui/react-spar exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+
+      - name: Install Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: pnpm --filter @takeoff-ui/react-spar exec playwright install --with-deps chromium
+
+      - name: Install Chromium system libraries
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: pnpm --filter @takeoff-ui/react-spar exec playwright install-deps chromium
+
+      - name: Visual regression tests
+        run: pnpm --filter @takeoff-ui/react-spar test:visual
+
+      # expected / actual / diff images of every failed comparison.
+      - name: Upload visual diffs
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: visual-diffs
+          path: packages/react-spar/.vitest-attachments/
+          if-no-files-found: ignore
+
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -384,7 +436,7 @@ jobs:
   # which a required check would treat as passing.
   ci:
     name: ci
-    needs: [lint, links, typecheck, test, browser, build, next-smoke, size]
+    needs: [lint, links, typecheck, test, browser, visual, build, next-smoke, size]
     if: always()
     runs-on: ubuntu-latest
     steps:
