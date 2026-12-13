@@ -105,9 +105,9 @@
       "source": "The following v1 components have no shipped v2 target:",
       "translation": "Les composants v1 suivants n'ont pas encore d'équivalent v2 disponible :"
     },
-    "717ae5c12037": {
-      "source": "`TkChart`, `TkEditor`, `TkGanttChart` and `TkOrgChart`.",
-      "translation": "`TkChart`, `TkEditor`, `TkGanttChart` et `TkOrgChart`."
+    "5415ab834299": {
+      "source": "`TkChart`, `TkGanttChart` and `TkOrgChart`.",
+      "translation": "`TkChart`, `TkGanttChart` et `TkOrgChart`."
     },
     "f8412a398647": {
       "source": "For each usage, choose one of these explicitly:",

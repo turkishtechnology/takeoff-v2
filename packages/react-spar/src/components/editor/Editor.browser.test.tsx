@@ -1,0 +1,97 @@
+import { page, userEvent } from 'vitest/browser';
+import { render } from 'vitest-browser-react';
+import { describe, expect, it, vi } from 'vitest';
+
+import { TakeoffSparProvider } from '../../provider';
+
+import { Editor } from './index';
+
+const body = () => document.querySelector('.tk-editor-content .ProseMirror') as HTMLElement;
+
+describe('Editor (real browser)', () => {
+  it('applies a link with Enter without submitting the surrounding form', async () => {
+    const onSubmit = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
+    const onValueChange = vi.fn();
+    await render(
+      <TakeoffSparProvider>
+        <form onSubmit={onSubmit}>
+          <Editor defaultValue="<p>hello</p>" onValueChange={onValueChange} />
+        </form>
+      </TakeoffSparProvider>,
+    );
+    await expect.element(page.getByRole('textbox')).toBeVisible();
+    const editable = body();
+    editable.focus();
+    await userEvent.keyboard('{Control>}a{/Control}');
+    await page.getByRole('button', { name: 'Link' }).click();
+    await userEvent.keyboard('https://example.com{Enter}');
+    await expect.poll(() => onValueChange.mock.lastCall?.[0] ?? '').toContain('href="https://example.com"');
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('is one tab stop; arrows, Home and End move inside the toolbar', async () => {
+    await render(
+      <TakeoffSparProvider>
+        <button type="button">before</button>
+        <Editor defaultValue="<p>hello</p>" />
+        <button type="button">after</button>
+      </TakeoffSparProvider>,
+    );
+    await expect.element(page.getByRole('toolbar')).toBeVisible();
+    await page.getByRole('button', { name: 'before' }).click();
+    await userEvent.tab();
+    const toolbar = page.getByRole('toolbar').element();
+    expect(toolbar.contains(document.activeElement)).toBe(true);
+    await userEvent.keyboard('{End}');
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('HTML source');
+    await userEvent.keyboard('{Home}');
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Font family');
+    await userEvent.tab();
+    expect(toolbar.contains(document.activeElement)).toBe(false);
+  });
+
+  it('flips the arrow keys in RTL', async () => {
+    await render(
+      <TakeoffSparProvider>
+        <Editor dir="rtl" defaultValue="<p>hello</p>" />
+      </TakeoffSparProvider>,
+    );
+    await expect.element(page.getByRole('toolbar')).toBeVisible();
+    (page.getByRole('toolbar').element().querySelector('select') as HTMLElement).focus();
+    await userEvent.keyboard('{ArrowLeft}');
+    // In RTL the next control is on the left, so ArrowLeft advances to the font size select.
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Font size');
+  });
+
+  it('closes a panel with Escape and puts focus back on its button', async () => {
+    await render(
+      <TakeoffSparProvider>
+        <Editor defaultValue="<p>hello</p>" />
+      </TakeoffSparProvider>,
+    );
+    await page.getByRole('button', { name: 'Emoji' }).click();
+    await userEvent.keyboard('{Tab}');
+    await userEvent.keyboard('{Escape}');
+    expect(document.querySelector('[data-slot="panel"]')).toBeNull();
+    expect(document.activeElement).toBe(page.getByRole('button', { name: 'Emoji' }).element());
+  });
+
+  it('trims pasted text to maxLength and keeps over-limit external content', async () => {
+    const { rerender } = await render(
+      <TakeoffSparProvider>
+        <Editor value="" maxLength={5} />
+      </TakeoffSparProvider>,
+    );
+    await expect.element(page.getByRole('textbox')).toBeVisible();
+    body().focus();
+    await userEvent.keyboard('abcdefgh');
+    await expect.poll(() => body().textContent).toBe('abcde');
+    await rerender(
+      <TakeoffSparProvider>
+        <Editor value="<p>abcdefghij</p>" maxLength={5} />
+      </TakeoffSparProvider>,
+    );
+    await expect.poll(() => body().textContent).toBe('abcdefghij');
+    expect(document.querySelector('.tk-editor-counter')?.textContent).toBe('10/5');
+  });
+});

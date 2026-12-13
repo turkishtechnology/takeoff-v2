@@ -36,11 +36,25 @@ dependency. Reasons and the threshold for future heavy components are in
 | `onValueChange(html)`                                              | prop | Public          | Spar naming (`onValueChange`). Empty document reports `''`.                                                                                                                                                                                                                                                          |
 | `placeholder`, `readOnly`, `disabled`, `invalid`, `hideSource`     | prop | Public          | `readOnly` hides the toolbar; `hideSource` removes the HTML source button. `disabled`, `invalid` and `readOnly` fall back to the surrounding `Field` (`useOptionalFieldContext`), which also supplies the label, description and error ids.                                                                          |
 | `maxLength`, `showCounter`                                         | prop | Public          | Character limit (CharacterCount) and the counter; the counter defaults to on when `maxLength` is set. The limit guards typing and pasting only: content that arrives from `value` or the source view is never dropped (it shows as `10/5` and can be trimmed). `placeholder` and `maxLength` may change after mount. |
+| `name`                                                             | prop | Public          | Hidden input carrying the current HTML; disabled with the editor. Form reset is not handled.                                                                                                                                                                                                                         |
+| `isImageSourceAllowed`                                             | prop | Public          | Predicate for image sources (panel, `value`, source view, paste). Default allows all, so existing content is unchanged.                                                                                                                                                                                              |
 | `headerType`                                                       | prop | Public          | Toolbar surface from the Figma text-editor-header: basic, light, dark, primary.                                                                                                                                                                                                                                      |
 | `fontFamilies`, `fontSizes`, `defaultFontSize`, `colors`, `emojis` | prop | Public          | Toolbar choices. The first family and `defaultFontSize` leave the text unstyled.                                                                                                                                                                                                                                     |
 | `labels`                                                           | prop | Public          | Every visible and accessible string, English defaults in `defaults.ts`.                                                                                                                                                                                                                                              |
 | `classNames`, `slotProps`, `ref`                                   | prop | Public          | Standard slot model. Slots: root, toolbar, typography, select, operation, group, segment, panel, panelItem, urlBar, urlInput, body, content, counter, source.                                                                                                                                                        |
 | Tiptap `Editor`, extensions, commands                              | -    | **Not exposed** | A Tiptap major upgrade must not be a react-spar breaking change. Extension points can be added later, additively.                                                                                                                                                                                                    |
+
+## Accessibility and links
+
+- The toolbar is a roving-tabindex composite: one tab stop, arrows (flipped in
+  RTL), Home and End.
+- Panels close on Escape and return focus to the button that opened them;
+  swatches are named (`labels.colorNames`, hex as fallback); images take a
+  description (`labels.imageAlt`).
+- Incoming and added links get `rel="noopener noreferrer"`; `target` is kept
+  only as `_blank` (`prepareHtml` in `sanitize.ts`, applied to initial content,
+  `value`, the source view and paste).
+- Inside a table the toolbar offers row, column and table tools.
 
 ## HTML source mode
 

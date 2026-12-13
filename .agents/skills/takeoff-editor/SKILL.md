@@ -34,23 +34,25 @@ const [html, setHtml] = useState('<p>Hello</p>');
 
 ## Key props
 
-| Prop            | Type                                        | Default   | Notes                                                                                                                                    |
-| --------------- | ------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `value`         | `string`                                    | —         | Controlled HTML.                                                                                                                         |
-| `defaultValue`  | `string`                                    | —         | Uncontrolled initial HTML.                                                                                                               |
-| `onValueChange` | `(html: string) => void`                    | —         | Normalised HTML; `''` when empty.                                                                                                        |
-| `placeholder`   | `string`                                    | `''`      | Shown while empty.                                                                                                                       |
-| `readOnly`      | `boolean`                                   | `false`   | Hides the toolbar, blocks editing. Falls back to `Field`.                                                                                |
-| `disabled`      | `boolean`                                   | `false`   | Disables editor and toolbar. Falls back to `Field`.                                                                                      |
-| `invalid`       | `boolean`                                   | `false`   | Error border. Falls back to `Field`.                                                                                                     |
-| `maxLength`     | `number`                                    | —         | Character limit; shows the counter (`showCounter` overrides).                                                                            |
-| `headerType`    | `'basic' \| 'light' \| 'dark' \| 'primary'` | `'basic'` | Toolbar surface.                                                                                                                         |
-| `fontFamilies`  | `string[]`                                  | 5 fonts   | First entry is the default (unstyled). `fontSizes`, `defaultFontSize`, `colors`, `emojis` likewise.                                      |
-| `hideSource`    | `boolean`                                   | `false`   | Removes the HTML source button.                                                                                                          |
-| `labels`        | `EditorLabels`                              | English   | Override every visible/accessible string (bold, toolbar, apply, …).                                                                      |
-| `dir`           | `'ltr' \| 'rtl'`                            | provider  | Text direction; alignment mirrors.                                                                                                       |
-| `classNames`    | `Partial<Record<EditorSlot, string>>`       | —         | Slots: root, toolbar, typography, select, operation, group, segment, panel, panelItem, urlBar, urlInput, body, content, counter, source. |
-| `slotProps`     | `SlotPropsMap<EditorSlot>`                  | —         | Per-slot HTML attributes and styles.                                                                                                     |
+| Prop                   | Type                                        | Default   | Notes                                                                                                                                    |
+| ---------------------- | ------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`                | `string`                                    | —         | Controlled HTML.                                                                                                                         |
+| `defaultValue`         | `string`                                    | —         | Uncontrolled initial HTML.                                                                                                               |
+| `onValueChange`        | `(html: string) => void`                    | —         | Normalised HTML; `''` when empty.                                                                                                        |
+| `placeholder`          | `string`                                    | `''`      | Shown while empty.                                                                                                                       |
+| `readOnly`             | `boolean`                                   | `false`   | Hides the toolbar, blocks editing. Falls back to `Field`.                                                                                |
+| `disabled`             | `boolean`                                   | `false`   | Disables editor and toolbar. Falls back to `Field`.                                                                                      |
+| `invalid`              | `boolean`                                   | `false`   | Error border. Falls back to `Field`.                                                                                                     |
+| `maxLength`            | `number`                                    | —         | Character limit; shows the counter (`showCounter` overrides).                                                                            |
+| `name`                 | `string`                                    | —         | Renders a hidden input with the HTML, so the editor posts with a native form.                                                            |
+| `isImageSourceAllowed` | `(src: string) => boolean`                  | allow all | Refuses image sources in the image panel, `value`, the source view and pasted HTML.                                                      |
+| `headerType`           | `'basic' \| 'light' \| 'dark' \| 'primary'` | `'basic'` | Toolbar surface.                                                                                                                         |
+| `fontFamilies`         | `string[]`                                  | 5 fonts   | First entry is the default (unstyled). `fontSizes`, `defaultFontSize`, `colors`, `emojis` likewise.                                      |
+| `hideSource`           | `boolean`                                   | `false`   | Removes the HTML source button.                                                                                                          |
+| `labels`               | `EditorLabels`                              | English   | Override every visible/accessible string (bold, toolbar, apply, …).                                                                      |
+| `dir`                  | `'ltr' \| 'rtl'`                            | provider  | Text direction; alignment mirrors.                                                                                                       |
+| `classNames`           | `Partial<Record<EditorSlot, string>>`       | —         | Slots: root, toolbar, typography, select, operation, group, segment, panel, panelItem, urlBar, urlInput, body, content, counter, source. |
+| `slotProps`            | `SlotPropsMap<EditorSlot>`                  | —         | Per-slot HTML attributes and styles.                                                                                                     |
 
 ## Gotchas
 
@@ -63,3 +65,14 @@ const [html, setHtml] = useState('<p>Hello</p>');
 
 - Docs: `apps/docs/docs/components/editor.mdx`
 - Component: `packages/react-spar/src/components/editor/`
+
+## Behaviour to know
+
+- Keyboard: the toolbar is one tab stop; arrows, Home and End move inside it;
+  Escape closes a panel and returns focus to its button.
+- Links always get `rel="noopener noreferrer"`; `target` survives only as
+  `_blank`.
+- Inside a table the toolbar shows row/column/table tools.
+- `maxLength` guards typing and pasting; over-limit `value` is shown (`10/5`),
+  never dropped.
+- Sanitise stored HTML on the server before printing it elsewhere.

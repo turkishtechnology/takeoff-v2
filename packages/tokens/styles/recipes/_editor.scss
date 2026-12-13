@@ -62,10 +62,13 @@
   }
 }
 
+// One wrapping row: wide editors keep the font selects and the groups on a single line (Figma
+// size=wide), narrower ones wrap group by group (base, tight).
 @mixin editor-toolbar {
   display: flex;
-  flex-direction: column;
-  gap: var(--editor-header-compact-gap, 12px);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--editor-header-compact-operation-gap, 8px);
   padding: var(--editor-header-compact-v-padding, 12px) var(--editor-header-compact-h-padding, 16px);
   border-block-end: 1px solid var(--border-light);
   background-color: var(--background-lightest);
@@ -83,10 +86,10 @@
   }
 }
 
+// The two wrappers only group the controls for the markup; layout-wise their children are the
+// toolbar's own flex items.
 @mixin editor-typography {
-  display: flex;
-  align-items: center;
-  gap: var(--editor-header-compact-operation-gap, 8px);
+  display: contents;
 }
 
 @mixin editor-select {
@@ -141,10 +144,7 @@
 }
 
 @mixin editor-operation {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--editor-header-compact-operation-gap, 8px);
+  display: contents;
 }
 
 @mixin editor-group {

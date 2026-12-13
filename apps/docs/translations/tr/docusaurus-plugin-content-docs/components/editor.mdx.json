@@ -1,0 +1,109 @@
+{
+  "source": "docs/components/editor.mdx",
+  "segments": {
+    "c7e9fb2ea6c3": {
+      "source": "Editor",
+      "translation": "Editor"
+    },
+    "d29f72c0adfd": {
+      "source": "A rich text editor with a formatting toolbar, tables, images and links, and an HTML source mode.",
+      "translation": "Biçimlendirme araç çubuğu, tablo, görsel ve bağlantı desteği ile HTML kaynak moduna sahip zengin metin editörü."
+    },
+    "31ed8122b7ca": {
+      "source": "# Editor {#editor}",
+      "translation": "# Editor {#editor}"
+    },
+    "a5bb129a79bb": {
+      "source": "`Editor` edits formatted documents: headings, lists, links, images, tables and\ncode blocks. Content goes in and comes out as HTML. Reach for it for long-form\ncontent such as articles, descriptions and notes; use `Input` with\n`as=\"textarea\"` for plain text.",
+      "translation": "`Editor`, biçimlendirilmiş belgeleri düzenler: başlıklar, listeler, bağlantılar, görseller, tablolar ve\nkod blokları. İçerik HTML olarak girer ve HTML olarak çıkar. Makale, açıklama ve not gibi uzun\niçerikler için kullanın; düz metin için `Input` komponentini\n`as=\"textarea\"` ile kullanın."
+    },
+    "7df67f3b6153": {
+      "source": "It is built on [Tiptap](https://tiptap.dev) (ProseMirror, MIT). Tiptap types are\nnot part of the public API.",
+      "translation": "[Tiptap](https://tiptap.dev) (ProseMirror, MIT) üzerine kuruludur. Tiptap tipleri\ngenel API'nin parçası değildir."
+    },
+    "b84161800daa": {
+      "source": "## Toolbar, label and states {#toolbar-label-and-states}",
+      "translation": "## Araç çubuğu, etiket ve durumlar {#toolbar-label-and-states}"
+    },
+    "59b4ebc501a4": {
+      "source": "The toolbar follows the Figma design: font family and size, text colour, bold,\nitalic, underline, strikethrough, lists, four alignments (start, center, end,\njustify), emoji, image (URL) and link. Headings, code block, table, undo/redo\nand the HTML source button sit in additional groups. `headerType` sets the\ntoolbar surface (`basic`, `light`, `dark`, `primary`).",
+      "translation": "Araç çubuğu Figma tasarımını izler: yazı tipi ailesi ve boyutu, metin rengi, kalın,\nitalik, altı çizili, üstü çizili, listeler, dört hizalama (başlangıç, orta, son,\niki yana yaslı), emoji, görsel (URL) ve bağlantı. Başlıklar, kod bloğu, tablo, geri al/yinele\nve HTML kaynak düğmesi ek gruplarda yer alır. `headerType`, araç çubuğu\nyüzeyini belirler (`basic`, `light`, `dark`, `primary`)."
+    },
+    "441bdcd13647": {
+      "source": "Label, supporting text and error message come from the surrounding `Field`;\n`Editor` reads `invalid`, `disabled`, `readOnly` and the label and description\nids from it (props override). `maxLength` stops typing at the limit and shows\nthe counter; `showCounter` controls it separately.",
+      "translation": "Etiket, destekleyici metin ve hata mesajı çevreleyen `Field` komponentinden gelir;\n`Editor`, `invalid`, `disabled`, `readOnly` değerlerini ve etiket ile açıklama\nid'lerini ondan okur (prop'lar önceliklidir). `maxLength` yazmayı sınırda durdurur ve\nsayacı gösterir; `showCounter` sayacı ayrıca denetler."
+    },
+    "ef578ceb1747": {
+      "source": "The toolbar icons are local stand-ins until the Takeoff icon set ships the\ntext-editing glyphs.",
+      "translation": "Takeoff ikon seti metin düzenleme glifleriyle gelene kadar araç çubuğu ikonları\nyerel geçici çizimlerdir."
+    },
+    "a73e48ead70a": {
+      "source": "## HTML source mode {#html-source-mode}",
+      "translation": "## HTML kaynak modu {#html-source-mode}"
+    },
+    "5eb8660a8827": {
+      "source": "The **HTML** toolbar button switches to a plain textarea with the document's\nHTML. The text is parsed through the editor's schema as you type, so\n`onValueChange` keeps firing in source mode and a form submitted from there does\nnot lose the edit. Unsupported tags and attributes (scripts, inline event\nhandlers, unknown elements) are removed, so the HTML is normalised, but not\nbyte-identical to what was typed. Hide the button with `hideSource`.",
+      "translation": "**HTML** araç çubuğu düğmesi, belgenin HTML'ini içeren düz bir metin alanına geçer.\nMetin siz yazdıkça editörün şemasından geçirilerek ayrıştırılır; bu yüzden\n`onValueChange` kaynak modunda da çalışmaya devam eder ve oradan gönderilen bir form\nyapılan düzenlemeyi kaybetmez. Desteklenmeyen etiketler ve nitelikler (script'ler, satır içi olay\nişleyicileri, bilinmeyen öğeler) kaldırılır; HTML normalleştirilir ancak\nyazılanla birebir aynı olmaz. Düğmeyi `hideSource` ile gizleyin."
+    },
+    "df1bbdc63941": {
+      "source": ":::warning Sanitise on the server too The schema filter protects the editor, not\nthe place you render the stored HTML later. Sanitise the HTML on the server (or\nwith a sanitiser such as DOMPurify) before you print it anywhere outside this\neditor, because anyone can send arbitrary HTML to your API. :::",
+      "translation": ":::warning Sunucuda da temizleyin Şema filtresi editörü korur, saklanan HTML'i\nsonradan yazdırdığınız yeri korumaz. HTML'i bu editörün dışında herhangi bir yerde\nyazdırmadan önce sunucuda (veya DOMPurify gibi bir temizleyici ile) temizleyin; çünkü\nherkes API'nize rastgele HTML gönderebilir. :::"
+    },
+    "1abd0ce588c3": {
+      "source": "`maxLength` limits typing and pasting. HTML that arrives through `value` or the\nsource view is never dropped: if it is longer than the limit the counter shows\n`10/5` and the text can be trimmed.",
+      "translation": "`maxLength` yazmayı ve yapıştırmayı sınırlar. `value` veya kaynak görünümü üzerinden gelen HTML\nhiçbir zaman silinmez: sınırdan uzunsa sayaç\n`10/5` gösterir ve metin kısaltılabilir."
+    },
+    "0d4b2d8b28b9": {
+      "source": "## Forms, keyboard and links {#forms-keyboard-and-links}",
+      "translation": "## Formlar, klavye ve bağlantılar {#forms-keyboard-and-links}"
+    },
+    "1cd084677804": {
+      "source": "Pass `name` and the editor posts its HTML with a native form (a hidden input).\nThe toolbar is a single tab stop: use the arrow keys, Home and End to move\ninside it, and Escape to close a panel (focus returns to its button). Inside a\ntable the toolbar adds row, column and table tools. Every link is rendered with\n`rel=\"noopener noreferrer\"`, and `target` is kept only when it is `_blank`.\nTo restrict where images may come from, pass `isImageSourceAllowed`; it applies\nto the image panel, `value`, the source view and pasted HTML.",
+      "translation": "`name` verin; editör HTML'ini yerel bir form ile (gizli bir input) gönderir.\nAraç çubuğu tek bir sekme durağıdır: içinde gezinmek için ok tuşlarını, Home ve End'i,\nbir paneli kapatmak için Escape'i kullanın (odak düğmesine döner). Bir\ntablonun içindeyken araç çubuğuna satır, sütun ve tablo araçları eklenir. Her bağlantı\n`rel=\"noopener noreferrer\"` ile üretilir ve `target` yalnızca `_blank` ise korunur.\nGörsellerin nereden gelebileceğini kısıtlamak için `isImageSourceAllowed` verin; görsel paneli,\n`value`, kaynak görünümü ve yapıştırılan HTML için geçerlidir."
+    },
+    "2fd82c969d83": {
+      "source": "## Text direction {#text-direction}",
+      "translation": "## Metin yönü {#text-direction}"
+    },
+    "0e003d7b4819": {
+      "source": "The editor follows `dir` from the prop or the provider and works in RTL.\nAlignment uses start, center and end, so it mirrors with the text direction.",
+      "translation": "Editör, prop'tan veya provider'dan gelen `dir` değerini izler ve RTL'de çalışır.\nHizalama başlangıç, orta ve son kullanır; bu yüzden metin yönüyle birlikte yansır."
+    },
+    "a2260629ec4b": {
+      "source": "## Server rendering {#server-rendering}",
+      "translation": "## Sunucu tarafı render {#server-rendering}"
+    },
+    "5b4e36e7dc9a": {
+      "source": "The editing area mounts on the client. A server render outputs the empty frame,\nso there is no hydration mismatch.",
+      "translation": "Düzenleme alanı istemcide bağlanır. Sunucu render'ı boş çerçeveyi üretir;\nbu yüzden hydration uyuşmazlığı olmaz."
+    },
+    "2d92f34f1c4c": {
+      "source": "## Installation {#installation}",
+      "translation": "## Kurulum {#installation}"
+    },
+    "a164b1fe3d11": {
+      "source": "`Editor` ships from its own entry, `@takeoff-ui/react-spar/editor`, and is not\nexported from the root. Its engine, Tiptap, is an optional peer dependency, so\napps that never use the editor do not install it. Install the peers once:",
+      "translation": "`Editor` kendi giriş noktasından, `@takeoff-ui/react-spar/editor` üzerinden gelir ve kökten\ndışa aktarılmaz. Motoru olan Tiptap isteğe bağlı bir peer bağımlılıktır; bu yüzden\neditörü hiç kullanmayan uygulamalar onu yüklemez. Peer'ları bir kez kurun:"
+    },
+    "acd426b335ee": {
+      "source": "Without them the build fails with `Cannot find package '@tiptap/react'`. The\nreasoning, and the rule for future heavy components such as charts, is in\n[ADR 0005](https://github.com/turkishtechnology/takeoff-v2/blob/develop/docs/adr/0005-heavy-components-ship-from-sub-paths.md).",
+      "translation": "Bunlar olmadan derleme `Cannot find package '@tiptap/react'` hatasıyla başarısız olur.\nGerekçe ve grafik gibi gelecekteki ağır komponentler için kural\n[ADR 0005](https://github.com/turkishtechnology/takeoff-v2/blob/develop/docs/adr/0005-heavy-components-ship-from-sub-paths.md) içindedir."
+    },
+    "7ebd4844284e": {
+      "source": "## Usage {#usage}",
+      "translation": "## Kullanım {#usage}"
+    },
+    "8ba61ece1aaf": {
+      "source": "Every string, including toolbar names, is overridable through `labels`:",
+      "translation": "Araç çubuğu adları dahil her metin `labels` ile değiştirilebilir:"
+    },
+    "f1e2110e43bf": {
+      "source": "## Playground {#playground}",
+      "translation": "## Playground {#playground}"
+    },
+    "28967fe4293e": {
+      "source": "## API Reference {#api-reference}",
+      "translation": "## API Referansı {#api-reference}"
+    }
+  }
+}

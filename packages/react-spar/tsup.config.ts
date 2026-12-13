@@ -33,10 +33,11 @@ export default defineConfig([
     entry: sourceEntries(srcDir, rename),
     format: ['esm'],
     outExtension: () => ({ js: '.mjs' }),
-    dts: { entry: { index: 'src/index.ts', editor: 'src/entries/editor.ts' } },
+    dts: { entry: { index: 'src/index.ts' } },
     splitting: false,
     treeshake: false,
-    clean: ['**/*.mjs', '**/*.d.ts'],
+    // dist is emptied by the `build` script: the declaration runs below write into it in parallel.
+    clean: false,
     esbuildPlugins: [preserveModules({ srcDir, ext: '.mjs', rename })],
     async onSuccess() {
       verifyOutput(resolve('dist'), '.mjs', { directive: 'use client' });
@@ -51,10 +52,10 @@ export default defineConfig([
     entry: { index: 'src/index.ts', editor: 'src/entries/editor.ts' },
     format: ['cjs'],
     outExtension: () => ({ js: '.cjs' }),
-    dts: true,
+    dts: false,
     splitting: true,
     treeshake: true,
-    clean: ['**/*.cjs', '**/*.d.cts'],
+    clean: false,
     async onSuccess() {
       for (const file of ['dist/index.cjs', 'dist/editor.cjs']) {
         const content = await readFile(file, 'utf-8');
@@ -64,4 +65,15 @@ export default defineConfig([
       }
     },
   },
+  // Declarations are built per entry, not together: a shared multi-entry run hoists common types
+  // into a hashed chunk (`theme-*.d.ts`) that dist/index.d.ts would import from. Built apart, the
+  // root declarations keep their old, self-contained shape; the sub-path carries its own copy of the
+  // few shared types it refers to (they are structural, so the two stay compatible).
+  ...(['index', 'editor'] as const).flatMap(name => {
+    const entry = { [name]: name === 'index' ? 'src/index.ts' : 'src/entries/editor.ts' };
+    return [
+      ...(name === 'editor' ? [{ ...shared, entry, format: ['esm' as const], dts: { only: true }, clean: false }] : []),
+      { ...shared, entry, format: ['cjs' as const], outExtension: () => ({ js: '.cjs' }), dts: { only: true }, clean: false },
+    ];
+  }),
 ]);
