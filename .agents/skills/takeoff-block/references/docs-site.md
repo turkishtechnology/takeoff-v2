@@ -38,7 +38,7 @@ it.
 
 ```bash
 pnpm --filter docs check-types
-pnpm --filter docs gen:llms   # quick; fails if the plain CSS version is impossible
+pnpm --filter docs gen:llms   # quick; fails if plain CSS or Tailwind is impossible
 npx eslint <files> && npx prettier --check <files>
 pnpm --filter docs build      # every language; fails on a broken link
 pnpm verify                   # from the repository root, before a pull request

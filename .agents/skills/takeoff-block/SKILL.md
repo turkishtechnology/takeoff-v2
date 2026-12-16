@@ -138,11 +138,18 @@ it does not fit, show a list at that width.
 - Use logical properties (`margin-inline-start`, `inset-inline`). Drawings with
   a direction need an explicit `[dir='rtl']` rule.
 - Put `dir="ltr"` on a range of times, such as `08:12–08:22`. In right-to-left
-  text its ends are swapped otherwise.
+  text its ends are swapped otherwise. Where a range may wrap before a word, add
+  `<wbr />` after the dash.
 - Write `className={styles.name}` and nothing else with `styles`: no template
   strings, no `styles['name']`, no `classNames`, `slotProps` or table column
-  `className`. The plain CSS version is derived from it. Style an element inside
-  the slot instead. For a variation, set a `data-*` attribute and select that.
+  `className`. The plain CSS and Tailwind versions are derived from it. Style an
+  element inside the slot instead. For a variation, set a `data-*` attribute and
+  select that.
+- Use only these selectors: `.name`, `.name[data-x='y']` and
+  `[dir='rtl'] .name`, also inside `@container (max-width: …)`.
+- In an app that uses Tailwind, write Tailwind v4 classes instead of the CSS
+  Module. Set up the token theme first, as
+  https://v2.takeoffui.com/blocks/usage.md describes.
 
 ## Data
 

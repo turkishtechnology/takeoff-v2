@@ -21,17 +21,29 @@
       "source": "## Styling {#styling}",
       "translation": "## Styles {#styling}"
     },
-    "486d612c217e": {
-      "source": "Each block has two versions with the same markup and the same look:",
-      "translation": "Chaque bloc existe en deux versions, avec le même balisage et la même apparence :"
+    "ebfe761942a0": {
+      "source": "Each block has three versions with the same markup and the same look:",
+      "translation": "Chaque bloc existe en trois versions, avec le même balisage et le même aspect :"
     },
-    "67a5f2a08942": {
-      "source": "- **CSS Modules**: class names are local to the block. Vite and Next.js support\n  them without setup.\n- **CSS**: one plain stylesheet. Class names start with the block's name, so\n  they do not clash with yours.",
-      "translation": "- **CSS Modules** : les noms de classe sont propres au bloc. Vite et Next.js les prennent en charge sans\n  configuration.\n- **CSS** : une simple feuille de style. Les noms de classe commencent par le nom du bloc et n'entrent donc\n  pas en conflit avec les vôtres."
+    "58d4933d40d9": {
+      "source": "- **CSS Modules**: class names are local to the block. Vite and Next.js support\n  them without setup.\n- **CSS**: one plain stylesheet. Class names start with the block's name, so\n  they do not clash with yours.\n- **Tailwind**: Tailwind v4 classes in the markup, and no stylesheet.",
+      "translation": "- **CSS Modules** : les noms de classe sont propres au bloc. Vite et Next.js les prennent en charge sans\n  configuration.\n- **CSS** : une simple feuille de style. Les noms de classe commencent par le nom du bloc et n'entrent donc pas\n  en conflit avec les vôtres.\n- **Tailwind** : des classes Tailwind v4 dans le balisage, sans feuille de style."
     },
-    "50eedad57801": {
-      "source": "The stylesheet only holds the layout and the few parts Takeoff has no component\nfor. Every colour, space and text size in it is a Takeoff token, so the block\nfollows your theme and dark mode.",
-      "translation": "La feuille de style ne contient que la mise en page et les quelques éléments pour lesquels Takeoff n'a pas de\ncomposant. Chaque couleur, espacement et taille de texte y est un token Takeoff : le bloc suit donc votre\nthème et le mode sombre."
+    "e5c8dae52f16": {
+      "source": "The styles only hold the layout and the few parts Takeoff has no component for.\nEvery colour, space and text size in them is a Takeoff token, so the block\nfollows your theme and dark mode.",
+      "translation": "Les styles ne contiennent que la mise en page et les quelques parties pour lesquelles Takeoff n'a pas de composant.\nChaque couleur, espace et taille de texte y est un token Takeoff ; le bloc suit donc votre thème et le mode sombre."
+    },
+    "b7fa9cc7e9a7": {
+      "source": "### Tailwind setup {#tailwind-setup}",
+      "translation": "### Configurer Tailwind {#tailwind-setup}"
+    },
+    "0fafca316bef": {
+      "source": "The classes use Takeoff's names for colours and spaces, such as `gap-m-base`.\nAdd the theme that defines them to your global stylesheet, next to the token\nCSS:",
+      "translation": "Les classes utilisent les noms Takeoff pour les couleurs et les espaces, par exemple `gap-m-base`. Ajoutez le thème\nqui les définit à votre feuille de style globale, à côté du CSS des tokens :"
+    },
+    "942615d22606": {
+      "source": "Where a Takeoff component and a Tailwind class set the same property, the\ncomponent wins. If you need the class to win, add an exclamation mark: `p-xl!`.",
+      "translation": "Quand un composant Takeoff et une classe Tailwind définissent la même propriété, le composant l'emporte. Pour que la\nclasse l'emporte, ajoutez un point d'exclamation : `p-xl!`."
     },
     "b82795a06cef": {
       "source": "## Changing a block {#changing-a-block}",

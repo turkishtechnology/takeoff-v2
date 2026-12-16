@@ -7,6 +7,7 @@ import { ToggleButtonGroup } from '@takeoff-ui/react-spar';
 import { CheckIconOutlinedRounded } from '@takeoff-icons/react/check';
 import { CopyIconOutlinedRounded } from '@takeoff-icons/react/copy';
 import { toPlainCss } from '@site/src/blocks/plain-css.mjs';
+import { toTailwind } from '@site/src/blocks/tailwind.mjs';
 import { CollapsibleCodeBlock } from '@site/src/components/LiveCode/CollapsibleCodeBlock';
 import { ReactSparDemoRoot } from '@site/src/components/ReactSparDocs';
 import '@site/src/components/LiveCode/LiveCode.css';
@@ -31,7 +32,7 @@ interface BlockPreviewProps {
 }
 
 type Width = 'full' | 'tablet' | 'mobile';
-type Styling = 'modules' | 'css';
+type Styling = 'modules' | 'css' | 'tailwind';
 
 const getStateLabels = (): Record<BlockExample['state'], string> => ({
   default: translate({ id: 'blockPreview.state.default', message: 'Default', description: 'Block example: the usual state' }),
@@ -89,12 +90,17 @@ export default function BlockPreview({ block, examples }: BlockPreviewProps) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   // Remembered for every block, like the package manager tabs on other pages.
   const [storedStyling, stylingSlot] = useStorageSlot('takeoff.blocks.styling');
-  const styling: Styling = storedStyling === 'css' ? 'css' : 'modules';
+  const styling: Styling = storedStyling === 'css' || storedStyling === 'tailwind' ? storedStyling : 'modules';
 
   const stateLabels = getStateLabels();
   const example = examples.find(item => item.state === state) ?? examples[0];
   const prefix = block.split('/').at(-1) ?? block;
-  const files = styling === 'css' ? example.files.map(file => toPlainCss(file, prefix)) : example.files;
+  const filesByStyling: Record<Styling, () => readonly BlockFile[]> = {
+    modules: () => example.files,
+    css: () => example.files.map(file => toPlainCss(file, prefix)),
+    tailwind: () => toTailwind(example.files),
+  };
+  const files = filesByStyling[styling]();
   const file = files.find(item => item.name === fileName) ?? files[0];
   const code = file.code.trim();
   const { react: version } = siteConfig.customFields?.productVersions as { react: string };
@@ -160,10 +166,11 @@ export default function BlockPreview({ block, examples }: BlockPreviewProps) {
                 stylingSlot.set(value as Styling);
                 setFileName('');
               }}
-              aria-label={translate({ id: 'blockPreview.styling', message: 'Styling', description: 'Accessible name of the switch between CSS Modules and plain CSS' })}
+              aria-label={translate({ id: 'blockPreview.styling', message: 'Styling', description: 'Accessible name of the switch between CSS Modules, plain CSS and Tailwind' })}
             >
               <ToggleButtonGroup.Item value="modules">CSS Modules</ToggleButtonGroup.Item>
               <ToggleButtonGroup.Item value="css">CSS</ToggleButtonGroup.Item>
+              <ToggleButtonGroup.Item value="tailwind">Tailwind</ToggleButtonGroup.Item>
             </ToggleButtonGroup>
             <CopyButton code={code} />
           </>

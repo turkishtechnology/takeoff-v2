@@ -1410,7 +1410,7 @@
   },
   "blockPreview.styling": {
     "message": "Styles",
-    "description": "Accessible name of the switch between CSS Modules and plain CSS"
+    "description": "Accessible name of the switch between CSS Modules, plain CSS and Tailwind"
   },
   "blockPreview.files": {
     "message": "Fichiers",

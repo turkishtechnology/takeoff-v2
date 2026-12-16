@@ -21,17 +21,29 @@
       "source": "## Styling {#styling}",
       "translation": "## Stil {#styling}"
     },
-    "486d612c217e": {
-      "source": "Each block has two versions with the same markup and the same look:",
-      "translation": "Her bloğun, aynı işaretlemeye ve aynı görünüme sahip iki sürümü vardır:"
+    "ebfe761942a0": {
+      "source": "Each block has three versions with the same markup and the same look:",
+      "translation": "Her bloğun aynı işaretlemeye ve aynı görünüme sahip üç sürümü vardır:"
     },
-    "67a5f2a08942": {
-      "source": "- **CSS Modules**: class names are local to the block. Vite and Next.js support\n  them without setup.\n- **CSS**: one plain stylesheet. Class names start with the block's name, so\n  they do not clash with yours.",
-      "translation": "- **CSS Modules**: sınıf adları bloğa özeldir. Vite ve Next.js ek kurulum olmadan destekler.\n- **CSS**: tek bir düz stil dosyası. Sınıf adları bloğun adıyla başlar, böylece sizinkilerle\n  çakışmaz."
+    "58d4933d40d9": {
+      "source": "- **CSS Modules**: class names are local to the block. Vite and Next.js support\n  them without setup.\n- **CSS**: one plain stylesheet. Class names start with the block's name, so\n  they do not clash with yours.\n- **Tailwind**: Tailwind v4 classes in the markup, and no stylesheet.",
+      "translation": "- **CSS Modules**: sınıf adları bloğa özeldir. Vite ve Next.js ek kurulum olmadan destekler.\n- **CSS**: tek bir düz stil dosyası. Sınıf adları bloğun adıyla başladığı için sizinkilerle çakışmaz.\n- **Tailwind**: işaretlemede Tailwind v4 sınıfları vardır, stil dosyası yoktur."
     },
-    "50eedad57801": {
-      "source": "The stylesheet only holds the layout and the few parts Takeoff has no component\nfor. Every colour, space and text size in it is a Takeoff token, so the block\nfollows your theme and dark mode.",
-      "translation": "Stil dosyasında yalnızca yerleşim ve Takeoff'ta bileşeni olmayan birkaç parça bulunur. İçindeki her renk,\nboşluk ve yazı boyutu bir Takeoff token'ıdır; bu sayede blok temanıza ve koyu moda uyar."
+    "e5c8dae52f16": {
+      "source": "The styles only hold the layout and the few parts Takeoff has no component for.\nEvery colour, space and text size in them is a Takeoff token, so the block\nfollows your theme and dark mode.",
+      "translation": "Stiller yalnızca yerleşimi ve Takeoff'ta bileşeni olmayan birkaç parçayı içerir. İçlerindeki her renk, boşluk ve\nyazı boyutu bir Takeoff token'ıdır; bu yüzden blok temanıza ve koyu moda uyar."
+    },
+    "b7fa9cc7e9a7": {
+      "source": "### Tailwind setup {#tailwind-setup}",
+      "translation": "### Tailwind kurulumu {#tailwind-setup}"
+    },
+    "0fafca316bef": {
+      "source": "The classes use Takeoff's names for colours and spaces, such as `gap-m-base`.\nAdd the theme that defines them to your global stylesheet, next to the token\nCSS:",
+      "translation": "Sınıflar, renk ve boşluklar için `gap-m-base` gibi Takeoff adlarını kullanır. Bu adları tanımlayan temayı genel\nstil dosyanıza, token CSS'inin yanına ekleyin:"
+    },
+    "942615d22606": {
+      "source": "Where a Takeoff component and a Tailwind class set the same property, the\ncomponent wins. If you need the class to win, add an exclamation mark: `p-xl!`.",
+      "translation": "Bir Takeoff bileşeni ile bir Tailwind sınıfı aynı özelliği ayarlarsa bileşen kazanır. Sınıfın kazanması\ngerekiyorsa ünlem işareti ekleyin: `p-xl!`."
     },
     "b82795a06cef": {
       "source": "## Changing a block {#changing-a-block}",

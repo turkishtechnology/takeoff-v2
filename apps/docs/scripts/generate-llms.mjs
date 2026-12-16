@@ -38,7 +38,10 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 
+import { compile as compileTailwind } from 'tailwindcss';
+
 import { toPlainCss } from '../src/blocks/plain-css.mjs';
+import { toTailwind } from '../src/blocks/tailwind.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const DOCS_APP_DIR = resolve(SCRIPT_DIR, '..');
@@ -175,6 +178,34 @@ function normalizeDemo(code) {
   return code.replace(/^\n+/u, '').replace(/\s+$/u, '');
 }
 
+// The theme a block's Tailwind version relies on, see blocks/usage.md.
+const TAILWIND_THEME = resolve(DOCS_APP_DIR, '../../packages/tokens/dist/tailwind/theme.css');
+const tailwind = await compileTailwind("@import 'tailwindcss/utilities'; @import 'tailwindcss/theme'; @import 'takeoff';", {
+  loadStylesheet: async id => {
+    const path = id === 'takeoff' ? TAILWIND_THEME : fileURLToPath(import.meta.resolve(`${id}.css`));
+    return { path, base: dirname(path), content: readFileSync(path, 'utf8') };
+  },
+});
+const knownClasses = new Set();
+
+/**
+ * Throws when a block cannot be offered as plain CSS or Tailwind. The page
+ * converts in the browser, where that would go unnoticed until someone picks
+ * the other version, and a class Tailwind does not know has no effect at all.
+ */
+function checkBlockStyling(files, block) {
+  for (const file of files) toPlainCss(file, block);
+
+  for (const { name, code } of toTailwind(files)) {
+    for (const className of [...code.matchAll(/className="([^"]+)"/gu)].flatMap(match => match[1].split(' '))) {
+      if (knownClasses.has(className)) continue;
+      // `build` returns the same stylesheet when a class adds nothing to it.
+      if (tailwind.build([]) === tailwind.build([className])) throw new Error(`${block}/${name}: Tailwind does not know "${className}"`);
+      knownClasses.add(className);
+    }
+  }
+}
+
 function mdxToMarkdown(rawBody) {
   let body = rawBody;
 
@@ -232,17 +263,12 @@ function mdxToMarkdown(rawBody) {
   //     only wires them to the preview, so it is left out.
   body = body.replace(/<BlockPreview\b[^>]*\bblock="([^"]+)"[\s\S]*?\/>/gu, (_, block) => {
     const dir = join(BLOCKS_SOURCE_DIR, block);
-    return readdirSync(dir)
+    const files = readdirSync(dir)
       .filter(name => name !== 'index.tsx')
       .sort()
-      .map(name => {
-        const code = readFileSync(join(dir, name), 'utf8');
-        // Only for its error: the page converts in the browser, where a block
-        // that cannot be converted would go unnoticed until someone picks CSS.
-        toPlainCss({ name, code }, block);
-        return `\`${name}\`\n\n${protect('```' + (name.endsWith('.css') ? 'css' : 'tsx') + '\n' + normalizeDemo(code) + '\n```')}`;
-      })
-      .join('\n\n');
+      .map(name => ({ name, code: readFileSync(join(dir, name), 'utf8') }));
+    checkBlockStyling(files, block);
+    return files.map(({ name, code }) => `\`${name}\`\n\n${protect('```' + (name.endsWith('.css') ? 'css' : 'tsx') + '\n' + normalizeDemo(code) + '\n```')}`).join('\n\n');
   });
 
   // 5. Unwrap <Tabs>/<TabItem> containers. Tabs are a reading affordance for

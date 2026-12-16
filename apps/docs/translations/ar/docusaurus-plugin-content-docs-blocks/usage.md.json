@@ -21,17 +21,29 @@
       "source": "## Styling {#styling}",
       "translation": "## الأنماط {#styling}"
     },
-    "486d612c217e": {
-      "source": "Each block has two versions with the same markup and the same look:",
-      "translation": "لكل كتلة نسختان بالبنية نفسها والمظهر نفسه:"
+    "ebfe761942a0": {
+      "source": "Each block has three versions with the same markup and the same look:",
+      "translation": "لكل كتلة ثلاث نسخ بالترميز نفسه والمظهر نفسه:"
     },
-    "67a5f2a08942": {
-      "source": "- **CSS Modules**: class names are local to the block. Vite and Next.js support\n  them without setup.\n- **CSS**: one plain stylesheet. Class names start with the block's name, so\n  they do not clash with yours.",
-      "translation": "- **CSS Modules**: أسماء الأصناف خاصة بالكتلة. يدعمها Vite وNext.js دون إعداد.\n- **CSS**: ملف أنماط عادي واحد. تبدأ أسماء الأصناف باسم الكتلة، فلا تتعارض مع أسماء\n  الأصناف لديك."
+    "58d4933d40d9": {
+      "source": "- **CSS Modules**: class names are local to the block. Vite and Next.js support\n  them without setup.\n- **CSS**: one plain stylesheet. Class names start with the block's name, so\n  they do not clash with yours.\n- **Tailwind**: Tailwind v4 classes in the markup, and no stylesheet.",
+      "translation": "- **CSS Modules**: أسماء الأصناف خاصة بالكتلة. يدعمها Vite وNext.js دون إعداد.\n- **CSS**: ورقة أنماط عادية واحدة. تبدأ أسماء الأصناف باسم الكتلة فلا تتعارض مع أسمائك.\n- **Tailwind**: أصناف Tailwind v4 في الترميز، دون ورقة أنماط."
     },
-    "50eedad57801": {
-      "source": "The stylesheet only holds the layout and the few parts Takeoff has no component\nfor. Every colour, space and text size in it is a Takeoff token, so the block\nfollows your theme and dark mode.",
-      "translation": "لا يحتوي ملف الأنماط إلا على التخطيط والأجزاء القليلة التي لا يوفر Takeoff مكوّنًا لها. كل لون ومسافة وحجم\nنص فيه هو رمز تصميم من Takeoff، لذلك تتبع الكتلة سمتك والوضع الداكن."
+    "e5c8dae52f16": {
+      "source": "The styles only hold the layout and the few parts Takeoff has no component for.\nEvery colour, space and text size in them is a Takeoff token, so the block\nfollows your theme and dark mode.",
+      "translation": "تحتوي الأنماط على التخطيط والأجزاء القليلة التي لا يوفر Takeoff مكونًا لها فقط. كل لون ومسافة وحجم نص فيها هو رمز\nتصميم من Takeoff، لذلك تتبع الكتلة سمتك والوضع الداكن."
+    },
+    "b7fa9cc7e9a7": {
+      "source": "### Tailwind setup {#tailwind-setup}",
+      "translation": "### إعداد Tailwind {#tailwind-setup}"
+    },
+    "0fafca316bef": {
+      "source": "The classes use Takeoff's names for colours and spaces, such as `gap-m-base`.\nAdd the theme that defines them to your global stylesheet, next to the token\nCSS:",
+      "translation": "تستخدم الأصناف أسماء Takeoff للألوان والمسافات، مثل `gap-m-base`. أضف السمة التي تعرّفها إلى ورقة الأنماط العامة،\nبجانب CSS الخاص برموز التصميم:"
+    },
+    "942615d22606": {
+      "source": "Where a Takeoff component and a Tailwind class set the same property, the\ncomponent wins. If you need the class to win, add an exclamation mark: `p-xl!`.",
+      "translation": "عندما يضبط مكون Takeoff وصنف Tailwind الخاصية نفسها تكون الغلبة للمكون. إذا أردت أن يغلب الصنف فأضف علامة تعجب: `p-xl!`."
     },
     "b82795a06cef": {
       "source": "## Changing a block {#changing-a-block}",
