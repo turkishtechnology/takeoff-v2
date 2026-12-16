@@ -19,10 +19,7 @@ it.
    `blocks/intro.md`. The first block of a category also needs the category
    there. Use one of `flight-ops`, `crew`, `ground-ops`, `passenger` or
    `maintenance`.
-5. **Product menu**: Takeoff Blocks is `unlisted` in
-   `src/components/ProductSwitcher/index.tsx`. Remove the flag once there are at
-   least three blocks, after the maintainer agrees.
-6. **Translations**, for `tr`, `de`, `fr` and `ar`:
+5. **Translations**, for `tr`, `de`, `fr` and `ar`:
 
    ```bash
    node scripts/i18n-pages.mjs extract <locale>   # adds the new segments

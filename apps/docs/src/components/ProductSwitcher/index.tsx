@@ -30,8 +30,6 @@ interface Product {
   repo: string;
   /** Target of the navbar "Get started" button. */
   getStarted: string;
-  /** Left out of the switcher menu; its pages still get their own navbar. */
-  unlisted?: boolean;
 }
 
 // Built on each render, so the labels are in the language being read.
@@ -88,8 +86,6 @@ const getProducts = (): readonly Product[] => {
       links: [{ label: docs, to: '/blocks/', activeBaseRegex: '^/blocks/' }],
       repo: 'https://github.com/turkishtechnology/takeoff-v2/tree/develop/apps/docs/src/blocks',
       getStarted: '/blocks/usage',
-      // List it once there are a few blocks to browse.
-      unlisted: true,
     },
   ];
 };
@@ -131,13 +127,11 @@ export function ProductSwitcherNavbarItem({ mobile, position }: NavbarItemProps)
       position={position}
       label={label}
       className="navbar__product-switcher"
-      items={getProducts()
-        .filter(product => !product.unlisted)
-        .map(product => ({
-          label: product.label,
-          to: product.home,
-          className: product.id === current.id ? 'dropdown__link--active' : undefined,
-        }))}
+      items={getProducts().map(product => ({
+        label: product.label,
+        to: product.home,
+        className: product.id === current.id ? 'dropdown__link--active' : undefined,
+      }))}
     />
   );
 }
