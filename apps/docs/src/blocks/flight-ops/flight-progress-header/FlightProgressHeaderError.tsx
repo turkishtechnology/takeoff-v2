@@ -7,7 +7,7 @@ export function FlightProgressHeaderError() {
       <Card.Body>
         <Alert variant="danger" appearance="outlined" role="alert">
           <Alert.Content>
-            <Alert.Title level={2}>Couldn’t load TK1871</Alert.Title>
+            <Alert.Title level={2}>Couldn’t load ZZ204</Alert.Title>
             <Alert.Description>The flight data service did not respond. Check your connection and try again.</Alert.Description>
           </Alert.Content>
           <Alert.Actions>

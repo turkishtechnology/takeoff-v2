@@ -3,19 +3,19 @@ import { AirplaneIconFilledRounded } from '@takeoff-icons/react/airplane';
 import { FlightPath } from './FlightPath';
 import styles from './FlightProgressHeader.module.css';
 
-// Sample data. Replace it with your own flight; times are already formatted, in UTC.
+// Made-up sample data. Replace it with your own flight; times are already formatted, in UTC.
 const flight = {
-  number: 'TK1871',
-  callsign: 'THY8MT',
-  planId: '3',
-  aircraft: '738WS',
-  registration: 'TC-JVA',
-  pax: 151,
-  departure: { date: 'Fri, 11 Dec', icao: 'LTFM', iata: 'IST', scheduled: '13:25', actual: '14:00', delayMin: 35, taxi: '15m' },
-  arrival: { date: 'Fri, 11 Dec', icao: 'LTBJ', iata: 'ADB', scheduled: '14:50', estimated: '15:17', delayMin: 27, taxi: '10m' },
+  number: 'ZZ204',
+  callsign: 'ZZZ204',
+  planId: '1',
+  aircraft: 'A321',
+  registration: 'XX-ABC',
+  pax: 164,
+  departure: { date: 'Mon, 4 May', icao: 'LTFM', iata: 'IST', scheduled: '09:10', actual: '09:45', delayMin: 35, taxi: '15m' },
+  arrival: { date: 'Mon, 4 May', icao: 'LTBJ', iata: 'ADB', scheduled: '10:35', estimated: '11:02', delayMin: 27, taxi: '10m' },
   phases: [
-    { name: 'OUT', time: '14:00' },
-    { name: 'OFF', time: '14:15' },
+    { name: 'OUT', time: '09:45' },
+    { name: 'OFF', time: '10:00' },
     { name: 'ON', time: null },
     { name: 'IN', time: null },
   ],
