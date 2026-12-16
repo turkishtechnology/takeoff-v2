@@ -1,0 +1,49 @@
+/* Layout only: colours, spacing and type all come from Takeoff tokens. */
+
+/* Use `height: 100%` when the list fills a page column. */
+.list {
+  width: 100%;
+  max-width: 24rem;
+  height: 36rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.flight {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m-base);
+}
+
+.number {
+  font-weight: var(--weight-semibold);
+}
+
+/* Takes the free space, so the alert badge sits at the end. */
+.registration {
+  flex: 1;
+  color: var(--text-base);
+}
+
+.route {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m-base);
+}
+
+.line {
+  flex: 1;
+  border-top: 1px solid var(--border-light);
+}
+
+.time {
+  color: var(--text-darkest);
+}
+
+/* Loading and error */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl);
+}

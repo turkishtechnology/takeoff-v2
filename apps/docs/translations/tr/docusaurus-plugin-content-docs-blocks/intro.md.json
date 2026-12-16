@@ -37,9 +37,9 @@
       "source": "## Available blocks {#available-blocks}",
       "translation": "## Mevcut bloklar {#available-blocks}"
     },
-    "fa83fe43253c": {
-      "source": "| Block                                                             | Use it for                                                               |\n| ----------------------------------------------------------------- | ------------------------------------------------------------------------ |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | The top of a page about one flight: where it is, and whether it is late. |",
-      "translation": "| Blok | Ne için kullanılır |\n| --- | --- |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | Tek bir uçuşla ilgili sayfanın üst kısmı: uçuş nerede ve gecikmeli mi. |"
+    "45c691adb944": {
+      "source": "| Block                                                             | Use it for                                                               |\n| ----------------------------------------------------------------- | ------------------------------------------------------------------------ |\n| [Flight List Sidebar](./flight-ops/flight-list-sidebar.mdx)       | Picking a flight from a searchable list while its details stay open.     |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | The top of a page about one flight: where it is, and whether it is late. |",
+      "translation": "| Blok | Ne için kullanılır |\n| --- | --- |\n| [Flight List Sidebar](./flight-ops/flight-list-sidebar.mdx) | Ayrıntıları açık tutarken aranabilir bir listeden uçuş seçmek. |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | Tek bir uçuşla ilgili sayfanın üst kısmı: uçuş nerede ve gecikmeli mi. |"
     },
     "6f9398f5dc1c": {
       "source": "To add a block to your app, follow [Using a block](./usage.md).",

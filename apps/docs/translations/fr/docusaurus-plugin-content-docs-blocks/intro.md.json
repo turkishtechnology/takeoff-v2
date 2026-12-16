@@ -37,9 +37,9 @@
       "source": "## Available blocks {#available-blocks}",
       "translation": "## Blocs disponibles {#available-blocks}"
     },
-    "fa83fe43253c": {
-      "source": "| Block                                                             | Use it for                                                               |\n| ----------------------------------------------------------------- | ------------------------------------------------------------------------ |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | The top of a page about one flight: where it is, and whether it is late. |",
-      "translation": "| Bloc | Utilisation |\n| --- | --- |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | Le haut d'une page consacrée à un vol : où il se trouve et s'il est en retard. |"
+    "45c691adb944": {
+      "source": "| Block                                                             | Use it for                                                               |\n| ----------------------------------------------------------------- | ------------------------------------------------------------------------ |\n| [Flight List Sidebar](./flight-ops/flight-list-sidebar.mdx)       | Picking a flight from a searchable list while its details stay open.     |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | The top of a page about one flight: where it is, and whether it is late. |",
+      "translation": "| Bloc | Utilisation |\n| --- | --- |\n| [Flight List Sidebar](./flight-ops/flight-list-sidebar.mdx) | Choisir un vol dans une liste avec recherche pendant que ses détails restent ouverts. |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | Le haut d'une page consacrée à un vol : où il se trouve et s'il est en retard. |"
     },
     "6f9398f5dc1c": {
       "source": "To add a block to your app, follow [Using a block](./usage.md).",

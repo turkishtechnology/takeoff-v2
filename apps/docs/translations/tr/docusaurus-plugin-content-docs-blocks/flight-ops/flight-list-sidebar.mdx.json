@@ -1,0 +1,53 @@
+{
+  "source": "blocks/flight-ops/flight-list-sidebar.mdx",
+  "segments": {
+    "5f385f0a83a1": {
+      "source": "Flight List Sidebar",
+      "translation": "Flight List Sidebar"
+    },
+    "02c16370e4cc": {
+      "source": "A searchable list of flights for the side of a page, grouped by phase, with alerts and pinned flights.",
+      "translation": "Sayfanın yan tarafı için aranabilir uçuş listesi: faza göre gruplanır, uyarıları ve sabitlenen uçuşları gösterir."
+    },
+    "0349f02aa191": {
+      "source": "# Flight List Sidebar {#flight-list-sidebar}",
+      "translation": "# Flight List Sidebar {#flight-list-sidebar}"
+    },
+    "0e9fb73a6151": {
+      "source": "The list a flight controller or dispatcher picks a flight from. It stays next to\nthe details of the selected flight and shows which flights have open alerts.",
+      "translation": "Uçuş kontrolörünün veya dispeçerin uçuş seçtiği liste. Seçili uçuşun ayrıntılarının yanında durur ve hangi\nuçuşlarda açık uyarı olduğunu gösterir."
+    },
+    "8928110d0d52": {
+      "source": "## When to use {#when-to-use}",
+      "translation": "## Ne zaman kullanılır {#when-to-use}"
+    },
+    "0490f5774509": {
+      "source": "Use it when staff move between flights while they keep one open, for example\nnext to the [Flight Progress Header](./flight-progress-header.mdx). To compare\nmany columns or sort flights, use a [Table](/docs/components/table).",
+      "translation": "Personel bir uçuşu açık tutarken uçuşlar arasında geçiş yapıyorsa kullanın; örneğin [Flight Progress Header](./flight-progress-header.mdx)\nyanında. Çok sayıda sütunu karşılaştırmak veya uçuşları sıralamak için [Table](/docs/components/table) kullanın."
+    },
+    "722efb30f8aa": {
+      "source": "## Connect your data {#connect-your-data}",
+      "translation": "## Verinizi bağlayın {#connect-your-data}"
+    },
+    "08cb0433f34c": {
+      "source": "- **Selected flight**: `selected` holds the flight number. Load the details of\n  that flight when it changes.\n- **Search** filters the flights that are already loaded. For a long list, send\n  `query` to your server instead.\n- **Alerts**: a flight shows its most severe alerts only. Pass the counts of\n  open alerts, without the acknowledged ones.\n- **Pinned flights** are kept in `pinned`. Save them for each user if they\n  should stay after a reload.",
+      "translation": "- **Seçili uçuş**: `selected` uçuş numarasını tutar. Değiştiğinde o uçuşun ayrıntılarını yükleyin.\n- **Arama**, yüklenmiş uçuşları süzer. Uzun listelerde bunun yerine `query` değerini sunucunuza gönderin.\n- **Uyarılar**: uçuşta yalnızca en önemli uyarılar görünür. Açık uyarıların sayısını verin, onaylananları\n  katmayın.\n- **Sabitlenen uçuşlar** `pinned` içinde tutulur. Yenilemeden sonra da kalsınlar istiyorsanız her kullanıcı\n  için kaydedin."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "b948618df7f3": {
+      "source": "- The list is one tab stop. The arrow keys move between flights, and Enter or\n  Space selects one.\n- Typing a flight number while the list has focus jumps to that flight.\n- The pin button is in the header, because an option in a list cannot contain a\n  button. It applies to the selected flight.\n- Alerts are written out, never shown by colour alone.",
+      "translation": "- Liste tek bir sekme durağıdır. Ok tuşları uçuşlar arasında gezer, Enter veya Boşluk seçer.\n- Odak listedeyken uçuş numarası yazmak o uçuşa gider.\n- Sabitleme düğmesi başlıktadır, çünkü listedeki bir seçenek düğme içeremez. Seçili uçuşa uygulanır.\n- Uyarılar yazıyla belirtilir, hiçbir zaman yalnızca renkle gösterilmez."
+    },
+    "1fdf81ae690f": {
+      "source": "## Built with {#built-with}",
+      "translation": "## Kullanılan bileşenler {#built-with}"
+    },
+    "b55bb4b16bac": {
+      "source": "[Alert](/docs/components/alert), [Badge](/docs/components/badge),\n[Button](/docs/components/button), [EmptyState](/docs/components/empty-state),\n[Listbox](/docs/components/listbox) and [Skeleton](/docs/components/skeleton).",
+      "translation": "[Alert](/docs/components/alert), [Badge](/docs/components/badge),\n[Button](/docs/components/button), [EmptyState](/docs/components/empty-state),\n[Listbox](/docs/components/listbox) and [Skeleton](/docs/components/skeleton)."
+    }
+  }
+}

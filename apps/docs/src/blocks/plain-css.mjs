@@ -3,7 +3,7 @@
  * stylesheet, so both can be offered from a single hand-written source.
  *
  * It supports what blocks use, `className={styles.name}`, and throws on any
- * other use of `styles`, which fails the docs build instead of publishing code
+ * other use of `styles`, which fails `gen:llms` instead of publishing code
  * that does not work.
  */
 

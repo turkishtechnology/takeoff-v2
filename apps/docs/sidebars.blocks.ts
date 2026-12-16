@@ -14,7 +14,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Flight ops',
       collapsed: false,
-      items: ['flight-ops/flight-progress-header'],
+      items: ['flight-ops/flight-list-sidebar', 'flight-ops/flight-progress-header'],
     },
   ],
 };

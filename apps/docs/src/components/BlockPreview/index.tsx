@@ -139,7 +139,7 @@ export default function BlockPreview({ block, examples }: BlockPreviewProps) {
       <div className="live-preview-card">
         <div className="live-preview-wrapper">
           <div className="live-preview">
-            <div className={styles.frame} data-width={width}>
+            <div lang="en" className={styles.frame} data-width={width}>
               <ReactSparDemoRoot>{example.preview}</ReactSparDemoRoot>
             </div>
           </div>

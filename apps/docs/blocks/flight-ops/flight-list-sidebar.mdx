@@ -1,0 +1,49 @@
+---
+title: Flight List Sidebar
+description:
+  A searchable list of flights for the side of a page, grouped by phase, with
+  alerts and pinned flights.
+hide_table_of_contents: true
+---
+
+import BlockPreview from '@site/src/components/BlockPreview';
+import { examples } from '@site/src/blocks/flight-ops/flight-list-sidebar';
+
+# Flight List Sidebar
+
+The list a flight controller or dispatcher picks a flight from. It stays next to
+the details of the selected flight and shows which flights have open alerts.
+
+<BlockPreview block="flight-ops/flight-list-sidebar" examples={examples} />
+
+## When to use
+
+Use it when staff move between flights while they keep one open, for example
+next to the [Flight Progress Header](./flight-progress-header.mdx). To compare
+many columns or sort flights, use a [Table](/docs/components/table).
+
+## Connect your data
+
+- **Selected flight**: `selected` holds the flight number. Load the details of
+  that flight when it changes.
+- **Search** filters the flights that are already loaded. For a long list, send
+  `query` to your server instead.
+- **Alerts**: a flight shows its most severe alerts only. Pass the counts of
+  open alerts, without the acknowledged ones.
+- **Pinned flights** are kept in `pinned`. Save them for each user if they
+  should stay after a reload.
+
+## Accessibility
+
+- The list is one tab stop. The arrow keys move between flights, and Enter or
+  Space selects one.
+- Typing a flight number while the list has focus jumps to that flight.
+- The pin button is in the header, because an option in a list cannot contain a
+  button. It applies to the selected flight.
+- Alerts are written out, never shown by colour alone.
+
+## Built with
+
+[Alert](/docs/components/alert), [Badge](/docs/components/badge),
+[Button](/docs/components/button), [EmptyState](/docs/components/empty-state),
+[Listbox](/docs/components/listbox) and [Skeleton](/docs/components/skeleton).

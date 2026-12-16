@@ -38,6 +38,8 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 
+import { toPlainCss } from '../src/blocks/plain-css.mjs';
+
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const DOCS_APP_DIR = resolve(SCRIPT_DIR, '..');
 const DOCS_DIR = join(DOCS_APP_DIR, 'docs');
@@ -233,7 +235,13 @@ function mdxToMarkdown(rawBody) {
     return readdirSync(dir)
       .filter(name => name !== 'index.tsx')
       .sort()
-      .map(name => `\`${name}\`\n\n${protect('```' + (name.endsWith('.css') ? 'css' : 'tsx') + '\n' + normalizeDemo(readFileSync(join(dir, name), 'utf8')) + '\n```')}`)
+      .map(name => {
+        const code = readFileSync(join(dir, name), 'utf8');
+        // Only for its error: the page converts in the browser, where a block
+        // that cannot be converted would go unnoticed until someone picks CSS.
+        toPlainCss({ name, code }, block);
+        return `\`${name}\`\n\n${protect('```' + (name.endsWith('.css') ? 'css' : 'tsx') + '\n' + normalizeDemo(code) + '\n```')}`;
+      })
       .join('\n\n');
   });
 
