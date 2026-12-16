@@ -1,0 +1,101 @@
+{
+  "source": "blocks/guides/copy.md",
+  "segments": {
+    "35a2b6e6b59a": {
+      "source": "Writing interface text",
+      "translation": "Rédiger les textes d'interface"
+    },
+    "d1c39f58bbde": {
+      "source": "How to word alerts, buttons, statuses, empty states and errors on operational screens, in English and Turkish.",
+      "translation": "Comment formuler alertes, boutons, statuts, états vides et erreurs sur les écrans d'exploitation, en anglais et en turc."
+    },
+    "e264765f6936": {
+      "source": "Interface text",
+      "translation": "Textes d'interface"
+    },
+    "48a9b5e6a4d1": {
+      "source": "# Writing interface text {#writing-interface-text}",
+      "translation": "# Rédiger les textes d'interface {#writing-interface-text}"
+    },
+    "559ad7ffadae": {
+      "source": "Text on an operational screen helps someone decide what to do next. Name the\nflight, say what happened, then say what to do.",
+      "translation": "Le texte d'un écran d'exploitation aide quelqu'un à décider quoi faire. Nommez le vol, dites ce qui s'est\npassé, puis ce qu'il faut faire."
+    },
+    "bcb8fb6a4955": {
+      "source": "| Instead of     | Write                                                   |\n| -------------- | ------------------------------------------------------- |\n| Flight delayed | ZZ204 departs at 15:05, 35 minutes late: ATC slot       |\n| Error          | Couldn’t save the fuel figure. The connection was lost. |\n| OK             | Release flight                                          |",
+      "translation": "| Au lieu de | Écrivez |\n| --- | --- |\n| Vol retardé | ZZ204 part à 15:05, avec 35 minutes de retard : créneau ATC |\n| Erreur | La quantité de carburant n'a pas été enregistrée. La connexion a été perdue. |\n| OK | Libérer le vol |"
+    },
+    "9100e37821e4": {
+      "source": "## Alerts {#alerts}",
+      "translation": "## Alertes {#alerts}"
+    },
+    "5002b376ea7e": {
+      "source": "Start with the flight or aircraft, then what happened, then what to do.",
+      "translation": "Commencez par le vol ou l'avion, puis ce qui s'est passé, puis ce qu'il faut faire."
+    },
+    "ade9985e118a": {
+      "source": "| Level       | Example                                                              | Button           |\n| ----------- | -------------------------------------------------------------------- | ---------------- |\n| Critical    | ZZ204 has no captain. 3 standby pilots are available.                | Assign crew      |\n| Warning     | ZZ512 is delayed by 45 minutes. 12 passengers may miss a connection. | View connections |\n| Information | ZZ318 moved from gate C4 to C7.                                      | None             |",
+      "translation": "| Niveau | Exemple | Bouton |\n| --- | --- | --- |\n| Critique | ZZ204 n'a pas de commandant. 3 pilotes de réserve sont disponibles. | Affecter l'équipage |\n| Avertissement | ZZ512 a 45 minutes de retard. 12 passagers risquent de manquer une correspondance. | Voir les correspondances |\n| Information | ZZ318 passe de la porte C4 à la porte C7. | Aucun |"
+    },
+    "345db086bae7": {
+      "source": "- Do not use \"Error\" or \"Warning\" as the message.\n- Do not use exclamation marks. The colour and the position show the urgency.",
+      "translation": "- N'utilisez pas \"Erreur\" ou \"Avertissement\" comme message.\n- N'utilisez pas de point d'exclamation. La couleur et la position montrent l'urgence."
+    },
+    "de5982b7601d": {
+      "source": "## Buttons {#buttons}",
+      "translation": "## Boutons {#buttons}"
+    },
+    "499915deb42a": {
+      "source": "- Use a verb and a noun: \"Assign crew\", \"Swap aircraft\".\n- Name what a destructive action affects: \"Cancel flight ZZ204\".\n- In a confirmation, repeat the action and offer \"Go back\". Avoid \"OK\", \"Yes\"\n  and \"No\", and avoid \"Cancel\" next to an action that cancels a flight.",
+      "translation": "- Utilisez un verbe et un nom : \"Affecter l'équipage\", \"Changer d'avion\".\n- Nommez ce qu'une action destructive concerne : \"Annuler le vol ZZ204\".\n- Dans une confirmation, répétez l'action et proposez \"Retour\". Évitez \"OK\", \"Oui\" et \"Non\", et évitez\n  \"Annuler\" seul à côté d'une action qui annule un vol."
+    },
+    "db55c2e16d60": {
+      "source": "## Statuses {#statuses}",
+      "translation": "## Statuts {#statuses}"
+    },
+    "ec6de7622500": {
+      "source": "Use one word for one status on every screen.",
+      "translation": "Utilisez le même mot pour un même statut sur tous les écrans."
+    },
+    "22f31cb89002": {
+      "source": "| Code  | Label              | Use it when                                      |\n| ----- | ------------------ | ------------------------------------------------ |\n| `SCH` | Scheduled          | The flight is planned and nothing changed        |\n| `BRD` | Boarding           | Boarding is in progress                          |\n| `DEP` | Departed           | The flight is in the air                         |\n| `ARR` | Arrived            | The flight is on the ground at its destination   |\n| `DLY` | Delayed            | The delay is 15 minutes or more; add the minutes |\n| `CNL` | Cancelled          | The flight will not operate                      |\n| `DVT` | Diverted           | The destination changed during the flight        |\n| `RTN` | Return             | The flight is going back to its origin           |\n| `AOG` | Aircraft on ground | The aircraft cannot fly until it is repaired     |",
+      "translation": "| Code | Libellé | Quand l'utiliser |\n| --- | --- | --- |\n| `SCH` | Prévu | Le vol est prévu et rien n'a changé |\n| `BRD` | Embarquement | L'embarquement est en cours |\n| `DEP` | Parti | Le vol est en l'air |\n| `ARR` | Arrivé | Le vol est au sol à destination |\n| `DLY` | Retardé | Le retard est de 15 minutes ou plus ; ajoutez les minutes |\n| `CNL` | Annulé | Le vol n'aura pas lieu |\n| `DVT` | Dérouté | La destination a changé pendant le vol |\n| `RTN` | Retour | Le vol revient à son point de départ |\n| `AOG` | Avion immobilisé | L'avion ne peut pas voler avant réparation |"
+    },
+    "00fa6877f977": {
+      "source": "## Empty states {#empty-states}",
+      "translation": "## États vides {#empty-states}"
+    },
+    "38d1c639f4be": {
+      "source": "Say what is missing and what to do next:",
+      "translation": "Dites ce qui manque et quoi faire ensuite :"
+    },
+    "2f01db070c03": {
+      "source": "- \"No active alerts. Monitoring 47 flights.\"\n- \"No flights match ZZ9. Try a flight number, a route or a registration.\"",
+      "translation": "- \"Aucune alerte active. 47 vols suivis.\"\n- \"Aucun vol ne correspond à ZZ9. Essayez un numéro de vol, une route ou une immatriculation.\""
+    },
+    "f21bb2351855": {
+      "source": "## Errors {#errors}",
+      "translation": "## Erreurs {#errors}"
+    },
+    "98c2b033cf92": {
+      "source": "Say what went wrong, why, and how to fix it. If the user’s entry is safe, say\nso: \"Couldn’t save the fuel figure. The connection was lost. Your entry is\nkept.\"",
+      "translation": "Dites ce qui n'a pas marché, pourquoi et comment y remédier. Si la saisie est conservée, dites-le : \"La\nquantité de carburant n'a pas été enregistrée. La connexion a été perdue. Votre saisie est conservée.\""
+    },
+    "bca5d80a8704": {
+      "source": "## Capital letters {#capital-letters}",
+      "translation": "## Majuscules {#capital-letters}"
+    },
+    "ebe29a3985eb": {
+      "source": "Write in sentence case. Use capitals only for codes, such as `IST` and `DLY`,\nand for the titles of critical alerts if your operation expects it.",
+      "translation": "Écrivez en casse de phrase. Réservez les majuscules aux codes, comme `IST` et `DLY`, et aux titres d'alertes\ncritiques si votre exploitation le demande."
+    },
+    "df8a6a4d7452": {
+      "source": "## Turkish {#turkish}",
+      "translation": "## Turc {#turkish}"
+    },
+    "4db29b05e34d": {
+      "source": "- Keep aviation codes in English: `NOTAM`, `ETD`, `DLY`.\n- Translate actions: \"Release flight\" becomes \"Uçuşu serbest bırak\".\n- Address the user with \"siz\".\n- Change case with the Turkish locale, or \"iptal\" turns into \"IPTAL\" instead of\n  \"İPTAL\": `text.toLocaleUpperCase('tr')`. In CSS, `text-transform` needs\n  `lang=\"tr\"` on the element or the page.",
+      "translation": "- Gardez les codes aéronautiques en anglais : `NOTAM`, `ETD`, `DLY`.\n- Traduisez les actions : \"Release flight\" devient \"Uçuşu serbest bırak\".\n- Adressez-vous à l'utilisateur avec \"siz\".\n- Changez la casse avec la locale turque, sinon \"iptal\" devient \"IPTAL\" au lieu de \"İPTAL\" :\n  `text.toLocaleUpperCase('tr')`. En CSS, `text-transform` demande `lang=\"tr\"` sur l'élément ou sur la\n  page."
+    }
+  }
+}

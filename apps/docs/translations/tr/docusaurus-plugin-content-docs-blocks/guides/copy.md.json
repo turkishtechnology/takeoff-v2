@@ -1,0 +1,101 @@
+{
+  "source": "blocks/guides/copy.md",
+  "segments": {
+    "35a2b6e6b59a": {
+      "source": "Writing interface text",
+      "translation": "Arayüz metni yazma"
+    },
+    "d1c39f58bbde": {
+      "source": "How to word alerts, buttons, statuses, empty states and errors on operational screens, in English and Turkish.",
+      "translation": "Operasyon ekranlarında uyarı, buton, durum, boş durum ve hata metinlerinin İngilizce ve Türkçe nasıl yazılacağı."
+    },
+    "e264765f6936": {
+      "source": "Interface text",
+      "translation": "Arayüz metni"
+    },
+    "48a9b5e6a4d1": {
+      "source": "# Writing interface text {#writing-interface-text}",
+      "translation": "# Arayüz metni yazma {#writing-interface-text}"
+    },
+    "559ad7ffadae": {
+      "source": "Text on an operational screen helps someone decide what to do next. Name the\nflight, say what happened, then say what to do.",
+      "translation": "Operasyon ekranındaki metin, birinin sonraki adıma karar vermesine yardım eder. Uçuşu belirtin, ne olduğunu\nsöyleyin, sonra ne yapılacağını söyleyin."
+    },
+    "bcb8fb6a4955": {
+      "source": "| Instead of     | Write                                                   |\n| -------------- | ------------------------------------------------------- |\n| Flight delayed | ZZ204 departs at 15:05, 35 minutes late: ATC slot       |\n| Error          | Couldn’t save the fuel figure. The connection was lost. |\n| OK             | Release flight                                          |",
+      "translation": "| Bunun yerine | Şunu yazın |\n| --- | --- |\n| Uçuş gecikti | ZZ204 15:05'te kalkıyor, 35 dakika gecikmeli: ATC slotu |\n| Hata | Yakıt değeri kaydedilemedi. Bağlantı koptu. |\n| Tamam | Uçuşu serbest bırak |"
+    },
+    "9100e37821e4": {
+      "source": "## Alerts {#alerts}",
+      "translation": "## Uyarılar {#alerts}"
+    },
+    "5002b376ea7e": {
+      "source": "Start with the flight or aircraft, then what happened, then what to do.",
+      "translation": "Önce uçuşu veya uçağı, sonra ne olduğunu, sonra ne yapılacağını yazın."
+    },
+    "ade9985e118a": {
+      "source": "| Level       | Example                                                              | Button           |\n| ----------- | -------------------------------------------------------------------- | ---------------- |\n| Critical    | ZZ204 has no captain. 3 standby pilots are available.                | Assign crew      |\n| Warning     | ZZ512 is delayed by 45 minutes. 12 passengers may miss a connection. | View connections |\n| Information | ZZ318 moved from gate C4 to C7.                                      | None             |",
+      "translation": "| Düzey | Örnek | Buton |\n| --- | --- | --- |\n| Kritik | ZZ204 uçuşunun kaptanı yok. 3 yedek pilot uygun. | Ekip ata |\n| Uyarı | ZZ512 45 dakika gecikmeli. 12 yolcu bağlantısını kaçırabilir. | Bağlantıları gör |\n| Bilgi | ZZ318 C4 kapısından C7 kapısına alındı. | Yok |"
+    },
+    "345db086bae7": {
+      "source": "- Do not use \"Error\" or \"Warning\" as the message.\n- Do not use exclamation marks. The colour and the position show the urgency.",
+      "translation": "- Mesaj olarak \"Hata\" veya \"Uyarı\" yazmayın.\n- Ünlem işareti kullanmayın. Aciliyeti renk ve konum gösterir."
+    },
+    "de5982b7601d": {
+      "source": "## Buttons {#buttons}",
+      "translation": "## Butonlar {#buttons}"
+    },
+    "499915deb42a": {
+      "source": "- Use a verb and a noun: \"Assign crew\", \"Swap aircraft\".\n- Name what a destructive action affects: \"Cancel flight ZZ204\".\n- In a confirmation, repeat the action and offer \"Go back\". Avoid \"OK\", \"Yes\"\n  and \"No\", and avoid \"Cancel\" next to an action that cancels a flight.",
+      "translation": "- Nesne ve fiil kullanın: \"Ekip ata\", \"Uçağı değiştir\".\n- Geri alınamayan işlemlerde neyin etkilendiğini belirtin: \"ZZ204 uçuşunu iptal et\".\n- Onay penceresinde işlemi tekrarlayın ve \"Geri dön\" seçeneği sunun. \"Tamam\", \"Evet\" ve \"Hayır\"\n  kullanmayın; uçuş iptal eden bir işlemin yanında \"İptal\" de kullanmayın."
+    },
+    "db55c2e16d60": {
+      "source": "## Statuses {#statuses}",
+      "translation": "## Durumlar {#statuses}"
+    },
+    "ec6de7622500": {
+      "source": "Use one word for one status on every screen.",
+      "translation": "Bir durum için her ekranda aynı sözcüğü kullanın."
+    },
+    "22f31cb89002": {
+      "source": "| Code  | Label              | Use it when                                      |\n| ----- | ------------------ | ------------------------------------------------ |\n| `SCH` | Scheduled          | The flight is planned and nothing changed        |\n| `BRD` | Boarding           | Boarding is in progress                          |\n| `DEP` | Departed           | The flight is in the air                         |\n| `ARR` | Arrived            | The flight is on the ground at its destination   |\n| `DLY` | Delayed            | The delay is 15 minutes or more; add the minutes |\n| `CNL` | Cancelled          | The flight will not operate                      |\n| `DVT` | Diverted           | The destination changed during the flight        |\n| `RTN` | Return             | The flight is going back to its origin           |\n| `AOG` | Aircraft on ground | The aircraft cannot fly until it is repaired     |",
+      "translation": "| Kod | Etiket | Ne zaman kullanılır |\n| --- | --- | --- |\n| `SCH` | Planlandı | Uçuş planlandı, değişiklik yok |\n| `BRD` | Biniş | Yolcu alımı sürüyor |\n| `DEP` | Kalktı | Uçuş havada |\n| `ARR` | Vardı | Uçuş varış noktasında, yerde |\n| `DLY` | Gecikmeli | Gecikme 15 dakika veya daha fazla; dakikayı ekleyin |\n| `CNL` | İptal | Uçuş yapılmayacak |\n| `DVT` | Divert | Varış noktası uçuş sırasında değişti |\n| `RTN` | Dönüş | Uçuş kalkış noktasına dönüyor |\n| `AOG` | Uçak yerde | Uçak onarılana kadar uçamaz |"
+    },
+    "00fa6877f977": {
+      "source": "## Empty states {#empty-states}",
+      "translation": "## Boş durumlar {#empty-states}"
+    },
+    "38d1c639f4be": {
+      "source": "Say what is missing and what to do next:",
+      "translation": "Neyin olmadığını ve sonraki adımı yazın:"
+    },
+    "2f01db070c03": {
+      "source": "- \"No active alerts. Monitoring 47 flights.\"\n- \"No flights match ZZ9. Try a flight number, a route or a registration.\"",
+      "translation": "- \"Etkin uyarı yok. 47 uçuş izleniyor.\"\n- \"ZZ9 ile eşleşen uçuş yok. Uçuş numarası, rota veya tescil deneyin.\""
+    },
+    "f21bb2351855": {
+      "source": "## Errors {#errors}",
+      "translation": "## Hatalar {#errors}"
+    },
+    "98c2b033cf92": {
+      "source": "Say what went wrong, why, and how to fix it. If the user’s entry is safe, say\nso: \"Couldn’t save the fuel figure. The connection was lost. Your entry is\nkept.\"",
+      "translation": "Neyin ters gittiğini, nedenini ve nasıl düzeltileceğini yazın. Kullanıcının girdisi korunduysa bunu söyleyin:\n\"Yakıt değeri kaydedilemedi. Bağlantı koptu. Girdiğiniz değer korunuyor.\""
+    },
+    "bca5d80a8704": {
+      "source": "## Capital letters {#capital-letters}",
+      "translation": "## Büyük harf {#capital-letters}"
+    },
+    "ebe29a3985eb": {
+      "source": "Write in sentence case. Use capitals only for codes, such as `IST` and `DLY`,\nand for the titles of critical alerts if your operation expects it.",
+      "translation": "Cümle düzeninde yazın. Büyük harfi yalnızca `IST` ve `DLY` gibi kodlarda, operasyonunuz bekliyorsa kritik\nuyarı başlıklarında kullanın."
+    },
+    "df8a6a4d7452": {
+      "source": "## Turkish {#turkish}",
+      "translation": "## Türkçe {#turkish}"
+    },
+    "4db29b05e34d": {
+      "source": "- Keep aviation codes in English: `NOTAM`, `ETD`, `DLY`.\n- Translate actions: \"Release flight\" becomes \"Uçuşu serbest bırak\".\n- Address the user with \"siz\".\n- Change case with the Turkish locale, or \"iptal\" turns into \"IPTAL\" instead of\n  \"İPTAL\": `text.toLocaleUpperCase('tr')`. In CSS, `text-transform` needs\n  `lang=\"tr\"` on the element or the page.",
+      "translation": "- Havacılık kodlarını İngilizce bırakın: `NOTAM`, `ETD`, `DLY`.\n- İşlemleri çevirin: \"Release flight\" yerine \"Uçuşu serbest bırak\".\n- Kullanıcıya \"siz\" diye hitap edin.\n- Büyük/küçük harfi Türkçe yerel ayarıyla değiştirin; yoksa \"iptal\" \"İPTAL\" yerine \"IPTAL\" olur:\n  `text.toLocaleUpperCase('tr')`. CSS'te `text-transform` için öğede veya sayfada `lang=\"tr\"`\n  gerekir."
+    }
+  }
+}

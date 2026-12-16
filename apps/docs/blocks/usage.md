@@ -28,6 +28,10 @@ follows your theme and dark mode.
 
 ## Changing a block
 
+Before you change what a block shows, read
+[Aviation screens](./guides/aviation.md) and
+[Writing interface text](./guides/copy.md).
+
 - Use a component's props first, then `className` for layout.
 - Keep using tokens instead of fixed colours. See
   [Theming](/docs/foundations/theming).

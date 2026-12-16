@@ -6,5 +6,9 @@
   "sidebar.blocksSidebar.category.Flight ops": {
     "message": "Opérations aériennes",
     "description": "The label for category 'Flight ops' in sidebar 'blocksSidebar'"
+  },
+  "sidebar.blocksSidebar.category.Guides": {
+    "message": "Guides",
+    "description": "The label for category 'Guides' in sidebar 'blocksSidebar'"
   }
 }

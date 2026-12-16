@@ -1,0 +1,109 @@
+{
+  "source": "blocks/guides/aviation.md",
+  "segments": {
+    "77a71f3c957b": {
+      "source": "Aviation screens",
+      "translation": "Havacılık ekranları"
+    },
+    "9a2e9d7c1fc5": {
+      "source": "How operational screens show status, delays, times, codes and alerts, so staff can spot a problem quickly.",
+      "translation": "Operasyon ekranlarında durum, gecikme, saat, kod ve uyarıların, personelin sorunu hızla fark edeceği şekilde nasıl gösterileceği."
+    },
+    "3f346acda83e": {
+      "source": "# Aviation screens {#aviation-screens}",
+      "translation": "# Havacılık ekranları {#aviation-screens}"
+    },
+    "8f7910cd7a15": {
+      "source": "These rules are for screens used by operations staff, such as dispatch, crew\ncontrol and ground handling. The blocks follow them. If your operation has its\nown rules, those come first.",
+      "translation": "Bu kurallar dispeç, ekip kontrol ve yer hizmetleri gibi operasyon personelinin kullandığı ekranlar içindir.\nBloklar bu kurallara uyar. Operasyonunuzun kendi kuralları varsa önce onlar geçerlidir."
+    },
+    "2440b53faed8": {
+      "source": "## Make problems stand out {#make-problems-stand-out}",
+      "translation": "## Sorunları öne çıkarın {#make-problems-stand-out}"
+    },
+    "12e194f79e06": {
+      "source": "- A normal flight looks calm. Use strong colour only where someone has to act.\n- Never show a status by colour alone. Add text, an icon or a shape.\n- Keep what drives the decision visible without a hover, a click or a scroll.\n- Operations staff compare many flights at once. Keep screens dense, and use\n  alignment and grouping to keep them readable.\n- Control rooms are often dark. Check the dark theme first.",
+      "translation": "- Normal bir uçuş sakin görünür. Güçlü rengi yalnızca birinin harekete geçmesi gereken yerde kullanın.\n- Durumu asla yalnızca renkle göstermeyin. Metin, ikon veya şekil ekleyin.\n- Kararı belirleyen bilgi; üzerine gelmeden, tıklamadan ve kaydırmadan görünsün.\n- Operasyon personeli aynı anda çok sayıda uçuşu karşılaştırır. Ekranları yoğun tutun; okunabilirliği\n  hizalama ve gruplamayla sağlayın.\n- Kontrol odaları çoğu zaman karanlıktır. Önce koyu temayı kontrol edin."
+    },
+    "98fbf2874e4b": {
+      "source": "## Status colours {#status-colours}",
+      "translation": "## Durum renkleri {#status-colours}"
+    },
+    "86f58ae3a287": {
+      "source": "| Meaning                                   | Token family                   |\n| ----------------------------------------- | ------------------------------ |\n| On time, within limits, completed         | `--states-success-*`           |\n| Delayed, close to a limit                 | `--states-warning-*`           |\n| Cancelled, over a limit, needs action now | `--states-danger-*`            |\n| In progress, for information              | `--states-info-*`              |\n| Checked by a second person                | `--states-verified-*`          |\n| Diverted or rerouted                      | `--purple-*`                   |\n| Finished or inactive                      | Neutral text and border tokens |",
+      "translation": "| Anlam | Token ailesi |\n| --- | --- |\n| Zamanında, sınırlar içinde, tamamlandı | `--states-success-*` |\n| Gecikmeli, sınıra yakın | `--states-warning-*` |\n| İptal, sınır aşıldı, hemen müdahale gerekiyor | `--states-danger-*` |\n| Sürüyor, bilgi amaçlı | `--states-info-*` |\n| İkinci bir kişi tarafından kontrol edildi | `--states-verified-*` |\n| Divert edildi veya rotası değişti | `--purple-*` |\n| Bitti veya etkin değil | Nötr metin ve kenarlık token'ları |"
+    },
+    "a3164fd1f5ad": {
+      "source": "On a [Badge](/docs/components/badge), [Sign](/docs/components/sign) or\n[Alert](/docs/components/alert), choose the matching `variant` instead of using\nthe token directly.",
+      "translation": "[Badge](/docs/components/badge), [Sign](/docs/components/sign) veya\n[Alert](/docs/components/alert) kullanırken token'ı doğrudan kullanmak yerine uygun `variant`\ndeğerini seçin."
+    },
+    "0d161ea7ff22": {
+      "source": "## Delays {#delays}",
+      "translation": "## Gecikmeler {#delays}"
+    },
+    "9682e7aa6ef7": {
+      "source": "| Delay              | Show             |\n| ------------------ | ---------------- |\n| Under 15 minutes   | On time, green   |\n| 15 to 59 minutes   | `DLY +35`, amber |\n| 60 minutes or more | `DLY +75`, red   |",
+      "translation": "| Gecikme | Gösterim |\n| --- | --- |\n| 15 dakikadan az | Zamanında, yeşil |\n| 15-59 dakika | `DLY +35`, sarı |\n| 60 dakika ve üzeri | `DLY +75`, kırmızı |"
+    },
+    "15f09a6eadb9": {
+      "source": "Always show the difference in minutes, not only the word \"Delayed\". These limits\nare the defaults in the blocks; change them to match your operation.",
+      "translation": "Yalnızca \"Gecikmeli\" yazmayın, farkı her zaman dakika olarak gösterin. Bu sınırlar bloklardaki varsayılan\ndeğerlerdir; kendi operasyonunuza göre değiştirin."
+    },
+    "7f9ce8f30437": {
+      "source": "## Times {#times}",
+      "translation": "## Saatler {#times}"
+    },
+    "6b16e0a8a758": {
+      "source": "- Use the 24-hour clock, never AM and PM.\n- Name the time zone once, in the column or group header: `STD · UTC`.\n- When one view mixes zones, mark every value: `14:30Z`, `14:30 LT IST`.\n- When a time falls on another day, show the difference: `01:20 +1`.\n- Write durations as `2h 15m`.\n- Use tabular figures (`font-variant-numeric: tabular-nums`), so digits line up.",
+      "translation": "- 24 saatlik gösterim kullanın, asla AM ve PM kullanmayın.\n- Saat dilimini bir kez, sütun veya grup başlığında belirtin: `STD · UTC`.\n- Bir görünümde farklı dilimler varsa her değeri işaretleyin: `14:30Z`, `14:30 LT IST`.\n- Saat başka bir güne denk geliyorsa farkı gösterin: `01:20 +1`.\n- Süreleri `2h 15m` biçiminde yazın.\n- Rakamlar hizalansın diye eşit genişlikli rakam kullanın (`font-variant-numeric: tabular-nums`)."
+    },
+    "561242721156": {
+      "source": "| Code     | Meaning                         |\n| -------- | ------------------------------- |\n| STD, STA | Scheduled departure and arrival |\n| ETD, ETA | Estimated departure and arrival |\n| ATD, ATA | Actual departure and arrival    |\n| OUT, OFF | Left the gate, took off         |\n| ON, IN   | Landed, reached the gate        |",
+      "translation": "| Kod | Anlam |\n| --- | --- |\n| STD, STA | Planlanan kalkış ve varış |\n| ETD, ETA | Tahmini kalkış ve varış |\n| ATD, ATA | Gerçekleşen kalkış ve varış |\n| OUT, OFF | Kapıdan ayrıldı, havalandı |\n| ON, IN | İndi, kapıya ulaştı |"
+    },
+    "b57d177f2fb2": {
+      "source": "## Codes and units {#codes-and-units}",
+      "translation": "## Kodlar ve birimler {#codes-and-units}"
+    },
+    "dd6df3058b5d": {
+      "source": "- **Airports**: ICAO codes (`LTFM`) for operations staff, IATA codes (`IST`) for\n  passengers. Keep the full name one hover or tap away.\n- **Flight number**: no hyphen or space, `ZZ204`.\n- **Registration**: with the hyphen, `XX-ABC`.\n- **Callsign**: next to the flight number and less prominent, only where staff\n  talk to air traffic control.\n- **Units**: always written out, such as `kg`, `ft`, `NM` and `kt`.",
+      "translation": "- **Havalimanları**: operasyon personeli için ICAO kodu (`LTFM`), yolcular için IATA kodu (`IST`). Tam ad,\n  üzerine gelince veya dokununca görünsün.\n- **Uçuş numarası**: tire ve boşluk yok, `ZZ204`.\n- **Tescil**: tireyle, `XX-ABC`.\n- **Çağrı adı**: uçuş numarasının yanında ve daha az belirgin; yalnızca personelin hava trafik kontrolle\n  konuştuğu yerde.\n- **Birimler**: her zaman yazılır; örneğin `kg`, `ft`, `NM` ve `kt`."
+    },
+    "9100e37821e4": {
+      "source": "## Alerts {#alerts}",
+      "translation": "## Uyarılar {#alerts}"
+    },
+    "342272fc303e": {
+      "source": "| Level       | When                                                 | Behaviour                                   |\n| ----------- | ---------------------------------------------------- | ------------------------------------------- |\n| Critical    | Someone must act now, such as a missing crew member  | Stays in view until someone acknowledges it |\n| Warning     | Needs attention soon, such as a duty limit coming up | Stays in the alert list                     |\n| Information | Good to know, such as a gate change                  | Leaves the list once read                   |",
+      "translation": "| Düzey | Ne zaman | Davranış |\n| --- | --- | --- |\n| Kritik | Birinin hemen harekete geçmesi gerekiyor; örneğin eksik ekip üyesi | Biri onaylayana kadar görünür kalır |\n| Uyarı | Yakında ilgilenilmesi gerekiyor; örneğin yaklaşan görev süresi sınırı | Uyarı listesinde kalır |\n| Bilgi | Bilinmesi iyi olur; örneğin kapı değişikliği | Okununca listeden çıkar |"
+    },
+    "3220d18dbda0": {
+      "source": "Show who acknowledged a critical alert and when. Do not let people snooze it.",
+      "translation": "Kritik bir uyarıyı kimin, ne zaman onayladığını gösterin. Ertelenmesine izin vermeyin."
+    },
+    "8a49d8c43748": {
+      "source": "## Old and missing data {#old-and-missing-data}",
+      "translation": "## Eski ve eksik veri {#old-and-missing-data}"
+    },
+    "84077dceb3e9": {
+      "source": "An old position that looks current is worse than no position. Keep these states\napart:",
+      "translation": "Güncel görünen eski bir konum, hiç konum olmamasından daha kötüdür. Bu durumları birbirinden\nayırın:"
+    },
+    "12657bbdcf83": {
+      "source": "| State       | What to show                                                      |\n| ----------- | ----------------------------------------------------------------- |\n| Loading     | [Skeleton](/docs/components/skeleton) in the shape of the content |\n| Out of date | The last value, muted, with its age                               |\n| Offline     | A notice with the time of the last update                         |\n| Failed      | [Alert](/docs/components/alert) with a way to try again           |",
+      "translation": "| Durum | Ne gösterilir |\n| --- | --- |\n| Yükleniyor | İçeriğin biçiminde [Skeleton](/docs/components/skeleton) |\n| Güncel değil | Son değer, soluk renkte ve yaşıyla birlikte |\n| Çevrimdışı | Son güncelleme saatini içeren bir bildirim |\n| Başarısız | Yeniden deneme seçeneği olan [Alert](/docs/components/alert) |"
+    },
+    "c03ef8770669": {
+      "source": "Put the time of the last update next to the data it describes.",
+      "translation": "Son güncelleme saatini, ait olduğu verinin yanına koyun."
+    },
+    "d77b5c36a9be": {
+      "source": "## Critical actions {#critical-actions}",
+      "translation": "## Kritik işlemler {#critical-actions}"
+    },
+    "b61cca1e32a3": {
+      "source": "For actions such as releasing a flight, ask in a\n[Dialog](/docs/components/dialog) that names the flight and the consequence. If\na second person has to approve, show that the action is waiting, and record both\nnames and times.",
+      "translation": "Uçuşu serbest bırakmak gibi işlemlerde, uçuşu ve sonucu belirten bir [Dialog](/docs/components/dialog) ile onay alın.\nİkinci bir kişinin onayı gerekiyorsa işlemin beklediğini gösterin, iki kişinin adını ve onay saatlerini\nkaydedin."
+    }
+  }
+}

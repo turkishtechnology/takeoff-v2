@@ -37,6 +37,10 @@
       "source": "## Changing a block {#changing-a-block}",
       "translation": "## Bloğu değiştirme {#changing-a-block}"
     },
+    "f89f472dc385": {
+      "source": "Before you change what a block shows, read\n[Aviation screens](./guides/aviation.md) and\n[Writing interface text](./guides/copy.md).",
+      "translation": "Bloğun gösterdiği içeriği değiştirmeden önce [Havacılık ekranları](./guides/aviation.md) ve\n[Arayüz metni yazma](./guides/copy.md) sayfalarını okuyun."
+    },
     "8e7167fbfb17": {
       "source": "- Use a component's props first, then `className` for layout.\n- Keep using tokens instead of fixed colours. See\n  [Theming](/docs/foundations/theming).\n- Do not select classes that start with `tk-`. They belong to the components and\n  can change in any release.",
       "translation": "- Önce bileşenin prop'larını, sonra yerleşim için `className` kullanın.\n- Sabit renkler yerine token kullanmaya devam edin. Bkz.\n  [Tema](/docs/foundations/theming).\n- `tk-` ile başlayan sınıfları seçmeyin. Bunlar bileşenlere aittir ve her sürümde\n  değişebilir."

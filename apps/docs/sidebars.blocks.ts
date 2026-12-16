@@ -6,6 +6,12 @@ const sidebars: SidebarsConfig = {
     'usage',
     {
       type: 'category',
+      label: 'Guides',
+      collapsed: false,
+      items: ['guides/aviation', 'guides/copy'],
+    },
+    {
+      type: 'category',
       label: 'Flight ops',
       collapsed: false,
       items: ['flight-ops/flight-progress-header'],

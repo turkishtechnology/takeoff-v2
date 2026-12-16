@@ -1,0 +1,101 @@
+{
+  "source": "blocks/guides/copy.md",
+  "segments": {
+    "35a2b6e6b59a": {
+      "source": "Writing interface text",
+      "translation": "كتابة نصوص الواجهة"
+    },
+    "d1c39f58bbde": {
+      "source": "How to word alerts, buttons, statuses, empty states and errors on operational screens, in English and Turkish.",
+      "translation": "كيف تصوغ التنبيهات والأزرار والحالات والحالات الفارغة والأخطاء في شاشات العمليات، بالإنجليزية والتركية."
+    },
+    "e264765f6936": {
+      "source": "Interface text",
+      "translation": "نصوص الواجهة"
+    },
+    "48a9b5e6a4d1": {
+      "source": "# Writing interface text {#writing-interface-text}",
+      "translation": "# كتابة نصوص الواجهة {#writing-interface-text}"
+    },
+    "559ad7ffadae": {
+      "source": "Text on an operational screen helps someone decide what to do next. Name the\nflight, say what happened, then say what to do.",
+      "translation": "يساعد النص في شاشة العمليات شخصًا على تحديد خطوته التالية. اذكر الرحلة، ثم ما حدث، ثم ما يجب\nفعله."
+    },
+    "bcb8fb6a4955": {
+      "source": "| Instead of     | Write                                                   |\n| -------------- | ------------------------------------------------------- |\n| Flight delayed | ZZ204 departs at 15:05, 35 minutes late: ATC slot       |\n| Error          | Couldn’t save the fuel figure. The connection was lost. |\n| OK             | Release flight                                          |",
+      "translation": "| بدلًا من | اكتب |\n| --- | --- |\n| تأخرت الرحلة | تغادر ZZ204 في 15:05 بتأخير 35 دقيقة: فترة ATC |\n| خطأ | تعذّر حفظ قيمة الوقود. انقطع الاتصال. |\n| موافق | الإفراج عن الرحلة |"
+    },
+    "9100e37821e4": {
+      "source": "## Alerts {#alerts}",
+      "translation": "## التنبيهات {#alerts}"
+    },
+    "5002b376ea7e": {
+      "source": "Start with the flight or aircraft, then what happened, then what to do.",
+      "translation": "ابدأ بالرحلة أو الطائرة، ثم ما حدث، ثم ما يجب فعله."
+    },
+    "ade9985e118a": {
+      "source": "| Level       | Example                                                              | Button           |\n| ----------- | -------------------------------------------------------------------- | ---------------- |\n| Critical    | ZZ204 has no captain. 3 standby pilots are available.                | Assign crew      |\n| Warning     | ZZ512 is delayed by 45 minutes. 12 passengers may miss a connection. | View connections |\n| Information | ZZ318 moved from gate C4 to C7.                                      | None             |",
+      "translation": "| المستوى | مثال | الزر |\n| --- | --- | --- |\n| حرج | لا يوجد قائد للرحلة ZZ204. يتوفر 3 طيارين احتياطيين. | تعيين طاقم |\n| تحذير | تأخرت ZZ512 لمدة 45 دقيقة. قد يفوّت 12 مسافرًا رحلاتهم التالية. | عرض الرحلات التالية |\n| معلومة | انتقلت ZZ318 من البوابة C4 إلى C7. | لا يوجد |"
+    },
+    "345db086bae7": {
+      "source": "- Do not use \"Error\" or \"Warning\" as the message.\n- Do not use exclamation marks. The colour and the position show the urgency.",
+      "translation": "- لا تستخدم \"خطأ\" أو \"تحذير\" كنص للرسالة.\n- لا تستخدم علامات التعجب. اللون والموضع يُظهران درجة الإلحاح."
+    },
+    "de5982b7601d": {
+      "source": "## Buttons {#buttons}",
+      "translation": "## الأزرار {#buttons}"
+    },
+    "499915deb42a": {
+      "source": "- Use a verb and a noun: \"Assign crew\", \"Swap aircraft\".\n- Name what a destructive action affects: \"Cancel flight ZZ204\".\n- In a confirmation, repeat the action and offer \"Go back\". Avoid \"OK\", \"Yes\"\n  and \"No\", and avoid \"Cancel\" next to an action that cancels a flight.",
+      "translation": "- استخدم فعلًا واسمًا: \"تعيين طاقم\"، \"تبديل الطائرة\".\n- اذكر ما يؤثر فيه الإجراء الهدّام: \"إلغاء الرحلة ZZ204\".\n- في نافذة التأكيد كرّر الإجراء وقدّم خيار \"رجوع\". تجنب \"موافق\" و\"نعم\" و\"لا\"، وتجنب \"إلغاء\" وحدها بجانب\n  إجراء يلغي رحلة."
+    },
+    "db55c2e16d60": {
+      "source": "## Statuses {#statuses}",
+      "translation": "## الحالات {#statuses}"
+    },
+    "ec6de7622500": {
+      "source": "Use one word for one status on every screen.",
+      "translation": "استخدم الكلمة نفسها للحالة نفسها في كل الشاشات."
+    },
+    "22f31cb89002": {
+      "source": "| Code  | Label              | Use it when                                      |\n| ----- | ------------------ | ------------------------------------------------ |\n| `SCH` | Scheduled          | The flight is planned and nothing changed        |\n| `BRD` | Boarding           | Boarding is in progress                          |\n| `DEP` | Departed           | The flight is in the air                         |\n| `ARR` | Arrived            | The flight is on the ground at its destination   |\n| `DLY` | Delayed            | The delay is 15 minutes or more; add the minutes |\n| `CNL` | Cancelled          | The flight will not operate                      |\n| `DVT` | Diverted           | The destination changed during the flight        |\n| `RTN` | Return             | The flight is going back to its origin           |\n| `AOG` | Aircraft on ground | The aircraft cannot fly until it is repaired     |",
+      "translation": "| الرمز | التسمية | متى تُستخدم |\n| --- | --- | --- |\n| `SCH` | مجدولة | الرحلة مخططة ولم يتغير شيء |\n| `BRD` | الصعود | صعود الركاب جارٍ |\n| `DEP` | غادرت | الرحلة في الجو |\n| `ARR` | وصلت | الرحلة على الأرض في وجهتها |\n| `DLY` | متأخرة | التأخير 15 دقيقة أو أكثر؛ أضف الدقائق |\n| `CNL` | ملغاة | لن تُسيَّر الرحلة |\n| `DVT` | محوَّلة | تغيّرت الوجهة أثناء الرحلة |\n| `RTN` | عودة | الرحلة عائدة إلى نقطة المغادرة |\n| `AOG` | طائرة على الأرض | لا يمكن للطائرة الطيران حتى تُصلَح |"
+    },
+    "00fa6877f977": {
+      "source": "## Empty states {#empty-states}",
+      "translation": "## الحالات الفارغة {#empty-states}"
+    },
+    "38d1c639f4be": {
+      "source": "Say what is missing and what to do next:",
+      "translation": "اذكر ما هو غير موجود وما الخطوة التالية:"
+    },
+    "2f01db070c03": {
+      "source": "- \"No active alerts. Monitoring 47 flights.\"\n- \"No flights match ZZ9. Try a flight number, a route or a registration.\"",
+      "translation": "- \"لا توجد تنبيهات نشطة. تجري متابعة 47 رحلة.\"\n- \"لا توجد رحلات تطابق ZZ9. جرّب رقم رحلة أو مسارًا أو تسجيلًا.\""
+    },
+    "f21bb2351855": {
+      "source": "## Errors {#errors}",
+      "translation": "## الأخطاء {#errors}"
+    },
+    "98c2b033cf92": {
+      "source": "Say what went wrong, why, and how to fix it. If the user’s entry is safe, say\nso: \"Couldn’t save the fuel figure. The connection was lost. Your entry is\nkept.\"",
+      "translation": "اذكر ما الذي فشل ولماذا وكيف يُصلَح. إذا كان إدخال المستخدم محفوظًا فقل ذلك: \"تعذّر حفظ قيمة الوقود. انقطع\nالاتصال. إدخالك محفوظ.\""
+    },
+    "bca5d80a8704": {
+      "source": "## Capital letters {#capital-letters}",
+      "translation": "## الأحرف الكبيرة {#capital-letters}"
+    },
+    "ebe29a3985eb": {
+      "source": "Write in sentence case. Use capitals only for codes, such as `IST` and `DLY`,\nand for the titles of critical alerts if your operation expects it.",
+      "translation": "اكتب بحالة الجملة العادية. استخدم الأحرف اللاتينية الكبيرة للرموز فقط، مثل `IST` و`DLY`، ولعناوين التنبيهات\nالحرجة إن كانت عملياتك تتوقع ذلك."
+    },
+    "df8a6a4d7452": {
+      "source": "## Turkish {#turkish}",
+      "translation": "## التركية {#turkish}"
+    },
+    "4db29b05e34d": {
+      "source": "- Keep aviation codes in English: `NOTAM`, `ETD`, `DLY`.\n- Translate actions: \"Release flight\" becomes \"Uçuşu serbest bırak\".\n- Address the user with \"siz\".\n- Change case with the Turkish locale, or \"iptal\" turns into \"IPTAL\" instead of\n  \"İPTAL\": `text.toLocaleUpperCase('tr')`. In CSS, `text-transform` needs\n  `lang=\"tr\"` on the element or the page.",
+      "translation": "- أبقِ رموز الطيران بالإنجليزية: `NOTAM`، `ETD`، `DLY`.\n- ترجم الإجراءات: \"Release flight\" تصبح \"Uçuşu serbest bırak\".\n- خاطب المستخدم بصيغة \"siz\".\n- غيّر حالة الأحرف وفق الإعداد التركي، وإلا تحولت \"iptal\" إلى \"IPTAL\" بدل \"İPTAL\":\n  `text.toLocaleUpperCase('tr')`. في CSS يحتاج `text-transform` إلى `lang=\"tr\"` على العنصر أو\n  الصفحة."
+    }
+  }
+}

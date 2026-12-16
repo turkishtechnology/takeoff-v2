@@ -1,0 +1,109 @@
+{
+  "source": "blocks/guides/aviation.md",
+  "segments": {
+    "77a71f3c957b": {
+      "source": "Aviation screens",
+      "translation": "Écrans aéronautiques"
+    },
+    "9a2e9d7c1fc5": {
+      "source": "How operational screens show status, delays, times, codes and alerts, so staff can spot a problem quickly.",
+      "translation": "Comment les écrans d'exploitation affichent statuts, retards, heures, codes et alertes pour que le personnel repère vite un problème."
+    },
+    "3f346acda83e": {
+      "source": "# Aviation screens {#aviation-screens}",
+      "translation": "# Écrans aéronautiques {#aviation-screens}"
+    },
+    "8f7910cd7a15": {
+      "source": "These rules are for screens used by operations staff, such as dispatch, crew\ncontrol and ground handling. The blocks follow them. If your operation has its\nown rules, those come first.",
+      "translation": "Ces règles concernent les écrans du personnel d'exploitation : dispatch, suivi des équipages, assistance au\nsol. Les blocs les respectent. Si votre exploitation a ses propres règles, elles passent avant."
+    },
+    "2440b53faed8": {
+      "source": "## Make problems stand out {#make-problems-stand-out}",
+      "translation": "## Faire ressortir les problèmes {#make-problems-stand-out}"
+    },
+    "12e194f79e06": {
+      "source": "- A normal flight looks calm. Use strong colour only where someone has to act.\n- Never show a status by colour alone. Add text, an icon or a shape.\n- Keep what drives the decision visible without a hover, a click or a scroll.\n- Operations staff compare many flights at once. Keep screens dense, and use\n  alignment and grouping to keep them readable.\n- Control rooms are often dark. Check the dark theme first.",
+      "translation": "- Un vol normal reste discret. Réservez les couleurs vives aux endroits où quelqu'un doit agir.\n- Ne montrez jamais un statut par la couleur seule. Ajoutez un texte, une icône ou une forme.\n- Ce qui guide la décision doit être visible sans survol, clic ni défilement.\n- Le personnel compare de nombreux vols à la fois. Gardez des écrans denses, et utilisez l'alignement et le\n  regroupement pour qu'ils restent lisibles.\n- Les salles de contrôle sont souvent sombres. Vérifiez d'abord le thème sombre."
+    },
+    "98fbf2874e4b": {
+      "source": "## Status colours {#status-colours}",
+      "translation": "## Couleurs de statut {#status-colours}"
+    },
+    "86f58ae3a287": {
+      "source": "| Meaning                                   | Token family                   |\n| ----------------------------------------- | ------------------------------ |\n| On time, within limits, completed         | `--states-success-*`           |\n| Delayed, close to a limit                 | `--states-warning-*`           |\n| Cancelled, over a limit, needs action now | `--states-danger-*`            |\n| In progress, for information              | `--states-info-*`              |\n| Checked by a second person                | `--states-verified-*`          |\n| Diverted or rerouted                      | `--purple-*`                   |\n| Finished or inactive                      | Neutral text and border tokens |",
+      "translation": "| Signification | Famille de tokens |\n| --- | --- |\n| À l'heure, dans les limites, terminé | `--states-success-*` |\n| En retard, proche d'une limite | `--states-warning-*` |\n| Annulé, limite dépassée, action immédiate requise | `--states-danger-*` |\n| En cours, pour information | `--states-info-*` |\n| Vérifié par une deuxième personne | `--states-verified-*` |\n| Dérouté ou route modifiée | `--purple-*` |\n| Terminé ou inactif | Tokens neutres de texte et de bordure |"
+    },
+    "a3164fd1f5ad": {
+      "source": "On a [Badge](/docs/components/badge), [Sign](/docs/components/sign) or\n[Alert](/docs/components/alert), choose the matching `variant` instead of using\nthe token directly.",
+      "translation": "Sur un [Badge](/docs/components/badge), un [Sign](/docs/components/sign) ou une\n[Alert](/docs/components/alert), choisissez la `variant` correspondante au lieu d'utiliser le token\ndirectement."
+    },
+    "0d161ea7ff22": {
+      "source": "## Delays {#delays}",
+      "translation": "## Retards {#delays}"
+    },
+    "9682e7aa6ef7": {
+      "source": "| Delay              | Show             |\n| ------------------ | ---------------- |\n| Under 15 minutes   | On time, green   |\n| 15 to 59 minutes   | `DLY +35`, amber |\n| 60 minutes or more | `DLY +75`, red   |",
+      "translation": "| Retard | Affichage |\n| --- | --- |\n| Moins de 15 minutes | À l'heure, vert |\n| De 15 à 59 minutes | `DLY +35`, orange |\n| 60 minutes ou plus | `DLY +75`, rouge |"
+    },
+    "15f09a6eadb9": {
+      "source": "Always show the difference in minutes, not only the word \"Delayed\". These limits\nare the defaults in the blocks; change them to match your operation.",
+      "translation": "Affichez toujours l'écart en minutes, pas seulement le mot \"Retardé\". Ces seuils sont ceux des blocs par\ndéfaut ; adaptez-les à votre exploitation."
+    },
+    "7f9ce8f30437": {
+      "source": "## Times {#times}",
+      "translation": "## Heures {#times}"
+    },
+    "6b16e0a8a758": {
+      "source": "- Use the 24-hour clock, never AM and PM.\n- Name the time zone once, in the column or group header: `STD · UTC`.\n- When one view mixes zones, mark every value: `14:30Z`, `14:30 LT IST`.\n- When a time falls on another day, show the difference: `01:20 +1`.\n- Write durations as `2h 15m`.\n- Use tabular figures (`font-variant-numeric: tabular-nums`), so digits line up.",
+      "translation": "- Utilisez le format 24 heures, jamais AM et PM.\n- Indiquez le fuseau une seule fois, dans l'en-tête de colonne ou de groupe : `STD · UTC`.\n- Si une vue mélange les fuseaux, marquez chaque valeur : `14:30Z`, `14:30 LT IST`.\n- Si une heure tombe un autre jour, montrez l'écart : `01:20 +1`.\n- Écrivez les durées sous la forme `2h 15m`.\n- Utilisez des chiffres tabulaires (`font-variant-numeric: tabular-nums`) pour aligner les chiffres."
+    },
+    "561242721156": {
+      "source": "| Code     | Meaning                         |\n| -------- | ------------------------------- |\n| STD, STA | Scheduled departure and arrival |\n| ETD, ETA | Estimated departure and arrival |\n| ATD, ATA | Actual departure and arrival    |\n| OUT, OFF | Left the gate, took off         |\n| ON, IN   | Landed, reached the gate        |",
+      "translation": "| Code | Signification |\n| --- | --- |\n| STD, STA | Départ et arrivée prévus |\n| ETD, ETA | Départ et arrivée estimés |\n| ATD, ATA | Départ et arrivée réels |\n| OUT, OFF | A quitté la porte, a décollé |\n| ON, IN | A atterri, a atteint la porte |"
+    },
+    "b57d177f2fb2": {
+      "source": "## Codes and units {#codes-and-units}",
+      "translation": "## Codes et unités {#codes-and-units}"
+    },
+    "dd6df3058b5d": {
+      "source": "- **Airports**: ICAO codes (`LTFM`) for operations staff, IATA codes (`IST`) for\n  passengers. Keep the full name one hover or tap away.\n- **Flight number**: no hyphen or space, `ZZ204`.\n- **Registration**: with the hyphen, `XX-ABC`.\n- **Callsign**: next to the flight number and less prominent, only where staff\n  talk to air traffic control.\n- **Units**: always written out, such as `kg`, `ft`, `NM` and `kt`.",
+      "translation": "- **Aéroports** : codes ICAO (`LTFM`) pour le personnel d'exploitation, codes IATA (`IST`) pour les passagers.\n  Le nom complet reste accessible au survol ou au toucher.\n- **Numéro de vol** : sans tiret ni espace, `ZZ204`.\n- **Immatriculation** : avec le tiret, `XX-ABC`.\n- **Indicatif d'appel** : à côté du numéro de vol et plus discret, uniquement là où le personnel parle au\n  contrôle aérien.\n- **Unités** : toujours écrites, par exemple `kg`, `ft`, `NM` et `kt`."
+    },
+    "9100e37821e4": {
+      "source": "## Alerts {#alerts}",
+      "translation": "## Alertes {#alerts}"
+    },
+    "342272fc303e": {
+      "source": "| Level       | When                                                 | Behaviour                                   |\n| ----------- | ---------------------------------------------------- | ------------------------------------------- |\n| Critical    | Someone must act now, such as a missing crew member  | Stays in view until someone acknowledges it |\n| Warning     | Needs attention soon, such as a duty limit coming up | Stays in the alert list                     |\n| Information | Good to know, such as a gate change                  | Leaves the list once read                   |",
+      "translation": "| Niveau | Quand | Comportement |\n| --- | --- | --- |\n| Critique | Quelqu'un doit agir maintenant, par exemple s'il manque un membre d'équipage | Reste visible jusqu'à ce que quelqu'un l'acquitte |\n| Avertissement | Demande bientôt de l'attention, par exemple une limite de service qui approche | Reste dans la liste des alertes |\n| Information | Bon à savoir, par exemple un changement de porte | Quitte la liste une fois lue |"
+    },
+    "3220d18dbda0": {
+      "source": "Show who acknowledged a critical alert and when. Do not let people snooze it.",
+      "translation": "Montrez qui a acquitté une alerte critique et quand. Ne permettez pas de la reporter."
+    },
+    "8a49d8c43748": {
+      "source": "## Old and missing data {#old-and-missing-data}",
+      "translation": "## Données anciennes ou manquantes {#old-and-missing-data}"
+    },
+    "84077dceb3e9": {
+      "source": "An old position that looks current is worse than no position. Keep these states\napart:",
+      "translation": "Une position ancienne qui semble actuelle est pire que l'absence de position. Distinguez bien ces\nétats :"
+    },
+    "12657bbdcf83": {
+      "source": "| State       | What to show                                                      |\n| ----------- | ----------------------------------------------------------------- |\n| Loading     | [Skeleton](/docs/components/skeleton) in the shape of the content |\n| Out of date | The last value, muted, with its age                               |\n| Offline     | A notice with the time of the last update                         |\n| Failed      | [Alert](/docs/components/alert) with a way to try again           |",
+      "translation": "| État | Ce qu'il faut afficher |\n| --- | --- |\n| Chargement | [Skeleton](/docs/components/skeleton) à la forme du contenu |\n| Pas à jour | La dernière valeur, atténuée, avec son ancienneté |\n| Hors ligne | Un avis avec l'heure de la dernière mise à jour |\n| Échec | [Alert](/docs/components/alert) avec un moyen de réessayer |"
+    },
+    "c03ef8770669": {
+      "source": "Put the time of the last update next to the data it describes.",
+      "translation": "Placez l'heure de la dernière mise à jour à côté des données concernées."
+    },
+    "d77b5c36a9be": {
+      "source": "## Critical actions {#critical-actions}",
+      "translation": "## Actions critiques {#critical-actions}"
+    },
+    "b61cca1e32a3": {
+      "source": "For actions such as releasing a flight, ask in a\n[Dialog](/docs/components/dialog) that names the flight and the consequence. If\na second person has to approve, show that the action is waiting, and record both\nnames and times.",
+      "translation": "Pour une action comme la libération d'un vol, demandez confirmation dans un [Dialog](/docs/components/dialog) qui nomme\nle vol et la conséquence. Si une deuxième personne doit approuver, montrez que l'action est en attente et\nenregistrez les deux noms et les heures."
+    }
+  }
+}

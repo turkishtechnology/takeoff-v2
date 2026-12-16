@@ -37,6 +37,10 @@
       "source": "## Changing a block {#changing-a-block}",
       "translation": "## تعديل كتلة {#changing-a-block}"
     },
+    "f89f472dc385": {
+      "source": "Before you change what a block shows, read\n[Aviation screens](./guides/aviation.md) and\n[Writing interface text](./guides/copy.md).",
+      "translation": "قبل تغيير ما تعرضه الكتلة، اقرأ [شاشات الطيران](./guides/aviation.md) و\n[كتابة نصوص الواجهة](./guides/copy.md)."
+    },
     "8e7167fbfb17": {
       "source": "- Use a component's props first, then `className` for layout.\n- Keep using tokens instead of fixed colours. See\n  [Theming](/docs/foundations/theming).\n- Do not select classes that start with `tk-`. They belong to the components and\n  can change in any release.",
       "translation": "- استخدم خصائص المكوّن أولًا، ثم `className` للتخطيط.\n- واصل استخدام رموز التصميم بدل الألوان الثابتة. راجع\n  [السمات](/docs/foundations/theming).\n- لا تستهدف الأصناف التي تبدأ بـ `tk-`. فهي تخص المكونات وقد تتغير في أي\n  إصدار."
