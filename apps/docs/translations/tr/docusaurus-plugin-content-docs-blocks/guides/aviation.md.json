@@ -29,9 +29,9 @@
       "source": "## Status colours {#status-colours}",
       "translation": "## Durum renkleri {#status-colours}"
     },
-    "86f58ae3a287": {
-      "source": "| Meaning                                   | Token family                   |\n| ----------------------------------------- | ------------------------------ |\n| On time, within limits, completed         | `--states-success-*`           |\n| Delayed, close to a limit                 | `--states-warning-*`           |\n| Cancelled, over a limit, needs action now | `--states-danger-*`            |\n| In progress, for information              | `--states-info-*`              |\n| Checked by a second person                | `--states-verified-*`          |\n| Diverted or rerouted                      | `--purple-*`                   |\n| Finished or inactive                      | Neutral text and border tokens |",
-      "translation": "| Anlam | Token ailesi |\n| --- | --- |\n| Zamanında, sınırlar içinde, tamamlandı | `--states-success-*` |\n| Gecikmeli, sınıra yakın | `--states-warning-*` |\n| İptal, sınır aşıldı, hemen müdahale gerekiyor | `--states-danger-*` |\n| Sürüyor, bilgi amaçlı | `--states-info-*` |\n| İkinci bir kişi tarafından kontrol edildi | `--states-verified-*` |\n| Divert edildi veya rotası değişti | `--purple-*` |\n| Bitti veya etkin değil | Nötr metin ve kenarlık token'ları |"
+    "3381a4156860": {
+      "source": "| Meaning                                   | Token family                   |\n| ----------------------------------------- | ------------------------------ |\n| On time, within limits, completed         | `--states-success-*`           |\n| Delayed, close to a limit                 | `--states-warning-*`           |\n| Cancelled, over a limit, needs action now | `--states-danger-*`            |\n| In progress, for information              | `--states-info-*`              |\n| Checked by a second person                | `--states-verified-*`          |\n| Diverted or rerouted                      | `--purple-*`                   |\n| Not started or inactive                   | Neutral text and border tokens |",
+      "translation": "| Anlam | Token ailesi |\n| --- | --- |\n| Zamanında, sınırlar içinde, tamamlandı | `--states-success-*` |\n| Gecikmeli, sınıra yakın | `--states-warning-*` |\n| İptal, sınır aşıldı, hemen müdahale gerekiyor | `--states-danger-*` |\n| Sürüyor, bilgi amaçlı | `--states-info-*` |\n| İkinci bir kişi tarafından kontrol edildi | `--states-verified-*` |\n| Divert edildi veya rotası değişti | `--purple-*` |\n| Başlamadı veya etkin değil | Nötr metin ve kenarlık token'ları |"
     },
     "a3164fd1f5ad": {
       "source": "On a [Badge](/docs/components/badge), [Sign](/docs/components/sign) or\n[Alert](/docs/components/alert), choose the matching `variant` instead of using\nthe token directly.",
@@ -45,17 +45,17 @@
       "source": "| Delay              | Show             |\n| ------------------ | ---------------- |\n| Under 15 minutes   | On time, green   |\n| 15 to 59 minutes   | `DLY +35`, amber |\n| 60 minutes or more | `DLY +75`, red   |",
       "translation": "| Gecikme | Gösterim |\n| --- | --- |\n| 15 dakikadan az | Zamanında, yeşil |\n| 15-59 dakika | `DLY +35`, sarı |\n| 60 dakika ve üzeri | `DLY +75`, kırmızı |"
     },
-    "15f09a6eadb9": {
-      "source": "Always show the difference in minutes, not only the word \"Delayed\". These limits\nare the defaults in the blocks; change them to match your operation.",
-      "translation": "Yalnızca \"Gecikmeli\" yazmayın, farkı her zaman dakika olarak gösterin. Bu sınırlar bloklardaki varsayılan\ndeğerlerdir; kendi operasyonunuza göre değiştirin."
+    "9d6c598689e7": {
+      "source": "Always show the difference in minutes, not only the word \"Delayed\". These limits\nare the defaults in the blocks for flight departure and arrival; change them to\nmatch your operation. Ground tasks and connections need shorter limits of their\nown, because a delay of a few minutes already matters there.",
+      "translation": "Yalnızca \"Gecikmeli\" yazmayın, farkı her zaman dakika olarak gösterin. Bu sınırlar, bloklarda uçuşun kalkışı ve\nvarışı için kullanılan varsayılan değerlerdir; kendi operasyonunuza göre değiştirin. Yer hizmeti işleri ve\naktarmalar için daha kısa, ayrı sınırlar gerekir; çünkü orada birkaç dakikalık gecikme bile önemlidir."
     },
     "7f9ce8f30437": {
       "source": "## Times {#times}",
       "translation": "## Saatler {#times}"
     },
-    "6b16e0a8a758": {
-      "source": "- Use the 24-hour clock, never AM and PM.\n- Name the time zone once, in the column or group header: `STD · UTC`.\n- When one view mixes zones, mark every value: `14:30Z`, `14:30 LT IST`.\n- When a time falls on another day, show the difference: `01:20 +1`.\n- Write durations as `2h 15m`.\n- Use tabular figures (`font-variant-numeric: tabular-nums`), so digits line up.",
-      "translation": "- 24 saatlik gösterim kullanın, asla AM ve PM kullanmayın.\n- Saat dilimini bir kez, sütun veya grup başlığında belirtin: `STD · UTC`.\n- Bir görünümde farklı dilimler varsa her değeri işaretleyin: `14:30Z`, `14:30 LT IST`.\n- Saat başka bir güne denk geliyorsa farkı gösterin: `01:20 +1`.\n- Süreleri `2h 15m` biçiminde yazın.\n- Rakamlar hizalansın diye eşit genişlikli rakam kullanın (`font-variant-numeric: tabular-nums`)."
+    "9e0e1a6d1bf6": {
+      "source": "- Use the 24-hour clock, never AM and PM.\n- Name the time zone once, in the column or group header: `STD · UTC`.\n- When one view mixes zones, mark every value: `14:30Z`, `14:30 LT IST`.\n- When a time falls on another day, show the difference: `01:20 +1`.\n- Mark an estimate that stands among actual times: `est. 09:20`.\n- Write durations as `2h 15m`.\n- Use tabular figures (`font-variant-numeric: tabular-nums`), so digits line up.",
+      "translation": "- 24 saatlik gösterim kullanın, asla AM ve PM kullanmayın.\n- Saat dilimini bir kez, sütun veya grup başlığında belirtin: `STD · UTC`.\n- Bir görünümde farklı dilimler varsa her değeri işaretleyin: `14:30Z`, `14:30 LT IST`.\n- Saat başka bir güne denk geliyorsa farkı gösterin: `01:20 +1`.\n- Gerçekleşen saatlerin arasında duran bir tahmini işaretleyin: `est. 09:20`.\n- Süreleri `2h 15m` biçiminde yazın.\n- Rakamlar hizalansın diye eşit genişlikli rakam kullanın (`font-variant-numeric: tabular-nums`)."
     },
     "561242721156": {
       "source": "| Code     | Meaning                         |\n| -------- | ------------------------------- |\n| STD, STA | Scheduled departure and arrival |\n| ETD, ETA | Estimated departure and arrival |\n| ATD, ATA | Actual departure and arrival    |\n| OUT, OFF | Left the gate, took off         |\n| ON, IN   | Landed, reached the gate        |",

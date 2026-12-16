@@ -42,7 +42,7 @@ const repoRoot = resolve(scriptDir, '..');
 const skillsDir = join(repoRoot, '.agents/skills');
 
 const DOCS_URL = 'https://v2.takeoffui.com';
-const NON_COMPONENT_SKILLS = new Set(['takeoff-ui', 'takeoff-component-workflow']);
+const NON_COMPONENT_SKILLS = new Set(['takeoff-ui', 'takeoff-component-workflow', 'takeoff-block']);
 
 const MIGRATION_SKILL = 'migrate-takeoff-v1';
 

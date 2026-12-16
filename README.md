@@ -59,6 +59,8 @@ AI skills — consuming the library:
   total, `takeoff-accordion` … `takeoff-tooltip`), each with import, examples,
   key props, accessibility notes, and a verbatim Copy-page doc under
   `references/`
+- [`.agents/skills/takeoff-block`](./.agents/skills/takeoff-block/SKILL.md) —
+  build a block: a ready section of an aviation screen to copy and edit
 
 AI workflows — building the library:
 

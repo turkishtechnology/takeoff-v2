@@ -29,9 +29,9 @@
       "source": "## Status colours {#status-colours}",
       "translation": "## Statusfarben {#status-colours}"
     },
-    "86f58ae3a287": {
-      "source": "| Meaning                                   | Token family                   |\n| ----------------------------------------- | ------------------------------ |\n| On time, within limits, completed         | `--states-success-*`           |\n| Delayed, close to a limit                 | `--states-warning-*`           |\n| Cancelled, over a limit, needs action now | `--states-danger-*`            |\n| In progress, for information              | `--states-info-*`              |\n| Checked by a second person                | `--states-verified-*`          |\n| Diverted or rerouted                      | `--purple-*`                   |\n| Finished or inactive                      | Neutral text and border tokens |",
-      "translation": "| Bedeutung | Token-Familie |\n| --- | --- |\n| Pünktlich, innerhalb der Grenzen, abgeschlossen | `--states-success-*` |\n| Verspätet, nahe an einer Grenze | `--states-warning-*` |\n| Annulliert, über einer Grenze, sofortiges Handeln nötig | `--states-danger-*` |\n| In Bearbeitung, zur Information | `--states-info-*` |\n| Von einer zweiten Person geprüft | `--states-verified-*` |\n| Umgeleitet oder mit geänderter Route | `--purple-*` |\n| Beendet oder inaktiv | Neutrale Text- und Rahmen-Tokens |"
+    "3381a4156860": {
+      "source": "| Meaning                                   | Token family                   |\n| ----------------------------------------- | ------------------------------ |\n| On time, within limits, completed         | `--states-success-*`           |\n| Delayed, close to a limit                 | `--states-warning-*`           |\n| Cancelled, over a limit, needs action now | `--states-danger-*`            |\n| In progress, for information              | `--states-info-*`              |\n| Checked by a second person                | `--states-verified-*`          |\n| Diverted or rerouted                      | `--purple-*`                   |\n| Not started or inactive                   | Neutral text and border tokens |",
+      "translation": "| Bedeutung | Token-Familie |\n| --- | --- |\n| Pünktlich, innerhalb der Grenzen, abgeschlossen | `--states-success-*` |\n| Verspätet, nahe an einer Grenze | `--states-warning-*` |\n| Annulliert, über einer Grenze, sofortiges Handeln nötig | `--states-danger-*` |\n| In Bearbeitung, zur Information | `--states-info-*` |\n| Von einer zweiten Person geprüft | `--states-verified-*` |\n| Umgeleitet oder mit geänderter Route | `--purple-*` |\n| Nicht begonnen oder inaktiv | Neutrale Text- und Rahmen-Tokens |"
     },
     "a3164fd1f5ad": {
       "source": "On a [Badge](/docs/components/badge), [Sign](/docs/components/sign) or\n[Alert](/docs/components/alert), choose the matching `variant` instead of using\nthe token directly.",
@@ -45,17 +45,17 @@
       "source": "| Delay              | Show             |\n| ------------------ | ---------------- |\n| Under 15 minutes   | On time, green   |\n| 15 to 59 minutes   | `DLY +35`, amber |\n| 60 minutes or more | `DLY +75`, red   |",
       "translation": "| Verspätung | Anzeige |\n| --- | --- |\n| Unter 15 Minuten | Pünktlich, grün |\n| 15 bis 59 Minuten | `DLY +35`, gelb |\n| 60 Minuten oder mehr | `DLY +75`, rot |"
     },
-    "15f09a6eadb9": {
-      "source": "Always show the difference in minutes, not only the word \"Delayed\". These limits\nare the defaults in the blocks; change them to match your operation.",
-      "translation": "Zeigen Sie immer die Differenz in Minuten, nicht nur das Wort \"Verspätet\". Diese Grenzen sind die Vorgaben\nin den Blöcken; passen Sie sie an Ihren Betrieb an."
+    "9d6c598689e7": {
+      "source": "Always show the difference in minutes, not only the word \"Delayed\". These limits\nare the defaults in the blocks for flight departure and arrival; change them to\nmatch your operation. Ground tasks and connections need shorter limits of their\nown, because a delay of a few minutes already matters there.",
+      "translation": "Zeigen Sie immer die Abweichung in Minuten, nicht nur das Wort \"Verspätet\". Diese Grenzen sind die Vorgaben der\nBlöcke für Abflug und Ankunft; passen Sie sie an Ihren Betrieb an. Bodenprozesse und Anschlüsse brauchen eigene,\nkürzere Grenzen, weil dort schon wenige Minuten zählen."
     },
     "7f9ce8f30437": {
       "source": "## Times {#times}",
       "translation": "## Zeiten {#times}"
     },
-    "6b16e0a8a758": {
-      "source": "- Use the 24-hour clock, never AM and PM.\n- Name the time zone once, in the column or group header: `STD · UTC`.\n- When one view mixes zones, mark every value: `14:30Z`, `14:30 LT IST`.\n- When a time falls on another day, show the difference: `01:20 +1`.\n- Write durations as `2h 15m`.\n- Use tabular figures (`font-variant-numeric: tabular-nums`), so digits line up.",
-      "translation": "- Verwenden Sie das 24-Stunden-Format, nie AM und PM.\n- Nennen Sie die Zeitzone einmal, in der Spalten- oder Gruppenüberschrift: `STD · UTC`.\n- Kommen in einer Ansicht mehrere Zonen vor, kennzeichnen Sie jeden Wert: `14:30Z`, `14:30 LT IST`.\n- Fällt eine Zeit auf einen anderen Tag, zeigen Sie die Differenz: `01:20 +1`.\n- Schreiben Sie Zeitspannen als `2h 15m`.\n- Verwenden Sie Tabellenziffern (`font-variant-numeric: tabular-nums`), damit die Ziffern fluchten."
+    "9e0e1a6d1bf6": {
+      "source": "- Use the 24-hour clock, never AM and PM.\n- Name the time zone once, in the column or group header: `STD · UTC`.\n- When one view mixes zones, mark every value: `14:30Z`, `14:30 LT IST`.\n- When a time falls on another day, show the difference: `01:20 +1`.\n- Mark an estimate that stands among actual times: `est. 09:20`.\n- Write durations as `2h 15m`.\n- Use tabular figures (`font-variant-numeric: tabular-nums`), so digits line up.",
+      "translation": "- Verwenden Sie das 24-Stunden-Format, nie AM und PM.\n- Nennen Sie die Zeitzone einmal, in der Spalten- oder Gruppenüberschrift: `STD · UTC`.\n- Kommen in einer Ansicht mehrere Zonen vor, kennzeichnen Sie jeden Wert: `14:30Z`, `14:30 LT IST`.\n- Fällt eine Zeit auf einen anderen Tag, zeigen Sie die Differenz: `01:20 +1`.\n- Kennzeichnen Sie eine Schätzung, die zwischen tatsächlichen Zeiten steht: `est. 09:20`.\n- Schreiben Sie Zeitspannen als `2h 15m`.\n- Verwenden Sie Tabellenziffern (`font-variant-numeric: tabular-nums`), damit die Ziffern fluchten."
     },
     "561242721156": {
       "source": "| Code     | Meaning                         |\n| -------- | ------------------------------- |\n| STD, STA | Scheduled departure and arrival |\n| ETD, ETA | Estimated departure and arrival |\n| ATD, ATA | Actual departure and arrival    |\n| OUT, OFF | Left the gate, took off         |\n| ON, IN   | Landed, reached the gate        |",

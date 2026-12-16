@@ -187,6 +187,10 @@ but no component behind them.
 typable field. Covers the masked-field variant, ranges, presets, localization
 across both halves, and the two styling hooks the composition needs.
 
+**`takeoff-block`** — a section of an aviation screen, such as a flight header
+or a flight list, built as open JSX that people copy and edit. Covers the files,
+the states, the sample data and the checks.
+
 ## Forms
 
 `Field` + the controls integrate with React Hook Form and TanStack Form.

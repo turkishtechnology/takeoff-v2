@@ -31,7 +31,7 @@ own rules, those come first.
 | In progress, for information              | `--states-info-*`              |
 | Checked by a second person                | `--states-verified-*`          |
 | Diverted or rerouted                      | `--purple-*`                   |
-| Finished or inactive                      | Neutral text and border tokens |
+| Not started or inactive                   | Neutral text and border tokens |
 
 On a [Badge](/docs/components/badge), [Sign](/docs/components/sign) or
 [Alert](/docs/components/alert), choose the matching `variant` instead of using
@@ -46,7 +46,9 @@ the token directly.
 | 60 minutes or more | `DLY +75`, red   |
 
 Always show the difference in minutes, not only the word "Delayed". These limits
-are the defaults in the blocks; change them to match your operation.
+are the defaults in the blocks for flight departure and arrival; change them to
+match your operation. Ground tasks and connections need shorter limits of their
+own, because a delay of a few minutes already matters there.
 
 ## Times
 
@@ -54,6 +56,7 @@ are the defaults in the blocks; change them to match your operation.
 - Name the time zone once, in the column or group header: `STD · UTC`.
 - When one view mixes zones, mark every value: `14:30Z`, `14:30 LT IST`.
 - When a time falls on another day, show the difference: `01:20 +1`.
+- Mark an estimate that stands among actual times: `est. 09:20`.
 - Write durations as `2h 15m`.
 - Use tabular figures (`font-variant-numeric: tabular-nums`), so digits line up.
 

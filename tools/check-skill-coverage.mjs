@@ -42,8 +42,11 @@ const routerSkill = resolve(skillsDir, 'takeoff-ui/SKILL.md');
  * routes a docs page to `takeoff-<page-slug>/SKILL.md` and would otherwise
  * publish the page with no guidance attached. See
  * `docs/datepicker-contract.md`.
+ *
+ * `takeoff-block` builds screen sections for the Takeoff Blocks docs area; the
+ * package ships no blocks.
  */
-const NON_COMPONENT_SKILLS = new Set(['takeoff-ui', 'takeoff-component-workflow', 'takeoff-datepicker']);
+const NON_COMPONENT_SKILLS = new Set(['takeoff-ui', 'takeoff-component-workflow', 'takeoff-datepicker', 'takeoff-block']);
 
 const errors = [];
 

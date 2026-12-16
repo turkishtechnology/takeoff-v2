@@ -37,7 +37,7 @@ const repoRoot = resolve(scriptDir, '..');
 const skillsDir = join(repoRoot, '.agents/skills');
 const componentsDir = join(repoRoot, 'packages/react-spar/src/components');
 
-const NON_COMPONENT_SKILLS = new Set(['takeoff-ui', 'takeoff-component-workflow']);
+const NON_COMPONENT_SKILLS = new Set(['takeoff-ui', 'takeoff-component-workflow', 'takeoff-block']);
 
 /**
  * Props every component inherits from the polymorphic/HTML surface. They are
