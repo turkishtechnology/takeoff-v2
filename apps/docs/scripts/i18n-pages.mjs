@@ -46,6 +46,7 @@ const PLUGINS = [
   { source: 'docs', plugin: 'docusaurus-plugin-content-docs' },
   { source: 'headless', plugin: 'docusaurus-plugin-content-docs-headless' },
   { source: 'icons', plugin: 'docusaurus-plugin-content-docs-icons' },
+  { source: 'blocks', plugin: 'docusaurus-plugin-content-docs-blocks' },
 ];
 
 // The same slugger Docusaurus uses for heading anchors.

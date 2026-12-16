@@ -1371,5 +1371,53 @@
   "changelog.githubRelease": {
     "message": "إصدار GitHub",
     "description": "Link to the GitHub Release of a package version in the changelog"
+  },
+  "blockPreview.state.default": {
+    "message": "الافتراضي",
+    "description": "Block example: the usual state"
+  },
+  "blockPreview.state.loading": {
+    "message": "جارٍ التحميل",
+    "description": "Block example: data is loading"
+  },
+  "blockPreview.state.empty": {
+    "message": "فارغ",
+    "description": "Block example: there is no data"
+  },
+  "blockPreview.state.error": {
+    "message": "خطأ",
+    "description": "Block example: loading failed"
+  },
+  "blockPreview.state": {
+    "message": "الحالة",
+    "description": "Accessible name of the block state switch"
+  },
+  "blockPreview.width": {
+    "message": "عرض المعاينة",
+    "description": "Accessible name of the block width switch"
+  },
+  "blockPreview.width.full": {
+    "message": "العرض الكامل",
+    "description": "Block preview as wide as the page"
+  },
+  "blockPreview.width.tablet": {
+    "message": "جهاز لوحي",
+    "description": "Block preview at tablet width"
+  },
+  "blockPreview.width.mobile": {
+    "message": "هاتف",
+    "description": "Block preview at phone width"
+  },
+  "blockPreview.styling": {
+    "message": "الأنماط",
+    "description": "Accessible name of the switch between CSS Modules and plain CSS"
+  },
+  "blockPreview.files": {
+    "message": "الملفات",
+    "description": "Accessible name of the list of block files"
+  },
+  "blockPreview.version": {
+    "message": "أُنشئت واختُبرت مع {package} {version}.",
+    "description": "Library version a block works with"
   }
 }

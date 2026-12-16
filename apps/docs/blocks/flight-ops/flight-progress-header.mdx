@@ -1,0 +1,47 @@
+---
+title: Flight Progress Header
+description:
+  A page header for one selected flight, with its identity, phases, scheduled
+  and actual times, delay and position along the route.
+hide_table_of_contents: true
+---
+
+import BlockPreview from '@site/src/components/BlockPreview';
+import { examples } from '@site/src/blocks/flight-ops/flight-progress-header';
+
+# Flight Progress Header
+
+The top of a page about one flight. It answers one question for a flight
+controller or dispatcher: is this flight on plan, or does it need attention?
+
+<BlockPreview block="flight-ops/flight-progress-header" examples={examples} />
+
+## When to use
+
+Use it when one flight is selected. For a list of flights use a
+[Table](/docs/components/table), and do not use it on passenger screens: the
+codes and abbreviations are for operations staff.
+
+## Connect your data
+
+- **Times** are shown as given. Format them before you pass them in, and keep
+  the `UTC` label, or change it when you show local time.
+- **Delay** is in minutes. `delayStatus` turns it into a colour: on time below
+  15, amber from 15, red from 60. Change the limits to match your operation.
+- **Progress** goes from 0 to 1 along the drawn path. The flat ends are taxi out
+  and taxi in, so an airborne flight is between about 0.2 and 0.8.
+
+## Accessibility
+
+- Delay and phase are always written out, never shown by colour alone.
+- The flight path is a `progressbar` with a text value, such as "En route, 52%".
+- In right-to-left layouts the airports swap sides and the flight path turns
+  with them.
+
+## Built with
+
+[Alert](/docs/components/alert), [Badge](/docs/components/badge),
+[Button](/docs/components/button), [Card](/docs/components/card),
+[Description](/docs/components/description),
+[EmptyState](/docs/components/empty-state), [Sign](/docs/components/sign) and
+[Skeleton](/docs/components/skeleton).

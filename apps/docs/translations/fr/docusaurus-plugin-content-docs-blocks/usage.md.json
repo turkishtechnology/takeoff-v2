@@ -1,0 +1,45 @@
+{
+  "source": "blocks/usage.md",
+  "segments": {
+    "9cdf73cd7c50": {
+      "source": "Using a block",
+      "translation": "Utiliser un bloc"
+    },
+    "89644e997342": {
+      "source": "Set up Takeoff React, copy the files of a block and connect your own data.",
+      "translation": "Configurer Takeoff React, copier les fichiers d'un bloc et connecter vos propres données."
+    },
+    "101476506534": {
+      "source": "# Using a block {#using-a-block}",
+      "translation": "# Utiliser un bloc {#using-a-block}"
+    },
+    "a49127045076": {
+      "source": "1. Set up Takeoff React as described in [Installation](/docs/installation), and\n   add the icons with `pnpm add @takeoff-icons/react`.\n2. On the block's page, choose how you write styles, then copy every file shown\n   in the code panel into one folder.\n3. Replace the sample data at the top of the file with your own.",
+      "translation": "1. Configurez Takeoff React comme décrit dans [Installation](/docs/installation), puis ajoutez les icônes avec\n   `pnpm add @takeoff-icons/react`.\n2. Sur la page du bloc, choisissez votre façon d'écrire les styles, puis copiez tous les fichiers du panneau\n   de code dans un même dossier.\n3. Remplacez les données d'exemple en haut du fichier par les vôtres."
+    },
+    "a40513d89ab1": {
+      "source": "## Styling {#styling}",
+      "translation": "## Styles {#styling}"
+    },
+    "486d612c217e": {
+      "source": "Each block has two versions with the same markup and the same look:",
+      "translation": "Chaque bloc existe en deux versions, avec le même balisage et la même apparence :"
+    },
+    "67a5f2a08942": {
+      "source": "- **CSS Modules**: class names are local to the block. Vite and Next.js support\n  them without setup.\n- **CSS**: one plain stylesheet. Class names start with the block's name, so\n  they do not clash with yours.",
+      "translation": "- **CSS Modules** : les noms de classe sont propres au bloc. Vite et Next.js les prennent en charge sans\n  configuration.\n- **CSS** : une simple feuille de style. Les noms de classe commencent par le nom du bloc et n'entrent donc\n  pas en conflit avec les vôtres."
+    },
+    "50eedad57801": {
+      "source": "The stylesheet only holds the layout and the few parts Takeoff has no component\nfor. Every colour, space and text size in it is a Takeoff token, so the block\nfollows your theme and dark mode.",
+      "translation": "La feuille de style ne contient que la mise en page et les quelques éléments pour lesquels Takeoff n'a pas de\ncomposant. Chaque couleur, espacement et taille de texte y est un token Takeoff : le bloc suit donc votre\nthème et le mode sombre."
+    },
+    "b82795a06cef": {
+      "source": "## Changing a block {#changing-a-block}",
+      "translation": "## Modifier un bloc {#changing-a-block}"
+    },
+    "8e7167fbfb17": {
+      "source": "- Use a component's props first, then `className` for layout.\n- Keep using tokens instead of fixed colours. See\n  [Theming](/docs/foundations/theming).\n- Do not select classes that start with `tk-`. They belong to the components and\n  can change in any release.",
+      "translation": "- Utilisez d'abord les props d'un composant, puis `className` pour la mise en page.\n- Continuez à utiliser des tokens plutôt que des couleurs fixes. Voir\n  [Thèmes](/docs/foundations/theming).\n- Ne ciblez pas les classes qui commencent par `tk-`. Elles appartiennent aux composants et peuvent changer à\n  chaque version."
+    }
+  }
+}

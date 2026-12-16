@@ -43,6 +43,8 @@ const DOCS_APP_DIR = resolve(SCRIPT_DIR, '..');
 const DOCS_DIR = join(DOCS_APP_DIR, 'docs');
 const ICONS_DIR = join(DOCS_APP_DIR, 'icons');
 const HEADLESS_DIR = join(DOCS_APP_DIR, 'headless');
+const BLOCKS_DIR = join(DOCS_APP_DIR, 'blocks');
+const BLOCKS_SOURCE_DIR = join(DOCS_APP_DIR, 'src/blocks');
 const STATIC_DIR = join(DOCS_APP_DIR, 'static');
 const CONFIG_FILE = join(DOCS_APP_DIR, 'docusaurus.config.ts');
 const SKILLS_DIR = resolve(DOCS_APP_DIR, '../../.agents/skills');
@@ -61,6 +63,7 @@ const DOC_TREES = [
   { dir: DOCS_DIR, routeBase: ROUTE_BASE, staticSubdir: 'docs' },
   { dir: ICONS_DIR, routeBase: '/icons', staticSubdir: 'icons', section: 'Icons' },
   { dir: HEADLESS_DIR, routeBase: '/headless/docs', staticSubdir: 'headless', section: 'Takeoff Headless' },
+  { dir: BLOCKS_DIR, routeBase: '/blocks', staticSubdir: 'blocks', section: 'Blocks' },
 ];
 
 /**
@@ -80,6 +83,7 @@ const SECTIONS = [
   { title: 'Components', match: p => p.startsWith('components/') },
   { title: 'Forms', match: p => p.startsWith('forms/') },
   { title: 'Icons', match: () => false },
+  { title: 'Blocks', match: () => false },
 ];
 
 // --- site URL (read from docusaurus.config.ts, with a safe fallback) ---------
@@ -220,6 +224,17 @@ function mdxToMarkdown(rawBody) {
       blocks.push(protect('```css\n' + normalizeDemo(rawExports.get(cssName)) + '\n```'));
     }
     return blocks.join('\n\n');
+  });
+
+  // 4b. Replace <BlockPreview block="…" /> with the block's own files. `index.tsx`
+  //     only wires them to the preview, so it is left out.
+  body = body.replace(/<BlockPreview\b[^>]*\bblock="([^"]+)"[\s\S]*?\/>/gu, (_, block) => {
+    const dir = join(BLOCKS_SOURCE_DIR, block);
+    return readdirSync(dir)
+      .filter(name => name !== 'index.tsx')
+      .sort()
+      .map(name => `\`${name}\`\n\n${protect('```' + (name.endsWith('.css') ? 'css' : 'tsx') + '\n' + normalizeDemo(readFileSync(join(dir, name), 'utf8')) + '\n```')}`)
+      .join('\n\n');
   });
 
   // 5. Unwrap <Tabs>/<TabItem> containers. Tabs are a reading affordance for

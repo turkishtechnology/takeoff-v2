@@ -1,0 +1,53 @@
+{
+  "source": "blocks/flight-ops/flight-progress-header.mdx",
+  "segments": {
+    "277899e5e2d8": {
+      "source": "Flight Progress Header",
+      "translation": "Flight Progress Header"
+    },
+    "cb1f1a92a9eb": {
+      "source": "A page header for one selected flight, with its identity, phases, scheduled and actual times, delay and position along the route.",
+      "translation": "Un en-tête de page pour un vol sélectionné : identité, phases, horaires prévus et réels, retard et position sur la route."
+    },
+    "6477ad3107ea": {
+      "source": "# Flight Progress Header {#flight-progress-header}",
+      "translation": "# Flight Progress Header {#flight-progress-header}"
+    },
+    "6710e9789010": {
+      "source": "The top of a page about one flight. It answers one question for a flight\ncontroller or dispatcher: is this flight on plan, or does it need attention?",
+      "translation": "Le haut d'une page consacrée à un vol. Il répond à une question du contrôle des vols ou du dispatch : ce vol\nsuit-il le plan, ou demande-t-il de l'attention ?"
+    },
+    "8928110d0d52": {
+      "source": "## When to use {#when-to-use}",
+      "translation": "## Quand l'utiliser {#when-to-use}"
+    },
+    "73fe811ee1d8": {
+      "source": "Use it when one flight is selected. For a list of flights use a\n[Table](/docs/components/table), and do not use it on passenger screens: the\ncodes and abbreviations are for operations staff.",
+      "translation": "Utilisez-le quand un vol est sélectionné. Pour une liste de vols, utilisez\n[Table](/docs/components/table). Ne l'utilisez pas sur les écrans destinés aux passagers : les codes et\nabréviations s'adressent au personnel d'exploitation."
+    },
+    "722efb30f8aa": {
+      "source": "## Connect your data {#connect-your-data}",
+      "translation": "## Connecter vos données {#connect-your-data}"
+    },
+    "1733e64124ac": {
+      "source": "- **Times** are shown as given. Format them before you pass them in, and keep\n  the `UTC` label, or change it when you show local time.\n- **Delay** is in minutes. `delayStatus` turns it into a colour: on time below\n  15, amber from 15, red from 60. Change the limits to match your operation.\n- **Progress** goes from 0 to 1 along the drawn path. The flat ends are taxi out\n  and taxi in, so an airborne flight is between about 0.2 and 0.8.",
+      "translation": "- **Les heures** sont affichées telles quelles. Formatez-les avant de les transmettre et gardez la mention\n  `UTC`, ou changez-la si vous affichez l'heure locale.\n- **Le retard** est en minutes. `delayStatus` le traduit en couleur : à l'heure en dessous de 15, orange à\n  partir de 15, rouge à partir de 60. Adaptez les seuils à votre exploitation.\n- **La progression** va de 0 à 1 le long du tracé. Les extrémités plates sont le roulage au départ et à\n  l'arrivée : un vol en l'air se situe donc entre environ 0.2 et 0.8."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Accessibilité {#accessibility}"
+    },
+    "bc366ae6b037": {
+      "source": "- Delay and phase are always written out, never shown by colour alone.\n- The flight path is a `progressbar` with a text value, such as \"En route, 52%\".\n- In right-to-left layouts the airports swap sides and the flight path turns\n  with them.",
+      "translation": "- Le retard et la phase sont toujours écrits, jamais indiqués par la couleur seule.\n- La trajectoire est une `progressbar` avec une valeur textuelle, comme \"En route, 52%\".\n- Dans les mises en page de droite à gauche, les aéroports changent de côté et la trajectoire s'inverse avec\n  eux."
+    },
+    "1fdf81ae690f": {
+      "source": "## Built with {#built-with}",
+      "translation": "## Composants utilisés {#built-with}"
+    },
+    "6fc96f7ea16f": {
+      "source": "[Alert](/docs/components/alert), [Badge](/docs/components/badge),\n[Button](/docs/components/button), [Card](/docs/components/card),\n[Description](/docs/components/description),\n[EmptyState](/docs/components/empty-state), [Sign](/docs/components/sign) and\n[Skeleton](/docs/components/skeleton).",
+      "translation": "[Alert](/docs/components/alert), [Badge](/docs/components/badge),\n[Button](/docs/components/button), [Card](/docs/components/card),\n[Description](/docs/components/description),\n[EmptyState](/docs/components/empty-state), [Sign](/docs/components/sign) and\n[Skeleton](/docs/components/skeleton)."
+    }
+  }
+}

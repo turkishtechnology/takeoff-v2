@@ -7,7 +7,7 @@ import DefaultNavbarItem from '@theme/NavbarItem/DefaultNavbarItem';
 import DropdownNavbarItem from '@theme/NavbarItem/DropdownNavbarItem';
 import HtmlNavbarItem from '@theme/NavbarItem/HtmlNavbarItem';
 
-type ProductId = 'react' | 'headless' | 'icons';
+type ProductId = 'react' | 'headless' | 'icons' | 'blocks';
 
 /** A navbar link of one product: an in-site route (`to`) or an external page (`href`). */
 interface ProductLink {
@@ -30,6 +30,8 @@ interface Product {
   repo: string;
   /** Target of the navbar "Get started" button. */
   getStarted: string;
+  /** Left out of the switcher menu; its pages still get their own navbar. */
+  unlisted?: boolean;
 }
 
 // Built on each render, so the labels are in the language being read.
@@ -78,6 +80,17 @@ const getProducts = (): readonly Product[] => {
       repo: 'https://github.com/turkishtechnology/takeoff-icons',
       getStarted: '/icons/installation',
     },
+    {
+      id: 'blocks',
+      label: 'Takeoff Blocks',
+      prefix: '/blocks',
+      home: '/blocks/',
+      links: [{ label: docs, to: '/blocks/', activeBaseRegex: '^/blocks/' }],
+      repo: 'https://github.com/turkishtechnology/takeoff-v2/tree/develop/apps/docs/src/blocks',
+      getStarted: '/blocks/usage',
+      // List it once there are a few blocks to browse.
+      unlisted: true,
+    },
   ];
 };
 
@@ -118,11 +131,13 @@ export function ProductSwitcherNavbarItem({ mobile, position }: NavbarItemProps)
       position={position}
       label={label}
       className="navbar__product-switcher"
-      items={getProducts().map(product => ({
-        label: product.label,
-        to: product.home,
-        className: product.id === current.id ? 'dropdown__link--active' : undefined,
-      }))}
+      items={getProducts()
+        .filter(product => !product.unlisted)
+        .map(product => ({
+          label: product.label,
+          to: product.home,
+          className: product.id === current.id ? 'dropdown__link--active' : undefined,
+        }))}
     />
   );
 }

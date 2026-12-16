@@ -1,0 +1,49 @@
+{
+  "source": "blocks/intro.md",
+  "segments": {
+    "8064e113c2e6": {
+      "source": "Takeoff Blocks",
+      "translation": "Takeoff Blocks"
+    },
+    "6c5f97e348e8": {
+      "source": "Copy-paste sections of aviation screens, composed from Takeoff React components.",
+      "translation": "أقسام جاهزة للنسخ من شاشات الطيران، مبنية من مكونات Takeoff React."
+    },
+    "0efc2e6be4c2": {
+      "source": "Overview",
+      "translation": "نظرة عامة"
+    },
+    "9be03443acd1": {
+      "source": "# Takeoff Blocks {#takeoff-blocks}",
+      "translation": "# Takeoff Blocks {#takeoff-blocks}"
+    },
+    "3ecd753fbeea": {
+      "source": "A block is a ready section of a screen, such as a flight header, composed from\n`@takeoff-ui/react-spar` components. You copy its code into your app and own it:\nchange the markup, remove parts, connect your data.",
+      "translation": "الكتلة قسم جاهز من الشاشة، مثل رأس صفحة الرحلة، مبني من مكونات `@takeoff-ui/react-spar`. تنسخ شيفرتها إلى\nتطبيقك فتصبح ملكك: عدّل البنية، واحذف ما لا تحتاجه، واربط بياناتك."
+    },
+    "c9c96e132f12": {
+      "source": "## Blocks and components {#blocks-and-components}",
+      "translation": "## الكتل والمكونات {#blocks-and-components}"
+    },
+    "e927a40b03d8": {
+      "source": "|                   | Component                | Block                      |\n| ----------------- | ------------------------ | -------------------------- |\n| How you get it    | Installed from npm       | Copied into your code      |\n| How you change it | Props and slots          | Edit the code              |\n| Updates           | With the package version | You compare and copy again |",
+      "translation": "|  | المكوّن | الكتلة |\n| --- | --- | --- |\n| كيف تحصل عليه | يُثبَّت من npm | تُنسخ إلى شيفرتك |\n| كيف تغيّره | الخصائص والفتحات | بتعديل الشيفرة |\n| التحديثات | مع إصدار الحزمة | تقارن ثم تنسخ من جديد |"
+    },
+    "e7d6244b5592": {
+      "source": "The components inside a block still come from the package, so they keep getting\nfixes when you update it.",
+      "translation": "تظل المكونات داخل الكتلة قادمة من الحزمة، لذلك تصلها الإصلاحات عند تحديث الحزمة."
+    },
+    "9eae30f30eb5": {
+      "source": "## Available blocks {#available-blocks}",
+      "translation": "## الكتل المتاحة {#available-blocks}"
+    },
+    "fa83fe43253c": {
+      "source": "| Block                                                             | Use it for                                                               |\n| ----------------------------------------------------------------- | ------------------------------------------------------------------------ |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | The top of a page about one flight: where it is, and whether it is late. |",
+      "translation": "| الكتلة | الاستخدام |\n| --- | --- |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | أعلى صفحة تخص رحلة واحدة: أين هي، وهل هي متأخرة. |"
+    },
+    "6f9398f5dc1c": {
+      "source": "To add a block to your app, follow [Using a block](./usage.md).",
+      "translation": "لإضافة كتلة إلى تطبيقك، اتبع [استخدام كتلة](./usage.md)."
+    }
+  }
+}

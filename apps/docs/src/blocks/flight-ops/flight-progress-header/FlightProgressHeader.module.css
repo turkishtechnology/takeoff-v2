@@ -1,0 +1,154 @@
+/* Layout only: colours, spacing and type all come from Takeoff tokens. */
+
+.card {
+  container-type: inline-size;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-m-base) var(--spacing-4xl);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m-base);
+}
+
+.phases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.action {
+  margin-inline-start: auto;
+}
+
+/* Takes a row of its own below the name, phases and action. */
+.details {
+  flex-basis: 100%;
+}
+
+/* Trip */
+
+.trip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-4xl);
+}
+
+.airport {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.code {
+  font-size: var(--desktop-body-l-size);
+  line-height: var(--desktop-body-l-line-height);
+  font-weight: var(--weight-semibold);
+  color: var(--text-darkest);
+}
+
+.time {
+  font-size: var(--desktop-body-l-size);
+  font-weight: var(--weight-semibold);
+  color: var(--text-darkest);
+}
+
+.muted {
+  font-size: var(--desktop-body-s-size);
+  font-weight: var(--weight-regular);
+  color: var(--text-base);
+}
+
+/* Flight path */
+
+.path {
+  position: relative;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+/* The airports swap sides in right-to-left layouts, so the flight has to as well. */
+[dir='rtl'] .drawing {
+  transform: scaleX(-1);
+}
+
+.route {
+  stroke: var(--border-sub-base);
+}
+
+.travelled {
+  stroke: var(--states-success-base);
+}
+
+.travelled[data-status='warning'] {
+  stroke: var(--states-warning-base);
+}
+
+.travelled[data-status='danger'] {
+  stroke: var(--states-danger-base);
+}
+
+.airportDot {
+  fill: var(--icon-base);
+}
+
+.plane {
+  color: var(--icon-darkest);
+}
+
+.durations {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: var(--desktop-body-s-size);
+  line-height: var(--desktop-body-s-line-height);
+  color: var(--text-base);
+}
+
+/* Narrow: both airports on one row, the path below them. */
+@container (max-width: 45rem) {
+  .trip {
+    grid-template-columns: 1fr auto;
+  }
+
+  .path {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 26rem) {
+  .trip {
+    grid-template-columns: 1fr;
+  }
+
+  .path {
+    grid-row: auto;
+  }
+
+  .durations {
+    position: static;
+  }
+}

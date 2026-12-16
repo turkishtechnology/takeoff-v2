@@ -1371,5 +1371,53 @@
   "changelog.githubRelease": {
     "message": "Version GitHub",
     "description": "Link to the GitHub Release of a package version in the changelog"
+  },
+  "blockPreview.state.default": {
+    "message": "Par défaut",
+    "description": "Block example: the usual state"
+  },
+  "blockPreview.state.loading": {
+    "message": "Chargement",
+    "description": "Block example: data is loading"
+  },
+  "blockPreview.state.empty": {
+    "message": "Vide",
+    "description": "Block example: there is no data"
+  },
+  "blockPreview.state.error": {
+    "message": "Erreur",
+    "description": "Block example: loading failed"
+  },
+  "blockPreview.state": {
+    "message": "État",
+    "description": "Accessible name of the block state switch"
+  },
+  "blockPreview.width": {
+    "message": "Largeur de l'aperçu",
+    "description": "Accessible name of the block width switch"
+  },
+  "blockPreview.width.full": {
+    "message": "Pleine largeur",
+    "description": "Block preview as wide as the page"
+  },
+  "blockPreview.width.tablet": {
+    "message": "Tablette",
+    "description": "Block preview at tablet width"
+  },
+  "blockPreview.width.mobile": {
+    "message": "Mobile",
+    "description": "Block preview at phone width"
+  },
+  "blockPreview.styling": {
+    "message": "Styles",
+    "description": "Accessible name of the switch between CSS Modules and plain CSS"
+  },
+  "blockPreview.files": {
+    "message": "Fichiers",
+    "description": "Accessible name of the list of block files"
+  },
+  "blockPreview.version": {
+    "message": "Créé et vérifié avec {package} {version}.",
+    "description": "Library version a block works with"
   }
 }

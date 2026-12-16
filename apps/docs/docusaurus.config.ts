@@ -9,6 +9,7 @@ import tokensPackage from '../../packages/tokens/package.json';
 import tailwindPlugin from './plugins/tailwind';
 import headlessScopePlugin from './plugins/headless-scope';
 import packageChangelogsPlugin from './plugins/package-changelogs';
+import rawSourcePlugin from './plugins/raw-source';
 
 interface RegistryComponent {
   slug: string;
@@ -155,6 +156,8 @@ const config: Config = {
     headlessScopePlugin,
     'docusaurus-plugin-sass',
     packageChangelogsPlugin,
+    // After every plugin that adds JS or CSS loaders: it makes their rules skip `?raw` imports.
+    rawSourcePlugin,
     [
       '@docusaurus/plugin-content-docs',
       {
@@ -175,6 +178,18 @@ const config: Config = {
         path: 'headless',
         routeBasePath: 'headless/docs',
         sidebarPath: './sidebars.headless.ts',
+      },
+    ],
+    [
+      // Takeoff Blocks: copy-paste compositions of react-spar components. Their
+      // source lives in src/blocks and is type-checked and built with the site.
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'blocks',
+        path: 'blocks',
+        routeBasePath: 'blocks',
+        sidebarPath: './sidebars.blocks.ts',
+        sidebarCollapsed: false,
       },
     ],
   ],

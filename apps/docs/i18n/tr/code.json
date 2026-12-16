@@ -1371,5 +1371,53 @@
   "changelog.githubRelease": {
     "message": "GitHub Sürümü",
     "description": "Link to the GitHub Release of a package version in the changelog"
+  },
+  "blockPreview.state.default": {
+    "message": "Varsayılan",
+    "description": "Block example: the usual state"
+  },
+  "blockPreview.state.loading": {
+    "message": "Yükleniyor",
+    "description": "Block example: data is loading"
+  },
+  "blockPreview.state.empty": {
+    "message": "Boş",
+    "description": "Block example: there is no data"
+  },
+  "blockPreview.state.error": {
+    "message": "Hata",
+    "description": "Block example: loading failed"
+  },
+  "blockPreview.state": {
+    "message": "Durum",
+    "description": "Accessible name of the block state switch"
+  },
+  "blockPreview.width": {
+    "message": "Önizleme genişliği",
+    "description": "Accessible name of the block width switch"
+  },
+  "blockPreview.width.full": {
+    "message": "Tam genişlik",
+    "description": "Block preview as wide as the page"
+  },
+  "blockPreview.width.tablet": {
+    "message": "Tablet",
+    "description": "Block preview at tablet width"
+  },
+  "blockPreview.width.mobile": {
+    "message": "Mobil",
+    "description": "Block preview at phone width"
+  },
+  "blockPreview.styling": {
+    "message": "Stil",
+    "description": "Accessible name of the switch between CSS Modules and plain CSS"
+  },
+  "blockPreview.files": {
+    "message": "Dosyalar",
+    "description": "Accessible name of the list of block files"
+  },
+  "blockPreview.version": {
+    "message": "{package} {version} ile oluşturuldu ve denendi.",
+    "description": "Library version a block works with"
   }
 }

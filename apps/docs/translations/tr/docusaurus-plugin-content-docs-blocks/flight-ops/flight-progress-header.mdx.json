@@ -1,0 +1,53 @@
+{
+  "source": "blocks/flight-ops/flight-progress-header.mdx",
+  "segments": {
+    "277899e5e2d8": {
+      "source": "Flight Progress Header",
+      "translation": "Flight Progress Header"
+    },
+    "cb1f1a92a9eb": {
+      "source": "A page header for one selected flight, with its identity, phases, scheduled and actual times, delay and position along the route.",
+      "translation": "Seçili tek bir uçuş için sayfa başlığı: uçuş kimliği, fazları, planlanan ve gerçekleşen saatleri, gecikmesi ve rota üzerindeki konumu."
+    },
+    "6477ad3107ea": {
+      "source": "# Flight Progress Header {#flight-progress-header}",
+      "translation": "# Flight Progress Header {#flight-progress-header}"
+    },
+    "6710e9789010": {
+      "source": "The top of a page about one flight. It answers one question for a flight\ncontroller or dispatcher: is this flight on plan, or does it need attention?",
+      "translation": "Tek bir uçuşla ilgili sayfanın üst kısmıdır. Uçuş kontrolörünün veya dispeçerin tek bir sorusunu yanıtlar:\nbu uçuş planda mı, yoksa ilgilenilmesi mi gerekiyor?"
+    },
+    "8928110d0d52": {
+      "source": "## When to use {#when-to-use}",
+      "translation": "## Ne zaman kullanılır {#when-to-use}"
+    },
+    "73fe811ee1d8": {
+      "source": "Use it when one flight is selected. For a list of flights use a\n[Table](/docs/components/table), and do not use it on passenger screens: the\ncodes and abbreviations are for operations staff.",
+      "translation": "Tek bir uçuş seçiliyken kullanın. Uçuş listesi için [Table](/docs/components/table) kullanın. Yolcu\nekranlarında kullanmayın: kodlar ve kısaltmalar operasyon personeli içindir."
+    },
+    "722efb30f8aa": {
+      "source": "## Connect your data {#connect-your-data}",
+      "translation": "## Verinizi bağlayın {#connect-your-data}"
+    },
+    "1733e64124ac": {
+      "source": "- **Times** are shown as given. Format them before you pass them in, and keep\n  the `UTC` label, or change it when you show local time.\n- **Delay** is in minutes. `delayStatus` turns it into a colour: on time below\n  15, amber from 15, red from 60. Change the limits to match your operation.\n- **Progress** goes from 0 to 1 along the drawn path. The flat ends are taxi out\n  and taxi in, so an airborne flight is between about 0.2 and 0.8.",
+      "translation": "- **Saatler** verildiği gibi gösterilir. Göndermeden önce biçimlendirin. `UTC` etiketini koruyun ya da\n  yerel saat gösteriyorsanız değiştirin.\n- **Gecikme** dakika cinsindendir. `delayStatus` bunu renge çevirir: 15'in altı zamanında, 15'ten itibaren\n  sarı, 60'tan itibaren kırmızı. Sınırları kendi operasyonunuza göre değiştirin.\n- **İlerleme**, çizilen yol boyunca 0'dan 1'e gider. Düz uçlar kalkış ve varış taksisidir; bu nedenle\n  havadaki bir uçuş yaklaşık 0.2 ile 0.8 arasındadır."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "bc366ae6b037": {
+      "source": "- Delay and phase are always written out, never shown by colour alone.\n- The flight path is a `progressbar` with a text value, such as \"En route, 52%\".\n- In right-to-left layouts the airports swap sides and the flight path turns\n  with them.",
+      "translation": "- Gecikme ve faz her zaman yazıyla da belirtilir, hiçbir zaman yalnızca renkle gösterilmez.\n- Uçuş yolu, \"En route, 52%\" gibi bir metin değeri olan bir `progressbar` öğesidir.\n- Sağdan sola düzende havalimanları yer değiştirir ve uçuş yolu da onlarla birlikte\n  döner."
+    },
+    "1fdf81ae690f": {
+      "source": "## Built with {#built-with}",
+      "translation": "## Kullanılan bileşenler {#built-with}"
+    },
+    "6fc96f7ea16f": {
+      "source": "[Alert](/docs/components/alert), [Badge](/docs/components/badge),\n[Button](/docs/components/button), [Card](/docs/components/card),\n[Description](/docs/components/description),\n[EmptyState](/docs/components/empty-state), [Sign](/docs/components/sign) and\n[Skeleton](/docs/components/skeleton).",
+      "translation": "[Alert](/docs/components/alert), [Badge](/docs/components/badge),\n[Button](/docs/components/button), [Card](/docs/components/card),\n[Description](/docs/components/description),\n[EmptyState](/docs/components/empty-state), [Sign](/docs/components/sign) and\n[Skeleton](/docs/components/skeleton)."
+    }
+  }
+}

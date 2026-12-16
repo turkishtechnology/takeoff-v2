@@ -1,0 +1,60 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.frame {
+  width: 100%;
+}
+
+/* The docs' prose spacing for lists must not reach into the block. */
+:global(.markdown) .frame li + li {
+  margin-top: 0;
+}
+
+.frame[data-width='tablet'] {
+  max-width: 640px;
+}
+
+.frame[data-width='mobile'] {
+  max-width: 358px;
+}
+
+.files {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--docs-border-subtle);
+}
+
+.file {
+  padding: 8px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--docs-ink-base);
+  font-family: var(--docs-mono-family);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.file[aria-pressed='true'] {
+  border-bottom-color: var(--docs-cardinal);
+  color: var(--docs-ink-strong);
+}
+
+.code {
+  max-height: 480px;
+  padding: 16px;
+  overflow: auto;
+  font-family: var(--docs-mono-family);
+}
+
+.version {
+  margin: 8px 0 0;
+  color: var(--docs-ink-faint);
+  font-size: 12px;
+}

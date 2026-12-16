@@ -1,0 +1,45 @@
+{
+  "source": "blocks/usage.md",
+  "segments": {
+    "9cdf73cd7c50": {
+      "source": "Using a block",
+      "translation": "استخدام كتلة"
+    },
+    "89644e997342": {
+      "source": "Set up Takeoff React, copy the files of a block and connect your own data.",
+      "translation": "إعداد Takeoff React ونسخ ملفات الكتلة وربط بياناتك."
+    },
+    "101476506534": {
+      "source": "# Using a block {#using-a-block}",
+      "translation": "# استخدام كتلة {#using-a-block}"
+    },
+    "a49127045076": {
+      "source": "1. Set up Takeoff React as described in [Installation](/docs/installation), and\n   add the icons with `pnpm add @takeoff-icons/react`.\n2. On the block's page, choose how you write styles, then copy every file shown\n   in the code panel into one folder.\n3. Replace the sample data at the top of the file with your own.",
+      "translation": "1. جهّز Takeoff React كما هو موضح في [التثبيت](/docs/installation)، وأضف الأيقونات باستخدام\n   `pnpm add @takeoff-icons/react`.\n2. في صفحة الكتلة، اختر طريقة كتابة الأنماط، ثم انسخ كل الملفات الظاهرة في لوحة الشيفرة إلى مجلد\n   واحد.\n3. استبدل البيانات النموذجية في أعلى الملف ببياناتك."
+    },
+    "a40513d89ab1": {
+      "source": "## Styling {#styling}",
+      "translation": "## الأنماط {#styling}"
+    },
+    "486d612c217e": {
+      "source": "Each block has two versions with the same markup and the same look:",
+      "translation": "لكل كتلة نسختان بالبنية نفسها والمظهر نفسه:"
+    },
+    "67a5f2a08942": {
+      "source": "- **CSS Modules**: class names are local to the block. Vite and Next.js support\n  them without setup.\n- **CSS**: one plain stylesheet. Class names start with the block's name, so\n  they do not clash with yours.",
+      "translation": "- **CSS Modules**: أسماء الأصناف خاصة بالكتلة. يدعمها Vite وNext.js دون إعداد.\n- **CSS**: ملف أنماط عادي واحد. تبدأ أسماء الأصناف باسم الكتلة، فلا تتعارض مع أسماء\n  الأصناف لديك."
+    },
+    "50eedad57801": {
+      "source": "The stylesheet only holds the layout and the few parts Takeoff has no component\nfor. Every colour, space and text size in it is a Takeoff token, so the block\nfollows your theme and dark mode.",
+      "translation": "لا يحتوي ملف الأنماط إلا على التخطيط والأجزاء القليلة التي لا يوفر Takeoff مكوّنًا لها. كل لون ومسافة وحجم\nنص فيه هو رمز تصميم من Takeoff، لذلك تتبع الكتلة سمتك والوضع الداكن."
+    },
+    "b82795a06cef": {
+      "source": "## Changing a block {#changing-a-block}",
+      "translation": "## تعديل كتلة {#changing-a-block}"
+    },
+    "8e7167fbfb17": {
+      "source": "- Use a component's props first, then `className` for layout.\n- Keep using tokens instead of fixed colours. See\n  [Theming](/docs/foundations/theming).\n- Do not select classes that start with `tk-`. They belong to the components and\n  can change in any release.",
+      "translation": "- استخدم خصائص المكوّن أولًا، ثم `className` للتخطيط.\n- واصل استخدام رموز التصميم بدل الألوان الثابتة. راجع\n  [السمات](/docs/foundations/theming).\n- لا تستهدف الأصناف التي تبدأ بـ `tk-`. فهي تخص المكونات وقد تتغير في أي\n  إصدار."
+    }
+  }
+}
