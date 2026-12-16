@@ -10,5 +10,9 @@
   "sidebar.blocksSidebar.category.Guides": {
     "message": "الأدلة",
     "description": "The label for category 'Guides' in sidebar 'blocksSidebar'"
+  },
+  "sidebar.blocksSidebar.category.Ground ops": {
+    "message": "العمليات الأرضية",
+    "description": "The label for category 'Ground ops' in sidebar 'blocksSidebar'"
   }
 }

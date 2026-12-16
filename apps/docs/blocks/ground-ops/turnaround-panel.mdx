@@ -1,0 +1,53 @@
+---
+title: Turnaround Panel
+description:
+  The turnaround of one aircraft at the gate, with the expected departure, the
+  planned and actual time of each task, and the task that is late.
+hide_table_of_contents: true
+---
+
+import BlockPreview from '@site/src/components/BlockPreview';
+import { examples } from '@site/src/blocks/ground-ops/turnaround-panel';
+
+# Turnaround Panel
+
+One aircraft at the gate, from deboarding to boarding. It answers one question
+for a ground operations coordinator: will this aircraft leave on time, and if
+not, which task holds it up?
+
+<BlockPreview block="ground-ops/turnaround-panel" examples={examples} />
+
+## When to use
+
+Use it when one aircraft is selected. To compare many aircraft use a
+[Table](/docs/components/table) with one row per turnaround, and for the flight
+after it leaves the gate use the
+[Flight Progress Header](../flight-ops/flight-progress-header.mdx).
+
+## Connect your data
+
+- **Times** are shown as given, so format them first. Change "All times UTC"
+  when you show local time.
+- **Actual** holds real times for what has happened and estimates for the rest.
+  `status` decides which of them are marked "est.".
+- **Late tasks**: `lateMin` is in minutes. A task counts as late from 5 minutes
+  and turns red from 60. The departure turns amber from 15 and red from 60.
+  Change the limits to match your operation.
+- **Waiting** is for a task that another task holds up, so that only the cause
+  is marked as late. Name the cause in `reason`.
+
+## Accessibility
+
+- The departure and the status of every task are written out, never shown by
+  colour alone.
+- The departure message is a polite live region. A screen reader announces it
+  when the estimate changes.
+- Times keep their order, start before end, in right-to-left layouts.
+
+## Built with
+
+[Alert](/docs/components/alert), [Badge](/docs/components/badge),
+[Button](/docs/components/button), [Card](/docs/components/card),
+[Description](/docs/components/description),
+[EmptyState](/docs/components/empty-state), [Sign](/docs/components/sign),
+[Skeleton](/docs/components/skeleton) and [Table](/docs/components/table).

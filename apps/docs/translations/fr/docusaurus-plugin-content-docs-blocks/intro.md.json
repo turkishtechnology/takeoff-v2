@@ -37,9 +37,9 @@
       "source": "## Available blocks {#available-blocks}",
       "translation": "## Blocs disponibles {#available-blocks}"
     },
-    "45c691adb944": {
-      "source": "| Block                                                             | Use it for                                                               |\n| ----------------------------------------------------------------- | ------------------------------------------------------------------------ |\n| [Flight List Sidebar](./flight-ops/flight-list-sidebar.mdx)       | Picking a flight from a searchable list while its details stay open.     |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | The top of a page about one flight: where it is, and whether it is late. |",
-      "translation": "| Bloc | Utilisation |\n| --- | --- |\n| [Flight List Sidebar](./flight-ops/flight-list-sidebar.mdx) | Choisir un vol dans une liste avec recherche pendant que ses détails restent ouverts. |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | Le haut d'une page consacrée à un vol : où il se trouve et s'il est en retard. |"
+    "b31ac71b10b8": {
+      "source": "| Block                                                             | Use it for                                                                       |\n| ----------------------------------------------------------------- | -------------------------------------------------------------------------------- |\n| [Flight List Sidebar](./flight-ops/flight-list-sidebar.mdx)       | Picking a flight from a searchable list while its details stay open.             |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | The top of a page about one flight: where it is, and whether it is late.         |\n| [Turnaround Panel](./ground-ops/turnaround-panel.mdx)             | One aircraft at the gate: whether it leaves on time, and which task holds it up. |",
+      "translation": "| Bloc | Utilisation |\n| --- | --- |\n| [Flight List Sidebar](./flight-ops/flight-list-sidebar.mdx) | Choisir un vol dans une liste avec recherche pendant que ses détails restent ouverts. |\n| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | Le haut d'une page consacrée à un vol : où il se trouve et s'il est en retard. |\n| [Turnaround Panel](./ground-ops/turnaround-panel.mdx) | Un avion à la porte : part-il à l'heure, et quelle tâche le retient. |"
     },
     "6f9398f5dc1c": {
       "source": "To add a block to your app, follow [Using a block](./usage.md).",

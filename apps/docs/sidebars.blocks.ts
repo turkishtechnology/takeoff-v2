@@ -16,6 +16,12 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: ['flight-ops/flight-list-sidebar', 'flight-ops/flight-progress-header'],
     },
+    {
+      type: 'category',
+      label: 'Ground ops',
+      collapsed: false,
+      items: ['ground-ops/turnaround-panel'],
+    },
   ],
 };
 

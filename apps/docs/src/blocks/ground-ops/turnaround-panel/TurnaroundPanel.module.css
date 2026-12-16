@@ -1,0 +1,63 @@
+/* Layout only: colours, spacing and type all come from Takeoff tokens. */
+
+.card {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-m-base);
+}
+
+.updated {
+  margin-inline-start: auto;
+  font-size: var(--desktop-body-s-size);
+  line-height: var(--desktop-body-s-line-height);
+  color: var(--text-base);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4xl);
+}
+
+/* The answer to the main question, so it is larger than a usual alert title. */
+.headline {
+  font-size: var(--desktop-body-l-size);
+  line-height: var(--desktop-body-l-line-height);
+  font-weight: var(--weight-semibold);
+}
+
+/* Tasks */
+
+/* The status moves below the name when the column is narrow. */
+.task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xs) var(--spacing-m-base);
+}
+
+.name {
+  font-weight: var(--weight-semibold);
+  color: var(--text-darkest);
+}
+
+.time {
+  color: var(--text-darkest);
+}
+
+.muted {
+  color: var(--text-base);
+}
+
+/* A narrow column breaks a range after the dash, never inside an estimate. */
+.estimate {
+  color: var(--text-base);
+  white-space: nowrap;
+}

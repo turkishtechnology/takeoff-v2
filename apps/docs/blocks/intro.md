@@ -26,9 +26,10 @@ fixes when you update it.
 
 ## Available blocks
 
-| Block                                                             | Use it for                                                               |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| [Flight List Sidebar](./flight-ops/flight-list-sidebar.mdx)       | Picking a flight from a searchable list while its details stay open.     |
-| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | The top of a page about one flight: where it is, and whether it is late. |
+| Block                                                             | Use it for                                                                       |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [Flight List Sidebar](./flight-ops/flight-list-sidebar.mdx)       | Picking a flight from a searchable list while its details stay open.             |
+| [Flight Progress Header](./flight-ops/flight-progress-header.mdx) | The top of a page about one flight: where it is, and whether it is late.         |
+| [Turnaround Panel](./ground-ops/turnaround-panel.mdx)             | One aircraft at the gate: whether it leaves on time, and which task holds it up. |
 
 To add a block to your app, follow [Using a block](./usage.md).

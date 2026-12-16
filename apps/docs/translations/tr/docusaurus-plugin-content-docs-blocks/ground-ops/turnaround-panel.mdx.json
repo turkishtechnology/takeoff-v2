@@ -1,0 +1,53 @@
+{
+  "source": "blocks/ground-ops/turnaround-panel.mdx",
+  "segments": {
+    "ca6ef386626f": {
+      "source": "Turnaround Panel",
+      "translation": "Turnaround Panel"
+    },
+    "06c22579a380": {
+      "source": "The turnaround of one aircraft at the gate, with the expected departure, the planned and actual time of each task, and the task that is late.",
+      "translation": "Kapıdaki bir uçağın yer hizmetleri: beklenen kalkış, her işin planlanan ve gerçekleşen saati ve geciken iş."
+    },
+    "b23e01c292f2": {
+      "source": "# Turnaround Panel {#turnaround-panel}",
+      "translation": "# Turnaround Panel {#turnaround-panel}"
+    },
+    "abd101e6a14d": {
+      "source": "One aircraft at the gate, from deboarding to boarding. It answers one question\nfor a ground operations coordinator: will this aircraft leave on time, and if\nnot, which task holds it up?",
+      "translation": "Kapıdaki tek bir uçak, yolcu indirmeden yolcu almaya kadar. Yer operasyonları koordinatörünün tek sorusunu\nyanıtlar: Bu uçak zamanında kalkacak mı, kalkmayacaksa hangi iş onu bekletiyor?"
+    },
+    "8928110d0d52": {
+      "source": "## When to use {#when-to-use}",
+      "translation": "## Ne zaman kullanılır {#when-to-use}"
+    },
+    "bd09918b522a": {
+      "source": "Use it when one aircraft is selected. To compare many aircraft use a\n[Table](/docs/components/table) with one row per turnaround, and for the flight\nafter it leaves the gate use the\n[Flight Progress Header](../flight-ops/flight-progress-header.mdx).",
+      "translation": "Tek bir uçak seçiliyken kullanın. Birçok uçağı karşılaştırmak için her uçağa bir satır ayıran bir\n[Table](/docs/components/table), uçak kapıdan ayrıldıktan sonrası için\n[Flight Progress Header](../flight-ops/flight-progress-header.mdx) kullanın."
+    },
+    "722efb30f8aa": {
+      "source": "## Connect your data {#connect-your-data}",
+      "translation": "## Verinizi bağlayın {#connect-your-data}"
+    },
+    "9af297667c94": {
+      "source": "- **Times** are shown as given, so format them first. Change \"All times UTC\"\n  when you show local time.\n- **Actual** holds real times for what has happened and estimates for the rest.\n  `status` decides which of them are marked \"est.\".\n- **Late tasks**: `lateMin` is in minutes. A task counts as late from 5 minutes\n  and turns red from 60. The departure turns amber from 15 and red from 60.\n  Change the limits to match your operation.\n- **Waiting** is for a task that another task holds up, so that only the cause\n  is marked as late. Name the cause in `reason`.",
+      "translation": "- **Saatler** verildiği gibi gösterilir, bu yüzden önce biçimlendirin. Yerel saat gösteriyorsanız \"All times\n  UTC\" metnini değiştirin.\n- **Actual** sütunu, gerçekleşenler için gerçek saati, kalanlar için tahmini tutar. Hangisinin \"est.\" ile\n  işaretleneceğini `status` belirler.\n- **Geciken işler**: `lateMin` dakika cinsindendir. Bir iş 5 dakikadan itibaren gecikmiş sayılır, 60\n  dakikadan itibaren kırmızı olur. Kalkış 15 dakikada sarıya, 60 dakikada kırmızıya döner. Sınırları kendi\n  operasyonunuza göre değiştirin.\n- **Waiting**, başka bir işin beklettiği iş içindir; böylece yalnızca asıl neden gecikmiş görünür. Nedeni\n  `reason` içinde yazın."
+    },
+    "8ef6df0f54d0": {
+      "source": "## Accessibility {#accessibility}",
+      "translation": "## Erişilebilirlik {#accessibility}"
+    },
+    "27b2b55e4491": {
+      "source": "- The departure and the status of every task are written out, never shown by\n  colour alone.\n- The departure message is a polite live region. A screen reader announces it\n  when the estimate changes.\n- Times keep their order, start before end, in right-to-left layouts.",
+      "translation": "- Kalkış ve her işin durumu yazıyla belirtilir, hiçbir zaman yalnızca renkle gösterilmez.\n- Kalkış mesajı bekleyen (polite) bir canlı bölgedir. Tahmin değişince ekran okuyucu bunu duyurur.\n- Sağdan sola düzende de saatler sırasını korur: önce başlangıç, sonra bitiş."
+    },
+    "1fdf81ae690f": {
+      "source": "## Built with {#built-with}",
+      "translation": "## Kullanılan bileşenler {#built-with}"
+    },
+    "ae047e9e4d55": {
+      "source": "[Alert](/docs/components/alert), [Badge](/docs/components/badge),\n[Button](/docs/components/button), [Card](/docs/components/card),\n[Description](/docs/components/description),\n[EmptyState](/docs/components/empty-state), [Sign](/docs/components/sign),\n[Skeleton](/docs/components/skeleton) and [Table](/docs/components/table).",
+      "translation": "[Alert](/docs/components/alert), [Badge](/docs/components/badge),\n[Button](/docs/components/button), [Card](/docs/components/card),\n[Description](/docs/components/description),\n[EmptyState](/docs/components/empty-state), [Sign](/docs/components/sign),\n[Skeleton](/docs/components/skeleton) and [Table](/docs/components/table)."
+    }
+  }
+}
