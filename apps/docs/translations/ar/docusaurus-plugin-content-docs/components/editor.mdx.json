@@ -5,9 +5,9 @@
       "source": "Editor",
       "translation": "Editor"
     },
-    "d29f72c0adfd": {
-      "source": "A rich text editor with a formatting toolbar, tables, images and links, and an HTML source mode.",
-      "translation": "محرّر نصوص منسّقة بشريط أدوات للتنسيق، مع جداول وصور وروابط، ووضع لمصدر HTML."
+    "47d06a218e6c": {
+      "source": "A rich text editor with a configurable toolbar, tables, images and links, an HTML source mode and support for custom Tiptap extensions.",
+      "translation": "محرّر نصوص منسّقة بشريط أدوات قابل للتهيئة، وجداول وصور وروابط، ووضع مصدر HTML، ودعم لإضافات Tiptap المخصّصة."
     },
     "31ed8122b7ca": {
       "source": "# Editor {#editor}",
@@ -17,93 +17,9 @@
       "source": "`Editor` edits formatted documents: headings, lists, links, images, tables and\ncode blocks. Content goes in and comes out as HTML. Reach for it for long-form\ncontent such as articles, descriptions and notes; use `Input` with\n`as=\"textarea\"` for plain text.",
       "translation": "يحرّر `Editor` المستندات المنسّقة: العناوين والقوائم والروابط والصور والجداول وكتل\nالشيفرة. يدخل المحتوى ويخرج بصيغة HTML. استخدمه للمحتوى الطويل مثل المقالات والأوصاف\nوالملاحظات؛ وللنص العادي استخدم `Input` مع\n`as=\"textarea\"`."
     },
-    "7df67f3b6153": {
-      "source": "It is built on [Tiptap](https://tiptap.dev) (ProseMirror, MIT). Tiptap types are\nnot part of the public API.",
-      "translation": "يعتمد على [Tiptap](https://tiptap.dev) (ProseMirror، MIT). أنواع Tiptap\nليست جزءًا من واجهة البرمجة العامة."
-    },
-    "b84161800daa": {
-      "source": "## Toolbar, label and states {#toolbar-label-and-states}",
-      "translation": "## شريط الأدوات والتسمية والحالات {#toolbar-label-and-states}"
-    },
-    "e60bd47e2b05": {
-      "source": "The toolbar follows the Figma design: font family and size, text colour, bold,\nitalic, underline, strikethrough, lists, four alignments (start, center, end,\njustify), emoji, image (URL) and link. Background colour, subscript and\nsuperscript, indent, headings, code block, table, undo/redo and the HTML source\nbutton sit in additional groups. `headerType` sets the toolbar surface (`basic`,\n`light`, `dark`, `primary`).",
-      "translation": "يتبع شريط الأدوات تصميم Figma: عائلة الخط وحجمه، ولون النص، والغامق،\nوالمائل، والتسطير، والشطب، والقوائم، وأربع محاذاة (البداية، الوسط، النهاية،\nالضبط)، والرموز التعبيرية، والصورة (URL)، والرابط. أما لون الخلفية والرمز السفلي\nوالرمز العلوي والمسافة البادئة والعناوين وكتلة الشيفرة والجدول والتراجع/الإعادة وزر\nمصدر HTML فتوجد في مجموعات إضافية. يحدّد `headerType` سطح شريط الأدوات\n(`basic` و`light` و`dark` و`primary`)."
-    },
-    "441bdcd13647": {
-      "source": "Label, supporting text and error message come from the surrounding `Field`;\n`Editor` reads `invalid`, `disabled`, `readOnly` and the label and description\nids from it (props override). `maxLength` stops typing at the limit and shows\nthe counter; `showCounter` controls it separately.",
-      "translation": "تأتي التسمية والنص المساعد ورسالة الخطأ من `Field` المحيط؛\nويقرأ `Editor` منه `invalid` و`disabled` و`readOnly` ومعرّفَي التسمية والوصف\n(وتتغلّب الخصائص عليه). يوقف `maxLength` الكتابة عند الحد ويعرض\nالعدّاد؛ ويتحكم `showCounter` فيه بشكل منفصل."
-    },
-    "ef578ceb1747": {
-      "source": "The toolbar icons are local stand-ins until the Takeoff icon set ships the\ntext-editing glyphs.",
-      "translation": "أيقونات شريط الأدوات بدائل محلية إلى أن تصدر مجموعة أيقونات Takeoff\nبرموز تحرير النص."
-    },
-    "a73e48ead70a": {
-      "source": "## HTML source mode {#html-source-mode}",
-      "translation": "## وضع مصدر HTML {#html-source-mode}"
-    },
-    "5eb8660a8827": {
-      "source": "The **HTML** toolbar button switches to a plain textarea with the document's\nHTML. The text is parsed through the editor's schema as you type, so\n`onValueChange` keeps firing in source mode and a form submitted from there does\nnot lose the edit. Unsupported tags and attributes (scripts, inline event\nhandlers, unknown elements) are removed, so the HTML is normalised, but not\nbyte-identical to what was typed. Hide the button with `hideSource`.",
-      "translation": "ينقلك زر **HTML** في شريط الأدوات إلى مربع نص عادي يحوي HTML المستند.\nيُحلَّل النص عبر مخطط المحرّر أثناء الكتابة، لذا يستمر\n`onValueChange` في الإطلاق في وضع المصدر، ولا يفقد النموذج المُرسَل من هناك\nالتعديل. تُزال الوسوم والسمات غير المدعومة (السكربتات ومعالجات الأحداث\nالمضمّنة والعناصر غير المعروفة)، فيصبح HTML موحَّدًا لكنه ليس\nمطابقًا حرفيًا لما كُتب. أخفِ الزر عبر `hideSource`."
-    },
-    "2566df7efb84": {
-      "source": ":::warning Sanitise on the server too",
-      "translation": ":::warning نظّف على الخادم أيضًا"
-    },
-    "a2f923db55c3": {
-      "source": "The schema filter protects the editor, not the place you render the stored HTML\nlater. Sanitise the HTML on the server (or with a sanitiser such as DOMPurify)\nbefore you print it anywhere outside this editor, because anyone can send\narbitrary HTML to your API.",
-      "translation": "يحمي مرشّح المخطط المحرّر، لا المكان الذي تعرض فيه\nHTML المخزَّن لاحقًا. نظّف HTML على الخادم (أو\nبأداة تنظيف مثل DOMPurify) قبل عرضه في أي مكان خارج هذا\nالمحرّر، لأن أي شخص يستطيع إرسال HTML عشوائي إلى واجهتك البرمجية."
-    },
-    "1abd0ce588c3": {
-      "source": "`maxLength` limits typing and pasting. HTML that arrives through `value` or the\nsource view is never dropped: if it is longer than the limit the counter shows\n`10/5` and the text can be trimmed.",
-      "translation": "يحدّ `maxLength` من الكتابة واللصق. أما HTML الواصل عبر `value` أو عرض المصدر\nفلا يُحذف أبدًا: إذا تجاوز الحد يعرض العدّاد\n`10/5` ويمكن تقصير النص."
-    },
-    "9859e71c97c4": {
-      "source": "## Rich content and content from other editors {#rich-content-and-content-from-other-editors}",
-      "translation": "## المحتوى الغني والمحتوى القادم من محرّرات أخرى {#rich-content-and-content-from-other-editors}"
-    },
-    "1094b698343f": {
-      "source": "Besides the Figma toolbar the editor handles text and background colour,\nsubscript and superscript, block indent (steps of 40px, up to 800px, and nesting\ninside lists) and tables with cell colour and width. HTML written by other\neditors such as TinyMCE, Word or Outlook keeps its `color`, `background-color`\nand `<mark>` highlights, `padding-left` and `margin-left` indents (px, em, pt or\nin, also on list items and quotes), table width, and cell `width`, `bgcolor` and\nrow background. Everything the schema does not know (scripts, unknown tags,\ntable borders) is dropped. `backgroundColors` sets the fills offered for\nbackground and cell colour; they are separate from `colors` because text colours\nare dark.",
-      "translation": "إلى جانب شريط أدوات Figma يتعامل المحرّر مع لون النص ولون الخلفية، والرمز السفلي والعلوي،\nومسافة الكتلة البادئة (بخطوات 40px حتى 800px مع التداخل داخل القوائم)، والجداول بلون الخلية\nوعرضها. يحتفظ HTML الذي تكتبه محرّرات أخرى مثل TinyMCE وWord وOutlook بالقيم `color` و`background-color`\nوبتمييزات `<mark>`، وبمسافات `padding-left` و`margin-left` البادئة (بوحدات px وem وpt وin، وعلى عناصر\nالقوائم والاقتباسات أيضًا)، وبعرض الجدول، وبـ `width` و`bgcolor` للخلايا وخلفية الصف. أما كل ما\nلا يعرفه المخطط (السكربتات والوسوم غير المعروفة وحدود الجداول) فيُحذف. يحدّد `backgroundColors`\nالتعبئات المعروضة للخلفية والخلايا؛ وهي منفصلة عن `colors` لأن ألوان النص داكنة."
-    },
-    "d41b953fc593": {
-      "source": "## Embeds and full screen {#embeds-and-full-screen}",
-      "translation": "## المحتوى المضمَّن وملء الشاشة {#embeds-and-full-screen}"
-    },
-    "43c3642533ce": {
-      "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Entries are bare host names such as\n`youtube.com`; schemes, paths, wildcards, single labels (`com`) and shared\nsuffixes (`co.uk`) are ignored with a development warning. Only `https`\naddresses on the list are embedded, in a sandboxed iframe, and iframes from\nother hosts are removed from incoming HTML. YouTube and Vimeo page links become\nplayer links (a `t=` start time is kept). `showFullscreen` adds a full screen\nbutton; it uses the browser's Fullscreen API, and falls back to a modal dialog\nwith a focus trap where that is missing (Escape leaves).",
-      "translation": "كلاهما معطَّل افتراضيًا. يفعّل `embedHosts` زر التضمين ويسرد المضيفين الذين يجوز أن يشير إليهم\n(تطابق النطاقات الفرعية). المدخلات أسماء مضيفين مجرّدة مثل `youtube.com`؛ وتُتجاهل المخططات والمسارات\nوالأحرف البديلة والتسميات المفردة (`com`) واللواحق المشتركة (`co.uk`) مع تحذير للتطوير. لا يُضمَّن إلا\nعناوين `https` الموجودة في القائمة، داخل iframe معزول، وتُزال من HTML الوارد إطارات iframe القادمة\nمن مضيفين آخرين. تتحول روابط صفحات YouTube وVimeo إلى روابط مشغّل (ويُحتفظ بوقت البدء `t=`).\nيضيف `showFullscreen` زر ملء الشاشة؛ وهو يستخدم واجهة Fullscreen في المتصفح، ويعود إلى حوار\nمشروط مع مصيدة تركيز حيث لا تتوفر (يخرج منه Escape)."
-    },
-    "0806134c2f4d": {
-      "source": ":::warning Only list hosts you trust",
-      "translation": ":::warning أدرج المضيفين الموثوقين فقط"
-    },
-    "adb1587fb19f": {
-      "source": "The iframe sandbox has to allow scripts and same-origin for video players such\nas YouTube to work. Never list your own domain or a host that serves user\ncontent, and sanitise the stored HTML on the server as well.",
-      "translation": "يجب أن تسمح العزلة في iframe بالسكربتات وبالأصل نفسه\nكي تعمل مشغّلات الفيديو مثل YouTube. لا تُدرج نطاقك الخاص ولا مضيفًا يقدّم محتوى المستخدمين،\nونظّف HTML المخزَّن على الخادم أيضًا."
-    },
-    "0d4b2d8b28b9": {
-      "source": "## Forms, keyboard and links {#forms-keyboard-and-links}",
-      "translation": "## النماذج ولوحة المفاتيح والروابط {#forms-keyboard-and-links}"
-    },
-    "abc42c47e6ac": {
-      "source": "Pass `name` and the editor posts its HTML with a native form (a hidden input).\nThe toolbar is a single tab stop: use the arrow keys, Home and End to move\ninside it, and Escape to close a panel (focus returns to its button). Inside a\ntable the toolbar adds row, column and table tools. Every link is rendered with\n`rel=\"noopener noreferrer\"`, and `target` is kept only when it is `_blank`. To\nrestrict where images may come from, pass `isImageSourceAllowed`; it applies to\nthe image panel, `value`, the source view and pasted HTML.",
-      "translation": "مرّر `name` فيرسل المحرّر HTML الخاص به مع نموذج أصلي (حقل input مخفي).\nشريط الأدوات محطة تبويب واحدة: استخدم مفاتيح الأسهم وHome وEnd للتنقل\nفيه، وEscape لإغلاق لوحة (يعود التركيز إلى زرها). وداخل\nجدول يضيف الشريط أدوات للصفوف والأعمدة والجدول. يُعرض كل رابط بالقيمة\n`rel=\"noopener noreferrer\"`، ويُحتفظ بـ `target` فقط إذا كان `_blank`.\nلتقييد مصادر الصور مرّر `isImageSourceAllowed`؛ وهو يسري على\nلوحة الصور و`value` وعرض المصدر وHTML الملصوق."
-    },
-    "2fd82c969d83": {
-      "source": "## Text direction {#text-direction}",
-      "translation": "## اتجاه النص {#text-direction}"
-    },
-    "0e003d7b4819": {
-      "source": "The editor follows `dir` from the prop or the provider and works in RTL.\nAlignment uses start, center and end, so it mirrors with the text direction.",
-      "translation": "يتبع المحرّر `dir` من الخاصية أو من المزوّد ويعمل في RTL.\nتستخدم المحاذاة البداية والوسط والنهاية، لذا تنعكس مع اتجاه النص."
-    },
-    "a2260629ec4b": {
-      "source": "## Server rendering {#server-rendering}",
-      "translation": "## العرض على الخادم {#server-rendering}"
-    },
-    "5b4e36e7dc9a": {
-      "source": "The editing area mounts on the client. A server render outputs the empty frame,\nso there is no hydration mismatch.",
-      "translation": "تُركَّب منطقة التحرير في العميل. يُخرج العرض على الخادم الإطار الفارغ،\nفلا يحدث عدم تطابق في الترطيب."
+    "11499075103a": {
+      "source": "It is built on [Tiptap](https://tiptap.dev) (ProseMirror, MIT). You do not need\nto know Tiptap to use it; the toolbar, the value and the options are plain\nprops. When you need more, you can add your own toolbar buttons and\n[Tiptap extensions](#custom-extensions).",
+      "translation": "المحرّر مبني على [Tiptap](https://tiptap.dev) (ProseMirror، MIT). لا تحتاج إلى معرفة Tiptap لاستخدامه؛ فشريط الأدوات والقيمة والخيارات خصائص عادية. وعند الحاجة إلى المزيد يمكنك إضافة أزرارك الخاصة إلى شريط الأدوات وكذلك [إضافات Tiptap](#custom-extensions)."
     },
     "2d92f34f1c4c": {
       "source": "## Installation {#installation}",
@@ -113,21 +29,249 @@
       "source": "`Editor` ships from its own entry, `@takeoff-ui/react-spar/editor`, and is not\nexported from the root. Its engine, Tiptap, is an optional peer dependency, so\napps that never use the editor do not install it. Install the peers once:",
       "translation": "يُشحن `Editor` من مدخله الخاص `@takeoff-ui/react-spar/editor` ولا يُصدَّر\nمن الجذر. محرّكه Tiptap تبعية نظيرة اختيارية، فلا تثبّته\nالتطبيقات التي لا تستخدم المحرّر. ثبّت التبعيات النظيرة مرة واحدة:"
     },
-    "acd426b335ee": {
-      "source": "Without them the build fails with `Cannot find package '@tiptap/react'`. The\nreasoning, and the rule for future heavy components such as charts, is in\n[ADR 0005](https://github.com/turkishtechnology/takeoff-v2/blob/develop/docs/adr/0005-heavy-components-ship-from-sub-paths.md).",
-      "translation": "من دونها يفشل البناء بالخطأ `Cannot find package '@tiptap/react'`. تجد\nالمبرّرات والقاعدة الخاصة بالمكوّنات الثقيلة المستقبلية مثل المخططات في\n[ADR 0005](https://github.com/turkishtechnology/takeoff-v2/blob/develop/docs/adr/0005-heavy-components-ship-from-sub-paths.md)."
+    "e803e21538da": {
+      "source": "Without them the build fails with `Cannot find package '@tiptap/react'`.",
+      "translation": "من دونها يفشل البناء بالخطأ `Cannot find package '@tiptap/react'`."
     },
     "7ebd4844284e": {
       "source": "## Usage {#usage}",
       "translation": "## الاستخدام {#usage}"
     },
-    "8ba61ece1aaf": {
-      "source": "Every string, including toolbar names, is overridable through `labels`:",
-      "translation": "يمكن تغيير كل نص، بما فيه أسماء شريط الأدوات، عبر `labels`:"
-    },
     "f1e2110e43bf": {
       "source": "## Playground {#playground}",
       "translation": "## Playground {#playground}"
+    },
+    "cc8139c426af": {
+      "source": "## Value {#value}",
+      "translation": "## القيمة {#value}"
+    },
+    "efde074d8c75": {
+      "source": "The value is an HTML string. Pass `value` and `onValueChange` for a controlled\neditor, or `defaultValue` for an uncontrolled one. An empty document is reported\nas `''`, not `<p></p>`, so an empty check is a plain string comparison.",
+      "translation": "القيمة سلسلة HTML. مرّر `value` و`onValueChange` لمحرّر متحكَّم به، أو `defaultValue` لمحرّر غير متحكَّم به. يُبلَّغ عن المستند الفارغ بالقيمة `''` لا `<p></p>`، لذا يكون التحقق من الفراغ مقارنة سلاسل بسيطة."
+    },
+    "76b82cfe6920": {
+      "source": "The HTML you get back is normalised: the editor keeps the tags and attributes it\nsupports and drops the rest, so the output is not always byte-identical to the\ninput.",
+      "translation": "يكون HTML الذي تسترجعه موحَّدًا: يحتفظ المحرّر بالوسوم والسمات التي يدعمها ويحذف الباقي، لذا لا يطابق الخرجُ الدخلَ بايتًا ببايت دائمًا."
+    },
+    "f2e03ea30a4c": {
+      "source": "## Using with `Field` and forms {#using-with-field-and-forms}",
+      "translation": "## الاستخدام مع `Field` والنماذج {#using-with-field-and-forms}"
+    },
+    "ec483e5369d0": {
+      "source": "Label, supporting text and error message come from the surrounding `Field`.\n`Editor` reads `invalid`, `disabled`, `readOnly` and the label and description\nids from it; its own props win when both are set.",
+      "translation": "تأتي التسمية والنص المساعد ورسالة الخطأ من `Field` المحيط. يقرأ `Editor` منه `invalid` و`disabled` و`readOnly` ومعرّفات التسمية والوصف؛ وتكون الغلبة لخصائصه هو عند ضبط الاثنين معًا."
+    },
+    "739dcf71adc5": {
+      "source": "Pass `name` and the editor posts its HTML with a native form through a hidden\ninput.",
+      "translation": "مرّر `name` فيرسل المحرّر HTML الخاص به مع نموذج أصلي عبر حقل إدخال مخفي."
+    },
+    "09b678e75282": {
+      "source": "## Toolbar {#toolbar}",
+      "translation": "## شريط الأدوات {#toolbar}"
+    },
+    "fd15fff5b97b": {
+      "source": "Without a `toolbar` prop the editor shows every tool. `hideSource` removes the\nHTML source button; `embedHosts` and `showFullscreen` add the embed and full\nscreen buttons.",
+      "translation": "من دون الخاصية `toolbar` يعرض المحرّر كل الأدوات. تزيل `hideSource` زر مصدر HTML؛ وتضيف `embedHosts` و`showFullscreen` زرَّي التضمين وملء الشاشة."
+    },
+    "77b7e3bd2842": {
+      "source": "### Choosing the tools {#choosing-the-tools}",
+      "translation": "### اختيار الأدوات {#choosing-the-tools}"
+    },
+    "736192bdf3cf": {
+      "source": "`toolbar` takes a list of groups, and each group is a list of tool names. Only\nthe tools you list are shown, in the order you give.",
+      "translation": "تأخذ `toolbar` قائمة من المجموعات، وكل مجموعة قائمة بأسماء الأدوات. لا تُعرض إلا الأدوات التي تدرجها، وبالترتيب الذي تحدده."
+    },
+    "f0dc80411b5a": {
+      "source": "| Group      | Tool names                                               |\n| ---------- | -------------------------------------------------------- |\n| Typography | `fontFamily`, `fontSize`                                 |\n| Colour     | `textColor`, `highlight`                                 |\n| Text style | `bold`, `italic`, `underline`, `strike`                  |\n| Script     | `subscript`, `superscript`                               |\n| Indent     | `outdent`, `indent`                                      |\n| Lists      | `bulletList`, `orderedList`                              |\n| Alignment  | `alignStart`, `alignCenter`, `alignEnd`, `alignJustify`  |\n| Insert     | `emoji`, `image`, `link`, `embed`                        |\n| Blocks     | `heading1`, `heading2`, `heading3`, `codeBlock`, `table` |\n| History    | `undo`, `redo`                                           |\n| View       | `source`, `fullscreen`                                   |",
+      "translation": "| المجموعة        | أسماء الأدوات                                            |\n| --------------- | -------------------------------------------------------- |\n| الخط            | `fontFamily`, `fontSize`                                 |\n| اللون           | `textColor`, `highlight`                                 |\n| نمط النص        | `bold`, `italic`, `underline`, `strike`                  |\n| منخفض ومرتفع    | `subscript`, `superscript`                               |\n| الإزاحة         | `outdent`, `indent`                                      |\n| القوائم         | `bulletList`, `orderedList`                              |\n| المحاذاة        | `alignStart`, `alignCenter`, `alignEnd`, `alignJustify`  |\n| الإدراج         | `emoji`, `image`, `link`, `embed`                        |\n| الكتل           | `heading1`, `heading2`, `heading3`, `codeBlock`, `table` |\n| السجل           | `undo`, `redo`                                           |\n| العرض           | `source`, `fullscreen`                                   |"
+    },
+    "840d05fe82b8": {
+      "source": "A few rules apply:",
+      "translation": "تنطبق بعض القواعد:"
+    },
+    "089de6c27108": {
+      "source": "- Leaving a tool out removes its button only. Its keyboard shortcut still works,\n  and content that already uses the format is kept.\n- `fontFamily` and `fontSize` always sit at the start of the toolbar.\n- `embed` is shown only when `embedHosts` is set.\n- The row, column and cell tools appear while the cursor is in a table, if\n  `table` is listed.",
+      "translation": "- حذف أداة من القائمة يزيل زرها فقط. يبقى اختصار لوحة المفاتيح الخاص بها يعمل، ويُحتفظ بالمحتوى الذي يستخدم هذا التنسيق أصلًا.\n- تكون `fontFamily` و`fontSize` دائمًا في بداية شريط الأدوات.\n- لا تُعرض `embed` إلا عند ضبط `embedHosts`.\n- تظهر أدوات الصف والعمود والخلية ما دام المؤشر داخل جدول، إذا كانت `table` مدرجة."
+    },
+    "2ce3188817fb": {
+      "source": "### Custom buttons {#custom-buttons}",
+      "translation": "### الأزرار المخصّصة {#custom-buttons}"
+    },
+    "120e0aaf3e52": {
+      "source": "A group can also hold buttons of your own. A button is an object with an `id`, a\n`label` (accessible name and tooltip), an `icon` and `onSelect`, which receives\nthe Tiptap editor instance. `isActive` shows the button as pressed, and\n`isDisabled` disables it for the current selection.",
+      "translation": "يمكن أن تحتوي المجموعة أيضًا على أزرار من صنعك. الزر كائن فيه `id` و`label` (الاسم المتاح للقارئات وتلميح الأداة) و`icon` و`onSelect` التي تستقبل نسخة محرّر Tiptap. تُظهر `isActive` الزر مضغوطًا، وتعطّله `isDisabled` للتحديد الحالي."
+    },
+    "67a79dc765d9": {
+      "source": "### Your own toolbar {#your-own-toolbar}",
+      "translation": "### شريط أدواتك الخاص {#your-own-toolbar}"
+    },
+    "95bf86280991": {
+      "source": "`toolbar={false}` renders no toolbar. `onEditorReady` hands you the Tiptap\neditor instance, so you can drive the editor from controls anywhere on the page.\nTo reflect the selection in your controls (a pressed Bold button, for example),\nread it with `useEditorState` from `@tiptap/react`.",
+      "translation": "لا تعرض `toolbar={false}` أي شريط أدوات. تسلّمك `onEditorReady` نسخة محرّر Tiptap، فتستطيع التحكم بالمحرّر من عناصر تحكم في أي مكان من الصفحة. ولإظهار التحديد في عناصر تحكمك (زر غامق مضغوط مثلًا)، اقرأه باستخدام `useEditorState` من `@tiptap/react`."
+    },
+    "a64d03c9de11": {
+      "source": "### Toolbar surface {#toolbar-surface}",
+      "translation": "### سطح شريط الأدوات {#toolbar-surface}"
+    },
+    "d8a94a473aaa": {
+      "source": "`headerType` sets the colour of the toolbar: `basic`, `light`, `dark` or\n`primary`.",
+      "translation": "تحدد `headerType` لون شريط الأدوات: `basic` أو `light` أو `dark` أو `primary`."
+    },
+    "fd030efb2ca1": {
+      "source": "## Fonts, colours and emoji {#fonts-colours-and-emoji}",
+      "translation": "## الخطوط والألوان والرموز التعبيرية {#fonts-colours-and-emoji}"
+    },
+    "e4338000af43": {
+      "source": "The choices the toolbar offers are props: `fontFamilies`, `fontSizes`, `colors`,\n`backgroundColors` and `emojis`. The first font family and `defaultFontSize` are\nthe defaults, and they leave the text unstyled. `backgroundColors` is used for\nhighlights and table cells; it is separate from `colors` because text colours\nare usually too dark to read text on.",
+      "translation": "الخيارات التي يعرضها شريط الأدوات خصائص: `fontFamilies` و`fontSizes` و`colors` و`backgroundColors` و`emojis`. أول عائلة خطوط و`defaultFontSize` هما القيمتان الافتراضيتان، وتتركان النص بلا تنسيق. تُستخدم `backgroundColors` للتظليل ولخلايا الجدول؛ وهي منفصلة عن `colors` لأن ألوان النص تكون غالبًا داكنة إلى حد يصعب معه قراءة النص فوقها."
+    },
+    "112004e97a5e": {
+      "source": "## Placeholder and character limit {#placeholder-and-character-limit}",
+      "translation": "## النص النائب وحدّ الأحرف {#placeholder-and-character-limit}"
+    },
+    "e9b370fdc255": {
+      "source": "`placeholder` is shown while the document is empty. `maxLength` stops typing and\ntrims pasted text at the limit, and turns the counter on; `showCounter` controls\nthe counter on its own.",
+      "translation": "يُعرض `placeholder` ما دام المستند فارغًا. توقف `maxLength` الكتابة عند الحد وتقصّ النص الملصق وتشغّل العدّاد؛ وتتحكم `showCounter` بالعدّاد على حدة."
+    },
+    "1900c379c0b8": {
+      "source": "HTML that arrives through `value` or the source view is never cut. If it is\nlonger than the limit, the counter shows it (`95/80`) and the user can trim it.",
+      "translation": "لا يُقصّ أبدًا HTML الذي يصل عبر `value` أو عرض المصدر. إذا تجاوز الحد أظهر العدّاد ذلك (`95/80`) ويستطيع المستخدم اختصاره."
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## الحالات {#states}"
+    },
+    "f36a31d01924": {
+      "source": "`readOnly` hides the toolbar and blocks editing, which also makes it a simple\nway to display stored content. `disabled` keeps the toolbar but turns everything\noff. `invalid` draws the error border.",
+      "translation": "تخفي `readOnly` شريط الأدوات وتمنع التحرير، وهذا يجعلها أيضًا طريقة بسيطة لعرض المحتوى المخزَّن. تُبقي `disabled` شريط الأدوات لكنها تعطّل كل شيء. ترسم `invalid` حدّ الخطأ."
+    },
+    "380ff4eb9b87": {
+      "source": "## Links and images {#links-and-images}",
+      "translation": "## الروابط والصور {#links-and-images}"
+    },
+    "b98b6c6f9bcf": {
+      "source": "The link button adds, edits and removes a link on the selected text. Every link\nis rendered with `rel=\"noopener noreferrer\"`, and `target` is kept only when it\nis `_blank`.",
+      "translation": "زر الرابط يضيف رابطًا على النص المحدد ويعدّله ويزيله. يُعرض كل رابط مع `rel=\"noopener noreferrer\"`، ولا يُحتفظ بالسمة `target` إلا إذا كانت `_blank`."
+    },
+    "588338008732": {
+      "source": "The image button inserts an image by URL, with a description for screen readers.\nTo restrict where images may come from, pass `isImageSourceAllowed`. It applies\nto the image button, to `value`, to the source view and to pasted HTML.",
+      "translation": "زر الصورة يدرج صورة بعنوان URL مع وصف لقارئات الشاشة. لتقييد مصادر الصور مرّر `isImageSourceAllowed`. وتنطبق على زر الصورة وعلى `value` وعلى عرض المصدر وعلى HTML الملصق."
+    },
+    "a92ce6b2c558": {
+      "source": "## Tables {#tables}",
+      "translation": "## الجداول {#tables}"
+    },
+    "652028dff3e0": {
+      "source": "The table button inserts a 3 by 3 table with a header row. While the cursor is\nin a table, the toolbar adds tools to insert and delete rows and columns, set a\ncell colour and delete the table. <kbd>Tab</kbd> moves to the next cell.",
+      "translation": "زر الجدول يدرج جدولًا من 3 في 3 مع صف ترويسة. وما دام المؤشر داخل جدول يضيف شريط الأدوات أدوات لإدراج الصفوف والأعمدة وحذفها، ولتعيين لون الخلية، ولحذف الجدول. ينقل <kbd>Tab</kbd> إلى الخلية التالية."
+    },
+    "a73e48ead70a": {
+      "source": "## HTML source mode {#html-source-mode}",
+      "translation": "## وضع مصدر HTML {#html-source-mode}"
+    },
+    "17118fcbdf27": {
+      "source": "The source button switches to a plain textarea with the document's HTML. The\ntext is parsed as you type, so `onValueChange` keeps firing and a form submitted\nfrom source mode does not lose the edit. Tags and attributes the editor does not\nsupport (scripts, inline event handlers, unknown elements) are removed. Hide the\nbutton with `hideSource`.",
+      "translation": "زر المصدر ينتقل إلى textarea عادية فيها HTML المستند. يُحلَّل النص أثناء الكتابة، فتستمر `onValueChange` في العمل ولا يفقد النموذج المرسَل من وضع المصدر التعديل. تُحذف الوسوم والسمات التي لا يدعمها المحرّر (السكربتات ومعالجات الأحداث المضمّنة والعناصر غير المعروفة). أخفِ الزر باستخدام `hideSource`."
+    },
+    "2566df7efb84": {
+      "source": ":::warning Sanitise on the server too",
+      "translation": ":::warning نظّف على الخادم أيضًا"
+    },
+    "b8e730832fee": {
+      "source": "The editor's filter protects the editor, not the place you render the stored\nHTML later. Sanitise the HTML on the server (or with a sanitiser such as\nDOMPurify) before you print it anywhere outside this editor, because anyone can\nsend arbitrary HTML to your API.",
+      "translation": "مرشّح المحرّر يحمي المحرّر، لا المكان الذي تعرض فيه HTML المخزَّن لاحقًا. نظّف HTML على الخادم (أو بمنظّف مثل DOMPurify) قبل عرضه في أي مكان خارج هذا المحرّر، لأن أي شخص يستطيع إرسال HTML عشوائي إلى واجهتك البرمجية."
+    },
+    "d41b953fc593": {
+      "source": "## Embeds and full screen {#embeds-and-full-screen}",
+      "translation": "## المحتوى المضمَّن وملء الشاشة {#embeds-and-full-screen}"
+    },
+    "72f024fc35f5": {
+      "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Entries are bare host names such as\n`youtube.com`; schemes, paths, wildcards, single labels (`com`) and shared\nsuffixes (`co.uk`) are ignored with a development warning. Only `https`\naddresses on the list are embedded, in a sandboxed iframe, and iframes from\nother hosts are removed from incoming HTML. YouTube and Vimeo page links become\nplayer links.",
+      "translation": "كلاهما معطَّل افتراضيًا. تشغّل `embedHosts` زر التضمين وتسرد المضيفين الذين يجوز أن يشير إليهم (تتطابق النطاقات الفرعية). المدخلات أسماء مضيفين مجرّدة مثل `youtube.com`؛ أما المخططات والمسارات وأحرف البدل والتسميات المفردة (`com`) واللواحق المشتركة (`co.uk`) فتُتجاهل مع تحذير في وضع التطوير. لا تُضمَّن إلا عناوين `https` الموجودة في القائمة، داخل iframe معزول، وتُزال من HTML الوارد إطارات iframe القادمة من مضيفين آخرين. تتحول روابط صفحات YouTube وVimeo إلى روابط المشغّل."
+    },
+    "afe97eff1285": {
+      "source": "`showFullscreen` adds a full screen button. <kbd>Escape</kbd> leaves full\nscreen.",
+      "translation": "تضيف `showFullscreen` زر ملء الشاشة. يخرج <kbd>Escape</kbd> من ملء الشاشة."
+    },
+    "0806134c2f4d": {
+      "source": ":::warning Only list hosts you trust",
+      "translation": ":::warning أدرج المضيفين الموثوقين فقط"
+    },
+    "adb1587fb19f": {
+      "source": "The iframe sandbox has to allow scripts and same-origin for video players such\nas YouTube to work. Never list your own domain or a host that serves user\ncontent, and sanitise the stored HTML on the server as well.",
+      "translation": "يجب أن تسمح العزلة في iframe بالسكربتات وبالأصل نفسه\nكي تعمل مشغّلات الفيديو مثل YouTube. لا تُدرج نطاقك الخاص ولا مضيفًا يقدّم محتوى المستخدمين،\nونظّف HTML المخزَّن على الخادم أيضًا."
+    },
+    "5e0eb04955c9": {
+      "source": "## Custom extensions {#custom-extensions}",
+      "translation": "## الإضافات المخصّصة {#custom-extensions}"
+    },
+    "55f00b4d2ebb": {
+      "source": "`extensions` adds your own\n[Tiptap extensions](https://tiptap.dev/docs/editor/extensions/overview) after\nthe built-in ones: a new node or mark, a keyboard shortcut, an input rule. The\nnodes and marks they add become part of the HTML the editor accepts and returns.\nPair an extension with a [custom button](#custom-buttons) to put it on the\ntoolbar.",
+      "translation": "تضيف `extensions` [إضافات Tiptap](https://tiptap.dev/docs/editor/extensions/overview) الخاصة بك بعد الإضافات المضمّنة: node أو mark جديد، أو اختصار لوحة مفاتيح، أو قاعدة إدخال. تصبح الـ nodes والـ marks التي تضيفها جزءًا من HTML الذي يقبله المحرّر ويعيده. اقرن الإضافة مع [زر مخصّص](#custom-buttons) لوضعها على شريط الأدوات."
+    },
+    "6522ad88d766": {
+      "source": "This example adds a `<kbd>` mark and a toolbar button for it. The shortcut for\nit is <kbd>Ctrl</kbd> + <kbd>K</kbd>.",
+      "translation": "يضيف هذا المثال mark للوسم `<kbd>` وزرًّا له في شريط الأدوات. واختصاره هو <kbd>Ctrl</kbd> + <kbd>K</kbd>."
+    },
+    "b408a2d9d611": {
+      "source": "Keep these in mind:",
+      "translation": "ضع هذه النقاط في الحسبان:"
+    },
+    "1ddfc7656aaf": {
+      "source": "- Create extensions outside the component (or memoise them). The editor reads\n  them when it is created; adding or removing one rebuilds it, and a changed\n  configuration under the same name is not picked up.\n- An extension widens what the editor accepts. You are responsible for the\n  markup your extensions let in.\n- The editor does not style new markup. Add the CSS for it yourself.",
+      "translation": "- أنشئ الإضافات خارج المكوّن (أو استخدم memo لها). يقرؤها المحرّر عند إنشائه؛ إضافة واحدة أو إزالتها تعيد بناءه، أما تغيير التهيئة تحت الاسم نفسه فلا يُلتقط.\n- الإضافة توسّع ما يقبله المحرّر. وأنت المسؤول عن الترميز الذي تسمح إضافاتك بدخوله.\n- لا ينسّق المحرّر الترميز الجديد. أضف CSS الخاص به بنفسك."
+    },
+    "125459aefc70": {
+      "source": ":::info Follows your Tiptap version",
+      "translation": ":::info يتبع إصدار Tiptap لديك"
+    },
+    "4da2f5956ab2": {
+      "source": "`extensions`, custom toolbar buttons and `onEditorReady` use Tiptap's own types\nand commands, so they follow the Tiptap major version you have installed. The\nrest of the API does not depend on it.",
+      "translation": "تستخدم `extensions` وأزرار شريط الأدوات المخصّصة و`onEditorReady` أنواع Tiptap وأوامره نفسها، لذا تتبع الإصدار الرئيسي من Tiptap المثبَّت لديك. أما بقية الواجهة فلا تعتمد عليه."
+    },
+    "f94ce417bca2": {
+      "source": "## Localization and text direction {#localization-and-text-direction}",
+      "translation": "## الترجمة واتجاه النص {#localization-and-text-direction}"
+    },
+    "40c427ede376": {
+      "source": "Every string, visible or read by screen readers, has an English default and can\nbe replaced through `labels`. Colour swatches are named with\n`labels.colorNames`.",
+      "translation": "لكل سلسلة نصية، مرئية كانت أو مقروءة من قارئات الشاشة، قيمة افتراضية بالإنجليزية ويمكن استبدالها عبر `labels`. تُسمّى عيّنات الألوان باستخدام `labels.colorNames`."
+    },
+    "33fe6d13400e": {
+      "source": "The editor follows `dir` from the prop or the provider. Alignment uses start,\ncenter and end, so it mirrors with the text direction.",
+      "translation": "يتبع المحرّر `dir` من الخاصية أو من المزوّد. تستخدم المحاذاة start وcenter وend، فتنعكس مع اتجاه النص."
+    },
+    "66e84d1bb007": {
+      "source": "## Customizing slots {#customizing-slots}",
+      "translation": "## تخصيص الـ slots {#customizing-slots}"
+    },
+    "e085940eef61": {
+      "source": "`classNames` adds classes and `slotProps` adds native attributes and styles to\neach part of the editor: the root, the toolbar, its groups and buttons, the\npanels, the editing area, the counter and the source textarea. The slot names\nare listed under [Data attributes](#editor-data-attributes).",
+      "translation": "تضيف `classNames` أصنافًا وتضيف `slotProps` سمات أصلية وأنماطًا إلى كل جزء من المحرّر: الجذر، وشريط الأدوات ومجموعاته وأزراره، واللوحات، ومنطقة التحرير، والعدّاد، وtextarea المصدر. أسماء الـ slots مدرجة تحت [Data attributes](#editor-data-attributes)."
+    },
+    "a18830550fd5": {
+      "source": "## Accessibility and keyboard {#accessibility-and-keyboard}",
+      "translation": "## إمكانية الوصول ولوحة المفاتيح {#accessibility-and-keyboard}"
+    },
+    "d7fb82ab4e24": {
+      "source": "- The editing area is a multi-line `textbox`. It takes its name from the `Field`\n  label, or from `labels.content` when there is none.\n- The toolbar is a single tab stop. <kbd>←</kbd> and <kbd>→</kbd> move between\n  its controls, and <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and\n  last.\n- <kbd>Escape</kbd> closes an open panel (colours, emoji, link, image) and\n  returns focus to its button.\n- Every toolbar button has an accessible name and a tooltip, and toggle buttons\n  report their pressed state.",
+      "translation": "- منطقة التحرير `textbox` متعددة الأسطر. تأخذ اسمها من تسمية `Field`، أو من `labels.content` إن لم توجد تسمية.\n- شريط الأدوات محطة Tab واحدة. يتنقل <kbd>←</kbd> و<kbd>→</kbd> بين عناصره، ويقفز <kbd>Home</kbd> و<kbd>End</kbd> إلى الأول والأخير.\n- يغلق <kbd>Escape</kbd> اللوحة المفتوحة (الألوان، الرموز التعبيرية، الرابط، الصورة) ويعيد التركيز إلى زرها.\n- لكل زر في شريط الأدوات اسم متاح للقارئات وتلميح أداة، وتبلّغ أزرار التبديل عن حالتها المضغوطة."
+    },
+    "ee887421dd2e": {
+      "source": "| Keys                                                            | Action                                                |\n| --------------------------------------------------------------- | ----------------------------------------------------- |\n| <kbd>Ctrl</kbd> + <kbd>B</kbd>                                  | Bold                                                  |\n| <kbd>Ctrl</kbd> + <kbd>I</kbd>                                  | Italic                                                |\n| <kbd>Ctrl</kbd> + <kbd>U</kbd>                                  | Underline                                             |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>               | Strikethrough                                         |\n| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>1</kbd> to <kbd>3</kbd> | Heading 1 to 3                                        |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>8</kbd>               | Bulleted list                                         |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>7</kbd>               | Numbered list                                         |\n| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>                 | Code block                                            |\n| <kbd>Ctrl</kbd> + <kbd>Z</kbd>                                  | Undo                                                  |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>               | Redo                                                  |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd>              | Nest or lift a list item; next or previous table cell |",
+      "translation": "| المفاتيح                                                        | الإجراء                                               |\n| --------------------------------------------------------------- | ----------------------------------------------------- |\n| <kbd>Ctrl</kbd> + <kbd>B</kbd>                                  | غامق                                                  |\n| <kbd>Ctrl</kbd> + <kbd>I</kbd>                                  | مائل                                                  |\n| <kbd>Ctrl</kbd> + <kbd>U</kbd>                                  | تسطير                                                 |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>               | يتوسطه خط                                             |\n| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>1</kbd> إلى <kbd>3</kbd> | عنوان 1 إلى 3                                        |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>8</kbd>               | قائمة نقطية                                           |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>7</kbd>               | قائمة مرقّمة                                          |\n| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>                 | كتلة شيفرة                                            |\n| <kbd>Ctrl</kbd> + <kbd>Z</kbd>                                  | تراجع                                                 |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>               | إعادة                                                 |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd>              | إدخال عنصر القائمة أو إخراجه؛ خلية الجدول التالية أو السابقة |"
+    },
+    "ed188dcbfb71": {
+      "source": "On macOS use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>.",
+      "translation": "على macOS استخدم <kbd>Cmd</kbd> بدل <kbd>Ctrl</kbd>."
+    },
+    "a2260629ec4b": {
+      "source": "## Server rendering {#server-rendering}",
+      "translation": "## العرض على الخادم {#server-rendering}"
+    },
+    "5b4e36e7dc9a": {
+      "source": "The editing area mounts on the client. A server render outputs the empty frame,\nso there is no hydration mismatch.",
+      "translation": "تُركَّب منطقة التحرير في العميل. يُخرج العرض على الخادم الإطار الفارغ،\nفلا يحدث عدم تطابق في الترطيب."
     },
     "28967fe4293e": {
       "source": "## API Reference {#api-reference}",

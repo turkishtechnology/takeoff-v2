@@ -1,21 +1,23 @@
 ---
 title: Editor
 description:
-  A rich text editor with a formatting toolbar, tables, images and links, and an
-  HTML source mode.
+  A rich text editor with a configurable toolbar, tables, images and links, an
+  HTML source mode and support for custom Tiptap extensions.
 sidebar_label: Editor
 slug: /components/editor
 ---
 
 import LiveCode from '@site/src/components/LiveCode';
 import {
+  Button,
   Editor,
   Field,
   ReactSparDemoRoot,
 } from '@site/src/components/ReactSparDocs';
 import { ApiBadge } from '@site/src/components/ApiBadge';
+import { Mark } from '@tiptap/react';
 
-export const editorScope = { Editor, Field };
+export const editorScope = { Button, Editor, Field, Mark };
 
 {/* prettier-ignore-start */}
 
@@ -27,7 +29,7 @@ function PlaygroundDemo() {
     <div className="flex w-full flex-col gap-3">
       <Field>
         <Field.Label>Release notes</Field.Label>
-        <Editor value={html} onValueChange={setHtml} placeholder="Start writing…" maxLength={400} />
+        <Editor value={html} onValueChange={setHtml} placeholder="Start writing…" />
         <Field.Description>Supports headings, lists, links, images and tables.</Field.Description>
       </Field>
       <pre className="text-xs whitespace-pre-wrap">{html}</pre>
@@ -38,24 +40,242 @@ function PlaygroundDemo() {
 render(<PlaygroundDemo />);
 `;
 
-export const richDemo = String.raw`
-function RichDemo() {
-  const [html, setHtml] = React.useState(
-    '<p>H<sub>2</sub>O and x<sup>2</sup>, <span style="background-color: #F5D90A">highlighted</span> and <span style="color: #C8001E">red</span> text.</p>' +
-      '<p style="padding-left: 40px">An indented paragraph, as TinyMCE writes it.</p>' +
-      '<table><tbody><tr><th><p>Item</p></th><th><p>Qty</p></th></tr><tr><td style="background-color: #ecf0f1; width: 70%"><p>Seat</p></td><td><p>2</p></td></tr></tbody></table>'
-  );
+export const valueDemo = String.raw`
+function ValueDemo() {
+  const initial = '<p>Edit me, then reset.</p>';
+  const [html, setHtml] = React.useState(initial);
 
   return (
+    <div className="flex w-full flex-col gap-3">
+      <Editor value={html} onValueChange={setHtml} toolbar={[['bold', 'italic', 'underline'], ['undo', 'redo']]} />
+      <div className="flex items-center gap-3">
+        <Button size="small" appearance="outlined" variant="neutral" onClick={() => setHtml(initial)}>Reset</Button>
+        <Button size="small" appearance="outlined" variant="neutral" onClick={() => setHtml('')}>Clear</Button>
+      </div>
+      <pre className="text-xs whitespace-pre-wrap">{html === '' ? '(empty string)' : html}</pre>
+    </div>
+  );
+}
+
+render(<ValueDemo />);
+`;
+
+export const formDemo = String.raw`
+function FormDemo() {
+  const [html, setHtml] = React.useState('');
+  const [posted, setPosted] = React.useState(null);
+  const [touched, setTouched] = React.useState(false);
+  const invalid = touched && html === '';
+
+  return (
+    <form
+      className="flex w-full flex-col gap-3"
+      onSubmit={event => {
+        event.preventDefault();
+        setTouched(true);
+        if (html !== '') setPosted(new FormData(event.currentTarget).get('description'));
+      }}
+    >
+      <Field invalid={invalid} required>
+        <Field.Label>Description</Field.Label>
+        <Editor name="description" value={html} onValueChange={setHtml} placeholder="Describe the change…" hideSource />
+        <Field.Description>Shown on the public page.</Field.Description>
+        <Field.ErrorMessage>A description is required.</Field.ErrorMessage>
+      </Field>
+      <div>
+        <Button type="submit" size="small">Save</Button>
+      </div>
+      {posted ? <pre className="text-xs whitespace-pre-wrap">description = {posted}</pre> : null}
+    </form>
+  );
+}
+
+render(<FormDemo />);
+`;
+
+export const toolbarDemo = String.raw`
+function ToolbarDemo() {
+  return (
     <Field>
-      <Field.Label>Itinerary notes</Field.Label>
-      <Editor value={html} onValueChange={setHtml} />
-      <Field.Description>Text and background colour, sub/superscript, indent, table cell colour.</Field.Description>
+      <Field.Label>Comment</Field.Label>
+      <Editor
+        defaultValue="<p>A short comment needs a short toolbar.</p>"
+        toolbar={[
+          ['bold', 'italic', 'underline'],
+          ['bulletList', 'orderedList'],
+          ['link', 'emoji'],
+          ['undo', 'redo'],
+        ]}
+      />
     </Field>
   );
 }
 
-render(<RichDemo />);
+render(<ToolbarDemo />);
+`;
+
+export const customButtonDemo = String.raw`
+function CustomButtonDemo() {
+  const quote = {
+    id: 'quote',
+    label: 'Quote',
+    icon: <span aria-hidden="true">❝</span>,
+    onSelect: editor => editor.chain().focus().toggleBlockquote().run(),
+    isActive: editor => editor.isActive('blockquote'),
+  };
+  const divider = {
+    id: 'divider',
+    label: 'Divider',
+    icon: <span aria-hidden="true">―</span>,
+    onSelect: editor => editor.chain().focus().setHorizontalRule().run(),
+  };
+  const clear = {
+    id: 'clear',
+    label: 'Clear formatting',
+    icon: <span aria-hidden="true">⌫</span>,
+    onSelect: editor => editor.chain().focus().unsetAllMarks().clearNodes().run(),
+    isDisabled: editor => editor.state.selection.empty,
+  };
+
+  return (
+    <Editor
+      defaultValue="<p>Select some <strong>formatted</strong> text and clear it, or add a quote and a divider.</p>"
+      toolbar={[['bold', 'italic'], [quote, divider], [clear]]}
+    />
+  );
+}
+
+render(<CustomButtonDemo />);
+`;
+
+export const ownToolbarDemo = String.raw`
+function OwnToolbarDemo() {
+  const [editor, setEditor] = React.useState(null);
+
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <Button size="small" appearance="outlined" variant="neutral" disabled={!editor} onClick={() => editor.chain().focus().toggleBold().run()}>Bold</Button>
+        <Button size="small" appearance="outlined" variant="neutral" disabled={!editor} onClick={() => editor.chain().focus().toggleBulletList().run()}>List</Button>
+        <Button size="small" appearance="outlined" variant="neutral" disabled={!editor} onClick={() => editor.chain().focus().insertContent('Best regards, Takeoff team').run()}>Insert signature</Button>
+      </div>
+      <Editor toolbar={false} onEditorReady={setEditor} defaultValue="<p>The buttons above live outside the editor.</p>" />
+    </div>
+  );
+}
+
+render(<OwnToolbarDemo />);
+`;
+
+export const headerTypeDemo = String.raw`
+function HeaderTypeDemo() {
+  const types = ['basic', 'light', 'dark', 'primary'];
+  const [headerType, setHeaderType] = React.useState('dark');
+
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <div className="flex items-center gap-2">
+        {types.map(type => (
+          <Button key={type} size="small" appearance={type === headerType ? 'filled' : 'outlined'} variant="neutral" onClick={() => setHeaderType(type)}>{type}</Button>
+        ))}
+      </div>
+      <Editor headerType={headerType} defaultValue="<p>The toolbar surface changes, the content does not.</p>" />
+    </div>
+  );
+}
+
+render(<HeaderTypeDemo />);
+`;
+
+export const optionsDemo = String.raw`
+function OptionsDemo() {
+  return (
+    <Editor
+      defaultValue="<p>This editor offers two fonts, four sizes, three colours and five emoji.</p>"
+      toolbar={[['fontFamily', 'fontSize'], ['textColor', 'highlight'], ['emoji']]}
+      fontFamilies={['Geologica', 'Georgia']}
+      fontSizes={[12, 14, 18, 24]}
+      colors={['#222530', '#C8001E', '#0091FF']}
+      backgroundColors={['#FEF3C7', '#D1FAE5']}
+      emojis={['✈️', '🌍', '✅', '⚠️', '🎉']}
+      labels={{ colorNames: { '#0091FF': 'Sky blue' } }}
+    />
+  );
+}
+
+render(<OptionsDemo />);
+`;
+
+export const limitDemo = String.raw`
+function LimitDemo() {
+  return (
+    <Field>
+      <Field.Label>Summary</Field.Label>
+      <Editor placeholder="At most 80 characters…" maxLength={80} toolbar={[['bold', 'italic']]} />
+      <Field.Description>Typing and pasting stop at the limit.</Field.Description>
+    </Field>
+  );
+}
+
+render(<LimitDemo />);
+`;
+
+export const statesDemo = String.raw`
+function StatesDemo() {
+  const states = ['default', 'readOnly', 'disabled', 'invalid'];
+  const [state, setState] = React.useState('readOnly');
+
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <div className="flex items-center gap-2">
+        {states.map(item => (
+          <Button key={item} size="small" appearance={item === state ? 'filled' : 'outlined'} variant="neutral" onClick={() => setState(item)}>{item}</Button>
+        ))}
+      </div>
+      <Editor
+        readOnly={state === 'readOnly'}
+        disabled={state === 'disabled'}
+        invalid={state === 'invalid'}
+        defaultValue="<h3>Baggage policy</h3><p>One cabin bag and one <strong>personal item</strong> per passenger.</p>"
+      />
+    </div>
+  );
+}
+
+render(<StatesDemo />);
+`;
+
+export const imageDemo = String.raw`
+function ImageDemo() {
+  const fromOurCdn = src => src.startsWith('https://cdn.example.com/');
+
+  return (
+    <Field>
+      <Field.Label>Article</Field.Label>
+      <Editor
+        isImageSourceAllowed={fromOurCdn}
+        toolbar={[['link', 'image'], ['source']]}
+        defaultValue='<p>Links get <a href="https://example.com">safe attributes</a>. Images from other hosts are dropped:</p><img src="https://other.example.org/a.png" alt="dropped">'
+      />
+      <Field.Description>Only images from cdn.example.com are accepted.</Field.Description>
+    </Field>
+  );
+}
+
+render(<ImageDemo />);
+`;
+
+export const tableDemo = String.raw`
+function TableDemo() {
+  return (
+    <Editor
+      toolbar={[['bold', 'italic'], ['table'], ['undo', 'redo']]}
+      defaultValue="<table><tbody><tr><th><p>Class</p></th><th><p>Cabin bag</p></th></tr><tr><td><p>Economy</p></td><td><p>8 kg</p></td></tr><tr><td><p>Business</p></td><td><p>2 x 8 kg</p></td></tr></tbody></table><p>Click a cell to see the table tools.</p>"
+    />
+  );
+}
+
+render(<TableDemo />);
 `;
 
 export const embedDemo = String.raw`
@@ -74,6 +294,72 @@ function EmbedDemo() {
 render(<EmbedDemo />);
 `;
 
+export const extensionDemo = String.raw`
+// Define extensions outside the component, so they are created once.
+const Keyboard = Mark.create({
+  name: 'keyboard',
+  parseHTML: () => [{ tag: 'kbd' }],
+  renderHTML: () => ['kbd', 0],
+  addKeyboardShortcuts() {
+    return { 'Mod-k': () => this.editor.commands.toggleMark('keyboard') };
+  },
+});
+
+const keyboardButton = {
+  id: 'keyboard',
+  label: 'Keyboard key',
+  icon: <span aria-hidden="true">⌨</span>,
+  onSelect: editor => editor.chain().focus().toggleMark('keyboard').run(),
+  isActive: editor => editor.isActive('keyboard'),
+};
+
+function ExtensionDemo() {
+  const [html, setHtml] = React.useState('<p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save.</p>');
+
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <Editor value={html} onValueChange={setHtml} extensions={[Keyboard]} toolbar={[['bold', 'italic'], [keyboardButton], ['source']]} />
+      <pre className="text-xs whitespace-pre-wrap">{html}</pre>
+    </div>
+  );
+}
+
+render(<ExtensionDemo />);
+`;
+
+export const labelsDemo = String.raw`
+function LabelsDemo() {
+  return (
+    <Editor
+      dir="rtl"
+      defaultValue="<p>هذا المحرر يعمل من اليمين إلى اليسار.</p>"
+      toolbar={[['bold', 'italic', 'underline'], ['alignStart', 'alignCenter', 'alignEnd'], ['bulletList', 'orderedList'], ['undo', 'redo']]}
+      labels={{ toolbar: 'التنسيق', content: 'محرر النص', bold: 'غامق', italic: 'مائل', underline: 'تسطير', undo: 'تراجع', redo: 'إعادة' }}
+    />
+  );
+}
+
+render(<LabelsDemo />);
+`;
+
+export const slotsDemo = String.raw`
+function SlotsDemo() {
+  return (
+    <Editor
+      defaultValue="<p>A taller editing area with a tinted toolbar.</p>"
+      toolbar={[['bold', 'italic', 'underline'], ['link']]}
+      classNames={{ root: 'shadow-md' }}
+      slotProps={{
+        toolbar: { style: { background: '#F1F5F9' } },
+        content: { style: { minHeight: 180 } },
+      }}
+    />
+  );
+}
+
+render(<SlotsDemo />);
+`;
+
 {/* prettier-ignore-end */}
 
 # Editor
@@ -83,68 +369,260 @@ code blocks. Content goes in and comes out as HTML. Reach for it for long-form
 content such as articles, descriptions and notes; use `Input` with
 `as="textarea"` for plain text.
 
-It is built on [Tiptap](https://tiptap.dev) (ProseMirror, MIT). Tiptap types are
-not part of the public API.
+It is built on [Tiptap](https://tiptap.dev) (ProseMirror, MIT). You do not need
+to know Tiptap to use it; the toolbar, the value and the options are plain
+props. When you need more, you can add your own toolbar buttons and
+[Tiptap extensions](#custom-extensions).
 
-## Toolbar, label and states
+## Installation
 
-The toolbar follows the Figma design: font family and size, text colour, bold,
-italic, underline, strikethrough, lists, four alignments (start, center, end,
-justify), emoji, image (URL) and link. Background colour, subscript and
-superscript, indent, headings, code block, table, undo/redo and the HTML source
-button sit in additional groups. `headerType` sets the toolbar surface (`basic`,
-`light`, `dark`, `primary`).
+`Editor` ships from its own entry, `@takeoff-ui/react-spar/editor`, and is not
+exported from the root. Its engine, Tiptap, is an optional peer dependency, so
+apps that never use the editor do not install it. Install the peers once:
 
-Label, supporting text and error message come from the surrounding `Field`;
-`Editor` reads `invalid`, `disabled`, `readOnly` and the label and description
-ids from it (props override). `maxLength` stops typing at the limit and shows
-the counter; `showCounter` controls it separately.
+```bash
+npm install @tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/extensions \
+  @tiptap/extension-table @tiptap/extension-image @tiptap/extension-text-align \
+  @tiptap/extension-text-style @tiptap/extension-subscript @tiptap/extension-superscript
+```
 
-The toolbar icons are local stand-ins until the Takeoff icon set ships the
-text-editing glyphs.
+Without them the build fails with `Cannot find package '@tiptap/react'`.
 
-## HTML source mode
+## Usage
 
-The **HTML** toolbar button switches to a plain textarea with the document's
-HTML. The text is parsed through the editor's schema as you type, so
-`onValueChange` keeps firing in source mode and a form submitted from there does
-not lose the edit. Unsupported tags and attributes (scripts, inline event
-handlers, unknown elements) are removed, so the HTML is normalised, but not
-byte-identical to what was typed. Hide the button with `hideSource`.
+```tsx
+import { Editor } from '@takeoff-ui/react-spar/editor';
 
-:::warning Sanitise on the server too
+const [html, setHtml] = useState('<p>Hello</p>');
 
-The schema filter protects the editor, not the place you render the stored HTML
-later. Sanitise the HTML on the server (or with a sanitiser such as DOMPurify)
-before you print it anywhere outside this editor, because anyone can send
-arbitrary HTML to your API.
+<Editor value={html} onValueChange={setHtml} />;
+```
 
-:::
-
-`maxLength` limits typing and pasting. HTML that arrives through `value` or the
-source view is never dropped: if it is longer than the limit the counter shows
-`10/5` and the text can be trimmed.
-
-## Rich content and content from other editors
-
-Besides the Figma toolbar the editor handles text and background colour,
-subscript and superscript, block indent (steps of 40px, up to 800px, and nesting
-inside lists) and tables with cell colour and width. HTML written by other
-editors such as TinyMCE, Word or Outlook keeps its `color`, `background-color`
-and `<mark>` highlights, `padding-left` and `margin-left` indents (px, em, pt or
-in, also on list items and quotes), table width, and cell `width`, `bgcolor` and
-row background. Everything the schema does not know (scripts, unknown tags,
-table borders) is dropped. `backgroundColors` sets the fills offered for
-background and cell colour; they are separate from `colors` because text colours
-are dark.
+## Playground
 
 <LiveCode
-  code={richDemo}
+  code={playgroundDemo}
   noInline
   previewMinHeight={360}
   previewWrapper={ReactSparDemoRoot}
   scope={editorScope}
 />
+
+## Value
+
+The value is an HTML string. Pass `value` and `onValueChange` for a controlled
+editor, or `defaultValue` for an uncontrolled one. An empty document is reported
+as `''`, not `<p></p>`, so an empty check is a plain string comparison.
+
+The HTML you get back is normalised: the editor keeps the tags and attributes it
+supports and drops the rest, so the output is not always byte-identical to the
+input.
+
+<LiveCode
+  code={valueDemo}
+  noInline
+  previewMinHeight={260}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+## Using with `Field` and forms
+
+Label, supporting text and error message come from the surrounding `Field`.
+`Editor` reads `invalid`, `disabled`, `readOnly` and the label and description
+ids from it; its own props win when both are set.
+
+Pass `name` and the editor posts its HTML with a native form through a hidden
+input.
+
+<LiveCode
+  code={formDemo}
+  noInline
+  previewMinHeight={360}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+## Toolbar
+
+Without a `toolbar` prop the editor shows every tool. `hideSource` removes the
+HTML source button; `embedHosts` and `showFullscreen` add the embed and full
+screen buttons.
+
+### Choosing the tools
+
+`toolbar` takes a list of groups, and each group is a list of tool names. Only
+the tools you list are shown, in the order you give.
+
+<LiveCode
+  code={toolbarDemo}
+  noInline
+  previewMinHeight={240}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+| Group      | Tool names                                               |
+| ---------- | -------------------------------------------------------- |
+| Typography | `fontFamily`, `fontSize`                                 |
+| Colour     | `textColor`, `highlight`                                 |
+| Text style | `bold`, `italic`, `underline`, `strike`                  |
+| Script     | `subscript`, `superscript`                               |
+| Indent     | `outdent`, `indent`                                      |
+| Lists      | `bulletList`, `orderedList`                              |
+| Alignment  | `alignStart`, `alignCenter`, `alignEnd`, `alignJustify`  |
+| Insert     | `emoji`, `image`, `link`, `embed`                        |
+| Blocks     | `heading1`, `heading2`, `heading3`, `codeBlock`, `table` |
+| History    | `undo`, `redo`                                           |
+| View       | `source`, `fullscreen`                                   |
+
+A few rules apply:
+
+- Leaving a tool out removes its button only. Its keyboard shortcut still works,
+  and content that already uses the format is kept.
+- `fontFamily` and `fontSize` always sit at the start of the toolbar.
+- `embed` is shown only when `embedHosts` is set.
+- The row, column and cell tools appear while the cursor is in a table, if
+  `table` is listed.
+
+### Custom buttons
+
+A group can also hold buttons of your own. A button is an object with an `id`, a
+`label` (accessible name and tooltip), an `icon` and `onSelect`, which receives
+the Tiptap editor instance. `isActive` shows the button as pressed, and
+`isDisabled` disables it for the current selection.
+
+<LiveCode
+  code={customButtonDemo}
+  noInline
+  previewMinHeight={260}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+### Your own toolbar
+
+`toolbar={false}` renders no toolbar. `onEditorReady` hands you the Tiptap
+editor instance, so you can drive the editor from controls anywhere on the page.
+To reflect the selection in your controls (a pressed Bold button, for example),
+read it with `useEditorState` from `@tiptap/react`.
+
+<LiveCode
+  code={ownToolbarDemo}
+  noInline
+  previewMinHeight={260}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+### Toolbar surface
+
+`headerType` sets the colour of the toolbar: `basic`, `light`, `dark` or
+`primary`.
+
+<LiveCode
+  code={headerTypeDemo}
+  noInline
+  previewMinHeight={280}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+## Fonts, colours and emoji
+
+The choices the toolbar offers are props: `fontFamilies`, `fontSizes`, `colors`,
+`backgroundColors` and `emojis`. The first font family and `defaultFontSize` are
+the defaults, and they leave the text unstyled. `backgroundColors` is used for
+highlights and table cells; it is separate from `colors` because text colours
+are usually too dark to read text on.
+
+<LiveCode
+  code={optionsDemo}
+  noInline
+  previewMinHeight={240}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+## Placeholder and character limit
+
+`placeholder` is shown while the document is empty. `maxLength` stops typing and
+trims pasted text at the limit, and turns the counter on; `showCounter` controls
+the counter on its own.
+
+HTML that arrives through `value` or the source view is never cut. If it is
+longer than the limit, the counter shows it (`95/80`) and the user can trim it.
+
+<LiveCode
+  code={limitDemo}
+  noInline
+  previewMinHeight={220}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+## States
+
+`readOnly` hides the toolbar and blocks editing, which also makes it a simple
+way to display stored content. `disabled` keeps the toolbar but turns everything
+off. `invalid` draws the error border.
+
+<LiveCode
+  code={statesDemo}
+  noInline
+  previewMinHeight={300}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+## Links and images
+
+The link button adds, edits and removes a link on the selected text. Every link
+is rendered with `rel="noopener noreferrer"`, and `target` is kept only when it
+is `_blank`.
+
+The image button inserts an image by URL, with a description for screen readers.
+To restrict where images may come from, pass `isImageSourceAllowed`. It applies
+to the image button, to `value`, to the source view and to pasted HTML.
+
+<LiveCode
+  code={imageDemo}
+  noInline
+  previewMinHeight={260}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+## Tables
+
+The table button inserts a 3 by 3 table with a header row. While the cursor is
+in a table, the toolbar adds tools to insert and delete rows and columns, set a
+cell colour and delete the table. <kbd>Tab</kbd> moves to the next cell.
+
+<LiveCode
+  code={tableDemo}
+  noInline
+  previewMinHeight={320}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+## HTML source mode
+
+The source button switches to a plain textarea with the document's HTML. The
+text is parsed as you type, so `onValueChange` keeps firing and a form submitted
+from source mode does not lose the edit. Tags and attributes the editor does not
+support (scripts, inline event handlers, unknown elements) are removed. Hide the
+button with `hideSource`.
+
+:::warning Sanitise on the server too
+
+The editor's filter protects the editor, not the place you render the stored
+HTML later. Sanitise the HTML on the server (or with a sanitiser such as
+DOMPurify) before you print it anywhere outside this editor, because anyone can
+send arbitrary HTML to your API.
+
+:::
 
 ## Embeds and full screen
 
@@ -154,9 +632,10 @@ hosts it may point at (subdomains match). Entries are bare host names such as
 suffixes (`co.uk`) are ignored with a development warning. Only `https`
 addresses on the list are embedded, in a sandboxed iframe, and iframes from
 other hosts are removed from incoming HTML. YouTube and Vimeo page links become
-player links (a `t=` start time is kept). `showFullscreen` adds a full screen
-button; it uses the browser's Fullscreen API, and falls back to a modal dialog
-with a focus trap where that is missing (Escape leaves).
+player links.
+
+`showFullscreen` adds a full screen button. <kbd>Escape</kbd> leaves full
+screen.
 
 :::warning Only list hosts you trust
 
@@ -174,71 +653,107 @@ content, and sanitise the stored HTML on the server as well.
   scope={editorScope}
 />
 
-## Forms, keyboard and links
+## Custom extensions {#custom-extensions}
 
-Pass `name` and the editor posts its HTML with a native form (a hidden input).
-The toolbar is a single tab stop: use the arrow keys, Home and End to move
-inside it, and Escape to close a panel (focus returns to its button). Inside a
-table the toolbar adds row, column and table tools. Every link is rendered with
-`rel="noopener noreferrer"`, and `target` is kept only when it is `_blank`. To
-restrict where images may come from, pass `isImageSourceAllowed`; it applies to
-the image panel, `value`, the source view and pasted HTML.
+`extensions` adds your own
+[Tiptap extensions](https://tiptap.dev/docs/editor/extensions/overview) after
+the built-in ones: a new node or mark, a keyboard shortcut, an input rule. The
+nodes and marks they add become part of the HTML the editor accepts and returns.
+Pair an extension with a [custom button](#custom-buttons) to put it on the
+toolbar.
 
-## Text direction
+This example adds a `<kbd>` mark and a toolbar button for it. The shortcut for
+it is <kbd>Ctrl</kbd> + <kbd>K</kbd>.
 
-The editor follows `dir` from the prop or the provider and works in RTL.
-Alignment uses start, center and end, so it mirrors with the text direction.
+<LiveCode
+  code={extensionDemo}
+  noInline
+  previewMinHeight={280}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+Keep these in mind:
+
+- Create extensions outside the component (or memoise them). The editor reads
+  them when it is created; adding or removing one rebuilds it, and a changed
+  configuration under the same name is not picked up.
+- An extension widens what the editor accepts. You are responsible for the
+  markup your extensions let in.
+- The editor does not style new markup. Add the CSS for it yourself.
+
+:::info Follows your Tiptap version
+
+`extensions`, custom toolbar buttons and `onEditorReady` use Tiptap's own types
+and commands, so they follow the Tiptap major version you have installed. The
+rest of the API does not depend on it.
+
+:::
+
+## Localization and text direction
+
+Every string, visible or read by screen readers, has an English default and can
+be replaced through `labels`. Colour swatches are named with
+`labels.colorNames`.
+
+The editor follows `dir` from the prop or the provider. Alignment uses start,
+center and end, so it mirrors with the text direction.
+
+<LiveCode
+  code={labelsDemo}
+  noInline
+  previewMinHeight={240}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+## Customizing slots
+
+`classNames` adds classes and `slotProps` adds native attributes and styles to
+each part of the editor: the root, the toolbar, its groups and buttons, the
+panels, the editing area, the counter and the source textarea. The slot names
+are listed under [Data attributes](#editor-data-attributes).
+
+<LiveCode
+  code={slotsDemo}
+  noInline
+  previewMinHeight={320}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
+## Accessibility and keyboard
+
+- The editing area is a multi-line `textbox`. It takes its name from the `Field`
+  label, or from `labels.content` when there is none.
+- The toolbar is a single tab stop. <kbd>←</kbd> and <kbd>→</kbd> move between
+  its controls, and <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and
+  last.
+- <kbd>Escape</kbd> closes an open panel (colours, emoji, link, image) and
+  returns focus to its button.
+- Every toolbar button has an accessible name and a tooltip, and toggle buttons
+  report their pressed state.
+
+| Keys                                                            | Action                                                |
+| --------------------------------------------------------------- | ----------------------------------------------------- |
+| <kbd>Ctrl</kbd> + <kbd>B</kbd>                                  | Bold                                                  |
+| <kbd>Ctrl</kbd> + <kbd>I</kbd>                                  | Italic                                                |
+| <kbd>Ctrl</kbd> + <kbd>U</kbd>                                  | Underline                                             |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>               | Strikethrough                                         |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>1</kbd> to <kbd>3</kbd> | Heading 1 to 3                                        |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>8</kbd>               | Bulleted list                                         |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>7</kbd>               | Numbered list                                         |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>                 | Code block                                            |
+| <kbd>Ctrl</kbd> + <kbd>Z</kbd>                                  | Undo                                                  |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>               | Redo                                                  |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd>              | Nest or lift a list item; next or previous table cell |
+
+On macOS use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>.
 
 ## Server rendering
 
 The editing area mounts on the client. A server render outputs the empty frame,
 so there is no hydration mismatch.
-
-## Installation
-
-`Editor` ships from its own entry, `@takeoff-ui/react-spar/editor`, and is not
-exported from the root. Its engine, Tiptap, is an optional peer dependency, so
-apps that never use the editor do not install it. Install the peers once:
-
-```bash
-npm install @tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/extensions \
-  @tiptap/extension-table @tiptap/extension-image @tiptap/extension-text-align \
-  @tiptap/extension-text-style @tiptap/extension-subscript @tiptap/extension-superscript
-```
-
-Without them the build fails with `Cannot find package '@tiptap/react'`. The
-reasoning, and the rule for future heavy components such as charts, is in
-[ADR 0005](https://github.com/turkishtechnology/takeoff-v2/blob/develop/docs/adr/0005-heavy-components-ship-from-sub-paths.md).
-
-## Usage
-
-```tsx
-import { Editor } from '@takeoff-ui/react-spar/editor';
-```
-
-```tsx
-import { Editor } from '@takeoff-ui/react-spar/editor';
-
-const [html, setHtml] = useState('<p>Hello</p>');
-
-<Editor value={html} onValueChange={setHtml} />;
-```
-
-Every string, including toolbar names, is overridable through `labels`:
-
-```tsx
-<Editor labels={{ bold: 'Kalın', italic: 'İtalik', source: 'HTML kaynağı' }} />
-```
-
-## Playground
-
-<LiveCode
-  code={playgroundDemo}
-  noInline
-  previewMinHeight={360}
-  previewWrapper={ReactSparDemoRoot}
-  scope={editorScope}
-/>
 
 ## API Reference
 

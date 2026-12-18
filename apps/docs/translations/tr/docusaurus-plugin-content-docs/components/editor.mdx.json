@@ -5,9 +5,9 @@
       "source": "Editor",
       "translation": "Editor"
     },
-    "d29f72c0adfd": {
-      "source": "A rich text editor with a formatting toolbar, tables, images and links, and an HTML source mode.",
-      "translation": "Biçimlendirme araç çubuğu, tablo, görsel ve bağlantı desteği ile HTML kaynak moduna sahip zengin metin editörü."
+    "47d06a218e6c": {
+      "source": "A rich text editor with a configurable toolbar, tables, images and links, an HTML source mode and support for custom Tiptap extensions.",
+      "translation": "Yapılandırılabilir araç çubuğu, tablolar, görseller ve bağlantılar, HTML kaynak modu ve özel Tiptap eklentileri desteği sunan zengin metin editörü."
     },
     "31ed8122b7ca": {
       "source": "# Editor {#editor}",
@@ -17,93 +17,9 @@
       "source": "`Editor` edits formatted documents: headings, lists, links, images, tables and\ncode blocks. Content goes in and comes out as HTML. Reach for it for long-form\ncontent such as articles, descriptions and notes; use `Input` with\n`as=\"textarea\"` for plain text.",
       "translation": "`Editor`, biçimlendirilmiş belgeleri düzenler: başlıklar, listeler, bağlantılar, görseller, tablolar ve\nkod blokları. İçerik HTML olarak girer ve HTML olarak çıkar. Makale, açıklama ve not gibi uzun\niçerikler için kullanın; düz metin için `Input` komponentini\n`as=\"textarea\"` ile kullanın."
     },
-    "7df67f3b6153": {
-      "source": "It is built on [Tiptap](https://tiptap.dev) (ProseMirror, MIT). Tiptap types are\nnot part of the public API.",
-      "translation": "[Tiptap](https://tiptap.dev) (ProseMirror, MIT) üzerine kuruludur. Tiptap tipleri\ngenel API'nin parçası değildir."
-    },
-    "b84161800daa": {
-      "source": "## Toolbar, label and states {#toolbar-label-and-states}",
-      "translation": "## Araç çubuğu, etiket ve durumlar {#toolbar-label-and-states}"
-    },
-    "e60bd47e2b05": {
-      "source": "The toolbar follows the Figma design: font family and size, text colour, bold,\nitalic, underline, strikethrough, lists, four alignments (start, center, end,\njustify), emoji, image (URL) and link. Background colour, subscript and\nsuperscript, indent, headings, code block, table, undo/redo and the HTML source\nbutton sit in additional groups. `headerType` sets the toolbar surface (`basic`,\n`light`, `dark`, `primary`).",
-      "translation": "Araç çubuğu Figma tasarımını izler: yazı tipi ailesi ve boyutu, metin rengi, kalın,\nitalik, altı çizili, üstü çizili, listeler, dört hizalama (başlangıç, orta, son,\niki yana yaslı), emoji, görsel (URL) ve bağlantı. Arka plan rengi, alt ve üst simge,\ngirinti, başlıklar, kod bloğu, tablo, geri al/yinele ve HTML kaynak düğmesi ek\ngruplarda yer alır. `headerType`, araç çubuğu yüzeyini belirler (`basic`, `light`,\n`dark`, `primary`)."
-    },
-    "441bdcd13647": {
-      "source": "Label, supporting text and error message come from the surrounding `Field`;\n`Editor` reads `invalid`, `disabled`, `readOnly` and the label and description\nids from it (props override). `maxLength` stops typing at the limit and shows\nthe counter; `showCounter` controls it separately.",
-      "translation": "Etiket, destekleyici metin ve hata mesajı çevreleyen `Field` komponentinden gelir;\n`Editor`, `invalid`, `disabled`, `readOnly` değerlerini ve etiket ile açıklama\nid'lerini ondan okur (prop'lar önceliklidir). `maxLength` yazmayı sınırda durdurur ve\nsayacı gösterir; `showCounter` sayacı ayrıca denetler."
-    },
-    "ef578ceb1747": {
-      "source": "The toolbar icons are local stand-ins until the Takeoff icon set ships the\ntext-editing glyphs.",
-      "translation": "Takeoff ikon seti metin düzenleme glifleriyle gelene kadar araç çubuğu ikonları\nyerel geçici çizimlerdir."
-    },
-    "a73e48ead70a": {
-      "source": "## HTML source mode {#html-source-mode}",
-      "translation": "## HTML kaynak modu {#html-source-mode}"
-    },
-    "5eb8660a8827": {
-      "source": "The **HTML** toolbar button switches to a plain textarea with the document's\nHTML. The text is parsed through the editor's schema as you type, so\n`onValueChange` keeps firing in source mode and a form submitted from there does\nnot lose the edit. Unsupported tags and attributes (scripts, inline event\nhandlers, unknown elements) are removed, so the HTML is normalised, but not\nbyte-identical to what was typed. Hide the button with `hideSource`.",
-      "translation": "**HTML** araç çubuğu düğmesi, belgenin HTML'ini içeren düz bir metin alanına geçer.\nMetin siz yazdıkça editörün şemasından geçirilerek ayrıştırılır; bu yüzden\n`onValueChange` kaynak modunda da çalışmaya devam eder ve oradan gönderilen bir form\nyapılan düzenlemeyi kaybetmez. Desteklenmeyen etiketler ve nitelikler (script'ler, satır içi olay\nişleyicileri, bilinmeyen öğeler) kaldırılır; HTML normalleştirilir ancak\nyazılanla birebir aynı olmaz. Düğmeyi `hideSource` ile gizleyin."
-    },
-    "2566df7efb84": {
-      "source": ":::warning Sanitise on the server too",
-      "translation": ":::warning Sunucuda da temizleyin"
-    },
-    "a2f923db55c3": {
-      "source": "The schema filter protects the editor, not the place you render the stored HTML\nlater. Sanitise the HTML on the server (or with a sanitiser such as DOMPurify)\nbefore you print it anywhere outside this editor, because anyone can send\narbitrary HTML to your API.",
-      "translation": "Şema filtresi editörü korur, saklanan HTML'i\nsonradan yazdırdığınız yeri korumaz. HTML'i bu editörün dışında herhangi bir yerde\nyazdırmadan önce sunucuda (veya DOMPurify gibi bir temizleyici ile) temizleyin; çünkü\nherkes API'nize rastgele HTML gönderebilir."
-    },
-    "1abd0ce588c3": {
-      "source": "`maxLength` limits typing and pasting. HTML that arrives through `value` or the\nsource view is never dropped: if it is longer than the limit the counter shows\n`10/5` and the text can be trimmed.",
-      "translation": "`maxLength` yazmayı ve yapıştırmayı sınırlar. `value` veya kaynak görünümü üzerinden gelen HTML\nhiçbir zaman silinmez: sınırdan uzunsa sayaç\n`10/5` gösterir ve metin kısaltılabilir."
-    },
-    "9859e71c97c4": {
-      "source": "## Rich content and content from other editors {#rich-content-and-content-from-other-editors}",
-      "translation": "## Zengin içerik ve diğer editörlerden gelen içerik {#rich-content-and-content-from-other-editors}"
-    },
-    "1094b698343f": {
-      "source": "Besides the Figma toolbar the editor handles text and background colour,\nsubscript and superscript, block indent (steps of 40px, up to 800px, and nesting\ninside lists) and tables with cell colour and width. HTML written by other\neditors such as TinyMCE, Word or Outlook keeps its `color`, `background-color`\nand `<mark>` highlights, `padding-left` and `margin-left` indents (px, em, pt or\nin, also on list items and quotes), table width, and cell `width`, `bgcolor` and\nrow background. Everything the schema does not know (scripts, unknown tags,\ntable borders) is dropped. `backgroundColors` sets the fills offered for\nbackground and cell colour; they are separate from `colors` because text colours\nare dark.",
-      "translation": "Figma araç çubuğuna ek olarak editör metin ve arka plan rengini, alt ve üst simgeyi,\nblok girintisini (40px'lik adımlar, 800px'e kadar ve listelerin içinde iç içe geçme) ve hücre\nrengi ile genişliği olan tabloları işler. TinyMCE, Word veya Outlook gibi diğer editörlerin\nyazdığı HTML; `color`, `background-color` ve `<mark>` vurgularını, `padding-left` ve\n`margin-left` girintilerini (px, em, pt veya in; liste öğelerinde ve alıntılarda da), tablo\ngenişliğini ve hücre `width`, `bgcolor` ile satır arka planını korur. Şemanın tanımadığı her\nşey (script'ler, bilinmeyen etiketler, tablo kenarlıkları) atılır. `backgroundColors`,\narka plan ve hücre rengi için sunulan dolguları belirler; metin renkleri koyu olduğundan\n`colors` değerinden ayrıdır."
-    },
-    "d41b953fc593": {
-      "source": "## Embeds and full screen {#embeds-and-full-screen}",
-      "translation": "## Gömme içerik ve tam ekran {#embeds-and-full-screen}"
-    },
-    "43c3642533ce": {
-      "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Entries are bare host names such as\n`youtube.com`; schemes, paths, wildcards, single labels (`com`) and shared\nsuffixes (`co.uk`) are ignored with a development warning. Only `https`\naddresses on the list are embedded, in a sandboxed iframe, and iframes from\nother hosts are removed from incoming HTML. YouTube and Vimeo page links become\nplayer links (a `t=` start time is kept). `showFullscreen` adds a full screen\nbutton; it uses the browser's Fullscreen API, and falls back to a modal dialog\nwith a focus trap where that is missing (Escape leaves).",
-      "translation": "İkisi de varsayılan olarak kapalıdır. `embedHosts` gömme düğmesini açar ve işaret edebileceği\nsunucuları listeler (alt alan adları eşleşir). Girdiler `youtube.com` gibi yalın sunucu adlarıdır;\nşema, yol, joker karakter, tek etiket (`com`) ve paylaşılan sonekler (`co.uk`) geliştirme\nuyarısıyla yok sayılır. Yalnızca listedeki `https` adresleri sandbox'lı bir iframe içinde\ngömülür; diğer sunuculardan gelen iframe'ler gelen HTML'den kaldırılır. YouTube ve Vimeo\nsayfa bağlantıları oynatıcı bağlantısına çevrilir (`t=` başlangıç zamanı korunur).\n`showFullscreen` bir tam ekran düğmesi ekler; tarayıcının Fullscreen API'sini kullanır, o\nyoksa odak tuzaklı bir modal diyaloga döner (Escape ile çıkılır)."
-    },
-    "0806134c2f4d": {
-      "source": ":::warning Only list hosts you trust",
-      "translation": ":::warning Yalnızca güvendiğiniz sunucuları listeleyin"
-    },
-    "adb1587fb19f": {
-      "source": "The iframe sandbox has to allow scripts and same-origin for video players such\nas YouTube to work. Never list your own domain or a host that serves user\ncontent, and sanitise the stored HTML on the server as well.",
-      "translation": "YouTube gibi video oynatıcıların\nçalışması için iframe sandbox'ı script'e ve same-origin'e izin vermek zorundadır. Kendi alan\nadınızı veya kullanıcı içeriği sunan bir sunucuyu asla listelemeyin ve saklanan HTML'i\nsunucuda da temizleyin."
-    },
-    "0d4b2d8b28b9": {
-      "source": "## Forms, keyboard and links {#forms-keyboard-and-links}",
-      "translation": "## Formlar, klavye ve bağlantılar {#forms-keyboard-and-links}"
-    },
-    "abc42c47e6ac": {
-      "source": "Pass `name` and the editor posts its HTML with a native form (a hidden input).\nThe toolbar is a single tab stop: use the arrow keys, Home and End to move\ninside it, and Escape to close a panel (focus returns to its button). Inside a\ntable the toolbar adds row, column and table tools. Every link is rendered with\n`rel=\"noopener noreferrer\"`, and `target` is kept only when it is `_blank`. To\nrestrict where images may come from, pass `isImageSourceAllowed`; it applies to\nthe image panel, `value`, the source view and pasted HTML.",
-      "translation": "`name` verin; editör HTML'ini yerel bir form ile (gizli bir input) gönderir.\nAraç çubuğu tek bir sekme durağıdır: içinde gezinmek için ok tuşlarını, Home ve End'i,\nbir paneli kapatmak için Escape'i kullanın (odak düğmesine döner). Bir\ntablonun içindeyken araç çubuğuna satır, sütun ve tablo araçları eklenir. Her bağlantı\n`rel=\"noopener noreferrer\"` ile üretilir ve `target` yalnızca `_blank` ise korunur.\nGörsellerin nereden gelebileceğini kısıtlamak için `isImageSourceAllowed` verin; görsel paneli,\n`value`, kaynak görünümü ve yapıştırılan HTML için geçerlidir."
-    },
-    "2fd82c969d83": {
-      "source": "## Text direction {#text-direction}",
-      "translation": "## Metin yönü {#text-direction}"
-    },
-    "0e003d7b4819": {
-      "source": "The editor follows `dir` from the prop or the provider and works in RTL.\nAlignment uses start, center and end, so it mirrors with the text direction.",
-      "translation": "Editör, prop'tan veya provider'dan gelen `dir` değerini izler ve RTL'de çalışır.\nHizalama başlangıç, orta ve son kullanır; bu yüzden metin yönüyle birlikte yansır."
-    },
-    "a2260629ec4b": {
-      "source": "## Server rendering {#server-rendering}",
-      "translation": "## Sunucu tarafı render {#server-rendering}"
-    },
-    "5b4e36e7dc9a": {
-      "source": "The editing area mounts on the client. A server render outputs the empty frame,\nso there is no hydration mismatch.",
-      "translation": "Düzenleme alanı istemcide bağlanır. Sunucu render'ı boş çerçeveyi üretir;\nbu yüzden hydration uyuşmazlığı olmaz."
+    "11499075103a": {
+      "source": "It is built on [Tiptap](https://tiptap.dev) (ProseMirror, MIT). You do not need\nto know Tiptap to use it; the toolbar, the value and the options are plain\nprops. When you need more, you can add your own toolbar buttons and\n[Tiptap extensions](#custom-extensions).",
+      "translation": "[Tiptap](https://tiptap.dev) (ProseMirror, MIT) üzerine kuruludur. Kullanmak için Tiptap bilmeniz gerekmez; araç çubuğu, değer ve seçenekler sade prop'lardır. Daha fazlasına ihtiyaç duyduğunuzda kendi araç çubuğu düğmelerinizi ve [Tiptap eklentilerinizi](#custom-extensions) ekleyebilirsiniz."
     },
     "2d92f34f1c4c": {
       "source": "## Installation {#installation}",
@@ -113,21 +29,249 @@
       "source": "`Editor` ships from its own entry, `@takeoff-ui/react-spar/editor`, and is not\nexported from the root. Its engine, Tiptap, is an optional peer dependency, so\napps that never use the editor do not install it. Install the peers once:",
       "translation": "`Editor` kendi giriş noktasından, `@takeoff-ui/react-spar/editor` üzerinden gelir ve kökten\ndışa aktarılmaz. Motoru olan Tiptap isteğe bağlı bir peer bağımlılıktır; bu yüzden\neditörü hiç kullanmayan uygulamalar onu yüklemez. Peer'ları bir kez kurun:"
     },
-    "acd426b335ee": {
-      "source": "Without them the build fails with `Cannot find package '@tiptap/react'`. The\nreasoning, and the rule for future heavy components such as charts, is in\n[ADR 0005](https://github.com/turkishtechnology/takeoff-v2/blob/develop/docs/adr/0005-heavy-components-ship-from-sub-paths.md).",
-      "translation": "Bunlar olmadan derleme `Cannot find package '@tiptap/react'` hatasıyla başarısız olur.\nGerekçe ve grafik gibi gelecekteki ağır komponentler için kural\n[ADR 0005](https://github.com/turkishtechnology/takeoff-v2/blob/develop/docs/adr/0005-heavy-components-ship-from-sub-paths.md) içindedir."
+    "e803e21538da": {
+      "source": "Without them the build fails with `Cannot find package '@tiptap/react'`.",
+      "translation": "Bunlar olmadan build `Cannot find package '@tiptap/react'` hatasıyla başarısız olur."
     },
     "7ebd4844284e": {
       "source": "## Usage {#usage}",
       "translation": "## Kullanım {#usage}"
     },
-    "8ba61ece1aaf": {
-      "source": "Every string, including toolbar names, is overridable through `labels`:",
-      "translation": "Araç çubuğu adları dahil her metin `labels` ile değiştirilebilir:"
-    },
     "f1e2110e43bf": {
       "source": "## Playground {#playground}",
       "translation": "## Playground {#playground}"
+    },
+    "cc8139c426af": {
+      "source": "## Value {#value}",
+      "translation": "## Değer {#value}"
+    },
+    "efde074d8c75": {
+      "source": "The value is an HTML string. Pass `value` and `onValueChange` for a controlled\neditor, or `defaultValue` for an uncontrolled one. An empty document is reported\nas `''`, not `<p></p>`, so an empty check is a plain string comparison.",
+      "translation": "Değer bir HTML dizesidir. Kontrollü editör için `value` ve `onValueChange`, kontrolsüz editör için `defaultValue` verin. Boş belge `<p></p>` olarak değil, `''` olarak bildirilir; bu yüzden boşluk kontrolü sade bir dize karşılaştırmasıdır."
+    },
+    "76b82cfe6920": {
+      "source": "The HTML you get back is normalised: the editor keeps the tags and attributes it\nsupports and drops the rest, so the output is not always byte-identical to the\ninput.",
+      "translation": "Geri aldığınız HTML normalleştirilmiştir: editör desteklediği etiket ve nitelikleri tutar, kalanını atar; bu yüzden çıktı her zaman girdiyle bayt bayt aynı değildir."
+    },
+    "f2e03ea30a4c": {
+      "source": "## Using with `Field` and forms {#using-with-field-and-forms}",
+      "translation": "## `Field` ve formlarla kullanım {#using-with-field-and-forms}"
+    },
+    "ec483e5369d0": {
+      "source": "Label, supporting text and error message come from the surrounding `Field`.\n`Editor` reads `invalid`, `disabled`, `readOnly` and the label and description\nids from it; its own props win when both are set.",
+      "translation": "Etiket, yardımcı metin ve hata mesajı çevredeki `Field`'dan gelir. `Editor`; `invalid`, `disabled`, `readOnly` değerlerini ve etiket ile açıklama id'lerini ondan okur; ikisi birden verildiğinde kendi prop'ları geçerlidir."
+    },
+    "739dcf71adc5": {
+      "source": "Pass `name` and the editor posts its HTML with a native form through a hidden\ninput.",
+      "translation": "`name` verin; editör HTML'ini gizli bir input üzerinden yerel form ile gönderir."
+    },
+    "09b678e75282": {
+      "source": "## Toolbar {#toolbar}",
+      "translation": "## Araç çubuğu {#toolbar}"
+    },
+    "fd15fff5b97b": {
+      "source": "Without a `toolbar` prop the editor shows every tool. `hideSource` removes the\nHTML source button; `embedHosts` and `showFullscreen` add the embed and full\nscreen buttons.",
+      "translation": "`toolbar` prop'u olmadan editör bütün araçları gösterir. `hideSource` HTML kaynak düğmesini kaldırır; `embedHosts` ve `showFullscreen` gömme ve tam ekran düğmelerini ekler."
+    },
+    "77b7e3bd2842": {
+      "source": "### Choosing the tools {#choosing-the-tools}",
+      "translation": "### Araçları seçme {#choosing-the-tools}"
+    },
+    "736192bdf3cf": {
+      "source": "`toolbar` takes a list of groups, and each group is a list of tool names. Only\nthe tools you list are shown, in the order you give.",
+      "translation": "`toolbar` bir grup listesi alır; her grup da araç adlarından oluşan bir listedir. Yalnızca listelediğiniz araçlar, verdiğiniz sırayla gösterilir."
+    },
+    "f0dc80411b5a": {
+      "source": "| Group      | Tool names                                               |\n| ---------- | -------------------------------------------------------- |\n| Typography | `fontFamily`, `fontSize`                                 |\n| Colour     | `textColor`, `highlight`                                 |\n| Text style | `bold`, `italic`, `underline`, `strike`                  |\n| Script     | `subscript`, `superscript`                               |\n| Indent     | `outdent`, `indent`                                      |\n| Lists      | `bulletList`, `orderedList`                              |\n| Alignment  | `alignStart`, `alignCenter`, `alignEnd`, `alignJustify`  |\n| Insert     | `emoji`, `image`, `link`, `embed`                        |\n| Blocks     | `heading1`, `heading2`, `heading3`, `codeBlock`, `table` |\n| History    | `undo`, `redo`                                           |\n| View       | `source`, `fullscreen`                                   |",
+      "translation": "| Grup        | Araç adları                                              |\n| ----------- | -------------------------------------------------------- |\n| Tipografi   | `fontFamily`, `fontSize`                                 |\n| Renk        | `textColor`, `highlight`                                 |\n| Metin stili | `bold`, `italic`, `underline`, `strike`                  |\n| Alt/üst simge | `subscript`, `superscript`                             |\n| Girinti     | `outdent`, `indent`                                      |\n| Listeler    | `bulletList`, `orderedList`                              |\n| Hizalama    | `alignStart`, `alignCenter`, `alignEnd`, `alignJustify`  |\n| Ekleme      | `emoji`, `image`, `link`, `embed`                        |\n| Bloklar     | `heading1`, `heading2`, `heading3`, `codeBlock`, `table` |\n| Geçmiş      | `undo`, `redo`                                           |\n| Görünüm     | `source`, `fullscreen`                                   |"
+    },
+    "840d05fe82b8": {
+      "source": "A few rules apply:",
+      "translation": "Birkaç kural geçerlidir:"
+    },
+    "089de6c27108": {
+      "source": "- Leaving a tool out removes its button only. Its keyboard shortcut still works,\n  and content that already uses the format is kept.\n- `fontFamily` and `fontSize` always sit at the start of the toolbar.\n- `embed` is shown only when `embedHosts` is set.\n- The row, column and cell tools appear while the cursor is in a table, if\n  `table` is listed.",
+      "translation": "- Bir aracı dışarıda bırakmak yalnızca düğmesini kaldırır. Klavye kısayolu çalışmaya devam eder ve bu biçimi zaten kullanan içerik korunur.\n- `fontFamily` ve `fontSize` her zaman araç çubuğunun başında yer alır.\n- `embed` yalnızca `embedHosts` verildiğinde gösterilir.\n- Satır, sütun ve hücre araçları, `table` listelenmişse imleç bir tablonun içindeyken görünür."
+    },
+    "2ce3188817fb": {
+      "source": "### Custom buttons {#custom-buttons}",
+      "translation": "### Özel düğmeler {#custom-buttons}"
+    },
+    "120e0aaf3e52": {
+      "source": "A group can also hold buttons of your own. A button is an object with an `id`, a\n`label` (accessible name and tooltip), an `icon` and `onSelect`, which receives\nthe Tiptap editor instance. `isActive` shows the button as pressed, and\n`isDisabled` disables it for the current selection.",
+      "translation": "Bir grup kendi düğmelerinizi de içerebilir. Düğme; `id`, `label` (erişilebilir ad ve ipucu), `icon` ve Tiptap editör örneğini alan `onSelect` içeren bir nesnedir. `isActive` düğmeyi basılı gösterir, `isDisabled` ise geçerli seçim için devre dışı bırakır."
+    },
+    "67a79dc765d9": {
+      "source": "### Your own toolbar {#your-own-toolbar}",
+      "translation": "### Kendi araç çubuğunuz {#your-own-toolbar}"
+    },
+    "95bf86280991": {
+      "source": "`toolbar={false}` renders no toolbar. `onEditorReady` hands you the Tiptap\neditor instance, so you can drive the editor from controls anywhere on the page.\nTo reflect the selection in your controls (a pressed Bold button, for example),\nread it with `useEditorState` from `@tiptap/react`.",
+      "translation": "`toolbar={false}` hiç araç çubuğu render etmez. `onEditorReady` size Tiptap editör örneğini verir; böylece editörü sayfanın herhangi bir yerindeki kontrollerden yönetebilirsiniz. Seçimi kontrollerinize yansıtmak için (örneğin basılı bir Kalın düğmesi), `@tiptap/react` içindeki `useEditorState` ile okuyun."
+    },
+    "a64d03c9de11": {
+      "source": "### Toolbar surface {#toolbar-surface}",
+      "translation": "### Araç çubuğu yüzeyi {#toolbar-surface}"
+    },
+    "d8a94a473aaa": {
+      "source": "`headerType` sets the colour of the toolbar: `basic`, `light`, `dark` or\n`primary`.",
+      "translation": "`headerType` araç çubuğunun rengini belirler: `basic`, `light`, `dark` veya `primary`."
+    },
+    "fd030efb2ca1": {
+      "source": "## Fonts, colours and emoji {#fonts-colours-and-emoji}",
+      "translation": "## Yazı tipleri, renkler ve emoji {#fonts-colours-and-emoji}"
+    },
+    "e4338000af43": {
+      "source": "The choices the toolbar offers are props: `fontFamilies`, `fontSizes`, `colors`,\n`backgroundColors` and `emojis`. The first font family and `defaultFontSize` are\nthe defaults, and they leave the text unstyled. `backgroundColors` is used for\nhighlights and table cells; it is separate from `colors` because text colours\nare usually too dark to read text on.",
+      "translation": "Araç çubuğunun sunduğu seçenekler prop'tur: `fontFamilies`, `fontSizes`, `colors`, `backgroundColors` ve `emojis`. İlk yazı tipi ailesi ve `defaultFontSize` varsayılandır ve metni stilsiz bırakır. `backgroundColors` vurgular ve tablo hücreleri için kullanılır; `colors`'tan ayrıdır, çünkü metin renkleri genellikle üzerinde metin okunamayacak kadar koyudur."
+    },
+    "112004e97a5e": {
+      "source": "## Placeholder and character limit {#placeholder-and-character-limit}",
+      "translation": "## Yer tutucu ve karakter sınırı {#placeholder-and-character-limit}"
+    },
+    "e9b370fdc255": {
+      "source": "`placeholder` is shown while the document is empty. `maxLength` stops typing and\ntrims pasted text at the limit, and turns the counter on; `showCounter` controls\nthe counter on its own.",
+      "translation": "`placeholder` belge boşken gösterilir. `maxLength` sınırda yazmayı durdurur, yapıştırılan metni kırpar ve sayacı açar; `showCounter` sayacı tek başına kontrol eder."
+    },
+    "1900c379c0b8": {
+      "source": "HTML that arrives through `value` or the source view is never cut. If it is\nlonger than the limit, the counter shows it (`95/80`) and the user can trim it.",
+      "translation": "`value` veya kaynak görünümü üzerinden gelen HTML asla kesilmez. Sınırdan uzunsa sayaç bunu gösterir (`95/80`) ve kullanıcı metni kısaltabilir."
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## Durumlar {#states}"
+    },
+    "f36a31d01924": {
+      "source": "`readOnly` hides the toolbar and blocks editing, which also makes it a simple\nway to display stored content. `disabled` keeps the toolbar but turns everything\noff. `invalid` draws the error border.",
+      "translation": "`readOnly` araç çubuğunu gizler ve düzenlemeyi engeller; bu da onu saklanan içeriği göstermenin basit bir yolu yapar. `disabled` araç çubuğunu tutar ama her şeyi kapatır. `invalid` hata kenarlığını çizer."
+    },
+    "380ff4eb9b87": {
+      "source": "## Links and images {#links-and-images}",
+      "translation": "## Bağlantılar ve görseller {#links-and-images}"
+    },
+    "b98b6c6f9bcf": {
+      "source": "The link button adds, edits and removes a link on the selected text. Every link\nis rendered with `rel=\"noopener noreferrer\"`, and `target` is kept only when it\nis `_blank`.",
+      "translation": "Bağlantı düğmesi seçili metne bağlantı ekler, düzenler ve kaldırır. Her bağlantı `rel=\"noopener noreferrer\"` ile render edilir ve `target` yalnızca `_blank` olduğunda korunur."
+    },
+    "588338008732": {
+      "source": "The image button inserts an image by URL, with a description for screen readers.\nTo restrict where images may come from, pass `isImageSourceAllowed`. It applies\nto the image button, to `value`, to the source view and to pasted HTML.",
+      "translation": "Görsel düğmesi, ekran okuyucular için bir açıklamayla birlikte URL'den görsel ekler. Görsellerin nereden gelebileceğini kısıtlamak için `isImageSourceAllowed` verin. Görsel düğmesine, `value`'ya, kaynak görünümüne ve yapıştırılan HTML'e uygulanır."
+    },
+    "a92ce6b2c558": {
+      "source": "## Tables {#tables}",
+      "translation": "## Tablolar {#tables}"
+    },
+    "652028dff3e0": {
+      "source": "The table button inserts a 3 by 3 table with a header row. While the cursor is\nin a table, the toolbar adds tools to insert and delete rows and columns, set a\ncell colour and delete the table. <kbd>Tab</kbd> moves to the next cell.",
+      "translation": "Tablo düğmesi başlık satırı olan 3'e 3 bir tablo ekler. İmleç bir tablonun içindeyken araç çubuğu satır ve sütun ekleme ve silme, hücre rengi belirleme ve tabloyu silme araçlarını ekler. <kbd>Tab</kbd> sonraki hücreye geçer."
+    },
+    "a73e48ead70a": {
+      "source": "## HTML source mode {#html-source-mode}",
+      "translation": "## HTML kaynak modu {#html-source-mode}"
+    },
+    "17118fcbdf27": {
+      "source": "The source button switches to a plain textarea with the document's HTML. The\ntext is parsed as you type, so `onValueChange` keeps firing and a form submitted\nfrom source mode does not lose the edit. Tags and attributes the editor does not\nsupport (scripts, inline event handlers, unknown elements) are removed. Hide the\nbutton with `hideSource`.",
+      "translation": "Kaynak düğmesi, belgenin HTML'ini içeren sade bir textarea'ya geçer. Metin siz yazdıkça ayrıştırılır; bu yüzden `onValueChange` tetiklenmeye devam eder ve kaynak modundan gönderilen bir form düzenlemeyi kaybetmez. Editörün desteklemediği etiket ve nitelikler (script'ler, satır içi olay işleyicileri, bilinmeyen öğeler) kaldırılır. Düğmeyi `hideSource` ile gizleyin."
+    },
+    "2566df7efb84": {
+      "source": ":::warning Sanitise on the server too",
+      "translation": ":::warning Sunucuda da temizleyin"
+    },
+    "b8e730832fee": {
+      "source": "The editor's filter protects the editor, not the place you render the stored\nHTML later. Sanitise the HTML on the server (or with a sanitiser such as\nDOMPurify) before you print it anywhere outside this editor, because anyone can\nsend arbitrary HTML to your API.",
+      "translation": "Editörün filtresi editörü korur; saklanan HTML'i daha sonra render ettiğiniz yeri değil. HTML'i bu editörün dışında herhangi bir yere basmadan önce sunucuda (veya DOMPurify gibi bir temizleyiciyle) temizleyin, çünkü API'nize herkes rastgele HTML gönderebilir."
+    },
+    "d41b953fc593": {
+      "source": "## Embeds and full screen {#embeds-and-full-screen}",
+      "translation": "## Gömme içerik ve tam ekran {#embeds-and-full-screen}"
+    },
+    "72f024fc35f5": {
+      "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Entries are bare host names such as\n`youtube.com`; schemes, paths, wildcards, single labels (`com`) and shared\nsuffixes (`co.uk`) are ignored with a development warning. Only `https`\naddresses on the list are embedded, in a sandboxed iframe, and iframes from\nother hosts are removed from incoming HTML. YouTube and Vimeo page links become\nplayer links.",
+      "translation": "İkisi de varsayılan olarak kapalıdır. `embedHosts` gömme düğmesini açar ve işaret edebileceği sunucuları listeler (alt alan adları eşleşir). Girdiler `youtube.com` gibi yalın sunucu adlarıdır; şemalar, yollar, joker karakterler, tek etiketler (`com`) ve paylaşılan sonekler (`co.uk`) bir geliştirme uyarısıyla yok sayılır. Yalnızca listedeki `https` adresleri, sandbox'lı bir iframe içinde gömülür ve diğer sunuculardan gelen iframe'ler gelen HTML'den kaldırılır. YouTube ve Vimeo sayfa bağlantıları oynatıcı bağlantılarına dönüşür."
+    },
+    "afe97eff1285": {
+      "source": "`showFullscreen` adds a full screen button. <kbd>Escape</kbd> leaves full\nscreen.",
+      "translation": "`showFullscreen` bir tam ekran düğmesi ekler. <kbd>Escape</kbd> tam ekrandan çıkar."
+    },
+    "0806134c2f4d": {
+      "source": ":::warning Only list hosts you trust",
+      "translation": ":::warning Yalnızca güvendiğiniz sunucuları listeleyin"
+    },
+    "adb1587fb19f": {
+      "source": "The iframe sandbox has to allow scripts and same-origin for video players such\nas YouTube to work. Never list your own domain or a host that serves user\ncontent, and sanitise the stored HTML on the server as well.",
+      "translation": "YouTube gibi video oynatıcıların\nçalışması için iframe sandbox'ı script'e ve same-origin'e izin vermek zorundadır. Kendi alan\nadınızı veya kullanıcı içeriği sunan bir sunucuyu asla listelemeyin ve saklanan HTML'i\nsunucuda da temizleyin."
+    },
+    "5e0eb04955c9": {
+      "source": "## Custom extensions {#custom-extensions}",
+      "translation": "## Özel eklentiler {#custom-extensions}"
+    },
+    "55f00b4d2ebb": {
+      "source": "`extensions` adds your own\n[Tiptap extensions](https://tiptap.dev/docs/editor/extensions/overview) after\nthe built-in ones: a new node or mark, a keyboard shortcut, an input rule. The\nnodes and marks they add become part of the HTML the editor accepts and returns.\nPair an extension with a [custom button](#custom-buttons) to put it on the\ntoolbar.",
+      "translation": "`extensions`, kendi [Tiptap eklentilerinizi](https://tiptap.dev/docs/editor/extensions/overview) yerleşik olanlardan sonra ekler: yeni bir node veya mark, bir klavye kısayolu, bir giriş kuralı. Ekledikleri node ve mark'lar, editörün kabul ettiği ve döndürdüğü HTML'in parçası olur. Bir eklentiyi araç çubuğuna koymak için onu bir [özel düğme](#custom-buttons) ile eşleştirin."
+    },
+    "6522ad88d766": {
+      "source": "This example adds a `<kbd>` mark and a toolbar button for it. The shortcut for\nit is <kbd>Ctrl</kbd> + <kbd>K</kbd>.",
+      "translation": "Bu örnek bir `<kbd>` mark'ı ve onun için bir araç çubuğu düğmesi ekler. Kısayolu <kbd>Ctrl</kbd> + <kbd>K</kbd>."
+    },
+    "b408a2d9d611": {
+      "source": "Keep these in mind:",
+      "translation": "Şunları aklınızda tutun:"
+    },
+    "1ddfc7656aaf": {
+      "source": "- Create extensions outside the component (or memoise them). The editor reads\n  them when it is created; adding or removing one rebuilds it, and a changed\n  configuration under the same name is not picked up.\n- An extension widens what the editor accepts. You are responsible for the\n  markup your extensions let in.\n- The editor does not style new markup. Add the CSS for it yourself.",
+      "translation": "- Eklentileri komponentin dışında oluşturun (veya memoize edin). Editör onları oluşturulurken okur; bir eklenti eklemek veya kaldırmak editörü yeniden kurar, aynı ad altındaki değişmiş bir yapılandırma ise algılanmaz.\n- Bir eklenti, editörün kabul ettiği içeriği genişletir. Eklentilerinizin içeri aldığı işaretlemeden siz sorumlusunuz.\n- Editör yeni işaretlemeye stil vermez. CSS'ini kendiniz ekleyin."
+    },
+    "125459aefc70": {
+      "source": ":::info Follows your Tiptap version",
+      "translation": ":::info Tiptap sürümünüzü izler"
+    },
+    "4da2f5956ab2": {
+      "source": "`extensions`, custom toolbar buttons and `onEditorReady` use Tiptap's own types\nand commands, so they follow the Tiptap major version you have installed. The\nrest of the API does not depend on it.",
+      "translation": "`extensions`, özel araç çubuğu düğmeleri ve `onEditorReady`, Tiptap'in kendi tiplerini ve komutlarını kullanır; bu yüzden kurulu Tiptap major sürümünü izlerler. API'nin geri kalanı buna bağlı değildir."
+    },
+    "f94ce417bca2": {
+      "source": "## Localization and text direction {#localization-and-text-direction}",
+      "translation": "## Yerelleştirme ve metin yönü {#localization-and-text-direction}"
+    },
+    "40c427ede376": {
+      "source": "Every string, visible or read by screen readers, has an English default and can\nbe replaced through `labels`. Colour swatches are named with\n`labels.colorNames`.",
+      "translation": "Görünen veya ekran okuyucuların okuduğu her dizenin İngilizce bir varsayılanı vardır ve `labels` ile değiştirilebilir. Renk örnekleri `labels.colorNames` ile adlandırılır."
+    },
+    "33fe6d13400e": {
+      "source": "The editor follows `dir` from the prop or the provider. Alignment uses start,\ncenter and end, so it mirrors with the text direction.",
+      "translation": "Editör, prop'tan veya provider'dan gelen `dir` değerini izler. Hizalama start, center ve end kullanır; bu yüzden metin yönüyle birlikte aynalanır."
+    },
+    "66e84d1bb007": {
+      "source": "## Customizing slots {#customizing-slots}",
+      "translation": "## Slotları özelleştirme {#customizing-slots}"
+    },
+    "e085940eef61": {
+      "source": "`classNames` adds classes and `slotProps` adds native attributes and styles to\neach part of the editor: the root, the toolbar, its groups and buttons, the\npanels, the editing area, the counter and the source textarea. The slot names\nare listed under [Data attributes](#editor-data-attributes).",
+      "translation": "`classNames` sınıf, `slotProps` ise yerel nitelik ve stil ekler; editörün her parçasına: kök, araç çubuğu, grupları ve düğmeleri, paneller, düzenleme alanı, sayaç ve kaynak textarea'sı. Slot adları [Data attributes](#editor-data-attributes) altında listelenir."
+    },
+    "a18830550fd5": {
+      "source": "## Accessibility and keyboard {#accessibility-and-keyboard}",
+      "translation": "## Erişilebilirlik ve klavye {#accessibility-and-keyboard}"
+    },
+    "d7fb82ab4e24": {
+      "source": "- The editing area is a multi-line `textbox`. It takes its name from the `Field`\n  label, or from `labels.content` when there is none.\n- The toolbar is a single tab stop. <kbd>←</kbd> and <kbd>→</kbd> move between\n  its controls, and <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and\n  last.\n- <kbd>Escape</kbd> closes an open panel (colours, emoji, link, image) and\n  returns focus to its button.\n- Every toolbar button has an accessible name and a tooltip, and toggle buttons\n  report their pressed state.",
+      "translation": "- Düzenleme alanı çok satırlı bir `textbox`'tır. Adını `Field` etiketinden, etiket yoksa `labels.content`'ten alır.\n- Araç çubuğu tek bir sekme durağıdır. <kbd>←</kbd> ve <kbd>→</kbd> kontrolleri arasında gezer, <kbd>Home</kbd> ve <kbd>End</kbd> ilkine ve sonuncusuna atlar.\n- <kbd>Escape</kbd> açık bir paneli (renkler, emoji, bağlantı, görsel) kapatır ve odağı düğmesine geri verir.\n- Her araç çubuğu düğmesinin erişilebilir bir adı ve ipucu vardır; aç/kapat düğmeleri basılı durumlarını bildirir."
+    },
+    "ee887421dd2e": {
+      "source": "| Keys                                                            | Action                                                |\n| --------------------------------------------------------------- | ----------------------------------------------------- |\n| <kbd>Ctrl</kbd> + <kbd>B</kbd>                                  | Bold                                                  |\n| <kbd>Ctrl</kbd> + <kbd>I</kbd>                                  | Italic                                                |\n| <kbd>Ctrl</kbd> + <kbd>U</kbd>                                  | Underline                                             |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>               | Strikethrough                                         |\n| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>1</kbd> to <kbd>3</kbd> | Heading 1 to 3                                        |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>8</kbd>               | Bulleted list                                         |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>7</kbd>               | Numbered list                                         |\n| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>                 | Code block                                            |\n| <kbd>Ctrl</kbd> + <kbd>Z</kbd>                                  | Undo                                                  |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>               | Redo                                                  |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd>              | Nest or lift a list item; next or previous table cell |",
+      "translation": "| Tuşlar                                                          | İşlem                                                 |\n| --------------------------------------------------------------- | ----------------------------------------------------- |\n| <kbd>Ctrl</kbd> + <kbd>B</kbd>                                  | Kalın                                                 |\n| <kbd>Ctrl</kbd> + <kbd>I</kbd>                                  | İtalik                                                |\n| <kbd>Ctrl</kbd> + <kbd>U</kbd>                                  | Altı çizili                                           |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>               | Üstü çizili                                           |\n| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>1</kbd> - <kbd>3</kbd>  | Başlık 1 - 3                                          |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>8</kbd>               | Madde işaretli liste                                  |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>7</kbd>               | Numaralı liste                                        |\n| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>                 | Kod bloğu                                             |\n| <kbd>Ctrl</kbd> + <kbd>Z</kbd>                                  | Geri al                                               |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>               | Yinele                                                |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd>              | Liste öğesini içe al veya dışa çıkar; sonraki veya önceki tablo hücresi |"
+    },
+    "ed188dcbfb71": {
+      "source": "On macOS use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>.",
+      "translation": "macOS'ta <kbd>Ctrl</kbd> yerine <kbd>Cmd</kbd> kullanın."
+    },
+    "a2260629ec4b": {
+      "source": "## Server rendering {#server-rendering}",
+      "translation": "## Sunucu tarafı render {#server-rendering}"
+    },
+    "5b4e36e7dc9a": {
+      "source": "The editing area mounts on the client. A server render outputs the empty frame,\nso there is no hydration mismatch.",
+      "translation": "Düzenleme alanı istemcide bağlanır. Sunucu render'ı boş çerçeveyi üretir;\nbu yüzden hydration uyuşmazlığı olmaz."
     },
     "28967fe4293e": {
       "source": "## API Reference {#api-reference}",
