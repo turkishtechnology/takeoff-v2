@@ -386,4 +386,116 @@ describe('Editor', () => {
     await user.click(screen.getByRole('button', { name: 'Delete table' }));
     await waitFor(() => expect(content(container).querySelector('table')).toBeNull());
   });
+
+  it('keeps and sets a background colour', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const { container } = render(<Editor defaultValue='<p><span style="background-color: #fbeeb8;">sarı</span> düz</p>' onValueChange={onValueChange} />);
+    const box = await screen.findByRole('textbox');
+    expect(content(container).querySelector('span[style*="background-color"]')).not.toBeNull();
+    await act(async () => {
+      box.focus();
+      document.getSelection()?.selectAllChildren(box);
+    });
+    await user.click(screen.getByRole('button', { name: 'Background color' }));
+    await user.click(screen.getByRole('button', { name: 'Yellow' }));
+    await waitFor(() => expect(onValueChange.mock.lastCall?.[0]).toMatch(/background-color: ?(#F5D90A|rgb\(245, ?217, ?10\))/i));
+  });
+
+  it('keeps subscript and superscript', async () => {
+    const { container } = render(<Editor defaultValue="<p>H<sub>2</sub>O x<sup>2</sup></p>" />);
+    await screen.findByRole('textbox');
+    expect(content(container).querySelector('sub')?.textContent).toBe('2');
+    expect(content(container).querySelector('sup')?.textContent).toBe('2');
+    expect(screen.getByRole('button', { name: 'Subscript' })).toBeTruthy();
+  });
+
+  it('reads TinyMCE paragraph indent and steps it with the indent buttons', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const { container } = render(<Editor defaultValue='<p style="padding-left: 40px;">girinti</p>' onValueChange={onValueChange} />);
+    const box = await screen.findByRole('textbox');
+    expect(content(container).querySelector('p')?.getAttribute('style')).toContain('padding-inline-start: 40px');
+    await act(async () => {
+      box.focus();
+      document.getSelection()?.selectAllChildren(box);
+    });
+    await user.click(screen.getByRole('button', { name: 'Increase indent' }));
+    await waitFor(() => expect(onValueChange.mock.lastCall?.[0]).toContain('padding-inline-start: 80px'));
+    await user.click(screen.getByRole('button', { name: 'Decrease indent' }));
+    await user.click(screen.getByRole('button', { name: 'Decrease indent' }));
+    await waitFor(() => expect(onValueChange.mock.lastCall?.[0]).not.toContain('padding-inline-start'));
+  });
+
+  it('keeps table cell width and colour and colours a cell from the table tools', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const { container } = render(
+      <Editor
+        defaultValue='<table><tbody><tr><td style="width: 50%; background-color: #ecf0f1;"><p>a</p></td><td><p>b</p></td></tr></tbody></table>'
+        onValueChange={onValueChange}
+      />,
+    );
+    const box = await screen.findByRole('textbox');
+    const cell = content(container).querySelector('td') as HTMLElement;
+    expect(cell.getAttribute('style')).toContain('width: 50%');
+    expect(cell.getAttribute('style')).toContain('background-color');
+    await act(async () => {
+      box.focus();
+      const p = content(container).querySelectorAll('td p')[1] as HTMLElement;
+      document.getSelection()?.setBaseAndExtent(p, 0, p, 0);
+    });
+    await user.click(await screen.findByRole('button', { name: 'Cell color' }));
+    await user.click(screen.getByRole('button', { name: 'Green' }));
+    await waitFor(() => expect(onValueChange.mock.lastCall?.[0]).toMatch(/background-color: ?(#30A46C|rgb\(48, ?164, ?108\))/i));
+  });
+
+  it('drops iframes and offers no embed button unless embedHosts is set', async () => {
+    const { container } = render(<Editor defaultValue='<p>a</p><iframe src="https://www.youtube.com/embed/abc"></iframe>' />);
+    await screen.findByRole('textbox');
+    expect(content(container).querySelector('iframe')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Embed video' })).toBeNull();
+  });
+
+  it('embeds only https iframes from the allowed hosts, in a sandbox', async () => {
+    const { container } = render(
+      <Editor
+        embedHosts={['youtube.com']}
+        defaultValue='<p>a</p><iframe src="https://www.youtube.com/embed/ok" width="560" height="314"></iframe><iframe src="https://evil.example/x"></iframe><iframe src="http://youtube.com/embed/plain"></iframe>'
+      />,
+    );
+    await screen.findByRole('textbox');
+    const frames = Array.from(content(container).querySelectorAll('iframe'));
+    expect(frames.map(frame => frame.getAttribute('src'))).toEqual(['https://www.youtube.com/embed/ok']);
+    expect(frames[0]?.getAttribute('sandbox')).toContain('allow-scripts');
+    expect(frames[0]?.getAttribute('title')).toBeNull();
+  });
+
+  it('turns a YouTube page link into a player and refuses other hosts', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Editor embedHosts={['youtube.com']} defaultValue="<p>a</p>" onValueChange={onValueChange} />);
+    await screen.findByRole('textbox');
+    await user.click(screen.getByRole('button', { name: 'Embed video' }));
+    await user.type(screen.getByLabelText('Video or page address'), 'https://other.example/v{Enter}');
+    expect(screen.getByRole('alert').textContent).toBe('This address is not allowed.');
+    await user.clear(screen.getByLabelText('Video or page address'));
+    await user.type(screen.getByLabelText('Video or page address'), 'https://www.youtube.com/watch?v=abc123{Enter}');
+    await waitFor(() => expect(onValueChange.mock.lastCall?.[0]).toContain('src="https://www.youtube.com/embed/abc123"'));
+  });
+
+  it('full screen is opt-in, toggles and Escape leaves it', async () => {
+    const user = userEvent.setup();
+    const { container, rerender } = render(<Editor defaultValue="<p>a</p>" />);
+    await screen.findByRole('textbox');
+    expect(screen.queryByRole('button', { name: 'Full screen' })).toBeNull();
+    rerender(<Editor defaultValue="<p>a</p>" showFullscreen />);
+    const root = container.querySelector('.tk-editor') as HTMLElement;
+    await user.click(await screen.findByRole('button', { name: 'Full screen' }));
+    expect(root.hasAttribute('data-fullscreen')).toBe(true);
+    expect(document.body.style.overflow).toBe('hidden');
+    await user.keyboard('{Escape}');
+    expect(root.hasAttribute('data-fullscreen')).toBe(false);
+    expect(document.body.style.overflow).not.toBe('hidden');
+  });
 });

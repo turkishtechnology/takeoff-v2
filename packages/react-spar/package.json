@@ -78,6 +78,8 @@
   "peerDependencies": {
     "@takeoff-design/tokens": ">=0.3.0 <1.0.0",
     "@tiptap/extension-image": "^3.35.0",
+    "@tiptap/extension-subscript": "^3.35.0",
+    "@tiptap/extension-superscript": "^3.35.0",
     "@tiptap/extension-table": "^3.35.0",
     "@tiptap/extension-text-align": "^3.35.0",
     "@tiptap/extension-text-style": "^3.35.0",
@@ -96,6 +98,8 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
     "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/extension-subscript": "^3.35.2",
+    "@tiptap/extension-superscript": "^3.35.2",
     "@tiptap/extension-table": "^3.35.2",
     "@tiptap/extension-text-align": "^3.35.2",
     "@tiptap/extension-text-style": "^3.35.2",
@@ -121,6 +125,12 @@
   },
   "peerDependenciesMeta": {
     "@tiptap/extension-image": {
+      "optional": true
+    },
+    "@tiptap/extension-subscript": {
+      "optional": true
+    },
+    "@tiptap/extension-superscript": {
       "optional": true
     },
     "@tiptap/extension-table": {

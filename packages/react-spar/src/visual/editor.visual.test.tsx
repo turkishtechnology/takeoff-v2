@@ -67,4 +67,20 @@ describe('Editor visual', () => {
       </div>,
     );
   });
+
+  it('rich content', async () => {
+    await expectStoryScreenshot(
+      'editor-rich-content',
+      light,
+      field(
+        {
+          showFullscreen: true,
+          maxLength: undefined,
+          defaultValue:
+            '<p>H<sub>2</sub>O and x<sup>2</sup>, <span style="background-color: #F5D90A">highlighted</span> and <span style="color: #C8001E">red</span>.</p><p style="padding-left: 40px">Indented paragraph</p><table><tbody><tr><th><p>Name</p></th><th><p>Qty</p></th></tr><tr><td style="background-color: #ecf0f1"><p>Seat</p></td><td><p>2</p></td></tr></tbody></table>',
+        },
+        600,
+      ),
+    );
+  });
 });

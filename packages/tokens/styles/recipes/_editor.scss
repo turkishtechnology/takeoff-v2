@@ -55,6 +55,27 @@
     box-shadow: none;
   }
 
+  // Full screen: covers the viewport; the editing area takes the remaining height.
+  &[data-fullscreen] {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-index-modal, 1000);
+    inline-size: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    .tk-editor-body {
+      flex: 1;
+      min-block-size: 0;
+    }
+
+    .tk-editor-content {
+      flex: 1;
+      max-block-size: none;
+    }
+  }
+
   &[data-readonly] {
     border-color: transparent;
     background-color: transparent;
@@ -351,6 +372,14 @@
     a {
       color: var(--primary-base);
       text-decoration: underline;
+    }
+
+    iframe {
+      display: block;
+      max-inline-size: 100%;
+      border: 0;
+      aspect-ratio: 16 / 9;
+      block-size: auto;
     }
 
     img {

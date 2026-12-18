@@ -231,3 +231,48 @@ export const TableDeleteIcon = () => (
     <path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />
   </Svg>
 );
+
+export const HighlightIcon = () => (
+  <Svg>
+    <path d="m9 11 6 6M4 20l4-1 9-9-3-3-9 9-1 4Zm10-13 2-2 3 3-2 2" />
+    <path d="M3 22h18" strokeWidth="3" />
+  </Svg>
+);
+export const IndentIcon = () => (
+  <Svg>
+    <path d="M4 5h16M12 10h8M12 14h8M4 19h16M4 9l3 3-3 3Z" />
+  </Svg>
+);
+export const OutdentIcon = () => (
+  <Svg>
+    <path d="M4 5h16M12 10h8M12 14h8M4 19h16M7 9l-3 3 3 3Z" />
+  </Svg>
+);
+export const SubscriptIcon = () => (
+  <Svg>
+    <path d="m4 5 8 10M12 5 4 15M17 20h4l-4-3a1.7 1.7 0 0 1 3-1.5" strokeWidth="1.75" />
+  </Svg>
+);
+export const SuperscriptIcon = () => (
+  <Svg>
+    <path d="m4 9 8 10M12 9 4 19M17 8h4l-4-3a1.7 1.7 0 0 1 3-1.5" strokeWidth="1.75" />
+  </Svg>
+);
+export const EmbedIcon = () => (
+  <Svg>
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m10 9 5 3-5 3Z" />
+  </Svg>
+);
+export const FullscreenIcon = () => (
+  <Svg>
+    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+  </Svg>
+);
+export const CellColorIcon = () => (
+  <Svg>
+    <rect x="3" y="3" width="18" height="18" rx="2" strokeWidth="1.5" />
+    <path d="M3 9h18M9 3v18" strokeWidth="1" />
+    <rect x="9.75" y="9.75" width="11" height="11" fill="currentColor" stroke="none" opacity="0.35" />
+  </Svg>
+);

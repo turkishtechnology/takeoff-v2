@@ -9,7 +9,8 @@ import { Button } from '../button';
 
 import { EditorBase } from './base';
 import { DEFAULT_COLORS, DEFAULT_EMOJIS, DEFAULT_FONT_FAMILIES, DEFAULT_FONT_SIZE, DEFAULT_FONT_SIZES, DEFAULT_HEADER_TYPE, DEFAULT_LABELS, DEFAULT_PLACEHOLDER } from './defaults';
-import { createExtensions, type LengthLimit } from './extensions';
+import { createExtensions, MAX_INDENT, type LengthLimit } from './extensions';
+import { isEmbedAllowed, toEmbedUrl } from './embed';
 import { prepareHtml } from './sanitize';
 import {
   AlignCenterIcon,
@@ -20,20 +21,28 @@ import {
   BulletListIcon,
   ChevronDownIcon,
   CodeBlockIcon,
+  CellColorIcon,
   ColumnAfterIcon,
   ColumnBeforeIcon,
   ColumnDeleteIcon,
+  EmbedIcon,
   EmojiIcon,
+  FullscreenIcon,
+  HighlightIcon,
+  IndentIcon,
   ImageIcon,
   ItalicIcon,
   LinkIcon,
   NumberedListIcon,
+  OutdentIcon,
   RedoIcon,
   RowAfterIcon,
   RowBeforeIcon,
   RowDeleteIcon,
   SourceIcon,
   StrikeIcon,
+  SubscriptIcon,
+  SuperscriptIcon,
   TableDeleteIcon,
   TableIcon,
   TextColorIcon,
@@ -42,7 +51,7 @@ import {
 } from './icons';
 import type { EditorProps, EditorSlot } from './types';
 
-type Panel = 'link' | 'image' | 'color' | 'emoji';
+type Panel = 'link' | 'image' | 'color' | 'highlight' | 'cellColor' | 'emoji' | 'embed';
 
 const unquote = (value: unknown) =>
   typeof value === 'string'
@@ -81,6 +90,8 @@ const setContentUnlimited = (editor: TiptapEditor, limit: LengthLimit, html: str
  * <Editor value={html} onValueChange={setHtml} />
  * ```
  */
+const NO_HOSTS: string[] = [];
+
 const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) => {
   const theme = useComponentTheme('Editor');
   const slotAttrsOf = useSlots(EditorBase, theme, props);
@@ -109,6 +120,8 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     labels,
     name,
     isImageSourceAllowed,
+    embedHosts = NO_HOSTS,
+    showFullscreen,
     classNames: _classNames,
     slotProps: _slotProps,
     dir,
@@ -139,7 +152,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
   // cached by Tiptap, so a new `placeholder` rebuilds the editor from the current HTML instead.
   const limit = useRef<LengthLimit>({ max: maxLength, lifted: false }).current;
   limit.max = maxLength;
-  const extensions = useMemo(() => createExtensions(placeholder, limit), [placeholder, limit]);
+  const extensions = useMemo(() => createExtensions(placeholder, limit, embedHosts), [placeholder, limit, embedHosts]);
 
   // Last HTML this editor reported, so a controlled `value` echo is not re-applied.
   const lastEmitted = useRef<string | undefined>(undefined);
@@ -153,6 +166,8 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
   const [panel, setPanel] = useState<Panel | null>(null);
   const [url, setUrl] = useState('');
   const [alt, setAlt] = useState('');
+  const [embedError, setEmbedError] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [htmlState, setHtmlState] = useState(currentHtml.current);
 
   const contentAttributes = {
@@ -199,6 +214,24 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     quiet.current = false;
   }, [editor, readOnly, disabled]);
 
+  // Full screen covers the page, so the page behind it must not scroll.
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = 'hidden';
+    // Document level: the toolbar keeps the editor's focus, so Escape may arrive from anywhere.
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      setIsFullscreen(false);
+      toolbarRef.current?.querySelector<HTMLElement>('[data-tool="fullscreen"]')?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [isFullscreen]);
+
   // Read-only has no toolbar, so it cannot stay in source mode (the textarea would stay writable).
   useEffect(() => {
     if (readOnly) setIsSource(false);
@@ -232,6 +265,11 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
             alignJustify: e.isActive({ textAlign: 'justify' }),
             link: e.isActive('link'),
             table: e.isActive('table'),
+            sub: e.isActive('subscript'),
+            sup: e.isActive('superscript'),
+            highlight: (e.getAttributes('textStyle').backgroundColor as string | undefined) ?? undefined,
+            indent: Number(e.getAttributes('paragraph').indent ?? e.getAttributes('heading').indent ?? 0),
+            cellColor: (e.getAttributes('tableCell').backgroundColor as string | undefined) ?? undefined,
             code: e.isActive('codeBlock'),
             family: unquote(e.getAttributes('textStyle').fontFamily),
             size: parseInt(String(e.getAttributes('textStyle').fontSize ?? ''), 10) || undefined,
@@ -304,11 +342,30 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
       setUrl('');
       setAlt('');
     }
+    if (next === 'embed') {
+      setUrl('');
+      setEmbedError(false);
+    }
     setPanel(current => (current === next ? null : next));
   };
 
   const submitUrl = () => {
-    if (!editor || (panel !== 'link' && panel !== 'image')) return;
+    if (!editor) return;
+    if (panel === 'embed') {
+      const src = toEmbedUrl(url);
+      if (!src || !isEmbedAllowed(src, embedHosts)) {
+        setEmbedError(true);
+        return;
+      }
+      editor
+        .chain()
+        .focus()
+        .insertContent({ type: 'embed', attrs: { src, width: '560', height: '315', title: text.embed } })
+        .run();
+      setPanel(null);
+      return;
+    }
+    if (panel !== 'link' && panel !== 'image') return;
     const href = url.trim();
     if (panel === 'link') {
       if (href) editor.chain().focus().extendMarkRange('link').setLink({ href }).run();
@@ -317,6 +374,28 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
       editor.chain().focus().setImage({ src: href, alt: alt.trim() }).run();
     }
     setPanel(null);
+  };
+
+  // In a list item, indent nests it; elsewhere it steps the paragraph / heading indent.
+  const changeIndent = (delta: 1 | -1) => {
+    if (!editor) return;
+    if (editor.isActive('listItem')) {
+      if (delta > 0) editor.chain().focus().sinkListItem('listItem').run();
+      else editor.chain().focus().liftListItem('listItem').run();
+      return;
+    }
+    editor
+      .chain()
+      .focus()
+      .command(({ tr, state }) => {
+        state.doc.nodesBetween(state.selection.from, state.selection.to, (node, pos) => {
+          if (node.type.name !== 'paragraph' && node.type.name !== 'heading') return;
+          const next = Math.min(MAX_INDENT, Math.max(0, Number(node.attrs.indent ?? 0) + delta));
+          if (next !== node.attrs.indent) tr.setNodeMarkup(pos, undefined, { ...node.attrs, indent: next });
+        });
+        return true;
+      })
+      .run();
   };
 
   const toggleSource = () => {
@@ -387,12 +466,21 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
           </label>
         </div>
         <div {...slotAttrsOf('operation')}>
-          {group('color', [segment('color', text.textColor, <TextColorIcon />, () => openPanel('color'), panel === 'color')])}
+          {group('color', [
+            segment('color', text.textColor, <TextColorIcon />, () => openPanel('color'), panel === 'color'),
+            segment('highlight', text.highlight, <HighlightIcon />, () => openPanel('highlight'), panel === 'highlight' || Boolean(state.highlight)),
+          ])}
           {group('text', [
             segment('bold', text.bold, <BoldIcon />, () => editor.chain().focus().toggleBold().run(), state.bold),
             segment('italic', text.italic, <ItalicIcon />, () => editor.chain().focus().toggleItalic().run(), state.italic),
             segment('underline', text.underline, <UnderlineIcon />, () => editor.chain().focus().toggleUnderline().run(), state.underline),
             segment('strike', text.strike, <StrikeIcon />, () => editor.chain().focus().toggleStrike().run(), state.strike),
+            segment('subscript', text.subscript, <SubscriptIcon />, () => editor.chain().focus().toggleSubscript().run(), state.sub),
+            segment('superscript', text.superscript, <SuperscriptIcon />, () => editor.chain().focus().toggleSuperscript().run(), state.sup),
+          ])}
+          {group('indent', [
+            segment('outdent', text.outdent, <OutdentIcon />, () => changeIndent(-1), undefined, false, true),
+            segment('indent', text.indent, <IndentIcon />, () => changeIndent(1), undefined, false, true),
           ])}
           {group('lists', [
             segment('bullet', text.bulletList, <BulletListIcon />, () => editor.chain().focus().toggleBulletList().run(), state.bullet, false, true),
@@ -416,6 +504,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
             segment('emoji', text.emoji, <EmojiIcon />, () => openPanel('emoji'), panel === 'emoji'),
             segment('image', text.image, <ImageIcon />, () => openPanel('image'), panel === 'image'),
             segment('link', text.link, <LinkIcon />, () => openPanel('link'), state.link || panel === 'link'),
+            ...(embedHosts.length ? [segment('embed', text.embed, <EmbedIcon />, () => openPanel('embed'), panel === 'embed')] : []),
           ])}
           {group('blocks', [
             segment('h1', text.heading1, <span aria-hidden="true">H1</span>, () => editor.chain().focus().toggleHeading({ level: 1 }).run(), state.h1),
@@ -430,6 +519,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
                 [
                   segment('tableAddRowBefore', text.tableAddRowBefore, <RowBeforeIcon />, () => editor.chain().focus().addRowBefore().run()),
                   segment('tableAddRowAfter', text.tableAddRowAfter, <RowAfterIcon />, () => editor.chain().focus().addRowAfter().run()),
+                  segment('tableCellColor', text.tableCellColor, <CellColorIcon />, () => openPanel('cellColor'), panel === 'cellColor' || Boolean(state.cellColor)),
                   segment('tableDeleteRow', text.tableDeleteRow, <RowDeleteIcon />, () => editor.chain().focus().deleteRow().run()),
                   segment('tableAddColumnBefore', text.tableAddColumnBefore, <ColumnBeforeIcon />, () => editor.chain().focus().addColumnBefore().run(), undefined, false, true),
                   segment('tableAddColumnAfter', text.tableAddColumnAfter, <ColumnAfterIcon />, () => editor.chain().focus().addColumnAfter().run(), undefined, false, true),
@@ -459,6 +549,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
                   <SourceIcon />
                 </button>,
               ])}
+          {showFullscreen ? group('fullscreen', [segment('fullscreen', text.fullscreen, <FullscreenIcon />, () => setIsFullscreen(on => !on), isFullscreen)]) : null}
         </div>
       </div>
     );
@@ -475,7 +566,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
 
   const panelNode = (() => {
     if (!editor || isSource || !panel || readOnly) return null;
-    if (panel === 'link' || panel === 'image') {
+    if (panel === 'link' || panel === 'image' || panel === 'embed') {
       return (
         // A <div>, not a <form>: the editor may sit inside the app's own form, and forms cannot nest.
         <div {...slotAttrsOf('urlBar')} onKeyDown={closeOnEscape}>
@@ -483,17 +574,22 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
             type="url"
             autoFocus
             value={url}
-            onChange={event => setUrl(event.target.value)}
+            onChange={event => {
+              setUrl(event.target.value);
+              setEmbedError(false);
+            }}
             onKeyDown={event => {
               if (event.key === 'Enter') {
                 event.preventDefault();
                 submitUrl();
               }
             }}
-            aria-label={text.urlInput}
+            aria-label={panel === 'embed' ? text.embedUrl : text.urlInput}
+            aria-invalid={panel === 'embed' && embedError ? 'true' : undefined}
             placeholder="https://"
             {...slotAttrsOf('urlInput')}
           />
+          {panel === 'embed' && embedError ? <span role="alert">{text.embedRefused}</span> : null}
           {panel === 'image' ? (
             <input
               type="text"
@@ -534,36 +630,37 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
         </div>
       );
     }
-    if (panel === 'color') {
+    if (panel === 'color' || panel === 'highlight' || panel === 'cellColor') {
+      const current = panel === 'color' ? state?.color : panel === 'highlight' ? state?.highlight : state?.cellColor;
+      const apply = (color: string | null) => {
+        const chain = editor.chain().focus();
+        if (panel === 'color') (color ? chain.setColor(color) : chain.unsetColor()).run();
+        else if (panel === 'highlight') (color ? chain.setBackgroundColor(color) : chain.unsetBackgroundColor()).run();
+        else chain.setCellAttribute('backgroundColor', color).run();
+        setPanel(null);
+      };
       return (
-        <div role="group" aria-label={text.colors} onKeyDown={closeOnEscape} {...slotAttrsOf('panel')}>
+        <div
+          role="group"
+          aria-label={panel === 'color' ? text.colors : panel === 'highlight' ? text.highlight : text.tableCellColor}
+          onKeyDown={closeOnEscape}
+          {...slotAttrsOf('panel')}
+        >
           {colors.map(color => (
             <button
               key={color}
               type="button"
               aria-label={colorNames[color] ?? colorNames[color.toUpperCase()] ?? color}
-              aria-pressed={state?.color?.toLowerCase() === color.toLowerCase()}
+              aria-pressed={current?.toLowerCase() === color.toLowerCase()}
               data-kind="color"
               style={{ backgroundColor: color }}
               onMouseDown={event => event.preventDefault()}
-              onClick={() => {
-                editor.chain().focus().setColor(color).run();
-                setPanel(null);
-              }}
+              onClick={() => apply(color)}
               {...slotAttrsOf('panelItem')}
             />
           ))}
-          <button
-            type="button"
-            data-kind="reset"
-            onMouseDown={event => event.preventDefault()}
-            onClick={() => {
-              editor.chain().focus().unsetColor().run();
-              setPanel(null);
-            }}
-            {...slotAttrsOf('panelItem')}
-          >
-            {text.resetColor}
+          <button type="button" data-kind="reset" onMouseDown={event => event.preventDefault()} onClick={() => apply(null)} {...slotAttrsOf('panelItem')}>
+            {panel === 'color' ? text.resetColor : text.resetHighlight}
           </button>
         </div>
       );
@@ -590,7 +687,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
   })();
 
   return (
-    <div {...nativeProps} {...rootAttrs} ref={ref} dir={effectiveDir}>
+    <div {...nativeProps} {...rootAttrs} ref={ref} dir={effectiveDir} data-fullscreen={isFullscreen ? '' : undefined}>
       {toolbar}
       {panelNode}
       {name ? <input type="hidden" name={name} value={htmlState} disabled={disabled} /> : null}
@@ -631,7 +728,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
  */
 export const Editor = (props: EditorProps) => {
   const htmlRef = useRef<string>(props.value ?? props.defaultValue ?? '');
-  return <EditorImpl key={props.placeholder ?? DEFAULT_PLACEHOLDER} {...props} htmlRef={htmlRef} />;
+  return <EditorImpl key={`${props.placeholder ?? DEFAULT_PLACEHOLDER}|${(props.embedHosts ?? []).join(',')}`} {...props} htmlRef={htmlRef} />;
 };
 
 Editor.displayName = 'Editor';

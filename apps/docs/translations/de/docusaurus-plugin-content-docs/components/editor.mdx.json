@@ -25,9 +25,9 @@
       "source": "## Toolbar, label and states {#toolbar-label-and-states}",
       "translation": "## Werkzeugleiste, Label und Zustände {#toolbar-label-and-states}"
     },
-    "59b4ebc501a4": {
-      "source": "The toolbar follows the Figma design: font family and size, text colour, bold,\nitalic, underline, strikethrough, lists, four alignments (start, center, end,\njustify), emoji, image (URL) and link. Headings, code block, table, undo/redo\nand the HTML source button sit in additional groups. `headerType` sets the\ntoolbar surface (`basic`, `light`, `dark`, `primary`).",
-      "translation": "Die Werkzeugleiste folgt dem Figma-Design: Schriftfamilie und -größe, Textfarbe, Fett,\nKursiv, Unterstrichen, Durchgestrichen, Listen, vier Ausrichtungen (Anfang, Mitte, Ende,\nBlocksatz), Emoji, Bild (URL) und Link. Überschriften, Codeblock, Tabelle, Rückgängig/Wiederholen\nund die Schaltfläche für die HTML-Quelle stehen in zusätzlichen Gruppen. `headerType` legt die\nOberfläche der Werkzeugleiste fest (`basic`, `light`, `dark`, `primary`)."
+    "e60bd47e2b05": {
+      "source": "The toolbar follows the Figma design: font family and size, text colour, bold,\nitalic, underline, strikethrough, lists, four alignments (start, center, end,\njustify), emoji, image (URL) and link. Background colour, subscript and\nsuperscript, indent, headings, code block, table, undo/redo and the HTML source\nbutton sit in additional groups. `headerType` sets the toolbar surface (`basic`,\n`light`, `dark`, `primary`).",
+      "translation": "Die Werkzeugleiste folgt dem Figma-Design: Schriftfamilie und -größe, Textfarbe, Fett,\nKursiv, Unterstrichen, Durchgestrichen, Listen, vier Ausrichtungen (Anfang, Mitte, Ende,\nBlocksatz), Emoji, Bild (URL) und Link. Hintergrundfarbe, Tiefgestellt und Hochgestellt,\nEinzug, Überschriften, Codeblock, Tabelle, Rückgängig/Wiederholen und die Schaltfläche\nfür die HTML-Quelle stehen in zusätzlichen Gruppen. `headerType` legt die Oberfläche der\nWerkzeugleiste fest (`basic`, `light`, `dark`, `primary`)."
     },
     "441bdcd13647": {
       "source": "Label, supporting text and error message come from the surrounding `Field`;\n`Editor` reads `invalid`, `disabled`, `readOnly` and the label and description\nids from it (props override). `maxLength` stops typing at the limit and shows\nthe counter; `showCounter` controls it separately.",
@@ -53,12 +53,28 @@
       "source": "`maxLength` limits typing and pasting. HTML that arrives through `value` or the\nsource view is never dropped: if it is longer than the limit the counter shows\n`10/5` and the text can be trimmed.",
       "translation": "`maxLength` begrenzt Eingabe und Einfügen. HTML, das über `value` oder die Quellansicht kommt,\nwird nie verworfen: Ist es länger als das Limit, zeigt der Zähler\n`10/5` und der Text kann gekürzt werden."
     },
+    "9859e71c97c4": {
+      "source": "## Rich content and content from other editors {#rich-content-and-content-from-other-editors}",
+      "translation": "## Rich Content und Inhalte aus anderen Editoren {#rich-content-and-content-from-other-editors}"
+    },
+    "3090549ba9b8": {
+      "source": "Besides the Figma toolbar the editor handles text and background colour,\nsubscript and superscript, paragraph indent (steps of 40px, and nesting inside\nlists) and tables with cell colour and width. HTML written by other editors such\nas TinyMCE keeps its `color`, `background-color`, `padding-left` indents and\ntable cell `width` and `background-color`. Everything the schema does not know\n(scripts, unknown tags, table borders) is dropped.",
+      "translation": "Neben der Figma-Werkzeugleiste verarbeitet der Editor Text- und Hintergrundfarbe,\nTief- und Hochgestelltes, Absatzeinzug (in 40-px-Schritten und mit Verschachtelung in\nListen) sowie Tabellen mit Zellfarbe und -breite. HTML aus anderen Editoren wie TinyMCE\nbehält seine `color`, `background-color`, `padding-left`-Einzüge sowie `width` und\n`background-color` der Tabellenzellen. Alles, was das Schema nicht kennt (Skripte,\nunbekannte Tags, Tabellenrahmen), wird verworfen."
+    },
+    "d41b953fc593": {
+      "source": "## Embeds and full screen {#embeds-and-full-screen}",
+      "translation": "## Einbettungen und Vollbild {#embeds-and-full-screen}"
+    },
+    "f20c4bf71ec2": {
+      "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Only `https` addresses on the list are\nembedded, in a sandboxed iframe, and iframes from other hosts are removed from\nincoming HTML. YouTube and Vimeo page links become player links.\n`showFullscreen` adds a full screen button; Escape leaves it.",
+      "translation": "Beides ist standardmäßig aus. `embedHosts` schaltet die Einbetten-Schaltfläche ein und\nlistet die Hosts auf, auf die sie zeigen darf (Subdomains passen). Nur `https`-Adressen\nauf der Liste werden in einem Sandbox-iframe eingebettet, und iframes anderer Hosts\nwerden aus eingehendem HTML entfernt. YouTube- und Vimeo-Seitenlinks werden zu\nPlayer-Links. `showFullscreen` fügt eine Vollbild-Schaltfläche hinzu; Escape beendet sie."
+    },
     "0d4b2d8b28b9": {
       "source": "## Forms, keyboard and links {#forms-keyboard-and-links}",
       "translation": "## Formulare, Tastatur und Links {#forms-keyboard-and-links}"
     },
-    "1cd084677804": {
-      "source": "Pass `name` and the editor posts its HTML with a native form (a hidden input).\nThe toolbar is a single tab stop: use the arrow keys, Home and End to move\ninside it, and Escape to close a panel (focus returns to its button). Inside a\ntable the toolbar adds row, column and table tools. Every link is rendered with\n`rel=\"noopener noreferrer\"`, and `target` is kept only when it is `_blank`.\nTo restrict where images may come from, pass `isImageSourceAllowed`; it applies\nto the image panel, `value`, the source view and pasted HTML.",
+    "abc42c47e6ac": {
+      "source": "Pass `name` and the editor posts its HTML with a native form (a hidden input).\nThe toolbar is a single tab stop: use the arrow keys, Home and End to move\ninside it, and Escape to close a panel (focus returns to its button). Inside a\ntable the toolbar adds row, column and table tools. Every link is rendered with\n`rel=\"noopener noreferrer\"`, and `target` is kept only when it is `_blank`. To\nrestrict where images may come from, pass `isImageSourceAllowed`; it applies to\nthe image panel, `value`, the source view and pasted HTML.",
       "translation": "Übergeben Sie `name`, und der Editor sendet sein HTML mit einem nativen Formular (ein verstecktes Input).\nDie Werkzeugleiste ist ein einziger Tab-Stopp: Mit den Pfeiltasten, Pos1 und Ende bewegen Sie sich\ndarin, mit Escape schließen Sie ein Panel (der Fokus kehrt zur Schaltfläche zurück). In einer\nTabelle ergänzt die Werkzeugleiste Zeilen-, Spalten- und Tabellenwerkzeuge. Jeder Link wird mit\n`rel=\"noopener noreferrer\"` ausgegeben, und `target` bleibt nur erhalten, wenn es `_blank` ist.\nUm einzuschränken, woher Bilder stammen dürfen, übergeben Sie `isImageSourceAllowed`; es gilt für\ndas Bild-Panel, `value`, die Quellansicht und eingefügtes HTML."
     },
     "2fd82c969d83": {

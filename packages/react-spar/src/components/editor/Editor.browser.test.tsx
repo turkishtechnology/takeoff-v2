@@ -94,4 +94,37 @@ describe('Editor (real browser)', () => {
     await expect.poll(() => body().textContent).toBe('abcdefghij');
     expect(document.querySelector('.tk-editor-counter')?.textContent).toBe('10/5');
   });
+
+  it('full screen locks page scroll and Escape leaves it', async () => {
+    await render(
+      <TakeoffSparProvider>
+        <div style={{ width: 400, padding: 20 }}>
+          <Editor showFullscreen defaultValue="<p>hello</p>" />
+        </div>
+      </TakeoffSparProvider>,
+    );
+    const root = document.querySelector('.tk-editor') as HTMLElement;
+    await page.getByRole('button', { name: 'Full screen' }).click();
+    await expect.poll(() => root.hasAttribute('data-fullscreen')).toBe(true);
+    expect(document.body.style.overflow).toBe('hidden');
+    // Focus is on the page (the toolbar keeps the editor's focus), yet Escape still leaves full screen.
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => root.hasAttribute('data-fullscreen')).toBe(false);
+    expect(document.body.style.overflow).not.toBe('hidden');
+  });
+
+  it('renders an allowed embed as a sandboxed iframe and keeps indent and cell colour', async () => {
+    await render(
+      <TakeoffSparProvider>
+        <Editor
+          embedHosts={['youtube.com']}
+          defaultValue='<p style="padding-left: 40px;">in</p><table><tbody><tr><td style="background-color: #ecf0f1;"><p>c</p></td></tr></tbody></table><iframe src="https://www.youtube.com/embed/abc" width="560" height="315"></iframe>'
+        />
+      </TakeoffSparProvider>,
+    );
+    await expect.element(page.getByRole('textbox')).toBeVisible();
+    expect(body().querySelector('iframe')?.getAttribute('sandbox')).toContain('allow-same-origin');
+    expect(getComputedStyle(body().querySelector('p') as HTMLElement).paddingInlineStart).toBe('40px');
+    expect(getComputedStyle(body().querySelector('td') as HTMLElement).backgroundColor).toBe('rgb(236, 240, 241)');
+  });
 });

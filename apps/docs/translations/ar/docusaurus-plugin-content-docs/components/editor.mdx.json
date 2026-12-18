@@ -25,9 +25,9 @@
       "source": "## Toolbar, label and states {#toolbar-label-and-states}",
       "translation": "## شريط الأدوات والتسمية والحالات {#toolbar-label-and-states}"
     },
-    "59b4ebc501a4": {
-      "source": "The toolbar follows the Figma design: font family and size, text colour, bold,\nitalic, underline, strikethrough, lists, four alignments (start, center, end,\njustify), emoji, image (URL) and link. Headings, code block, table, undo/redo\nand the HTML source button sit in additional groups. `headerType` sets the\ntoolbar surface (`basic`, `light`, `dark`, `primary`).",
-      "translation": "يتبع شريط الأدوات تصميم Figma: عائلة الخط وحجمه، ولون النص، والغامق،\nوالمائل، والتسطير، والشطب، والقوائم، وأربع محاذاة (البداية، الوسط، النهاية،\nالضبط)، والرموز التعبيرية، والصورة (URL)، والرابط. أما العناوين وكتلة الشيفرة والجدول والتراجع/الإعادة\nوزر مصدر HTML فتوجد في مجموعات إضافية. يحدّد `headerType` سطح\nشريط الأدوات (`basic` و`light` و`dark` و`primary`)."
+    "e60bd47e2b05": {
+      "source": "The toolbar follows the Figma design: font family and size, text colour, bold,\nitalic, underline, strikethrough, lists, four alignments (start, center, end,\njustify), emoji, image (URL) and link. Background colour, subscript and\nsuperscript, indent, headings, code block, table, undo/redo and the HTML source\nbutton sit in additional groups. `headerType` sets the toolbar surface (`basic`,\n`light`, `dark`, `primary`).",
+      "translation": "يتبع شريط الأدوات تصميم Figma: عائلة الخط وحجمه، ولون النص، والغامق،\nوالمائل، والتسطير، والشطب، والقوائم، وأربع محاذاة (البداية، الوسط، النهاية،\nالضبط)، والرموز التعبيرية، والصورة (URL)، والرابط. أما لون الخلفية والرمز السفلي\nوالرمز العلوي والمسافة البادئة والعناوين وكتلة الشيفرة والجدول والتراجع/الإعادة وزر\nمصدر HTML فتوجد في مجموعات إضافية. يحدّد `headerType` سطح شريط الأدوات\n(`basic` و`light` و`dark` و`primary`)."
     },
     "441bdcd13647": {
       "source": "Label, supporting text and error message come from the surrounding `Field`;\n`Editor` reads `invalid`, `disabled`, `readOnly` and the label and description\nids from it (props override). `maxLength` stops typing at the limit and shows\nthe counter; `showCounter` controls it separately.",
@@ -53,12 +53,28 @@
       "source": "`maxLength` limits typing and pasting. HTML that arrives through `value` or the\nsource view is never dropped: if it is longer than the limit the counter shows\n`10/5` and the text can be trimmed.",
       "translation": "يحدّ `maxLength` من الكتابة واللصق. أما HTML الواصل عبر `value` أو عرض المصدر\nفلا يُحذف أبدًا: إذا تجاوز الحد يعرض العدّاد\n`10/5` ويمكن تقصير النص."
     },
+    "9859e71c97c4": {
+      "source": "## Rich content and content from other editors {#rich-content-and-content-from-other-editors}",
+      "translation": "## المحتوى الغني والمحتوى القادم من محرّرات أخرى {#rich-content-and-content-from-other-editors}"
+    },
+    "3090549ba9b8": {
+      "source": "Besides the Figma toolbar the editor handles text and background colour,\nsubscript and superscript, paragraph indent (steps of 40px, and nesting inside\nlists) and tables with cell colour and width. HTML written by other editors such\nas TinyMCE keeps its `color`, `background-color`, `padding-left` indents and\ntable cell `width` and `background-color`. Everything the schema does not know\n(scripts, unknown tags, table borders) is dropped.",
+      "translation": "إلى جانب شريط أدوات Figma يتعامل المحرّر مع لون النص ولون الخلفية، والرمز السفلي\nوالعلوي، والمسافة البادئة للفقرة (بخطوات 40px مع التداخل داخل القوائم)، والجداول بلون\nالخلية وعرضها. يحتفظ HTML الذي تكتبه محرّرات أخرى مثل TinyMCE بالقيم `color` و`background-color`\nوبمسافات `padding-left` البادئة وبـ `width` و`background-color` لخلايا الجداول. أما كل ما لا\nيعرفه المخطط (السكربتات والوسوم غير المعروفة وحدود الجداول) فيُحذف."
+    },
+    "d41b953fc593": {
+      "source": "## Embeds and full screen {#embeds-and-full-screen}",
+      "translation": "## المحتوى المضمَّن وملء الشاشة {#embeds-and-full-screen}"
+    },
+    "f20c4bf71ec2": {
+      "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Only `https` addresses on the list are\nembedded, in a sandboxed iframe, and iframes from other hosts are removed from\nincoming HTML. YouTube and Vimeo page links become player links.\n`showFullscreen` adds a full screen button; Escape leaves it.",
+      "translation": "كلاهما معطَّل افتراضيًا. يفعّل `embedHosts` زر التضمين ويسرد المضيفين الذين يجوز أن يشير\nإليهم (تطابق النطاقات الفرعية). لا يُضمَّن إلا عناوين `https` الموجودة في القائمة، داخل iframe\nمعزول، وتُزال من HTML الوارد إطارات iframe القادمة من مضيفين آخرين. تتحول روابط صفحات YouTube\nوVimeo إلى روابط مشغّل. يضيف `showFullscreen` زر ملء الشاشة؛ ويخرج منه Escape."
+    },
     "0d4b2d8b28b9": {
       "source": "## Forms, keyboard and links {#forms-keyboard-and-links}",
       "translation": "## النماذج ولوحة المفاتيح والروابط {#forms-keyboard-and-links}"
     },
-    "1cd084677804": {
-      "source": "Pass `name` and the editor posts its HTML with a native form (a hidden input).\nThe toolbar is a single tab stop: use the arrow keys, Home and End to move\ninside it, and Escape to close a panel (focus returns to its button). Inside a\ntable the toolbar adds row, column and table tools. Every link is rendered with\n`rel=\"noopener noreferrer\"`, and `target` is kept only when it is `_blank`.\nTo restrict where images may come from, pass `isImageSourceAllowed`; it applies\nto the image panel, `value`, the source view and pasted HTML.",
+    "abc42c47e6ac": {
+      "source": "Pass `name` and the editor posts its HTML with a native form (a hidden input).\nThe toolbar is a single tab stop: use the arrow keys, Home and End to move\ninside it, and Escape to close a panel (focus returns to its button). Inside a\ntable the toolbar adds row, column and table tools. Every link is rendered with\n`rel=\"noopener noreferrer\"`, and `target` is kept only when it is `_blank`. To\nrestrict where images may come from, pass `isImageSourceAllowed`; it applies to\nthe image panel, `value`, the source view and pasted HTML.",
       "translation": "مرّر `name` فيرسل المحرّر HTML الخاص به مع نموذج أصلي (حقل input مخفي).\nشريط الأدوات محطة تبويب واحدة: استخدم مفاتيح الأسهم وHome وEnd للتنقل\nفيه، وEscape لإغلاق لوحة (يعود التركيز إلى زرها). وداخل\nجدول يضيف الشريط أدوات للصفوف والأعمدة والجدول. يُعرض كل رابط بالقيمة\n`rel=\"noopener noreferrer\"`، ويُحتفظ بـ `target` فقط إذا كان `_blank`.\nلتقييد مصادر الصور مرّر `isImageSourceAllowed`؛ وهو يسري على\nلوحة الصور و`value` وعرض المصدر وHTML الملصوق."
     },
     "2fd82c969d83": {

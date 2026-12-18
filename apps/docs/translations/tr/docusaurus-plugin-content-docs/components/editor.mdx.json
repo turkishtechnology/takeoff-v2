@@ -25,9 +25,9 @@
       "source": "## Toolbar, label and states {#toolbar-label-and-states}",
       "translation": "## Araç çubuğu, etiket ve durumlar {#toolbar-label-and-states}"
     },
-    "59b4ebc501a4": {
-      "source": "The toolbar follows the Figma design: font family and size, text colour, bold,\nitalic, underline, strikethrough, lists, four alignments (start, center, end,\njustify), emoji, image (URL) and link. Headings, code block, table, undo/redo\nand the HTML source button sit in additional groups. `headerType` sets the\ntoolbar surface (`basic`, `light`, `dark`, `primary`).",
-      "translation": "Araç çubuğu Figma tasarımını izler: yazı tipi ailesi ve boyutu, metin rengi, kalın,\nitalik, altı çizili, üstü çizili, listeler, dört hizalama (başlangıç, orta, son,\niki yana yaslı), emoji, görsel (URL) ve bağlantı. Başlıklar, kod bloğu, tablo, geri al/yinele\nve HTML kaynak düğmesi ek gruplarda yer alır. `headerType`, araç çubuğu\nyüzeyini belirler (`basic`, `light`, `dark`, `primary`)."
+    "e60bd47e2b05": {
+      "source": "The toolbar follows the Figma design: font family and size, text colour, bold,\nitalic, underline, strikethrough, lists, four alignments (start, center, end,\njustify), emoji, image (URL) and link. Background colour, subscript and\nsuperscript, indent, headings, code block, table, undo/redo and the HTML source\nbutton sit in additional groups. `headerType` sets the toolbar surface (`basic`,\n`light`, `dark`, `primary`).",
+      "translation": "Araç çubuğu Figma tasarımını izler: yazı tipi ailesi ve boyutu, metin rengi, kalın,\nitalik, altı çizili, üstü çizili, listeler, dört hizalama (başlangıç, orta, son,\niki yana yaslı), emoji, görsel (URL) ve bağlantı. Arka plan rengi, alt ve üst simge,\ngirinti, başlıklar, kod bloğu, tablo, geri al/yinele ve HTML kaynak düğmesi ek\ngruplarda yer alır. `headerType`, araç çubuğu yüzeyini belirler (`basic`, `light`,\n`dark`, `primary`)."
     },
     "441bdcd13647": {
       "source": "Label, supporting text and error message come from the surrounding `Field`;\n`Editor` reads `invalid`, `disabled`, `readOnly` and the label and description\nids from it (props override). `maxLength` stops typing at the limit and shows\nthe counter; `showCounter` controls it separately.",
@@ -53,12 +53,28 @@
       "source": "`maxLength` limits typing and pasting. HTML that arrives through `value` or the\nsource view is never dropped: if it is longer than the limit the counter shows\n`10/5` and the text can be trimmed.",
       "translation": "`maxLength` yazmayı ve yapıştırmayı sınırlar. `value` veya kaynak görünümü üzerinden gelen HTML\nhiçbir zaman silinmez: sınırdan uzunsa sayaç\n`10/5` gösterir ve metin kısaltılabilir."
     },
+    "9859e71c97c4": {
+      "source": "## Rich content and content from other editors {#rich-content-and-content-from-other-editors}",
+      "translation": "## Zengin içerik ve diğer editörlerden gelen içerik {#rich-content-and-content-from-other-editors}"
+    },
+    "3090549ba9b8": {
+      "source": "Besides the Figma toolbar the editor handles text and background colour,\nsubscript and superscript, paragraph indent (steps of 40px, and nesting inside\nlists) and tables with cell colour and width. HTML written by other editors such\nas TinyMCE keeps its `color`, `background-color`, `padding-left` indents and\ntable cell `width` and `background-color`. Everything the schema does not know\n(scripts, unknown tags, table borders) is dropped.",
+      "translation": "Figma araç çubuğuna ek olarak editör metin ve arka plan rengini, alt ve üst simgeyi,\nparagraf girintisini (40px'lik adımlar ve listelerin içinde iç içe geçme) ve hücre\nrengi ile genişliği olan tabloları işler. TinyMCE gibi diğer editörlerin yazdığı HTML,\n`color`, `background-color`, `padding-left` girintilerini ve tablo hücresi `width` ile\n`background-color` değerlerini korur. Şemanın tanımadığı her şey (script'ler,\nbilinmeyen etiketler, tablo kenarlıkları) atılır."
+    },
+    "d41b953fc593": {
+      "source": "## Embeds and full screen {#embeds-and-full-screen}",
+      "translation": "## Gömme içerik ve tam ekran {#embeds-and-full-screen}"
+    },
+    "f20c4bf71ec2": {
+      "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Only `https` addresses on the list are\nembedded, in a sandboxed iframe, and iframes from other hosts are removed from\nincoming HTML. YouTube and Vimeo page links become player links.\n`showFullscreen` adds a full screen button; Escape leaves it.",
+      "translation": "İkisi de varsayılan olarak kapalıdır. `embedHosts` gömme düğmesini açar ve işaret edebileceği\nsunucuları listeler (alt alan adları eşleşir). Yalnızca listedeki `https` adresleri,\nsandbox'lı bir iframe içinde gömülür; diğer sunuculardan gelen iframe'ler gelen HTML'den\nkaldırılır. YouTube ve Vimeo sayfa bağlantıları oynatıcı bağlantısına çevrilir.\n`showFullscreen` bir tam ekran düğmesi ekler; Escape ondan çıkarır."
+    },
     "0d4b2d8b28b9": {
       "source": "## Forms, keyboard and links {#forms-keyboard-and-links}",
       "translation": "## Formlar, klavye ve bağlantılar {#forms-keyboard-and-links}"
     },
-    "1cd084677804": {
-      "source": "Pass `name` and the editor posts its HTML with a native form (a hidden input).\nThe toolbar is a single tab stop: use the arrow keys, Home and End to move\ninside it, and Escape to close a panel (focus returns to its button). Inside a\ntable the toolbar adds row, column and table tools. Every link is rendered with\n`rel=\"noopener noreferrer\"`, and `target` is kept only when it is `_blank`.\nTo restrict where images may come from, pass `isImageSourceAllowed`; it applies\nto the image panel, `value`, the source view and pasted HTML.",
+    "abc42c47e6ac": {
+      "source": "Pass `name` and the editor posts its HTML with a native form (a hidden input).\nThe toolbar is a single tab stop: use the arrow keys, Home and End to move\ninside it, and Escape to close a panel (focus returns to its button). Inside a\ntable the toolbar adds row, column and table tools. Every link is rendered with\n`rel=\"noopener noreferrer\"`, and `target` is kept only when it is `_blank`. To\nrestrict where images may come from, pass `isImageSourceAllowed`; it applies to\nthe image panel, `value`, the source view and pasted HTML.",
       "translation": "`name` verin; editör HTML'ini yerel bir form ile (gizli bir input) gönderir.\nAraç çubuğu tek bir sekme durağıdır: içinde gezinmek için ok tuşlarını, Home ve End'i,\nbir paneli kapatmak için Escape'i kullanın (odak düğmesine döner). Bir\ntablonun içindeyken araç çubuğuna satır, sütun ve tablo araçları eklenir. Her bağlantı\n`rel=\"noopener noreferrer\"` ile üretilir ve `target` yalnızca `_blank` ise korunur.\nGörsellerin nereden gelebileceğini kısıtlamak için `isImageSourceAllowed` verin; görsel paneli,\n`value`, kaynak görünümü ve yapıştırılan HTML için geçerlidir."
     },
     "2fd82c969d83": {

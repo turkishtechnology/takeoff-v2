@@ -50,6 +50,19 @@ export interface EditorLabels {
   /** Accessible name of the colour and emoji pickers. */
   colors?: string;
   emojis?: string;
+  highlight?: string;
+  resetHighlight?: string;
+  indent?: string;
+  outdent?: string;
+  subscript?: string;
+  superscript?: string;
+  embed?: string;
+  /** Accessible name of the embed address field. */
+  embedUrl?: string;
+  /** Shown when the embed address is not on the allowed list. */
+  embedRefused?: string;
+  fullscreen?: string;
+  tableCellColor?: string;
   /** Accessible name of the image description field. */
   imageAlt?: string;
   /** Accessible name of the table tools group, and its buttons. */
@@ -103,6 +116,15 @@ export interface EditorProps extends Omit<TakeoffHTMLProps<'div'>, 'defaultValue
    * view. Disallowed images are dropped. By default every source the editor supports is allowed.
    */
   isImageSourceAllowed?: (src: string) => boolean;
+  /**
+   * Turns on the embed button (video / iframe) and lists the hosts it may point at, e.g.
+   * `['youtube.com', 'player.vimeo.com']` (subdomains match). Only `https` addresses on the list
+   * are embedded, in a sandboxed iframe; iframes from other hosts are dropped from incoming HTML.
+   * YouTube and Vimeo page links are turned into player links. Off by default.
+   */
+  embedHosts?: string[];
+  /** Shows the full screen button. Off by default. */
+  showFullscreen?: boolean;
   /** Maximum number of characters. Typing and pasting stop at the limit. */
   maxLength?: number;
   /**

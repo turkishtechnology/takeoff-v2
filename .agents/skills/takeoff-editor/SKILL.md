@@ -16,7 +16,7 @@ source toggle. Put it inside `Field` for label, supporting text and error.
 
 **Install:** `Editor` is exported from `@takeoff-ui/react-spar/editor`, not the
 root. Tiptap is an optional peer:
-`npm install @tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/extensions @tiptap/extension-table @tiptap/extension-image @tiptap/extension-text-align @tiptap/extension-text-style`.
+`npm install @tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/extensions @tiptap/extension-table @tiptap/extension-image @tiptap/extension-text-align @tiptap/extension-text-style @tiptap/extension-subscript @tiptap/extension-superscript`.
 
 **When to use:** long-form formatted content. For plain text use `Input` with
 `as="textarea"`. Do not import `@tiptap/*` yourself; the Tiptap API is not part
@@ -46,6 +46,8 @@ const [html, setHtml] = useState('<p>Hello</p>');
 | `maxLength`            | `number`                                    | —         | Character limit; shows the counter (`showCounter` overrides).                                                                            |
 | `name`                 | `string`                                    | —         | Renders a hidden input with the HTML, so the editor posts with a native form.                                                            |
 | `isImageSourceAllowed` | `(src: string) => boolean`                  | allow all | Refuses image sources in the image panel, `value`, the source view and pasted HTML.                                                      |
+| `embedHosts`           | `string[]`                                  | —         | Turns on the embed button; only `https` iframes from these hosts (subdomains match) are kept.                                            |
+| `showFullscreen`       | `boolean`                                   | `false`   | Shows the full screen button (Escape leaves).                                                                                            |
 | `headerType`           | `'basic' \| 'light' \| 'dark' \| 'primary'` | `'basic'` | Toolbar surface.                                                                                                                         |
 | `fontFamilies`         | `string[]`                                  | 5 fonts   | First entry is the default (unstyled). `fontSizes`, `defaultFontSize`, `colors`, `emojis` likewise.                                      |
 | `hideSource`           | `boolean`                                   | `false`   | Removes the HTML source button.                                                                                                          |
@@ -76,3 +78,6 @@ const [html, setHtml] = useState('<p>Hello</p>');
 - `maxLength` guards typing and pasting; over-limit `value` is shown (`10/5`),
   never dropped.
 - Sanitise stored HTML on the server before printing it elsewhere.
+- Also edits background colour, sub/superscript, indent (40px steps; nests list
+  items) and table cell colour/width; incoming `background-color`,
+  `padding-left`, cell `width` survive.
