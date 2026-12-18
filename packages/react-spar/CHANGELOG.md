@@ -1,5 +1,46 @@
 # @takeoff-ui/react-spar
 
+## 0.11.0
+
+### Minor Changes
+
+- [#413](https://github.com/turkishtechnology/takeoff-v2/pull/413)
+  [`93fa264`](https://github.com/turkishtechnology/takeoff-v2/commit/93fa264f152a8a9a1eb7d2b180d0b073ee1da14a)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add the `Editor`
+  component: a rich text editor (Tiptap) with a formatting toolbar, tables,
+  images, links and an HTML source mode. HTML in via `value`, HTML out via
+  `onValueChange`. Import it from `@takeoff-ui/react-spar/editor`; Tiptap is an
+  optional peer dependency that only apps using the editor install. It also
+  edits text and background colour, sub/superscript, indent and table cell
+  colour, and offers opt-in iframe embeds (`embedHosts`) and full screen
+  (`showFullscreen`). The optional peers are now `@tiptap/extension-subscript`
+  and `-superscript` as well.
+
+### Patch Changes
+
+- [#420](https://github.com/turkishtechnology/takeoff-v2/pull/420)
+  [`f7f140c`](https://github.com/turkishtechnology/takeoff-v2/commit/f7f140c92bf479c4af024609361ff577f0184c4c)
+  Thanks [@dependabot](https://github.com/apps/dependabot)! - Update
+  `react-day-picker` to 10.0.3 (patch release).
+
+- [#395](https://github.com/turkishtechnology/takeoff-v2/pull/395)
+  [`9c3cd82`](https://github.com/turkishtechnology/takeoff-v2/commit/9c3cd82469c2ca3ae6232a422e5fb4520a2dacfb)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Loosen exact
+  dependency pins on `react-day-picker`, `libphonenumber-js` and
+  `@tanstack/react-table` to caret ranges, so consumers can dedupe these with
+  their own versions and receive compatible patch/minor updates.
+
+- [#396](https://github.com/turkishtechnology/takeoff-v2/pull/396)
+  [`8f5ecc2`](https://github.com/turkishtechnology/takeoff-v2/commit/8f5ecc20c5736f9699081d23c6512aa4e1dc81de)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - License and package
+  metadata aligned across all packages: `@turkish-technology/spar` now declares
+  Apache-2.0 (its `LICENSE` file already contained the Apache-2.0 text; versions
+  published earlier with `"license": "MIT"` stay MIT). `homepage`, `bugs` and
+  `author` are now identical in every package.
+- Updated dependencies
+  [[`8f5ecc2`](https://github.com/turkishtechnology/takeoff-v2/commit/8f5ecc20c5736f9699081d23c6512aa4e1dc81de)]:
+  - @turkish-technology/spar@0.6.1
+
 ## 0.10.0
 
 ### Minor Changes

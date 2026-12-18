@@ -1,5 +1,43 @@
 # @takeoff-design/tokens
 
+## 0.11.0
+
+### Minor Changes
+
+- [#413](https://github.com/turkishtechnology/takeoff-v2/pull/413)
+  [`93fa264`](https://github.com/turkishtechnology/takeoff-v2/commit/93fa264f152a8a9a1eb7d2b180d0b073ee1da14a)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Add the `Editor`
+  component: a rich text editor (Tiptap) with a formatting toolbar, tables,
+  images, links and an HTML source mode. HTML in via `value`, HTML out via
+  `onValueChange`. Import it from `@takeoff-ui/react-spar/editor`; Tiptap is an
+  optional peer dependency that only apps using the editor install. It also
+  edits text and background colour, sub/superscript, indent and table cell
+  colour, and offers opt-in iframe embeds (`embedHosts`) and full screen
+  (`showFullscreen`). The optional peers are now `@tiptap/extension-subscript`
+  and `-superscript` as well.
+
+### Patch Changes
+
+- [#414](https://github.com/turkishtechnology/takeoff-v2/pull/414)
+  [`11da28d`](https://github.com/turkishtechnology/takeoff-v2/commit/11da28db1a208047319004ccc697e1194c96dd96)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - Declare the TK Text
+  and TK Display font files under the family names the tokens use.
+  `variables.css` sets `--family-body: 'TK Text'` and
+  `--family-title: 'TK DISPLAY'` (from Figma), but `fonts.css` only declared
+  `tk-text` and `tk-display`, so the shipped fonts applied only when `fonts.css`
+  loaded after `variables.css`. Now they apply in either order. No visible
+  change for apps that import `theme.css`; apps that import `variables.css` and
+  `fonts.css` separately, in that order or alone, get the TK fonts instead of
+  the system fallback.
+
+- [#396](https://github.com/turkishtechnology/takeoff-v2/pull/396)
+  [`8f5ecc2`](https://github.com/turkishtechnology/takeoff-v2/commit/8f5ecc20c5736f9699081d23c6512aa4e1dc81de)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - License and package
+  metadata aligned across all packages: `@turkish-technology/spar` now declares
+  Apache-2.0 (its `LICENSE` file already contained the Apache-2.0 text; versions
+  published earlier with `"license": "MIT"` stay MIT). `homepage`, `bugs` and
+  `author` are now identical in every package.
+
 ## 0.10.0
 
 ### Minor Changes
