@@ -53,6 +53,12 @@ jobs:
         if: github.event.pull_request.user.login == 'dependabot[bot]'
         run: node tools/check-dependabot-release-impact.mjs origin/${{ github.base_ref }}
 
+      # setup-node's post step saves the pnpm store. A Dependabot bump that skips
+      # the install below leaves no store, so the post step fails the job
+      # ("Path Validation Error"). Make sure the directory exists.
+      - name: Ensure pnpm store directory exists
+        run: mkdir -p "$(pnpm store path --silent)"
+
       - run: pnpm install --frozen-lockfile
         if: steps.dependabot.outputs.needs-changeset != 'false'
 
