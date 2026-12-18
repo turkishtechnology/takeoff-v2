@@ -45,9 +45,13 @@
       "source": "The **HTML** toolbar button switches to a plain textarea with the document's\nHTML. The text is parsed through the editor's schema as you type, so\n`onValueChange` keeps firing in source mode and a form submitted from there does\nnot lose the edit. Unsupported tags and attributes (scripts, inline event\nhandlers, unknown elements) are removed, so the HTML is normalised, but not\nbyte-identical to what was typed. Hide the button with `hideSource`.",
       "translation": "**HTML** araç çubuğu düğmesi, belgenin HTML'ini içeren düz bir metin alanına geçer.\nMetin siz yazdıkça editörün şemasından geçirilerek ayrıştırılır; bu yüzden\n`onValueChange` kaynak modunda da çalışmaya devam eder ve oradan gönderilen bir form\nyapılan düzenlemeyi kaybetmez. Desteklenmeyen etiketler ve nitelikler (script'ler, satır içi olay\nişleyicileri, bilinmeyen öğeler) kaldırılır; HTML normalleştirilir ancak\nyazılanla birebir aynı olmaz. Düğmeyi `hideSource` ile gizleyin."
     },
-    "df1bbdc63941": {
-      "source": ":::warning Sanitise on the server too The schema filter protects the editor, not\nthe place you render the stored HTML later. Sanitise the HTML on the server (or\nwith a sanitiser such as DOMPurify) before you print it anywhere outside this\neditor, because anyone can send arbitrary HTML to your API. :::",
-      "translation": ":::warning Sunucuda da temizleyin Şema filtresi editörü korur, saklanan HTML'i\nsonradan yazdırdığınız yeri korumaz. HTML'i bu editörün dışında herhangi bir yerde\nyazdırmadan önce sunucuda (veya DOMPurify gibi bir temizleyici ile) temizleyin; çünkü\nherkes API'nize rastgele HTML gönderebilir. :::"
+    "2566df7efb84": {
+      "source": ":::warning Sanitise on the server too",
+      "translation": ":::warning Sunucuda da temizleyin"
+    },
+    "a2f923db55c3": {
+      "source": "The schema filter protects the editor, not the place you render the stored HTML\nlater. Sanitise the HTML on the server (or with a sanitiser such as DOMPurify)\nbefore you print it anywhere outside this editor, because anyone can send\narbitrary HTML to your API.",
+      "translation": "Şema filtresi editörü korur, saklanan HTML'i\nsonradan yazdırdığınız yeri korumaz. HTML'i bu editörün dışında herhangi bir yerde\nyazdırmadan önce sunucuda (veya DOMPurify gibi bir temizleyici ile) temizleyin; çünkü\nherkes API'nize rastgele HTML gönderebilir."
     },
     "1abd0ce588c3": {
       "source": "`maxLength` limits typing and pasting. HTML that arrives through `value` or the\nsource view is never dropped: if it is longer than the limit the counter shows\n`10/5` and the text can be trimmed.",
@@ -69,9 +73,13 @@
       "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Entries are bare host names such as\n`youtube.com`; schemes, paths, wildcards, single labels (`com`) and shared\nsuffixes (`co.uk`) are ignored with a development warning. Only `https`\naddresses on the list are embedded, in a sandboxed iframe, and iframes from\nother hosts are removed from incoming HTML. YouTube and Vimeo page links become\nplayer links (a `t=` start time is kept). `showFullscreen` adds a full screen\nbutton; it uses the browser's Fullscreen API, and falls back to a modal dialog\nwith a focus trap where that is missing (Escape leaves).",
       "translation": "İkisi de varsayılan olarak kapalıdır. `embedHosts` gömme düğmesini açar ve işaret edebileceği\nsunucuları listeler (alt alan adları eşleşir). Girdiler `youtube.com` gibi yalın sunucu adlarıdır;\nşema, yol, joker karakter, tek etiket (`com`) ve paylaşılan sonekler (`co.uk`) geliştirme\nuyarısıyla yok sayılır. Yalnızca listedeki `https` adresleri sandbox'lı bir iframe içinde\ngömülür; diğer sunuculardan gelen iframe'ler gelen HTML'den kaldırılır. YouTube ve Vimeo\nsayfa bağlantıları oynatıcı bağlantısına çevrilir (`t=` başlangıç zamanı korunur).\n`showFullscreen` bir tam ekran düğmesi ekler; tarayıcının Fullscreen API'sini kullanır, o\nyoksa odak tuzaklı bir modal diyaloga döner (Escape ile çıkılır)."
     },
-    "7207cf1a9c5b": {
-      "source": ":::warning Only list hosts you trust The iframe sandbox has to allow scripts and\nsame-origin for video players such as YouTube to work. Never list your own\ndomain or a host that serves user content, and sanitise the stored HTML on the\nserver as well. :::",
-      "translation": ":::warning Yalnızca güvendiğiniz sunucuları listeleyin YouTube gibi video oynatıcıların\nçalışması için iframe sandbox'ı script'e ve same-origin'e izin vermek zorundadır. Kendi alan\nadınızı veya kullanıcı içeriği sunan bir sunucuyu asla listelemeyin ve saklanan HTML'i\nsunucuda da temizleyin. :::"
+    "0806134c2f4d": {
+      "source": ":::warning Only list hosts you trust",
+      "translation": ":::warning Yalnızca güvendiğiniz sunucuları listeleyin"
+    },
+    "adb1587fb19f": {
+      "source": "The iframe sandbox has to allow scripts and same-origin for video players such\nas YouTube to work. Never list your own domain or a host that serves user\ncontent, and sanitise the stored HTML on the server as well.",
+      "translation": "YouTube gibi video oynatıcıların\nçalışması için iframe sandbox'ı script'e ve same-origin'e izin vermek zorundadır. Kendi alan\nadınızı veya kullanıcı içeriği sunan bir sunucuyu asla listelemeyin ve saklanan HTML'i\nsunucuda da temizleyin."
     },
     "0d4b2d8b28b9": {
       "source": "## Forms, keyboard and links {#forms-keyboard-and-links}",

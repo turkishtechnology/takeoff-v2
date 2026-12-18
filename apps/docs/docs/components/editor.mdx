@@ -112,10 +112,14 @@ not lose the edit. Unsupported tags and attributes (scripts, inline event
 handlers, unknown elements) are removed, so the HTML is normalised, but not
 byte-identical to what was typed. Hide the button with `hideSource`.
 
-:::warning Sanitise on the server too The schema filter protects the editor, not
-the place you render the stored HTML later. Sanitise the HTML on the server (or
-with a sanitiser such as DOMPurify) before you print it anywhere outside this
-editor, because anyone can send arbitrary HTML to your API. :::
+:::warning Sanitise on the server too
+
+The schema filter protects the editor, not the place you render the stored HTML
+later. Sanitise the HTML on the server (or with a sanitiser such as DOMPurify)
+before you print it anywhere outside this editor, because anyone can send
+arbitrary HTML to your API.
+
+:::
 
 `maxLength` limits typing and pasting. HTML that arrives through `value` or the
 source view is never dropped: if it is longer than the limit the counter shows
@@ -154,10 +158,13 @@ player links (a `t=` start time is kept). `showFullscreen` adds a full screen
 button; it uses the browser's Fullscreen API, and falls back to a modal dialog
 with a focus trap where that is missing (Escape leaves).
 
-:::warning Only list hosts you trust The iframe sandbox has to allow scripts and
-same-origin for video players such as YouTube to work. Never list your own
-domain or a host that serves user content, and sanitise the stored HTML on the
-server as well. :::
+:::warning Only list hosts you trust
+
+The iframe sandbox has to allow scripts and same-origin for video players such
+as YouTube to work. Never list your own domain or a host that serves user
+content, and sanitise the stored HTML on the server as well.
+
+:::
 
 <LiveCode
   code={embedDemo}
