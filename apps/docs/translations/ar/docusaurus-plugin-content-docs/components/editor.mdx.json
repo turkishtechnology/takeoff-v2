@@ -45,9 +45,13 @@
       "source": "The **HTML** toolbar button switches to a plain textarea with the document's\nHTML. The text is parsed through the editor's schema as you type, so\n`onValueChange` keeps firing in source mode and a form submitted from there does\nnot lose the edit. Unsupported tags and attributes (scripts, inline event\nhandlers, unknown elements) are removed, so the HTML is normalised, but not\nbyte-identical to what was typed. Hide the button with `hideSource`.",
       "translation": "ينقلك زر **HTML** في شريط الأدوات إلى مربع نص عادي يحوي HTML المستند.\nيُحلَّل النص عبر مخطط المحرّر أثناء الكتابة، لذا يستمر\n`onValueChange` في الإطلاق في وضع المصدر، ولا يفقد النموذج المُرسَل من هناك\nالتعديل. تُزال الوسوم والسمات غير المدعومة (السكربتات ومعالجات الأحداث\nالمضمّنة والعناصر غير المعروفة)، فيصبح HTML موحَّدًا لكنه ليس\nمطابقًا حرفيًا لما كُتب. أخفِ الزر عبر `hideSource`."
     },
-    "df1bbdc63941": {
-      "source": ":::warning Sanitise on the server too The schema filter protects the editor, not\nthe place you render the stored HTML later. Sanitise the HTML on the server (or\nwith a sanitiser such as DOMPurify) before you print it anywhere outside this\neditor, because anyone can send arbitrary HTML to your API. :::",
-      "translation": ":::warning نظّف على الخادم أيضًا يحمي مرشّح المخطط المحرّر، لا المكان الذي تعرض فيه\nHTML المخزَّن لاحقًا. نظّف HTML على الخادم (أو\nبأداة تنظيف مثل DOMPurify) قبل عرضه في أي مكان خارج هذا\nالمحرّر، لأن أي شخص يستطيع إرسال HTML عشوائي إلى واجهتك البرمجية. :::"
+    "2566df7efb84": {
+      "source": ":::warning Sanitise on the server too",
+      "translation": ":::warning نظّف على الخادم أيضًا"
+    },
+    "a2f923db55c3": {
+      "source": "The schema filter protects the editor, not the place you render the stored HTML\nlater. Sanitise the HTML on the server (or with a sanitiser such as DOMPurify)\nbefore you print it anywhere outside this editor, because anyone can send\narbitrary HTML to your API.",
+      "translation": "يحمي مرشّح المخطط المحرّر، لا المكان الذي تعرض فيه\nHTML المخزَّن لاحقًا. نظّف HTML على الخادم (أو\nبأداة تنظيف مثل DOMPurify) قبل عرضه في أي مكان خارج هذا\nالمحرّر، لأن أي شخص يستطيع إرسال HTML عشوائي إلى واجهتك البرمجية."
     },
     "1abd0ce588c3": {
       "source": "`maxLength` limits typing and pasting. HTML that arrives through `value` or the\nsource view is never dropped: if it is longer than the limit the counter shows\n`10/5` and the text can be trimmed.",
@@ -69,9 +73,13 @@
       "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Entries are bare host names such as\n`youtube.com`; schemes, paths, wildcards, single labels (`com`) and shared\nsuffixes (`co.uk`) are ignored with a development warning. Only `https`\naddresses on the list are embedded, in a sandboxed iframe, and iframes from\nother hosts are removed from incoming HTML. YouTube and Vimeo page links become\nplayer links (a `t=` start time is kept). `showFullscreen` adds a full screen\nbutton; it uses the browser's Fullscreen API, and falls back to a modal dialog\nwith a focus trap where that is missing (Escape leaves).",
       "translation": "كلاهما معطَّل افتراضيًا. يفعّل `embedHosts` زر التضمين ويسرد المضيفين الذين يجوز أن يشير إليهم\n(تطابق النطاقات الفرعية). المدخلات أسماء مضيفين مجرّدة مثل `youtube.com`؛ وتُتجاهل المخططات والمسارات\nوالأحرف البديلة والتسميات المفردة (`com`) واللواحق المشتركة (`co.uk`) مع تحذير للتطوير. لا يُضمَّن إلا\nعناوين `https` الموجودة في القائمة، داخل iframe معزول، وتُزال من HTML الوارد إطارات iframe القادمة\nمن مضيفين آخرين. تتحول روابط صفحات YouTube وVimeo إلى روابط مشغّل (ويُحتفظ بوقت البدء `t=`).\nيضيف `showFullscreen` زر ملء الشاشة؛ وهو يستخدم واجهة Fullscreen في المتصفح، ويعود إلى حوار\nمشروط مع مصيدة تركيز حيث لا تتوفر (يخرج منه Escape)."
     },
-    "7207cf1a9c5b": {
-      "source": ":::warning Only list hosts you trust The iframe sandbox has to allow scripts and\nsame-origin for video players such as YouTube to work. Never list your own\ndomain or a host that serves user content, and sanitise the stored HTML on the\nserver as well. :::",
-      "translation": ":::warning أدرج المضيفين الموثوقين فقط يجب أن تسمح العزلة في iframe بالسكربتات وبالأصل نفسه\nكي تعمل مشغّلات الفيديو مثل YouTube. لا تُدرج نطاقك الخاص ولا مضيفًا يقدّم محتوى المستخدمين،\nونظّف HTML المخزَّن على الخادم أيضًا. :::"
+    "0806134c2f4d": {
+      "source": ":::warning Only list hosts you trust",
+      "translation": ":::warning أدرج المضيفين الموثوقين فقط"
+    },
+    "adb1587fb19f": {
+      "source": "The iframe sandbox has to allow scripts and same-origin for video players such\nas YouTube to work. Never list your own domain or a host that serves user\ncontent, and sanitise the stored HTML on the server as well.",
+      "translation": "يجب أن تسمح العزلة في iframe بالسكربتات وبالأصل نفسه\nكي تعمل مشغّلات الفيديو مثل YouTube. لا تُدرج نطاقك الخاص ولا مضيفًا يقدّم محتوى المستخدمين،\nونظّف HTML المخزَّن على الخادم أيضًا."
     },
     "0d4b2d8b28b9": {
       "source": "## Forms, keyboard and links {#forms-keyboard-and-links}",
