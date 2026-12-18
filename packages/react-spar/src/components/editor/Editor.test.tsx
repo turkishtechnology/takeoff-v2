@@ -1,3 +1,4 @@
+import { Mark } from '@tiptap/react';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
@@ -7,6 +8,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { Field } from '../field';
 
 import { Editor } from './Editor';
+import type { EditorInstance } from './types';
 
 const content = (container: HTMLElement) => container.querySelector('.tk-editor-content .ProseMirror') as HTMLElement;
 
@@ -625,5 +627,142 @@ describe('Editor', () => {
     expect(document.activeElement).toBe(focusable[0]);
     await user.tab({ shift: true });
     expect(document.activeElement).toBe(focusable[focusable.length - 1]);
+  });
+
+  describe('toolbar', () => {
+    const tools = (container: HTMLElement) =>
+      Array.from(container.querySelectorAll('.tk-editor-group')).map(group => Array.from(group.querySelectorAll('button')).map(button => button.getAttribute('aria-label')));
+
+    it('shows only the listed tools, grouped and ordered as given', async () => {
+      const { container } = render(
+        <Editor
+          defaultValue="<p>a</p>"
+          toolbar={[
+            ['italic', 'bold'],
+            ['link', 'undo'],
+          ]}
+        />,
+      );
+      await screen.findByRole('toolbar');
+      expect(tools(container)).toEqual([
+        ['Italic', 'Bold'],
+        ['Link', 'Undo'],
+      ]);
+      expect(container.querySelector('.tk-editor-typography')).toBeNull();
+      expect(screen.queryByRole('button', { name: 'HTML source' })).toBeNull();
+    });
+
+    it('puts the font selects first wherever they are listed', async () => {
+      const { container } = render(<Editor defaultValue="<p>a</p>" toolbar={[['bold'], ['fontSize']]} />);
+      await screen.findByRole('toolbar');
+      const toolbar = screen.getByRole('toolbar');
+      expect(toolbar.firstElementChild).toBe(container.querySelector('.tk-editor-typography'));
+      expect(screen.getByRole('combobox', { name: 'Font size' })).toBeInTheDocument();
+      expect(screen.queryByRole('combobox', { name: 'Font family' })).toBeNull();
+    });
+
+    it('renders no toolbar for false, and keeps the editor editable', async () => {
+      const { container } = render(<Editor defaultValue="<p>a</p>" toolbar={false} showFullscreen />);
+      await screen.findByRole('textbox');
+      expect(screen.queryByRole('toolbar')).toBeNull();
+      expect(content(container)).toHaveAttribute('contenteditable', 'true');
+    });
+
+    it('turns full screen on when listed, and leaves embed out without hosts', async () => {
+      render(<Editor defaultValue="<p>a</p>" toolbar={[['fullscreen', 'embed', 'source']]} hideSource />);
+      await screen.findByRole('toolbar');
+      expect(screen.getByRole('button', { name: 'Full screen' })).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Embed video' })).toBeNull();
+      expect(screen.queryByRole('button', { name: 'HTML source' })).toBeNull();
+    });
+
+    it('only hides the button of a tool that is left out: its command and markup still work', async () => {
+      let instance: EditorInstance | undefined;
+      const onValueChange = vi.fn();
+      const { container } = render(
+        <Editor defaultValue="<p><strong>kept</strong> abc</p>" toolbar={[['italic']]} onValueChange={onValueChange} onEditorReady={editor => (instance = editor)} />,
+      );
+      await screen.findByRole('toolbar');
+      expect(content(container).querySelector('strong')?.textContent).toBe('kept');
+      act(() => {
+        instance?.chain().selectAll().setBold().run();
+      });
+      expect(onValueChange).toHaveBeenLastCalledWith('<p><strong>kept abc</strong></p>');
+    });
+
+    it('runs a custom button with the editor and reflects its pressed and disabled state', async () => {
+      const onSelect = vi.fn((editor: EditorInstance) => editor.chain().focus().toggleBlockquote().run());
+      const { container } = render(
+        <Editor
+          defaultValue="<p>a</p>"
+          toolbar={[
+            ['bold'],
+            [
+              { id: 'quote', label: 'Quote', icon: <span>q</span>, onSelect, isActive: editor => editor.isActive('blockquote') },
+              { id: 'never', label: 'Never', icon: <span>n</span>, onSelect: () => {}, isDisabled: () => true },
+            ],
+          ]}
+        />,
+      );
+      await screen.findByRole('toolbar');
+      const quote = screen.getByRole('button', { name: 'Quote' });
+      expect(quote).toHaveAttribute('data-tool', 'quote');
+      expect(quote).toHaveAttribute('aria-pressed', 'false');
+      expect(screen.getByRole('button', { name: 'Never' })).toBeDisabled();
+      await userEvent.setup().click(quote);
+      expect(onSelect).toHaveBeenCalledTimes(1);
+      await waitFor(() => expect(quote).toHaveAttribute('aria-pressed', 'true'));
+      expect(content(container).querySelector('blockquote')).toBeTruthy();
+    });
+
+    it('has no axe violations with a custom toolbar', async () => {
+      const { container } = render(
+        <Editor defaultValue="<p>a</p>" toolbar={[['bold'], [{ id: 'x', label: 'Extra', icon: <span aria-hidden="true">x</span>, onSelect: () => {} }]]} />,
+      );
+      await screen.findByRole('toolbar');
+      expect(await axe(container)).toHaveNoViolations();
+    });
+  });
+
+  describe('extensions and the editor instance', () => {
+    const Spoiler = Mark.create({
+      name: 'spoiler',
+      parseHTML: () => [{ tag: 'span[data-spoiler]' }],
+      renderHTML: () => ['span', { 'data-spoiler': '' }, 0],
+    });
+    const html = '<p>a <span data-spoiler="">secret</span></p>';
+
+    it('drops markup the schema does not know, and keeps it once an extension adds it', async () => {
+      const without = render(<Editor defaultValue={html} />);
+      await screen.findByRole('textbox');
+      expect(content(without.container).querySelector('[data-spoiler]')).toBeNull();
+      without.unmount();
+
+      const withExtension = render(<Editor defaultValue={html} extensions={[Spoiler]} />);
+      await screen.findByRole('textbox');
+      expect(content(withExtension.container).querySelector('[data-spoiler]')?.textContent).toBe('secret');
+    });
+
+    it('does not rebuild the editor for a new array with the same extensions', async () => {
+      const onEditorReady = vi.fn();
+      const { rerender } = render(<Editor defaultValue={html} extensions={[Spoiler]} onEditorReady={onEditorReady} />);
+      await screen.findByRole('textbox');
+      rerender(<Editor defaultValue={html} extensions={[Spoiler]} onEditorReady={onEditorReady} />);
+      expect(onEditorReady).toHaveBeenCalledTimes(1);
+    });
+
+    it('hands over the editor instance, and again after a rebuild', async () => {
+      const onEditorReady = vi.fn();
+      const { container, rerender } = render(<Editor defaultValue="<p>a</p>" onEditorReady={onEditorReady} />);
+      await screen.findByRole('textbox');
+      const editor = onEditorReady.mock.calls[0]?.[0] as EditorInstance;
+      act(() => {
+        editor.commands.setContent('<p>from outside</p>');
+      });
+      expect(content(container).textContent).toBe('from outside');
+      rerender(<Editor defaultValue="<p>a</p>" onEditorReady={onEditorReady} extensions={[Spoiler]} />);
+      await waitFor(() => expect(onEditorReady).toHaveBeenCalledTimes(2));
+      expect(onEditorReady.mock.calls[1]?.[0]).not.toBe(editor);
+    });
   });
 });

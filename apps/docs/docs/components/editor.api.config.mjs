@@ -15,6 +15,12 @@ const dataSlot = slot => ({
 });
 
 export default {
+  typeDefinitions: {
+    EditorToolbar:
+      '(EditorToolbarTool | { id: string; label: string; icon: React.ReactNode; onSelect: (editor: EditorInstance) => void; isActive?: (editor: EditorInstance) => boolean; isDisabled?: (editor: EditorInstance) => boolean })[][] — groups of built-in tool names or custom buttons',
+    EditorInstance: "Tiptap's Editor instance (the Editor type of @tiptap/react)",
+    AnyExtension: 'A Tiptap extension, node or mark (the AnyExtension type of @tiptap/react), exported as EditorExtension',
+  },
   components: [
     {
       sourceFile: editorTypesFile,

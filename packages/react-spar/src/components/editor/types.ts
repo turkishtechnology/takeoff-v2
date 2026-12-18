@@ -1,4 +1,5 @@
-import type { Ref } from 'react';
+import type { AnyExtension, Editor as TiptapEditor } from '@tiptap/react';
+import type { ReactNode, Ref } from 'react';
 
 import type { ClassNamesMap, SlotPropsMap, TakeoffHTMLProps } from '../../core';
 
@@ -7,6 +8,67 @@ export type EditorSlot =
 
 /** Colour of the toolbar surface. */
 export type EditorHeaderType = 'basic' | 'light' | 'dark' | 'primary';
+
+/** A built-in toolbar control, by name. */
+export type EditorToolbarTool =
+  | 'fontFamily'
+  | 'fontSize'
+  | 'textColor'
+  | 'highlight'
+  | 'bold'
+  | 'italic'
+  | 'underline'
+  | 'strike'
+  | 'subscript'
+  | 'superscript'
+  | 'outdent'
+  | 'indent'
+  | 'bulletList'
+  | 'orderedList'
+  | 'alignStart'
+  | 'alignCenter'
+  | 'alignEnd'
+  | 'alignJustify'
+  | 'emoji'
+  | 'image'
+  | 'link'
+  | 'embed'
+  | 'heading1'
+  | 'heading2'
+  | 'heading3'
+  | 'codeBlock'
+  | 'table'
+  | 'undo'
+  | 'redo'
+  | 'source'
+  | 'fullscreen';
+
+/** The Tiptap editor instance behind an `Editor`, for custom toolbar buttons and `onEditorReady`. */
+export type EditorInstance = TiptapEditor;
+
+/** A Tiptap extension (node, mark or plain extension) for the `extensions` prop. */
+export type EditorExtension = AnyExtension;
+
+/** A toolbar button of your own. */
+export interface EditorToolbarCustomItem {
+  /** Unique name; it is the button's `data-tool` value. */
+  id: string;
+  /** Accessible name and tooltip. */
+  label: string;
+  /** Button content, usually an icon. */
+  icon: ReactNode;
+  /** Runs on click, with the Tiptap editor instance. */
+  onSelect: (editor: EditorInstance) => void;
+  /** Whether the button shows as pressed. Leave it out for a button that has no on/off state. */
+  isActive?: (editor: EditorInstance) => boolean;
+  /** Whether the button is disabled for the current selection. */
+  isDisabled?: (editor: EditorInstance) => boolean;
+}
+
+export type EditorToolbarItem = EditorToolbarTool | EditorToolbarCustomItem;
+
+/** Toolbar layout: a list of groups, each a list of built-in tool names or custom buttons. */
+export type EditorToolbar = EditorToolbarItem[][];
 
 /** Every user-facing string of the Editor (visible text and accessible names). */
 export interface EditorLabels {
@@ -138,6 +200,21 @@ export interface EditorProps extends Omit<TakeoffHTMLProps<'div'>, 'defaultValue
   headerType?: EditorHeaderType;
   /** Hides the HTML source button. */
   hideSource?: boolean;
+  /**
+   * Which controls the toolbar shows, and in which order: a list of groups, each a list of built-in
+   * tool names or custom buttons. `false` renders no toolbar. Leave it out for the default toolbar.
+   * A tool that is left out only loses its button: its keyboard shortcut and pasted content still work.
+   * `embed` needs `embedHosts`. Font family and size always lead the toolbar.
+   */
+  toolbar?: EditorToolbar | false;
+  /**
+   * Extra Tiptap extensions, added after the built-in ones. They are read when the editor is created;
+   * adding or removing one rebuilds the editor, a changed configuration under the same name does not.
+   * Nodes and marks they add become part of the accepted HTML.
+   */
+  extensions?: EditorExtension[];
+  /** Called with the Tiptap editor instance once it is created, and again whenever it is rebuilt. */
+  onEditorReady?: (editor: EditorInstance) => void;
   /**
    * Font families offered in the toolbar. The first entry is the default and
    * leaves the text unstyled.

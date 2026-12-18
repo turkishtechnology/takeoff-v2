@@ -59,7 +59,7 @@ import {
   UnderlineIcon,
   UndoIcon,
 } from './icons';
-import type { EditorProps, EditorSlot } from './types';
+import type { EditorExtension, EditorProps, EditorSlot, EditorToolbar, EditorToolbarCustomItem, EditorToolbarItem, EditorToolbarTool } from './types';
 
 type Panel = 'link' | 'image' | 'color' | 'highlight' | 'cellColor' | 'emoji' | 'embed';
 
@@ -101,6 +101,24 @@ const setContentUnlimited = (editor: TiptapEditor, limit: LengthLimit, html: str
  * ```
  */
 const NO_HOSTS: string[] = [];
+const NO_EXTENSIONS: EditorExtension[] = [];
+
+/** The toolbar shown when `toolbar` is not set. `embed`, `source` and `fullscreen` follow their own props. */
+const DEFAULT_TOOLBAR: EditorToolbar = [
+  ['fontFamily', 'fontSize'],
+  ['textColor', 'highlight'],
+  ['bold', 'italic', 'underline', 'strike', 'subscript', 'superscript'],
+  ['outdent', 'indent'],
+  ['bulletList', 'orderedList'],
+  ['alignStart', 'alignCenter', 'alignEnd', 'alignJustify'],
+  ['emoji', 'image', 'link', 'embed'],
+  ['heading1', 'heading2', 'heading3', 'codeBlock', 'table'],
+  ['undo', 'redo'],
+  ['source'],
+  ['fullscreen'],
+];
+
+const extensionNames = (extensions: readonly EditorExtension[] = NO_EXTENSIONS) => extensions.map(extension => extension.name).join(',');
 
 const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) => {
   const theme = useComponentTheme('Editor');
@@ -133,6 +151,9 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     isImageSourceAllowed,
     embedHosts: embedHostsProp = NO_HOSTS,
     showFullscreen,
+    toolbar: toolbarProp,
+    extensions: extraExtensions = NO_EXTENSIONS,
+    onEditorReady,
     classNames: _classNames,
     slotProps: _slotProps,
     dir,
@@ -166,7 +187,15 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
   // cached by Tiptap, so a new `placeholder` rebuilds the editor from the current HTML instead.
   const limit = useRef<LengthLimit>({ max: maxLength, lifted: false }).current;
   limit.max = maxLength;
-  const extensions = useMemo(() => createExtensions(placeholder, limit, embedHosts), [placeholder, limit, embedHosts]);
+  // Compared by name, like the hosts: an inline `extensions={[...]}` must not rebuild the editor either.
+  const extraKey = extensionNames(extraExtensions);
+  const extensions = useMemo(() => createExtensions(placeholder, limit, embedHosts, extraExtensions), [placeholder, limit, embedHosts, extraKey]);
+  const layout = toolbarProp || DEFAULT_TOOLBAR;
+  const customItems = layout.flat().filter((entry): entry is EditorToolbarCustomItem => typeof entry !== 'string');
+  // A custom toolbar turns full screen on by listing it; the default one follows `showFullscreen`.
+  const fullscreenOn = toolbarProp ? toolbarProp.some(entries => entries.includes('fullscreen')) : Boolean(showFullscreen) && toolbarProp !== false;
+  const onEditorReadyRef = useRef(onEditorReady);
+  onEditorReadyRef.current = onEditorReady;
 
   // Last HTML this editor reported, so a controlled `value` echo is not re-applied.
   const lastEmitted = useRef<string | undefined>(undefined);
@@ -226,6 +255,10 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     },
   });
 
+  useEffect(() => {
+    if (editor) onEditorReadyRef.current?.(editor);
+  }, [editor]);
+
   const attributesKey = JSON.stringify(contentAttributes);
   useEffect(() => {
     editor?.setOptions({ editorProps: { attributes: JSON.parse(attributesKey) as Record<string, string>, transformPastedHTML: pasteFilter } });
@@ -261,7 +294,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
 
   // Native full screen can also end from the browser (Escape), so follow the document.
   useEffect(() => {
-    if (!showFullscreen) return;
+    if (!fullscreenOn) return;
     const onChange = (event: Event) => {
       if (event.target !== rootRef.current) return;
       const on = document.fullscreenElement === rootRef.current;
@@ -273,7 +306,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
       document.removeEventListener('fullscreenchange', onChange);
       if (document.fullscreenElement === rootRef.current) document.exitFullscreen().catch(() => {});
     };
-  }, [showFullscreen]);
+  }, [fullscreenOn]);
 
   // The fixed-position fallback covers the page: lock its scroll and let Escape leave.
   useEffect(() => {
@@ -338,6 +371,8 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
             canUndo: e.can().undo(),
             canRedo: e.can().redo(),
             count: e.storage.characterCount?.characters?.() ?? 0,
+            // Wakes the toolbar when a custom button's pressed or disabled state changes.
+            custom: customItems.map(entry => `${entry.isActive?.(e)}${entry.isDisabled?.(e)}`).join(),
           }
         : null,
   });
@@ -474,8 +509,131 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
   const familyValue = state?.family && fontFamilies.includes(state.family) ? state.family : defaultFamily;
   const sizeValue = state?.size && fontSizes.includes(state.size) ? state.size : defaultFontSize;
 
-  const toolbar =
-    readOnly || !editor || !state ? null : (
+  let toolbar: ReactNode = null;
+  if (!readOnly && editor && state && toolbarProp !== false) {
+    const isSelect = (entry: EditorToolbarItem) => entry === 'fontFamily' || entry === 'fontSize';
+    // Built-in controls by name. `data-tool` keeps the short keys it has always had.
+    const tools: Record<EditorToolbarTool, ReactNode> = {
+      fontFamily: (
+        <label key="fontFamily" {...slotAttrsOf('select')} data-width="family">
+          <select
+            aria-label={text.fontFamily}
+            value={familyValue}
+            disabled={toolbarLocked}
+            onChange={event => {
+              const next = event.target.value;
+              if (next === defaultFamily) editor.chain().focus().unsetFontFamily().run();
+              else editor.chain().focus().setFontFamily(next).run();
+            }}
+          >
+            {fontFamilies.map(family => (
+              <option key={family} value={family}>
+                {family}
+              </option>
+            ))}
+          </select>
+          <ChevronDownIcon />
+        </label>
+      ),
+      fontSize: (
+        <label key="fontSize" {...slotAttrsOf('select')} data-width="size">
+          <select
+            aria-label={text.fontSize}
+            value={sizeValue}
+            disabled={toolbarLocked}
+            onChange={event => {
+              const next = Number(event.target.value);
+              if (next === defaultFontSize) editor.chain().focus().unsetFontSize().run();
+              else editor.chain().focus().setFontSize(`${next}px`).run();
+            }}
+          >
+            {fontSizes.map(size => (
+              <option key={size} value={size}>
+                {size}
+              </option>
+            ))}
+          </select>
+          <ChevronDownIcon />
+        </label>
+      ),
+      textColor: segment('color', text.textColor, <TextColorIcon />, () => openPanel('color'), panel === 'color'),
+      highlight: segment('highlight', text.highlight, <HighlightIcon />, () => openPanel('highlight'), panel === 'highlight' || Boolean(state.highlight)),
+      bold: segment('bold', text.bold, <BoldIcon />, () => editor.chain().focus().toggleBold().run(), state.bold),
+      italic: segment('italic', text.italic, <ItalicIcon />, () => editor.chain().focus().toggleItalic().run(), state.italic),
+      underline: segment('underline', text.underline, <UnderlineIcon />, () => editor.chain().focus().toggleUnderline().run(), state.underline),
+      strike: segment('strike', text.strike, <StrikeIcon />, () => editor.chain().focus().toggleStrike().run(), state.strike),
+      subscript: segment('subscript', text.subscript, <SubscriptIcon />, () => editor.chain().focus().unsetSuperscript().toggleSubscript().run(), state.sub),
+      superscript: segment('superscript', text.superscript, <SuperscriptIcon />, () => editor.chain().focus().unsetSubscript().toggleSuperscript().run(), state.sup),
+      outdent: segment('outdent', text.outdent, <OutdentIcon />, () => changeIndent(-1), undefined, !state.indent && !state.inList, true),
+      indent: segment('indent', text.indent, <IndentIcon />, () => changeIndent(1), undefined, false, true),
+      bulletList: segment('bullet', text.bulletList, <BulletListIcon />, () => editor.chain().focus().toggleBulletList().run(), state.bullet, false, true),
+      orderedList: segment('ordered', text.orderedList, <NumberedListIcon />, () => editor.chain().focus().toggleOrderedList().run(), state.ordered, false, true),
+      alignStart: segment(
+        'alignStart',
+        text.alignStart,
+        <AlignStartIcon />,
+        () => editor.chain().focus().unsetTextAlign().run(),
+        !state.alignCenter && !state.alignEnd && !state.alignJustify,
+        false,
+        true,
+      ),
+      alignCenter: segment('alignCenter', text.alignCenter, <AlignCenterIcon />, () => editor.chain().focus().setTextAlign('center').run(), state.alignCenter),
+      alignEnd: segment('alignEnd', text.alignEnd, <AlignEndIcon />, () => editor.chain().focus().setTextAlign('end').run(), state.alignEnd, false, true),
+      alignJustify: segment('alignJustify', text.alignJustify, <AlignJustifyIcon />, () => editor.chain().focus().setTextAlign('justify').run(), state.alignJustify),
+      emoji: segment('emoji', text.emoji, <EmojiIcon />, () => openPanel('emoji'), panel === 'emoji'),
+      image: segment('image', text.image, <ImageIcon />, () => openPanel('image'), panel === 'image'),
+      link: segment('link', text.link, <LinkIcon />, () => openPanel('link'), state.link || panel === 'link'),
+      heading1: segment('h1', text.heading1, <span aria-hidden="true">H1</span>, () => editor.chain().focus().toggleHeading({ level: 1 }).run(), state.h1),
+      heading2: segment('h2', text.heading2, <span aria-hidden="true">H2</span>, () => editor.chain().focus().toggleHeading({ level: 2 }).run(), state.h2),
+      heading3: segment('h3', text.heading3, <span aria-hidden="true">H3</span>, () => editor.chain().focus().toggleHeading({ level: 3 }).run(), state.h3),
+      codeBlock: segment('code', text.codeBlock, <CodeBlockIcon />, () => editor.chain().focus().toggleCodeBlock().run(), state.code),
+      table: segment('table', text.table, <TableIcon />, () => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()),
+      undo: segment('undo', text.undo, <UndoIcon />, () => editor.chain().focus().undo().run(), undefined, !state.canUndo, true),
+      redo: segment('redo', text.redo, <RedoIcon />, () => editor.chain().focus().redo().run(), undefined, !state.canRedo, true),
+      embed: embedHosts.length ? segment('embed', text.embed, <EmbedIcon />, () => openPanel('embed'), panel === 'embed') : null,
+      source: hideSource ? null : (
+        <button
+          key="source"
+          type="button"
+          aria-label={text.source}
+          title={text.source}
+          aria-pressed={isSource}
+          disabled={disabled}
+          onClick={toggleSource}
+          {...slotAttrsOf('segment')}
+        >
+          <SourceIcon />
+        </button>
+      ),
+      fullscreen: fullscreenOn ? segment('fullscreen', text.fullscreen, <FullscreenIcon />, toggleFullscreen, isFullscreen) : null,
+    };
+    const item = (entry: EditorToolbarItem) =>
+      typeof entry === 'string' ? tools[entry] : segment(entry.id, entry.label, entry.icon, () => entry.onSelect(editor), entry.isActive?.(editor), entry.isDisabled?.(editor));
+    const tableTools = state.table
+      ? group(
+          'tableTools',
+          [
+            segment('tableAddRowBefore', text.tableAddRowBefore, <RowBeforeIcon />, () => editor.chain().focus().addRowBefore().run()),
+            segment('tableAddRowAfter', text.tableAddRowAfter, <RowAfterIcon />, () => editor.chain().focus().addRowAfter().run()),
+            segment('tableCellColor', text.tableCellColor, <CellColorIcon />, () => openPanel('cellColor'), panel === 'cellColor' || Boolean(state.cellColor)),
+            segment('tableDeleteRow', text.tableDeleteRow, <RowDeleteIcon />, () => editor.chain().focus().deleteRow().run()),
+            segment('tableAddColumnBefore', text.tableAddColumnBefore, <ColumnBeforeIcon />, () => editor.chain().focus().addColumnBefore().run(), undefined, false, true),
+            segment('tableAddColumnAfter', text.tableAddColumnAfter, <ColumnAfterIcon />, () => editor.chain().focus().addColumnAfter().run(), undefined, false, true),
+            segment('tableDeleteColumn', text.tableDeleteColumn, <ColumnDeleteIcon />, () => editor.chain().focus().deleteColumn().run()),
+            segment('tableDelete', text.tableDelete, <TableDeleteIcon />, () => editor.chain().focus().deleteTable().run()),
+          ],
+          text.tableTools,
+        )
+      : null;
+    const selects = layout.flat().filter(isSelect).map(item);
+    const groups = layout.flatMap((entries, index) => {
+      const children = entries
+        .filter(entry => !isSelect(entry))
+        .map(item)
+        .filter(Boolean);
+      return [children.length ? group(String(index), children) : null, entries.includes('table') ? tableTools : null];
+    });
+    toolbar = (
       <div
         role="toolbar"
         aria-label={text.toolbar}
@@ -486,134 +644,11 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
         }}
         {...slotAttrsOf('toolbar')}
       >
-        <div {...slotAttrsOf('typography')}>
-          <label {...slotAttrsOf('select')} data-width="family">
-            <select
-              aria-label={text.fontFamily}
-              value={familyValue}
-              disabled={toolbarLocked}
-              onChange={event => {
-                const next = event.target.value;
-                if (next === defaultFamily) editor.chain().focus().unsetFontFamily().run();
-                else editor.chain().focus().setFontFamily(next).run();
-              }}
-            >
-              {fontFamilies.map(family => (
-                <option key={family} value={family}>
-                  {family}
-                </option>
-              ))}
-            </select>
-            <ChevronDownIcon />
-          </label>
-          <label {...slotAttrsOf('select')} data-width="size">
-            <select
-              aria-label={text.fontSize}
-              value={sizeValue}
-              disabled={toolbarLocked}
-              onChange={event => {
-                const next = Number(event.target.value);
-                if (next === defaultFontSize) editor.chain().focus().unsetFontSize().run();
-                else editor.chain().focus().setFontSize(`${next}px`).run();
-              }}
-            >
-              {fontSizes.map(size => (
-                <option key={size} value={size}>
-                  {size}
-                </option>
-              ))}
-            </select>
-            <ChevronDownIcon />
-          </label>
-        </div>
-        <div {...slotAttrsOf('operation')}>
-          {group('color', [
-            segment('color', text.textColor, <TextColorIcon />, () => openPanel('color'), panel === 'color'),
-            segment('highlight', text.highlight, <HighlightIcon />, () => openPanel('highlight'), panel === 'highlight' || Boolean(state.highlight)),
-          ])}
-          {group('text', [
-            segment('bold', text.bold, <BoldIcon />, () => editor.chain().focus().toggleBold().run(), state.bold),
-            segment('italic', text.italic, <ItalicIcon />, () => editor.chain().focus().toggleItalic().run(), state.italic),
-            segment('underline', text.underline, <UnderlineIcon />, () => editor.chain().focus().toggleUnderline().run(), state.underline),
-            segment('strike', text.strike, <StrikeIcon />, () => editor.chain().focus().toggleStrike().run(), state.strike),
-            segment('subscript', text.subscript, <SubscriptIcon />, () => editor.chain().focus().unsetSuperscript().toggleSubscript().run(), state.sub),
-            segment('superscript', text.superscript, <SuperscriptIcon />, () => editor.chain().focus().unsetSubscript().toggleSuperscript().run(), state.sup),
-          ])}
-          {group('indent', [
-            segment('outdent', text.outdent, <OutdentIcon />, () => changeIndent(-1), undefined, !state.indent && !state.inList, true),
-            segment('indent', text.indent, <IndentIcon />, () => changeIndent(1), undefined, false, true),
-          ])}
-          {group('lists', [
-            segment('bullet', text.bulletList, <BulletListIcon />, () => editor.chain().focus().toggleBulletList().run(), state.bullet, false, true),
-            segment('ordered', text.orderedList, <NumberedListIcon />, () => editor.chain().focus().toggleOrderedList().run(), state.ordered, false, true),
-          ])}
-          {group('align', [
-            segment(
-              'alignStart',
-              text.alignStart,
-              <AlignStartIcon />,
-              () => editor.chain().focus().unsetTextAlign().run(),
-              !state.alignCenter && !state.alignEnd && !state.alignJustify,
-              false,
-              true,
-            ),
-            segment('alignCenter', text.alignCenter, <AlignCenterIcon />, () => editor.chain().focus().setTextAlign('center').run(), state.alignCenter),
-            segment('alignEnd', text.alignEnd, <AlignEndIcon />, () => editor.chain().focus().setTextAlign('end').run(), state.alignEnd, false, true),
-            segment('alignJustify', text.alignJustify, <AlignJustifyIcon />, () => editor.chain().focus().setTextAlign('justify').run(), state.alignJustify),
-          ])}
-          {group('insert', [
-            segment('emoji', text.emoji, <EmojiIcon />, () => openPanel('emoji'), panel === 'emoji'),
-            segment('image', text.image, <ImageIcon />, () => openPanel('image'), panel === 'image'),
-            segment('link', text.link, <LinkIcon />, () => openPanel('link'), state.link || panel === 'link'),
-            ...(embedHosts.length ? [segment('embed', text.embed, <EmbedIcon />, () => openPanel('embed'), panel === 'embed')] : []),
-          ])}
-          {group('blocks', [
-            segment('h1', text.heading1, <span aria-hidden="true">H1</span>, () => editor.chain().focus().toggleHeading({ level: 1 }).run(), state.h1),
-            segment('h2', text.heading2, <span aria-hidden="true">H2</span>, () => editor.chain().focus().toggleHeading({ level: 2 }).run(), state.h2),
-            segment('h3', text.heading3, <span aria-hidden="true">H3</span>, () => editor.chain().focus().toggleHeading({ level: 3 }).run(), state.h3),
-            segment('code', text.codeBlock, <CodeBlockIcon />, () => editor.chain().focus().toggleCodeBlock().run(), state.code),
-            segment('table', text.table, <TableIcon />, () => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()),
-          ])}
-          {state.table
-            ? group(
-                'tableTools',
-                [
-                  segment('tableAddRowBefore', text.tableAddRowBefore, <RowBeforeIcon />, () => editor.chain().focus().addRowBefore().run()),
-                  segment('tableAddRowAfter', text.tableAddRowAfter, <RowAfterIcon />, () => editor.chain().focus().addRowAfter().run()),
-                  segment('tableCellColor', text.tableCellColor, <CellColorIcon />, () => openPanel('cellColor'), panel === 'cellColor' || Boolean(state.cellColor)),
-                  segment('tableDeleteRow', text.tableDeleteRow, <RowDeleteIcon />, () => editor.chain().focus().deleteRow().run()),
-                  segment('tableAddColumnBefore', text.tableAddColumnBefore, <ColumnBeforeIcon />, () => editor.chain().focus().addColumnBefore().run(), undefined, false, true),
-                  segment('tableAddColumnAfter', text.tableAddColumnAfter, <ColumnAfterIcon />, () => editor.chain().focus().addColumnAfter().run(), undefined, false, true),
-                  segment('tableDeleteColumn', text.tableDeleteColumn, <ColumnDeleteIcon />, () => editor.chain().focus().deleteColumn().run()),
-                  segment('tableDelete', text.tableDelete, <TableDeleteIcon />, () => editor.chain().focus().deleteTable().run()),
-                ],
-                text.tableTools,
-              )
-            : null}
-          {group('history', [
-            segment('undo', text.undo, <UndoIcon />, () => editor.chain().focus().undo().run(), undefined, !state.canUndo, true),
-            segment('redo', text.redo, <RedoIcon />, () => editor.chain().focus().redo().run(), undefined, !state.canRedo, true),
-          ])}
-          {hideSource
-            ? null
-            : group('source', [
-                <button
-                  key="source"
-                  type="button"
-                  aria-label={text.source}
-                  title={text.source}
-                  aria-pressed={isSource}
-                  disabled={disabled}
-                  onClick={toggleSource}
-                  {...slotAttrsOf('segment')}
-                >
-                  <SourceIcon />
-                </button>,
-              ])}
-          {showFullscreen ? group('fullscreen', [segment('fullscreen', text.fullscreen, <FullscreenIcon />, toggleFullscreen, isFullscreen)]) : null}
-        </div>
+        {selects.length ? <div {...slotAttrsOf('typography')}>{selects}</div> : null}
+        {groups.some(Boolean) ? <div {...slotAttrsOf('operation')}>{groups}</div> : null}
       </div>
     );
+  }
 
   // Escape closes the open panel and puts focus back on the button that opened it.
   const closeOnEscape = (event: KeyboardEvent) => {
@@ -814,7 +849,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
  */
 export const Editor = (props: EditorProps) => {
   const htmlRef = useRef<string>(props.value ?? props.defaultValue ?? '');
-  return <EditorImpl key={`${props.placeholder ?? DEFAULT_PLACEHOLDER}|${(props.embedHosts ?? []).join(',')}`} {...props} htmlRef={htmlRef} />;
+  return <EditorImpl key={`${props.placeholder ?? DEFAULT_PLACEHOLDER}|${(props.embedHosts ?? []).join(',')}|${extensionNames(props.extensions)}`} {...props} htmlRef={htmlRef} />;
 };
 
 Editor.displayName = 'Editor';
