@@ -1,5 +1,17 @@
 # @turkish-technology/spar
 
+## 0.6.1
+
+### Patch Changes
+
+- [#396](https://github.com/turkishtechnology/takeoff-v2/pull/396)
+  [`8f5ecc2`](https://github.com/turkishtechnology/takeoff-v2/commit/8f5ecc20c5736f9699081d23c6512aa4e1dc81de)
+  Thanks [@harun-demir](https://github.com/harun-demir)! - License and package
+  metadata aligned across all packages: `@turkish-technology/spar` now declares
+  Apache-2.0 (its `LICENSE` file already contained the Apache-2.0 text; versions
+  published earlier with `"license": "MIT"` stay MIT). `homepage`, `bugs` and
+  `author` are now identical in every package.
+
 ## 0.6.0
 
 ### Minor Changes
