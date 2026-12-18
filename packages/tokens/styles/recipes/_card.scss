@@ -88,8 +88,8 @@
 
 @mixin card-body {
   color: var(--text-base);
-  font-size: var(--desktop-body-base-size);
-  line-height: var(--desktop-body-base-line-height);
+  font-size: var(--desktop-body-s-size);
+  line-height: var(--desktop-body-s-line-height);
 }
 
 @mixin card-footer {
