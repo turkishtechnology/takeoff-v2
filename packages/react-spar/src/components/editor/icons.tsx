@@ -1,278 +1,143 @@
-// Takeoff icons ship none of the text-editing glyphs yet (format, list, align, insert, undo/redo).
-// These are local stand-ins drawn on the same 24px grid, rendered in `currentColor`. When the icon
-// package gains them, swap the imports here: nothing else in the editor depends on these files.
-import type { ReactNode } from 'react';
+// Toolbar glyphs. The Figma editor header is drawn with Google's Material Icons (Round), and Takeoff
+// icons ship none of the text-editing glyphs yet, so the path data below is taken from
+// https://github.com/google/material-design-icons (Material Icons Round and Outlined, and Material
+// Symbols Rounded for the table tools), Copyright Google LLC, licensed under the Apache License 2.0
+// (https://www.apache.org/licenses/LICENSE-2.0). The two "delete row / column" glyphs have no Material
+// counterpart and are drawn here to match. When the icon package gains these glyphs, swap them here:
+// nothing else in the editor depends on this file.
 
-const Svg = ({ children }: { children: ReactNode }) => (
-  <svg
-    viewBox="0 0 24 24"
-    width="24"
-    height="24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    focusable="false"
-  >
-    {children}
-  </svg>
-);
+/** Builds a filled 24px glyph. `symbol` marks Material Symbols path data (960-unit grid). */
+const glyph = (d: string, symbol?: boolean, size = 24) => {
+  const Glyph = () => (
+    <svg viewBox={symbol ? '0 -960 960 960' : '0 0 24 24'} width={size} height={size} fill="currentColor" aria-hidden="true" focusable="false">
+      <path d={d} />
+    </svg>
+  );
+  return Glyph;
+};
 
-const Lines = ({ rows }: { rows: [number, number, number][] }) => (
-  <>
-    {rows.map(([y, x1, x2]) => (
-      <path key={y} d={`M${x1} ${y}H${x2}`} />
-    ))}
-  </>
-);
+/** Builds a stroked 24px glyph for the shapes drawn locally. */
+const stroked = (d: string) => {
+  const Glyph = () => (
+    <svg
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={d} />
+    </svg>
+  );
+  return Glyph;
+};
 
-export const ChevronDownIcon = () => (
-  <svg
-    viewBox="0 0 20 20"
-    width="20"
-    height="20"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.75"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <path d="m6 8 4 4 4-4" />
-  </svg>
+export const ChevronDownIcon = glyph('M15.88 9.29 12 13.17 8.12 9.29a1 1 0 1 0-1.41 1.41l4.59 4.59a1 1 0 0 0 1.41 0l4.59-4.59a1 1 0 0 0 0-1.41 1 1 0 0 0-1.42 0', false, 20);
+export const TextColorIcon = glyph(
+  'M20 20H4c-1.1 0-2 .9-2 2s.9 2 2 2h16c1.1 0 2-.9 2-2s-.9-2-2-2M7.11 17c.48 0 .91-.3 1.06-.75l1.01-2.83h5.65l.99 2.82c.16.46.59.76 1.07.76.79 0 1.33-.79 1.05-1.52L13.69 4.17a1.8 1.8 0 0 0-3.38 0L6.06 15.48c-.28.73.27 1.52 1.05 1.52m4.83-11.4h.12l2.03 5.79H9.91z',
 );
-export const TextColorIcon = () => (
-  <Svg>
-    <path d="m7.5 15 4.5-10 4.5 10M9 11.5h6" />
-    <path d="M5 20h14" strokeWidth="3" />
-  </Svg>
+export const HighlightIcon = glyph(
+  'M160 0q-33 0-56-23T80-80t24-56 56-24h640q33 0 57 24t23 56-23 57-57 23zm424-480L480-584 320-424l103 104zm-47-160 103 103 160-159-104-104zm-84-29 216 216-189 190q-24 24-56 24t-57-24l-5 4q-11 9-24 14t-27 5H189q-14 0-19-12t4-22l92-91q-24-24-25-57t23-58zm0 0 187-187q24-24 57-24t56 24l104 103q24 24 24 57t-24 56L669-453z',
+  true,
 );
-export const BoldIcon = () => (
-  <Svg>
-    <path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z" />
-  </Svg>
+export const BoldIcon = glyph(
+  'M15.6 10.79c.97-.67 1.65-1.77 1.65-2.79 0-2.26-1.75-4-4-4H8a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h5.78c2.07 0 3.96-1.69 3.97-3.77a3.7 3.7 0 0 0-2.15-3.44M10 6.5h3a1.5 1.5 0 1 1 0 3h-3zm3.5 9H10v-3h3.5a1.5 1.5 0 1 1 0 3',
 );
-export const ItalicIcon = () => (
-  <Svg>
-    <path d="M10 5h7M7 19h7M14 5l-4 14" />
-  </Svg>
+export const ItalicIcon = glyph('M10 5.5c0 .83.67 1.5 1.5 1.5h.71l-3.42 8H7.5a1.5 1.5 0 1 0 0 3h5a1.5 1.5 0 1 0 0-3h-.71l3.42-8h1.29a1.5 1.5 0 1 0 0-3h-5c-.83 0-1.5.67-1.5 1.5');
+export const UnderlineIcon = glyph(
+  'M12.79 16.95A6.14 6.14 0 0 0 18 10.79V4.25a1.25 1.25 0 0 0-2.5 0v6.65a3.5 3.5 0 1 1-7 .1V4.25a1.25 1.25 0 0 0-2.5 0V11a6 6 0 0 0 6.79 5.95M5 20a1 1 0 0 0 1 1h12c.55 0 1-.45 1-1s-.45-1-1-1H6a1 1 0 0 0-1 1',
 );
-export const UnderlineIcon = () => (
-  <Svg>
-    <path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14" />
-  </Svg>
+export const StrikeIcon = glyph(
+  'M14.59 7.52q0-.46-.15-.85a2 2 0 0 0-.44-.68q-.3-.28-.75-.44-.46-.16-1.06-.16-.59 0-1.03.13c-.44.13-.53.21-.72.36q-.29.24-.44.55t-.15.66q0 .72.74 1.21c.38.25.77.48 1.41.7H7.39l-.15-.25a3.4 3.4 0 0 1-.39-1.67q0-.91.4-1.67.39-.75 1.11-1.29a6 6 0 0 1 1.7-.83 8 8 0 0 1 4.39.05q1 .34 1.69.94a4 4 0 0 1 1.46 3.24zM20 10H4c-.55 0-1 .45-1 1s.45 1 1 1h8.62l.55.2q.55.25.87.51c.32.26.35.36.43.57q.1.3.11.69 0 .34-.14.66-.13.3-.42.53-.28.22-.71.35-.44.13-1.01.13-.65 0-1.18-.13c-.53-.13-.66-.23-.91-.42q-.38-.28-.59-.75a2.6 2.6 0 0 1-.25-1.21H6.4a4.27 4.27 0 0 0 1.87 3.71q.56.4 1.22.65a8 8 0 0 0 2.82.52q1.2 0 2.18-.28c.98-.28 1.21-.45 1.67-.79a3.5 3.5 0 0 0 1.45-2.98 4 4 0 0 0-.48-1.94H20a1 1 0 0 0 1-1V11a1 1 0 0 0-1-1',
 );
-export const StrikeIcon = () => (
-  <Svg>
-    <path d="M4 12h16M16.5 7.5C16 6 14.5 5 12 5c-2.6 0-4.5 1.2-4.5 3.2 0 1.6 1.3 2.4 4.5 3.8M8 16.5c.5 1.5 2 2.5 4.2 2.5 2.7 0 4.3-1.2 4.3-3 0-.7-.2-1.2-.6-1.6" />
-  </Svg>
+export const SubscriptIcon = glyph(
+  'M10.52 10.73 7.3 5.72C6.82 4.97 7.35 4 8.23 4c.39 0 .74.2.95.53l2.76 4.46h.12l2.74-4.45a1.12 1.12 0 1 1 1.9 1.18l-3.23 5 3.55 5.55c.48.75-.06 1.73-.94 1.73-.38 0-.74-.2-.95-.52l-3.07-4.89h-.12l-3.07 4.89c-.2.32-.56.52-.95.52-.88 0-1.42-.97-.94-1.72zM23 19.5a.5.5 0 0 0-.5-.5H20v-1h2a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1h-2.5a.5.5 0 0 0-.5.5c0 .28.22.5.5.5H22v1h-2a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h2.5a.5.5 0 0 0 .5-.5',
 );
-export const BulletListIcon = () => (
-  <Svg>
-    <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />
-  </Svg>
+export const SuperscriptIcon = glyph(
+  'M10.51 12.73 7.3 7.72C6.82 6.97 7.35 6 8.23 6c.39 0 .74.2.95.53l2.76 4.46h.12l2.74-4.45c.2-.34.56-.54.95-.54.88 0 1.42.98.94 1.72l-3.23 5 3.55 5.55c.49.75-.05 1.73-.93 1.73-.38 0-.74-.2-.95-.52l-3.07-4.89h-.12l-3.07 4.89c-.21.32-.56.52-.95.52-.88 0-1.42-.97-.94-1.72zM23 8.5a.5.5 0 0 0-.5-.5H20V7h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-2.5a.5.5 0 0 0-.5.5c0 .28.22.5.5.5H22v1h-2a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h2.5a.5.5 0 0 0 .5-.5',
 );
-export const NumberedListIcon = () => (
-  <Svg>
-    <path d="M10 6h10M10 12h10M10 18h10M4 5l1.5-1v4M4 13.5c0-1 1.2-1.5 1.8-1 .6.5 0 1.3-.9 2L4 15.5h2.5M4 18.5h2l-1 1.2c.9 0 1.5.5 1.5 1.1s-.7 1.2-1.7 1" strokeWidth="1.5" />
-  </Svg>
+export const OutdentIcon = glyph(
+  'M12 17h8c.55 0 1-.45 1-1s-.45-1-1-1h-8c-.55 0-1 .45-1 1s.45 1 1 1m-8.65-4.65 2.79 2.79c.32.32.86.1.86-.35V9.21a.5.5 0 0 0-.85-.35l-2.79 2.79a.5.5 0 0 0-.01.7M4 21h16c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1M3 4a1 1 0 0 0 1 1h16c.55 0 1-.45 1-1s-.45-1-1-1H4a1 1 0 0 0-1 1m9 5h8c.55 0 1-.45 1-1s-.45-1-1-1h-8c-.55 0-1 .45-1 1s.45 1 1 1m0 4h8c.55 0 1-.45 1-1s-.45-1-1-1h-8c-.55 0-1 .45-1 1s.45 1 1 1',
 );
-export const AlignStartIcon = () => (
-  <Svg>
-    <Lines
-      rows={[
-        [6, 4, 20],
-        [10, 4, 14],
-        [14, 4, 20],
-        [18, 4, 14],
-      ]}
-    />
-  </Svg>
+export const IndentIcon = glyph(
+  'M4 21h16c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1M3 9.21v5.59c0 .45.54.67.85.35l2.79-2.79a.5.5 0 0 0 0-.71l-2.79-2.8a.5.5 0 0 0-.85.36M12 17h8c.55 0 1-.45 1-1s-.45-1-1-1h-8c-.55 0-1 .45-1 1s.45 1 1 1M3 4a1 1 0 0 0 1 1h16c.55 0 1-.45 1-1s-.45-1-1-1H4a1 1 0 0 0-1 1m9 5h8c.55 0 1-.45 1-1s-.45-1-1-1h-8c-.55 0-1 .45-1 1s.45 1 1 1m0 4h8c.55 0 1-.45 1-1s-.45-1-1-1h-8c-.55 0-1 .45-1 1s.45 1 1 1',
 );
-export const AlignCenterIcon = () => (
-  <Svg>
-    <Lines
-      rows={[
-        [6, 4, 20],
-        [10, 7, 17],
-        [14, 4, 20],
-        [18, 7, 17],
-      ]}
-    />
-  </Svg>
+export const BulletListIcon = glyph(
+  'M4 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m0-6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m0 12c-.83 0-1.5.68-1.5 1.5s.68 1.5 1.5 1.5 1.5-.68 1.5-1.5-.67-1.5-1.5-1.5M8 19h12c.55 0 1-.45 1-1s-.45-1-1-1H8c-.55 0-1 .45-1 1s.45 1 1 1m0-6h12c.55 0 1-.45 1-1s-.45-1-1-1H8c-.55 0-1 .45-1 1s.45 1 1 1M7 6a1 1 0 0 0 1 1h12c.55 0 1-.45 1-1s-.45-1-1-1H8a1 1 0 0 0-1 1',
 );
-export const AlignEndIcon = () => (
-  <Svg>
-    <Lines
-      rows={[
-        [6, 4, 20],
-        [10, 10, 20],
-        [14, 4, 20],
-        [18, 10, 20],
-      ]}
-    />
-  </Svg>
+export const NumberedListIcon = glyph(
+  'M8 7h12c.55 0 1-.45 1-1s-.45-1-1-1H8c-.55 0-1 .45-1 1s.45 1 1 1m12 10H8c-.55 0-1 .45-1 1s.45 1 1 1h12c.55 0 1-.45 1-1s-.45-1-1-1m0-6H8c-.55 0-1 .45-1 1s.45 1 1 1h12c.55 0 1-.45 1-1s-.45-1-1-1M4.5 16h-2c-.28 0-.5.22-.5.5s.22.5.5.5H4v.5h-.5c-.28 0-.5.22-.5.5s.22.5.5.5H4v.5H2.5c-.28 0-.5.22-.5.5s.22.5.5.5h2a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5m-2-11H3v2.5c0 .28.22.5.5.5s.5-.22.5-.5v-3a.5.5 0 0 0-.5-.5h-1c-.28 0-.5.22-.5.5s.22.5.5.5m2 5h-2c-.28 0-.5.22-.5.5s.22.5.5.5h1.3l-1.68 1.96a.5.5 0 0 0-.12.32v.22c0 .28.22.5.5.5h2c.28 0 .5-.22.5-.5s-.22-.5-.5-.5H3.2l1.68-1.96a.5.5 0 0 0 .12-.32v-.22a.5.5 0 0 0-.5-.5',
 );
-export const AlignJustifyIcon = () => (
-  <Svg>
-    <Lines
-      rows={[
-        [6, 4, 20],
-        [10, 4, 20],
-        [14, 4, 20],
-        [18, 4, 20],
-      ]}
-    />
-  </Svg>
+export const AlignStartIcon = glyph(
+  'M14 15H4c-.55 0-1 .45-1 1s.45 1 1 1h10c.55 0 1-.45 1-1s-.45-1-1-1m0-8H4c-.55 0-1 .45-1 1s.45 1 1 1h10c.55 0 1-.45 1-1s-.45-1-1-1M4 13h16c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1m0 8h16c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1M3 4a1 1 0 0 0 1 1h16c.55 0 1-.45 1-1s-.45-1-1-1H4a1 1 0 0 0-1 1',
 );
-export const EmojiIcon = () => (
-  <Svg>
-    <circle cx="12" cy="12" r="8.5" />
-    <path d="M8.5 14c.8 1.2 1.9 1.8 3.5 1.8s2.7-.6 3.5-1.8M9 9.5h.01M15 9.5h.01" />
-  </Svg>
+export const AlignCenterIcon = glyph(
+  'M7 16a1 1 0 0 0 1 1h8c.55 0 1-.45 1-1s-.45-1-1-1H8a1 1 0 0 0-1 1m-3 5h16c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1m0-8h16c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1m3-5a1 1 0 0 0 1 1h8c.55 0 1-.45 1-1s-.45-1-1-1H8a1 1 0 0 0-1 1M3 4a1 1 0 0 0 1 1h16c.55 0 1-.45 1-1s-.45-1-1-1H4a1 1 0 0 0-1 1',
 );
-export const ImageIcon = () => (
-  <Svg>
-    <rect x="4" y="5" width="16" height="14" rx="2" />
-    <path d="m5 17 4.5-5 3.5 4 2.5-2.5L19 17M9 9h.01" />
-  </Svg>
+export const AlignEndIcon = glyph(
+  'M4 21h16c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1m6-4h10c.55 0 1-.45 1-1s-.45-1-1-1H10c-.55 0-1 .45-1 1s.45 1 1 1m-6-4h16c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1m6-4h10c.55 0 1-.45 1-1s-.45-1-1-1H10c-.55 0-1 .45-1 1s.45 1 1 1M3 4a1 1 0 0 0 1 1h16c.55 0 1-.45 1-1s-.45-1-1-1H4a1 1 0 0 0-1 1',
 );
-export const LinkIcon = () => (
-  <Svg>
-    <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
-  </Svg>
+export const AlignJustifyIcon = glyph(
+  'M4 21h16c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1m0-4h16c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1m0-4h16c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1m0-4h16c.55 0 1-.45 1-1s-.45-1-1-1H4c-.55 0-1 .45-1 1s.45 1 1 1M3 4a1 1 0 0 0 1 1h16c.55 0 1-.45 1-1s-.45-1-1-1H4a1 1 0 0 0-1 1',
 );
-export const UndoIcon = () => (
-  <Svg>
-    <path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" />
-  </Svg>
+export const EmojiIcon = glyph(
+  'M11.99 2A10 10 0 1 0 12 21.99 10 10 0 0 0 11.99 2M12 20a8 8 0 1 1 0-16 8 8 0 0 1 0 16m3.5-9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m-7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m3.5 6.5a5.5 5.5 0 0 0 5.11-3.5H6.89A5.5 5.5 0 0 0 12 17.5',
 );
-export const RedoIcon = () => (
-  <Svg>
-    <path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" />
-  </Svg>
+export const ImageIcon = glyph('M19 5v14H5V5zm0-2H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-4.86 8.86-3 3.87L9 13.14 6 17h12z');
+export const LinkIcon = glyph(
+  'M17 7h-3c-.55 0-1 .45-1 1s.45 1 1 1h3c1.65 0 3 1.35 3 3s-1.35 3-3 3h-3a1 1 0 0 0-1 1 1 1 0 0 0 1 1h3a5 5 0 0 0 0-10m-9 5a1 1 0 0 0 1 1h6c.55 0 1-.45 1-1s-.45-1-1-1H9a1 1 0 0 0-1 1m2 3H7c-1.65 0-3-1.35-3-3s1.35-3 3-3h3c.55 0 1-.45 1-1s-.45-1-1-1H7a5 5 0 0 0 0 10h3a1 1 0 0 0 1-1 1 1 0 0 0-1-1',
 );
-export const TableIcon = () => (
-  <Svg>
-    <rect x="4" y="5" width="16" height="14" rx="2" />
-    <path d="M4 10h16M4 14.5h16M10 5v14" />
-  </Svg>
+export const UndoIcon = glyph(
+  'M12.5 8c-2.65 0-5.05.99-6.9 2.6L3.71 8.71a1 1 0 0 0-1.71.7V15a1 1 0 0 0 1 1h5.59a1 1 0 0 0 .71-1.71l-1.91-1.91A7.95 7.95 0 0 1 19.7 15c.27.56.91.84 1.5.64a1.25 1.25 0 0 0 .75-1.72A10.5 10.5 0 0 0 12.5 8',
 );
-export const CodeBlockIcon = () => (
-  <Svg>
-    <path d="m9 8-4 4 4 4M15 8l4 4-4 4" />
-  </Svg>
+export const RedoIcon = glyph(
+  'M18.4 10.6a10.46 10.46 0 0 0-16.34 3.33c-.32.67.04 1.47.75 1.71.59.2 1.23-.08 1.5-.64a7.97 7.97 0 0 1 12.31-2.62l-1.91 1.91a1 1 0 0 0 .7 1.71H21a1 1 0 0 0 1-1V9.41a1 1 0 0 0-1.71-.71z',
 );
-export const SourceIcon = () => (
-  <Svg>
-    <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
-  </Svg>
+export const TableIcon = glyph(
+  'M120-200v-560q0-33 24-56t56-24h560q33 0 57 24t23 56v560q0 33-23 57t-57 23H200q-33 0-56-23t-24-57m80-400h560v-160H200zm213 200h134v-120H413zm0 200h134v-120H413zM200-400h133v-120H200zm427 0h133v-120H627zM200-200h133v-120H200zm427 0h133v-120H627z',
+  true,
 );
-
-// Table tools: a 3x3 grid with the touched row/column drawn heavier and a +/- sign.
-const Grid = () => (
-  <>
-    <rect x="3" y="3" width="18" height="18" rx="2" strokeWidth="1.5" />
-    <path d="M3 9h18M3 15h18M9 3v18M15 3v18" strokeWidth="1" />
-  </>
+export const CodeBlockIcon = glyph(
+  'm353-480 59-59q12-12 12-28t-12-28-28-12-29 12l-87 87q-6 6-8 13t-3 15 3 15 8 13l87 87q12 12 29 12t28-12 12-28-12-28zm254 0-59 59q-12 12-12 28t12 28 29 12 28-12l87-87q6-6 9-13t2-15-2-15-9-13l-87-87q-6-6-13-9t-15-3-15 3-14 9q-12 12-12 28t12 28zM200-120q-33 0-56-23t-24-57v-560q0-33 24-56t56-24h560q33 0 57 24t23 56v560q0 33-23 57t-57 23zm0-80h560v-560H200zm0-560v560z',
+  true,
 );
-const Sign = ({ plus }: { plus: boolean }) => (
-  <g transform="translate(14 14)">
-    <circle cx="4" cy="4" r="4.5" fill="var(--editor-sign-bg, #fff)" stroke="none" />
-    <path d={plus ? 'M1.5 4h5M4 1.5v5' : 'M1.5 4h5'} strokeWidth="1.75" />
-  </g>
+export const SourceIcon = glyph(
+  'M8.7 15.9 4.8 12l3.9-3.9a1 1 0 0 0 0-1.4 1 1 0 0 0-1.4 0l-4.59 4.59a1 1 0 0 0 0 1.41l4.59 4.6a1 1 0 0 0 1.4 0 1 1 0 0 0 0-1.4m6.6 0 3.9-3.9-3.9-3.9a1 1 0 0 1 0-1.4 1 1 0 0 1 1.4 0l4.59 4.59a1 1 0 0 1 0 1.41l-4.59 4.6a1 1 0 0 1-1.4 0 1 1 0 0 1 0-1.4',
 );
-export const RowBeforeIcon = () => (
-  <Svg>
-    <Grid />
-    <path d="M3 9h18" strokeWidth="3" />
-    <Sign plus />
-  </Svg>
+export const EmbedIcon = glyph(
+  'm411-320 223-143q9-6 9-17t-9-17L411-640q-10-7-20-1t-11 18v286q0 12 11 18t20-1M160-160q-33 0-56-23t-24-57v-480q0-33 24-56t56-24h640q33 0 57 24t23 56v480q0 33-23 57t-57 23zm0-80h640v-480H160zm0 0v-480z',
+  true,
 );
-export const RowAfterIcon = () => (
-  <Svg>
-    <Grid />
-    <path d="M3 15h18" strokeWidth="3" />
-    <Sign plus />
-  </Svg>
+export const FullscreenIcon = glyph(
+  'M6 14a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3c.55 0 1-.45 1-1s-.45-1-1-1H7v-2a1 1 0 0 0-1-1m0-4a1 1 0 0 0 1-1V7h2c.55 0 1-.45 1-1s-.45-1-1-1H6a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1m11 7h-2c-.55 0-1 .45-1 1s.45 1 1 1h3a1 1 0 0 0 1-1v-3c0-.55-.45-1-1-1s-1 .45-1 1zM14 6a1 1 0 0 0 1 1h2v2c0 .55.45 1 1 1s1-.45 1-1V6a1 1 0 0 0-1-1h-3a1 1 0 0 0-1 1',
 );
-export const RowDeleteIcon = () => (
-  <Svg>
-    <Grid />
-    <path d="M3 12h18" strokeWidth="0" />
-    <Sign plus={false} />
-  </Svg>
+export const RowBeforeIcon = glyph(
+  'M200-400v240h560v-240zm0 320q-33 0-56-23t-24-57v-560q0-33 24-56t56-24h40q17 0 29 12t11 28-11 29-29 11h-40v240h560v-240h-40q-17 0-28-11t-12-29 12-28 28-12h40q33 0 57 24t23 56v560q0 33-23 57t-57 23zm240-640h-40q-17 0-28-11t-12-29 12-28 28-12h40v-40q0-17 12-28t28-12 29 12 11 28v40h40q17 0 29 12t11 28-11 29-29 11h-40v40q0 17-11 29t-29 11-28-11-12-29zm40 320v-80zm0 0',
+  true,
 );
-export const ColumnBeforeIcon = () => (
-  <Svg>
-    <Grid />
-    <path d="M9 3v18" strokeWidth="3" />
-    <Sign plus />
-  </Svg>
+export const RowAfterIcon = glyph(
+  'M760-560v-240H200v240zM200-160q-33 0-56-23t-24-57v-560q0-33 24-56t56-24h560q33 0 57 24t23 56v560q0 33-23 57t-57 23h-40q-17 0-28-11t-12-29 12-28 28-12h40v-240H200v240h40q17 0 29 12t11 28-11 29-29 11zm280 80q-17 0-28-11t-12-29v-40h-40q-17 0-28-11t-12-29 12-28 28-12h40v-40q0-17 12-28t28-12 29 12 11 28v40h40q17 0 29 12t11 28-11 29-29 11h-40v40q0 17-11 29t-29 11m0-480v80zm0 0',
+  true,
 );
-export const ColumnAfterIcon = () => (
-  <Svg>
-    <Grid />
-    <path d="M15 3v18" strokeWidth="3" />
-    <Sign plus />
-  </Svg>
+export const ColumnBeforeIcon = glyph(
+  'M560-200h240v-560H560zm-320 80q-33 0-56-23t-24-57v-40q0-17 12-28t28-12 29 12 11 28v40h240v-560H240v40q0 17-11 29t-29 11-28-11-12-29v-40q0-33 24-56t56-24h560q33 0 57 24t23 56v560q0 33-23 57t-57 23zm-40-240q-17 0-28-11t-12-29v-40h-40q-17 0-28-11t-12-29 12-28 28-12h40v-40q0-17 12-28t28-12 29 12 11 28v40h40q17 0 29 12t11 28-11 29-29 11h-40v40q0 17-11 29t-29 11m360-120h-80zm0 0',
+  true,
 );
-export const ColumnDeleteIcon = () => (
-  <Svg>
-    <Grid />
-    <Sign plus={false} />
-  </Svg>
+export const ColumnAfterIcon = glyph(
+  'M400-760H160v560h240zM160-120q-33 0-56-23t-24-57v-560q0-33 24-56t56-24h560q33 0 57 24t23 56v40q0 17-11 29t-29 11-28-11-12-29v-40H480v560h240v-40q0-17 12-28t28-12 29 12 11 28v40q0 33-23 57t-57 23zm600-240q-17 0-28-11t-12-29v-40h-40q-17 0-28-11t-12-29 12-28 28-12h40v-40q0-17 12-28t28-12 29 12 11 28v40h40q17 0 29 12t11 28-11 29-29 11h-40v40q0 17-11 29t-29 11M400-480h80zm0 0',
+  true,
 );
-export const TableDeleteIcon = () => (
-  <Svg>
-    <path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />
-  </Svg>
+export const CellColorIcon = glyph(
+  'M8.94 16.56a1.5 1.5 0 0 0 2.12 0l5.5-5.5a1.5 1.5 0 0 0 0-2.12L8.32.7a1 1 0 1 0-1.41 1.41l1.68 1.68-5.15 5.15a1.5 1.5 0 0 0 0 2.12zM10 5.21 14.79 10H5.21zM19 17a2 2 0 0 0 2-2c0-1.33-2-3.5-2-3.5s-2 2.17-2 3.5c0 1.1.9 2 2 2m1 3H4c-1.1 0-2 .9-2 2s.9 2 2 2h16c1.1 0 2-.9 2-2s-.9-2-2-2',
 );
-
-export const HighlightIcon = () => (
-  <Svg>
-    <path d="m9 11 6 6M4 20l4-1 9-9-3-3-9 9-1 4Zm10-13 2-2 3 3-2 2" />
-    <path d="M3 22h18" strokeWidth="3" />
-  </Svg>
+export const TableDeleteIcon = glyph(
+  'M280-120q-33 0-56-23t-24-57v-520q-17 0-28-11t-12-29 12-28 28-12h160q0-17 12-28t28-12h160q17 0 29 12t11 28h160q17 0 29 12t11 28-11 29-29 11v520q0 33-23 57t-57 23zm400-600H280v520h400zM400-280q17 0 29-11t11-29v-280q0-17-11-28t-29-12-28 12-12 28v280q0 17 12 29t28 11m160 0q17 0 29-11t11-29v-280q0-17-11-28t-29-12-28 12-12 28v280q0 17 12 29t28 11M280-720v520z',
+  true,
 );
-export const IndentIcon = () => (
-  <Svg>
-    <path d="M4 5h16M12 10h8M12 14h8M4 19h16M4 9l3 3-3 3Z" />
-  </Svg>
-);
-export const OutdentIcon = () => (
-  <Svg>
-    <path d="M4 5h16M12 10h8M12 14h8M4 19h16M7 9l-3 3 3 3Z" />
-  </Svg>
-);
-export const SubscriptIcon = () => (
-  <Svg>
-    <path d="m4 5 8 10M12 5 4 15M17 20h4l-4-3a1.7 1.7 0 0 1 3-1.5" strokeWidth="1.75" />
-  </Svg>
-);
-export const SuperscriptIcon = () => (
-  <Svg>
-    <path d="m4 9 8 10M12 9 4 19M17 8h4l-4-3a1.7 1.7 0 0 1 3-1.5" strokeWidth="1.75" />
-  </Svg>
-);
-export const EmbedIcon = () => (
-  <Svg>
-    <rect x="3" y="5" width="18" height="14" rx="2" />
-    <path d="m10 9 5 3-5 3Z" />
-  </Svg>
-);
-export const FullscreenIcon = () => (
-  <Svg>
-    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-  </Svg>
-);
-export const CellColorIcon = () => (
-  <Svg>
-    <rect x="3" y="3" width="18" height="18" rx="2" strokeWidth="1.5" />
-    <path d="M3 9h18M9 3v18" strokeWidth="1" />
-    <rect x="9.75" y="9.75" width="11" height="11" fill="currentColor" stroke="none" opacity="0.35" />
-  </Svg>
-);
+export const RowDeleteIcon = stroked('M5 4h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1M4 9h16m-10 8.5 4 4m0-4-4 4');
+export const ColumnDeleteIcon = stroked('M5 4h8a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m4 0v16m8.5-10 4 4m0-4-4 4');
