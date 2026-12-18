@@ -29,3 +29,4 @@ changes.
 | [0002](./0002-compatibility-boundary.md)                  | react-spar is the compatibility boundary    | Accepted |
 | [0003](./0003-no-main-branch-docs-deploy-from-release.md) | Remove `main`; deploy docs from the release | Accepted |
 | [0004](./0004-merge-queue-and-bypass.md)                  | Merge queue and admin bypass                | Accepted |
+| [0005](./0005-heavy-components-ship-from-sub-paths.md)    | Heavy components ship from sub-paths        | Accepted |

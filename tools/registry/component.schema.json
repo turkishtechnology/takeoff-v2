@@ -21,6 +21,11 @@
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$"
     },
+    "entry": {
+      "description": "Heavy components whose engine is an optional peer dependency ship from their own sub-path (`@takeoff-ui/react-spar/<entry>`) instead of the root entry. Requires src/entries/<entry>.ts. See docs/adr/0005.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
     "skillHint": {
       "description": "Optional parenthetical after `takeoff-<name>` in the takeoff-ui component map. Lower-case fragment, no trailing period.",
       "type": "string",

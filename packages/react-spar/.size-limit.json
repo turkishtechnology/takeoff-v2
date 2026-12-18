@@ -21,9 +21,22 @@
     "limit": "62 kB"
   },
   {
+    "name": "react-spar ESM (Editor sub-path) (own code, peers excluded)",
+    "path": "dist/editor.mjs",
+    "import": "*",
+    "gzip": true,
+    "limit": "12 kB"
+  },
+  {
     "name": "react-spar CJS (whole entry)",
     "path": "dist/index.cjs",
     "gzip": true,
     "limit": "280 kB"
+  },
+  {
+    "name": "react-spar CJS (Editor sub-path) (own code, peers excluded)",
+    "path": "dist/editor.cjs",
+    "gzip": true,
+    "limit": "80 kB"
   }
 ]

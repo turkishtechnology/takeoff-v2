@@ -26,6 +26,7 @@ export const componentDocs: string[] = [
   'components/divider',
   'components/drawer',
   'components/dropdown',
+  'components/editor',
   'components/empty-state',
   'components/field',
   'components/flight-loader',

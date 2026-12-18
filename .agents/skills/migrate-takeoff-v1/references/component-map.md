@@ -17,6 +17,7 @@ writing code.
 | `TkColorPicker` | `ColorPicker` | `presets` → `swatches`, `showAlphaSlider` → `alpha`, `rgba` format → `rgb`; `tk-change` → `onValueChangeEnd`. No header/footer slots. |
 | `TkDivider`     | `Divider`     | Check orientation and label slots.                                                                                                    |
 | `TkInput`       | `Input`       | Use the v2 value callback directly.                                                                                                   |
+| `TkEditor`      | `Editor`      | Use `value` (HTML) and `onChange(html)`; toolbar and source mode are built in.                                                        |
 | `TkTextarea`    | `Input`       | Render `Input.Field as="textarea"`; pass `rows` and native textarea attributes.                                                       |
 | `TkRating`      | `Rating`      | `maxRating` → `max`; `tk-change` → `onValueChange`.                                                                                   |
 | `TkSlider`      | `Slider`      | Check single vs range value shape.                                                                                                    |
@@ -70,8 +71,8 @@ migration.
 
 ## v1-only gaps
 
-`TkChart`, `TkEditor`, `TkGanttChart`, `TkOrgChart` have no shipped v2 target.
-See [references/gaps.md](gaps.md) before changing them.
+`TkChart`, `TkGanttChart`, `TkOrgChart` have no shipped v2 target. See
+[references/gaps.md](gaps.md) before changing them.
 
 ## v2 opportunities
 

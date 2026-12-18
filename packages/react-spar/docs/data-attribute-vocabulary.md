@@ -182,6 +182,7 @@ component's decisions.
 - [CurrencyInput](../../../docs/contracts/currency-input.md)
 - [Description](../../../docs/contracts/description.md)
 - [Divider](../../../docs/contracts/divider.md)
+- [Editor](../../../docs/contracts/editor.md)
 - [EmptyState](../../../docs/contracts/empty-state.md)
 - [FlightLoader](../../../docs/contracts/flight-loader.md)
 - [GlobeSpinner](../../../docs/contracts/globe-spinner.md)

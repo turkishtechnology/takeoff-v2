@@ -15,7 +15,8 @@ const srcDir = resolve('src');
 const rename = { index: '_barrel' };
 
 const shared: Options = {
-  external: ['react', 'react-dom', '@turkish-technology/spar', '@takeoff-design/tokens', '@tanstack/react-table', '@takeoff-icons/react'],
+  // `@tiptap/*` is the Editor sub-path's optional peer dependency: never bundled.
+  external: ['react', 'react-dom', '@turkish-technology/spar', '@takeoff-design/tokens', '@tanstack/react-table', '@takeoff-icons/react', /^@tiptap\//],
   esbuildOptions(options) {
     options.jsx = 'automatic';
   },
@@ -35,29 +36,44 @@ export default defineConfig([
     dts: { entry: { index: 'src/index.ts' } },
     splitting: false,
     treeshake: false,
-    clean: ['**/*.mjs', '**/*.d.ts'],
+    // dist is emptied by the `build` script: the declaration runs below write into it in parallel.
+    clean: false,
     esbuildPlugins: [preserveModules({ srcDir, ext: '.mjs', rename })],
     async onSuccess() {
       verifyOutput(resolve('dist'), '.mjs', { directive: 'use client' });
       writeClientEntry(resolve('dist/index.mjs'), resolve('dist/_barrel.mjs'));
+      // Sub-path entries (see src/entries): same single client boundary as index.mjs.
+      writeClientEntry(resolve('dist/editor.mjs'), resolve('dist/entries/editor.mjs'));
     },
   },
   // CJS: unchanged single bundle (require() consumers can't tree-shake anyway).
   {
     ...shared,
-    entry: ['src/index.ts'],
+    entry: { index: 'src/index.ts', editor: 'src/entries/editor.ts' },
     format: ['cjs'],
     outExtension: () => ({ js: '.cjs' }),
-    dts: true,
+    dts: false,
     splitting: true,
     treeshake: true,
-    clean: ['**/*.cjs', '**/*.d.cts'],
+    clean: false,
     async onSuccess() {
-      const file = 'dist/index.cjs';
-      const content = await readFile(file, 'utf-8');
-      if (!content.startsWith('"use client"')) {
-        await writeFile(file, USE_CLIENT + content);
+      for (const file of ['dist/index.cjs', 'dist/editor.cjs']) {
+        const content = await readFile(file, 'utf-8');
+        if (!content.startsWith('"use client"')) {
+          await writeFile(file, USE_CLIENT + content);
+        }
       }
     },
   },
+  // Declarations are built per entry, not together: a shared multi-entry run hoists common types
+  // into a hashed chunk (`theme-*.d.ts`) that dist/index.d.ts would import from. Built apart, the
+  // root declarations keep their old, self-contained shape; the sub-path carries its own copy of the
+  // few shared types it refers to (they are structural, so the two stay compatible).
+  ...(['index', 'editor'] as const).flatMap(name => {
+    const entry = { [name]: name === 'index' ? 'src/index.ts' : 'src/entries/editor.ts' };
+    return [
+      ...(name === 'editor' ? [{ ...shared, entry, format: ['esm' as const], dts: { only: true }, clean: false }] : []),
+      { ...shared, entry, format: ['cjs' as const], outExtension: () => ({ js: '.cjs' }), dts: { only: true }, clean: false },
+    ];
+  }),
 ]);

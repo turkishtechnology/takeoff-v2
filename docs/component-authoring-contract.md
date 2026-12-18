@@ -140,6 +140,16 @@ Rules:
   component stays in its current case.
 - Wrapper-owned behavior still uses Spar building blocks where they exist (Field
   context, `Popover`, `InputField`, hidden form inputs).
+- **Heavy third-party engines ship from a sub-path.** A new component whose
+  engine adds more than about 50 kB gzip, or more than about 10 packages to the
+  lockfile, or is a specialised engine most apps never render (rich text,
+  charts, maps), is exported from `@takeoff-ui/react-spar/<entry>`, not from the
+  root entry. The engine is an optional peer dependency (never bundled), the
+  manifest sets `"entry"`, and `src/entries/<entry>.ts` re-exports the
+  component. Calendar, Table, PhoneInput and CurrencyInput are exempt and stay
+  on the root entry. See
+  [ADR 0005](./adr/0005-heavy-components-ship-from-sub-paths.md). Editor is the
+  first.
 
 ### react-spar owns visual wrapping
 
@@ -328,6 +338,7 @@ section. Start a new one from an existing file (e.g.
 - [CurrencyInput](contracts/currency-input.md)
 - [Description](contracts/description.md)
 - [Divider](contracts/divider.md)
+- [Editor](contracts/editor.md)
 - [EmptyState](contracts/empty-state.md)
 - [FlightLoader](contracts/flight-loader.md)
 - [GlobeSpinner](contracts/globe-spinner.md)
