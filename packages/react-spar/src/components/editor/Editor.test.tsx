@@ -446,8 +446,8 @@ describe('Editor', () => {
       document.getSelection()?.setBaseAndExtent(p, 0, p, 0);
     });
     await user.click(await screen.findByRole('button', { name: 'Cell color' }));
-    await user.click(screen.getByRole('button', { name: 'Green' }));
-    await waitFor(() => expect(onValueChange.mock.lastCall?.[0]).toMatch(/background-color: ?(#30A46C|rgb\(48, ?164, ?108\))/i));
+    await user.click(screen.getByRole('button', { name: 'Light green' }));
+    await waitFor(() => expect(onValueChange.mock.lastCall?.[0]).toMatch(/background-color: ?(#D1FAE5|rgb\(209, ?250, ?229\))/i));
   });
 
   it('drops iframes and offers no embed button unless embedHosts is set', async () => {
@@ -497,5 +497,133 @@ describe('Editor', () => {
     await user.keyboard('{Escape}');
     expect(root.hasAttribute('data-fullscreen')).toBe(false);
     expect(document.body.style.overflow).not.toBe('hidden');
+  });
+
+  it('does not let the fallback text of a refused iframe turn into content', async () => {
+    const { container } = render(<Editor defaultValue="<p>a</p><iframe src='https://evil.example/x'>fallback text</iframe><p>b</p>" embedHosts={['youtube.com']} />);
+    await screen.findByRole('textbox');
+    expect(content(container).textContent).toBe('ab');
+  });
+
+  it('ignores unusable embedHosts entries with a development warning', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(<Editor embedHosts={['com', 'https://youtube.com', '*.youtube.com', 'co.uk']} defaultValue="<p>a</p>" />);
+    await screen.findByRole('textbox');
+    expect(warn).toHaveBeenCalledTimes(4);
+    expect(screen.queryByRole('button', { name: 'Embed video' })).toBeNull();
+    warn.mockRestore();
+  });
+
+  it('does not rebuild the editor when embedHosts is a new array with the same hosts', async () => {
+    const user = userEvent.setup();
+    const { container, rerender } = render(<Editor embedHosts={['youtube.com']} defaultValue="<p>a</p>" />);
+    await screen.findByRole('toolbar');
+    const box = content(container);
+    await user.click(screen.getByRole('button', { name: 'Embed video' }));
+    rerender(<Editor embedHosts={['youtube.com']} defaultValue="<p>a</p>" />);
+    expect(content(container)).toBe(box);
+    expect(screen.getByLabelText('Video or page address')).toBeTruthy();
+  });
+
+  it('only turns real video ids into player links, and keeps the start time', async () => {
+    const { toEmbedUrl } = await import('./embed');
+    expect(toEmbedUrl('https://www.youtube.com/watch?v=abc123&t=1m30s')).toBe('https://www.youtube.com/embed/abc123?start=90');
+    expect(toEmbedUrl('https://youtu.be/abc123?t=45')).toBe('https://www.youtube.com/embed/abc123?start=45');
+    expect(toEmbedUrl('https://www.youtube.com/watch?v=../../redirect?q=x')).toBe('https://www.youtube.com/watch?v=../../redirect?q=x');
+    expect(toEmbedUrl('https://vimeo.com/12345')).toBe('https://player.vimeo.com/video/12345');
+  });
+
+  it('clamps iframe size', async () => {
+    const { container } = render(<Editor embedHosts={['youtube.com']} defaultValue='<iframe src="https://www.youtube.com/embed/ok" width="9999" height="9999"></iframe>' />);
+    await screen.findByRole('textbox');
+    const frame = content(container).querySelector('iframe');
+    expect(frame?.getAttribute('width')).toBe('1920');
+    expect(frame?.getAttribute('height')).toBe('1080');
+  });
+
+  it('subscript and superscript exclude each other', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const { container } = render(<Editor defaultValue="<p>x</p>" onValueChange={onValueChange} />);
+    const box = await screen.findByRole('textbox');
+    await act(async () => {
+      box.focus();
+      document.getSelection()?.selectAllChildren(box);
+    });
+    await user.click(screen.getByRole('button', { name: 'Subscript' }));
+    await user.click(screen.getByRole('button', { name: 'Superscript' }));
+    await waitFor(() => expect(content(container).querySelector('sup')).not.toBeNull());
+    expect(content(container).querySelector('sub')).toBeNull();
+  });
+
+  it('disables Decrease indent at level 0', async () => {
+    render(<Editor defaultValue="<p>x</p>" />);
+    await screen.findByRole('textbox');
+    expect((screen.getByRole('button', { name: 'Decrease indent' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('offers light fills, not the text palette, for background and cell colour', async () => {
+    const user = userEvent.setup();
+    render(<Editor defaultValue="<p>x</p>" />);
+    await screen.findByRole('textbox');
+    await user.click(screen.getByRole('button', { name: 'Background color' }));
+    expect(screen.queryByRole('button', { name: 'Black' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Light blue' })).toBeTruthy();
+  });
+
+  it('keeps legacy indents (margin-left, em, in), on list items and blockquotes, up to level 20', async () => {
+    const { container } = render(
+      <Editor
+        defaultValue={
+          '<p style="margin-left: 80px">a</p><p style="padding-left: 2.5em">b</p><p style="margin-left: 1in">c</p><blockquote style="padding-left: 40px"><p>q</p></blockquote><ul><li style="margin-left: 40px">i</li></ul><p style="padding-left: 1000px">d</p>'
+        }
+      />,
+    );
+    await screen.findByRole('textbox');
+    const style = (selector: string) => content(container).querySelector(selector)?.getAttribute('style') ?? '';
+    const paragraphs = Array.from(content(container).querySelectorAll('p')).map(p => p.getAttribute('style'));
+    expect(paragraphs[0]).toContain('80px');
+    expect(paragraphs[1]).toContain('40px');
+    expect(paragraphs[2]).toContain('80px');
+    expect(style('blockquote')).toContain('40px');
+    expect(style('li')).toContain('40px');
+    expect(paragraphs[paragraphs.length - 1]).toContain('800px');
+  });
+
+  it('turns mark, bgcolor, width attributes, row background and table width into kept styles', async () => {
+    const { container } = render(
+      <Editor
+        defaultValue={
+          '<p><mark>m</mark></p><table width="600"><tbody><tr style="background-color: #ecf0f1"><td width="120">a</td><td bgcolor="#dbeafe">b</td></tr></tbody></table>'
+        }
+      />,
+    );
+    await screen.findByRole('textbox');
+    expect(content(container).querySelector('span[style*="background-color"]')?.textContent).toBe('m');
+    // The editing view draws its own table width; the stored HTML (shown in source mode) is the truth.
+    await userEvent.setup().click(screen.getByRole('button', { name: 'HTML source' }));
+    const html = (screen.getByLabelText('HTML source code') as HTMLTextAreaElement).value;
+    expect(html).toContain('<table style="width: 600px;">');
+    expect(html).toMatch(/<td style="[^"]*width: 120px/);
+    expect(html).toMatch(/<td style="[^"]*background-color: ?(#ecf0f1|rgb\(236, ?240, ?241\))/i);
+    expect(html).toMatch(/background-color: ?(#dbeafe|rgb\(219, ?234, ?254\))/i);
+  });
+
+  it('the fallback full screen is a modal dialog that traps Tab', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Editor showFullscreen defaultValue="<p>a</p>" />);
+    await screen.findByRole('toolbar');
+    await user.click(screen.getByRole('button', { name: 'Full screen' }));
+    const dialog = screen.getByRole('dialog', { name: 'Full screen' });
+    expect(dialog).toBe(container.querySelector('.tk-editor'));
+    expect(dialog.getAttribute('aria-modal')).toBe('true');
+    const focusable = Array.from(
+      dialog.querySelectorAll<HTMLElement>('button:not(:disabled), select:not(:disabled), input:not(:disabled), textarea:not(:disabled), [contenteditable="true"]'),
+    ).filter(el => el.tabIndex >= 0);
+    focusable[focusable.length - 1]?.focus();
+    await user.tab();
+    expect(document.activeElement).toBe(focusable[0]);
+    await user.tab({ shift: true });
+    expect(document.activeElement).toBe(focusable[focusable.length - 1]);
   });
 });

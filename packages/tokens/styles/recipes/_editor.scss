@@ -56,10 +56,13 @@
   }
 
   // Full screen: covers the viewport; the editing area takes the remaining height.
-  &[data-fullscreen] {
+  // Native full screen (`:fullscreen`) sits in the top layer; the fixed fallback (`[data-fullscreen]`) is
+  // for browsers without the Fullscreen API and stays above Dialog (1500/1501).
+  &[data-fullscreen],
+  &:fullscreen {
     position: fixed;
     inset: 0;
-    z-index: var(--z-index-modal, 1000);
+    z-index: 1502;
     inline-size: auto;
     border: 0;
     border-radius: 0;

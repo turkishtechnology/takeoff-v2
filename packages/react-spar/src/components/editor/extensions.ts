@@ -52,28 +52,40 @@ const createMaxLength = (limit: LengthLimit) =>
     },
   });
 
-/** Paragraph indent step in px (TinyMCE's default), and the most levels offered. */
+/** Paragraph indent step in px (TinyMCE's default), and the most levels offered (800px). */
 export const INDENT_STEP = 40;
-export const MAX_INDENT = 8;
+export const MAX_INDENT = 20;
+
+/** `40px`, `2.5em`, `30pt`, `0.5in` to px (1em = 16px, the browser default). */
+const toPx = (value: string): number => {
+  const n = parseFloat(value);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  if (/em$/i.test(value)) return n * 16;
+  if (/pt$/i.test(value)) return (n * 96) / 72;
+  if (/in$/i.test(value)) return n * 96;
+  if (/cm$/i.test(value)) return (n * 96) / 2.54;
+  return n;
+};
 
 /**
- * Paragraph / heading indent as a level. Incoming `padding-left` / `padding-inline-start` (TinyMCE
- * writes px steps of 40) becomes a level; it is written back as `padding-inline-start`, which
- * follows the writing direction.
+ * Block indent as a level, on paragraphs, headings, list items and blockquotes. Incoming
+ * `padding-left`, `margin-left` (Word and Outlook write that) and their logical forms, in px, em, pt
+ * or in, become a level of 40px; it is written back as `padding-inline-start`, which follows the
+ * writing direction. Higher levels than MAX_INDENT are cut to it.
  */
 const Indent = Extension.create({
   name: 'indent',
   addGlobalAttributes() {
     return [
       {
-        types: ['paragraph', 'heading'],
+        types: ['paragraph', 'heading', 'listItem', 'blockquote'],
         attributes: {
           indent: {
             default: 0,
             parseHTML: (element: HTMLElement) => {
-              const raw = element.style.paddingInlineStart || element.style.paddingLeft || element.style.paddingRight;
-              const px = parseFloat(raw);
-              return Number.isFinite(px) && px > 0 ? Math.min(MAX_INDENT, Math.max(1, Math.round(px / INDENT_STEP))) : 0;
+              const s = element.style;
+              const px = toPx(s.paddingInlineStart || s.paddingLeft || s.marginInlineStart || s.marginLeft || s.paddingRight || s.marginRight);
+              return px > 0 ? Math.min(MAX_INDENT, Math.max(1, Math.round(px / INDENT_STEP))) : 0;
             },
             renderHTML: (attributes: Record<string, unknown>) =>
               Number(attributes.indent) > 0 ? { style: `padding-inline-start: ${Number(attributes.indent) * INDENT_STEP}px` } : {},
@@ -90,7 +102,7 @@ const CellStyle = Extension.create({
   addGlobalAttributes() {
     return [
       {
-        types: ['tableCell', 'tableHeader'],
+        types: ['tableCell', 'tableHeader', 'table'],
         attributes: {
           backgroundColor: {
             default: null,

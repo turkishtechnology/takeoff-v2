@@ -151,6 +151,11 @@ export interface EditorProps extends Omit<TakeoffHTMLProps<'div'>, 'defaultValue
   defaultFontSize?: number;
   /** Text colours (any CSS colour) offered by the colour button. */
   colors?: string[];
+  /**
+   * Fills offered for background colour and table cells. Separate from `colors` because text colours
+   * are dark and would hide dark text.
+   */
+  backgroundColors?: string[];
   /** Emoji offered by the emoji button. */
   emojis?: string[];
   /** Overrides for the built-in English strings. */

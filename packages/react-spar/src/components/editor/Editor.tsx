@@ -1,6 +1,6 @@
 import { useOptionalFieldContext } from '@turkish-technology/spar';
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject, type ReactNode } from 'react';
 
 import { composeRootAttrs, useSlots } from '../../core';
 import { useComponentTheme } from '../../provider';
@@ -8,9 +8,19 @@ import { useProviderDirection } from '../../provider-context';
 import { Button } from '../button';
 
 import { EditorBase } from './base';
-import { DEFAULT_COLORS, DEFAULT_EMOJIS, DEFAULT_FONT_FAMILIES, DEFAULT_FONT_SIZE, DEFAULT_FONT_SIZES, DEFAULT_HEADER_TYPE, DEFAULT_LABELS, DEFAULT_PLACEHOLDER } from './defaults';
+import {
+  DEFAULT_BACKGROUND_COLORS,
+  DEFAULT_COLORS,
+  DEFAULT_EMOJIS,
+  DEFAULT_FONT_FAMILIES,
+  DEFAULT_FONT_SIZE,
+  DEFAULT_FONT_SIZES,
+  DEFAULT_HEADER_TYPE,
+  DEFAULT_LABELS,
+  DEFAULT_PLACEHOLDER,
+} from './defaults';
 import { createExtensions, MAX_INDENT, type LengthLimit } from './extensions';
-import { isEmbedAllowed, toEmbedUrl } from './embed';
+import { isEmbedAllowed, normalizeEmbedHosts, toEmbedUrl } from './embed';
 import { prepareHtml } from './sanitize';
 import {
   AlignCenterIcon,
@@ -116,11 +126,12 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     fontSizes = DEFAULT_FONT_SIZES,
     defaultFontSize = DEFAULT_FONT_SIZE,
     colors = DEFAULT_COLORS,
+    backgroundColors = DEFAULT_BACKGROUND_COLORS,
     emojis = DEFAULT_EMOJIS,
     labels,
     name,
     isImageSourceAllowed,
-    embedHosts = NO_HOSTS,
+    embedHosts: embedHostsProp = NO_HOSTS,
     showFullscreen,
     classNames: _classNames,
     slotProps: _slotProps,
@@ -146,7 +157,10 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
   const colorNames = { ...DEFAULT_LABELS.colorNames, ...labels?.colorNames };
   const allowImage = useRef(isImageSourceAllowed);
   allowImage.current = isImageSourceAllowed;
-  const clean = (html: string) => prepareHtml(html, allowImage.current);
+  // Compared by content: an inline `embedHosts={[...]}` must not rebuild the editor on every render.
+  const hostsKey = embedHostsProp.join('\n');
+  const embedHosts = useMemo(() => normalizeEmbedHosts(embedHostsProp), [hostsKey]);
+  const clean = (html: string) => prepareHtml(html, { allowImage: allowImage.current, embedHosts });
   const effectiveDir = dir ?? providerDir;
   // `maxLength` lives in a mutable holder read by the limit plugin. The placeholder decoration is
   // cached by Tiptap, so a new `placeholder` rebuilds the editor from the current HTML instead.
@@ -167,7 +181,19 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
   const [url, setUrl] = useState('');
   const [alt, setAlt] = useState('');
   const [embedError, setEmbedError] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  // Full screen uses the browser's Fullscreen API (top layer: immune to transformed ancestors, only the
+  // editor stays reachable). Where it is missing (iPhone), a fixed-position dialog with a focus trap is used.
+  const [fullscreen, setFullscreen] = useState<'native' | 'fallback' | null>(null);
+  const isFullscreen = fullscreen !== null;
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const setRoot = useCallback(
+    (node: HTMLDivElement | null) => {
+      rootRef.current = node;
+      if (typeof ref === 'function') ref(node);
+      else if (ref) (ref as MutableRefObject<HTMLDivElement | null>).current = node;
+    },
+    [ref],
+  );
   const [htmlState, setHtmlState] = useState(currentHtml.current);
 
   const contentAttributes = {
@@ -182,7 +208,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     'dir': effectiveDir ?? 'auto',
   };
 
-  const pasteFilter = (html: string) => prepareHtml(html, allowImage.current);
+  const pasteFilter = (html: string) => prepareHtml(html, { allowImage: allowImage.current, embedHosts });
   const editor = useEditor({
     extensions,
     content: clean(currentHtml.current),
@@ -214,23 +240,57 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     quiet.current = false;
   }, [editor, readOnly, disabled]);
 
-  // Full screen covers the page, so the page behind it must not scroll.
+  const focusFullscreenButton = () => toolbarRef.current?.querySelector<HTMLElement>('[data-tool="fullscreen"]')?.focus();
+
+  const toggleFullscreen = () => {
+    const root = rootRef.current;
+    if (fullscreen === 'native') {
+      document.exitFullscreen().catch(() => {});
+      return;
+    }
+    if (fullscreen === 'fallback') {
+      setFullscreen(null);
+      return;
+    }
+    if (root && document.fullscreenEnabled && root.requestFullscreen) {
+      root.requestFullscreen().catch(() => setFullscreen('fallback'));
+    } else {
+      setFullscreen('fallback');
+    }
+  };
+
+  // Native full screen can also end from the browser (Escape), so follow the document.
   useEffect(() => {
-    if (!isFullscreen) return;
+    if (!showFullscreen) return;
+    const onChange = (event: Event) => {
+      if (event.target !== rootRef.current) return;
+      const on = document.fullscreenElement === rootRef.current;
+      setFullscreen(on ? 'native' : null);
+      if (!on) focusFullscreenButton();
+    };
+    document.addEventListener('fullscreenchange', onChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onChange);
+      if (document.fullscreenElement === rootRef.current) document.exitFullscreen().catch(() => {});
+    };
+  }, [showFullscreen]);
+
+  // The fixed-position fallback covers the page: lock its scroll and let Escape leave.
+  useEffect(() => {
+    if (fullscreen !== 'fallback') return;
     const { overflow } = document.body.style;
     document.body.style.overflow = 'hidden';
-    // Document level: the toolbar keeps the editor's focus, so Escape may arrive from anywhere.
     const onKey = (event: globalThis.KeyboardEvent) => {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
-      setIsFullscreen(false);
-      toolbarRef.current?.querySelector<HTMLElement>('[data-tool="fullscreen"]')?.focus();
+      setFullscreen(null);
+      focusFullscreenButton();
     };
     document.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = overflow;
       document.removeEventListener('keydown', onKey);
     };
-  }, [isFullscreen]);
+  }, [fullscreen]);
 
   // Read-only has no toolbar, so it cannot stay in source mode (the textarea would stay writable).
   useEffect(() => {
@@ -265,6 +325,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
             alignJustify: e.isActive({ textAlign: 'justify' }),
             link: e.isActive('link'),
             table: e.isActive('table'),
+            inList: e.isActive('listItem'),
             sub: e.isActive('subscript'),
             sup: e.isActive('superscript'),
             highlight: (e.getAttributes('textStyle').backgroundColor as string | undefined) ?? undefined,
@@ -475,11 +536,11 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
             segment('italic', text.italic, <ItalicIcon />, () => editor.chain().focus().toggleItalic().run(), state.italic),
             segment('underline', text.underline, <UnderlineIcon />, () => editor.chain().focus().toggleUnderline().run(), state.underline),
             segment('strike', text.strike, <StrikeIcon />, () => editor.chain().focus().toggleStrike().run(), state.strike),
-            segment('subscript', text.subscript, <SubscriptIcon />, () => editor.chain().focus().toggleSubscript().run(), state.sub),
-            segment('superscript', text.superscript, <SuperscriptIcon />, () => editor.chain().focus().toggleSuperscript().run(), state.sup),
+            segment('subscript', text.subscript, <SubscriptIcon />, () => editor.chain().focus().unsetSuperscript().toggleSubscript().run(), state.sub),
+            segment('superscript', text.superscript, <SuperscriptIcon />, () => editor.chain().focus().unsetSubscript().toggleSuperscript().run(), state.sup),
           ])}
           {group('indent', [
-            segment('outdent', text.outdent, <OutdentIcon />, () => changeIndent(-1), undefined, false, true),
+            segment('outdent', text.outdent, <OutdentIcon />, () => changeIndent(-1), undefined, !state.indent && !state.inList, true),
             segment('indent', text.indent, <IndentIcon />, () => changeIndent(1), undefined, false, true),
           ])}
           {group('lists', [
@@ -549,7 +610,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
                   <SourceIcon />
                 </button>,
               ])}
-          {showFullscreen ? group('fullscreen', [segment('fullscreen', text.fullscreen, <FullscreenIcon />, () => setIsFullscreen(on => !on), isFullscreen)]) : null}
+          {showFullscreen ? group('fullscreen', [segment('fullscreen', text.fullscreen, <FullscreenIcon />, toggleFullscreen, isFullscreen)]) : null}
         </div>
       </div>
     );
@@ -562,6 +623,24 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
     setPanel(null);
     if (opener) opener.focus();
     else editor?.commands.focus();
+  };
+
+  // Fallback full screen: keep Tab inside the editor.
+  const trapTab = (event: KeyboardEvent) => {
+    if (event.key !== 'Tab' || !rootRef.current) return;
+    const focusable = Array.from(
+      rootRef.current.querySelectorAll<HTMLElement>('button:not(:disabled), select:not(:disabled), input:not(:disabled), textarea:not(:disabled), [contenteditable="true"]'),
+    ).filter(element => element.tabIndex >= 0);
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (!first || !last) return;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   };
 
   const panelNode = (() => {
@@ -646,7 +725,7 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
           onKeyDown={closeOnEscape}
           {...slotAttrsOf('panel')}
         >
-          {colors.map(color => (
+          {(panel === 'color' ? colors : backgroundColors).map(color => (
             <button
               key={color}
               type="button"
@@ -687,7 +766,14 @@ const EditorImpl = (props: EditorProps & { htmlRef: MutableRefObject<string> }) 
   })();
 
   return (
-    <div {...nativeProps} {...rootAttrs} ref={ref} dir={effectiveDir} data-fullscreen={isFullscreen ? '' : undefined}>
+    <div
+      {...nativeProps}
+      {...rootAttrs}
+      ref={setRoot}
+      dir={effectiveDir}
+      data-fullscreen={isFullscreen ? '' : undefined}
+      {...(fullscreen === 'fallback' ? { 'role': 'dialog', 'aria-modal': true, 'aria-label': text.fullscreen, 'onKeyDown': trapTab } : {})}
+    >
       {toolbar}
       {panelNode}
       {name ? <input type="hidden" name={name} value={htmlState} disabled={disabled} /> : null}

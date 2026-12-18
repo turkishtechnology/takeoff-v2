@@ -95,22 +95,26 @@ describe('Editor (real browser)', () => {
     expect(document.querySelector('.tk-editor-counter')?.textContent).toBe('10/5');
   });
 
-  it('full screen locks page scroll and Escape leaves it', async () => {
+  it('native full screen fills the viewport even inside a transformed ancestor, and the button leaves it', async () => {
     await render(
       <TakeoffSparProvider>
-        <div style={{ width: 400, padding: 20 }}>
+        <div style={{ width: 400, padding: 20, transform: 'translate(40px, -72px)' }}>
           <Editor showFullscreen defaultValue="<p>hello</p>" />
         </div>
       </TakeoffSparProvider>,
     );
     const root = document.querySelector('.tk-editor') as HTMLElement;
     await page.getByRole('button', { name: 'Full screen' }).click();
-    await expect.poll(() => root.hasAttribute('data-fullscreen')).toBe(true);
-    expect(document.body.style.overflow).toBe('hidden');
-    // Focus is on the page (the toolbar keeps the editor's focus), yet Escape still leaves full screen.
-    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => document.fullscreenElement === root).toBe(true);
+    expect(root.hasAttribute('data-fullscreen')).toBe(true);
+    const rect = root.getBoundingClientRect();
+    expect(Math.round(rect.width)).toBe(window.innerWidth);
+    expect(Math.round(rect.height)).toBe(window.innerHeight);
+    expect(Math.round(rect.left)).toBe(0);
+    expect(Math.round(rect.top)).toBe(0);
+    await page.getByRole('button', { name: 'Full screen' }).click();
+    await expect.poll(() => document.fullscreenElement === null).toBe(true);
     await expect.poll(() => root.hasAttribute('data-fullscreen')).toBe(false);
-    expect(document.body.style.overflow).not.toBe('hidden');
   });
 
   it('renders an allowed embed as a sandboxed iframe and keeps indent and cell colour', async () => {

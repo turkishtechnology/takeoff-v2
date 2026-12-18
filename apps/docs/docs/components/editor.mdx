@@ -124,11 +124,15 @@ source view is never dropped: if it is longer than the limit the counter shows
 ## Rich content and content from other editors
 
 Besides the Figma toolbar the editor handles text and background colour,
-subscript and superscript, paragraph indent (steps of 40px, and nesting inside
-lists) and tables with cell colour and width. HTML written by other editors such
-as TinyMCE keeps its `color`, `background-color`, `padding-left` indents and
-table cell `width` and `background-color`. Everything the schema does not know
-(scripts, unknown tags, table borders) is dropped.
+subscript and superscript, block indent (steps of 40px, up to 800px, and nesting
+inside lists) and tables with cell colour and width. HTML written by other
+editors such as TinyMCE, Word or Outlook keeps its `color`, `background-color`
+and `<mark>` highlights, `padding-left` and `margin-left` indents (px, em, pt or
+in, also on list items and quotes), table width, and cell `width`, `bgcolor` and
+row background. Everything the schema does not know (scripts, unknown tags,
+table borders) is dropped. `backgroundColors` sets the fills offered for
+background and cell colour; they are separate from `colors` because text colours
+are dark.
 
 <LiveCode
   code={richDemo}
@@ -141,10 +145,19 @@ table cell `width` and `background-color`. Everything the schema does not know
 ## Embeds and full screen
 
 Both are off by default. `embedHosts` turns on the embed button and lists the
-hosts it may point at (subdomains match). Only `https` addresses on the list are
-embedded, in a sandboxed iframe, and iframes from other hosts are removed from
-incoming HTML. YouTube and Vimeo page links become player links.
-`showFullscreen` adds a full screen button; Escape leaves it.
+hosts it may point at (subdomains match). Entries are bare host names such as
+`youtube.com`; schemes, paths, wildcards, single labels (`com`) and shared
+suffixes (`co.uk`) are ignored with a development warning. Only `https`
+addresses on the list are embedded, in a sandboxed iframe, and iframes from
+other hosts are removed from incoming HTML. YouTube and Vimeo page links become
+player links (a `t=` start time is kept). `showFullscreen` adds a full screen
+button; it uses the browser's Fullscreen API, and falls back to a modal dialog
+with a focus trap where that is missing (Escape leaves).
+
+:::warning Only list hosts you trust The iframe sandbox has to allow scripts and
+same-origin for video players such as YouTube to work. Never list your own
+domain or a host that serves user content, and sanitise the stored HTML on the
+server as well. :::
 
 <LiveCode
   code={embedDemo}
@@ -248,6 +261,7 @@ Every string, including toolbar names, is overridable through `labels`:
 | <ApiBadge label="fontSizes" />            | <code>number[]</code>                                                                                                             | -       | Font sizes in px offered in the toolbar. `defaultFontSize` leaves the text unstyled.                                                                                                                                                                                                                                                                       |
 | <ApiBadge label="defaultFontSize" />      | <code>number</code>                                                                                                               | 14      | Size in px that is the editor's body size (unstyled).                                                                                                                                                                                                                                                                                                      |
 | <ApiBadge label="colors" />               | <code>string[]</code>                                                                                                             | -       | Text colours (any CSS colour) offered by the colour button.                                                                                                                                                                                                                                                                                                |
+| <ApiBadge label="backgroundColors" />     | <code>string[]</code>                                                                                                             | -       | Fills offered for background colour and table cells. Separate from `colors` because text colours are dark and would hide dark text.                                                                                                                                                                                                                        |
 | <ApiBadge label="emojis" />               | <code>string[]</code>                                                                                                             | -       | Emoji offered by the emoji button.                                                                                                                                                                                                                                                                                                                         |
 | <ApiBadge label="labels" />               | <code><a href="#editor-td-editorlabels">EditorLabels</a></code>                                                                   | -       | Overrides for the built-in English strings.                                                                                                                                                                                                                                                                                                                |
 | <ApiBadge label="classNames" />           | <code>Partial&lt;Record&lt;<a href="#editor-td-editorslot">EditorSlot</a>, string&gt;&gt;</code>                                  | -       | Per-slot extra classes.                                                                                                                                                                                                                                                                                                                                    |
