@@ -1,5 +1,5 @@
 import type { AnyExtension, Editor as TiptapEditor } from '@tiptap/react';
-import type { ReactNode, Ref } from 'react';
+import type { ReactNode, Ref, RefObject } from 'react';
 
 import type { ClassNamesMap, SlotPropsMap, TakeoffHTMLProps } from '../../core';
 
@@ -68,7 +68,7 @@ export interface EditorToolbarCustomItem {
 export type EditorToolbarItem = EditorToolbarTool | EditorToolbarCustomItem;
 
 /** Toolbar layout: a list of groups, each a list of built-in tool names or custom buttons. */
-export type EditorToolbar = EditorToolbarItem[][];
+export type EditorTools = EditorToolbarItem[][];
 
 /** Every user-facing string of the Editor (visible text and accessible names). */
 export interface EditorLabels {
@@ -143,9 +143,14 @@ export interface EditorLabels {
   colorNames?: Record<string, string>;
 }
 
-export interface EditorProps extends Omit<TakeoffHTMLProps<'div'>, 'defaultValue' | 'onChange' | 'children'> {
+export interface EditorProps extends Omit<TakeoffHTMLProps<'div'>, 'defaultValue' | 'onChange'> {
   /** Ref forwarded to the root div element. */
   ref?: Ref<HTMLDivElement>;
+  /**
+   * The parts: `Editor.Toolbar`, `Editor.Content`, `Editor.Counter`, in the order they should appear.
+   * Leave it out for the default editor: toolbar, content, and the counter when `maxLength` is set.
+   */
+  children?: ReactNode;
   /** Controlled HTML content. */
   value?: string;
   /** Initial HTML content for the uncontrolled editor. */
@@ -179,34 +184,15 @@ export interface EditorProps extends Omit<TakeoffHTMLProps<'div'>, 'defaultValue
    */
   isImageSourceAllowed?: (src: string) => boolean;
   /**
-   * Turns on the embed button (video / iframe) and lists the hosts it may point at, e.g.
+   * Allows embeds (video / iframe) and lists the hosts they may point at, e.g.
    * `['youtube.com', 'player.vimeo.com']` (subdomains match). Only `https` addresses on the list
    * are embedded, in a sandboxed iframe; iframes from other hosts are dropped from incoming HTML.
-   * YouTube and Vimeo page links are turned into player links. Off by default.
+   * YouTube and Vimeo page links are turned into player links. The toolbar's `embed` button only
+   * appears when this is set. Off by default.
    */
   embedHosts?: string[];
-  /** Shows the full screen button. Off by default. */
-  showFullscreen?: boolean;
   /** Maximum number of characters. Typing and pasting stop at the limit. */
   maxLength?: number;
-  /**
-   * Shows the character counter under the text. Defaults to on when `maxLength` is set.
-   */
-  showCounter?: boolean;
-  /**
-   * Colour of the toolbar surface.
-   * @defaultValue 'basic'
-   */
-  headerType?: EditorHeaderType;
-  /** Hides the HTML source button. */
-  hideSource?: boolean;
-  /**
-   * Which controls the toolbar shows, and in which order: a list of groups, each a list of built-in
-   * tool names or custom buttons. `false` renders no toolbar. Leave it out for the default toolbar.
-   * A tool that is left out only loses its button: its keyboard shortcut and pasted content still work.
-   * `embed` needs `embedHosts`. Font family and size always lead the toolbar.
-   */
-  toolbar?: EditorToolbar | false;
   /**
    * Extra Tiptap extensions, added after the built-in ones. They are read when the editor is created;
    * adding or removing one rebuilds the editor, a changed configuration under the same name does not.
@@ -215,6 +201,29 @@ export interface EditorProps extends Omit<TakeoffHTMLProps<'div'>, 'defaultValue
   extensions?: EditorExtension[];
   /** Called with the Tiptap editor instance once it is created, and again whenever it is rebuilt. */
   onEditorReady?: (editor: EditorInstance) => void;
+  /** Overrides for the built-in English strings. */
+  labels?: EditorLabels;
+  /** Per-slot extra classes, for the slots of every part. */
+  classNames?: ClassNamesMap<EditorSlot>;
+  /** Per-slot HTML-attribute overrides, for the slots of every part. */
+  slotProps?: SlotPropsMap<EditorSlot>;
+}
+
+export interface EditorToolbarProps extends Omit<TakeoffHTMLProps<'div'>, 'children'> {
+  /** Ref to the toolbar element. */
+  ref?: RefObject<HTMLDivElement | null> | ((node: HTMLDivElement | null) => void);
+  /**
+   * Colour of the toolbar surface.
+   * @defaultValue 'basic'
+   */
+  headerType?: EditorHeaderType;
+  /**
+   * Which controls the toolbar shows, and in which order: a list of groups, each a list of built-in
+   * tool names or custom buttons. Leave it out for the default set (`defaultEditorTools`).
+   * A tool that is left out only loses its button: its keyboard shortcut and pasted content still work.
+   * `embed` needs `embedHosts` on the editor. Font family and size always lead the toolbar.
+   */
+  tools?: EditorTools;
   /**
    * Font families offered in the toolbar. The first entry is the default and
    * leaves the text unstyled.
@@ -235,12 +244,18 @@ export interface EditorProps extends Omit<TakeoffHTMLProps<'div'>, 'defaultValue
   backgroundColors?: string[];
   /** Emoji offered by the emoji button. */
   emojis?: string[];
-  /** Overrides for the built-in English strings. */
-  labels?: EditorLabels;
-  /** Per-slot extra classes. */
-  classNames?: ClassNamesMap<EditorSlot>;
-  /** Per-slot HTML-attribute overrides. */
-  slotProps?: SlotPropsMap<EditorSlot>;
+}
+
+export interface EditorContentProps extends TakeoffHTMLProps<'div'> {
+  /** Ref to the element that wraps the editing area. */
+  ref?: Ref<HTMLDivElement>;
+  /** Rendered under the text, usually `Editor.Counter`. */
+  children?: ReactNode;
+}
+
+export interface EditorCounterProps extends Omit<TakeoffHTMLProps<'div'>, 'children'> {
+  /** Ref to the counter element. */
+  ref?: Ref<HTMLDivElement>;
 }
 
 declare module '../../core/theme' {

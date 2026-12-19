@@ -37,6 +37,18 @@
       "source": "## Usage {#usage}",
       "translation": "## Kullanım {#usage}"
     },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomi {#anatomy}"
+    },
+    "4cd1567ae1c3": {
+      "source": "`Editor` is a compound component. On its own it renders the default toolbar and\nthe editing area. Pass the parts as children to configure, reorder or leave out\nany of them.",
+      "translation": "`Editor` bileşik (compound) bir komponenttir. Tek başına kullanıldığında varsayılan araç çubuğunu ve düzenleme alanını çizer. Parçaları yapılandırmak, sırasını değiştirmek veya bazılarını çıkarmak için onları children olarak verin."
+    },
+    "58ca1f5e3146": {
+      "source": "| Part             | Role                                                         |\n| ---------------- | ------------------------------------------------------------ |\n| `Editor`         | Owns the document, the value, the states and the form field. |\n| `Editor.Toolbar` | The toolbar and the panels its buttons open.                 |\n| `Editor.Content` | The editing area. Its children are rendered under the text.  |\n| `Editor.Counter` | The character count.                                         |",
+      "translation": "| Parça | Görev |\n| --- | --- |\n| `Editor` | Belgenin, değerin, durumların ve form alanının sahibidir. |\n| `Editor.Toolbar` | Araç çubuğu ve düğmelerinin açtığı paneller. |\n| `Editor.Content` | Düzenleme alanı. Children içeriği metnin altında çizilir. |\n| `Editor.Counter` | Karakter sayacı. |"
+    },
     "f1e2110e43bf": {
       "source": "## Playground {#playground}",
       "translation": "## Playground {#playground}"
@@ -69,17 +81,17 @@
       "source": "## Toolbar {#toolbar}",
       "translation": "## Araç çubuğu {#toolbar}"
     },
-    "fd15fff5b97b": {
-      "source": "Without a `toolbar` prop the editor shows every tool. `hideSource` removes the\nHTML source button; `embedHosts` and `showFullscreen` add the embed and full\nscreen buttons.",
-      "translation": "`toolbar` prop'u olmadan editör bütün araçları gösterir. `hideSource` HTML kaynak düğmesini kaldırır; `embedHosts` ve `showFullscreen` gömme ve tam ekran düğmelerini ekler."
+    "aab6e9663d90": {
+      "source": "`Editor.Toolbar` shows every tool except full screen. Its `tools` prop chooses\nwhich ones are shown, and the embed button also needs `embedHosts` on the\neditor.",
+      "translation": "`Editor.Toolbar`, tam ekran dışındaki tüm araçları gösterir. Hangilerinin gösterileceğini `tools` prop'u belirler; gömme düğmesi için ayrıca editörde `embedHosts` gerekir."
     },
     "77b7e3bd2842": {
       "source": "### Choosing the tools {#choosing-the-tools}",
       "translation": "### Araçları seçme {#choosing-the-tools}"
     },
-    "736192bdf3cf": {
-      "source": "`toolbar` takes a list of groups, and each group is a list of tool names. Only\nthe tools you list are shown, in the order you give.",
-      "translation": "`toolbar` bir grup listesi alır; her grup da araç adlarından oluşan bir listedir. Yalnızca listelediğiniz araçlar, verdiğiniz sırayla gösterilir."
+    "84734f6eb3c9": {
+      "source": "`tools` takes a list of groups, and each group is a list of tool names. Only the\ntools you list are shown, in the order you give. `defaultEditorTools` is the\ndefault list, so `[...defaultEditorTools, ['fullscreen']]` adds full screen to\nit.",
+      "translation": "`tools` bir grup listesi alır; her grup araç adlarından oluşan bir listedir. Yalnızca listelediğiniz araçlar, verdiğiniz sırayla gösterilir. `defaultEditorTools` varsayılan listedir; `[...defaultEditorTools, ['fullscreen']]` bu listeye tam ekranı ekler."
     },
     "f0dc80411b5a": {
       "source": "| Group      | Tool names                                               |\n| ---------- | -------------------------------------------------------- |\n| Typography | `fontFamily`, `fontSize`                                 |\n| Colour     | `textColor`, `highlight`                                 |\n| Text style | `bold`, `italic`, `underline`, `strike`                  |\n| Script     | `subscript`, `superscript`                               |\n| Indent     | `outdent`, `indent`                                      |\n| Lists      | `bulletList`, `orderedList`                              |\n| Alignment  | `alignStart`, `alignCenter`, `alignEnd`, `alignJustify`  |\n| Insert     | `emoji`, `image`, `link`, `embed`                        |\n| Blocks     | `heading1`, `heading2`, `heading3`, `codeBlock`, `table` |\n| History    | `undo`, `redo`                                           |\n| View       | `source`, `fullscreen`                                   |",
@@ -105,33 +117,41 @@
       "source": "### Your own toolbar {#your-own-toolbar}",
       "translation": "### Kendi araç çubuğunuz {#your-own-toolbar}"
     },
-    "95bf86280991": {
-      "source": "`toolbar={false}` renders no toolbar. `onEditorReady` hands you the Tiptap\neditor instance, so you can drive the editor from controls anywhere on the page.\nTo reflect the selection in your controls (a pressed Bold button, for example),\nread it with `useEditorState` from `@tiptap/react`.",
-      "translation": "`toolbar={false}` hiç araç çubuğu render etmez. `onEditorReady` size Tiptap editör örneğini verir; böylece editörü sayfanın herhangi bir yerindeki kontrollerden yönetebilirsiniz. Seçimi kontrollerinize yansıtmak için (örneğin basılı bir Kalın düğmesi), `@tiptap/react` içindeki `useEditorState` ile okuyun."
+    "10a78d07e826": {
+      "source": "Leave `Editor.Toolbar` out and the editor has no toolbar. `onEditorReady` hands\nyou the Tiptap editor instance, so you can drive the editor from controls\nanywhere on the page. To reflect the selection in your controls (a pressed Bold\nbutton, for example), read it with `useEditorState` from `@tiptap/react`.",
+      "translation": "`Editor.Toolbar` parçasını yazmazsanız editörün araç çubuğu olmaz. `onEditorReady` size Tiptap editör örneğini verir; böylece editörü sayfanın herhangi bir yerindeki kontrollerden yönetebilirsiniz. Seçimi kendi kontrollerinize yansıtmak için (örneğin basılı bir Kalın düğmesi) `@tiptap/react` içindeki `useEditorState` ile okuyun."
+    },
+    "b6dff862aa16": {
+      "source": "### Placing the toolbar {#placing-the-toolbar}",
+      "translation": "### Araç çubuğunu yerleştirme {#placing-the-toolbar}"
+    },
+    "4c5388778844": {
+      "source": "The parts are rendered in the order you write them. Put `Editor.Toolbar` after\n`Editor.Content` to show it under the text.",
+      "translation": "Parçalar yazdığınız sırayla çizilir. Araç çubuğunu metnin altında göstermek için `Editor.Toolbar` parçasını `Editor.Content` parçasından sonra yazın."
     },
     "a64d03c9de11": {
       "source": "### Toolbar surface {#toolbar-surface}",
       "translation": "### Araç çubuğu yüzeyi {#toolbar-surface}"
     },
-    "d8a94a473aaa": {
-      "source": "`headerType` sets the colour of the toolbar: `basic`, `light`, `dark` or\n`primary`.",
-      "translation": "`headerType` araç çubuğunun rengini belirler: `basic`, `light`, `dark` veya `primary`."
+    "c436d249366a": {
+      "source": "`headerType` on `Editor.Toolbar` sets the colour of the toolbar: `basic`,\n`light`, `dark` or `primary`.",
+      "translation": "`Editor.Toolbar` üzerindeki `headerType`, araç çubuğunun rengini belirler: `basic`, `light`, `dark` veya `primary`."
     },
     "fd030efb2ca1": {
       "source": "## Fonts, colours and emoji {#fonts-colours-and-emoji}",
       "translation": "## Yazı tipleri, renkler ve emoji {#fonts-colours-and-emoji}"
     },
-    "e4338000af43": {
-      "source": "The choices the toolbar offers are props: `fontFamilies`, `fontSizes`, `colors`,\n`backgroundColors` and `emojis`. The first font family and `defaultFontSize` are\nthe defaults, and they leave the text unstyled. `backgroundColors` is used for\nhighlights and table cells; it is separate from `colors` because text colours\nare usually too dark to read text on.",
-      "translation": "Araç çubuğunun sunduğu seçenekler prop'tur: `fontFamilies`, `fontSizes`, `colors`, `backgroundColors` ve `emojis`. İlk yazı tipi ailesi ve `defaultFontSize` varsayılandır ve metni stilsiz bırakır. `backgroundColors` vurgular ve tablo hücreleri için kullanılır; `colors`'tan ayrıdır, çünkü metin renkleri genellikle üzerinde metin okunamayacak kadar koyudur."
+    "8a9773b4a6a6": {
+      "source": "The choices the toolbar offers are props of `Editor.Toolbar`: `fontFamilies`,\n`fontSizes`, `colors`, `backgroundColors` and `emojis`. The first font family\nand `defaultFontSize` are the defaults, and they leave the text unstyled.\n`backgroundColors` is used for highlights and table cells; it is separate from\n`colors` because text colours are usually too dark to read text on.",
+      "translation": "Araç çubuğunun sunduğu seçenekler `Editor.Toolbar` prop'larıdır: `fontFamilies`, `fontSizes`, `colors`, `backgroundColors` ve `emojis`. İlk yazı tipi ailesi ve `defaultFontSize` varsayılandır ve metni stilsiz bırakır. `backgroundColors` vurgular ve tablo hücreleri için kullanılır; `colors` listesinden ayrıdır, çünkü metin renkleri genellikle üzerinde metin okunamayacak kadar koyudur."
     },
     "112004e97a5e": {
       "source": "## Placeholder and character limit {#placeholder-and-character-limit}",
       "translation": "## Yer tutucu ve karakter sınırı {#placeholder-and-character-limit}"
     },
-    "e9b370fdc255": {
-      "source": "`placeholder` is shown while the document is empty. `maxLength` stops typing and\ntrims pasted text at the limit, and turns the counter on; `showCounter` controls\nthe counter on its own.",
-      "translation": "`placeholder` belge boşken gösterilir. `maxLength` sınırda yazmayı durdurur, yapıştırılan metni kırpar ve sayacı açar; `showCounter` sayacı tek başına kontrol eder."
+    "dddf3624b182": {
+      "source": "`placeholder` is shown while the document is empty. `maxLength` stops typing and\ntrims pasted text at the limit. `Editor.Counter` shows the count, and the\ndefault editor renders it when `maxLength` is set.",
+      "translation": "`placeholder`, belge boşken gösterilir. `maxLength` sınırda yazmayı durdurur ve yapıştırılan metni kırpar. Sayıyı `Editor.Counter` gösterir; varsayılan editör, `maxLength` verildiğinde onu çizer."
     },
     "1900c379c0b8": {
       "source": "HTML that arrives through `value` or the source view is never cut. If it is\nlonger than the limit, the counter shows it (`95/80`) and the user can trim it.",
@@ -169,9 +189,9 @@
       "source": "## HTML source mode {#html-source-mode}",
       "translation": "## HTML kaynak modu {#html-source-mode}"
     },
-    "17118fcbdf27": {
-      "source": "The source button switches to a plain textarea with the document's HTML. The\ntext is parsed as you type, so `onValueChange` keeps firing and a form submitted\nfrom source mode does not lose the edit. Tags and attributes the editor does not\nsupport (scripts, inline event handlers, unknown elements) are removed. Hide the\nbutton with `hideSource`.",
-      "translation": "Kaynak düğmesi, belgenin HTML'ini içeren sade bir textarea'ya geçer. Metin siz yazdıkça ayrıştırılır; bu yüzden `onValueChange` tetiklenmeye devam eder ve kaynak modundan gönderilen bir form düzenlemeyi kaybetmez. Editörün desteklemediği etiket ve nitelikler (script'ler, satır içi olay işleyicileri, bilinmeyen öğeler) kaldırılır. Düğmeyi `hideSource` ile gizleyin."
+    "a7a57018b00e": {
+      "source": "The source button switches to a plain textarea with the document's HTML. The\ntext is parsed as you type, so `onValueChange` keeps firing and a form submitted\nfrom source mode does not lose the edit. Tags and attributes the editor does not\nsupport (scripts, inline event handlers, unknown elements) are removed. To hide\nthe button, leave `source` out of `tools`.",
+      "translation": "Kaynak düğmesi, belgenin HTML'ini içeren düz bir textarea'ya geçer. Metin siz yazarken ayrıştırılır; bu yüzden `onValueChange` çalışmaya devam eder ve kaynak modundan gönderilen bir form düzenlemeyi kaybetmez. Editörün desteklemediği etiketler ve öznitelikler (script'ler, satır içi olay işleyicileri, bilinmeyen elemanlar) kaldırılır. Düğmeyi gizlemek için `source` aracını `tools` listesine yazmayın."
     },
     "2566df7efb84": {
       "source": ":::warning Sanitise on the server too",
@@ -189,9 +209,9 @@
       "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Entries are bare host names such as\n`youtube.com`; schemes, paths, wildcards, single labels (`com`) and shared\nsuffixes (`co.uk`) are ignored with a development warning. Only `https`\naddresses on the list are embedded, in a sandboxed iframe, and iframes from\nother hosts are removed from incoming HTML. YouTube and Vimeo page links become\nplayer links.",
       "translation": "İkisi de varsayılan olarak kapalıdır. `embedHosts` gömme düğmesini açar ve işaret edebileceği sunucuları listeler (alt alan adları eşleşir). Girdiler `youtube.com` gibi yalın sunucu adlarıdır; şemalar, yollar, joker karakterler, tek etiketler (`com`) ve paylaşılan sonekler (`co.uk`) bir geliştirme uyarısıyla yok sayılır. Yalnızca listedeki `https` adresleri, sandbox'lı bir iframe içinde gömülür ve diğer sunuculardan gelen iframe'ler gelen HTML'den kaldırılır. YouTube ve Vimeo sayfa bağlantıları oynatıcı bağlantılarına dönüşür."
     },
-    "afe97eff1285": {
-      "source": "`showFullscreen` adds a full screen button. <kbd>Escape</kbd> leaves full\nscreen.",
-      "translation": "`showFullscreen` bir tam ekran düğmesi ekler. <kbd>Escape</kbd> tam ekrandan çıkar."
+    "7cef895083ec": {
+      "source": "The `fullscreen` tool adds a full screen button. <kbd>Escape</kbd> leaves full\nscreen.",
+      "translation": "`fullscreen` aracı bir tam ekran düğmesi ekler. <kbd>Escape</kbd> tam ekrandan çıkar."
     },
     "0806134c2f4d": {
       "source": ":::warning Only list hosts you trust",
@@ -248,6 +268,10 @@
     "e085940eef61": {
       "source": "`classNames` adds classes and `slotProps` adds native attributes and styles to\neach part of the editor: the root, the toolbar, its groups and buttons, the\npanels, the editing area, the counter and the source textarea. The slot names\nare listed under [Data attributes](#editor-data-attributes).",
       "translation": "`classNames` sınıf, `slotProps` ise yerel nitelik ve stil ekler; editörün her parçasına: kök, araç çubuğu, grupları ve düğmeleri, paneller, düzenleme alanı, sayaç ve kaynak textarea'sı. Slot adları [Data attributes](#editor-data-attributes) altında listelenir."
+    },
+    "1698d8b47634": {
+      "source": "`classNames` and `slotProps` go on `Editor` and reach every part. Each part also\ntakes `className` and `style` for its own element.",
+      "translation": "`classNames` ve `slotProps`, `Editor` üzerine yazılır ve tüm parçalara ulaşır. Her parça ayrıca kendi elemanı için `className` ve `style` alır."
     },
     "a18830550fd5": {
       "source": "## Accessibility and keyboard {#accessibility-and-keyboard}",

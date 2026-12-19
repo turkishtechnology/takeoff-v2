@@ -10,6 +10,7 @@ slug: /components/editor
 import LiveCode from '@site/src/components/LiveCode';
 import {
   Button,
+  defaultEditorTools,
   Editor,
   Field,
   ReactSparDemoRoot,
@@ -17,7 +18,7 @@ import {
 import { ApiBadge } from '@site/src/components/ApiBadge';
 import { Mark } from '@tiptap/react';
 
-export const editorScope = { Button, Editor, Field, Mark };
+export const editorScope = { Button, defaultEditorTools, Editor, Field, Mark };
 
 {/* prettier-ignore-start */}
 
@@ -47,7 +48,10 @@ function ValueDemo() {
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <Editor value={html} onValueChange={setHtml} toolbar={[['bold', 'italic', 'underline'], ['undo', 'redo']]} />
+      <Editor value={html} onValueChange={setHtml}>
+        <Editor.Toolbar tools={[['bold', 'italic', 'underline'], ['undo', 'redo']]} />
+        <Editor.Content />
+      </Editor>
       <div className="flex items-center gap-3">
         <Button size="small" appearance="outlined" variant="neutral" onClick={() => setHtml(initial)}>Reset</Button>
         <Button size="small" appearance="outlined" variant="neutral" onClick={() => setHtml('')}>Clear</Button>
@@ -78,7 +82,10 @@ function FormDemo() {
     >
       <Field invalid={invalid} required>
         <Field.Label>Description</Field.Label>
-        <Editor name="description" value={html} onValueChange={setHtml} placeholder="Describe the change…" hideSource />
+        <Editor name="description" value={html} onValueChange={setHtml} placeholder="Describe the change…">
+          <Editor.Toolbar tools={[['bold', 'italic', 'underline'], ['bulletList', 'orderedList'], ['link']]} />
+          <Editor.Content />
+        </Editor>
         <Field.Description>Shown on the public page.</Field.Description>
         <Field.ErrorMessage>A description is required.</Field.ErrorMessage>
       </Field>
@@ -98,20 +105,37 @@ function ToolbarDemo() {
   return (
     <Field>
       <Field.Label>Comment</Field.Label>
-      <Editor
-        defaultValue="<p>A short comment needs a short toolbar.</p>"
-        toolbar={[
-          ['bold', 'italic', 'underline'],
-          ['bulletList', 'orderedList'],
-          ['link', 'emoji'],
-          ['undo', 'redo'],
-        ]}
-      />
+      <Editor defaultValue="<p>A short comment needs a short toolbar.</p>">
+        <Editor.Toolbar
+          tools={[
+            ['bold', 'italic', 'underline'],
+            ['bulletList', 'orderedList'],
+            ['link', 'emoji'],
+            ['undo', 'redo'],
+          ]}
+        />
+        <Editor.Content />
+      </Editor>
     </Field>
   );
 }
 
 render(<ToolbarDemo />);
+`;
+
+export const layoutDemo = String.raw`
+function LayoutDemo() {
+  return (
+    <Editor defaultValue="<p>The toolbar sits under the text.</p>" maxLength={200}>
+      <Editor.Content>
+        <Editor.Counter />
+      </Editor.Content>
+      <Editor.Toolbar tools={[['bold', 'italic', 'underline'], ['link'], ['undo', 'redo']]} style={{ borderBlockEnd: 0, borderBlockStart: '1px solid var(--border-light)' }} />
+    </Editor>
+  );
+}
+
+render(<LayoutDemo />);
 `;
 
 export const customButtonDemo = String.raw`
@@ -138,10 +162,10 @@ function CustomButtonDemo() {
   };
 
   return (
-    <Editor
-      defaultValue="<p>Select some <strong>formatted</strong> text and clear it, or add a quote and a divider.</p>"
-      toolbar={[['bold', 'italic'], [quote, divider], [clear]]}
-    />
+    <Editor defaultValue="<p>Select some <strong>formatted</strong> text and clear it, or add a quote and a divider.</p>">
+      <Editor.Toolbar tools={[['bold', 'italic'], [quote, divider], [clear]]} />
+      <Editor.Content />
+    </Editor>
   );
 }
 
@@ -159,7 +183,9 @@ function OwnToolbarDemo() {
         <Button size="small" appearance="outlined" variant="neutral" disabled={!editor} onClick={() => editor.chain().focus().toggleBulletList().run()}>List</Button>
         <Button size="small" appearance="outlined" variant="neutral" disabled={!editor} onClick={() => editor.chain().focus().insertContent('Best regards, Takeoff team').run()}>Insert signature</Button>
       </div>
-      <Editor toolbar={false} onEditorReady={setEditor} defaultValue="<p>The buttons above live outside the editor.</p>" />
+      <Editor onEditorReady={setEditor} defaultValue="<p>The buttons above live outside the editor.</p>">
+        <Editor.Content />
+      </Editor>
     </div>
   );
 }
@@ -179,7 +205,10 @@ function HeaderTypeDemo() {
           <Button key={type} size="small" appearance={type === headerType ? 'filled' : 'outlined'} variant="neutral" onClick={() => setHeaderType(type)}>{type}</Button>
         ))}
       </div>
-      <Editor headerType={headerType} defaultValue="<p>The toolbar surface changes, the content does not.</p>" />
+      <Editor defaultValue="<p>The toolbar surface changes, the content does not.</p>">
+        <Editor.Toolbar headerType={headerType} />
+        <Editor.Content />
+      </Editor>
     </div>
   );
 }
@@ -192,14 +221,18 @@ function OptionsDemo() {
   return (
     <Editor
       defaultValue="<p>This editor offers two fonts, four sizes, three colours and five emoji.</p>"
-      toolbar={[['fontFamily', 'fontSize'], ['textColor', 'highlight'], ['emoji']]}
-      fontFamilies={['Geologica', 'Georgia']}
-      fontSizes={[12, 14, 18, 24]}
-      colors={['#222530', '#C8001E', '#0091FF']}
-      backgroundColors={['#FEF3C7', '#D1FAE5']}
-      emojis={['✈️', '🌍', '✅', '⚠️', '🎉']}
       labels={{ colorNames: { '#0091FF': 'Sky blue' } }}
-    />
+    >
+      <Editor.Toolbar
+        tools={[['fontFamily', 'fontSize'], ['textColor', 'highlight'], ['emoji']]}
+        fontFamilies={['Geologica', 'Georgia']}
+        fontSizes={[12, 14, 18, 24]}
+        colors={['#222530', '#C8001E', '#0091FF']}
+        backgroundColors={['#FEF3C7', '#D1FAE5']}
+        emojis={['✈️', '🌍', '✅', '⚠️', '🎉']}
+      />
+      <Editor.Content />
+    </Editor>
   );
 }
 
@@ -211,7 +244,12 @@ function LimitDemo() {
   return (
     <Field>
       <Field.Label>Summary</Field.Label>
-      <Editor placeholder="At most 80 characters…" maxLength={80} toolbar={[['bold', 'italic']]} />
+      <Editor placeholder="At most 80 characters…" maxLength={80}>
+        <Editor.Toolbar tools={[['bold', 'italic']]} />
+        <Editor.Content>
+          <Editor.Counter />
+        </Editor.Content>
+      </Editor>
       <Field.Description>Typing and pasting stop at the limit.</Field.Description>
     </Field>
   );
@@ -254,9 +292,11 @@ function ImageDemo() {
       <Field.Label>Article</Field.Label>
       <Editor
         isImageSourceAllowed={fromOurCdn}
-        toolbar={[['link', 'image'], ['source']]}
         defaultValue='<p>Links get <a href="https://example.com">safe attributes</a>. Images from other hosts are dropped:</p><img src="https://other.example.org/a.png" alt="dropped">'
-      />
+      >
+        <Editor.Toolbar tools={[['link', 'image'], ['source']]} />
+        <Editor.Content />
+      </Editor>
       <Field.Description>Only images from cdn.example.com are accepted.</Field.Description>
     </Field>
   );
@@ -269,9 +309,11 @@ export const tableDemo = String.raw`
 function TableDemo() {
   return (
     <Editor
-      toolbar={[['bold', 'italic'], ['table'], ['undo', 'redo']]}
       defaultValue="<table><tbody><tr><th><p>Class</p></th><th><p>Cabin bag</p></th></tr><tr><td><p>Economy</p></td><td><p>8 kg</p></td></tr><tr><td><p>Business</p></td><td><p>2 x 8 kg</p></td></tr></tbody></table><p>Click a cell to see the table tools.</p>"
-    />
+    >
+      <Editor.Toolbar tools={[['bold', 'italic'], ['table'], ['undo', 'redo']]} />
+      <Editor.Content />
+    </Editor>
   );
 }
 
@@ -285,7 +327,10 @@ function EmbedDemo() {
   return (
     <Field>
       <Field.Label>Announcement</Field.Label>
-      <Editor value={html} onValueChange={setHtml} embedHosts={['youtube.com', 'player.vimeo.com']} showFullscreen />
+      <Editor value={html} onValueChange={setHtml} embedHosts={['youtube.com', 'player.vimeo.com']}>
+        <Editor.Toolbar tools={[...defaultEditorTools, ['fullscreen']]} />
+        <Editor.Content />
+      </Editor>
       <Field.Description>Embeds only from the allowed hosts; the full screen button is on.</Field.Description>
     </Field>
   );
@@ -318,7 +363,10 @@ function ExtensionDemo() {
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <Editor value={html} onValueChange={setHtml} extensions={[Keyboard]} toolbar={[['bold', 'italic'], [keyboardButton], ['source']]} />
+      <Editor value={html} onValueChange={setHtml} extensions={[Keyboard]}>
+        <Editor.Toolbar tools={[['bold', 'italic'], [keyboardButton], ['source']]} />
+        <Editor.Content />
+      </Editor>
       <pre className="text-xs whitespace-pre-wrap">{html}</pre>
     </div>
   );
@@ -333,9 +381,13 @@ function LabelsDemo() {
     <Editor
       dir="rtl"
       defaultValue="<p>هذا المحرر يعمل من اليمين إلى اليسار.</p>"
-      toolbar={[['bold', 'italic', 'underline'], ['alignStart', 'alignCenter', 'alignEnd'], ['bulletList', 'orderedList'], ['undo', 'redo']]}
       labels={{ toolbar: 'التنسيق', content: 'محرر النص', bold: 'غامق', italic: 'مائل', underline: 'تسطير', undo: 'تراجع', redo: 'إعادة' }}
-    />
+    >
+      <Editor.Toolbar
+        tools={[['bold', 'italic', 'underline'], ['alignStart', 'alignCenter', 'alignEnd'], ['bulletList', 'orderedList'], ['undo', 'redo']]}
+      />
+      <Editor.Content />
+    </Editor>
   );
 }
 
@@ -347,13 +399,15 @@ function SlotsDemo() {
   return (
     <Editor
       defaultValue="<p>A taller editing area with a tinted toolbar.</p>"
-      toolbar={[['bold', 'italic', 'underline'], ['link']]}
       classNames={{ root: 'shadow-md' }}
       slotProps={{
         toolbar: { style: { background: '#F1F5F9' } },
         content: { style: { minHeight: 180 } },
       }}
-    />
+    >
+      <Editor.Toolbar tools={[['bold', 'italic', 'underline'], ['link']]} />
+      <Editor.Content />
+    </Editor>
   );
 }
 
@@ -397,6 +451,28 @@ const [html, setHtml] = useState('<p>Hello</p>');
 
 <Editor value={html} onValueChange={setHtml} />;
 ```
+
+## Anatomy
+
+`Editor` is a compound component. On its own it renders the default toolbar and
+the editing area. Pass the parts as children to configure, reorder or leave out
+any of them.
+
+```tsx
+<Editor value={html} onValueChange={setHtml} maxLength={500}>
+  <Editor.Toolbar />
+  <Editor.Content>
+    <Editor.Counter />
+  </Editor.Content>
+</Editor>
+```
+
+| Part             | Role                                                         |
+| ---------------- | ------------------------------------------------------------ |
+| `Editor`         | Owns the document, the value, the states and the form field. |
+| `Editor.Toolbar` | The toolbar and the panels its buttons open.                 |
+| `Editor.Content` | The editing area. Its children are rendered under the text.  |
+| `Editor.Counter` | The character count.                                         |
 
 ## Playground
 
@@ -445,14 +521,16 @@ input.
 
 ## Toolbar
 
-Without a `toolbar` prop the editor shows every tool. `hideSource` removes the
-HTML source button; `embedHosts` and `showFullscreen` add the embed and full
-screen buttons.
+`Editor.Toolbar` shows every tool except full screen. Its `tools` prop chooses
+which ones are shown, and the embed button also needs `embedHosts` on the
+editor.
 
 ### Choosing the tools
 
-`toolbar` takes a list of groups, and each group is a list of tool names. Only
-the tools you list are shown, in the order you give.
+`tools` takes a list of groups, and each group is a list of tool names. Only the
+tools you list are shown, in the order you give. `defaultEditorTools` is the
+default list, so `[...defaultEditorTools, ['fullscreen']]` adds full screen to
+it.
 
 <LiveCode
   code={toolbarDemo}
@@ -502,10 +580,10 @@ the Tiptap editor instance. `isActive` shows the button as pressed, and
 
 ### Your own toolbar
 
-`toolbar={false}` renders no toolbar. `onEditorReady` hands you the Tiptap
-editor instance, so you can drive the editor from controls anywhere on the page.
-To reflect the selection in your controls (a pressed Bold button, for example),
-read it with `useEditorState` from `@tiptap/react`.
+Leave `Editor.Toolbar` out and the editor has no toolbar. `onEditorReady` hands
+you the Tiptap editor instance, so you can drive the editor from controls
+anywhere on the page. To reflect the selection in your controls (a pressed Bold
+button, for example), read it with `useEditorState` from `@tiptap/react`.
 
 <LiveCode
   code={ownToolbarDemo}
@@ -515,10 +593,23 @@ read it with `useEditorState` from `@tiptap/react`.
   scope={editorScope}
 />
 
+### Placing the toolbar
+
+The parts are rendered in the order you write them. Put `Editor.Toolbar` after
+`Editor.Content` to show it under the text.
+
+<LiveCode
+  code={layoutDemo}
+  noInline
+  previewMinHeight={240}
+  previewWrapper={ReactSparDemoRoot}
+  scope={editorScope}
+/>
+
 ### Toolbar surface
 
-`headerType` sets the colour of the toolbar: `basic`, `light`, `dark` or
-`primary`.
+`headerType` on `Editor.Toolbar` sets the colour of the toolbar: `basic`,
+`light`, `dark` or `primary`.
 
 <LiveCode
   code={headerTypeDemo}
@@ -530,11 +621,11 @@ read it with `useEditorState` from `@tiptap/react`.
 
 ## Fonts, colours and emoji
 
-The choices the toolbar offers are props: `fontFamilies`, `fontSizes`, `colors`,
-`backgroundColors` and `emojis`. The first font family and `defaultFontSize` are
-the defaults, and they leave the text unstyled. `backgroundColors` is used for
-highlights and table cells; it is separate from `colors` because text colours
-are usually too dark to read text on.
+The choices the toolbar offers are props of `Editor.Toolbar`: `fontFamilies`,
+`fontSizes`, `colors`, `backgroundColors` and `emojis`. The first font family
+and `defaultFontSize` are the defaults, and they leave the text unstyled.
+`backgroundColors` is used for highlights and table cells; it is separate from
+`colors` because text colours are usually too dark to read text on.
 
 <LiveCode
   code={optionsDemo}
@@ -547,8 +638,8 @@ are usually too dark to read text on.
 ## Placeholder and character limit
 
 `placeholder` is shown while the document is empty. `maxLength` stops typing and
-trims pasted text at the limit, and turns the counter on; `showCounter` controls
-the counter on its own.
+trims pasted text at the limit. `Editor.Counter` shows the count, and the
+default editor renders it when `maxLength` is set.
 
 HTML that arrives through `value` or the source view is never cut. If it is
 longer than the limit, the counter shows it (`95/80`) and the user can trim it.
@@ -612,8 +703,8 @@ cell colour and delete the table. <kbd>Tab</kbd> moves to the next cell.
 The source button switches to a plain textarea with the document's HTML. The
 text is parsed as you type, so `onValueChange` keeps firing and a form submitted
 from source mode does not lose the edit. Tags and attributes the editor does not
-support (scripts, inline event handlers, unknown elements) are removed. Hide the
-button with `hideSource`.
+support (scripts, inline event handlers, unknown elements) are removed. To hide
+the button, leave `source` out of `tools`.
 
 :::warning Sanitise on the server too
 
@@ -634,7 +725,7 @@ addresses on the list are embedded, in a sandboxed iframe, and iframes from
 other hosts are removed from incoming HTML. YouTube and Vimeo page links become
 player links.
 
-`showFullscreen` adds a full screen button. <kbd>Escape</kbd> leaves full
+The `fullscreen` tool adds a full screen button. <kbd>Escape</kbd> leaves full
 screen.
 
 :::warning Only list hosts you trust
@@ -714,6 +805,9 @@ each part of the editor: the root, the toolbar, its groups and buttons, the
 panels, the editing area, the counter and the source textarea. The slot names
 are listed under [Data attributes](#editor-data-attributes).
 
+`classNames` and `slotProps` go on `Editor` and reach every part. Each part also
+takes `className` and `style` for its own element.
+
 <LiveCode
   code={slotsDemo}
   noInline
@@ -763,34 +857,24 @@ so there is no hydration mismatch.
 
 #### Props {#editor-props}
 
-| Name                                      | Type                                                                                                                              | Default | Description                                                                                                                                                                                                                                                                                                                                                                   |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <ApiBadge label="value" />                | <code>string</code>                                                                                                               | -       | Controlled HTML content.                                                                                                                                                                                                                                                                                                                                                      |
-| <ApiBadge label="defaultValue" />         | <code>string</code>                                                                                                               | -       | Initial HTML content for the uncontrolled editor.                                                                                                                                                                                                                                                                                                                             |
-| <ApiBadge label="placeholder" />          | <code>string</code>                                                                                                               | -       | Placeholder shown while the document is empty.                                                                                                                                                                                                                                                                                                                                |
-| <ApiBadge label="readOnly" />             | <code>boolean</code>                                                                                                              | false   | Prevents editing. The toolbar is hidden. Falls back to the surrounding `Field`'s `readOnly`.                                                                                                                                                                                                                                                                                  |
-| <ApiBadge label="disabled" />             | <code>boolean</code>                                                                                                              | -       | Disables the editor and its toolbar. Falls back to the surrounding `Field`'s `disabled`.                                                                                                                                                                                                                                                                                      |
-| <ApiBadge label="invalid" />              | <code>boolean</code>                                                                                                              | -       | Marks the editor invalid (error border). Falls back to the surrounding `Field`'s `invalid`.                                                                                                                                                                                                                                                                                   |
-| <ApiBadge label="name" />                 | <code>string</code>                                                                                                               | -       | Name of the form field. Renders a hidden input that carries the current HTML, so the editor takes part in native form submission.                                                                                                                                                                                                                                             |
-| <ApiBadge label="isImageSourceAllowed" /> | <code>(src: string) =&gt; boolean</code>                                                                                          | -       | Decides which image sources are allowed, for the image panel, pasted HTML, `value` and the source view. Disallowed images are dropped. By default every source the editor supports is allowed.                                                                                                                                                                                |
-| <ApiBadge label="embedHosts" />           | <code>string[]</code>                                                                                                             | -       | Turns on the embed button (video / iframe) and lists the hosts it may point at, e.g. `['youtube.com', 'player.vimeo.com']` (subdomains match). Only `https` addresses on the list are embedded, in a sandboxed iframe; iframes from other hosts are dropped from incoming HTML. YouTube and Vimeo page links are turned into player links. Off by default.                    |
-| <ApiBadge label="showFullscreen" />       | <code>boolean</code>                                                                                                              | -       | Shows the full screen button. Off by default.                                                                                                                                                                                                                                                                                                                                 |
-| <ApiBadge label="maxLength" />            | <code>number</code>                                                                                                               | -       | Maximum number of characters. Typing and pasting stop at the limit.                                                                                                                                                                                                                                                                                                           |
-| <ApiBadge label="showCounter" />          | <code>boolean</code>                                                                                                              | -       | Shows the character counter under the text. Defaults to on when `maxLength` is set.                                                                                                                                                                                                                                                                                           |
-| <ApiBadge label="headerType" />           | <code><a href="#editor-td-editorheadertype">EditorHeaderType</a></code>                                                           | 'basic' | Colour of the toolbar surface.                                                                                                                                                                                                                                                                                                                                                |
-| <ApiBadge label="hideSource" />           | <code>boolean</code>                                                                                                              | -       | Hides the HTML source button.                                                                                                                                                                                                                                                                                                                                                 |
-| <ApiBadge label="toolbar" />              | <code>false &#124; <a href="#editor-td-editortoolbar">EditorToolbar</a></code>                                                    | -       | Which controls the toolbar shows, and in which order: a list of groups, each a list of built-in tool names or custom buttons. `false` renders no toolbar. Leave it out for the default toolbar. A tool that is left out only loses its button: its keyboard shortcut and pasted content still work. `embed` needs `embedHosts`. Font family and size always lead the toolbar. |
-| <ApiBadge label="extensions" />           | <code><a href="#editor-td-anyextension">AnyExtension</a>[]</code>                                                                 | -       | Extra Tiptap extensions, added after the built-in ones. They are read when the editor is created; adding or removing one rebuilds the editor, a changed configuration under the same name does not. Nodes and marks they add become part of the accepted HTML.                                                                                                                |
-| <ApiBadge label="fontFamilies" />         | <code>string[]</code>                                                                                                             | -       | Font families offered in the toolbar. The first entry is the default and leaves the text unstyled.                                                                                                                                                                                                                                                                            |
-| <ApiBadge label="fontSizes" />            | <code>number[]</code>                                                                                                             | -       | Font sizes in px offered in the toolbar. `defaultFontSize` leaves the text unstyled.                                                                                                                                                                                                                                                                                          |
-| <ApiBadge label="defaultFontSize" />      | <code>number</code>                                                                                                               | 14      | Size in px that is the editor's body size (unstyled).                                                                                                                                                                                                                                                                                                                         |
-| <ApiBadge label="colors" />               | <code>string[]</code>                                                                                                             | -       | Text colours (any CSS colour) offered by the colour button.                                                                                                                                                                                                                                                                                                                   |
-| <ApiBadge label="backgroundColors" />     | <code>string[]</code>                                                                                                             | -       | Fills offered for background colour and table cells. Separate from `colors` because text colours are dark and would hide dark text.                                                                                                                                                                                                                                           |
-| <ApiBadge label="emojis" />               | <code>string[]</code>                                                                                                             | -       | Emoji offered by the emoji button.                                                                                                                                                                                                                                                                                                                                            |
-| <ApiBadge label="labels" />               | <code><a href="#editor-td-editorlabels">EditorLabels</a></code>                                                                   | -       | Overrides for the built-in English strings.                                                                                                                                                                                                                                                                                                                                   |
-| <ApiBadge label="classNames" />           | <code>Partial&lt;Record&lt;<a href="#editor-td-editorslot">EditorSlot</a>, string&gt;&gt;</code>                                  | -       | Per-slot extra classes.                                                                                                                                                                                                                                                                                                                                                       |
-| <ApiBadge label="slotProps" />            | <code>Partial&lt;Record&lt;<a href="#editor-td-editorslot">EditorSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML-attribute overrides.                                                                                                                                                                                                                                                                                                                                            |
-| <ApiBadge label="className" />            | <code>string</code>                                                                                                               | -       | Appends custom classes to the root slot.                                                                                                                                                                                                                                                                                                                                      |
+| Name                                      | Type                                                                                                                              | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <ApiBadge label="children" />             | <code>React.ReactNode</code>                                                                                                      | -       | The parts: `Editor.Toolbar`, `Editor.Content`, `Editor.Counter`, in the order they should appear. Leave it out for the default editor: toolbar, content, and the counter when `maxLength` is set.                                                                                                                                                                                                            |
+| <ApiBadge label="value" />                | <code>string</code>                                                                                                               | -       | Controlled HTML content.                                                                                                                                                                                                                                                                                                                                                                                     |
+| <ApiBadge label="defaultValue" />         | <code>string</code>                                                                                                               | -       | Initial HTML content for the uncontrolled editor.                                                                                                                                                                                                                                                                                                                                                            |
+| <ApiBadge label="placeholder" />          | <code>string</code>                                                                                                               | -       | Placeholder shown while the document is empty.                                                                                                                                                                                                                                                                                                                                                               |
+| <ApiBadge label="readOnly" />             | <code>boolean</code>                                                                                                              | false   | Prevents editing. The toolbar is hidden. Falls back to the surrounding `Field`'s `readOnly`.                                                                                                                                                                                                                                                                                                                 |
+| <ApiBadge label="disabled" />             | <code>boolean</code>                                                                                                              | -       | Disables the editor and its toolbar. Falls back to the surrounding `Field`'s `disabled`.                                                                                                                                                                                                                                                                                                                     |
+| <ApiBadge label="invalid" />              | <code>boolean</code>                                                                                                              | -       | Marks the editor invalid (error border). Falls back to the surrounding `Field`'s `invalid`.                                                                                                                                                                                                                                                                                                                  |
+| <ApiBadge label="name" />                 | <code>string</code>                                                                                                               | -       | Name of the form field. Renders a hidden input that carries the current HTML, so the editor takes part in native form submission.                                                                                                                                                                                                                                                                            |
+| <ApiBadge label="isImageSourceAllowed" /> | <code>(src: string) =&gt; boolean</code>                                                                                          | -       | Decides which image sources are allowed, for the image panel, pasted HTML, `value` and the source view. Disallowed images are dropped. By default every source the editor supports is allowed.                                                                                                                                                                                                               |
+| <ApiBadge label="embedHosts" />           | <code>string[]</code>                                                                                                             | -       | Allows embeds (video / iframe) and lists the hosts they may point at, e.g. `['youtube.com', 'player.vimeo.com']` (subdomains match). Only `https` addresses on the list are embedded, in a sandboxed iframe; iframes from other hosts are dropped from incoming HTML. YouTube and Vimeo page links are turned into player links. The toolbar's `embed` button only appears when this is set. Off by default. |
+| <ApiBadge label="maxLength" />            | <code>number</code>                                                                                                               | -       | Maximum number of characters. Typing and pasting stop at the limit.                                                                                                                                                                                                                                                                                                                                          |
+| <ApiBadge label="extensions" />           | <code><a href="#editor-td-anyextension">AnyExtension</a>[]</code>                                                                 | -       | Extra Tiptap extensions, added after the built-in ones. They are read when the editor is created; adding or removing one rebuilds the editor, a changed configuration under the same name does not. Nodes and marks they add become part of the accepted HTML.                                                                                                                                               |
+| <ApiBadge label="labels" />               | <code><a href="#editor-td-editorlabels">EditorLabels</a></code>                                                                   | -       | Overrides for the built-in English strings.                                                                                                                                                                                                                                                                                                                                                                  |
+| <ApiBadge label="classNames" />           | <code>Partial&lt;Record&lt;<a href="#editor-td-editorslot">EditorSlot</a>, string&gt;&gt;</code>                                  | -       | Per-slot extra classes, for the slots of every part.                                                                                                                                                                                                                                                                                                                                                         |
+| <ApiBadge label="slotProps" />            | <code>Partial&lt;Record&lt;<a href="#editor-td-editorslot">EditorSlot</a>, React.HTMLAttributes&lt;HTMLElement&gt;&gt;&gt;</code> | -       | Per-slot HTML-attribute overrides, for the slots of every part.                                                                                                                                                                                                                                                                                                                                              |
+| <ApiBadge label="className" />            | <code>string</code>                                                                                                               | -       | Appends custom classes to the root slot.                                                                                                                                                                                                                                                                                                                                                                     |
 
 #### Events {#editor-events}
 
@@ -801,37 +885,72 @@ so there is no hydration mismatch.
 
 #### Data attributes {#editor-data-attributes}
 
-| Attribute                                             | Applied when    | Purpose                                         |
-| ----------------------------------------------------- | --------------- | ----------------------------------------------- |
-| <ApiBadge label="data-slot=&quot;root&quot;" />       | Always          | Stable selector for the root slot.              |
-| <ApiBadge label="data-readonly" />                    | readOnly is set | Marks a read-only editor (toolbar hidden).      |
-| <ApiBadge label="data-disabled" />                    | disabled is set | Marks a disabled editor.                        |
-| <ApiBadge label="data-invalid" />                     | invalid is set  | Marks an invalid editor (error border).         |
-| <ApiBadge label="data-header-type" />                 | Always          | Toolbar surface: basic, light, dark or primary. |
-| <ApiBadge label="data-slot=&quot;toolbar&quot;" />    | Always          | Stable selector for the toolbar slot.           |
-| <ApiBadge label="data-slot=&quot;typography&quot;" /> | Always          | Stable selector for the typography slot.        |
-| <ApiBadge label="data-slot=&quot;select&quot;" />     | Always          | Stable selector for the select slot.            |
-| <ApiBadge label="data-slot=&quot;operation&quot;" />  | Always          | Stable selector for the operation slot.         |
-| <ApiBadge label="data-slot=&quot;group&quot;" />      | Always          | Stable selector for the group slot.             |
-| <ApiBadge label="data-slot=&quot;segment&quot;" />    | Always          | Stable selector for the segment slot.           |
-| <ApiBadge label="data-slot=&quot;panel&quot;" />      | Always          | Stable selector for the panel slot.             |
-| <ApiBadge label="data-slot=&quot;panelItem&quot;" />  | Always          | Stable selector for the panelItem slot.         |
-| <ApiBadge label="data-slot=&quot;urlBar&quot;" />     | Always          | Stable selector for the urlBar slot.            |
-| <ApiBadge label="data-slot=&quot;urlInput&quot;" />   | Always          | Stable selector for the urlInput slot.          |
-| <ApiBadge label="data-slot=&quot;body&quot;" />       | Always          | Stable selector for the body slot.              |
-| <ApiBadge label="data-slot=&quot;content&quot;" />    | Always          | Stable selector for the content slot.           |
-| <ApiBadge label="data-slot=&quot;counter&quot;" />    | Always          | Stable selector for the counter slot.           |
-| <ApiBadge label="data-slot=&quot;source&quot;" />     | Always          | Stable selector for the source slot.            |
+| Attribute                                       | Applied when    | Purpose                                    |
+| ----------------------------------------------- | --------------- | ------------------------------------------ |
+| <ApiBadge label="data-slot=&quot;root&quot;" /> | Always          | Stable selector for the root slot.         |
+| <ApiBadge label="data-readonly" />              | readOnly is set | Marks a read-only editor (toolbar hidden). |
+| <ApiBadge label="data-disabled" />              | disabled is set | Marks a disabled editor.                   |
+| <ApiBadge label="data-invalid" />               | invalid is set  | Marks an invalid editor (error border).    |
+
+### Editor.Toolbar {#editor-toolbar}
+
+#### Props {#editor-toolbar-props}
+
+| Name                                  | Type                                                                    | Default | Description                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------- | ----------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <ApiBadge label="headerType" />       | <code><a href="#editor-td-editorheadertype">EditorHeaderType</a></code> | 'basic' | Colour of the toolbar surface.                                                                                                                                                                                                                                                                                                                                                     |
+| <ApiBadge label="tools" />            | <code><a href="#editor-td-editortools">EditorTools</a></code>           | -       | Which controls the toolbar shows, and in which order: a list of groups, each a list of built-in tool names or custom buttons. Leave it out for the default set (`defaultEditorTools`). A tool that is left out only loses its button: its keyboard shortcut and pasted content still work. `embed` needs `embedHosts` on the editor. Font family and size always lead the toolbar. |
+| <ApiBadge label="fontFamilies" />     | <code>string[]</code>                                                   | -       | Font families offered in the toolbar. The first entry is the default and leaves the text unstyled.                                                                                                                                                                                                                                                                                 |
+| <ApiBadge label="fontSizes" />        | <code>number[]</code>                                                   | -       | Font sizes in px offered in the toolbar. `defaultFontSize` leaves the text unstyled.                                                                                                                                                                                                                                                                                               |
+| <ApiBadge label="defaultFontSize" />  | <code>number</code>                                                     | 14      | Size in px that is the editor's body size (unstyled).                                                                                                                                                                                                                                                                                                                              |
+| <ApiBadge label="colors" />           | <code>string[]</code>                                                   | -       | Text colours (any CSS colour) offered by the colour button.                                                                                                                                                                                                                                                                                                                        |
+| <ApiBadge label="backgroundColors" /> | <code>string[]</code>                                                   | -       | Fills offered for background colour and table cells. Separate from `colors` because text colours are dark and would hide dark text.                                                                                                                                                                                                                                                |
+| <ApiBadge label="emojis" />           | <code>string[]</code>                                                   | -       | Emoji offered by the emoji button.                                                                                                                                                                                                                                                                                                                                                 |
+| <ApiBadge label="className" />        | <code>string</code>                                                     | -       | Appends custom classes to the toolbar element.                                                                                                                                                                                                                                                                                                                                     |
+
+#### Data attributes {#editor-toolbar-data-attributes}
+
+| Attribute                                             | Applied when | Purpose                                         |
+| ----------------------------------------------------- | ------------ | ----------------------------------------------- |
+| <ApiBadge label="data-header-type" />                 | Always       | Toolbar surface: basic, light, dark or primary. |
+| <ApiBadge label="data-slot=&quot;toolbar&quot;" />    | Always       | Stable selector for the toolbar slot.           |
+| <ApiBadge label="data-slot=&quot;typography&quot;" /> | Always       | Stable selector for the typography slot.        |
+| <ApiBadge label="data-slot=&quot;select&quot;" />     | Always       | Stable selector for the select slot.            |
+| <ApiBadge label="data-slot=&quot;operation&quot;" />  | Always       | Stable selector for the operation slot.         |
+| <ApiBadge label="data-slot=&quot;group&quot;" />      | Always       | Stable selector for the group slot.             |
+| <ApiBadge label="data-slot=&quot;segment&quot;" />    | Always       | Stable selector for the segment slot.           |
+| <ApiBadge label="data-slot=&quot;panel&quot;" />      | Always       | Stable selector for the panel slot.             |
+| <ApiBadge label="data-slot=&quot;panelItem&quot;" />  | Always       | Stable selector for the panelItem slot.         |
+| <ApiBadge label="data-slot=&quot;urlBar&quot;" />     | Always       | Stable selector for the urlBar slot.            |
+| <ApiBadge label="data-slot=&quot;urlInput&quot;" />   | Always       | Stable selector for the urlInput slot.          |
+
+### Editor.Content {#editor-content}
+
+#### Data attributes {#editor-content-data-attributes}
+
+| Attribute                                          | Applied when | Purpose                               |
+| -------------------------------------------------- | ------------ | ------------------------------------- |
+| <ApiBadge label="data-slot=&quot;body&quot;" />    | Always       | Stable selector for the body slot.    |
+| <ApiBadge label="data-slot=&quot;content&quot;" /> | Always       | Stable selector for the content slot. |
+| <ApiBadge label="data-slot=&quot;source&quot;" />  | Always       | Stable selector for the source slot.  |
+
+### Editor.Counter {#editor-counter}
+
+#### Data attributes {#editor-counter-data-attributes}
+
+| Attribute                                          | Applied when | Purpose                               |
+| -------------------------------------------------- | ------------ | ------------------------------------- |
+| <ApiBadge label="data-slot=&quot;counter&quot;" /> | Always       | Stable selector for the counter slot. |
 
 ### Type Definitions {#editor-type-definitions}
 
 | Name                                                                               | Definition                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <span id="editor-td-editorheadertype"><ApiBadge label="EditorHeaderType" /></span> | <code>'basic' &#124; 'light' &#124; 'dark' &#124; 'primary'</code>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| <span id="editor-td-editortoolbar"><ApiBadge label="EditorToolbar" /></span>       | <code>(EditorToolbarTool &#124; &#123; id: string; label: string; icon: React.ReactNode; onSelect: (editor: <a href="#editor-td-editorinstance">EditorInstance</a>) =&gt; void; isActive?: (editor: <a href="#editor-td-editorinstance">EditorInstance</a>) =&gt; boolean; isDisabled?: (editor: <a href="#editor-td-editorinstance">EditorInstance</a>) =&gt; boolean &#125;)[][] — groups of built-in tool names or custom buttons</code>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | <span id="editor-td-anyextension"><ApiBadge label="AnyExtension" /></span>         | <code>A Tiptap extension, node or mark (the AnyExtension type of @tiptap/react), exported as EditorExtension</code>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | <span id="editor-td-editorlabels"><ApiBadge label="EditorLabels" /></span>         | <code>&#123; toolbar?: string; content?: string; fontFamily?: string; fontSize?: string; textColor?: string; resetColor?: string; bold?: string; italic?: string; underline?: string; strike?: string; bulletList?: string; orderedList?: string; alignStart?: string; alignCenter?: string; alignEnd?: string; alignJustify?: string; emoji?: string; image?: string; link?: string; heading1?: string; heading2?: string; heading3?: string; codeBlock?: string; table?: string; undo?: string; redo?: string; source?: string; sourceInput?: string; urlInput?: string; apply?: string; remove?: string; cancel?: string; colors?: string; emojis?: string; highlight?: string; resetHighlight?: string; indent?: string; outdent?: string; subscript?: string; superscript?: string; embed?: string; embedUrl?: string; embedRefused?: string; fullscreen?: string; tableCellColor?: string; imageAlt?: string; tableTools?: string; tableAddRowBefore?: string; tableAddRowAfter?: string; tableDeleteRow?: string; tableAddColumnBefore?: string; tableAddColumnAfter?: string; tableDeleteColumn?: string; tableDelete?: string; colorNames?: Record&lt;string, string&gt; &#125;</code> |
 | <span id="editor-td-editorslot"><ApiBadge label="EditorSlot" /></span>             | <code>'root' &#124; 'toolbar' &#124; 'typography' &#124; 'select' &#124; 'operation' &#124; 'group' &#124; 'segment' &#124; 'panel' &#124; 'panelItem' &#124; 'urlBar' &#124; 'urlInput' &#124; 'body' &#124; 'content' &#124; 'counter' &#124; 'source'</code>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | <span id="editor-td-editorinstance"><ApiBadge label="EditorInstance" /></span>     | <code>Tiptap's Editor instance (the Editor type of @tiptap/react)</code>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| <span id="editor-td-editorheadertype"><ApiBadge label="EditorHeaderType" /></span> | <code>'basic' &#124; 'light' &#124; 'dark' &#124; 'primary'</code>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| <span id="editor-td-editortools"><ApiBadge label="EditorTools" /></span>           | <code>(EditorToolbarTool &#124; &#123; id: string; label: string; icon: React.ReactNode; onSelect: (editor: <a href="#editor-td-editorinstance">EditorInstance</a>) =&gt; void; isActive?: (editor: <a href="#editor-td-editorinstance">EditorInstance</a>) =&gt; boolean; isDisabled?: (editor: <a href="#editor-td-editorinstance">EditorInstance</a>) =&gt; boolean &#125;)[][] — groups of built-in tool names or custom buttons</code>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 {/* api-tables:end */}

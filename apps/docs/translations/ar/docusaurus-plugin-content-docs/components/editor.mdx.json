@@ -37,6 +37,18 @@
       "source": "## Usage {#usage}",
       "translation": "## الاستخدام {#usage}"
     },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## البنية {#anatomy}"
+    },
+    "4cd1567ae1c3": {
+      "source": "`Editor` is a compound component. On its own it renders the default toolbar and\nthe editing area. Pass the parts as children to configure, reorder or leave out\nany of them.",
+      "translation": "`Editor` مكوّن مركّب (compound). عند استخدامه وحده يعرض شريط الأدوات الافتراضي ومنطقة التحرير. مرّر الأجزاء كعناصر أبناء لضبطها أو إعادة ترتيبها أو حذف أي منها."
+    },
+    "58ca1f5e3146": {
+      "source": "| Part             | Role                                                         |\n| ---------------- | ------------------------------------------------------------ |\n| `Editor`         | Owns the document, the value, the states and the form field. |\n| `Editor.Toolbar` | The toolbar and the panels its buttons open.                 |\n| `Editor.Content` | The editing area. Its children are rendered under the text.  |\n| `Editor.Counter` | The character count.                                         |",
+      "translation": "| الجزء | الدور |\n| --- | --- |\n| `Editor` | يملك المستند والقيمة والحالات وحقل النموذج. |\n| `Editor.Toolbar` | شريط الأدوات واللوحات التي تفتحها أزراره. |\n| `Editor.Content` | منطقة التحرير. تُعرض عناصره الأبناء تحت النص. |\n| `Editor.Counter` | عدّاد الأحرف. |"
+    },
     "f1e2110e43bf": {
       "source": "## Playground {#playground}",
       "translation": "## Playground {#playground}"
@@ -69,17 +81,17 @@
       "source": "## Toolbar {#toolbar}",
       "translation": "## شريط الأدوات {#toolbar}"
     },
-    "fd15fff5b97b": {
-      "source": "Without a `toolbar` prop the editor shows every tool. `hideSource` removes the\nHTML source button; `embedHosts` and `showFullscreen` add the embed and full\nscreen buttons.",
-      "translation": "من دون الخاصية `toolbar` يعرض المحرّر كل الأدوات. تزيل `hideSource` زر مصدر HTML؛ وتضيف `embedHosts` و`showFullscreen` زرَّي التضمين وملء الشاشة."
+    "aab6e9663d90": {
+      "source": "`Editor.Toolbar` shows every tool except full screen. Its `tools` prop chooses\nwhich ones are shown, and the embed button also needs `embedHosts` on the\neditor.",
+      "translation": "يعرض `Editor.Toolbar` جميع الأدوات ما عدا ملء الشاشة. تحدّد الخاصية `tools` الأدوات المعروضة، ويحتاج زر التضمين أيضًا إلى `embedHosts` على المحرر."
     },
     "77b7e3bd2842": {
       "source": "### Choosing the tools {#choosing-the-tools}",
       "translation": "### اختيار الأدوات {#choosing-the-tools}"
     },
-    "736192bdf3cf": {
-      "source": "`toolbar` takes a list of groups, and each group is a list of tool names. Only\nthe tools you list are shown, in the order you give.",
-      "translation": "تأخذ `toolbar` قائمة من المجموعات، وكل مجموعة قائمة بأسماء الأدوات. لا تُعرض إلا الأدوات التي تدرجها، وبالترتيب الذي تحدده."
+    "84734f6eb3c9": {
+      "source": "`tools` takes a list of groups, and each group is a list of tool names. Only the\ntools you list are shown, in the order you give. `defaultEditorTools` is the\ndefault list, so `[...defaultEditorTools, ['fullscreen']]` adds full screen to\nit.",
+      "translation": "تأخذ `tools` قائمة من المجموعات، وكل مجموعة قائمة بأسماء الأدوات. تُعرض الأدوات المذكورة فقط وبالترتيب الذي تحدّده. `defaultEditorTools` هي القائمة الافتراضية، و`[...defaultEditorTools, ['fullscreen']]` تضيف إليها ملء الشاشة."
     },
     "f0dc80411b5a": {
       "source": "| Group      | Tool names                                               |\n| ---------- | -------------------------------------------------------- |\n| Typography | `fontFamily`, `fontSize`                                 |\n| Colour     | `textColor`, `highlight`                                 |\n| Text style | `bold`, `italic`, `underline`, `strike`                  |\n| Script     | `subscript`, `superscript`                               |\n| Indent     | `outdent`, `indent`                                      |\n| Lists      | `bulletList`, `orderedList`                              |\n| Alignment  | `alignStart`, `alignCenter`, `alignEnd`, `alignJustify`  |\n| Insert     | `emoji`, `image`, `link`, `embed`                        |\n| Blocks     | `heading1`, `heading2`, `heading3`, `codeBlock`, `table` |\n| History    | `undo`, `redo`                                           |\n| View       | `source`, `fullscreen`                                   |",
@@ -105,33 +117,41 @@
       "source": "### Your own toolbar {#your-own-toolbar}",
       "translation": "### شريط أدواتك الخاص {#your-own-toolbar}"
     },
-    "95bf86280991": {
-      "source": "`toolbar={false}` renders no toolbar. `onEditorReady` hands you the Tiptap\neditor instance, so you can drive the editor from controls anywhere on the page.\nTo reflect the selection in your controls (a pressed Bold button, for example),\nread it with `useEditorState` from `@tiptap/react`.",
-      "translation": "لا تعرض `toolbar={false}` أي شريط أدوات. تسلّمك `onEditorReady` نسخة محرّر Tiptap، فتستطيع التحكم بالمحرّر من عناصر تحكم في أي مكان من الصفحة. ولإظهار التحديد في عناصر تحكمك (زر غامق مضغوط مثلًا)، اقرأه باستخدام `useEditorState` من `@tiptap/react`."
+    "10a78d07e826": {
+      "source": "Leave `Editor.Toolbar` out and the editor has no toolbar. `onEditorReady` hands\nyou the Tiptap editor instance, so you can drive the editor from controls\nanywhere on the page. To reflect the selection in your controls (a pressed Bold\nbutton, for example), read it with `useEditorState` from `@tiptap/react`.",
+      "translation": "إذا لم تكتب `Editor.Toolbar` فلن يكون للمحرر شريط أدوات. يمنحك `onEditorReady` نسخة محرر Tiptap، فتستطيع التحكم بالمحرر من عناصر تحكم في أي مكان من الصفحة. لعكس التحديد في عناصر التحكم لديك (زر غامق مضغوط مثلًا)، اقرأه باستخدام `useEditorState` من `@tiptap/react`."
+    },
+    "b6dff862aa16": {
+      "source": "### Placing the toolbar {#placing-the-toolbar}",
+      "translation": "### موضع شريط الأدوات {#placing-the-toolbar}"
+    },
+    "4c5388778844": {
+      "source": "The parts are rendered in the order you write them. Put `Editor.Toolbar` after\n`Editor.Content` to show it under the text.",
+      "translation": "تُعرض الأجزاء بالترتيب الذي تكتبها به. ضع `Editor.Toolbar` بعد `Editor.Content` لعرضه تحت النص."
     },
     "a64d03c9de11": {
       "source": "### Toolbar surface {#toolbar-surface}",
       "translation": "### سطح شريط الأدوات {#toolbar-surface}"
     },
-    "d8a94a473aaa": {
-      "source": "`headerType` sets the colour of the toolbar: `basic`, `light`, `dark` or\n`primary`.",
-      "translation": "تحدد `headerType` لون شريط الأدوات: `basic` أو `light` أو `dark` أو `primary`."
+    "c436d249366a": {
+      "source": "`headerType` on `Editor.Toolbar` sets the colour of the toolbar: `basic`,\n`light`, `dark` or `primary`.",
+      "translation": "تحدّد `headerType` على `Editor.Toolbar` لون شريط الأدوات: `basic` أو `light` أو `dark` أو `primary`."
     },
     "fd030efb2ca1": {
       "source": "## Fonts, colours and emoji {#fonts-colours-and-emoji}",
       "translation": "## الخطوط والألوان والرموز التعبيرية {#fonts-colours-and-emoji}"
     },
-    "e4338000af43": {
-      "source": "The choices the toolbar offers are props: `fontFamilies`, `fontSizes`, `colors`,\n`backgroundColors` and `emojis`. The first font family and `defaultFontSize` are\nthe defaults, and they leave the text unstyled. `backgroundColors` is used for\nhighlights and table cells; it is separate from `colors` because text colours\nare usually too dark to read text on.",
-      "translation": "الخيارات التي يعرضها شريط الأدوات خصائص: `fontFamilies` و`fontSizes` و`colors` و`backgroundColors` و`emojis`. أول عائلة خطوط و`defaultFontSize` هما القيمتان الافتراضيتان، وتتركان النص بلا تنسيق. تُستخدم `backgroundColors` للتظليل ولخلايا الجدول؛ وهي منفصلة عن `colors` لأن ألوان النص تكون غالبًا داكنة إلى حد يصعب معه قراءة النص فوقها."
+    "8a9773b4a6a6": {
+      "source": "The choices the toolbar offers are props of `Editor.Toolbar`: `fontFamilies`,\n`fontSizes`, `colors`, `backgroundColors` and `emojis`. The first font family\nand `defaultFontSize` are the defaults, and they leave the text unstyled.\n`backgroundColors` is used for highlights and table cells; it is separate from\n`colors` because text colours are usually too dark to read text on.",
+      "translation": "الخيارات التي يقدّمها شريط الأدوات هي خصائص `Editor.Toolbar`: `fontFamilies` و`fontSizes` و`colors` و`backgroundColors` و`emojis`. عائلة الخط الأولى و`defaultFontSize` هما القيمتان الافتراضيتان وتتركان النص بلا تنسيق. تُستخدم `backgroundColors` للتظليل وخلايا الجدول، وهي منفصلة عن `colors` لأن ألوان النص تكون غالبًا داكنة جدًا لقراءة النص فوقها."
     },
     "112004e97a5e": {
       "source": "## Placeholder and character limit {#placeholder-and-character-limit}",
       "translation": "## النص النائب وحدّ الأحرف {#placeholder-and-character-limit}"
     },
-    "e9b370fdc255": {
-      "source": "`placeholder` is shown while the document is empty. `maxLength` stops typing and\ntrims pasted text at the limit, and turns the counter on; `showCounter` controls\nthe counter on its own.",
-      "translation": "يُعرض `placeholder` ما دام المستند فارغًا. توقف `maxLength` الكتابة عند الحد وتقصّ النص الملصق وتشغّل العدّاد؛ وتتحكم `showCounter` بالعدّاد على حدة."
+    "dddf3624b182": {
+      "source": "`placeholder` is shown while the document is empty. `maxLength` stops typing and\ntrims pasted text at the limit. `Editor.Counter` shows the count, and the\ndefault editor renders it when `maxLength` is set.",
+      "translation": "يُعرض `placeholder` ما دام المستند فارغًا. توقف `maxLength` الكتابة عند الحد وتقصّ النص الملصوق. يعرض `Editor.Counter` العدد، ويعرضه المحرر الافتراضي عند تحديد `maxLength`."
     },
     "1900c379c0b8": {
       "source": "HTML that arrives through `value` or the source view is never cut. If it is\nlonger than the limit, the counter shows it (`95/80`) and the user can trim it.",
@@ -169,9 +189,9 @@
       "source": "## HTML source mode {#html-source-mode}",
       "translation": "## وضع مصدر HTML {#html-source-mode}"
     },
-    "17118fcbdf27": {
-      "source": "The source button switches to a plain textarea with the document's HTML. The\ntext is parsed as you type, so `onValueChange` keeps firing and a form submitted\nfrom source mode does not lose the edit. Tags and attributes the editor does not\nsupport (scripts, inline event handlers, unknown elements) are removed. Hide the\nbutton with `hideSource`.",
-      "translation": "زر المصدر ينتقل إلى textarea عادية فيها HTML المستند. يُحلَّل النص أثناء الكتابة، فتستمر `onValueChange` في العمل ولا يفقد النموذج المرسَل من وضع المصدر التعديل. تُحذف الوسوم والسمات التي لا يدعمها المحرّر (السكربتات ومعالجات الأحداث المضمّنة والعناصر غير المعروفة). أخفِ الزر باستخدام `hideSource`."
+    "a7a57018b00e": {
+      "source": "The source button switches to a plain textarea with the document's HTML. The\ntext is parsed as you type, so `onValueChange` keeps firing and a form submitted\nfrom source mode does not lose the edit. Tags and attributes the editor does not\nsupport (scripts, inline event handlers, unknown elements) are removed. To hide\nthe button, leave `source` out of `tools`.",
+      "translation": "ينتقل زر المصدر إلى textarea بسيطة تحتوي HTML المستند. يُحلَّل النص أثناء الكتابة، فيستمر استدعاء `onValueChange` ولا يفقد النموذج المُرسَل من وضع المصدر التعديل. تُزال الوسوم والسمات التي لا يدعمها المحرر (السكربتات، معالجات الأحداث المضمّنة، العناصر غير المعروفة). لإخفاء الزر، لا تذكر `source` في `tools`."
     },
     "2566df7efb84": {
       "source": ":::warning Sanitise on the server too",
@@ -189,9 +209,9 @@
       "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Entries are bare host names such as\n`youtube.com`; schemes, paths, wildcards, single labels (`com`) and shared\nsuffixes (`co.uk`) are ignored with a development warning. Only `https`\naddresses on the list are embedded, in a sandboxed iframe, and iframes from\nother hosts are removed from incoming HTML. YouTube and Vimeo page links become\nplayer links.",
       "translation": "كلاهما معطَّل افتراضيًا. تشغّل `embedHosts` زر التضمين وتسرد المضيفين الذين يجوز أن يشير إليهم (تتطابق النطاقات الفرعية). المدخلات أسماء مضيفين مجرّدة مثل `youtube.com`؛ أما المخططات والمسارات وأحرف البدل والتسميات المفردة (`com`) واللواحق المشتركة (`co.uk`) فتُتجاهل مع تحذير في وضع التطوير. لا تُضمَّن إلا عناوين `https` الموجودة في القائمة، داخل iframe معزول، وتُزال من HTML الوارد إطارات iframe القادمة من مضيفين آخرين. تتحول روابط صفحات YouTube وVimeo إلى روابط المشغّل."
     },
-    "afe97eff1285": {
-      "source": "`showFullscreen` adds a full screen button. <kbd>Escape</kbd> leaves full\nscreen.",
-      "translation": "تضيف `showFullscreen` زر ملء الشاشة. يخرج <kbd>Escape</kbd> من ملء الشاشة."
+    "7cef895083ec": {
+      "source": "The `fullscreen` tool adds a full screen button. <kbd>Escape</kbd> leaves full\nscreen.",
+      "translation": "تضيف الأداة `fullscreen` زر ملء الشاشة. يخرج <kbd>Escape</kbd> من وضع ملء الشاشة."
     },
     "0806134c2f4d": {
       "source": ":::warning Only list hosts you trust",
@@ -248,6 +268,10 @@
     "e085940eef61": {
       "source": "`classNames` adds classes and `slotProps` adds native attributes and styles to\neach part of the editor: the root, the toolbar, its groups and buttons, the\npanels, the editing area, the counter and the source textarea. The slot names\nare listed under [Data attributes](#editor-data-attributes).",
       "translation": "تضيف `classNames` أصنافًا وتضيف `slotProps` سمات أصلية وأنماطًا إلى كل جزء من المحرّر: الجذر، وشريط الأدوات ومجموعاته وأزراره، واللوحات، ومنطقة التحرير، والعدّاد، وtextarea المصدر. أسماء الـ slots مدرجة تحت [Data attributes](#editor-data-attributes)."
+    },
+    "1698d8b47634": {
+      "source": "`classNames` and `slotProps` go on `Editor` and reach every part. Each part also\ntakes `className` and `style` for its own element.",
+      "translation": "تُكتب `classNames` و`slotProps` على `Editor` وتصل إلى كل جزء. يقبل كل جزء أيضًا `className` و`style` لعنصره الخاص."
     },
     "a18830550fd5": {
       "source": "## Accessibility and keyboard {#accessibility-and-keyboard}",

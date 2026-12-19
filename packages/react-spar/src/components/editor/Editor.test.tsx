@@ -7,7 +7,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { Field } from '../field';
 
-import { Editor } from './Editor';
+import { defaultEditorTools, Editor } from './index';
 import type { EditorInstance } from './types';
 
 const content = (container: HTMLElement) => container.querySelector('.tk-editor-content .ProseMirror') as HTMLElement;
@@ -104,7 +104,12 @@ describe('Editor', () => {
   });
 
   it('can hide the source button', async () => {
-    render(<Editor hideSource defaultValue="<p>a</p>" />);
+    render(
+      <Editor defaultValue="<p>a</p>">
+        <Editor.Toolbar tools={[['bold']]} />
+        <Editor.Content />
+      </Editor>,
+    );
     await screen.findByRole('toolbar');
     expect(screen.queryByRole('button', { name: 'HTML source' })).toBeNull();
   });
@@ -141,7 +146,12 @@ describe('Editor', () => {
   it('applies a text colour from the colour panel', async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    render(<Editor defaultValue="<p>text</p>" colors={['#C8001E']} onValueChange={onValueChange} />);
+    render(
+      <Editor defaultValue="<p>text</p>" onValueChange={onValueChange}>
+        <Editor.Toolbar colors={['#C8001E']} />
+        <Editor.Content />
+      </Editor>,
+    );
     const box = await screen.findByRole('textbox');
     await act(async () => {
       box.focus();
@@ -156,7 +166,12 @@ describe('Editor', () => {
   it('inserts an emoji from the emoji panel', async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    render(<Editor defaultValue="<p>hi</p>" emojis={['🎉']} onValueChange={onValueChange} />);
+    render(
+      <Editor defaultValue="<p>hi</p>" onValueChange={onValueChange}>
+        <Editor.Toolbar emojis={['🎉']} />
+        <Editor.Content />
+      </Editor>,
+    );
     await screen.findByRole('textbox');
     await user.click(screen.getByRole('button', { name: 'Emoji' }));
     await user.click(screen.getByRole('button', { name: '🎉' }));
@@ -239,7 +254,7 @@ describe('Editor', () => {
     const user = userEvent.setup();
     const { container, rerender } = render(<Editor defaultValue="" placeholder="Old" />);
     await screen.findByRole('textbox');
-    rerender(<Editor defaultValue="" placeholder="Yeni" maxLength={3} showCounter />);
+    rerender(<Editor defaultValue="" placeholder="Yeni" maxLength={3} />);
     await waitFor(() => expect(content(container).querySelector('[data-placeholder]')?.getAttribute('data-placeholder')).toBe('Yeni'));
     await act(async () => {
       content(container).focus();
@@ -491,7 +506,12 @@ describe('Editor', () => {
     const { container, rerender } = render(<Editor defaultValue="<p>a</p>" />);
     await screen.findByRole('textbox');
     expect(screen.queryByRole('button', { name: 'Full screen' })).toBeNull();
-    rerender(<Editor defaultValue="<p>a</p>" showFullscreen />);
+    rerender(
+      <Editor defaultValue="<p>a</p>">
+        <Editor.Toolbar tools={[...defaultEditorTools, ['fullscreen']]} />
+        <Editor.Content />
+      </Editor>,
+    );
     const root = container.querySelector('.tk-editor') as HTMLElement;
     await user.click(await screen.findByRole('button', { name: 'Full screen' }));
     expect(root.hasAttribute('data-fullscreen')).toBe(true);
@@ -613,7 +633,12 @@ describe('Editor', () => {
 
   it('the fallback full screen is a modal dialog that traps Tab', async () => {
     const user = userEvent.setup();
-    const { container } = render(<Editor showFullscreen defaultValue="<p>a</p>" />);
+    const { container } = render(
+      <Editor defaultValue="<p>a</p>">
+        <Editor.Toolbar tools={[...defaultEditorTools, ['fullscreen']]} />
+        <Editor.Content />
+      </Editor>,
+    );
     await screen.findByRole('toolbar');
     await user.click(screen.getByRole('button', { name: 'Full screen' }));
     const dialog = screen.getByRole('dialog', { name: 'Full screen' });
@@ -635,13 +660,15 @@ describe('Editor', () => {
 
     it('shows only the listed tools, grouped and ordered as given', async () => {
       const { container } = render(
-        <Editor
-          defaultValue="<p>a</p>"
-          toolbar={[
-            ['italic', 'bold'],
-            ['link', 'undo'],
-          ]}
-        />,
+        <Editor defaultValue="<p>a</p>">
+          <Editor.Toolbar
+            tools={[
+              ['italic', 'bold'],
+              ['link', 'undo'],
+            ]}
+          />
+          <Editor.Content />
+        </Editor>,
       );
       await screen.findByRole('toolbar');
       expect(tools(container)).toEqual([
@@ -653,7 +680,12 @@ describe('Editor', () => {
     });
 
     it('puts the font selects first wherever they are listed', async () => {
-      const { container } = render(<Editor defaultValue="<p>a</p>" toolbar={[['bold'], ['fontSize']]} />);
+      const { container } = render(
+        <Editor defaultValue="<p>a</p>">
+          <Editor.Toolbar tools={[['bold'], ['fontSize']]} />
+          <Editor.Content />
+        </Editor>,
+      );
       await screen.findByRole('toolbar');
       const toolbar = screen.getByRole('toolbar');
       expect(toolbar.firstElementChild).toBe(container.querySelector('.tk-editor-typography'));
@@ -661,15 +693,24 @@ describe('Editor', () => {
       expect(screen.queryByRole('combobox', { name: 'Font family' })).toBeNull();
     });
 
-    it('renders no toolbar for false, and keeps the editor editable', async () => {
-      const { container } = render(<Editor defaultValue="<p>a</p>" toolbar={false} showFullscreen />);
+    it('renders no toolbar when the part is left out, and keeps the editor editable', async () => {
+      const { container } = render(
+        <Editor defaultValue="<p>a</p>">
+          <Editor.Content />
+        </Editor>,
+      );
       await screen.findByRole('textbox');
       expect(screen.queryByRole('toolbar')).toBeNull();
       expect(content(container)).toHaveAttribute('contenteditable', 'true');
     });
 
-    it('turns full screen on when listed, and leaves embed out without hosts', async () => {
-      render(<Editor defaultValue="<p>a</p>" toolbar={[['fullscreen', 'embed', 'source']]} hideSource />);
+    it('shows full screen when listed, and leaves embed out without hosts', async () => {
+      render(
+        <Editor defaultValue="<p>a</p>">
+          <Editor.Toolbar tools={[['fullscreen', 'embed']]} />
+          <Editor.Content />
+        </Editor>,
+      );
       await screen.findByRole('toolbar');
       expect(screen.getByRole('button', { name: 'Full screen' })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Embed video' })).toBeNull();
@@ -680,7 +721,10 @@ describe('Editor', () => {
       let instance: EditorInstance | undefined;
       const onValueChange = vi.fn();
       const { container } = render(
-        <Editor defaultValue="<p><strong>kept</strong> abc</p>" toolbar={[['italic']]} onValueChange={onValueChange} onEditorReady={editor => (instance = editor)} />,
+        <Editor defaultValue="<p><strong>kept</strong> abc</p>" onValueChange={onValueChange} onEditorReady={editor => (instance = editor)}>
+          <Editor.Toolbar tools={[['italic']]} />
+          <Editor.Content />
+        </Editor>,
       );
       await screen.findByRole('toolbar');
       expect(content(container).querySelector('strong')?.textContent).toBe('kept');
@@ -693,16 +737,18 @@ describe('Editor', () => {
     it('runs a custom button with the editor and reflects its pressed and disabled state', async () => {
       const onSelect = vi.fn((editor: EditorInstance) => editor.chain().focus().toggleBlockquote().run());
       const { container } = render(
-        <Editor
-          defaultValue="<p>a</p>"
-          toolbar={[
-            ['bold'],
-            [
-              { id: 'quote', label: 'Quote', icon: <span>q</span>, onSelect, isActive: editor => editor.isActive('blockquote') },
-              { id: 'never', label: 'Never', icon: <span>n</span>, onSelect: () => {}, isDisabled: () => true },
-            ],
-          ]}
-        />,
+        <Editor defaultValue="<p>a</p>">
+          <Editor.Toolbar
+            tools={[
+              ['bold'],
+              [
+                { id: 'quote', label: 'Quote', icon: <span>q</span>, onSelect, isActive: editor => editor.isActive('blockquote') },
+                { id: 'never', label: 'Never', icon: <span>n</span>, onSelect: () => {}, isDisabled: () => true },
+              ],
+            ]}
+          />
+          <Editor.Content />
+        </Editor>,
       );
       await screen.findByRole('toolbar');
       const quote = screen.getByRole('button', { name: 'Quote' });
@@ -717,7 +763,10 @@ describe('Editor', () => {
 
     it('has no axe violations with a custom toolbar', async () => {
       const { container } = render(
-        <Editor defaultValue="<p>a</p>" toolbar={[['bold'], [{ id: 'x', label: 'Extra', icon: <span aria-hidden="true">x</span>, onSelect: () => {} }]]} />,
+        <Editor defaultValue="<p>a</p>">
+          <Editor.Toolbar tools={[['bold'], [{ id: 'x', label: 'Extra', icon: <span aria-hidden="true">x</span>, onSelect: () => {} }]]} />
+          <Editor.Content />
+        </Editor>,
       );
       await screen.findByRole('toolbar');
       expect(await axe(container)).toHaveNoViolations();
@@ -763,6 +812,52 @@ describe('Editor', () => {
       rerender(<Editor defaultValue="<p>a</p>" onEditorReady={onEditorReady} extensions={[Spoiler]} />);
       await waitFor(() => expect(onEditorReady).toHaveBeenCalledTimes(2));
       expect(onEditorReady.mock.calls[1]?.[0]).not.toBe(editor);
+    });
+  });
+
+  describe('compound parts', () => {
+    it('renders the parts in the given order, with the toolbar after the content', async () => {
+      const { container } = render(
+        <Editor defaultValue="<p>a</p>" maxLength={10}>
+          <Editor.Content>
+            <Editor.Counter />
+          </Editor.Content>
+          <Editor.Toolbar headerType="dark" className="mine" />
+        </Editor>,
+      );
+      const toolbar = await screen.findByRole('toolbar');
+      const body = container.querySelector('.tk-editor-body') as HTMLElement;
+      expect(body.compareDocumentPosition(toolbar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(toolbar).toHaveAttribute('data-header-type', 'dark');
+      expect(toolbar).toHaveClass('tk-editor-toolbar', 'mine');
+      expect(body.querySelector('.tk-editor-counter')?.textContent).toBe('1/10');
+    });
+
+    it('shows the counter only where Editor.Counter is rendered', async () => {
+      const { container } = render(
+        <Editor defaultValue="<p>abc</p>" maxLength={10}>
+          <Editor.Content />
+        </Editor>,
+      );
+      await screen.findByRole('textbox');
+      expect(container.querySelector('.tk-editor-counter')).toBeNull();
+    });
+
+    it('counts without a limit', async () => {
+      const { container } = render(
+        <Editor defaultValue="<p>abc</p>">
+          <Editor.Content />
+          <Editor.Counter />
+        </Editor>,
+      );
+      await screen.findByRole('textbox');
+      await waitFor(() => expect(container.querySelector('.tk-editor-counter')?.textContent).toBe('3'));
+    });
+
+    it('a part outside Editor throws a clear error', () => {
+      const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+      expect(() => render(<Editor.Toolbar />)).toThrow('<Editor.Toolbar> must be rendered inside <Editor>.');
+      error.mockRestore();
     });
   });
 });

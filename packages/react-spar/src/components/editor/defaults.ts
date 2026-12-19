@@ -1,7 +1,7 @@
 // Defaults and user-facing strings for Editor. Every visible or accessible
 // string belongs here so consumers can override it (see "User-facing strings"
 // in docs/component-authoring-contract.md).
-import type { EditorHeaderType, EditorLabels } from './types';
+import type { EditorHeaderType, EditorLabels, EditorTools } from './types';
 
 export const DEFAULT_LABELS: Required<EditorLabels> = {
   toolbar: 'Formatting',
@@ -88,3 +88,20 @@ export const DEFAULT_FONT_SIZE = 14;
 export const DEFAULT_BACKGROUND_COLORS = ['#FEF3C7', '#F5D90A', '#D1FAE5', '#DBEAFE', '#FCE7F3', '#FFEDD5', '#EDE9FE', '#ECF0F1'];
 export const DEFAULT_COLORS = ['#222530', '#717784', '#C8001E', '#E5484D', '#F76B15', '#F5D90A', '#30A46C', '#0091FF', '#3B82F6', '#8E4EC6'];
 export const DEFAULT_EMOJIS = ['😀', '😂', '😊', '😍', '😎', '🤔', '👍', '👏', '🙏', '🎉', '🔥', '✨', '❤️', '✅', '⚠️', '❌', '✈️', '🌍', '📌', '💡'];
+
+/**
+ * The toolbar `Editor.Toolbar` shows when `tools` is not set. `embed` only appears when the editor
+ * has `embedHosts`. `fullscreen` is not part of it: add it with `[...defaultEditorTools, ['fullscreen']]`.
+ */
+export const DEFAULT_TOOLS: EditorTools = [
+  ['fontFamily', 'fontSize'],
+  ['textColor', 'highlight'],
+  ['bold', 'italic', 'underline', 'strike', 'subscript', 'superscript'],
+  ['outdent', 'indent'],
+  ['bulletList', 'orderedList'],
+  ['alignStart', 'alignCenter', 'alignEnd', 'alignJustify'],
+  ['emoji', 'image', 'link', 'embed'],
+  ['heading1', 'heading2', 'heading3', 'codeBlock', 'table'],
+  ['undo', 'redo'],
+  ['source'],
+];

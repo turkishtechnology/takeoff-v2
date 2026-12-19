@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
 
-import { Editor } from '../components/editor';
+import { defaultEditorTools, Editor, type EditorHeaderType } from '../components/editor';
 import { Field } from '../components/field';
 
 import { MODES, expectStoryScreenshot } from './harness';
@@ -8,11 +8,17 @@ import { MODES, expectStoryScreenshot } from './harness';
 const HTML =
   '<h2>Release notes</h2><p>Write <strong>rich</strong> text with <em>italic</em> and a <a href="https://example.com">link</a>.</p><ul><li>First</li><li>Second</li></ul>';
 
-const field = ({ fieldInvalid, ...props }: Parameters<typeof Editor>[0] & { fieldInvalid?: boolean }, width: number) => (
+const field = (
+  { fieldInvalid, headerType, fullscreen, ...props }: Parameters<typeof Editor>[0] & { fieldInvalid?: boolean; headerType?: EditorHeaderType; fullscreen?: boolean },
+  width: number,
+) => (
   <div style={{ width }}>
     <Field invalid={fieldInvalid}>
       <Field.Label>Text editor</Field.Label>
-      <Editor defaultValue={HTML} maxLength={140} {...props} />
+      <Editor defaultValue={HTML} maxLength={140} {...props}>
+        <Editor.Toolbar headerType={headerType} tools={fullscreen ? [...defaultEditorTools, ['fullscreen']] : undefined} />
+        <Editor.Content>{props.maxLength === undefined && 'maxLength' in props ? null : <Editor.Counter />}</Editor.Content>
+      </Editor>
       <Field.Description>Supporting text</Field.Description>
       <Field.ErrorMessage>Something is wrong</Field.ErrorMessage>
     </Field>
@@ -74,7 +80,7 @@ describe('Editor visual', () => {
       light,
       field(
         {
-          showFullscreen: true,
+          fullscreen: true,
           maxLength: undefined,
           defaultValue:
             '<p>H<sub>2</sub>O and x<sup>2</sup>, <span style="background-color: #F5D90A">highlighted</span> and <span style="color: #C8001E">red</span>.</p><p style="padding-left: 40px">Indented paragraph</p><table><tbody><tr><th><p>Name</p></th><th><p>Qty</p></th></tr><tr><td style="background-color: #ecf0f1"><p>Seat</p></td><td><p>2</p></td></tr></tbody></table>',

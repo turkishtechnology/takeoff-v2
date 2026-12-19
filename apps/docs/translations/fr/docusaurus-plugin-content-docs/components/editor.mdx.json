@@ -37,6 +37,18 @@
       "source": "## Usage {#usage}",
       "translation": "## Utilisation {#usage}"
     },
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "4cd1567ae1c3": {
+      "source": "`Editor` is a compound component. On its own it renders the default toolbar and\nthe editing area. Pass the parts as children to configure, reorder or leave out\nany of them.",
+      "translation": "`Editor` est un composant composé (compound). Seul, il affiche la barre d'outils par défaut et la zone d'édition. Passez les parties en enfants pour les configurer, les réordonner ou en retirer."
+    },
+    "58ca1f5e3146": {
+      "source": "| Part             | Role                                                         |\n| ---------------- | ------------------------------------------------------------ |\n| `Editor`         | Owns the document, the value, the states and the form field. |\n| `Editor.Toolbar` | The toolbar and the panels its buttons open.                 |\n| `Editor.Content` | The editing area. Its children are rendered under the text.  |\n| `Editor.Counter` | The character count.                                         |",
+      "translation": "| Partie | Rôle |\n| --- | --- |\n| `Editor` | Gère le document, la valeur, les états et le champ de formulaire. |\n| `Editor.Toolbar` | La barre d'outils et les panneaux ouverts par ses boutons. |\n| `Editor.Content` | La zone d'édition. Ses enfants sont affichés sous le texte. |\n| `Editor.Counter` | Le compteur de caractères. |"
+    },
     "f1e2110e43bf": {
       "source": "## Playground {#playground}",
       "translation": "## Playground {#playground}"
@@ -69,17 +81,17 @@
       "source": "## Toolbar {#toolbar}",
       "translation": "## Barre d'outils {#toolbar}"
     },
-    "fd15fff5b97b": {
-      "source": "Without a `toolbar` prop the editor shows every tool. `hideSource` removes the\nHTML source button; `embedHosts` and `showFullscreen` add the embed and full\nscreen buttons.",
-      "translation": "Sans la prop `toolbar`, l'éditeur affiche tous les outils. `hideSource` retire le bouton de source HTML ; `embedHosts` et `showFullscreen` ajoutent les boutons d'intégration et de plein écran."
+    "aab6e9663d90": {
+      "source": "`Editor.Toolbar` shows every tool except full screen. Its `tools` prop chooses\nwhich ones are shown, and the embed button also needs `embedHosts` on the\neditor.",
+      "translation": "`Editor.Toolbar` affiche tous les outils sauf le plein écran. Sa prop `tools` choisit ceux qui sont affichés ; le bouton d'intégration nécessite aussi `embedHosts` sur l'éditeur."
     },
     "77b7e3bd2842": {
       "source": "### Choosing the tools {#choosing-the-tools}",
       "translation": "### Choisir les outils {#choosing-the-tools}"
     },
-    "736192bdf3cf": {
-      "source": "`toolbar` takes a list of groups, and each group is a list of tool names. Only\nthe tools you list are shown, in the order you give.",
-      "translation": "`toolbar` prend une liste de groupes, et chaque groupe est une liste de noms d'outils. Seuls les outils que vous listez sont affichés, dans l'ordre que vous donnez."
+    "84734f6eb3c9": {
+      "source": "`tools` takes a list of groups, and each group is a list of tool names. Only the\ntools you list are shown, in the order you give. `defaultEditorTools` is the\ndefault list, so `[...defaultEditorTools, ['fullscreen']]` adds full screen to\nit.",
+      "translation": "`tools` reçoit une liste de groupes, chaque groupe étant une liste de noms d'outils. Seuls les outils listés sont affichés, dans l'ordre donné. `defaultEditorTools` est la liste par défaut ; `[...defaultEditorTools, ['fullscreen']]` y ajoute le plein écran."
     },
     "f0dc80411b5a": {
       "source": "| Group      | Tool names                                               |\n| ---------- | -------------------------------------------------------- |\n| Typography | `fontFamily`, `fontSize`                                 |\n| Colour     | `textColor`, `highlight`                                 |\n| Text style | `bold`, `italic`, `underline`, `strike`                  |\n| Script     | `subscript`, `superscript`                               |\n| Indent     | `outdent`, `indent`                                      |\n| Lists      | `bulletList`, `orderedList`                              |\n| Alignment  | `alignStart`, `alignCenter`, `alignEnd`, `alignJustify`  |\n| Insert     | `emoji`, `image`, `link`, `embed`                        |\n| Blocks     | `heading1`, `heading2`, `heading3`, `codeBlock`, `table` |\n| History    | `undo`, `redo`                                           |\n| View       | `source`, `fullscreen`                                   |",
@@ -105,33 +117,41 @@
       "source": "### Your own toolbar {#your-own-toolbar}",
       "translation": "### Votre propre barre d'outils {#your-own-toolbar}"
     },
-    "95bf86280991": {
-      "source": "`toolbar={false}` renders no toolbar. `onEditorReady` hands you the Tiptap\neditor instance, so you can drive the editor from controls anywhere on the page.\nTo reflect the selection in your controls (a pressed Bold button, for example),\nread it with `useEditorState` from `@tiptap/react`.",
-      "translation": "`toolbar={false}` n'affiche aucune barre d'outils. `onEditorReady` vous remet l'instance de l'éditeur Tiptap ; vous pouvez ainsi piloter l'éditeur depuis des contrôles placés n'importe où sur la page. Pour refléter la sélection dans vos contrôles (un bouton Gras enfoncé, par exemple), lisez-la avec `useEditorState` de `@tiptap/react`."
+    "10a78d07e826": {
+      "source": "Leave `Editor.Toolbar` out and the editor has no toolbar. `onEditorReady` hands\nyou the Tiptap editor instance, so you can drive the editor from controls\nanywhere on the page. To reflect the selection in your controls (a pressed Bold\nbutton, for example), read it with `useEditorState` from `@tiptap/react`.",
+      "translation": "Sans `Editor.Toolbar`, l'éditeur n'a pas de barre d'outils. `onEditorReady` vous fournit l'instance de l'éditeur Tiptap, ce qui vous permet de piloter l'éditeur depuis des contrôles placés n'importe où dans la page. Pour refléter la sélection dans vos contrôles (un bouton Gras enfoncé, par exemple), lisez-la avec `useEditorState` de `@tiptap/react`."
+    },
+    "b6dff862aa16": {
+      "source": "### Placing the toolbar {#placing-the-toolbar}",
+      "translation": "### Placer la barre d'outils {#placing-the-toolbar}"
+    },
+    "4c5388778844": {
+      "source": "The parts are rendered in the order you write them. Put `Editor.Toolbar` after\n`Editor.Content` to show it under the text.",
+      "translation": "Les parties sont affichées dans l'ordre où vous les écrivez. Placez `Editor.Toolbar` après `Editor.Content` pour l'afficher sous le texte."
     },
     "a64d03c9de11": {
       "source": "### Toolbar surface {#toolbar-surface}",
       "translation": "### Surface de la barre d'outils {#toolbar-surface}"
     },
-    "d8a94a473aaa": {
-      "source": "`headerType` sets the colour of the toolbar: `basic`, `light`, `dark` or\n`primary`.",
-      "translation": "`headerType` définit la couleur de la barre d'outils : `basic`, `light`, `dark` ou `primary`."
+    "c436d249366a": {
+      "source": "`headerType` on `Editor.Toolbar` sets the colour of the toolbar: `basic`,\n`light`, `dark` or `primary`.",
+      "translation": "`headerType` sur `Editor.Toolbar` définit la couleur de la barre d'outils : `basic`, `light`, `dark` ou `primary`."
     },
     "fd030efb2ca1": {
       "source": "## Fonts, colours and emoji {#fonts-colours-and-emoji}",
       "translation": "## Polices, couleurs et emoji {#fonts-colours-and-emoji}"
     },
-    "e4338000af43": {
-      "source": "The choices the toolbar offers are props: `fontFamilies`, `fontSizes`, `colors`,\n`backgroundColors` and `emojis`. The first font family and `defaultFontSize` are\nthe defaults, and they leave the text unstyled. `backgroundColors` is used for\nhighlights and table cells; it is separate from `colors` because text colours\nare usually too dark to read text on.",
-      "translation": "Les choix proposés par la barre d'outils sont des props : `fontFamilies`, `fontSizes`, `colors`, `backgroundColors` et `emojis`. La première famille de police et `defaultFontSize` sont les valeurs par défaut et laissent le texte sans style. `backgroundColors` sert aux surlignages et aux cellules de tableau ; il est séparé de `colors`, car les couleurs de texte sont généralement trop sombres pour y lire du texte."
+    "8a9773b4a6a6": {
+      "source": "The choices the toolbar offers are props of `Editor.Toolbar`: `fontFamilies`,\n`fontSizes`, `colors`, `backgroundColors` and `emojis`. The first font family\nand `defaultFontSize` are the defaults, and they leave the text unstyled.\n`backgroundColors` is used for highlights and table cells; it is separate from\n`colors` because text colours are usually too dark to read text on.",
+      "translation": "Les choix proposés par la barre d'outils sont des props de `Editor.Toolbar` : `fontFamilies`, `fontSizes`, `colors`, `backgroundColors` et `emojis`. La première famille de polices et `defaultFontSize` sont les valeurs par défaut et laissent le texte sans style. `backgroundColors` sert aux surlignages et aux cellules de tableau ; il est distinct de `colors`, car les couleurs de texte sont généralement trop sombres pour y lire du texte."
     },
     "112004e97a5e": {
       "source": "## Placeholder and character limit {#placeholder-and-character-limit}",
       "translation": "## Placeholder et limite de caractères {#placeholder-and-character-limit}"
     },
-    "e9b370fdc255": {
-      "source": "`placeholder` is shown while the document is empty. `maxLength` stops typing and\ntrims pasted text at the limit, and turns the counter on; `showCounter` controls\nthe counter on its own.",
-      "translation": "`placeholder` est affiché tant que le document est vide. `maxLength` arrête la saisie à la limite, tronque le texte collé et active le compteur ; `showCounter` contrôle le compteur séparément."
+    "dddf3624b182": {
+      "source": "`placeholder` is shown while the document is empty. `maxLength` stops typing and\ntrims pasted text at the limit. `Editor.Counter` shows the count, and the\ndefault editor renders it when `maxLength` is set.",
+      "translation": "`placeholder` est affiché tant que le document est vide. `maxLength` arrête la saisie à la limite et tronque le texte collé. `Editor.Counter` affiche le compte ; l'éditeur par défaut le rend lorsque `maxLength` est défini."
     },
     "1900c379c0b8": {
       "source": "HTML that arrives through `value` or the source view is never cut. If it is\nlonger than the limit, the counter shows it (`95/80`) and the user can trim it.",
@@ -169,9 +189,9 @@
       "source": "## HTML source mode {#html-source-mode}",
       "translation": "## Mode source HTML {#html-source-mode}"
     },
-    "17118fcbdf27": {
-      "source": "The source button switches to a plain textarea with the document's HTML. The\ntext is parsed as you type, so `onValueChange` keeps firing and a form submitted\nfrom source mode does not lose the edit. Tags and attributes the editor does not\nsupport (scripts, inline event handlers, unknown elements) are removed. Hide the\nbutton with `hideSource`.",
-      "translation": "Le bouton de source bascule vers une simple textarea contenant le HTML du document. Le texte est analysé au fil de la saisie ; `onValueChange` continue donc de se déclencher et un formulaire envoyé depuis le mode source ne perd pas la modification. Les balises et les attributs que l'éditeur ne prend pas en charge (scripts, gestionnaires d'événements en ligne, éléments inconnus) sont supprimés. Masquez le bouton avec `hideSource`."
+    "a7a57018b00e": {
+      "source": "The source button switches to a plain textarea with the document's HTML. The\ntext is parsed as you type, so `onValueChange` keeps firing and a form submitted\nfrom source mode does not lose the edit. Tags and attributes the editor does not\nsupport (scripts, inline event handlers, unknown elements) are removed. To hide\nthe button, leave `source` out of `tools`.",
+      "translation": "Le bouton source bascule vers une simple textarea contenant le HTML du document. Le texte est analysé pendant la saisie : `onValueChange` continue donc d'être appelé et un formulaire envoyé depuis le mode source ne perd pas la modification. Les balises et attributs que l'éditeur ne prend pas en charge (scripts, gestionnaires d'événements en ligne, éléments inconnus) sont supprimés. Pour masquer le bouton, retirez `source` de `tools`."
     },
     "2566df7efb84": {
       "source": ":::warning Sanitise on the server too",
@@ -189,9 +209,9 @@
       "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Entries are bare host names such as\n`youtube.com`; schemes, paths, wildcards, single labels (`com`) and shared\nsuffixes (`co.uk`) are ignored with a development warning. Only `https`\naddresses on the list are embedded, in a sandboxed iframe, and iframes from\nother hosts are removed from incoming HTML. YouTube and Vimeo page links become\nplayer links.",
       "translation": "Les deux sont désactivés par défaut. `embedHosts` active le bouton d'intégration et liste les hôtes vers lesquels il peut pointer (les sous-domaines correspondent). Les entrées sont des noms d'hôte nus comme `youtube.com` ; les schémas, les chemins, les jokers, les labels uniques (`com`) et les suffixes partagés (`co.uk`) sont ignorés avec un avertissement en développement. Seules les adresses `https` de la liste sont intégrées, dans une iframe en bac à sable, et les iframes d'autres hôtes sont retirées du HTML entrant. Les liens de page YouTube et Vimeo deviennent des liens de lecteur."
     },
-    "afe97eff1285": {
-      "source": "`showFullscreen` adds a full screen button. <kbd>Escape</kbd> leaves full\nscreen.",
-      "translation": "`showFullscreen` ajoute un bouton de plein écran. <kbd>Escape</kbd> quitte le plein écran."
+    "7cef895083ec": {
+      "source": "The `fullscreen` tool adds a full screen button. <kbd>Escape</kbd> leaves full\nscreen.",
+      "translation": "L'outil `fullscreen` ajoute un bouton plein écran. <kbd>Escape</kbd> quitte le plein écran."
     },
     "0806134c2f4d": {
       "source": ":::warning Only list hosts you trust",
@@ -248,6 +268,10 @@
     "e085940eef61": {
       "source": "`classNames` adds classes and `slotProps` adds native attributes and styles to\neach part of the editor: the root, the toolbar, its groups and buttons, the\npanels, the editing area, the counter and the source textarea. The slot names\nare listed under [Data attributes](#editor-data-attributes).",
       "translation": "`classNames` ajoute des classes et `slotProps` ajoute des attributs natifs et des styles à chaque partie de l'éditeur : la racine, la barre d'outils, ses groupes et ses boutons, les panneaux, la zone d'édition, le compteur et la textarea de source. Les noms des slots sont listés sous [Data attributes](#editor-data-attributes)."
+    },
+    "1698d8b47634": {
+      "source": "`classNames` and `slotProps` go on `Editor` and reach every part. Each part also\ntakes `className` and `style` for its own element.",
+      "translation": "`classNames` et `slotProps` se placent sur `Editor` et atteignent chaque partie. Chaque partie accepte aussi `className` et `style` pour son propre élément."
     },
     "a18830550fd5": {
       "source": "## Accessibility and keyboard {#accessibility-and-keyboard}",
