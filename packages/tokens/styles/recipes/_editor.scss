@@ -19,8 +19,8 @@
 //   .tk-editor-counter        character counter
 //   .tk-editor-source         HTML source textarea
 //
-// State attributes on root: data-header-type (basic | light | dark | primary),
-// data-invalid, data-disabled, data-readonly.
+// State attributes on root: data-invalid, data-disabled, data-readonly.
+// On the toolbar: data-header-type (basic | light | dark | primary).
 // Logical properties only, so the layout mirrors under dir="rtl".
 // Design: Figma "Rich text editor" (rich-text-editor, text-editor-header).
 // ---------------------------------------------------------------------------
@@ -97,15 +97,15 @@
   border-block-end: 1px solid var(--border-light);
   background-color: var(--background-lightest);
 
-  .tk-editor[data-header-type='light'] & {
+  &[data-header-type='light'] {
     background-color: var(--static-light);
   }
 
-  .tk-editor[data-header-type='dark'] & {
+  &[data-header-type='dark'] {
     background-color: var(--background-darkest);
   }
 
-  .tk-editor[data-header-type='primary'] & {
+  &[data-header-type='primary'] {
     background-color: var(--primary-base);
   }
 }

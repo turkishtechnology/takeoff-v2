@@ -1,6 +1,6 @@
 import { Plugin } from '@tiptap/pm/state';
 import type { Node as PMNode } from '@tiptap/pm/model';
-import { Extension } from '@tiptap/react';
+import { Extension, type AnyExtension } from '@tiptap/react';
 import { Image } from '@tiptap/extension-image';
 import { Table, TableCell, TableHeader, TableRow } from '@tiptap/extension-table';
 import { TextAlign } from '@tiptap/extension-text-align';
@@ -120,7 +120,7 @@ const CellStyle = Extension.create({
   },
 });
 
-export const createExtensions = (placeholder: string, limit: LengthLimit, embedHosts: readonly string[]) => [
+export const createExtensions = (placeholder: string, limit: LengthLimit, embedHosts: readonly string[], extra: readonly AnyExtension[]) => [
   // StarterKit v3 already includes Link and Underline.
   StarterKit.configure({
     heading: { levels: [1, 2, 3] },
@@ -147,4 +147,5 @@ export const createExtensions = (placeholder: string, limit: LengthLimit, embedH
   Placeholder.configure({ placeholder }),
   CharacterCount,
   createMaxLength(limit),
+  ...extra,
 ];

@@ -25,7 +25,7 @@
     "path": "dist/editor.mjs",
     "import": "*",
     "gzip": true,
-    "limit": "12 kB"
+    "limit": "16 kB"
   },
   {
     "name": "react-spar CJS (whole entry)",

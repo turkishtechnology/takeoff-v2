@@ -5,9 +5,9 @@
       "source": "Editor",
       "translation": "Editor"
     },
-    "d29f72c0adfd": {
-      "source": "A rich text editor with a formatting toolbar, tables, images and links, and an HTML source mode.",
-      "translation": "Un éditeur de texte enrichi avec barre d'outils de mise en forme, tableaux, images et liens, et un mode source HTML."
+    "47d06a218e6c": {
+      "source": "A rich text editor with a configurable toolbar, tables, images and links, an HTML source mode and support for custom Tiptap extensions.",
+      "translation": "Un éditeur de texte enrichi avec une barre d'outils configurable, des tableaux, des images et des liens, un mode source HTML et la prise en charge d'extensions Tiptap personnalisées."
     },
     "31ed8122b7ca": {
       "source": "# Editor {#editor}",
@@ -17,85 +17,9 @@
       "source": "`Editor` edits formatted documents: headings, lists, links, images, tables and\ncode blocks. Content goes in and comes out as HTML. Reach for it for long-form\ncontent such as articles, descriptions and notes; use `Input` with\n`as=\"textarea\"` for plain text.",
       "translation": "`Editor` modifie des documents mis en forme : titres, listes, liens, images, tableaux et\nblocs de code. Le contenu entre et sort en HTML. Utilisez-le pour les contenus\nlongs comme les articles, les descriptions et les notes ; pour du texte brut, utilisez `Input` avec\n`as=\"textarea\"`."
     },
-    "7df67f3b6153": {
-      "source": "It is built on [Tiptap](https://tiptap.dev) (ProseMirror, MIT). Tiptap types are\nnot part of the public API.",
-      "translation": "Il repose sur [Tiptap](https://tiptap.dev) (ProseMirror, MIT). Les types Tiptap\nne font pas partie de l'API publique."
-    },
-    "b84161800daa": {
-      "source": "## Toolbar, label and states {#toolbar-label-and-states}",
-      "translation": "## Barre d'outils, libellé et états {#toolbar-label-and-states}"
-    },
-    "e60bd47e2b05": {
-      "source": "The toolbar follows the Figma design: font family and size, text colour, bold,\nitalic, underline, strikethrough, lists, four alignments (start, center, end,\njustify), emoji, image (URL) and link. Background colour, subscript and\nsuperscript, indent, headings, code block, table, undo/redo and the HTML source\nbutton sit in additional groups. `headerType` sets the toolbar surface (`basic`,\n`light`, `dark`, `primary`).",
-      "translation": "La barre d'outils suit la maquette Figma : famille et taille de police, couleur du texte, gras,\nitalique, souligné, barré, listes, quatre alignements (début, centre, fin,\njustifié), emoji, image (URL) et lien. La couleur d'arrière-plan, l'indice et l'exposant,\nle retrait, les titres, le bloc de code, le tableau, annuler/rétablir et le bouton de\nsource HTML se trouvent dans des groupes supplémentaires. `headerType` définit la surface\nde la barre d'outils (`basic`, `light`, `dark`, `primary`)."
-    },
-    "441bdcd13647": {
-      "source": "Label, supporting text and error message come from the surrounding `Field`;\n`Editor` reads `invalid`, `disabled`, `readOnly` and the label and description\nids from it (props override). `maxLength` stops typing at the limit and shows\nthe counter; `showCounter` controls it separately.",
-      "translation": "Le libellé, le texte d'aide et le message d'erreur viennent du `Field` parent ;\n`Editor` y lit `invalid`, `disabled`, `readOnly` ainsi que les id du libellé et de la description\n(les props sont prioritaires). `maxLength` arrête la saisie à la limite et affiche\nle compteur ; `showCounter` le contrôle séparément."
-    },
-    "ef578ceb1747": {
-      "source": "The toolbar icons are local stand-ins until the Takeoff icon set ships the\ntext-editing glyphs.",
-      "translation": "Les icônes de la barre d'outils sont des substituts locaux en attendant que le jeu d'icônes Takeoff\nlivre les glyphes d'édition de texte."
-    },
-    "a73e48ead70a": {
-      "source": "## HTML source mode {#html-source-mode}",
-      "translation": "## Mode source HTML {#html-source-mode}"
-    },
-    "5eb8660a8827": {
-      "source": "The **HTML** toolbar button switches to a plain textarea with the document's\nHTML. The text is parsed through the editor's schema as you type, so\n`onValueChange` keeps firing in source mode and a form submitted from there does\nnot lose the edit. Unsupported tags and attributes (scripts, inline event\nhandlers, unknown elements) are removed, so the HTML is normalised, but not\nbyte-identical to what was typed. Hide the button with `hideSource`.",
-      "translation": "Le bouton **HTML** de la barre d'outils bascule vers une zone de texte brute contenant le HTML du document.\nLe texte est analysé via le schéma de l'éditeur pendant la saisie ; ainsi\n`onValueChange` continue de se déclencher en mode source et un formulaire soumis depuis ce mode\nne perd pas la modification. Les balises et attributs non pris en charge (scripts, gestionnaires\nd'événements en ligne, éléments inconnus) sont supprimés : le HTML est donc normalisé, mais pas\nidentique octet pour octet à ce qui a été saisi. Masquez le bouton avec `hideSource`."
-    },
-    "df1bbdc63941": {
-      "source": ":::warning Sanitise on the server too The schema filter protects the editor, not\nthe place you render the stored HTML later. Sanitise the HTML on the server (or\nwith a sanitiser such as DOMPurify) before you print it anywhere outside this\neditor, because anyone can send arbitrary HTML to your API. :::",
-      "translation": ":::warning Nettoyez aussi côté serveur Le filtre du schéma protège l'éditeur, pas\nl'endroit où vous affichez plus tard le HTML enregistré. Nettoyez le HTML côté serveur (ou\navec un assainisseur comme DOMPurify) avant de l'afficher ailleurs que dans cet\néditeur, car n'importe qui peut envoyer du HTML arbitraire à votre API. :::"
-    },
-    "1abd0ce588c3": {
-      "source": "`maxLength` limits typing and pasting. HTML that arrives through `value` or the\nsource view is never dropped: if it is longer than the limit the counter shows\n`10/5` and the text can be trimmed.",
-      "translation": "`maxLength` limite la saisie et le collage. Le HTML qui arrive via `value` ou la vue source\nn'est jamais supprimé : s'il dépasse la limite, le compteur affiche\n`10/5` et le texte peut être raccourci."
-    },
-    "9859e71c97c4": {
-      "source": "## Rich content and content from other editors {#rich-content-and-content-from-other-editors}",
-      "translation": "## Contenu enrichi et contenu venant d'autres éditeurs {#rich-content-and-content-from-other-editors}"
-    },
-    "1094b698343f": {
-      "source": "Besides the Figma toolbar the editor handles text and background colour,\nsubscript and superscript, block indent (steps of 40px, up to 800px, and nesting\ninside lists) and tables with cell colour and width. HTML written by other\neditors such as TinyMCE, Word or Outlook keeps its `color`, `background-color`\nand `<mark>` highlights, `padding-left` and `margin-left` indents (px, em, pt or\nin, also on list items and quotes), table width, and cell `width`, `bgcolor` and\nrow background. Everything the schema does not know (scripts, unknown tags,\ntable borders) is dropped. `backgroundColors` sets the fills offered for\nbackground and cell colour; they are separate from `colors` because text colours\nare dark.",
-      "translation": "Outre la barre d'outils Figma, l'éditeur gère la couleur du texte et d'arrière-plan,\nl'indice et l'exposant, le retrait de bloc (par pas de 40 px, jusqu'à 800 px, avec imbrication\ndans les listes) et les tableaux avec couleur et largeur de cellule. Le HTML écrit par d'autres\néditeurs comme TinyMCE, Word ou Outlook conserve ses `color`, `background-color` et surlignages\n`<mark>`, ses retraits `padding-left` et `margin-left` (px, em, pt ou in, aussi sur les éléments\nde liste et les citations), la largeur du tableau, ainsi que `width`, `bgcolor` des cellules et\nl'arrière-plan des lignes. Tout ce que le schéma ne connaît pas (scripts, balises inconnues,\nbordures de tableau) est supprimé. `backgroundColors` définit les remplissages proposés pour\nl'arrière-plan et les cellules ; ils sont distincts de `colors`, car les couleurs de texte sont\nsombres."
-    },
-    "d41b953fc593": {
-      "source": "## Embeds and full screen {#embeds-and-full-screen}",
-      "translation": "## Contenus intégrés et plein écran {#embeds-and-full-screen}"
-    },
-    "43c3642533ce": {
-      "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Entries are bare host names such as\n`youtube.com`; schemes, paths, wildcards, single labels (`com`) and shared\nsuffixes (`co.uk`) are ignored with a development warning. Only `https`\naddresses on the list are embedded, in a sandboxed iframe, and iframes from\nother hosts are removed from incoming HTML. YouTube and Vimeo page links become\nplayer links (a `t=` start time is kept). `showFullscreen` adds a full screen\nbutton; it uses the browser's Fullscreen API, and falls back to a modal dialog\nwith a focus trap where that is missing (Escape leaves).",
-      "translation": "Les deux sont désactivés par défaut. `embedHosts` active le bouton d'intégration et liste les\nhôtes vers lesquels il peut pointer (les sous-domaines correspondent). Les entrées sont des\nnoms d'hôte simples comme `youtube.com` ; schémas, chemins, jokers, étiquettes seules (`com`)\net suffixes partagés (`co.uk`) sont ignorés avec un avertissement de développement. Seules\nles adresses `https` de la liste sont intégrées, dans un iframe en bac à sable, et les iframes\nd'autres hôtes sont retirées du HTML entrant. Les liens de pages YouTube et Vimeo deviennent\ndes liens de lecteur (un temps de départ `t=` est conservé). `showFullscreen` ajoute un bouton\nplein écran ; il utilise l'API Fullscreen du navigateur et se replie sur un dialogue modal\navec piège à focus là où elle manque (Échap le quitte)."
-    },
-    "7207cf1a9c5b": {
-      "source": ":::warning Only list hosts you trust The iframe sandbox has to allow scripts and\nsame-origin for video players such as YouTube to work. Never list your own\ndomain or a host that serves user content, and sanitise the stored HTML on the\nserver as well. :::",
-      "translation": ":::warning Ne listez que des hôtes de confiance Le bac à sable de l'iframe doit autoriser les\nscripts et le même domaine pour que les lecteurs vidéo comme YouTube fonctionnent. Ne listez\njamais votre propre domaine ni un hôte qui sert du contenu d'utilisateurs, et nettoyez aussi le\nHTML enregistré côté serveur. :::"
-    },
-    "0d4b2d8b28b9": {
-      "source": "## Forms, keyboard and links {#forms-keyboard-and-links}",
-      "translation": "## Formulaires, clavier et liens {#forms-keyboard-and-links}"
-    },
-    "abc42c47e6ac": {
-      "source": "Pass `name` and the editor posts its HTML with a native form (a hidden input).\nThe toolbar is a single tab stop: use the arrow keys, Home and End to move\ninside it, and Escape to close a panel (focus returns to its button). Inside a\ntable the toolbar adds row, column and table tools. Every link is rendered with\n`rel=\"noopener noreferrer\"`, and `target` is kept only when it is `_blank`. To\nrestrict where images may come from, pass `isImageSourceAllowed`; it applies to\nthe image panel, `value`, the source view and pasted HTML.",
-      "translation": "Passez `name` et l'éditeur envoie son HTML avec un formulaire natif (un input caché).\nLa barre d'outils est un seul arrêt de tabulation : utilisez les flèches, Début et Fin pour s'y\ndéplacer, et Échap pour fermer un panneau (le focus revient à son bouton). Dans un\ntableau, la barre d'outils ajoute des outils de ligne, de colonne et de tableau. Chaque lien est rendu avec\n`rel=\"noopener noreferrer\"`, et `target` n'est conservé que s'il vaut `_blank`.\nPour restreindre l'origine des images, passez `isImageSourceAllowed` ; il s'applique au\npanneau d'image, à `value`, à la vue source et au HTML collé."
-    },
-    "2fd82c969d83": {
-      "source": "## Text direction {#text-direction}",
-      "translation": "## Direction du texte {#text-direction}"
-    },
-    "0e003d7b4819": {
-      "source": "The editor follows `dir` from the prop or the provider and works in RTL.\nAlignment uses start, center and end, so it mirrors with the text direction.",
-      "translation": "L'éditeur suit `dir` depuis la prop ou le provider et fonctionne en RTL.\nL'alignement utilise début, centre et fin ; il se reflète donc avec la direction du texte."
-    },
-    "a2260629ec4b": {
-      "source": "## Server rendering {#server-rendering}",
-      "translation": "## Rendu serveur {#server-rendering}"
-    },
-    "5b4e36e7dc9a": {
-      "source": "The editing area mounts on the client. A server render outputs the empty frame,\nso there is no hydration mismatch.",
-      "translation": "La zone d'édition se monte côté client. Un rendu serveur produit le cadre vide,\nil n'y a donc pas de désaccord d'hydratation."
+    "11499075103a": {
+      "source": "It is built on [Tiptap](https://tiptap.dev) (ProseMirror, MIT). You do not need\nto know Tiptap to use it; the toolbar, the value and the options are plain\nprops. When you need more, you can add your own toolbar buttons and\n[Tiptap extensions](#custom-extensions).",
+      "translation": "Il repose sur [Tiptap](https://tiptap.dev) (ProseMirror, MIT). Vous n'avez pas besoin de connaître Tiptap pour l'utiliser ; la barre d'outils, la valeur et les options sont de simples props. Si vous avez besoin de plus, vous pouvez ajouter vos propres boutons de barre d'outils et des [extensions Tiptap](#custom-extensions)."
     },
     "2d92f34f1c4c": {
       "source": "## Installation {#installation}",
@@ -105,21 +29,273 @@
       "source": "`Editor` ships from its own entry, `@takeoff-ui/react-spar/editor`, and is not\nexported from the root. Its engine, Tiptap, is an optional peer dependency, so\napps that never use the editor do not install it. Install the peers once:",
       "translation": "`Editor` est livré depuis son propre point d'entrée, `@takeoff-ui/react-spar/editor`, et n'est pas\nexporté depuis la racine. Son moteur, Tiptap, est une dépendance peer facultative ; les\napplications qui n'utilisent jamais l'éditeur ne l'installent donc pas. Installez les peers une fois :"
     },
-    "acd426b335ee": {
-      "source": "Without them the build fails with `Cannot find package '@tiptap/react'`. The\nreasoning, and the rule for future heavy components such as charts, is in\n[ADR 0005](https://github.com/turkishtechnology/takeoff-v2/blob/develop/docs/adr/0005-heavy-components-ship-from-sub-paths.md).",
-      "translation": "Sans elles, la compilation échoue avec `Cannot find package '@tiptap/react'`. La\njustification, et la règle pour les futurs composants lourds comme les graphiques, se trouvent dans\n[ADR 0005](https://github.com/turkishtechnology/takeoff-v2/blob/develop/docs/adr/0005-heavy-components-ship-from-sub-paths.md)."
+    "e803e21538da": {
+      "source": "Without them the build fails with `Cannot find package '@tiptap/react'`.",
+      "translation": "Sans elles, le build échoue avec `Cannot find package '@tiptap/react'`."
     },
     "7ebd4844284e": {
       "source": "## Usage {#usage}",
       "translation": "## Utilisation {#usage}"
     },
-    "8ba61ece1aaf": {
-      "source": "Every string, including toolbar names, is overridable through `labels`:",
-      "translation": "Chaque texte, y compris les noms de la barre d'outils, peut être remplacé via `labels` :"
+    "65e3b314bbff": {
+      "source": "## Anatomy {#anatomy}",
+      "translation": "## Anatomie {#anatomy}"
+    },
+    "4cd1567ae1c3": {
+      "source": "`Editor` is a compound component. On its own it renders the default toolbar and\nthe editing area. Pass the parts as children to configure, reorder or leave out\nany of them.",
+      "translation": "`Editor` est un composant composé (compound). Seul, il affiche la barre d'outils par défaut et la zone d'édition. Passez les parties en enfants pour les configurer, les réordonner ou en retirer."
+    },
+    "58ca1f5e3146": {
+      "source": "| Part             | Role                                                         |\n| ---------------- | ------------------------------------------------------------ |\n| `Editor`         | Owns the document, the value, the states and the form field. |\n| `Editor.Toolbar` | The toolbar and the panels its buttons open.                 |\n| `Editor.Content` | The editing area. Its children are rendered under the text.  |\n| `Editor.Counter` | The character count.                                         |",
+      "translation": "| Partie | Rôle |\n| --- | --- |\n| `Editor` | Gère le document, la valeur, les états et le champ de formulaire. |\n| `Editor.Toolbar` | La barre d'outils et les panneaux ouverts par ses boutons. |\n| `Editor.Content` | La zone d'édition. Ses enfants sont affichés sous le texte. |\n| `Editor.Counter` | Le compteur de caractères. |"
     },
     "f1e2110e43bf": {
       "source": "## Playground {#playground}",
       "translation": "## Playground {#playground}"
+    },
+    "cc8139c426af": {
+      "source": "## Value {#value}",
+      "translation": "## Valeur {#value}"
+    },
+    "efde074d8c75": {
+      "source": "The value is an HTML string. Pass `value` and `onValueChange` for a controlled\neditor, or `defaultValue` for an uncontrolled one. An empty document is reported\nas `''`, not `<p></p>`, so an empty check is a plain string comparison.",
+      "translation": "La valeur est une chaîne HTML. Passez `value` et `onValueChange` pour un éditeur contrôlé, ou `defaultValue` pour un éditeur non contrôlé. Un document vide est signalé par `''`, et non par `<p></p>` ; vérifier qu'il est vide revient donc à une simple comparaison de chaînes."
+    },
+    "76b82cfe6920": {
+      "source": "The HTML you get back is normalised: the editor keeps the tags and attributes it\nsupports and drops the rest, so the output is not always byte-identical to the\ninput.",
+      "translation": "Le HTML que vous récupérez est normalisé : l'éditeur conserve les balises et les attributs qu'il prend en charge et supprime le reste ; la sortie n'est donc pas toujours identique à l'entrée à l'octet près."
+    },
+    "f2e03ea30a4c": {
+      "source": "## Using with `Field` and forms {#using-with-field-and-forms}",
+      "translation": "## Utilisation avec `Field` et les formulaires {#using-with-field-and-forms}"
+    },
+    "ec483e5369d0": {
+      "source": "Label, supporting text and error message come from the surrounding `Field`.\n`Editor` reads `invalid`, `disabled`, `readOnly` and the label and description\nids from it; its own props win when both are set.",
+      "translation": "Le libellé, le texte d'aide et le message d'erreur viennent du `Field` qui l'entoure. `Editor` y lit `invalid`, `disabled`, `readOnly` ainsi que les id du libellé et de la description ; ses propres props l'emportent lorsque les deux sont définis."
+    },
+    "739dcf71adc5": {
+      "source": "Pass `name` and the editor posts its HTML with a native form through a hidden\ninput.",
+      "translation": "Passez `name` et l'éditeur envoie son HTML avec un formulaire natif, via un input caché."
+    },
+    "09b678e75282": {
+      "source": "## Toolbar {#toolbar}",
+      "translation": "## Barre d'outils {#toolbar}"
+    },
+    "aab6e9663d90": {
+      "source": "`Editor.Toolbar` shows every tool except full screen. Its `tools` prop chooses\nwhich ones are shown, and the embed button also needs `embedHosts` on the\neditor.",
+      "translation": "`Editor.Toolbar` affiche tous les outils sauf le plein écran. Sa prop `tools` choisit ceux qui sont affichés ; le bouton d'intégration nécessite aussi `embedHosts` sur l'éditeur."
+    },
+    "77b7e3bd2842": {
+      "source": "### Choosing the tools {#choosing-the-tools}",
+      "translation": "### Choisir les outils {#choosing-the-tools}"
+    },
+    "84734f6eb3c9": {
+      "source": "`tools` takes a list of groups, and each group is a list of tool names. Only the\ntools you list are shown, in the order you give. `defaultEditorTools` is the\ndefault list, so `[...defaultEditorTools, ['fullscreen']]` adds full screen to\nit.",
+      "translation": "`tools` reçoit une liste de groupes, chaque groupe étant une liste de noms d'outils. Seuls les outils listés sont affichés, dans l'ordre donné. `defaultEditorTools` est la liste par défaut ; `[...defaultEditorTools, ['fullscreen']]` y ajoute le plein écran."
+    },
+    "f0dc80411b5a": {
+      "source": "| Group      | Tool names                                               |\n| ---------- | -------------------------------------------------------- |\n| Typography | `fontFamily`, `fontSize`                                 |\n| Colour     | `textColor`, `highlight`                                 |\n| Text style | `bold`, `italic`, `underline`, `strike`                  |\n| Script     | `subscript`, `superscript`                               |\n| Indent     | `outdent`, `indent`                                      |\n| Lists      | `bulletList`, `orderedList`                              |\n| Alignment  | `alignStart`, `alignCenter`, `alignEnd`, `alignJustify`  |\n| Insert     | `emoji`, `image`, `link`, `embed`                        |\n| Blocks     | `heading1`, `heading2`, `heading3`, `codeBlock`, `table` |\n| History    | `undo`, `redo`                                           |\n| View       | `source`, `fullscreen`                                   |",
+      "translation": "| Groupe          | Noms d'outils                                            |\n| --------------- | -------------------------------------------------------- |\n| Typographie     | `fontFamily`, `fontSize`                                 |\n| Couleur         | `textColor`, `highlight`                                 |\n| Style de texte  | `bold`, `italic`, `underline`, `strike`                  |\n| Indice/exposant | `subscript`, `superscript`                               |\n| Retrait         | `outdent`, `indent`                                      |\n| Listes          | `bulletList`, `orderedList`                              |\n| Alignement      | `alignStart`, `alignCenter`, `alignEnd`, `alignJustify`  |\n| Insertion       | `emoji`, `image`, `link`, `embed`                        |\n| Blocs           | `heading1`, `heading2`, `heading3`, `codeBlock`, `table` |\n| Historique      | `undo`, `redo`                                           |\n| Affichage       | `source`, `fullscreen`                                   |"
+    },
+    "840d05fe82b8": {
+      "source": "A few rules apply:",
+      "translation": "Quelques règles s'appliquent :"
+    },
+    "089de6c27108": {
+      "source": "- Leaving a tool out removes its button only. Its keyboard shortcut still works,\n  and content that already uses the format is kept.\n- `fontFamily` and `fontSize` always sit at the start of the toolbar.\n- `embed` is shown only when `embedHosts` is set.\n- The row, column and cell tools appear while the cursor is in a table, if\n  `table` is listed.",
+      "translation": "- Omettre un outil ne retire que son bouton. Son raccourci clavier fonctionne toujours, et le contenu qui utilise déjà ce format est conservé.\n- `fontFamily` et `fontSize` se placent toujours au début de la barre d'outils.\n- `embed` n'est affiché que lorsque `embedHosts` est défini.\n- Les outils de ligne, de colonne et de cellule apparaissent tant que le curseur est dans un tableau, si `table` est listé."
+    },
+    "2ce3188817fb": {
+      "source": "### Custom buttons {#custom-buttons}",
+      "translation": "### Boutons personnalisés {#custom-buttons}"
+    },
+    "120e0aaf3e52": {
+      "source": "A group can also hold buttons of your own. A button is an object with an `id`, a\n`label` (accessible name and tooltip), an `icon` and `onSelect`, which receives\nthe Tiptap editor instance. `isActive` shows the button as pressed, and\n`isDisabled` disables it for the current selection.",
+      "translation": "Un groupe peut aussi contenir vos propres boutons. Un bouton est un objet avec un `id`, un `label` (nom accessible et infobulle), une `icon` et `onSelect`, qui reçoit l'instance de l'éditeur Tiptap. `isActive` affiche le bouton comme enfoncé, et `isDisabled` le désactive pour la sélection en cours."
+    },
+    "67a79dc765d9": {
+      "source": "### Your own toolbar {#your-own-toolbar}",
+      "translation": "### Votre propre barre d'outils {#your-own-toolbar}"
+    },
+    "10a78d07e826": {
+      "source": "Leave `Editor.Toolbar` out and the editor has no toolbar. `onEditorReady` hands\nyou the Tiptap editor instance, so you can drive the editor from controls\nanywhere on the page. To reflect the selection in your controls (a pressed Bold\nbutton, for example), read it with `useEditorState` from `@tiptap/react`.",
+      "translation": "Sans `Editor.Toolbar`, l'éditeur n'a pas de barre d'outils. `onEditorReady` vous fournit l'instance de l'éditeur Tiptap, ce qui vous permet de piloter l'éditeur depuis des contrôles placés n'importe où dans la page. Pour refléter la sélection dans vos contrôles (un bouton Gras enfoncé, par exemple), lisez-la avec `useEditorState` de `@tiptap/react`."
+    },
+    "b6dff862aa16": {
+      "source": "### Placing the toolbar {#placing-the-toolbar}",
+      "translation": "### Placer la barre d'outils {#placing-the-toolbar}"
+    },
+    "4c5388778844": {
+      "source": "The parts are rendered in the order you write them. Put `Editor.Toolbar` after\n`Editor.Content` to show it under the text.",
+      "translation": "Les parties sont affichées dans l'ordre où vous les écrivez. Placez `Editor.Toolbar` après `Editor.Content` pour l'afficher sous le texte."
+    },
+    "a64d03c9de11": {
+      "source": "### Toolbar surface {#toolbar-surface}",
+      "translation": "### Surface de la barre d'outils {#toolbar-surface}"
+    },
+    "c436d249366a": {
+      "source": "`headerType` on `Editor.Toolbar` sets the colour of the toolbar: `basic`,\n`light`, `dark` or `primary`.",
+      "translation": "`headerType` sur `Editor.Toolbar` définit la couleur de la barre d'outils : `basic`, `light`, `dark` ou `primary`."
+    },
+    "fd030efb2ca1": {
+      "source": "## Fonts, colours and emoji {#fonts-colours-and-emoji}",
+      "translation": "## Polices, couleurs et emoji {#fonts-colours-and-emoji}"
+    },
+    "8a9773b4a6a6": {
+      "source": "The choices the toolbar offers are props of `Editor.Toolbar`: `fontFamilies`,\n`fontSizes`, `colors`, `backgroundColors` and `emojis`. The first font family\nand `defaultFontSize` are the defaults, and they leave the text unstyled.\n`backgroundColors` is used for highlights and table cells; it is separate from\n`colors` because text colours are usually too dark to read text on.",
+      "translation": "Les choix proposés par la barre d'outils sont des props de `Editor.Toolbar` : `fontFamilies`, `fontSizes`, `colors`, `backgroundColors` et `emojis`. La première famille de polices et `defaultFontSize` sont les valeurs par défaut et laissent le texte sans style. `backgroundColors` sert aux surlignages et aux cellules de tableau ; il est distinct de `colors`, car les couleurs de texte sont généralement trop sombres pour y lire du texte."
+    },
+    "112004e97a5e": {
+      "source": "## Placeholder and character limit {#placeholder-and-character-limit}",
+      "translation": "## Placeholder et limite de caractères {#placeholder-and-character-limit}"
+    },
+    "dddf3624b182": {
+      "source": "`placeholder` is shown while the document is empty. `maxLength` stops typing and\ntrims pasted text at the limit. `Editor.Counter` shows the count, and the\ndefault editor renders it when `maxLength` is set.",
+      "translation": "`placeholder` est affiché tant que le document est vide. `maxLength` arrête la saisie à la limite et tronque le texte collé. `Editor.Counter` affiche le compte ; l'éditeur par défaut le rend lorsque `maxLength` est défini."
+    },
+    "1900c379c0b8": {
+      "source": "HTML that arrives through `value` or the source view is never cut. If it is\nlonger than the limit, the counter shows it (`95/80`) and the user can trim it.",
+      "translation": "Le HTML qui arrive par `value` ou par la vue source n'est jamais coupé. S'il dépasse la limite, le compteur l'indique (`95/80`) et l'utilisateur peut le raccourcir."
+    },
+    "6a893664feda": {
+      "source": "## States {#states}",
+      "translation": "## États {#states}"
+    },
+    "f36a31d01924": {
+      "source": "`readOnly` hides the toolbar and blocks editing, which also makes it a simple\nway to display stored content. `disabled` keeps the toolbar but turns everything\noff. `invalid` draws the error border.",
+      "translation": "`readOnly` masque la barre d'outils et bloque l'édition, ce qui en fait aussi un moyen simple d'afficher un contenu enregistré. `disabled` conserve la barre d'outils mais désactive tout. `invalid` dessine la bordure d'erreur."
+    },
+    "380ff4eb9b87": {
+      "source": "## Links and images {#links-and-images}",
+      "translation": "## Liens et images {#links-and-images}"
+    },
+    "b98b6c6f9bcf": {
+      "source": "The link button adds, edits and removes a link on the selected text. Every link\nis rendered with `rel=\"noopener noreferrer\"`, and `target` is kept only when it\nis `_blank`.",
+      "translation": "Le bouton de lien ajoute, modifie et retire un lien sur le texte sélectionné. Chaque lien est rendu avec `rel=\"noopener noreferrer\"`, et `target` n'est conservé que s'il vaut `_blank`."
+    },
+    "588338008732": {
+      "source": "The image button inserts an image by URL, with a description for screen readers.\nTo restrict where images may come from, pass `isImageSourceAllowed`. It applies\nto the image button, to `value`, to the source view and to pasted HTML.",
+      "translation": "Le bouton d'image insère une image par URL, avec une description pour les lecteurs d'écran. Pour restreindre la provenance des images, passez `isImageSourceAllowed`. Il s'applique au bouton d'image, à `value`, à la vue source et au HTML collé."
+    },
+    "a92ce6b2c558": {
+      "source": "## Tables {#tables}",
+      "translation": "## Tableaux {#tables}"
+    },
+    "652028dff3e0": {
+      "source": "The table button inserts a 3 by 3 table with a header row. While the cursor is\nin a table, the toolbar adds tools to insert and delete rows and columns, set a\ncell colour and delete the table. <kbd>Tab</kbd> moves to the next cell.",
+      "translation": "Le bouton de tableau insère un tableau de 3 sur 3 avec une ligne d'en-tête. Tant que le curseur est dans un tableau, la barre d'outils ajoute des outils pour insérer et supprimer des lignes et des colonnes, définir une couleur de cellule et supprimer le tableau. <kbd>Tab</kbd> passe à la cellule suivante."
+    },
+    "a73e48ead70a": {
+      "source": "## HTML source mode {#html-source-mode}",
+      "translation": "## Mode source HTML {#html-source-mode}"
+    },
+    "a7a57018b00e": {
+      "source": "The source button switches to a plain textarea with the document's HTML. The\ntext is parsed as you type, so `onValueChange` keeps firing and a form submitted\nfrom source mode does not lose the edit. Tags and attributes the editor does not\nsupport (scripts, inline event handlers, unknown elements) are removed. To hide\nthe button, leave `source` out of `tools`.",
+      "translation": "Le bouton source bascule vers une simple textarea contenant le HTML du document. Le texte est analysé pendant la saisie : `onValueChange` continue donc d'être appelé et un formulaire envoyé depuis le mode source ne perd pas la modification. Les balises et attributs que l'éditeur ne prend pas en charge (scripts, gestionnaires d'événements en ligne, éléments inconnus) sont supprimés. Pour masquer le bouton, retirez `source` de `tools`."
+    },
+    "2566df7efb84": {
+      "source": ":::warning Sanitise on the server too",
+      "translation": ":::warning Nettoyez aussi côté serveur"
+    },
+    "b8e730832fee": {
+      "source": "The editor's filter protects the editor, not the place you render the stored\nHTML later. Sanitise the HTML on the server (or with a sanitiser such as\nDOMPurify) before you print it anywhere outside this editor, because anyone can\nsend arbitrary HTML to your API.",
+      "translation": "Le filtre de l'éditeur protège l'éditeur, pas l'endroit où vous affichez ensuite le HTML enregistré. Nettoyez le HTML côté serveur (ou avec un nettoyeur comme DOMPurify) avant de l'afficher où que ce soit hors de cet éditeur, car n'importe qui peut envoyer du HTML arbitraire à votre API."
+    },
+    "d41b953fc593": {
+      "source": "## Embeds and full screen {#embeds-and-full-screen}",
+      "translation": "## Contenus intégrés et plein écran {#embeds-and-full-screen}"
+    },
+    "72f024fc35f5": {
+      "source": "Both are off by default. `embedHosts` turns on the embed button and lists the\nhosts it may point at (subdomains match). Entries are bare host names such as\n`youtube.com`; schemes, paths, wildcards, single labels (`com`) and shared\nsuffixes (`co.uk`) are ignored with a development warning. Only `https`\naddresses on the list are embedded, in a sandboxed iframe, and iframes from\nother hosts are removed from incoming HTML. YouTube and Vimeo page links become\nplayer links.",
+      "translation": "Les deux sont désactivés par défaut. `embedHosts` active le bouton d'intégration et liste les hôtes vers lesquels il peut pointer (les sous-domaines correspondent). Les entrées sont des noms d'hôte nus comme `youtube.com` ; les schémas, les chemins, les jokers, les labels uniques (`com`) et les suffixes partagés (`co.uk`) sont ignorés avec un avertissement en développement. Seules les adresses `https` de la liste sont intégrées, dans une iframe en bac à sable, et les iframes d'autres hôtes sont retirées du HTML entrant. Les liens de page YouTube et Vimeo deviennent des liens de lecteur."
+    },
+    "7cef895083ec": {
+      "source": "The `fullscreen` tool adds a full screen button. <kbd>Escape</kbd> leaves full\nscreen.",
+      "translation": "L'outil `fullscreen` ajoute un bouton plein écran. <kbd>Escape</kbd> quitte le plein écran."
+    },
+    "0806134c2f4d": {
+      "source": ":::warning Only list hosts you trust",
+      "translation": ":::warning Ne listez que des hôtes de confiance"
+    },
+    "adb1587fb19f": {
+      "source": "The iframe sandbox has to allow scripts and same-origin for video players such\nas YouTube to work. Never list your own domain or a host that serves user\ncontent, and sanitise the stored HTML on the server as well.",
+      "translation": "Le bac à sable de l'iframe doit autoriser les\nscripts et le même domaine pour que les lecteurs vidéo comme YouTube fonctionnent. Ne listez\njamais votre propre domaine ni un hôte qui sert du contenu d'utilisateurs, et nettoyez aussi le\nHTML enregistré côté serveur."
+    },
+    "5e0eb04955c9": {
+      "source": "## Custom extensions {#custom-extensions}",
+      "translation": "## Extensions personnalisées {#custom-extensions}"
+    },
+    "55f00b4d2ebb": {
+      "source": "`extensions` adds your own\n[Tiptap extensions](https://tiptap.dev/docs/editor/extensions/overview) after\nthe built-in ones: a new node or mark, a keyboard shortcut, an input rule. The\nnodes and marks they add become part of the HTML the editor accepts and returns.\nPair an extension with a [custom button](#custom-buttons) to put it on the\ntoolbar.",
+      "translation": "`extensions` ajoute vos propres [extensions Tiptap](https://tiptap.dev/docs/editor/extensions/overview) après celles qui sont intégrées : un nouveau node ou mark, un raccourci clavier, une règle de saisie. Les nodes et les marks qu'elles ajoutent font partie du HTML que l'éditeur accepte et renvoie. Associez une extension à un [bouton personnalisé](#custom-buttons) pour la placer dans la barre d'outils."
+    },
+    "6522ad88d766": {
+      "source": "This example adds a `<kbd>` mark and a toolbar button for it. The shortcut for\nit is <kbd>Ctrl</kbd> + <kbd>K</kbd>.",
+      "translation": "Cet exemple ajoute un mark `<kbd>` et un bouton de barre d'outils pour celui-ci. Son raccourci est <kbd>Ctrl</kbd> + <kbd>K</kbd>."
+    },
+    "b408a2d9d611": {
+      "source": "Keep these in mind:",
+      "translation": "Gardez ceci à l'esprit :"
+    },
+    "1ddfc7656aaf": {
+      "source": "- Create extensions outside the component (or memoise them). The editor reads\n  them when it is created; adding or removing one rebuilds it, and a changed\n  configuration under the same name is not picked up.\n- An extension widens what the editor accepts. You are responsible for the\n  markup your extensions let in.\n- The editor does not style new markup. Add the CSS for it yourself.",
+      "translation": "- Créez les extensions hors du composant (ou mémoïsez-les). L'éditeur les lit à sa création ; en ajouter ou en retirer une le reconstruit, et une configuration modifiée sous le même nom n'est pas prise en compte.\n- Une extension élargit ce que l'éditeur accepte. Vous êtes responsable du balisage que vos extensions laissent entrer.\n- L'éditeur ne met pas en forme le nouveau balisage. Ajoutez vous-même le CSS correspondant."
+    },
+    "125459aefc70": {
+      "source": ":::info Follows your Tiptap version",
+      "translation": ":::info Suit votre version de Tiptap"
+    },
+    "4da2f5956ab2": {
+      "source": "`extensions`, custom toolbar buttons and `onEditorReady` use Tiptap's own types\nand commands, so they follow the Tiptap major version you have installed. The\nrest of the API does not depend on it.",
+      "translation": "`extensions`, les boutons personnalisés de la barre d'outils et `onEditorReady` utilisent les types et les commandes propres à Tiptap ; ils suivent donc la version majeure de Tiptap que vous avez installée. Le reste de l'API n'en dépend pas."
+    },
+    "f94ce417bca2": {
+      "source": "## Localization and text direction {#localization-and-text-direction}",
+      "translation": "## Localisation et direction du texte {#localization-and-text-direction}"
+    },
+    "40c427ede376": {
+      "source": "Every string, visible or read by screen readers, has an English default and can\nbe replaced through `labels`. Colour swatches are named with\n`labels.colorNames`.",
+      "translation": "Chaque chaîne, visible ou lue par les lecteurs d'écran, a une valeur par défaut en anglais et peut être remplacée via `labels`. Les pastilles de couleur sont nommées avec `labels.colorNames`."
+    },
+    "33fe6d13400e": {
+      "source": "The editor follows `dir` from the prop or the provider. Alignment uses start,\ncenter and end, so it mirrors with the text direction.",
+      "translation": "L'éditeur suit `dir` depuis la prop ou le provider. L'alignement utilise start, center et end ; il se reflète donc avec la direction du texte."
+    },
+    "66e84d1bb007": {
+      "source": "## Customizing slots {#customizing-slots}",
+      "translation": "## Personnaliser les slots {#customizing-slots}"
+    },
+    "e085940eef61": {
+      "source": "`classNames` adds classes and `slotProps` adds native attributes and styles to\neach part of the editor: the root, the toolbar, its groups and buttons, the\npanels, the editing area, the counter and the source textarea. The slot names\nare listed under [Data attributes](#editor-data-attributes).",
+      "translation": "`classNames` ajoute des classes et `slotProps` ajoute des attributs natifs et des styles à chaque partie de l'éditeur : la racine, la barre d'outils, ses groupes et ses boutons, les panneaux, la zone d'édition, le compteur et la textarea de source. Les noms des slots sont listés sous [Data attributes](#editor-data-attributes)."
+    },
+    "1698d8b47634": {
+      "source": "`classNames` and `slotProps` go on `Editor` and reach every part. Each part also\ntakes `className` and `style` for its own element.",
+      "translation": "`classNames` et `slotProps` se placent sur `Editor` et atteignent chaque partie. Chaque partie accepte aussi `className` et `style` pour son propre élément."
+    },
+    "a18830550fd5": {
+      "source": "## Accessibility and keyboard {#accessibility-and-keyboard}",
+      "translation": "## Accessibilité et clavier {#accessibility-and-keyboard}"
+    },
+    "d7fb82ab4e24": {
+      "source": "- The editing area is a multi-line `textbox`. It takes its name from the `Field`\n  label, or from `labels.content` when there is none.\n- The toolbar is a single tab stop. <kbd>←</kbd> and <kbd>→</kbd> move between\n  its controls, and <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and\n  last.\n- <kbd>Escape</kbd> closes an open panel (colours, emoji, link, image) and\n  returns focus to its button.\n- Every toolbar button has an accessible name and a tooltip, and toggle buttons\n  report their pressed state.",
+      "translation": "- La zone d'édition est une `textbox` multiligne. Elle tire son nom du libellé du `Field`, ou de `labels.content` s'il n'y en a pas.\n- La barre d'outils est un seul arrêt de tabulation. <kbd>←</kbd> et <kbd>→</kbd> passent d'un contrôle à l'autre, <kbd>Home</kbd> et <kbd>End</kbd> vont au premier et au dernier.\n- <kbd>Escape</kbd> ferme un panneau ouvert (couleurs, emoji, lien, image) et rend le focus à son bouton.\n- Chaque bouton de la barre d'outils a un nom accessible et une infobulle, et les boutons à bascule signalent leur état enfoncé."
+    },
+    "ee887421dd2e": {
+      "source": "| Keys                                                            | Action                                                |\n| --------------------------------------------------------------- | ----------------------------------------------------- |\n| <kbd>Ctrl</kbd> + <kbd>B</kbd>                                  | Bold                                                  |\n| <kbd>Ctrl</kbd> + <kbd>I</kbd>                                  | Italic                                                |\n| <kbd>Ctrl</kbd> + <kbd>U</kbd>                                  | Underline                                             |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>               | Strikethrough                                         |\n| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>1</kbd> to <kbd>3</kbd> | Heading 1 to 3                                        |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>8</kbd>               | Bulleted list                                         |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>7</kbd>               | Numbered list                                         |\n| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>                 | Code block                                            |\n| <kbd>Ctrl</kbd> + <kbd>Z</kbd>                                  | Undo                                                  |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>               | Redo                                                  |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd>              | Nest or lift a list item; next or previous table cell |",
+      "translation": "| Touches                                                         | Action                                                |\n| --------------------------------------------------------------- | ----------------------------------------------------- |\n| <kbd>Ctrl</kbd> + <kbd>B</kbd>                                  | Gras                                                  |\n| <kbd>Ctrl</kbd> + <kbd>I</kbd>                                  | Italique                                              |\n| <kbd>Ctrl</kbd> + <kbd>U</kbd>                                  | Souligné                                              |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>               | Barré                                                 |\n| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>1</kbd> à <kbd>3</kbd>  | Titre 1 à 3                                           |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>8</kbd>               | Liste à puces                                         |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>7</kbd>               | Liste numérotée                                       |\n| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd>                 | Bloc de code                                          |\n| <kbd>Ctrl</kbd> + <kbd>Z</kbd>                                  | Annuler                                               |\n| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>               | Rétablir                                              |\n| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd>              | Imbriquer ou remonter un élément de liste ; cellule de tableau suivante ou précédente |"
+    },
+    "ed188dcbfb71": {
+      "source": "On macOS use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>.",
+      "translation": "Sur macOS, utilisez <kbd>Cmd</kbd> à la place de <kbd>Ctrl</kbd>."
+    },
+    "a2260629ec4b": {
+      "source": "## Server rendering {#server-rendering}",
+      "translation": "## Rendu serveur {#server-rendering}"
+    },
+    "5b4e36e7dc9a": {
+      "source": "The editing area mounts on the client. A server render outputs the empty frame,\nso there is no hydration mismatch.",
+      "translation": "La zone d'édition se monte côté client. Un rendu serveur produit le cadre vide,\nil n'y a donc pas de désaccord d'hydratation."
     },
     "28967fe4293e": {
       "source": "## API Reference {#api-reference}",
