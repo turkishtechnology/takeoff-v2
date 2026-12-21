@@ -1,6 +1,6 @@
 {
   "name": "@takeoff-design/tailwind",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Tailwind CSS theme package for Takeoff Design",
   "bugs": {
     "url": "https://github.com/turkishtechnology/takeoff-v2/issues"
