@@ -53,6 +53,22 @@ describe('build-tokens.mjs integration', () => {
     expect(content).toContain("--family-body: 'TK Text';");
   });
 
+  it('defines every custom property that theme.css uses without a fallback', () => {
+    // Set inline by a component, so never declared in the stylesheet.
+    const runtimeVars = new Set(['tk-meter-group-segment-size']);
+
+    for (const brand of ['default', 'ajet', 'aviation', 'sarp', 'technology']) {
+      const content = readDist('css', brand, 'theme.css');
+      const defined = extractCssVarNames(content);
+      const used = new Set([...content.matchAll(/var\(\s*--([\w-]+)\s*\)/g)].map(([, name]) => name));
+
+      expect(
+        [...used].filter(name => !defined.has(name) && !runtimeVars.has(name)),
+        `${brand}/theme.css`,
+      ).toEqual([]);
+    }
+  });
+
   it('generates Tailwind v3 files from the shared output inventory', () => {
     const files = [...Object.values(TAILWIND_OUTPUT.v3ThemeFiles), ...Object.values(TAILWIND_OUTPUT.v3ComponentFiles)];
 
