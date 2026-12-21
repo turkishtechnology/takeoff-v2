@@ -11,7 +11,7 @@ import { usePreviewDirection, useRtlLocale } from './PreviewDirection';
 // through `@site/src/components/ReactSparDocs` logged an `export '…' was not
 // found` warning at build time.
 export * from '@takeoff-ui/react-spar';
-export { Editor } from '@takeoff-ui/react-spar/editor';
+export { defaultEditorTools, Editor } from '@takeoff-ui/react-spar/editor';
 export type { EditorProps, EditorSlot, EditorLabels } from '@takeoff-ui/react-spar/editor';
 
 export function ReactSparDemoRoot({ children }: PropsWithChildren) {

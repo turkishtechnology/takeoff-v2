@@ -1,5 +1,32 @@
-import { Editor } from './Editor';
+import { DEFAULT_TOOLS } from './defaults';
+import { Editor as EditorRoot } from './Editor';
+import { EditorContent } from './EditorContent';
+import { EditorCounter } from './EditorCounter';
+import { EditorToolbar } from './EditorToolbar';
 
-export { Editor };
+const Editor = Object.assign(EditorRoot, {
+  Toolbar: EditorToolbar,
+  Content: EditorContent,
+  Counter: EditorCounter,
+});
 
-export type { EditorHeaderType, EditorLabels, EditorProps, EditorSlot } from './types';
+/** The default `tools` of `Editor.Toolbar`, to extend or reorder: `[...defaultEditorTools, ['fullscreen']]`. */
+const defaultEditorTools = DEFAULT_TOOLS;
+
+export { Editor, defaultEditorTools };
+
+export type {
+  EditorContentProps,
+  EditorCounterProps,
+  EditorExtension,
+  EditorHeaderType,
+  EditorInstance,
+  EditorLabels,
+  EditorProps,
+  EditorSlot,
+  EditorToolbarCustomItem,
+  EditorToolbarItem,
+  EditorToolbarProps,
+  EditorToolbarTool,
+  EditorTools,
+} from './types';

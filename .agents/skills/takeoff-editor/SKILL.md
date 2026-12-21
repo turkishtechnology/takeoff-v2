@@ -19,8 +19,9 @@ root. Tiptap is an optional peer:
 `npm install @tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/extensions @tiptap/extension-table @tiptap/extension-image @tiptap/extension-text-align @tiptap/extension-text-style @tiptap/extension-subscript @tiptap/extension-superscript`.
 
 **When to use:** long-form formatted content. For plain text use `Input` with
-`as="textarea"`. Do not import `@tiptap/*` yourself; the Tiptap API is not part
-of the public surface.
+`as="textarea"`. Import `@tiptap/*` only for the advanced props (`extensions`,
+custom toolbar buttons, `onEditorReady`); they follow the installed Tiptap
+major. Everything else is HTML in, HTML out.
 
 ## Quick start
 
@@ -32,30 +33,65 @@ const [html, setHtml] = useState('<p>Hello</p>');
 <Editor value={html} onValueChange={setHtml} placeholder="Write…" />;
 ```
 
+`Editor` is compound. Without children it renders the default toolbar and
+content. Pass the parts to choose, configure or reorder them:
+
+```tsx
+import { Editor, defaultEditorTools } from '@takeoff-ui/react-spar/editor';
+
+<Editor value={html} onValueChange={setHtml} maxLength={500}>
+  <Editor.Toolbar
+    headerType="dark"
+    tools={[['bold', 'italic'], ['link'], ['fullscreen']]}
+  />
+  <Editor.Content>
+    <Editor.Counter />
+  </Editor.Content>
+</Editor>;
+```
+
+- No toolbar: leave `Editor.Toolbar` out. No counter: leave `Editor.Counter`
+  out. Toolbar under the text: put it after `Editor.Content`.
+- Default tools plus full screen:
+  `tools={[...defaultEditorTools, ['fullscreen']]}`.
+- No HTML source button: a `tools` list without `'source'`.
+
 ## Key props
 
-| Prop                   | Type                                        | Default     | Notes                                                                                                                                    |
-| ---------------------- | ------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `value`                | `string`                                    | —           | Controlled HTML.                                                                                                                         |
-| `defaultValue`         | `string`                                    | —           | Uncontrolled initial HTML.                                                                                                               |
-| `onValueChange`        | `(html: string) => void`                    | —           | Normalised HTML; `''` when empty.                                                                                                        |
-| `placeholder`          | `string`                                    | `''`        | Shown while empty.                                                                                                                       |
-| `readOnly`             | `boolean`                                   | `false`     | Hides the toolbar, blocks editing. Falls back to `Field`.                                                                                |
-| `disabled`             | `boolean`                                   | `false`     | Disables editor and toolbar. Falls back to `Field`.                                                                                      |
-| `invalid`              | `boolean`                                   | `false`     | Error border. Falls back to `Field`.                                                                                                     |
-| `maxLength`            | `number`                                    | —           | Character limit; shows the counter (`showCounter` overrides).                                                                            |
-| `name`                 | `string`                                    | —           | Renders a hidden input with the HTML, so the editor posts with a native form.                                                            |
-| `isImageSourceAllowed` | `(src: string) => boolean`                  | allow all   | Refuses image sources in the image panel, `value`, the source view and pasted HTML.                                                      |
-| `embedHosts`           | `string[]`                                  | —           | Turns on the embed button; only `https` iframes from these hosts (subdomains match) are kept.                                            |
-| `backgroundColors`     | `string[]`                                  | light fills | Swatches for highlight and table-cell colour (light fills so dark text stays readable).                                                  |
-| `showFullscreen`       | `boolean`                                   | `false`     | Shows the full screen button (Escape leaves).                                                                                            |
-| `headerType`           | `'basic' \| 'light' \| 'dark' \| 'primary'` | `'basic'`   | Toolbar surface.                                                                                                                         |
-| `fontFamilies`         | `string[]`                                  | 5 fonts     | First entry is the default (unstyled). `fontSizes`, `defaultFontSize`, `colors`, `emojis` likewise.                                      |
-| `hideSource`           | `boolean`                                   | `false`     | Removes the HTML source button.                                                                                                          |
-| `labels`               | `EditorLabels`                              | English     | Override every visible/accessible string (bold, toolbar, apply, …).                                                                      |
-| `dir`                  | `'ltr' \| 'rtl'`                            | provider    | Text direction; alignment mirrors.                                                                                                       |
-| `classNames`           | `Partial<Record<EditorSlot, string>>`       | —           | Slots: root, toolbar, typography, select, operation, group, segment, panel, panelItem, urlBar, urlInput, body, content, counter, source. |
-| `slotProps`            | `SlotPropsMap<EditorSlot>`                  | —           | Per-slot HTML attributes and styles.                                                                                                     |
+| Prop                   | Type                                  | Default       | Notes                                                                                                                                    |
+| ---------------------- | ------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`                | `string`                              | —             | Controlled HTML.                                                                                                                         |
+| `defaultValue`         | `string`                              | —             | Uncontrolled initial HTML.                                                                                                               |
+| `onValueChange`        | `(html: string) => void`              | —             | Normalised HTML; `''` when empty.                                                                                                        |
+| `placeholder`          | `string`                              | `''`          | Shown while empty.                                                                                                                       |
+| `readOnly`             | `boolean`                             | `false`       | Hides the toolbar, blocks editing. Falls back to `Field`.                                                                                |
+| `disabled`             | `boolean`                             | `false`       | Disables editor and toolbar. Falls back to `Field`.                                                                                      |
+| `invalid`              | `boolean`                             | `false`       | Error border. Falls back to `Field`.                                                                                                     |
+| `maxLength`            | `number`                              | —             | Character limit. The default composition then shows the counter.                                                                         |
+| `name`                 | `string`                              | —             | Renders a hidden input with the HTML, so the editor posts with a native form.                                                            |
+| `isImageSourceAllowed` | `(src: string) => boolean`            | allow all     | Refuses image sources in the image panel, `value`, the source view and pasted HTML.                                                      |
+| `embedHosts`           | `string[]`                            | —             | Allows embeds and makes the `embed` tool appear; only `https` iframes from these hosts (subdomains match) are kept.                      |
+| `extensions`           | `EditorExtension[]`                   | —             | Extra Tiptap extensions, added after the built-in ones. Keep the array's extensions stable; adding or removing one rebuilds the editor.  |
+| `onEditorReady`        | `(editor: EditorInstance) => void`    | —             | Tiptap instance, for a toolbar of your own (leave `Editor.Toolbar` out) or imperative commands.                                          |
+| `labels`               | `EditorLabels`                        | English       | Override every visible/accessible string (bold, toolbar, apply, …).                                                                      |
+| `dir`                  | `'ltr' \| 'rtl'`                      | provider      | Text direction; alignment mirrors.                                                                                                       |
+| `children`             | `ReactNode`                           | default parts | `Editor.Toolbar`, `Editor.Content`, `Editor.Counter` in the order they should appear.                                                    |
+| `classNames`           | `Partial<Record<EditorSlot, string>>` | —             | Slots: root, toolbar, typography, select, operation, group, segment, panel, panelItem, urlBar, urlInput, body, content, counter, source. |
+| `slotProps`            | `SlotPropsMap<EditorSlot>`            | —             | Per-slot HTML attributes and styles.                                                                                                     |
+
+## `Editor.Toolbar` props
+
+| Prop               | Type                                        | Default              | Notes                                                                                                                                                                                                                              |
+| ------------------ | ------------------------------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `headerType`       | `'basic' \| 'light' \| 'dark' \| 'primary'` | `'basic'`            | Toolbar surface.                                                                                                                                                                                                                   |
+| `tools`            | `EditorTools`                               | `defaultEditorTools` | Groups of tool names (`[['bold', 'italic'], ['link']]`) or custom buttons `{ id, label, icon, onSelect(editor), isActive?, isDisabled? }`. Only hides buttons: shortcuts and pasted markup still work. `embed` needs `embedHosts`. |
+| `fontFamilies`     | `string[]`                                  | 5 fonts              | First entry is the default (unstyled). `fontSizes`, `defaultFontSize` likewise.                                                                                                                                                    |
+| `colors`           | `string[]`                                  | 10 colours           | Text colour swatches.                                                                                                                                                                                                              |
+| `backgroundColors` | `string[]`                                  | light fills          | Swatches for highlight and table-cell colour (light fills so dark text stays readable).                                                                                                                                            |
+| `emojis`           | `string[]`                                  | 20 emoji             | Emoji offered by the emoji button.                                                                                                                                                                                                 |
+
+`Editor.Toolbar`, `Editor.Content` and `Editor.Counter` also take `className`,
+`style` and native attributes for their own element.
 
 ## Gotchas
 

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { TakeoffSparProvider } from '../../provider';
 
-import { Editor } from './index';
+import { defaultEditorTools, Editor } from './index';
 
 const body = () => document.querySelector('.tk-editor-content .ProseMirror') as HTMLElement;
 
@@ -99,7 +99,10 @@ describe('Editor (real browser)', () => {
     await render(
       <TakeoffSparProvider>
         <div style={{ width: 400, padding: 20, transform: 'translate(40px, -72px)' }}>
-          <Editor showFullscreen defaultValue="<p>hello</p>" />
+          <Editor defaultValue="<p>hello</p>">
+            <Editor.Toolbar tools={[...defaultEditorTools, ['fullscreen']]} />
+            <Editor.Content />
+          </Editor>
         </div>
       </TakeoffSparProvider>,
     );
