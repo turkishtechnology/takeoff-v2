@@ -72,7 +72,7 @@
     "@tanstack/react-table": "^8.21.3",
     "@turkish-technology/spar": "workspace:*",
     "clsx": "^2.1.1",
-    "libphonenumber-js": "^1.13.18",
+    "libphonenumber-js": "^1.13.19",
     "react-day-picker": "^10.0.3"
   },
   "peerDependencies": {
