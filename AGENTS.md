@@ -8,7 +8,8 @@ Takeoff components built on top of Spar primitives.
 This package should not hide upstream Spar behavior problems.
 
 If a behavior belongs in Spar, fix Spar first. Spar lives in this workspace
-(`packages/spar`), so the fix and the react-spar change can land in one PR.
+(`packages/spar`); ship the fix as its own PR before the react-spar change. One
+PR is fine only for the exceptions in CONTRIBUTING.md → "Keep PRs small".
 
 ## Required workflow
 
@@ -35,10 +36,10 @@ start from the usage skills instead:
 ```
 
 It covers install, provider, theming, and the slot/customization model, and its
-component map routes to a per-component skill for each of the 28 shipped
-components (`.agents/skills/takeoff-<component>/SKILL.md`, e.g.
-`takeoff-button`, `takeoff-slider`, `takeoff-table`). Prefer these over
-hand-rolling markup — every shipped component has one.
+component map routes to a per-component skill for every shipped component
+(`.agents/skills/takeoff-<component>/SKILL.md`, e.g. `takeoff-button`,
+`takeoff-slider`, `takeoff-table`). Prefer these over hand-rolling markup —
+every shipped component has one.
 
 ## Supported AI commands
 

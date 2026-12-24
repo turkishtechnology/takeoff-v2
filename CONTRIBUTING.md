@@ -128,13 +128,20 @@ rules — `0.1.0` → `0.2.0` is treated as breaking by Changesets.
 ## Cross-package bumps
 
 You don't need to write a changeset for downstream packages. When you bump
-`@takeoff-design/tokens`, Changesets automatically propagates a `patch` bump to
-every workspace package that depends on it — currently `@takeoff-ui/react-spar`
-(peer dependency) and `@takeoff-design/tailwind` (direct dependency). The
-`updateInternalDependencies` config controls this.
+`@takeoff-design/tokens`:
 
-This means a single changeset on `tokens` typically produces three CHANGELOG
-entries in the Version Packages PR. That's expected, not a bug.
+- `@takeoff-design/tailwind` (direct dependency) gets an automatic `patch` bump.
+  A single changeset on `tokens` therefore typically produces two CHANGELOG
+  entries in the Version Packages PR. That's expected, not a bug.
+- `@takeoff-ui/react-spar` (peer dependency with a version range) is not bumped
+  while the new tokens version stays inside that range. The
+  `onlyUpdatePeerDependentsWhenOutOfRange` option in `.changeset/config.json`
+  controls this.
+
+When a react-spar change needs something only a newer tokens version ships (a
+new recipe, for example), raise the lower bound of the range in
+`packages/react-spar/package.json` by hand and add a changeset for
+`@takeoff-ui/react-spar`.
 
 ## When to skip a changeset
 
@@ -186,6 +193,8 @@ Update `libphonenumber-js` from 1.13.17 to 1.13.18.
   Packages PR flow.
 - Don't use a caret (`^`) range when one workspace package depends on another.
   Internal deps are exact-pinned to prevent runtime version drift in consumers.
+  The one exception is react-spar's `@takeoff-design/tokens` peer range (see
+  "Cross-package bumps").
 
 ## Security overrides
 
