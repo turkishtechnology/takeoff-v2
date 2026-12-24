@@ -11,13 +11,13 @@ Monorepo for `@takeoff-ui/react-spar` — a React 19 component library that wrap
   workspace as `packages/spar` and is linked into react-spar with `workspace:*`,
   so react-spar still pins the exact spar version it ships with.
 - Tokens, icons, fonts, reset, recipes, and global styles are consumed from
-  `@takeoff-design/tokens`, which `@takeoff-ui/react-spar` declares as an
-  **exact-pinned peer dependency** — consumers install both packages directly
-  with `pnpm add @takeoff-ui/react-spar @takeoff-design/tokens`. Each react-spar
-  release pins to the exact tokens version it was tested against; the pin is
-  bumped automatically via Changesets whenever tokens is re-released. The
-  package does not bundle CSS — the token stylesheet must be imported explicitly
-  by the consumer.
+  `@takeoff-design/tokens`, which `@takeoff-ui/react-spar` declares as a **peer
+  dependency with a version range** (see `peerDependencies` in
+  `packages/react-spar/package.json`) — consumers install both packages directly
+  with `pnpm add @takeoff-ui/react-spar @takeoff-design/tokens`. A tokens
+  release inside that range does not bump react-spar; Changesets updates the
+  range only when tokens leaves it. The package does not bundle CSS — the token
+  stylesheet must be imported explicitly by the consumer.
 - `@takeoff-ui/vue-spar`, `@spar/utils`, and further monorepo splits are
   future-state ideas only. Do not document or implement them as active
   dependencies in this repo.
@@ -55,10 +55,9 @@ AI skills — consuming the library:
 - [`.agents/skills/takeoff-ui`](./.agents/skills/takeoff-ui/SKILL.md) — the
   entry point: install, provider, theming, the slot/customization model, and the
   component map that routes to the per-component skills
-- `.agents/skills/takeoff-<component>` — one skill per shipped component (28 in
-  total, `takeoff-accordion` … `takeoff-tooltip`), each with import, examples,
-  key props, accessibility notes, and a verbatim Copy-page doc under
-  `references/`
+- `.agents/skills/takeoff-<component>` — one skill per shipped component
+  (`takeoff-accordion` … `takeoff-tooltip`), each with import, examples, key
+  props, accessibility notes, and a verbatim Copy-page doc under `references/`
 
 AI workflows — building the library:
 
@@ -92,24 +91,25 @@ pnpm clean:all        # clean + clean:modules + delete pnpm-lock.yaml — full r
 The workspace is split into **pure validation boundaries** and **prep / build
 steps**. CI calls each by name so the log makes the intent obvious.
 
-| Command                                              | Guarantee                                                                                                                                                                                                          |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pnpm check-types`                                   | Each package runs `tsc --noEmit`. Turbo builds upstream workspace packages first, because react-spar's types read spar's built `dist`.                                                                             |
-| `pnpm lint`                                          | Pure. Each package runs `eslint .` only.                                                                                                                                                                           |
-| `pnpm --filter @takeoff-ui/react-spar test`          | Vitest. Reads react-spar source, and spar through its built `dist`: run `pnpm turbo build --filter=@turkish-technology/spar` once first (turbo's `test` task does it for you).                                     |
-| `pnpm --filter @takeoff-ui/react-spar test:coverage` | The same run with V8 coverage. Fails when coverage drops below the thresholds in `packages/react-spar/vitest.config.ts`. This is the variant CI runs.                                                              |
-| `pnpm test`                                          | Every package's `test` script via turbo (spar with Jest, react-spar and tokens with Vitest), after building upstream workspace packages.                                                                           |
-| `pnpm --filter docs verify:generated-api`            | Doc-integrity gate. Re-runs the docs API codegen and fails CI if it changes any tracked file in `apps/docs/src/docs-files`.                                                                                        |
-| `pnpm build`                                         | Builds packages then the docs site (turbo respects `^build`). The docs `prebuild` hook runs `generate:api` and rebuilds `@takeoff-ui/react-spar` so a direct `pnpm --filter docs build` still works without turbo. |
-| `pnpm dev:docs`                                      | Dev server. The docs `predev` hook performs the same prep as `prebuild`.                                                                                                                                           |
+| Command                                              | Guarantee                                                                                                                                                                                                                            |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm check-types`                                   | Each package runs `tsc --noEmit`. Turbo builds upstream workspace packages first, because react-spar's types read spar's built `dist`.                                                                                               |
+| `pnpm lint`                                          | Pure. Each package runs `eslint .` only.                                                                                                                                                                                             |
+| `pnpm --filter @takeoff-ui/react-spar test`          | Vitest. Reads react-spar source, and spar through its built `dist`: run `pnpm turbo build --filter=@turkish-technology/spar` once first (turbo's `test` task does it for you).                                                       |
+| `pnpm --filter @takeoff-ui/react-spar test:coverage` | The same run with V8 coverage. Fails when coverage drops below the thresholds in `packages/react-spar/vitest.config.ts`. This is the variant CI runs.                                                                                |
+| `pnpm test`                                          | Every package's `test` script via turbo (spar, react-spar and tokens all use Vitest), after building upstream workspace packages.                                                                                                    |
+| `pnpm --filter docs gen:api:check`                   | Doc-integrity gate. Re-runs the docs API codegen and fails CI if it changes any page in `apps/docs/docs/components`.                                                                                                                 |
+| `pnpm build`                                         | Builds packages then the docs site (turbo respects `^build`). The docs `prebuild` hook builds the workspace packages (`build:deps`) and runs `gen:api` plus the other generators, so a direct `pnpm --filter docs build` also works. |
+| `pnpm dev:docs`                                      | Dev server. The docs `predev` hook performs the same prep as `prebuild`.                                                                                                                                                             |
 
 Why the split matters:
 
 - `apps/docs/tsconfig.json` path-aliases `@takeoff-ui/react-spar` to source.
   That removes the previous `precheck-types` hook that ran the package's full
   ESM + CJS + DTS build before every typecheck.
-- Codegen and package builds remain available as named scripts (`generate:api`,
-  `build:react-spar`) used by `predev` / `prebuild` and CI's build step. They
-  are not implicit side effects of validation.
-- The docs API tables under `apps/docs/src/docs-files/<component>/api.mdx` are
-  committed and verified for drift in CI; do not edit them by hand.
+- Codegen and package builds remain available as named scripts (`gen:api`,
+  `build:deps`) used by `predev` / `prebuild` and CI's build step. They are not
+  implicit side effects of validation.
+- The docs API tables (the `api-tables` block in
+  `apps/docs/docs/components/<component>.mdx`) are committed and verified for
+  drift in CI; do not edit them by hand.
