@@ -97,7 +97,7 @@ jobs:
       - id: changesets
         # changesets/action v2 is the release line for Changesets 3 (v1 is for
         # Changesets 2). It has no floating `v2` tag, so pin the release commit.
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           publish-script: pnpm release:publish
           version-script: pnpm changeset version
