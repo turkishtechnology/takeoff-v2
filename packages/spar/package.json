@@ -379,6 +379,6 @@
     "react-19"
   ],
   "dependencies": {
-    "@floating-ui/react-dom": "^2.1.6"
+    "@floating-ui/react-dom": "^2.1.10"
   }
 }
